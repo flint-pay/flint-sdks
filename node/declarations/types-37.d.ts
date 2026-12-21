@@ -1,15 +1,23 @@
+import type { InventoryTransferLine, InventoryTransferLinePreviousAttributes } from './types-36.js';
+import type { MerchantWebhookEnvelope, MetadataMap } from './types-48.js';
+import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { InputValue } from '../runtime.js';
-import type { ReceiveInventoryTransferRequestInput } from './types-65.js';
-import type { ReportInventoryTransferLossRequestInput } from './types-67.js';
-import type { ReturnInventoryTransferToOriginRequestInput } from './types-69.js';
-import type { UpdateInventoryTransferRequestInput } from './types-82.js';
-import type { Address, AddressPreviousAttributes } from './types-0.js';
+import type { CancelInventoryTransferRequestInput } from './types-5.js';
+import type { CreateInventoryTransferRequestInput } from './types-12.js';
+import type { DepartInventoryTransferRequestInput } from './types-27.js';
 import type {
+    DisputesAcceptParams,
     ExpandedCustomerSummary,
     ExpandedOrderSummary,
     ExpandedCustomerSummaryPreviousAttributes,
     ExpandedOrderSummaryPreviousAttributes
 } from './types-28.js';
+import type { ReceiveInventoryTransferRequestInput } from './types-66.js';
+import type { ReportInventoryTransferLossRequestInput } from './types-67.js';
+import type { ReturnInventoryTransferToOriginRequestInput } from './types-69.js';
+import type { UpdateInventoryTransferRequestInput } from './types-83.js';
+import type { Address, AddressPreviousAttributes } from './types-0.js';
+import type { InvoiceLateFee, InvoiceLateFeePreviousAttributes } from './types-38.js';
 import type {
     InvoicePaymentDue,
     InvoicePaymentTermsSnapshot,
@@ -27,14 +35,2299 @@ import type {
     InvoiceSettlementAmountsPreviousAttributes,
     InvoiceSnapshotPreviousAttributes
 } from './types-40.js';
-import type { MetadataMap, MerchantWebhookEnvelope } from './types-48.js';
 import type { PlatformFeeRule, PlatformFeeRulePreviousAttributes } from './types-61.js';
 import type { PricingAmounts, PricingAmountsPreviousAttributes } from './types-62.js';
 import type { MoneyValue, MoneyValuePreviousAttributes } from './types-49.js';
 import type { ResponseMeta } from './types-68.js';
-import type { InvoiceLateFeePreviousAttributes, InvoiceLateFeePolicy } from './types-38.js';
-import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { WebhookInvoice } from './types-86.js';
+export type InventoryTransferReturnedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "closed_at"?: string;
+            "closed_reason"?: "received"
+                | "canceled"
+                | "received_with_cancellation"
+                | "returned"
+                | "lost"
+                | "mixed"
+                | null
+                | (string & {})
+                | null;
+            "created_at": string;
+            "departed_at"?: string;
+            "destination_location_id": string;
+            "external_reference_id"?: string;
+            "idempotency_key"?: string | null;
+            "inventory_transfer_id": string;
+            "lines": Array<InventoryTransferLine>;
+            "note"?: string;
+            "origin_location_id": string;
+            "received_at"?: string;
+            "status": "draft" | "in_transit" | "partially_resolved" | "closed" | (string & {});
+            "supported_actions": Array<"depart" | "receive" | "return_to_origin" | "report_loss" | "cancel" | (string & {})>;
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "closed_at"?: ((string) | (null));
+            "closed_reason"?: (("received"
+                | "canceled"
+                | "received_with_cancellation"
+                | "returned"
+                | "lost"
+                | "mixed"
+                | null
+                | (string & {}))
+                | (null));
+            "created_at"?: ((string) | (null));
+            "departed_at"?: ((string) | (null));
+            "destination_location_id"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "idempotency_key"?: ((string) | (null));
+            "inventory_transfer_id"?: ((string) | (null));
+            "lines"?: ((Array<InventoryTransferLinePreviousAttributes>) | (null));
+            "note"?: ((string) | (null));
+            "origin_location_id"?: ((string) | (null));
+            "received_at"?: ((string) | (null));
+            "status"?: (("draft" | "in_transit" | "partially_resolved" | "closed" | (string & {})) | (null));
+            "supported_actions"?: ((Array<"depart" | "receive" | "return_to_origin" | "report_loss" | "cancel" | (string & {})>)
+                | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "inventory_transfer.returned";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "closed_at"?: string;
+            "closed_reason"?: "received"
+                | "canceled"
+                | "received_with_cancellation"
+                | "returned"
+                | "lost"
+                | "mixed"
+                | null
+                | (string & {})
+                | null;
+            "created_at": string;
+            "departed_at"?: string;
+            "destination_location_id": string;
+            "external_reference_id"?: string;
+            "idempotency_key"?: string | null;
+            "inventory_transfer_id": string;
+            "lines": Array<InventoryTransferLine>;
+            "note"?: string;
+            "origin_location_id": string;
+            "received_at"?: string;
+            "status": "draft" | "in_transit" | "partially_resolved" | "closed" | (string & {});
+            "supported_actions": Array<"depart" | "receive" | "return_to_origin" | "report_loss" | "cancel" | (string & {})>;
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "closed_at"?: ((string) | (null));
+            "closed_reason"?: (("received"
+                | "canceled"
+                | "received_with_cancellation"
+                | "returned"
+                | "lost"
+                | "mixed"
+                | null
+                | (string & {}))
+                | (null));
+            "created_at"?: ((string) | (null));
+            "departed_at"?: ((string) | (null));
+            "destination_location_id"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "idempotency_key"?: ((string) | (null));
+            "inventory_transfer_id"?: ((string) | (null));
+            "lines"?: ((Array<InventoryTransferLinePreviousAttributes>) | (null));
+            "note"?: ((string) | (null));
+            "origin_location_id"?: ((string) | (null));
+            "received_at"?: ((string) | (null));
+            "status"?: (("draft" | "in_transit" | "partially_resolved" | "closed" | (string & {})) | (null));
+            "supported_actions"?: ((Array<"depart" | "receive" | "return_to_origin" | "report_loss" | "cancel" | (string & {})>)
+                | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "inventory_transfer.returned";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "inventory_transfer.returned";
+});
+/**
+ * The `inventory_transfer.returned` webhook payload for the `installed_merchants` event source.
+ * Fields shared by partner webhook payloads.
+ */
+export type InventoryTransferReturnedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.closed_at (Optional): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.closed_reason (Optional): string or null.
+     * How the transfer ended. `null` when the transfer isn't closed. Value enum: "received",
+     * "canceled", "received_with_cancellation", "returned", "lost", "mixed", null.
+     * object.created_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". object.departed_at (Optional): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.destination_location_id (Required):
+     * string. ID of the Location the stock goes to. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     * object.external_reference_id (Optional): string. Caller-owned identifier for this resource
+     * in an external system. maxLength: 255. Example: "warehouse-1842". object.idempotency_key
+     * (Optional): string or null. The Idempotency-Key of the request that created this resource.
+     * `null` when that request sent no key, Flint created the resource, the reader isn't the
+     * caller that created it (another app install, a buyer, or the merchant reading an app's or
+     * buyer's record), or the caller that created an older record is unknown. Filter its list with
+     * `idempotency_key` to find it. Recorded payloads, including replayed responses and webhook
+     * events, can return `null`. To find a key that a replay returns as `null`, read the resource.
+     * object.inventory_transfer_id (Required): string. Unique identifier for this inventory
+     * transfer, prefixed `invtr_`. Example: "invtr_01KEZF7C00HKPTX1QRZ8Y1M6BP". object.lines
+     * (Required): Array of {@link InventoryTransferLine}. Owned collection of transfer lines.
+     * Lines have no lifecycle outside this transfer; PATCH replaces the full collection.
+     * object.lines[] (Value): {@link InventoryTransferLine}. One line of an inventory transfer,
+     * with its quantities. object.note (Optional): string. Free-text note about the transfer.
+     * object.origin_location_id (Required): string. ID of the Location the stock leaves. Example:
+     * "loc_01KEZF7C00CMHRRYA3MV996JB2". object.received_at (Optional): string. RFC3339 timestamp.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". object.status (Required): string. Where
+     * the transfer stands, worked out from the quantities that have left the origin and have since
+     * been received, returned, or reported lost. Value enum: "draft", "in_transit",
+     * "partially_resolved", "closed". object.supported_actions (Required): Array of string.
+     * Actions that can change this transfer now. `depart` and `cancel` need units that haven't
+     * left the origin. `receive`, `return_to_origin`, and `report_loss` need units in transit.
+     * Empty once the transfer is closed. [] enum: "depart", "receive", "return_to_origin",
+     * "report_loss", "cancel". object.supported_actions[] (Value): string. Value enum: "depart",
+     * "receive", "return_to_origin", "report_loss", "cancel". object.updated_at (Required):
+     * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * object.version (Required): integer. Current version of this resource's owned state. Send it
+     * as `expected_version` when changing the resource to reject a stale write. Format: uint64.
+     * minimum: 1. previous_attributes (Optional): object. Previous values of changed top-level
+     * fields in data.object, at this delivery's API version. Nested changes include the whole
+     * previous top-level value. A value is null when the field was absent before the change.
+     * Omitted when Flint did not record the previous state, including synthetic test events.
+     * previous_attributes.closed_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.closed_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.closed_at.anyOf[2] (Value):
+     * null. previous_attributes.closed_reason (Optional): string or null. How the transfer ended.
+     * `null` when the transfer isn't closed. Value enum: "received", "canceled",
+     * "received_with_cancellation", "returned", "lost", "mixed", null.
+     * previous_attributes.closed_reason.anyOf[1] (Value): string. How the transfer ended. `null`
+     * when the transfer isn't closed. Value enum: "received", "canceled",
+     * "received_with_cancellation", "returned", "lost", "mixed", null.
+     * previous_attributes.closed_reason.anyOf[2] (Value): null. previous_attributes.created_at
+     * (Optional): string or null. RFC3339 timestamp. previous_attributes.created_at.anyOf[1]
+     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.created_at.anyOf[2] (Value): null. previous_attributes.departed_at
+     * (Optional): string or null. RFC3339 timestamp. previous_attributes.departed_at.anyOf[1]
+     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.departed_at.anyOf[2] (Value): null.
+     * previous_attributes.destination_location_id (Optional): string or null. ID of the Location
+     * the stock goes to. previous_attributes.destination_location_id.anyOf[1] (Value): string. ID
+     * of the Location the stock goes to. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     * previous_attributes.destination_location_id.anyOf[2] (Value): null.
+     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
+     * identifier for this resource in an external system.
+     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
+     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
+     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
+     * previous_attributes.idempotency_key (Optional): string or null. The Idempotency-Key of the
+     * request that created this resource. `null` when that request sent no key, Flint created the
+     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
+     * merchant reading an app's or buyer's record), or the caller that created an older record is
+     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
+     * replayed responses and webhook events, can return `null`. To find a key that a replay
+     * returns as `null`, read the resource. previous_attributes.idempotency_key.anyOf[1] (Value):
+     * string. The Idempotency-Key of the request that created this resource. `null` when that
+     * request sent no key, Flint created the resource, the reader isn't the caller that created it
+     * (another app install, a buyer, or the merchant reading an app's or buyer's record), or the
+     * caller that created an older record is unknown. Filter its list with `idempotency_key` to
+     * find it. Recorded payloads, including replayed responses and webhook events, can return
+     * `null`. To find a key that a replay returns as `null`, read the resource.
+     * previous_attributes.idempotency_key.anyOf[2] (Value): null.
+     * previous_attributes.inventory_transfer_id (Optional): string or null. Unique identifier for
+     * this inventory transfer, prefixed `invtr_`.
+     * previous_attributes.inventory_transfer_id.anyOf[1] (Value): string. Unique identifier for
+     * this inventory transfer, prefixed `invtr_`. Example: "invtr_01KEZF7C00HKPTX1QRZ8Y1M6BP".
+     * previous_attributes.inventory_transfer_id.anyOf[2] (Value): null. previous_attributes.lines
+     * (Optional): Array of {@link InventoryTransferLinePreviousAttributes} or null. Owned
+     * collection of transfer lines. Lines have no lifecycle outside this transfer; PATCH replaces
+     * the full collection. previous_attributes.lines.anyOf[1] (Value): Array of {@link
+     * InventoryTransferLinePreviousAttributes}. Owned collection of transfer lines. Lines have no
+     * lifecycle outside this transfer; PATCH replaces the full collection.
+     * previous_attributes.lines.anyOf[1][] (Value): {@link
+     * InventoryTransferLinePreviousAttributes}. previous_attributes.lines.anyOf[2] (Value): null.
+     * previous_attributes.note (Optional): string or null. Free-text note about the transfer.
+     * previous_attributes.note.anyOf[1] (Value): string. Free-text note about the transfer.
+     * previous_attributes.note.anyOf[2] (Value): null. previous_attributes.origin_location_id
+     * (Optional): string or null. ID of the Location the stock leaves.
+     * previous_attributes.origin_location_id.anyOf[1] (Value): string. ID of the Location the
+     * stock leaves. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     * previous_attributes.origin_location_id.anyOf[2] (Value): null.
+     * previous_attributes.received_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.received_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.received_at.anyOf[2]
+     * (Value): null. previous_attributes.status (Optional): string or null. Where the transfer
+     * stands, worked out from the quantities that have left the origin and have since been
+     * received, returned, or reported lost. Value enum: "draft", "in_transit",
+     * "partially_resolved", "closed". previous_attributes.status.anyOf[1] (Value): string. Where
+     * the transfer stands, worked out from the quantities that have left the origin and have since
+     * been received, returned, or reported lost. Value enum: "draft", "in_transit",
+     * "partially_resolved", "closed". previous_attributes.status.anyOf[2] (Value): null.
+     * previous_attributes.supported_actions (Optional): Array of string or null. Actions that can
+     * change this transfer now. `depart` and `cancel` need units that haven't left the origin.
+     * `receive`, `return_to_origin`, and `report_loss` need units in transit. Empty once the
+     * transfer is closed. [] enum: "depart", "receive", "return_to_origin", "report_loss",
+     * "cancel". previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Actions
+     * that can change this transfer now. `depart` and `cancel` need units that haven't left the
+     * origin. `receive`, `return_to_origin`, and `report_loss` need units in transit. Empty once
+     * the transfer is closed. [] enum: "depart", "receive", "return_to_origin", "report_loss",
+     * "cancel". previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum:
+     * "depart", "receive", "return_to_origin", "report_loss", "cancel".
+     * previous_attributes.supported_actions.anyOf[2] (Value): null. previous_attributes.updated_at
+     * (Optional): string or null. RFC3339 timestamp. previous_attributes.updated_at.anyOf[1]
+     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.version
+     * (Optional): integer or null. Current version of this resource's owned state. Send it as
+     * `expected_version` when changing the resource to reject a stale write.
+     * previous_attributes.version.anyOf[1] (Value): integer. Current version of this resource's
+     * owned state. Send it as `expected_version` when changing the resource to reject a stale
+     * write. Format: uint64. minimum: 1. previous_attributes.version.anyOf[2] (Value): null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields. closed_at
+         * (Optional): string. RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". closed_reason (Optional): string or null. How the transfer
+         * ended. `null` when the transfer isn't closed. Value enum: "received", "canceled",
+         * "received_with_cancellation", "returned", "lost", "mixed", null. created_at (Required):
+         * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * departed_at (Optional): string. RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". destination_location_id (Required): string. ID of the Location
+         * the stock goes to. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". external_reference_id
+         * (Optional): string. Caller-owned identifier for this resource in an external system.
+         * maxLength: 255. Example: "warehouse-1842". idempotency_key (Optional): string or null.
+         * The Idempotency-Key of the request that created this resource. `null` when that request
+         * sent no key, Flint created the resource, the reader isn't the caller that created it
+         * (another app install, a buyer, or the merchant reading an app's or buyer's record), or
+         * the caller that created an older record is unknown. Filter its list with
+         * `idempotency_key` to find it. Recorded payloads, including replayed responses and
+         * webhook events, can return `null`. To find a key that a replay returns as `null`, read
+         * the resource. inventory_transfer_id (Required): string. Unique identifier for this
+         * inventory transfer, prefixed `invtr_`. Example: "invtr_01KEZF7C00HKPTX1QRZ8Y1M6BP".
+         * lines (Required): Array of {@link InventoryTransferLine}. Owned collection of transfer
+         * lines. Lines have no lifecycle outside this transfer; PATCH replaces the full
+         * collection. lines[] (Value): {@link InventoryTransferLine}. One line of an inventory
+         * transfer, with its quantities. note (Optional): string. Free-text note about the
+         * transfer. origin_location_id (Required): string. ID of the Location the stock leaves.
+         * Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". received_at (Optional): string. RFC3339
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". status (Required):
+         * string. Where the transfer stands, worked out from the quantities that have left the
+         * origin and have since been received, returned, or reported lost. Value enum: "draft",
+         * "in_transit", "partially_resolved", "closed". supported_actions (Required): Array of
+         * string. Actions that can change this transfer now. `depart` and `cancel` need units that
+         * haven't left the origin. `receive`, `return_to_origin`, and `report_loss` need units in
+         * transit. Empty once the transfer is closed. [] enum: "depart", "receive",
+         * "return_to_origin", "report_loss", "cancel". supported_actions[] (Value): string. Value
+         * enum: "depart", "receive", "return_to_origin", "report_loss", "cancel". updated_at
+         * (Required): string. RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". version (Required): integer. Current version of this resource's
+         * owned state. Send it as `expected_version` when changing the resource to reject a stale
+         * write. Format: uint64. minimum: 1.
+         */
+        "object": {
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "closed_at"?: string;
+            /**
+             * How the transfer ended. `null` when the transfer isn't closed. Value enum:
+             * "received", "canceled", "received_with_cancellation", "returned", "lost", "mixed",
+             * null.
+             */
+            "closed_reason"?: "received"
+                | "canceled"
+                | "received_with_cancellation"
+                | "returned"
+                | "lost"
+                | "mixed"
+                | null
+                | (string & {})
+                | null;
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "created_at": string;
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "departed_at"?: string;
+            /** ID of the Location the stock goes to. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". */
+            "destination_location_id": string;
+            /**
+             * Caller-owned identifier for this resource in an external system. maxLength: 255.
+             * Example: "warehouse-1842".
+             */
+            "external_reference_id"?: string;
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource.
+             */
+            "idempotency_key"?: string | null;
+            /**
+             * Unique identifier for this inventory transfer, prefixed `invtr_`. Example:
+             * "invtr_01KEZF7C00HKPTX1QRZ8Y1M6BP".
+             */
+            "inventory_transfer_id": string;
+            /**
+             * Owned collection of transfer lines. Lines have no lifecycle outside this transfer;
+             * PATCH replaces the full collection. [] (Value): {@link InventoryTransferLine}. One
+             * line of an inventory transfer, with its quantities.
+             */
+            "lines": Array<InventoryTransferLine>;
+            /** Free-text note about the transfer. */
+            "note"?: string;
+            /** ID of the Location the stock leaves. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". */
+            "origin_location_id": string;
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "received_at"?: string;
+            /**
+             * Where the transfer stands, worked out from the quantities that have left the origin
+             * and have since been received, returned, or reported lost. Value enum: "draft",
+             * "in_transit", "partially_resolved", "closed".
+             */
+            "status": "draft" | "in_transit" | "partially_resolved" | "closed" | (string & {});
+            /**
+             * Actions that can change this transfer now. `depart` and `cancel` need units that
+             * haven't left the origin. `receive`, `return_to_origin`, and `report_loss` need units
+             * in transit. Empty once the transfer is closed. [] enum: "depart", "receive",
+             * "return_to_origin", "report_loss", "cancel". [] (Value): string. Value enum:
+             * "depart", "receive", "return_to_origin", "report_loss", "cancel".
+             */
+            "supported_actions": Array<"depart" | "receive" | "return_to_origin" | "report_loss" | "cancel" | (string & {})>;
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "updated_at": string;
+            /**
+             * Current version of this resource's owned state. Send it as `expected_version` when
+             * changing the resource to reject a stale write. Format: uint64. minimum: 1.
+             */
+            "version": number;
+        };
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. closed_at (Optional): string or null. RFC3339
+         * timestamp. closed_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". closed_at.anyOf[2] (Value): null. closed_reason
+         * (Optional): string or null. How the transfer ended. `null` when the transfer isn't
+         * closed. Value enum: "received", "canceled", "received_with_cancellation", "returned",
+         * "lost", "mixed", null. closed_reason.anyOf[1] (Value): string. How the transfer ended.
+         * `null` when the transfer isn't closed. Value enum: "received", "canceled",
+         * "received_with_cancellation", "returned", "lost", "mixed", null. closed_reason.anyOf[2]
+         * (Value): null. created_at (Optional): string or null. RFC3339 timestamp.
+         * created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. departed_at (Optional):
+         * string or null. RFC3339 timestamp. departed_at.anyOf[1] (Value): string. RFC3339
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". departed_at.anyOf[2]
+         * (Value): null. destination_location_id (Optional): string or null. ID of the Location
+         * the stock goes to. destination_location_id.anyOf[1] (Value): string. ID of the Location
+         * the stock goes to. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+         * destination_location_id.anyOf[2] (Value): null. external_reference_id (Optional): string
+         * or null. Caller-owned identifier for this resource in an external system.
+         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
+         * resource in an external system. maxLength: 255. Example: "warehouse-1842".
+         * external_reference_id.anyOf[2] (Value): null. idempotency_key (Optional): string or
+         * null. The Idempotency-Key of the request that created this resource. `null` when that
+         * request sent no key, Flint created the resource, the reader isn't the caller that
+         * created it (another app install, a buyer, or the merchant reading an app's or buyer's
+         * record), or the caller that created an older record is unknown. Filter its list with
+         * `idempotency_key` to find it. Recorded payloads, including replayed responses and
+         * webhook events, can return `null`. To find a key that a replay returns as `null`, read
+         * the resource. idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the
+         * request that created this resource. `null` when that request sent no key, Flint created
+         * the resource, the reader isn't the caller that created it (another app install, a buyer,
+         * or the merchant reading an app's or buyer's record), or the caller that created an older
+         * record is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. idempotency_key.anyOf[2] (Value): null.
+         * inventory_transfer_id (Optional): string or null. Unique identifier for this inventory
+         * transfer, prefixed `invtr_`. inventory_transfer_id.anyOf[1] (Value): string. Unique
+         * identifier for this inventory transfer, prefixed `invtr_`. Example:
+         * "invtr_01KEZF7C00HKPTX1QRZ8Y1M6BP". inventory_transfer_id.anyOf[2] (Value): null. lines
+         * (Optional): Array of {@link InventoryTransferLinePreviousAttributes} or null. Owned
+         * collection of transfer lines. Lines have no lifecycle outside this transfer; PATCH
+         * replaces the full collection. lines.anyOf[1] (Value): Array of {@link
+         * InventoryTransferLinePreviousAttributes}. Owned collection of transfer lines. Lines have
+         * no lifecycle outside this transfer; PATCH replaces the full collection. lines.anyOf[1][]
+         * (Value): {@link InventoryTransferLinePreviousAttributes}. lines.anyOf[2] (Value): null.
+         * note (Optional): string or null. Free-text note about the transfer. note.anyOf[1]
+         * (Value): string. Free-text note about the transfer. note.anyOf[2] (Value): null.
+         * origin_location_id (Optional): string or null. ID of the Location the stock leaves.
+         * origin_location_id.anyOf[1] (Value): string. ID of the Location the stock leaves.
+         * Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". origin_location_id.anyOf[2] (Value): null.
+         * received_at (Optional): string or null. RFC3339 timestamp. received_at.anyOf[1] (Value):
+         * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * received_at.anyOf[2] (Value): null. status (Optional): string or null. Where the
+         * transfer stands, worked out from the quantities that have left the origin and have since
+         * been received, returned, or reported lost. Value enum: "draft", "in_transit",
+         * "partially_resolved", "closed". status.anyOf[1] (Value): string. Where the transfer
+         * stands, worked out from the quantities that have left the origin and have since been
+         * received, returned, or reported lost. Value enum: "draft", "in_transit",
+         * "partially_resolved", "closed". status.anyOf[2] (Value): null. supported_actions
+         * (Optional): Array of string or null. Actions that can change this transfer now. `depart`
+         * and `cancel` need units that haven't left the origin. `receive`, `return_to_origin`, and
+         * `report_loss` need units in transit. Empty once the transfer is closed. [] enum:
+         * "depart", "receive", "return_to_origin", "report_loss", "cancel".
+         * supported_actions.anyOf[1] (Value): Array of string. Actions that can change this
+         * transfer now. `depart` and `cancel` need units that haven't left the origin. `receive`,
+         * `return_to_origin`, and `report_loss` need units in transit. Empty once the transfer is
+         * closed. [] enum: "depart", "receive", "return_to_origin", "report_loss", "cancel".
+         * supported_actions.anyOf[1][] (Value): string. Value enum: "depart", "receive",
+         * "return_to_origin", "report_loss", "cancel". supported_actions.anyOf[2] (Value): null.
+         * updated_at (Optional): string or null. RFC3339 timestamp. updated_at.anyOf[1] (Value):
+         * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * updated_at.anyOf[2] (Value): null. version (Optional): integer or null. Current version
+         * of this resource's owned state. Send it as `expected_version` when changing the resource
+         * to reject a stale write. version.anyOf[1] (Value): integer. Current version of this
+         * resource's owned state. Send it as `expected_version` when changing the resource to
+         * reject a stale write. Format: uint64. minimum: 1. version.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "closed_at"?: ((string) | (null));
+            /**
+             * How the transfer ended. `null` when the transfer isn't closed. Value enum:
+             * "received", "canceled", "received_with_cancellation", "returned", "lost", "mixed",
+             * null. anyOf[1] (Value): string. How the transfer ended. `null` when the transfer
+             * isn't closed. Value enum: "received", "canceled", "received_with_cancellation",
+             * "returned", "lost", "mixed", null. anyOf[2] (Value): null.
+             */
+            "closed_reason"?: (("received"
+                | "canceled"
+                | "received_with_cancellation"
+                | "returned"
+                | "lost"
+                | "mixed"
+                | null
+                | (string & {}))
+                | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "departed_at"?: ((string) | (null));
+            /**
+             * ID of the Location the stock goes to. anyOf[1] (Value): string. ID of the Location
+             * the stock goes to. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". anyOf[2] (Value):
+             * null.
+             */
+            "destination_location_id"?: ((string) | (null));
+            /**
+             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
+             * string. Caller-owned identifier for this resource in an external system. maxLength:
+             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
+             */
+            "external_reference_id"?: ((string) | (null));
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource. anyOf[1] (Value): string. The Idempotency-Key of the
+             * request that created this resource. `null` when that request sent no key, Flint
+             * created the resource, the reader isn't the caller that created it (another app
+             * install, a buyer, or the merchant reading an app's or buyer's record), or the caller
+             * that created an older record is unknown. Filter its list with `idempotency_key` to
+             * find it. Recorded payloads, including replayed responses and webhook events, can
+             * return `null`. To find a key that a replay returns as `null`, read the resource.
+             * anyOf[2] (Value): null.
+             */
+            "idempotency_key"?: ((string) | (null));
+            /**
+             * Unique identifier for this inventory transfer, prefixed `invtr_`. anyOf[1] (Value):
+             * string. Unique identifier for this inventory transfer, prefixed `invtr_`. Example:
+             * "invtr_01KEZF7C00HKPTX1QRZ8Y1M6BP". anyOf[2] (Value): null.
+             */
+            "inventory_transfer_id"?: ((string) | (null));
+            /**
+             * Owned collection of transfer lines. Lines have no lifecycle outside this transfer;
+             * PATCH replaces the full collection. anyOf[1] (Value): Array of {@link
+             * InventoryTransferLinePreviousAttributes}. Owned collection of transfer lines. Lines
+             * have no lifecycle outside this transfer; PATCH replaces the full collection.
+             * anyOf[1][] (Value): {@link InventoryTransferLinePreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "lines"?: ((Array<InventoryTransferLinePreviousAttributes>) | (null));
+            /**
+             * Free-text note about the transfer. anyOf[1] (Value): string. Free-text note about
+             * the transfer. anyOf[2] (Value): null.
+             */
+            "note"?: ((string) | (null));
+            /**
+             * ID of the Location the stock leaves. anyOf[1] (Value): string. ID of the Location
+             * the stock leaves. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". anyOf[2] (Value): null.
+             */
+            "origin_location_id"?: ((string) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "received_at"?: ((string) | (null));
+            /**
+             * Where the transfer stands, worked out from the quantities that have left the origin
+             * and have since been received, returned, or reported lost. Value enum: "draft",
+             * "in_transit", "partially_resolved", "closed". anyOf[1] (Value): string. Where the
+             * transfer stands, worked out from the quantities that have left the origin and have
+             * since been received, returned, or reported lost. Value enum: "draft", "in_transit",
+             * "partially_resolved", "closed". anyOf[2] (Value): null.
+             */
+            "status"?: (("draft" | "in_transit" | "partially_resolved" | "closed" | (string & {})) | (null));
+            /**
+             * Actions that can change this transfer now. `depart` and `cancel` need units that
+             * haven't left the origin. `receive`, `return_to_origin`, and `report_loss` need units
+             * in transit. Empty once the transfer is closed. [] enum: "depart", "receive",
+             * "return_to_origin", "report_loss", "cancel". anyOf[1] (Value): Array of string.
+             * Actions that can change this transfer now. `depart` and `cancel` need units that
+             * haven't left the origin. `receive`, `return_to_origin`, and `report_loss` need units
+             * in transit. Empty once the transfer is closed. [] enum: "depart", "receive",
+             * "return_to_origin", "report_loss", "cancel". anyOf[1][] (Value): string. Value enum:
+             * "depart", "receive", "return_to_origin", "report_loss", "cancel". anyOf[2] (Value):
+             * null.
+             */
+            "supported_actions"?: ((Array<"depart" | "receive" | "return_to_origin" | "report_loss" | "cancel" | (string & {})>)
+                | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * Current version of this resource's owned state. Send it as `expected_version` when
+             * changing the resource to reject a stale write. anyOf[1] (Value): integer. Current
+             * version of this resource's owned state. Send it as `expected_version` when changing
+             * the resource to reject a stale write. Format: uint64. minimum: 1. anyOf[2] (Value):
+             * null.
+             */
+            "version"?: ((number) | (null));
+        });
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "inventory_transfer.returned". */
+    "event_type"?: "inventory_transfer.returned";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});
+/**
+ * The `inventory_transfer.returned` webhook payload for the `merchant` event source. Fields shared
+ * by merchant webhook payloads.
+ */
+export type InventoryTransferReturnedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.closed_at (Optional): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.closed_reason (Optional): string or null.
+     * How the transfer ended. `null` when the transfer isn't closed. Value enum: "received",
+     * "canceled", "received_with_cancellation", "returned", "lost", "mixed", null.
+     * object.created_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". object.departed_at (Optional): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.destination_location_id (Required):
+     * string. ID of the Location the stock goes to. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     * object.external_reference_id (Optional): string. Caller-owned identifier for this resource
+     * in an external system. maxLength: 255. Example: "warehouse-1842". object.idempotency_key
+     * (Optional): string or null. The Idempotency-Key of the request that created this resource.
+     * `null` when that request sent no key, Flint created the resource, the reader isn't the
+     * caller that created it (another app install, a buyer, or the merchant reading an app's or
+     * buyer's record), or the caller that created an older record is unknown. Filter its list with
+     * `idempotency_key` to find it. Recorded payloads, including replayed responses and webhook
+     * events, can return `null`. To find a key that a replay returns as `null`, read the resource.
+     * object.inventory_transfer_id (Required): string. Unique identifier for this inventory
+     * transfer, prefixed `invtr_`. Example: "invtr_01KEZF7C00HKPTX1QRZ8Y1M6BP". object.lines
+     * (Required): Array of {@link InventoryTransferLine}. Owned collection of transfer lines.
+     * Lines have no lifecycle outside this transfer; PATCH replaces the full collection.
+     * object.lines[] (Value): {@link InventoryTransferLine}. One line of an inventory transfer,
+     * with its quantities. object.note (Optional): string. Free-text note about the transfer.
+     * object.origin_location_id (Required): string. ID of the Location the stock leaves. Example:
+     * "loc_01KEZF7C00CMHRRYA3MV996JB2". object.received_at (Optional): string. RFC3339 timestamp.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". object.status (Required): string. Where
+     * the transfer stands, worked out from the quantities that have left the origin and have since
+     * been received, returned, or reported lost. Value enum: "draft", "in_transit",
+     * "partially_resolved", "closed". object.supported_actions (Required): Array of string.
+     * Actions that can change this transfer now. `depart` and `cancel` need units that haven't
+     * left the origin. `receive`, `return_to_origin`, and `report_loss` need units in transit.
+     * Empty once the transfer is closed. [] enum: "depart", "receive", "return_to_origin",
+     * "report_loss", "cancel". object.supported_actions[] (Value): string. Value enum: "depart",
+     * "receive", "return_to_origin", "report_loss", "cancel". object.updated_at (Required):
+     * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * object.version (Required): integer. Current version of this resource's owned state. Send it
+     * as `expected_version` when changing the resource to reject a stale write. Format: uint64.
+     * minimum: 1. previous_attributes (Optional): object. Previous values of changed top-level
+     * fields in data.object, at this delivery's API version. Nested changes include the whole
+     * previous top-level value. A value is null when the field was absent before the change.
+     * Omitted when Flint did not record the previous state, including synthetic test events.
+     * previous_attributes.closed_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.closed_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.closed_at.anyOf[2] (Value):
+     * null. previous_attributes.closed_reason (Optional): string or null. How the transfer ended.
+     * `null` when the transfer isn't closed. Value enum: "received", "canceled",
+     * "received_with_cancellation", "returned", "lost", "mixed", null.
+     * previous_attributes.closed_reason.anyOf[1] (Value): string. How the transfer ended. `null`
+     * when the transfer isn't closed. Value enum: "received", "canceled",
+     * "received_with_cancellation", "returned", "lost", "mixed", null.
+     * previous_attributes.closed_reason.anyOf[2] (Value): null. previous_attributes.created_at
+     * (Optional): string or null. RFC3339 timestamp. previous_attributes.created_at.anyOf[1]
+     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.created_at.anyOf[2] (Value): null. previous_attributes.departed_at
+     * (Optional): string or null. RFC3339 timestamp. previous_attributes.departed_at.anyOf[1]
+     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.departed_at.anyOf[2] (Value): null.
+     * previous_attributes.destination_location_id (Optional): string or null. ID of the Location
+     * the stock goes to. previous_attributes.destination_location_id.anyOf[1] (Value): string. ID
+     * of the Location the stock goes to. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     * previous_attributes.destination_location_id.anyOf[2] (Value): null.
+     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
+     * identifier for this resource in an external system.
+     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
+     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
+     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
+     * previous_attributes.idempotency_key (Optional): string or null. The Idempotency-Key of the
+     * request that created this resource. `null` when that request sent no key, Flint created the
+     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
+     * merchant reading an app's or buyer's record), or the caller that created an older record is
+     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
+     * replayed responses and webhook events, can return `null`. To find a key that a replay
+     * returns as `null`, read the resource. previous_attributes.idempotency_key.anyOf[1] (Value):
+     * string. The Idempotency-Key of the request that created this resource. `null` when that
+     * request sent no key, Flint created the resource, the reader isn't the caller that created it
+     * (another app install, a buyer, or the merchant reading an app's or buyer's record), or the
+     * caller that created an older record is unknown. Filter its list with `idempotency_key` to
+     * find it. Recorded payloads, including replayed responses and webhook events, can return
+     * `null`. To find a key that a replay returns as `null`, read the resource.
+     * previous_attributes.idempotency_key.anyOf[2] (Value): null.
+     * previous_attributes.inventory_transfer_id (Optional): string or null. Unique identifier for
+     * this inventory transfer, prefixed `invtr_`.
+     * previous_attributes.inventory_transfer_id.anyOf[1] (Value): string. Unique identifier for
+     * this inventory transfer, prefixed `invtr_`. Example: "invtr_01KEZF7C00HKPTX1QRZ8Y1M6BP".
+     * previous_attributes.inventory_transfer_id.anyOf[2] (Value): null. previous_attributes.lines
+     * (Optional): Array of {@link InventoryTransferLinePreviousAttributes} or null. Owned
+     * collection of transfer lines. Lines have no lifecycle outside this transfer; PATCH replaces
+     * the full collection. previous_attributes.lines.anyOf[1] (Value): Array of {@link
+     * InventoryTransferLinePreviousAttributes}. Owned collection of transfer lines. Lines have no
+     * lifecycle outside this transfer; PATCH replaces the full collection.
+     * previous_attributes.lines.anyOf[1][] (Value): {@link
+     * InventoryTransferLinePreviousAttributes}. previous_attributes.lines.anyOf[2] (Value): null.
+     * previous_attributes.note (Optional): string or null. Free-text note about the transfer.
+     * previous_attributes.note.anyOf[1] (Value): string. Free-text note about the transfer.
+     * previous_attributes.note.anyOf[2] (Value): null. previous_attributes.origin_location_id
+     * (Optional): string or null. ID of the Location the stock leaves.
+     * previous_attributes.origin_location_id.anyOf[1] (Value): string. ID of the Location the
+     * stock leaves. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     * previous_attributes.origin_location_id.anyOf[2] (Value): null.
+     * previous_attributes.received_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.received_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.received_at.anyOf[2]
+     * (Value): null. previous_attributes.status (Optional): string or null. Where the transfer
+     * stands, worked out from the quantities that have left the origin and have since been
+     * received, returned, or reported lost. Value enum: "draft", "in_transit",
+     * "partially_resolved", "closed". previous_attributes.status.anyOf[1] (Value): string. Where
+     * the transfer stands, worked out from the quantities that have left the origin and have since
+     * been received, returned, or reported lost. Value enum: "draft", "in_transit",
+     * "partially_resolved", "closed". previous_attributes.status.anyOf[2] (Value): null.
+     * previous_attributes.supported_actions (Optional): Array of string or null. Actions that can
+     * change this transfer now. `depart` and `cancel` need units that haven't left the origin.
+     * `receive`, `return_to_origin`, and `report_loss` need units in transit. Empty once the
+     * transfer is closed. [] enum: "depart", "receive", "return_to_origin", "report_loss",
+     * "cancel". previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Actions
+     * that can change this transfer now. `depart` and `cancel` need units that haven't left the
+     * origin. `receive`, `return_to_origin`, and `report_loss` need units in transit. Empty once
+     * the transfer is closed. [] enum: "depart", "receive", "return_to_origin", "report_loss",
+     * "cancel". previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum:
+     * "depart", "receive", "return_to_origin", "report_loss", "cancel".
+     * previous_attributes.supported_actions.anyOf[2] (Value): null. previous_attributes.updated_at
+     * (Optional): string or null. RFC3339 timestamp. previous_attributes.updated_at.anyOf[1]
+     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.version
+     * (Optional): integer or null. Current version of this resource's owned state. Send it as
+     * `expected_version` when changing the resource to reject a stale write.
+     * previous_attributes.version.anyOf[1] (Value): integer. Current version of this resource's
+     * owned state. Send it as `expected_version` when changing the resource to reject a stale
+     * write. Format: uint64. minimum: 1. previous_attributes.version.anyOf[2] (Value): null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields. closed_at
+         * (Optional): string. RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". closed_reason (Optional): string or null. How the transfer
+         * ended. `null` when the transfer isn't closed. Value enum: "received", "canceled",
+         * "received_with_cancellation", "returned", "lost", "mixed", null. created_at (Required):
+         * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * departed_at (Optional): string. RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". destination_location_id (Required): string. ID of the Location
+         * the stock goes to. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". external_reference_id
+         * (Optional): string. Caller-owned identifier for this resource in an external system.
+         * maxLength: 255. Example: "warehouse-1842". idempotency_key (Optional): string or null.
+         * The Idempotency-Key of the request that created this resource. `null` when that request
+         * sent no key, Flint created the resource, the reader isn't the caller that created it
+         * (another app install, a buyer, or the merchant reading an app's or buyer's record), or
+         * the caller that created an older record is unknown. Filter its list with
+         * `idempotency_key` to find it. Recorded payloads, including replayed responses and
+         * webhook events, can return `null`. To find a key that a replay returns as `null`, read
+         * the resource. inventory_transfer_id (Required): string. Unique identifier for this
+         * inventory transfer, prefixed `invtr_`. Example: "invtr_01KEZF7C00HKPTX1QRZ8Y1M6BP".
+         * lines (Required): Array of {@link InventoryTransferLine}. Owned collection of transfer
+         * lines. Lines have no lifecycle outside this transfer; PATCH replaces the full
+         * collection. lines[] (Value): {@link InventoryTransferLine}. One line of an inventory
+         * transfer, with its quantities. note (Optional): string. Free-text note about the
+         * transfer. origin_location_id (Required): string. ID of the Location the stock leaves.
+         * Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". received_at (Optional): string. RFC3339
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". status (Required):
+         * string. Where the transfer stands, worked out from the quantities that have left the
+         * origin and have since been received, returned, or reported lost. Value enum: "draft",
+         * "in_transit", "partially_resolved", "closed". supported_actions (Required): Array of
+         * string. Actions that can change this transfer now. `depart` and `cancel` need units that
+         * haven't left the origin. `receive`, `return_to_origin`, and `report_loss` need units in
+         * transit. Empty once the transfer is closed. [] enum: "depart", "receive",
+         * "return_to_origin", "report_loss", "cancel". supported_actions[] (Value): string. Value
+         * enum: "depart", "receive", "return_to_origin", "report_loss", "cancel". updated_at
+         * (Required): string. RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". version (Required): integer. Current version of this resource's
+         * owned state. Send it as `expected_version` when changing the resource to reject a stale
+         * write. Format: uint64. minimum: 1.
+         */
+        "object": {
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "closed_at"?: string;
+            /**
+             * How the transfer ended. `null` when the transfer isn't closed. Value enum:
+             * "received", "canceled", "received_with_cancellation", "returned", "lost", "mixed",
+             * null.
+             */
+            "closed_reason"?: "received"
+                | "canceled"
+                | "received_with_cancellation"
+                | "returned"
+                | "lost"
+                | "mixed"
+                | null
+                | (string & {})
+                | null;
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "created_at": string;
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "departed_at"?: string;
+            /** ID of the Location the stock goes to. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". */
+            "destination_location_id": string;
+            /**
+             * Caller-owned identifier for this resource in an external system. maxLength: 255.
+             * Example: "warehouse-1842".
+             */
+            "external_reference_id"?: string;
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource.
+             */
+            "idempotency_key"?: string | null;
+            /**
+             * Unique identifier for this inventory transfer, prefixed `invtr_`. Example:
+             * "invtr_01KEZF7C00HKPTX1QRZ8Y1M6BP".
+             */
+            "inventory_transfer_id": string;
+            /**
+             * Owned collection of transfer lines. Lines have no lifecycle outside this transfer;
+             * PATCH replaces the full collection. [] (Value): {@link InventoryTransferLine}. One
+             * line of an inventory transfer, with its quantities.
+             */
+            "lines": Array<InventoryTransferLine>;
+            /** Free-text note about the transfer. */
+            "note"?: string;
+            /** ID of the Location the stock leaves. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". */
+            "origin_location_id": string;
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "received_at"?: string;
+            /**
+             * Where the transfer stands, worked out from the quantities that have left the origin
+             * and have since been received, returned, or reported lost. Value enum: "draft",
+             * "in_transit", "partially_resolved", "closed".
+             */
+            "status": "draft" | "in_transit" | "partially_resolved" | "closed" | (string & {});
+            /**
+             * Actions that can change this transfer now. `depart` and `cancel` need units that
+             * haven't left the origin. `receive`, `return_to_origin`, and `report_loss` need units
+             * in transit. Empty once the transfer is closed. [] enum: "depart", "receive",
+             * "return_to_origin", "report_loss", "cancel". [] (Value): string. Value enum:
+             * "depart", "receive", "return_to_origin", "report_loss", "cancel".
+             */
+            "supported_actions": Array<"depart" | "receive" | "return_to_origin" | "report_loss" | "cancel" | (string & {})>;
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "updated_at": string;
+            /**
+             * Current version of this resource's owned state. Send it as `expected_version` when
+             * changing the resource to reject a stale write. Format: uint64. minimum: 1.
+             */
+            "version": number;
+        };
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. closed_at (Optional): string or null. RFC3339
+         * timestamp. closed_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". closed_at.anyOf[2] (Value): null. closed_reason
+         * (Optional): string or null. How the transfer ended. `null` when the transfer isn't
+         * closed. Value enum: "received", "canceled", "received_with_cancellation", "returned",
+         * "lost", "mixed", null. closed_reason.anyOf[1] (Value): string. How the transfer ended.
+         * `null` when the transfer isn't closed. Value enum: "received", "canceled",
+         * "received_with_cancellation", "returned", "lost", "mixed", null. closed_reason.anyOf[2]
+         * (Value): null. created_at (Optional): string or null. RFC3339 timestamp.
+         * created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. departed_at (Optional):
+         * string or null. RFC3339 timestamp. departed_at.anyOf[1] (Value): string. RFC3339
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". departed_at.anyOf[2]
+         * (Value): null. destination_location_id (Optional): string or null. ID of the Location
+         * the stock goes to. destination_location_id.anyOf[1] (Value): string. ID of the Location
+         * the stock goes to. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+         * destination_location_id.anyOf[2] (Value): null. external_reference_id (Optional): string
+         * or null. Caller-owned identifier for this resource in an external system.
+         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
+         * resource in an external system. maxLength: 255. Example: "warehouse-1842".
+         * external_reference_id.anyOf[2] (Value): null. idempotency_key (Optional): string or
+         * null. The Idempotency-Key of the request that created this resource. `null` when that
+         * request sent no key, Flint created the resource, the reader isn't the caller that
+         * created it (another app install, a buyer, or the merchant reading an app's or buyer's
+         * record), or the caller that created an older record is unknown. Filter its list with
+         * `idempotency_key` to find it. Recorded payloads, including replayed responses and
+         * webhook events, can return `null`. To find a key that a replay returns as `null`, read
+         * the resource. idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the
+         * request that created this resource. `null` when that request sent no key, Flint created
+         * the resource, the reader isn't the caller that created it (another app install, a buyer,
+         * or the merchant reading an app's or buyer's record), or the caller that created an older
+         * record is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. idempotency_key.anyOf[2] (Value): null.
+         * inventory_transfer_id (Optional): string or null. Unique identifier for this inventory
+         * transfer, prefixed `invtr_`. inventory_transfer_id.anyOf[1] (Value): string. Unique
+         * identifier for this inventory transfer, prefixed `invtr_`. Example:
+         * "invtr_01KEZF7C00HKPTX1QRZ8Y1M6BP". inventory_transfer_id.anyOf[2] (Value): null. lines
+         * (Optional): Array of {@link InventoryTransferLinePreviousAttributes} or null. Owned
+         * collection of transfer lines. Lines have no lifecycle outside this transfer; PATCH
+         * replaces the full collection. lines.anyOf[1] (Value): Array of {@link
+         * InventoryTransferLinePreviousAttributes}. Owned collection of transfer lines. Lines have
+         * no lifecycle outside this transfer; PATCH replaces the full collection. lines.anyOf[1][]
+         * (Value): {@link InventoryTransferLinePreviousAttributes}. lines.anyOf[2] (Value): null.
+         * note (Optional): string or null. Free-text note about the transfer. note.anyOf[1]
+         * (Value): string. Free-text note about the transfer. note.anyOf[2] (Value): null.
+         * origin_location_id (Optional): string or null. ID of the Location the stock leaves.
+         * origin_location_id.anyOf[1] (Value): string. ID of the Location the stock leaves.
+         * Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". origin_location_id.anyOf[2] (Value): null.
+         * received_at (Optional): string or null. RFC3339 timestamp. received_at.anyOf[1] (Value):
+         * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * received_at.anyOf[2] (Value): null. status (Optional): string or null. Where the
+         * transfer stands, worked out from the quantities that have left the origin and have since
+         * been received, returned, or reported lost. Value enum: "draft", "in_transit",
+         * "partially_resolved", "closed". status.anyOf[1] (Value): string. Where the transfer
+         * stands, worked out from the quantities that have left the origin and have since been
+         * received, returned, or reported lost. Value enum: "draft", "in_transit",
+         * "partially_resolved", "closed". status.anyOf[2] (Value): null. supported_actions
+         * (Optional): Array of string or null. Actions that can change this transfer now. `depart`
+         * and `cancel` need units that haven't left the origin. `receive`, `return_to_origin`, and
+         * `report_loss` need units in transit. Empty once the transfer is closed. [] enum:
+         * "depart", "receive", "return_to_origin", "report_loss", "cancel".
+         * supported_actions.anyOf[1] (Value): Array of string. Actions that can change this
+         * transfer now. `depart` and `cancel` need units that haven't left the origin. `receive`,
+         * `return_to_origin`, and `report_loss` need units in transit. Empty once the transfer is
+         * closed. [] enum: "depart", "receive", "return_to_origin", "report_loss", "cancel".
+         * supported_actions.anyOf[1][] (Value): string. Value enum: "depart", "receive",
+         * "return_to_origin", "report_loss", "cancel". supported_actions.anyOf[2] (Value): null.
+         * updated_at (Optional): string or null. RFC3339 timestamp. updated_at.anyOf[1] (Value):
+         * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * updated_at.anyOf[2] (Value): null. version (Optional): integer or null. Current version
+         * of this resource's owned state. Send it as `expected_version` when changing the resource
+         * to reject a stale write. version.anyOf[1] (Value): integer. Current version of this
+         * resource's owned state. Send it as `expected_version` when changing the resource to
+         * reject a stale write. Format: uint64. minimum: 1. version.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "closed_at"?: ((string) | (null));
+            /**
+             * How the transfer ended. `null` when the transfer isn't closed. Value enum:
+             * "received", "canceled", "received_with_cancellation", "returned", "lost", "mixed",
+             * null. anyOf[1] (Value): string. How the transfer ended. `null` when the transfer
+             * isn't closed. Value enum: "received", "canceled", "received_with_cancellation",
+             * "returned", "lost", "mixed", null. anyOf[2] (Value): null.
+             */
+            "closed_reason"?: (("received"
+                | "canceled"
+                | "received_with_cancellation"
+                | "returned"
+                | "lost"
+                | "mixed"
+                | null
+                | (string & {}))
+                | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "departed_at"?: ((string) | (null));
+            /**
+             * ID of the Location the stock goes to. anyOf[1] (Value): string. ID of the Location
+             * the stock goes to. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". anyOf[2] (Value):
+             * null.
+             */
+            "destination_location_id"?: ((string) | (null));
+            /**
+             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
+             * string. Caller-owned identifier for this resource in an external system. maxLength:
+             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
+             */
+            "external_reference_id"?: ((string) | (null));
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource. anyOf[1] (Value): string. The Idempotency-Key of the
+             * request that created this resource. `null` when that request sent no key, Flint
+             * created the resource, the reader isn't the caller that created it (another app
+             * install, a buyer, or the merchant reading an app's or buyer's record), or the caller
+             * that created an older record is unknown. Filter its list with `idempotency_key` to
+             * find it. Recorded payloads, including replayed responses and webhook events, can
+             * return `null`. To find a key that a replay returns as `null`, read the resource.
+             * anyOf[2] (Value): null.
+             */
+            "idempotency_key"?: ((string) | (null));
+            /**
+             * Unique identifier for this inventory transfer, prefixed `invtr_`. anyOf[1] (Value):
+             * string. Unique identifier for this inventory transfer, prefixed `invtr_`. Example:
+             * "invtr_01KEZF7C00HKPTX1QRZ8Y1M6BP". anyOf[2] (Value): null.
+             */
+            "inventory_transfer_id"?: ((string) | (null));
+            /**
+             * Owned collection of transfer lines. Lines have no lifecycle outside this transfer;
+             * PATCH replaces the full collection. anyOf[1] (Value): Array of {@link
+             * InventoryTransferLinePreviousAttributes}. Owned collection of transfer lines. Lines
+             * have no lifecycle outside this transfer; PATCH replaces the full collection.
+             * anyOf[1][] (Value): {@link InventoryTransferLinePreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "lines"?: ((Array<InventoryTransferLinePreviousAttributes>) | (null));
+            /**
+             * Free-text note about the transfer. anyOf[1] (Value): string. Free-text note about
+             * the transfer. anyOf[2] (Value): null.
+             */
+            "note"?: ((string) | (null));
+            /**
+             * ID of the Location the stock leaves. anyOf[1] (Value): string. ID of the Location
+             * the stock leaves. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". anyOf[2] (Value): null.
+             */
+            "origin_location_id"?: ((string) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "received_at"?: ((string) | (null));
+            /**
+             * Where the transfer stands, worked out from the quantities that have left the origin
+             * and have since been received, returned, or reported lost. Value enum: "draft",
+             * "in_transit", "partially_resolved", "closed". anyOf[1] (Value): string. Where the
+             * transfer stands, worked out from the quantities that have left the origin and have
+             * since been received, returned, or reported lost. Value enum: "draft", "in_transit",
+             * "partially_resolved", "closed". anyOf[2] (Value): null.
+             */
+            "status"?: (("draft" | "in_transit" | "partially_resolved" | "closed" | (string & {})) | (null));
+            /**
+             * Actions that can change this transfer now. `depart` and `cancel` need units that
+             * haven't left the origin. `receive`, `return_to_origin`, and `report_loss` need units
+             * in transit. Empty once the transfer is closed. [] enum: "depart", "receive",
+             * "return_to_origin", "report_loss", "cancel". anyOf[1] (Value): Array of string.
+             * Actions that can change this transfer now. `depart` and `cancel` need units that
+             * haven't left the origin. `receive`, `return_to_origin`, and `report_loss` need units
+             * in transit. Empty once the transfer is closed. [] enum: "depart", "receive",
+             * "return_to_origin", "report_loss", "cancel". anyOf[1][] (Value): string. Value enum:
+             * "depart", "receive", "return_to_origin", "report_loss", "cancel". anyOf[2] (Value):
+             * null.
+             */
+            "supported_actions"?: ((Array<"depart" | "receive" | "return_to_origin" | "report_loss" | "cancel" | (string & {})>)
+                | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * Current version of this resource's owned state. Send it as `expected_version` when
+             * changing the resource to reject a stale write. anyOf[1] (Value): integer. Current
+             * version of this resource's owned state. Send it as `expected_version` when changing
+             * the resource to reject a stale write. Format: uint64. minimum: 1. anyOf[2] (Value):
+             * null.
+             */
+            "version"?: ((number) | (null));
+        });
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "inventory_transfer.returned". */
+    "event_type"?: "inventory_transfer.returned";
+});
+export type InventoryTransferUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "closed_at"?: string;
+            "closed_reason"?: "received"
+                | "canceled"
+                | "received_with_cancellation"
+                | "returned"
+                | "lost"
+                | "mixed"
+                | null
+                | (string & {})
+                | null;
+            "created_at": string;
+            "departed_at"?: string;
+            "destination_location_id": string;
+            "external_reference_id"?: string;
+            "idempotency_key"?: string | null;
+            "inventory_transfer_id": string;
+            "lines": Array<InventoryTransferLine>;
+            "note"?: string;
+            "origin_location_id": string;
+            "received_at"?: string;
+            "status": "draft" | "in_transit" | "partially_resolved" | "closed" | (string & {});
+            "supported_actions": Array<"depart" | "receive" | "return_to_origin" | "report_loss" | "cancel" | (string & {})>;
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "closed_at"?: ((string) | (null));
+            "closed_reason"?: (("received"
+                | "canceled"
+                | "received_with_cancellation"
+                | "returned"
+                | "lost"
+                | "mixed"
+                | null
+                | (string & {}))
+                | (null));
+            "created_at"?: ((string) | (null));
+            "departed_at"?: ((string) | (null));
+            "destination_location_id"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "idempotency_key"?: ((string) | (null));
+            "inventory_transfer_id"?: ((string) | (null));
+            "lines"?: ((Array<InventoryTransferLinePreviousAttributes>) | (null));
+            "note"?: ((string) | (null));
+            "origin_location_id"?: ((string) | (null));
+            "received_at"?: ((string) | (null));
+            "status"?: (("draft" | "in_transit" | "partially_resolved" | "closed" | (string & {})) | (null));
+            "supported_actions"?: ((Array<"depart" | "receive" | "return_to_origin" | "report_loss" | "cancel" | (string & {})>)
+                | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "inventory_transfer.updated";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "closed_at"?: string;
+            "closed_reason"?: "received"
+                | "canceled"
+                | "received_with_cancellation"
+                | "returned"
+                | "lost"
+                | "mixed"
+                | null
+                | (string & {})
+                | null;
+            "created_at": string;
+            "departed_at"?: string;
+            "destination_location_id": string;
+            "external_reference_id"?: string;
+            "idempotency_key"?: string | null;
+            "inventory_transfer_id": string;
+            "lines": Array<InventoryTransferLine>;
+            "note"?: string;
+            "origin_location_id": string;
+            "received_at"?: string;
+            "status": "draft" | "in_transit" | "partially_resolved" | "closed" | (string & {});
+            "supported_actions": Array<"depart" | "receive" | "return_to_origin" | "report_loss" | "cancel" | (string & {})>;
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "closed_at"?: ((string) | (null));
+            "closed_reason"?: (("received"
+                | "canceled"
+                | "received_with_cancellation"
+                | "returned"
+                | "lost"
+                | "mixed"
+                | null
+                | (string & {}))
+                | (null));
+            "created_at"?: ((string) | (null));
+            "departed_at"?: ((string) | (null));
+            "destination_location_id"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "idempotency_key"?: ((string) | (null));
+            "inventory_transfer_id"?: ((string) | (null));
+            "lines"?: ((Array<InventoryTransferLinePreviousAttributes>) | (null));
+            "note"?: ((string) | (null));
+            "origin_location_id"?: ((string) | (null));
+            "received_at"?: ((string) | (null));
+            "status"?: (("draft" | "in_transit" | "partially_resolved" | "closed" | (string & {})) | (null));
+            "supported_actions"?: ((Array<"depart" | "receive" | "return_to_origin" | "report_loss" | "cancel" | (string & {})>)
+                | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "inventory_transfer.updated";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "inventory_transfer.updated";
+});
+/**
+ * The `inventory_transfer.updated` webhook payload for the `installed_merchants` event source.
+ * Fields shared by partner webhook payloads.
+ */
+export type InventoryTransferUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.closed_at (Optional): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.closed_reason (Optional): string or null.
+     * How the transfer ended. `null` when the transfer isn't closed. Value enum: "received",
+     * "canceled", "received_with_cancellation", "returned", "lost", "mixed", null.
+     * object.created_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". object.departed_at (Optional): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.destination_location_id (Required):
+     * string. ID of the Location the stock goes to. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     * object.external_reference_id (Optional): string. Caller-owned identifier for this resource
+     * in an external system. maxLength: 255. Example: "warehouse-1842". object.idempotency_key
+     * (Optional): string or null. The Idempotency-Key of the request that created this resource.
+     * `null` when that request sent no key, Flint created the resource, the reader isn't the
+     * caller that created it (another app install, a buyer, or the merchant reading an app's or
+     * buyer's record), or the caller that created an older record is unknown. Filter its list with
+     * `idempotency_key` to find it. Recorded payloads, including replayed responses and webhook
+     * events, can return `null`. To find a key that a replay returns as `null`, read the resource.
+     * object.inventory_transfer_id (Required): string. Unique identifier for this inventory
+     * transfer, prefixed `invtr_`. Example: "invtr_01KEZF7C00HKPTX1QRZ8Y1M6BP". object.lines
+     * (Required): Array of {@link InventoryTransferLine}. Owned collection of transfer lines.
+     * Lines have no lifecycle outside this transfer; PATCH replaces the full collection.
+     * object.lines[] (Value): {@link InventoryTransferLine}. One line of an inventory transfer,
+     * with its quantities. object.note (Optional): string. Free-text note about the transfer.
+     * object.origin_location_id (Required): string. ID of the Location the stock leaves. Example:
+     * "loc_01KEZF7C00CMHRRYA3MV996JB2". object.received_at (Optional): string. RFC3339 timestamp.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". object.status (Required): string. Where
+     * the transfer stands, worked out from the quantities that have left the origin and have since
+     * been received, returned, or reported lost. Value enum: "draft", "in_transit",
+     * "partially_resolved", "closed". object.supported_actions (Required): Array of string.
+     * Actions that can change this transfer now. `depart` and `cancel` need units that haven't
+     * left the origin. `receive`, `return_to_origin`, and `report_loss` need units in transit.
+     * Empty once the transfer is closed. [] enum: "depart", "receive", "return_to_origin",
+     * "report_loss", "cancel". object.supported_actions[] (Value): string. Value enum: "depart",
+     * "receive", "return_to_origin", "report_loss", "cancel". object.updated_at (Required):
+     * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * object.version (Required): integer. Current version of this resource's owned state. Send it
+     * as `expected_version` when changing the resource to reject a stale write. Format: uint64.
+     * minimum: 1. previous_attributes (Optional): object. Previous values of changed top-level
+     * fields in data.object, at this delivery's API version. Nested changes include the whole
+     * previous top-level value. A value is null when the field was absent before the change.
+     * Omitted when Flint did not record the previous state, including synthetic test events.
+     * previous_attributes.closed_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.closed_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.closed_at.anyOf[2] (Value):
+     * null. previous_attributes.closed_reason (Optional): string or null. How the transfer ended.
+     * `null` when the transfer isn't closed. Value enum: "received", "canceled",
+     * "received_with_cancellation", "returned", "lost", "mixed", null.
+     * previous_attributes.closed_reason.anyOf[1] (Value): string. How the transfer ended. `null`
+     * when the transfer isn't closed. Value enum: "received", "canceled",
+     * "received_with_cancellation", "returned", "lost", "mixed", null.
+     * previous_attributes.closed_reason.anyOf[2] (Value): null. previous_attributes.created_at
+     * (Optional): string or null. RFC3339 timestamp. previous_attributes.created_at.anyOf[1]
+     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.created_at.anyOf[2] (Value): null. previous_attributes.departed_at
+     * (Optional): string or null. RFC3339 timestamp. previous_attributes.departed_at.anyOf[1]
+     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.departed_at.anyOf[2] (Value): null.
+     * previous_attributes.destination_location_id (Optional): string or null. ID of the Location
+     * the stock goes to. previous_attributes.destination_location_id.anyOf[1] (Value): string. ID
+     * of the Location the stock goes to. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     * previous_attributes.destination_location_id.anyOf[2] (Value): null.
+     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
+     * identifier for this resource in an external system.
+     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
+     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
+     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
+     * previous_attributes.idempotency_key (Optional): string or null. The Idempotency-Key of the
+     * request that created this resource. `null` when that request sent no key, Flint created the
+     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
+     * merchant reading an app's or buyer's record), or the caller that created an older record is
+     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
+     * replayed responses and webhook events, can return `null`. To find a key that a replay
+     * returns as `null`, read the resource. previous_attributes.idempotency_key.anyOf[1] (Value):
+     * string. The Idempotency-Key of the request that created this resource. `null` when that
+     * request sent no key, Flint created the resource, the reader isn't the caller that created it
+     * (another app install, a buyer, or the merchant reading an app's or buyer's record), or the
+     * caller that created an older record is unknown. Filter its list with `idempotency_key` to
+     * find it. Recorded payloads, including replayed responses and webhook events, can return
+     * `null`. To find a key that a replay returns as `null`, read the resource.
+     * previous_attributes.idempotency_key.anyOf[2] (Value): null.
+     * previous_attributes.inventory_transfer_id (Optional): string or null. Unique identifier for
+     * this inventory transfer, prefixed `invtr_`.
+     * previous_attributes.inventory_transfer_id.anyOf[1] (Value): string. Unique identifier for
+     * this inventory transfer, prefixed `invtr_`. Example: "invtr_01KEZF7C00HKPTX1QRZ8Y1M6BP".
+     * previous_attributes.inventory_transfer_id.anyOf[2] (Value): null. previous_attributes.lines
+     * (Optional): Array of {@link InventoryTransferLinePreviousAttributes} or null. Owned
+     * collection of transfer lines. Lines have no lifecycle outside this transfer; PATCH replaces
+     * the full collection. previous_attributes.lines.anyOf[1] (Value): Array of {@link
+     * InventoryTransferLinePreviousAttributes}. Owned collection of transfer lines. Lines have no
+     * lifecycle outside this transfer; PATCH replaces the full collection.
+     * previous_attributes.lines.anyOf[1][] (Value): {@link
+     * InventoryTransferLinePreviousAttributes}. previous_attributes.lines.anyOf[2] (Value): null.
+     * previous_attributes.note (Optional): string or null. Free-text note about the transfer.
+     * previous_attributes.note.anyOf[1] (Value): string. Free-text note about the transfer.
+     * previous_attributes.note.anyOf[2] (Value): null. previous_attributes.origin_location_id
+     * (Optional): string or null. ID of the Location the stock leaves.
+     * previous_attributes.origin_location_id.anyOf[1] (Value): string. ID of the Location the
+     * stock leaves. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     * previous_attributes.origin_location_id.anyOf[2] (Value): null.
+     * previous_attributes.received_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.received_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.received_at.anyOf[2]
+     * (Value): null. previous_attributes.status (Optional): string or null. Where the transfer
+     * stands, worked out from the quantities that have left the origin and have since been
+     * received, returned, or reported lost. Value enum: "draft", "in_transit",
+     * "partially_resolved", "closed". previous_attributes.status.anyOf[1] (Value): string. Where
+     * the transfer stands, worked out from the quantities that have left the origin and have since
+     * been received, returned, or reported lost. Value enum: "draft", "in_transit",
+     * "partially_resolved", "closed". previous_attributes.status.anyOf[2] (Value): null.
+     * previous_attributes.supported_actions (Optional): Array of string or null. Actions that can
+     * change this transfer now. `depart` and `cancel` need units that haven't left the origin.
+     * `receive`, `return_to_origin`, and `report_loss` need units in transit. Empty once the
+     * transfer is closed. [] enum: "depart", "receive", "return_to_origin", "report_loss",
+     * "cancel". previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Actions
+     * that can change this transfer now. `depart` and `cancel` need units that haven't left the
+     * origin. `receive`, `return_to_origin`, and `report_loss` need units in transit. Empty once
+     * the transfer is closed. [] enum: "depart", "receive", "return_to_origin", "report_loss",
+     * "cancel". previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum:
+     * "depart", "receive", "return_to_origin", "report_loss", "cancel".
+     * previous_attributes.supported_actions.anyOf[2] (Value): null. previous_attributes.updated_at
+     * (Optional): string or null. RFC3339 timestamp. previous_attributes.updated_at.anyOf[1]
+     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.version
+     * (Optional): integer or null. Current version of this resource's owned state. Send it as
+     * `expected_version` when changing the resource to reject a stale write.
+     * previous_attributes.version.anyOf[1] (Value): integer. Current version of this resource's
+     * owned state. Send it as `expected_version` when changing the resource to reject a stale
+     * write. Format: uint64. minimum: 1. previous_attributes.version.anyOf[2] (Value): null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields. closed_at
+         * (Optional): string. RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". closed_reason (Optional): string or null. How the transfer
+         * ended. `null` when the transfer isn't closed. Value enum: "received", "canceled",
+         * "received_with_cancellation", "returned", "lost", "mixed", null. created_at (Required):
+         * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * departed_at (Optional): string. RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". destination_location_id (Required): string. ID of the Location
+         * the stock goes to. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". external_reference_id
+         * (Optional): string. Caller-owned identifier for this resource in an external system.
+         * maxLength: 255. Example: "warehouse-1842". idempotency_key (Optional): string or null.
+         * The Idempotency-Key of the request that created this resource. `null` when that request
+         * sent no key, Flint created the resource, the reader isn't the caller that created it
+         * (another app install, a buyer, or the merchant reading an app's or buyer's record), or
+         * the caller that created an older record is unknown. Filter its list with
+         * `idempotency_key` to find it. Recorded payloads, including replayed responses and
+         * webhook events, can return `null`. To find a key that a replay returns as `null`, read
+         * the resource. inventory_transfer_id (Required): string. Unique identifier for this
+         * inventory transfer, prefixed `invtr_`. Example: "invtr_01KEZF7C00HKPTX1QRZ8Y1M6BP".
+         * lines (Required): Array of {@link InventoryTransferLine}. Owned collection of transfer
+         * lines. Lines have no lifecycle outside this transfer; PATCH replaces the full
+         * collection. lines[] (Value): {@link InventoryTransferLine}. One line of an inventory
+         * transfer, with its quantities. note (Optional): string. Free-text note about the
+         * transfer. origin_location_id (Required): string. ID of the Location the stock leaves.
+         * Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". received_at (Optional): string. RFC3339
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". status (Required):
+         * string. Where the transfer stands, worked out from the quantities that have left the
+         * origin and have since been received, returned, or reported lost. Value enum: "draft",
+         * "in_transit", "partially_resolved", "closed". supported_actions (Required): Array of
+         * string. Actions that can change this transfer now. `depart` and `cancel` need units that
+         * haven't left the origin. `receive`, `return_to_origin`, and `report_loss` need units in
+         * transit. Empty once the transfer is closed. [] enum: "depart", "receive",
+         * "return_to_origin", "report_loss", "cancel". supported_actions[] (Value): string. Value
+         * enum: "depart", "receive", "return_to_origin", "report_loss", "cancel". updated_at
+         * (Required): string. RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". version (Required): integer. Current version of this resource's
+         * owned state. Send it as `expected_version` when changing the resource to reject a stale
+         * write. Format: uint64. minimum: 1.
+         */
+        "object": {
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "closed_at"?: string;
+            /**
+             * How the transfer ended. `null` when the transfer isn't closed. Value enum:
+             * "received", "canceled", "received_with_cancellation", "returned", "lost", "mixed",
+             * null.
+             */
+            "closed_reason"?: "received"
+                | "canceled"
+                | "received_with_cancellation"
+                | "returned"
+                | "lost"
+                | "mixed"
+                | null
+                | (string & {})
+                | null;
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "created_at": string;
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "departed_at"?: string;
+            /** ID of the Location the stock goes to. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". */
+            "destination_location_id": string;
+            /**
+             * Caller-owned identifier for this resource in an external system. maxLength: 255.
+             * Example: "warehouse-1842".
+             */
+            "external_reference_id"?: string;
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource.
+             */
+            "idempotency_key"?: string | null;
+            /**
+             * Unique identifier for this inventory transfer, prefixed `invtr_`. Example:
+             * "invtr_01KEZF7C00HKPTX1QRZ8Y1M6BP".
+             */
+            "inventory_transfer_id": string;
+            /**
+             * Owned collection of transfer lines. Lines have no lifecycle outside this transfer;
+             * PATCH replaces the full collection. [] (Value): {@link InventoryTransferLine}. One
+             * line of an inventory transfer, with its quantities.
+             */
+            "lines": Array<InventoryTransferLine>;
+            /** Free-text note about the transfer. */
+            "note"?: string;
+            /** ID of the Location the stock leaves. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". */
+            "origin_location_id": string;
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "received_at"?: string;
+            /**
+             * Where the transfer stands, worked out from the quantities that have left the origin
+             * and have since been received, returned, or reported lost. Value enum: "draft",
+             * "in_transit", "partially_resolved", "closed".
+             */
+            "status": "draft" | "in_transit" | "partially_resolved" | "closed" | (string & {});
+            /**
+             * Actions that can change this transfer now. `depart` and `cancel` need units that
+             * haven't left the origin. `receive`, `return_to_origin`, and `report_loss` need units
+             * in transit. Empty once the transfer is closed. [] enum: "depart", "receive",
+             * "return_to_origin", "report_loss", "cancel". [] (Value): string. Value enum:
+             * "depart", "receive", "return_to_origin", "report_loss", "cancel".
+             */
+            "supported_actions": Array<"depart" | "receive" | "return_to_origin" | "report_loss" | "cancel" | (string & {})>;
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "updated_at": string;
+            /**
+             * Current version of this resource's owned state. Send it as `expected_version` when
+             * changing the resource to reject a stale write. Format: uint64. minimum: 1.
+             */
+            "version": number;
+        };
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. closed_at (Optional): string or null. RFC3339
+         * timestamp. closed_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". closed_at.anyOf[2] (Value): null. closed_reason
+         * (Optional): string or null. How the transfer ended. `null` when the transfer isn't
+         * closed. Value enum: "received", "canceled", "received_with_cancellation", "returned",
+         * "lost", "mixed", null. closed_reason.anyOf[1] (Value): string. How the transfer ended.
+         * `null` when the transfer isn't closed. Value enum: "received", "canceled",
+         * "received_with_cancellation", "returned", "lost", "mixed", null. closed_reason.anyOf[2]
+         * (Value): null. created_at (Optional): string or null. RFC3339 timestamp.
+         * created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. departed_at (Optional):
+         * string or null. RFC3339 timestamp. departed_at.anyOf[1] (Value): string. RFC3339
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". departed_at.anyOf[2]
+         * (Value): null. destination_location_id (Optional): string or null. ID of the Location
+         * the stock goes to. destination_location_id.anyOf[1] (Value): string. ID of the Location
+         * the stock goes to. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+         * destination_location_id.anyOf[2] (Value): null. external_reference_id (Optional): string
+         * or null. Caller-owned identifier for this resource in an external system.
+         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
+         * resource in an external system. maxLength: 255. Example: "warehouse-1842".
+         * external_reference_id.anyOf[2] (Value): null. idempotency_key (Optional): string or
+         * null. The Idempotency-Key of the request that created this resource. `null` when that
+         * request sent no key, Flint created the resource, the reader isn't the caller that
+         * created it (another app install, a buyer, or the merchant reading an app's or buyer's
+         * record), or the caller that created an older record is unknown. Filter its list with
+         * `idempotency_key` to find it. Recorded payloads, including replayed responses and
+         * webhook events, can return `null`. To find a key that a replay returns as `null`, read
+         * the resource. idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the
+         * request that created this resource. `null` when that request sent no key, Flint created
+         * the resource, the reader isn't the caller that created it (another app install, a buyer,
+         * or the merchant reading an app's or buyer's record), or the caller that created an older
+         * record is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. idempotency_key.anyOf[2] (Value): null.
+         * inventory_transfer_id (Optional): string or null. Unique identifier for this inventory
+         * transfer, prefixed `invtr_`. inventory_transfer_id.anyOf[1] (Value): string. Unique
+         * identifier for this inventory transfer, prefixed `invtr_`. Example:
+         * "invtr_01KEZF7C00HKPTX1QRZ8Y1M6BP". inventory_transfer_id.anyOf[2] (Value): null. lines
+         * (Optional): Array of {@link InventoryTransferLinePreviousAttributes} or null. Owned
+         * collection of transfer lines. Lines have no lifecycle outside this transfer; PATCH
+         * replaces the full collection. lines.anyOf[1] (Value): Array of {@link
+         * InventoryTransferLinePreviousAttributes}. Owned collection of transfer lines. Lines have
+         * no lifecycle outside this transfer; PATCH replaces the full collection. lines.anyOf[1][]
+         * (Value): {@link InventoryTransferLinePreviousAttributes}. lines.anyOf[2] (Value): null.
+         * note (Optional): string or null. Free-text note about the transfer. note.anyOf[1]
+         * (Value): string. Free-text note about the transfer. note.anyOf[2] (Value): null.
+         * origin_location_id (Optional): string or null. ID of the Location the stock leaves.
+         * origin_location_id.anyOf[1] (Value): string. ID of the Location the stock leaves.
+         * Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". origin_location_id.anyOf[2] (Value): null.
+         * received_at (Optional): string or null. RFC3339 timestamp. received_at.anyOf[1] (Value):
+         * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * received_at.anyOf[2] (Value): null. status (Optional): string or null. Where the
+         * transfer stands, worked out from the quantities that have left the origin and have since
+         * been received, returned, or reported lost. Value enum: "draft", "in_transit",
+         * "partially_resolved", "closed". status.anyOf[1] (Value): string. Where the transfer
+         * stands, worked out from the quantities that have left the origin and have since been
+         * received, returned, or reported lost. Value enum: "draft", "in_transit",
+         * "partially_resolved", "closed". status.anyOf[2] (Value): null. supported_actions
+         * (Optional): Array of string or null. Actions that can change this transfer now. `depart`
+         * and `cancel` need units that haven't left the origin. `receive`, `return_to_origin`, and
+         * `report_loss` need units in transit. Empty once the transfer is closed. [] enum:
+         * "depart", "receive", "return_to_origin", "report_loss", "cancel".
+         * supported_actions.anyOf[1] (Value): Array of string. Actions that can change this
+         * transfer now. `depart` and `cancel` need units that haven't left the origin. `receive`,
+         * `return_to_origin`, and `report_loss` need units in transit. Empty once the transfer is
+         * closed. [] enum: "depart", "receive", "return_to_origin", "report_loss", "cancel".
+         * supported_actions.anyOf[1][] (Value): string. Value enum: "depart", "receive",
+         * "return_to_origin", "report_loss", "cancel". supported_actions.anyOf[2] (Value): null.
+         * updated_at (Optional): string or null. RFC3339 timestamp. updated_at.anyOf[1] (Value):
+         * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * updated_at.anyOf[2] (Value): null. version (Optional): integer or null. Current version
+         * of this resource's owned state. Send it as `expected_version` when changing the resource
+         * to reject a stale write. version.anyOf[1] (Value): integer. Current version of this
+         * resource's owned state. Send it as `expected_version` when changing the resource to
+         * reject a stale write. Format: uint64. minimum: 1. version.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "closed_at"?: ((string) | (null));
+            /**
+             * How the transfer ended. `null` when the transfer isn't closed. Value enum:
+             * "received", "canceled", "received_with_cancellation", "returned", "lost", "mixed",
+             * null. anyOf[1] (Value): string. How the transfer ended. `null` when the transfer
+             * isn't closed. Value enum: "received", "canceled", "received_with_cancellation",
+             * "returned", "lost", "mixed", null. anyOf[2] (Value): null.
+             */
+            "closed_reason"?: (("received"
+                | "canceled"
+                | "received_with_cancellation"
+                | "returned"
+                | "lost"
+                | "mixed"
+                | null
+                | (string & {}))
+                | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "departed_at"?: ((string) | (null));
+            /**
+             * ID of the Location the stock goes to. anyOf[1] (Value): string. ID of the Location
+             * the stock goes to. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". anyOf[2] (Value):
+             * null.
+             */
+            "destination_location_id"?: ((string) | (null));
+            /**
+             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
+             * string. Caller-owned identifier for this resource in an external system. maxLength:
+             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
+             */
+            "external_reference_id"?: ((string) | (null));
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource. anyOf[1] (Value): string. The Idempotency-Key of the
+             * request that created this resource. `null` when that request sent no key, Flint
+             * created the resource, the reader isn't the caller that created it (another app
+             * install, a buyer, or the merchant reading an app's or buyer's record), or the caller
+             * that created an older record is unknown. Filter its list with `idempotency_key` to
+             * find it. Recorded payloads, including replayed responses and webhook events, can
+             * return `null`. To find a key that a replay returns as `null`, read the resource.
+             * anyOf[2] (Value): null.
+             */
+            "idempotency_key"?: ((string) | (null));
+            /**
+             * Unique identifier for this inventory transfer, prefixed `invtr_`. anyOf[1] (Value):
+             * string. Unique identifier for this inventory transfer, prefixed `invtr_`. Example:
+             * "invtr_01KEZF7C00HKPTX1QRZ8Y1M6BP". anyOf[2] (Value): null.
+             */
+            "inventory_transfer_id"?: ((string) | (null));
+            /**
+             * Owned collection of transfer lines. Lines have no lifecycle outside this transfer;
+             * PATCH replaces the full collection. anyOf[1] (Value): Array of {@link
+             * InventoryTransferLinePreviousAttributes}. Owned collection of transfer lines. Lines
+             * have no lifecycle outside this transfer; PATCH replaces the full collection.
+             * anyOf[1][] (Value): {@link InventoryTransferLinePreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "lines"?: ((Array<InventoryTransferLinePreviousAttributes>) | (null));
+            /**
+             * Free-text note about the transfer. anyOf[1] (Value): string. Free-text note about
+             * the transfer. anyOf[2] (Value): null.
+             */
+            "note"?: ((string) | (null));
+            /**
+             * ID of the Location the stock leaves. anyOf[1] (Value): string. ID of the Location
+             * the stock leaves. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". anyOf[2] (Value): null.
+             */
+            "origin_location_id"?: ((string) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "received_at"?: ((string) | (null));
+            /**
+             * Where the transfer stands, worked out from the quantities that have left the origin
+             * and have since been received, returned, or reported lost. Value enum: "draft",
+             * "in_transit", "partially_resolved", "closed". anyOf[1] (Value): string. Where the
+             * transfer stands, worked out from the quantities that have left the origin and have
+             * since been received, returned, or reported lost. Value enum: "draft", "in_transit",
+             * "partially_resolved", "closed". anyOf[2] (Value): null.
+             */
+            "status"?: (("draft" | "in_transit" | "partially_resolved" | "closed" | (string & {})) | (null));
+            /**
+             * Actions that can change this transfer now. `depart` and `cancel` need units that
+             * haven't left the origin. `receive`, `return_to_origin`, and `report_loss` need units
+             * in transit. Empty once the transfer is closed. [] enum: "depart", "receive",
+             * "return_to_origin", "report_loss", "cancel". anyOf[1] (Value): Array of string.
+             * Actions that can change this transfer now. `depart` and `cancel` need units that
+             * haven't left the origin. `receive`, `return_to_origin`, and `report_loss` need units
+             * in transit. Empty once the transfer is closed. [] enum: "depart", "receive",
+             * "return_to_origin", "report_loss", "cancel". anyOf[1][] (Value): string. Value enum:
+             * "depart", "receive", "return_to_origin", "report_loss", "cancel". anyOf[2] (Value):
+             * null.
+             */
+            "supported_actions"?: ((Array<"depart" | "receive" | "return_to_origin" | "report_loss" | "cancel" | (string & {})>)
+                | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * Current version of this resource's owned state. Send it as `expected_version` when
+             * changing the resource to reject a stale write. anyOf[1] (Value): integer. Current
+             * version of this resource's owned state. Send it as `expected_version` when changing
+             * the resource to reject a stale write. Format: uint64. minimum: 1. anyOf[2] (Value):
+             * null.
+             */
+            "version"?: ((number) | (null));
+        });
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "inventory_transfer.updated". */
+    "event_type"?: "inventory_transfer.updated";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});
+/**
+ * The `inventory_transfer.updated` webhook payload for the `merchant` event source. Fields shared
+ * by merchant webhook payloads.
+ */
+export type InventoryTransferUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.closed_at (Optional): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.closed_reason (Optional): string or null.
+     * How the transfer ended. `null` when the transfer isn't closed. Value enum: "received",
+     * "canceled", "received_with_cancellation", "returned", "lost", "mixed", null.
+     * object.created_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". object.departed_at (Optional): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.destination_location_id (Required):
+     * string. ID of the Location the stock goes to. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     * object.external_reference_id (Optional): string. Caller-owned identifier for this resource
+     * in an external system. maxLength: 255. Example: "warehouse-1842". object.idempotency_key
+     * (Optional): string or null. The Idempotency-Key of the request that created this resource.
+     * `null` when that request sent no key, Flint created the resource, the reader isn't the
+     * caller that created it (another app install, a buyer, or the merchant reading an app's or
+     * buyer's record), or the caller that created an older record is unknown. Filter its list with
+     * `idempotency_key` to find it. Recorded payloads, including replayed responses and webhook
+     * events, can return `null`. To find a key that a replay returns as `null`, read the resource.
+     * object.inventory_transfer_id (Required): string. Unique identifier for this inventory
+     * transfer, prefixed `invtr_`. Example: "invtr_01KEZF7C00HKPTX1QRZ8Y1M6BP". object.lines
+     * (Required): Array of {@link InventoryTransferLine}. Owned collection of transfer lines.
+     * Lines have no lifecycle outside this transfer; PATCH replaces the full collection.
+     * object.lines[] (Value): {@link InventoryTransferLine}. One line of an inventory transfer,
+     * with its quantities. object.note (Optional): string. Free-text note about the transfer.
+     * object.origin_location_id (Required): string. ID of the Location the stock leaves. Example:
+     * "loc_01KEZF7C00CMHRRYA3MV996JB2". object.received_at (Optional): string. RFC3339 timestamp.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". object.status (Required): string. Where
+     * the transfer stands, worked out from the quantities that have left the origin and have since
+     * been received, returned, or reported lost. Value enum: "draft", "in_transit",
+     * "partially_resolved", "closed". object.supported_actions (Required): Array of string.
+     * Actions that can change this transfer now. `depart` and `cancel` need units that haven't
+     * left the origin. `receive`, `return_to_origin`, and `report_loss` need units in transit.
+     * Empty once the transfer is closed. [] enum: "depart", "receive", "return_to_origin",
+     * "report_loss", "cancel". object.supported_actions[] (Value): string. Value enum: "depart",
+     * "receive", "return_to_origin", "report_loss", "cancel". object.updated_at (Required):
+     * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * object.version (Required): integer. Current version of this resource's owned state. Send it
+     * as `expected_version` when changing the resource to reject a stale write. Format: uint64.
+     * minimum: 1. previous_attributes (Optional): object. Previous values of changed top-level
+     * fields in data.object, at this delivery's API version. Nested changes include the whole
+     * previous top-level value. A value is null when the field was absent before the change.
+     * Omitted when Flint did not record the previous state, including synthetic test events.
+     * previous_attributes.closed_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.closed_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.closed_at.anyOf[2] (Value):
+     * null. previous_attributes.closed_reason (Optional): string or null. How the transfer ended.
+     * `null` when the transfer isn't closed. Value enum: "received", "canceled",
+     * "received_with_cancellation", "returned", "lost", "mixed", null.
+     * previous_attributes.closed_reason.anyOf[1] (Value): string. How the transfer ended. `null`
+     * when the transfer isn't closed. Value enum: "received", "canceled",
+     * "received_with_cancellation", "returned", "lost", "mixed", null.
+     * previous_attributes.closed_reason.anyOf[2] (Value): null. previous_attributes.created_at
+     * (Optional): string or null. RFC3339 timestamp. previous_attributes.created_at.anyOf[1]
+     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.created_at.anyOf[2] (Value): null. previous_attributes.departed_at
+     * (Optional): string or null. RFC3339 timestamp. previous_attributes.departed_at.anyOf[1]
+     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.departed_at.anyOf[2] (Value): null.
+     * previous_attributes.destination_location_id (Optional): string or null. ID of the Location
+     * the stock goes to. previous_attributes.destination_location_id.anyOf[1] (Value): string. ID
+     * of the Location the stock goes to. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     * previous_attributes.destination_location_id.anyOf[2] (Value): null.
+     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
+     * identifier for this resource in an external system.
+     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
+     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
+     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
+     * previous_attributes.idempotency_key (Optional): string or null. The Idempotency-Key of the
+     * request that created this resource. `null` when that request sent no key, Flint created the
+     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
+     * merchant reading an app's or buyer's record), or the caller that created an older record is
+     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
+     * replayed responses and webhook events, can return `null`. To find a key that a replay
+     * returns as `null`, read the resource. previous_attributes.idempotency_key.anyOf[1] (Value):
+     * string. The Idempotency-Key of the request that created this resource. `null` when that
+     * request sent no key, Flint created the resource, the reader isn't the caller that created it
+     * (another app install, a buyer, or the merchant reading an app's or buyer's record), or the
+     * caller that created an older record is unknown. Filter its list with `idempotency_key` to
+     * find it. Recorded payloads, including replayed responses and webhook events, can return
+     * `null`. To find a key that a replay returns as `null`, read the resource.
+     * previous_attributes.idempotency_key.anyOf[2] (Value): null.
+     * previous_attributes.inventory_transfer_id (Optional): string or null. Unique identifier for
+     * this inventory transfer, prefixed `invtr_`.
+     * previous_attributes.inventory_transfer_id.anyOf[1] (Value): string. Unique identifier for
+     * this inventory transfer, prefixed `invtr_`. Example: "invtr_01KEZF7C00HKPTX1QRZ8Y1M6BP".
+     * previous_attributes.inventory_transfer_id.anyOf[2] (Value): null. previous_attributes.lines
+     * (Optional): Array of {@link InventoryTransferLinePreviousAttributes} or null. Owned
+     * collection of transfer lines. Lines have no lifecycle outside this transfer; PATCH replaces
+     * the full collection. previous_attributes.lines.anyOf[1] (Value): Array of {@link
+     * InventoryTransferLinePreviousAttributes}. Owned collection of transfer lines. Lines have no
+     * lifecycle outside this transfer; PATCH replaces the full collection.
+     * previous_attributes.lines.anyOf[1][] (Value): {@link
+     * InventoryTransferLinePreviousAttributes}. previous_attributes.lines.anyOf[2] (Value): null.
+     * previous_attributes.note (Optional): string or null. Free-text note about the transfer.
+     * previous_attributes.note.anyOf[1] (Value): string. Free-text note about the transfer.
+     * previous_attributes.note.anyOf[2] (Value): null. previous_attributes.origin_location_id
+     * (Optional): string or null. ID of the Location the stock leaves.
+     * previous_attributes.origin_location_id.anyOf[1] (Value): string. ID of the Location the
+     * stock leaves. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     * previous_attributes.origin_location_id.anyOf[2] (Value): null.
+     * previous_attributes.received_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.received_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.received_at.anyOf[2]
+     * (Value): null. previous_attributes.status (Optional): string or null. Where the transfer
+     * stands, worked out from the quantities that have left the origin and have since been
+     * received, returned, or reported lost. Value enum: "draft", "in_transit",
+     * "partially_resolved", "closed". previous_attributes.status.anyOf[1] (Value): string. Where
+     * the transfer stands, worked out from the quantities that have left the origin and have since
+     * been received, returned, or reported lost. Value enum: "draft", "in_transit",
+     * "partially_resolved", "closed". previous_attributes.status.anyOf[2] (Value): null.
+     * previous_attributes.supported_actions (Optional): Array of string or null. Actions that can
+     * change this transfer now. `depart` and `cancel` need units that haven't left the origin.
+     * `receive`, `return_to_origin`, and `report_loss` need units in transit. Empty once the
+     * transfer is closed. [] enum: "depart", "receive", "return_to_origin", "report_loss",
+     * "cancel". previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Actions
+     * that can change this transfer now. `depart` and `cancel` need units that haven't left the
+     * origin. `receive`, `return_to_origin`, and `report_loss` need units in transit. Empty once
+     * the transfer is closed. [] enum: "depart", "receive", "return_to_origin", "report_loss",
+     * "cancel". previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum:
+     * "depart", "receive", "return_to_origin", "report_loss", "cancel".
+     * previous_attributes.supported_actions.anyOf[2] (Value): null. previous_attributes.updated_at
+     * (Optional): string or null. RFC3339 timestamp. previous_attributes.updated_at.anyOf[1]
+     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.version
+     * (Optional): integer or null. Current version of this resource's owned state. Send it as
+     * `expected_version` when changing the resource to reject a stale write.
+     * previous_attributes.version.anyOf[1] (Value): integer. Current version of this resource's
+     * owned state. Send it as `expected_version` when changing the resource to reject a stale
+     * write. Format: uint64. minimum: 1. previous_attributes.version.anyOf[2] (Value): null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields. closed_at
+         * (Optional): string. RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". closed_reason (Optional): string or null. How the transfer
+         * ended. `null` when the transfer isn't closed. Value enum: "received", "canceled",
+         * "received_with_cancellation", "returned", "lost", "mixed", null. created_at (Required):
+         * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * departed_at (Optional): string. RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". destination_location_id (Required): string. ID of the Location
+         * the stock goes to. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". external_reference_id
+         * (Optional): string. Caller-owned identifier for this resource in an external system.
+         * maxLength: 255. Example: "warehouse-1842". idempotency_key (Optional): string or null.
+         * The Idempotency-Key of the request that created this resource. `null` when that request
+         * sent no key, Flint created the resource, the reader isn't the caller that created it
+         * (another app install, a buyer, or the merchant reading an app's or buyer's record), or
+         * the caller that created an older record is unknown. Filter its list with
+         * `idempotency_key` to find it. Recorded payloads, including replayed responses and
+         * webhook events, can return `null`. To find a key that a replay returns as `null`, read
+         * the resource. inventory_transfer_id (Required): string. Unique identifier for this
+         * inventory transfer, prefixed `invtr_`. Example: "invtr_01KEZF7C00HKPTX1QRZ8Y1M6BP".
+         * lines (Required): Array of {@link InventoryTransferLine}. Owned collection of transfer
+         * lines. Lines have no lifecycle outside this transfer; PATCH replaces the full
+         * collection. lines[] (Value): {@link InventoryTransferLine}. One line of an inventory
+         * transfer, with its quantities. note (Optional): string. Free-text note about the
+         * transfer. origin_location_id (Required): string. ID of the Location the stock leaves.
+         * Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". received_at (Optional): string. RFC3339
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". status (Required):
+         * string. Where the transfer stands, worked out from the quantities that have left the
+         * origin and have since been received, returned, or reported lost. Value enum: "draft",
+         * "in_transit", "partially_resolved", "closed". supported_actions (Required): Array of
+         * string. Actions that can change this transfer now. `depart` and `cancel` need units that
+         * haven't left the origin. `receive`, `return_to_origin`, and `report_loss` need units in
+         * transit. Empty once the transfer is closed. [] enum: "depart", "receive",
+         * "return_to_origin", "report_loss", "cancel". supported_actions[] (Value): string. Value
+         * enum: "depart", "receive", "return_to_origin", "report_loss", "cancel". updated_at
+         * (Required): string. RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". version (Required): integer. Current version of this resource's
+         * owned state. Send it as `expected_version` when changing the resource to reject a stale
+         * write. Format: uint64. minimum: 1.
+         */
+        "object": {
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "closed_at"?: string;
+            /**
+             * How the transfer ended. `null` when the transfer isn't closed. Value enum:
+             * "received", "canceled", "received_with_cancellation", "returned", "lost", "mixed",
+             * null.
+             */
+            "closed_reason"?: "received"
+                | "canceled"
+                | "received_with_cancellation"
+                | "returned"
+                | "lost"
+                | "mixed"
+                | null
+                | (string & {})
+                | null;
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "created_at": string;
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "departed_at"?: string;
+            /** ID of the Location the stock goes to. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". */
+            "destination_location_id": string;
+            /**
+             * Caller-owned identifier for this resource in an external system. maxLength: 255.
+             * Example: "warehouse-1842".
+             */
+            "external_reference_id"?: string;
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource.
+             */
+            "idempotency_key"?: string | null;
+            /**
+             * Unique identifier for this inventory transfer, prefixed `invtr_`. Example:
+             * "invtr_01KEZF7C00HKPTX1QRZ8Y1M6BP".
+             */
+            "inventory_transfer_id": string;
+            /**
+             * Owned collection of transfer lines. Lines have no lifecycle outside this transfer;
+             * PATCH replaces the full collection. [] (Value): {@link InventoryTransferLine}. One
+             * line of an inventory transfer, with its quantities.
+             */
+            "lines": Array<InventoryTransferLine>;
+            /** Free-text note about the transfer. */
+            "note"?: string;
+            /** ID of the Location the stock leaves. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". */
+            "origin_location_id": string;
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "received_at"?: string;
+            /**
+             * Where the transfer stands, worked out from the quantities that have left the origin
+             * and have since been received, returned, or reported lost. Value enum: "draft",
+             * "in_transit", "partially_resolved", "closed".
+             */
+            "status": "draft" | "in_transit" | "partially_resolved" | "closed" | (string & {});
+            /**
+             * Actions that can change this transfer now. `depart` and `cancel` need units that
+             * haven't left the origin. `receive`, `return_to_origin`, and `report_loss` need units
+             * in transit. Empty once the transfer is closed. [] enum: "depart", "receive",
+             * "return_to_origin", "report_loss", "cancel". [] (Value): string. Value enum:
+             * "depart", "receive", "return_to_origin", "report_loss", "cancel".
+             */
+            "supported_actions": Array<"depart" | "receive" | "return_to_origin" | "report_loss" | "cancel" | (string & {})>;
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "updated_at": string;
+            /**
+             * Current version of this resource's owned state. Send it as `expected_version` when
+             * changing the resource to reject a stale write. Format: uint64. minimum: 1.
+             */
+            "version": number;
+        };
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. closed_at (Optional): string or null. RFC3339
+         * timestamp. closed_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". closed_at.anyOf[2] (Value): null. closed_reason
+         * (Optional): string or null. How the transfer ended. `null` when the transfer isn't
+         * closed. Value enum: "received", "canceled", "received_with_cancellation", "returned",
+         * "lost", "mixed", null. closed_reason.anyOf[1] (Value): string. How the transfer ended.
+         * `null` when the transfer isn't closed. Value enum: "received", "canceled",
+         * "received_with_cancellation", "returned", "lost", "mixed", null. closed_reason.anyOf[2]
+         * (Value): null. created_at (Optional): string or null. RFC3339 timestamp.
+         * created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. departed_at (Optional):
+         * string or null. RFC3339 timestamp. departed_at.anyOf[1] (Value): string. RFC3339
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". departed_at.anyOf[2]
+         * (Value): null. destination_location_id (Optional): string or null. ID of the Location
+         * the stock goes to. destination_location_id.anyOf[1] (Value): string. ID of the Location
+         * the stock goes to. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+         * destination_location_id.anyOf[2] (Value): null. external_reference_id (Optional): string
+         * or null. Caller-owned identifier for this resource in an external system.
+         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
+         * resource in an external system. maxLength: 255. Example: "warehouse-1842".
+         * external_reference_id.anyOf[2] (Value): null. idempotency_key (Optional): string or
+         * null. The Idempotency-Key of the request that created this resource. `null` when that
+         * request sent no key, Flint created the resource, the reader isn't the caller that
+         * created it (another app install, a buyer, or the merchant reading an app's or buyer's
+         * record), or the caller that created an older record is unknown. Filter its list with
+         * `idempotency_key` to find it. Recorded payloads, including replayed responses and
+         * webhook events, can return `null`. To find a key that a replay returns as `null`, read
+         * the resource. idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the
+         * request that created this resource. `null` when that request sent no key, Flint created
+         * the resource, the reader isn't the caller that created it (another app install, a buyer,
+         * or the merchant reading an app's or buyer's record), or the caller that created an older
+         * record is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. idempotency_key.anyOf[2] (Value): null.
+         * inventory_transfer_id (Optional): string or null. Unique identifier for this inventory
+         * transfer, prefixed `invtr_`. inventory_transfer_id.anyOf[1] (Value): string. Unique
+         * identifier for this inventory transfer, prefixed `invtr_`. Example:
+         * "invtr_01KEZF7C00HKPTX1QRZ8Y1M6BP". inventory_transfer_id.anyOf[2] (Value): null. lines
+         * (Optional): Array of {@link InventoryTransferLinePreviousAttributes} or null. Owned
+         * collection of transfer lines. Lines have no lifecycle outside this transfer; PATCH
+         * replaces the full collection. lines.anyOf[1] (Value): Array of {@link
+         * InventoryTransferLinePreviousAttributes}. Owned collection of transfer lines. Lines have
+         * no lifecycle outside this transfer; PATCH replaces the full collection. lines.anyOf[1][]
+         * (Value): {@link InventoryTransferLinePreviousAttributes}. lines.anyOf[2] (Value): null.
+         * note (Optional): string or null. Free-text note about the transfer. note.anyOf[1]
+         * (Value): string. Free-text note about the transfer. note.anyOf[2] (Value): null.
+         * origin_location_id (Optional): string or null. ID of the Location the stock leaves.
+         * origin_location_id.anyOf[1] (Value): string. ID of the Location the stock leaves.
+         * Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". origin_location_id.anyOf[2] (Value): null.
+         * received_at (Optional): string or null. RFC3339 timestamp. received_at.anyOf[1] (Value):
+         * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * received_at.anyOf[2] (Value): null. status (Optional): string or null. Where the
+         * transfer stands, worked out from the quantities that have left the origin and have since
+         * been received, returned, or reported lost. Value enum: "draft", "in_transit",
+         * "partially_resolved", "closed". status.anyOf[1] (Value): string. Where the transfer
+         * stands, worked out from the quantities that have left the origin and have since been
+         * received, returned, or reported lost. Value enum: "draft", "in_transit",
+         * "partially_resolved", "closed". status.anyOf[2] (Value): null. supported_actions
+         * (Optional): Array of string or null. Actions that can change this transfer now. `depart`
+         * and `cancel` need units that haven't left the origin. `receive`, `return_to_origin`, and
+         * `report_loss` need units in transit. Empty once the transfer is closed. [] enum:
+         * "depart", "receive", "return_to_origin", "report_loss", "cancel".
+         * supported_actions.anyOf[1] (Value): Array of string. Actions that can change this
+         * transfer now. `depart` and `cancel` need units that haven't left the origin. `receive`,
+         * `return_to_origin`, and `report_loss` need units in transit. Empty once the transfer is
+         * closed. [] enum: "depart", "receive", "return_to_origin", "report_loss", "cancel".
+         * supported_actions.anyOf[1][] (Value): string. Value enum: "depart", "receive",
+         * "return_to_origin", "report_loss", "cancel". supported_actions.anyOf[2] (Value): null.
+         * updated_at (Optional): string or null. RFC3339 timestamp. updated_at.anyOf[1] (Value):
+         * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * updated_at.anyOf[2] (Value): null. version (Optional): integer or null. Current version
+         * of this resource's owned state. Send it as `expected_version` when changing the resource
+         * to reject a stale write. version.anyOf[1] (Value): integer. Current version of this
+         * resource's owned state. Send it as `expected_version` when changing the resource to
+         * reject a stale write. Format: uint64. minimum: 1. version.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "closed_at"?: ((string) | (null));
+            /**
+             * How the transfer ended. `null` when the transfer isn't closed. Value enum:
+             * "received", "canceled", "received_with_cancellation", "returned", "lost", "mixed",
+             * null. anyOf[1] (Value): string. How the transfer ended. `null` when the transfer
+             * isn't closed. Value enum: "received", "canceled", "received_with_cancellation",
+             * "returned", "lost", "mixed", null. anyOf[2] (Value): null.
+             */
+            "closed_reason"?: (("received"
+                | "canceled"
+                | "received_with_cancellation"
+                | "returned"
+                | "lost"
+                | "mixed"
+                | null
+                | (string & {}))
+                | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "departed_at"?: ((string) | (null));
+            /**
+             * ID of the Location the stock goes to. anyOf[1] (Value): string. ID of the Location
+             * the stock goes to. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". anyOf[2] (Value):
+             * null.
+             */
+            "destination_location_id"?: ((string) | (null));
+            /**
+             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
+             * string. Caller-owned identifier for this resource in an external system. maxLength:
+             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
+             */
+            "external_reference_id"?: ((string) | (null));
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource. anyOf[1] (Value): string. The Idempotency-Key of the
+             * request that created this resource. `null` when that request sent no key, Flint
+             * created the resource, the reader isn't the caller that created it (another app
+             * install, a buyer, or the merchant reading an app's or buyer's record), or the caller
+             * that created an older record is unknown. Filter its list with `idempotency_key` to
+             * find it. Recorded payloads, including replayed responses and webhook events, can
+             * return `null`. To find a key that a replay returns as `null`, read the resource.
+             * anyOf[2] (Value): null.
+             */
+            "idempotency_key"?: ((string) | (null));
+            /**
+             * Unique identifier for this inventory transfer, prefixed `invtr_`. anyOf[1] (Value):
+             * string. Unique identifier for this inventory transfer, prefixed `invtr_`. Example:
+             * "invtr_01KEZF7C00HKPTX1QRZ8Y1M6BP". anyOf[2] (Value): null.
+             */
+            "inventory_transfer_id"?: ((string) | (null));
+            /**
+             * Owned collection of transfer lines. Lines have no lifecycle outside this transfer;
+             * PATCH replaces the full collection. anyOf[1] (Value): Array of {@link
+             * InventoryTransferLinePreviousAttributes}. Owned collection of transfer lines. Lines
+             * have no lifecycle outside this transfer; PATCH replaces the full collection.
+             * anyOf[1][] (Value): {@link InventoryTransferLinePreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "lines"?: ((Array<InventoryTransferLinePreviousAttributes>) | (null));
+            /**
+             * Free-text note about the transfer. anyOf[1] (Value): string. Free-text note about
+             * the transfer. anyOf[2] (Value): null.
+             */
+            "note"?: ((string) | (null));
+            /**
+             * ID of the Location the stock leaves. anyOf[1] (Value): string. ID of the Location
+             * the stock leaves. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". anyOf[2] (Value): null.
+             */
+            "origin_location_id"?: ((string) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "received_at"?: ((string) | (null));
+            /**
+             * Where the transfer stands, worked out from the quantities that have left the origin
+             * and have since been received, returned, or reported lost. Value enum: "draft",
+             * "in_transit", "partially_resolved", "closed". anyOf[1] (Value): string. Where the
+             * transfer stands, worked out from the quantities that have left the origin and have
+             * since been received, returned, or reported lost. Value enum: "draft", "in_transit",
+             * "partially_resolved", "closed". anyOf[2] (Value): null.
+             */
+            "status"?: (("draft" | "in_transit" | "partially_resolved" | "closed" | (string & {})) | (null));
+            /**
+             * Actions that can change this transfer now. `depart` and `cancel` need units that
+             * haven't left the origin. `receive`, `return_to_origin`, and `report_loss` need units
+             * in transit. Empty once the transfer is closed. [] enum: "depart", "receive",
+             * "return_to_origin", "report_loss", "cancel". anyOf[1] (Value): Array of string.
+             * Actions that can change this transfer now. `depart` and `cancel` need units that
+             * haven't left the origin. `receive`, `return_to_origin`, and `report_loss` need units
+             * in transit. Empty once the transfer is closed. [] enum: "depart", "receive",
+             * "return_to_origin", "report_loss", "cancel". anyOf[1][] (Value): string. Value enum:
+             * "depart", "receive", "return_to_origin", "report_loss", "cancel". anyOf[2] (Value):
+             * null.
+             */
+            "supported_actions"?: ((Array<"depart" | "receive" | "return_to_origin" | "report_loss" | "cancel" | (string & {})>)
+                | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * Current version of this resource's owned state. Send it as `expected_version` when
+             * changing the resource to reject a stale write. anyOf[1] (Value): integer. Current
+             * version of this resource's owned state. Send it as `expected_version` when changing
+             * the resource to reject a stale write. Format: uint64. minimum: 1. anyOf[2] (Value):
+             * null.
+             */
+            "version"?: ((number) | (null));
+        });
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "inventory_transfer.updated". */
+    "event_type"?: "inventory_transfer.updated";
+});
+export type InventoryTransfersCancelParams = (InputValue<CancelInventoryTransferRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type InventoryTransfersCreateParams = (InputValue<CreateInventoryTransferRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type InventoryTransfersDepartParams = (InputValue<DepartInventoryTransferRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type InventoryTransfersGetParams = DisputesAcceptParams;
 export type InventoryTransfersListParams = {
     /**
      * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
@@ -363,7 +2656,7 @@ export type Invoice = {
      * The checkout session whose buyer placed this invoice's order on account. Null when you
      * created the invoice yourself. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
      */
-    "placing_checkout_session_id": string | null;
+    "placing_checkout_session_id"?: string | null;
     /**
      * The active rule for payments Flint collects for this invoice. Omitted when no rule is set.
      * The rule that sets the platform fee for each payment.
@@ -10116,6355 +12409,4 @@ export type InvoiceIssueFailedEvent = ((((Exclude<MerchantWebhookEnvelope & obje
 })))
     & {
     "event_type": "invoice.issue_failed";
-});
-/**
- * The `invoice.issue_failed` webhook payload for the `installed_merchants` event source. Fields
- * shared by partner webhook payloads.
- */
-export type InvoiceIssueFailedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): {@link WebhookInvoice}. The resource snapshot, without expansions.
-     * Webhooks omit these fields: `public_url`. previous_attributes (Optional): object. Previous
-     * values of changed top-level fields in data.object, at this delivery's API version. Nested
-     * changes include the whole previous top-level value. A value is null when the field was
-     * absent before the change. Omitted when Flint did not record the previous state, including
-     * synthetic test events. previous_attributes.cc_emails (Optional): Array of string or null.
-     * Additional recipients copied on the invoice email and every reminder.
-     * previous_attributes.cc_emails.anyOf[1] (Value): Array of string. Additional recipients
-     * copied on the invoice email and every reminder. previous_attributes.cc_emails.anyOf[1][]
-     * (Value): string. previous_attributes.cc_emails.anyOf[2] (Value): null.
-     * previous_attributes.closed_at (Optional): string or null. When the current closed interval
-     * began. Cleared when status returns to open or partially_paid. A direct move between closed
-     * statuses preserves this timestamp. previous_attributes.closed_at.anyOf[1] (Value): string.
-     * When the current closed interval began. Cleared when status returns to open or
-     * partially_paid. A direct move between closed statuses preserves this timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.closed_at.anyOf[2] (Value):
-     * null. previous_attributes.collection (Optional): {@link InvoiceCollectionPreviousAttributes}
-     * or null. How this invoice is collected, resolved when the draft is written. Send this object
-     * back when updating its collection policy. previous_attributes.collection.anyOf[1] (Value):
-     * {@link InvoiceCollectionPreviousAttributes}. previous_attributes.collection.anyOf[2]
-     * (Value): null. previous_attributes.collection_block_status (Optional): string or null.
-     * Whether collection is blocked. While it is inventory_blocked, collection attempts return 409
-     * ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum: "none",
-     * "inventory_blocked", "resolved". previous_attributes.collection_block_status.anyOf[1]
-     * (Value): string. Whether collection is blocked. While it is inventory_blocked, collection
-     * attempts return 409 ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum:
-     * "none", "inventory_blocked", "resolved".
-     * previous_attributes.collection_block_status.anyOf[2] (Value): null.
-     * previous_attributes.created_at (Optional): string or null. When the invoice was created.
-     * previous_attributes.created_at.anyOf[1] (Value): string. When the invoice was created.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
-     * (Value): null. previous_attributes.currently_due_schedule_entry_id (Optional): string or
-     * null. The schedule entry that the next online payment applies to. Omitted when there is no
-     * schedule or no eligible entry due now.
-     * previous_attributes.currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule
-     * entry that the next online payment applies to. Omitted when there is no schedule or no
-     * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
-     * previous_attributes.currently_due_schedule_entry_id.anyOf[2] (Value): null.
-     * previous_attributes.customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes}
-     * or null. Summary of the billed customer. Returned only with expand=customer. Present only
-     * when `expand` includes `customer`; `null` when expanded and there is no related customer.
-     * previous_attributes.customer.anyOf[1] (Value): {@link
-     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
-     * null. previous_attributes.customer_id (Optional): string or null. Customer billed by this
-     * invoice. Absent when the invoice has no customer. previous_attributes.customer_id.anyOf[1]
-     * (Value): string. Customer billed by this invoice. Absent when the invoice has no customer.
-     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value):
-     * null. previous_attributes.delivery_mode (Optional): string or null. How issue delivered the
-     * invoice. Value enum: "email", "caller_managed". previous_attributes.delivery_mode.anyOf[1]
-     * (Value): string. How issue delivered the invoice. Value enum: "email", "caller_managed".
-     * previous_attributes.delivery_mode.anyOf[2] (Value): null. previous_attributes.due_date
-     * (Optional): string or null. Calendar due date in YYYY-MM-DD format, interpreted in timezone
-     * (UTC when absent). The outstanding balance becomes overdue only after this date ends.
-     * Automatic collection runs at the later of issue and the start of this date. With payment
-     * terms, issue computes this date from issued_at. Absent when there is no due date.
-     * previous_attributes.due_date.anyOf[1] (Value): string. Calendar due date in YYYY-MM-DD
-     * format, interpreted in timezone (UTC when absent). The outstanding balance becomes overdue
-     * only after this date ends. Automatic collection runs at the later of issue and the start of
-     * this date. With payment terms, issue computes this date from issued_at. Absent when there is
-     * no due date. Format: date. Example: "2026-08-02". previous_attributes.due_date.anyOf[2]
-     * (Value): null. previous_attributes.external_reference_id (Optional): string or null.
-     * Caller-owned identifier for this resource in an external system. Use it as your sync key: it
-     * isn't printed on the invoice. `null` when unset.
-     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
-     * for this resource in an external system. Use it as your sync key: it isn't printed on the
-     * invoice. `null` when unset. minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     * previous_attributes.external_reference_id.anyOf[2] (Value): null. previous_attributes.footer
-     * (Optional): string or null. Fine print at the bottom of the invoice and PDF. It cannot
-     * change after issue. `null` when unset. previous_attributes.footer.anyOf[1] (Value): string.
-     * Fine print at the bottom of the invoice and PDF. It cannot change after issue. `null` when
-     * unset. previous_attributes.footer.anyOf[2] (Value): null.
-     * previous_attributes.idempotency_key (Optional): string or null. The Idempotency-Key of the
-     * request that created this resource. `null` when that request sent no key, Flint created the
-     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
-     * merchant reading an app's or buyer's record), or the caller that created an older record is
-     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
-     * replayed responses and webhook events, can return `null`. To find a key that a replay
-     * returns as `null`, read the resource. Buyer sessions on routes shared with merchants get
-     * `null`. `/v1/me` responses do not include this field.
-     * previous_attributes.idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the
-     * request that created this resource. `null` when that request sent no key, Flint created the
-     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
-     * merchant reading an app's or buyer's record), or the caller that created an older record is
-     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
-     * replayed responses and webhook events, can return `null`. To find a key that a replay
-     * returns as `null`, read the resource. Buyer sessions on routes shared with merchants get
-     * `null`. `/v1/me` responses do not include this field.
-     * previous_attributes.idempotency_key.anyOf[2] (Value): null. previous_attributes.invoice_id
-     * (Optional): string or null. Flint invoice ID. previous_attributes.invoice_id.anyOf[1]
-     * (Value): string. Flint invoice ID. Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
-     * previous_attributes.invoice_id.anyOf[2] (Value): null. previous_attributes.invoice_number
-     * (Optional): string or null. Sequential document number assigned when the invoice is issued.
-     * Numbering is per merchant, with test and live mode numbered independently.
-     * previous_attributes.invoice_number.anyOf[1] (Value): string. Sequential document number
-     * assigned when the invoice is issued. Numbering is per merchant, with test and live mode
-     * numbered independently. previous_attributes.invoice_number.anyOf[2] (Value): null.
-     * previous_attributes.is_overdue (Optional): boolean or null. Whether the invoice is open or
-     * partially_paid and past due with a balance remaining. Without schedule_entries, the due_date
-     * has ended in timezone (UTC when absent) and outstanding_money is above zero; with them, at
-     * least one entry is overdue. Computed when the invoice is read.
-     * previous_attributes.is_overdue.anyOf[1] (Value): boolean. Whether the invoice is open or
-     * partially_paid and past due with a balance remaining. Without schedule_entries, the due_date
-     * has ended in timezone (UTC when absent) and outstanding_money is above zero; with them, at
-     * least one entry is overdue. Computed when the invoice is read.
-     * previous_attributes.is_overdue.anyOf[2] (Value): null. previous_attributes.issued_at
-     * (Optional): string or null. When the invoice was issued. Absent on a draft.
-     * previous_attributes.issued_at.anyOf[1] (Value): string. When the invoice was issued. Absent
-     * on a draft. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.issued_at.anyOf[2] (Value): null. previous_attributes.late_fees
-     * (Optional): Array of {@link InvoiceLateFeePreviousAttributes} or null. Late fees assessed on
-     * this invoice, each with its paid, waived, written-off, and outstanding amounts.
-     * settlement_amounts.late_fee_money is their assessed total minus waivers.
-     * previous_attributes.late_fees.anyOf[1] (Value): Array of {@link
-     * InvoiceLateFeePreviousAttributes}. Late fees assessed on this invoice, each with its paid,
-     * waived, written-off, and outstanding amounts. settlement_amounts.late_fee_money is their
-     * assessed total minus waivers. previous_attributes.late_fees.anyOf[1][] (Value): {@link
-     * InvoiceLateFeePreviousAttributes}. previous_attributes.late_fees.anyOf[2] (Value): null.
-     * previous_attributes.memo (Optional): string or null. Message to the customer, printed on the
-     * invoice and PDF. It cannot change after issue. `null` when unset.
-     * previous_attributes.memo.anyOf[1] (Value): string. Message to the customer, printed on the
-     * invoice and PDF. It cannot change after issue. `null` when unset.
-     * previous_attributes.memo.anyOf[2] (Value): null. previous_attributes.merchant_id (Optional):
-     * string or null. Merchant that owns this invoice. previous_attributes.merchant_id.anyOf[1]
-     * (Value): string. Merchant that owns this invoice. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
-     * (Optional): {@link MetadataMap} or null. Caller-owned metadata.
-     * previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
-     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.order (Optional):
-     * {@link ExpandedOrderSummaryPreviousAttributes} or null. Summary of the backing order.
-     * Returned only with expand=order. Present only when `expand` includes `order`; `null` when
-     * expanded and there is no related order. previous_attributes.order.anyOf[1] (Value): {@link
-     * ExpandedOrderSummaryPreviousAttributes}. previous_attributes.order.anyOf[2] (Value): null.
-     * previous_attributes.order_id (Optional): string or null. The order this invoice bills. Every
-     * invoice has one; quick pay creates it. previous_attributes.order_id.anyOf[1] (Value):
-     * string. The order this invoice bills. Every invoice has one; quick pay creates it. Example:
-     * "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.order_id.anyOf[2] (Value): null.
-     * previous_attributes.paid_at (Optional): string or null. When the invoice most recently
-     * became paid. Cleared when status leaves paid and set again on a later paid transition.
-     * previous_attributes.paid_at.anyOf[1] (Value): string. When the invoice most recently became
-     * paid. Cleared when status leaves paid and set again on a later paid transition. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.paid_at.anyOf[2] (Value):
-     * null. previous_attributes.payment_due (Optional): {@link
-     * InvoicePaymentDuePreviousAttributes} or null. The resolved due-date policy. Send this object
-     * back when updating the draft; payment_terms captures the term's current revision again.
-     * previous_attributes.payment_due.anyOf[1] (Value): {@link
-     * InvoicePaymentDuePreviousAttributes}. previous_attributes.payment_due.anyOf[2] (Value):
-     * null. previous_attributes.payment_terms_snapshot (Optional): {@link
-     * InvoicePaymentTermsSnapshotPreviousAttributes} or null. The payment term captured on the
-     * draft, with its due date rule and late fee policy. Later changes to the payment term don't
-     * affect this invoice. previous_attributes.payment_terms_snapshot.anyOf[1] (Value): {@link
-     * InvoicePaymentTermsSnapshotPreviousAttributes}.
-     * previous_attributes.payment_terms_snapshot.anyOf[2] (Value): null.
-     * previous_attributes.placing_checkout_session_id (Optional): string or null. The checkout
-     * session whose buyer placed this invoice's order on account. Null when you created the
-     * invoice yourself. previous_attributes.placing_checkout_session_id.anyOf[1] (Value): string.
-     * The checkout session whose buyer placed this invoice's order on account. Null when you
-     * created the invoice yourself. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
-     * previous_attributes.placing_checkout_session_id.anyOf[2] (Value): null.
-     * previous_attributes.platform_fee_rule (Optional): {@link PlatformFeeRulePreviousAttributes}
-     * or null. The active rule for payments Flint collects for this invoice. Omitted when no rule
-     * is set. previous_attributes.platform_fee_rule.anyOf[1] (Value): {@link
-     * PlatformFeeRulePreviousAttributes}. previous_attributes.platform_fee_rule.anyOf[2] (Value):
-     * null. previous_attributes.po_number (Optional): string or null. The buyer's purchase order
-     * number, printed on the invoice and PDF. It cannot change after issue. `null` when unset.
-     * previous_attributes.po_number.anyOf[1] (Value): string. The buyer's purchase order number,
-     * printed on the invoice and PDF. It cannot change after issue. `null` when unset.
-     * previous_attributes.po_number.anyOf[2] (Value): null. previous_attributes.pricing_amounts
-     * (Optional): {@link PricingAmountsPreviousAttributes} or null. The invoice pricing totals,
-     * frozen at issue. A draft previews the backing order. total_money excludes late fees, which
-     * are in settlement_amounts.late_fee_money. previous_attributes.pricing_amounts.anyOf[1]
-     * (Value): {@link PricingAmountsPreviousAttributes}.
-     * previous_attributes.pricing_amounts.anyOf[2] (Value): null.
-     * previous_attributes.recipient_email (Optional): string or null. Where Flint emails the
-     * invoice and its reminders. Email delivery requires it at issue. `null` when unset.
-     * previous_attributes.recipient_email.anyOf[1] (Value): string. Where Flint emails the invoice
-     * and its reminders. Email delivery requires it at issue. `null` when unset.
-     * previous_attributes.recipient_email.anyOf[2] (Value): null. previous_attributes.reference
-     * (Optional): string or null. Your reference for the invoice, printed on the invoice and PDF.
-     * The buyer's purchase order number goes in po_number. It cannot change after issue. `null`
-     * when unset. previous_attributes.reference.anyOf[1] (Value): string. Your reference for the
-     * invoice, printed on the invoice and PDF. The buyer's purchase order number goes in
-     * po_number. It cannot change after issue. `null` when unset.
-     * previous_attributes.reference.anyOf[2] (Value): null. previous_attributes.refund_status
-     * (Optional): string or null. How much of the collected money has been refunded. It doesn't
-     * change status. Value enum: "none", "partially_refunded", "refunded".
-     * previous_attributes.refund_status.anyOf[1] (Value): string. How much of the collected money
-     * has been refunded. It doesn't change status. Value enum: "none", "partially_refunded",
-     * "refunded". previous_attributes.refund_status.anyOf[2] (Value): null.
-     * previous_attributes.reminders_paused (Optional): boolean or null. Whether automatic
-     * reminders are paused. Set reminders_paused on PATCH /v1/invoices/{invoice_id} to change it.
-     * previous_attributes.reminders_paused.anyOf[1] (Value): boolean. Whether automatic reminders
-     * are paused. Set reminders_paused on PATCH /v1/invoices/{invoice_id} to change it.
-     * previous_attributes.reminders_paused.anyOf[2] (Value): null.
-     * previous_attributes.reminders_paused_at (Optional): string or null. When automatic reminders
-     * were paused. Absent while reminders are active.
-     * previous_attributes.reminders_paused_at.anyOf[1] (Value): string. When automatic reminders
-     * were paused. Absent while reminders are active. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.reminders_paused_at.anyOf[2] (Value): null.
-     * previous_attributes.remit_to_address (Optional): {@link AddressPreviousAttributes} or null.
-     * Where the buyer sends offline payments, shown on the invoice. Defaults to the invoice
-     * settings remit-to address. previous_attributes.remit_to_address.anyOf[1] (Value): {@link
-     * AddressPreviousAttributes}. previous_attributes.remit_to_address.anyOf[2] (Value): null.
-     * previous_attributes.schedule_entries (Optional): Array of {@link
-     * InvoiceScheduleEntryPreviousAttributes} or null. The payment schedule, in schedule order.
-     * Always [] when the invoice has no schedule and is collected in one balance.
-     * previous_attributes.schedule_entries.anyOf[1] (Value): Array of {@link
-     * InvoiceScheduleEntryPreviousAttributes}. The payment schedule, in schedule order. Always []
-     * when the invoice has no schedule and is collected in one balance.
-     * previous_attributes.schedule_entries.anyOf[1][] (Value): {@link
-     * InvoiceScheduleEntryPreviousAttributes}. previous_attributes.schedule_entries.anyOf[2]
-     * (Value): null. previous_attributes.scheduled_issue_at (Optional): string or null. When Flint
-     * will issue and deliver this draft. `null` when no issue is scheduled. Cleared when the draft
-     * is issued or voided, or when you send null. previous_attributes.scheduled_issue_at.anyOf[1]
-     * (Value): string. When Flint will issue and deliver this draft. `null` when no issue is
-     * scheduled. Cleared when the draft is issued or voided, or when you send null. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.scheduled_issue_at.anyOf[2]
-     * (Value): null. previous_attributes.service_date (Optional): string or null. The calendar
-     * date of the billed service, in YYYY-MM-DD format. The invoice and PDF print it as written,
-     * without timezone conversion. `null` when unset. previous_attributes.service_date.anyOf[1]
-     * (Value): string. The calendar date of the billed service, in YYYY-MM-DD format. The invoice
-     * and PDF print it as written, without timezone conversion. `null` when unset. Format: date.
-     * Example: "2026-08-02". previous_attributes.service_date.anyOf[2] (Value): null.
-     * previous_attributes.settlement_amounts (Optional): {@link
-     * InvoiceSettlementAmountsPreviousAttributes} or null. Payments, refunds, write-offs,
-     * allocated credit notes, late fees, and the remaining invoice balance. The remaining balance
-     * equals billed_total_money minus paid_money, credited_money, and written_off_money, floored
-     * at zero. It is 0 on paid, credited, uncollectible, and voided invoices, and equals the
-     * invoice price on a draft. Refunds and card chargebacks don't change it. Lost bank returns
-     * reopen the balance. previous_attributes.settlement_amounts.anyOf[1] (Value): {@link
-     * InvoiceSettlementAmountsPreviousAttributes}. previous_attributes.settlement_amounts.anyOf[2]
-     * (Value): null. previous_attributes.snapshot (Optional): {@link
-     * InvoiceSnapshotPreviousAttributes} or null. The billing content of the invoice: line items,
-     * discounts, charges, tip, and tax. A draft previews the backing order; issue freezes it, and
-     * later order changes don't reach an issued invoice. previous_attributes.snapshot.anyOf[1]
-     * (Value): {@link InvoiceSnapshotPreviousAttributes}. previous_attributes.snapshot.anyOf[2]
-     * (Value): null. previous_attributes.status (Optional): string or null. Current invoice
-     * status. paid and credited close the current balance and can reopen to open or partially_paid
-     * after a payment or credit allocation reversal; invoice.reopened reports that change. An
-     * uncollectible invoice accepts manual recovery payments and becomes paid when fully
-     * recovered; reversals restore the write-off. voided is final. Refunds change refund_status
-     * without reopening the balance. An ACH bank return reverses paid_money and reopens the
-     * balance. A lost card chargeback leaves paid_money, the balance, and status unchanged;
-     * collecting it again requires a new invoice. Value enum: "draft", "open", "partially_paid",
-     * "paid", "voided", "uncollectible", "credited". previous_attributes.status.anyOf[1] (Value):
-     * string. Current invoice status. paid and credited close the current balance and can reopen
-     * to open or partially_paid after a payment or credit allocation reversal; invoice.reopened
-     * reports that change. An uncollectible invoice accepts manual recovery payments and becomes
-     * paid when fully recovered; reversals restore the write-off. voided is final. Refunds change
-     * refund_status without reopening the balance. An ACH bank return reverses paid_money and
-     * reopens the balance. A lost card chargeback leaves paid_money, the balance, and status
-     * unchanged; collecting it again requires a new invoice. Value enum: "draft", "open",
-     * "partially_paid", "paid", "voided", "uncollectible", "credited".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_id
-     * (Optional): string or null. The subscription the backing order belongs to, copied when the
-     * draft is created and never changed. `null` when the order isn't part of a subscription.
-     * previous_attributes.subscription_id.anyOf[1] (Value): string. The subscription the backing
-     * order belongs to, copied when the draft is created and never changed. `null` when the order
-     * isn't part of a subscription. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
-     * previous_attributes.subscription_id.anyOf[2] (Value): null.
-     * previous_attributes.supported_actions (Optional): Array of string or null. Lifecycle actions
-     * Flint accepts for this resource now, based on stored state. Independent of the caller's
-     * permissions; each action still requires its route's scope. Always [] when no action is
-     * available. [] enum: "collect", "issue", "mark_uncollectible", "void".
-     * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
-     * Flint accepts for this resource now, based on stored state. Independent of the caller's
-     * permissions; each action still requires its route's scope. Always [] when no action is
-     * available. [] enum: "collect", "issue", "mark_uncollectible", "void".
-     * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "collect",
-     * "issue", "mark_uncollectible", "void". previous_attributes.supported_actions.anyOf[2]
-     * (Value): null. previous_attributes.timezone (Optional): string or null. IANA time zone
-     * snapshot for invoice due dates, reminders, and late fee calendar days. Taken from the
-     * merchant's timezone when the draft is written, or UTC when unset. Later merchant changes do
-     * not alter this invoice's calendar. previous_attributes.timezone.anyOf[1] (Value): string.
-     * IANA time zone snapshot for invoice due dates, reminders, and late fee calendar days. Taken
-     * from the merchant's timezone when the draft is written, or UTC when unset. Later merchant
-     * changes do not alter this invoice's calendar. previous_attributes.timezone.anyOf[2] (Value):
-     * null. previous_attributes.uncollectible_at (Optional): string or null. When the invoice was
-     * marked uncollectible. previous_attributes.uncollectible_at.anyOf[1] (Value): string. When
-     * the invoice was marked uncollectible. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.uncollectible_at.anyOf[2] (Value): null. previous_attributes.updated_at
-     * (Optional): string or null. When the invoice last changed.
-     * previous_attributes.updated_at.anyOf[1] (Value): string. When the invoice last changed.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2]
-     * (Value): null. previous_attributes.version (Optional): integer or null. Current invoice
-     * version. Send this as expected_version when updating the draft.
-     * previous_attributes.version.anyOf[1] (Value): integer. Current invoice version. Send this as
-     * expected_version when updating the draft. Format: int64. minimum: 1.
-     * previous_attributes.version.anyOf[2] (Value): null. previous_attributes.viewed_at
-     * (Optional): string or null. When the buyer first opened the invoice through its hosted
-     * invoice link. Recorded on a best-effort basis. previous_attributes.viewed_at.anyOf[1]
-     * (Value): string. When the buyer first opened the invoice through its hosted invoice link.
-     * Recorded on a best-effort basis. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.viewed_at.anyOf[2] (Value): null. previous_attributes.voided_at
-     * (Optional): string or null. When the invoice was voided.
-     * previous_attributes.voided_at.anyOf[1] (Value): string. When the invoice was voided. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.voided_at.anyOf[2] (Value):
-     * null.
-     */
-    "data"?: {
-        /** The resource snapshot, without expansions. Webhooks omit these fields: `public_url`. */
-        "object": WebhookInvoice;
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. cc_emails (Optional): Array of string or null.
-         * Additional recipients copied on the invoice email and every reminder. cc_emails.anyOf[1]
-         * (Value): Array of string. Additional recipients copied on the invoice email and every
-         * reminder. cc_emails.anyOf[1][] (Value): string. cc_emails.anyOf[2] (Value): null.
-         * closed_at (Optional): string or null. When the current closed interval began. Cleared
-         * when status returns to open or partially_paid. A direct move between closed statuses
-         * preserves this timestamp. closed_at.anyOf[1] (Value): string. When the current closed
-         * interval began. Cleared when status returns to open or partially_paid. A direct move
-         * between closed statuses preserves this timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". closed_at.anyOf[2] (Value): null. collection (Optional): {@link
-         * InvoiceCollectionPreviousAttributes} or null. How this invoice is collected, resolved
-         * when the draft is written. Send this object back when updating its collection policy.
-         * collection.anyOf[1] (Value): {@link InvoiceCollectionPreviousAttributes}.
-         * collection.anyOf[2] (Value): null. collection_block_status (Optional): string or null.
-         * Whether collection is blocked. While it is inventory_blocked, collection attempts return
-         * 409 ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum: "none",
-         * "inventory_blocked", "resolved". collection_block_status.anyOf[1] (Value): string.
-         * Whether collection is blocked. While it is inventory_blocked, collection attempts return
-         * 409 ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum: "none",
-         * "inventory_blocked", "resolved". collection_block_status.anyOf[2] (Value): null.
-         * created_at (Optional): string or null. When the invoice was created. created_at.anyOf[1]
-         * (Value): string. When the invoice was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
-         * currently_due_schedule_entry_id (Optional): string or null. The schedule entry that the
-         * next online payment applies to. Omitted when there is no schedule or no eligible entry
-         * due now. currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule entry
-         * that the next online payment applies to. Omitted when there is no schedule or no
-         * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
-         * currently_due_schedule_entry_id.anyOf[2] (Value): null. customer (Optional): {@link
-         * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer.
-         * Returned only with expand=customer. Present only when `expand` includes `customer`;
-         * `null` when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
-         * ExpandedCustomerSummaryPreviousAttributes}. customer.anyOf[2] (Value): null. customer_id
-         * (Optional): string or null. Customer billed by this invoice. Absent when the invoice has
-         * no customer. customer_id.anyOf[1] (Value): string. Customer billed by this invoice.
-         * Absent when the invoice has no customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-         * customer_id.anyOf[2] (Value): null. delivery_mode (Optional): string or null. How issue
-         * delivered the invoice. Value enum: "email", "caller_managed". delivery_mode.anyOf[1]
-         * (Value): string. How issue delivered the invoice. Value enum: "email", "caller_managed".
-         * delivery_mode.anyOf[2] (Value): null. due_date (Optional): string or null. Calendar due
-         * date in YYYY-MM-DD format, interpreted in timezone (UTC when absent). The outstanding
-         * balance becomes overdue only after this date ends. Automatic collection runs at the
-         * later of issue and the start of this date. With payment terms, issue computes this date
-         * from issued_at. Absent when there is no due date. due_date.anyOf[1] (Value): string.
-         * Calendar due date in YYYY-MM-DD format, interpreted in timezone (UTC when absent). The
-         * outstanding balance becomes overdue only after this date ends. Automatic collection runs
-         * at the later of issue and the start of this date. With payment terms, issue computes
-         * this date from issued_at. Absent when there is no due date. Format: date. Example:
-         * "2026-08-02". due_date.anyOf[2] (Value): null. external_reference_id (Optional): string
-         * or null. Caller-owned identifier for this resource in an external system. Use it as your
-         * sync key: it isn't printed on the invoice. `null` when unset.
-         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
-         * resource in an external system. Use it as your sync key: it isn't printed on the
-         * invoice. `null` when unset. minLength: 1. maxLength: 255. Example: "warehouse-1842".
-         * external_reference_id.anyOf[2] (Value): null. footer (Optional): string or null. Fine
-         * print at the bottom of the invoice and PDF. It cannot change after issue. `null` when
-         * unset. footer.anyOf[1] (Value): string. Fine print at the bottom of the invoice and PDF.
-         * It cannot change after issue. `null` when unset. footer.anyOf[2] (Value): null.
-         * idempotency_key (Optional): string or null. The Idempotency-Key of the request that
-         * created this resource. `null` when that request sent no key, Flint created the resource,
-         * the reader isn't the caller that created it (another app install, a buyer, or the
-         * merchant reading an app's or buyer's record), or the caller that created an older record
-         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
-         * including replayed responses and webhook events, can return `null`. To find a key that a
-         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
-         * merchants get `null`. `/v1/me` responses do not include this field.
-         * idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the request that
-         * created this resource. `null` when that request sent no key, Flint created the resource,
-         * the reader isn't the caller that created it (another app install, a buyer, or the
-         * merchant reading an app's or buyer's record), or the caller that created an older record
-         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
-         * including replayed responses and webhook events, can return `null`. To find a key that a
-         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
-         * merchants get `null`. `/v1/me` responses do not include this field.
-         * idempotency_key.anyOf[2] (Value): null. invoice_id (Optional): string or null. Flint
-         * invoice ID. invoice_id.anyOf[1] (Value): string. Flint invoice ID. Example:
-         * "inv_01KEZF7C00A5GEBMWHEAJFSAR4". invoice_id.anyOf[2] (Value): null. invoice_number
-         * (Optional): string or null. Sequential document number assigned when the invoice is
-         * issued. Numbering is per merchant, with test and live mode numbered independently.
-         * invoice_number.anyOf[1] (Value): string. Sequential document number assigned when the
-         * invoice is issued. Numbering is per merchant, with test and live mode numbered
-         * independently. invoice_number.anyOf[2] (Value): null. is_overdue (Optional): boolean or
-         * null. Whether the invoice is open or partially_paid and past due with a balance
-         * remaining. Without schedule_entries, the due_date has ended in timezone (UTC when
-         * absent) and outstanding_money is above zero; with them, at least one entry is overdue.
-         * Computed when the invoice is read. is_overdue.anyOf[1] (Value): boolean. Whether the
-         * invoice is open or partially_paid and past due with a balance remaining. Without
-         * schedule_entries, the due_date has ended in timezone (UTC when absent) and
-         * outstanding_money is above zero; with them, at least one entry is overdue. Computed when
-         * the invoice is read. is_overdue.anyOf[2] (Value): null. issued_at (Optional): string or
-         * null. When the invoice was issued. Absent on a draft. issued_at.anyOf[1] (Value):
-         * string. When the invoice was issued. Absent on a draft. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". issued_at.anyOf[2] (Value): null. late_fees (Optional): Array of
-         * {@link InvoiceLateFeePreviousAttributes} or null. Late fees assessed on this invoice,
-         * each with its paid, waived, written-off, and outstanding amounts.
-         * settlement_amounts.late_fee_money is their assessed total minus waivers.
-         * late_fees.anyOf[1] (Value): Array of {@link InvoiceLateFeePreviousAttributes}. Late fees
-         * assessed on this invoice, each with its paid, waived, written-off, and outstanding
-         * amounts. settlement_amounts.late_fee_money is their assessed total minus waivers.
-         * late_fees.anyOf[1][] (Value): {@link InvoiceLateFeePreviousAttributes}.
-         * late_fees.anyOf[2] (Value): null. memo (Optional): string or null. Message to the
-         * customer, printed on the invoice and PDF. It cannot change after issue. `null` when
-         * unset. memo.anyOf[1] (Value): string. Message to the customer, printed on the invoice
-         * and PDF. It cannot change after issue. `null` when unset. memo.anyOf[2] (Value): null.
-         * merchant_id (Optional): string or null. Merchant that owns this invoice.
-         * merchant_id.anyOf[1] (Value): string. Merchant that owns this invoice. Example:
-         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. metadata
-         * (Optional): {@link MetadataMap} or null. Caller-owned metadata. metadata.anyOf[1]
-         * (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null. order (Optional): {@link
-         * ExpandedOrderSummaryPreviousAttributes} or null. Summary of the backing order. Returned
-         * only with expand=order. Present only when `expand` includes `order`; `null` when
-         * expanded and there is no related order. order.anyOf[1] (Value): {@link
-         * ExpandedOrderSummaryPreviousAttributes}. order.anyOf[2] (Value): null. order_id
-         * (Optional): string or null. The order this invoice bills. Every invoice has one; quick
-         * pay creates it. order_id.anyOf[1] (Value): string. The order this invoice bills. Every
-         * invoice has one; quick pay creates it. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
-         * order_id.anyOf[2] (Value): null. paid_at (Optional): string or null. When the invoice
-         * most recently became paid. Cleared when status leaves paid and set again on a later paid
-         * transition. paid_at.anyOf[1] (Value): string. When the invoice most recently became
-         * paid. Cleared when status leaves paid and set again on a later paid transition. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". paid_at.anyOf[2] (Value): null. payment_due
-         * (Optional): {@link InvoicePaymentDuePreviousAttributes} or null. The resolved due-date
-         * policy. Send this object back when updating the draft; payment_terms captures the term's
-         * current revision again. payment_due.anyOf[1] (Value): {@link
-         * InvoicePaymentDuePreviousAttributes}. payment_due.anyOf[2] (Value): null.
-         * payment_terms_snapshot (Optional): {@link InvoicePaymentTermsSnapshotPreviousAttributes}
-         * or null. The payment term captured on the draft, with its due date rule and late fee
-         * policy. Later changes to the payment term don't affect this invoice.
-         * payment_terms_snapshot.anyOf[1] (Value): {@link
-         * InvoicePaymentTermsSnapshotPreviousAttributes}. payment_terms_snapshot.anyOf[2] (Value):
-         * null. placing_checkout_session_id (Optional): string or null. The checkout session whose
-         * buyer placed this invoice's order on account. Null when you created the invoice
-         * yourself. placing_checkout_session_id.anyOf[1] (Value): string. The checkout session
-         * whose buyer placed this invoice's order on account. Null when you created the invoice
-         * yourself. Example: "cs_01KEZF7C004JRWFW43H037MQRN". placing_checkout_session_id.anyOf[2]
-         * (Value): null. platform_fee_rule (Optional): {@link PlatformFeeRulePreviousAttributes}
-         * or null. The active rule for payments Flint collects for this invoice. Omitted when no
-         * rule is set. platform_fee_rule.anyOf[1] (Value): {@link
-         * PlatformFeeRulePreviousAttributes}. platform_fee_rule.anyOf[2] (Value): null. po_number
-         * (Optional): string or null. The buyer's purchase order number, printed on the invoice
-         * and PDF. It cannot change after issue. `null` when unset. po_number.anyOf[1] (Value):
-         * string. The buyer's purchase order number, printed on the invoice and PDF. It cannot
-         * change after issue. `null` when unset. po_number.anyOf[2] (Value): null. pricing_amounts
-         * (Optional): {@link PricingAmountsPreviousAttributes} or null. The invoice pricing
-         * totals, frozen at issue. A draft previews the backing order. total_money excludes late
-         * fees, which are in settlement_amounts.late_fee_money. pricing_amounts.anyOf[1] (Value):
-         * {@link PricingAmountsPreviousAttributes}. pricing_amounts.anyOf[2] (Value): null.
-         * recipient_email (Optional): string or null. Where Flint emails the invoice and its
-         * reminders. Email delivery requires it at issue. `null` when unset.
-         * recipient_email.anyOf[1] (Value): string. Where Flint emails the invoice and its
-         * reminders. Email delivery requires it at issue. `null` when unset.
-         * recipient_email.anyOf[2] (Value): null. reference (Optional): string or null. Your
-         * reference for the invoice, printed on the invoice and PDF. The buyer's purchase order
-         * number goes in po_number. It cannot change after issue. `null` when unset.
-         * reference.anyOf[1] (Value): string. Your reference for the invoice, printed on the
-         * invoice and PDF. The buyer's purchase order number goes in po_number. It cannot change
-         * after issue. `null` when unset. reference.anyOf[2] (Value): null. refund_status
-         * (Optional): string or null. How much of the collected money has been refunded. It
-         * doesn't change status. Value enum: "none", "partially_refunded", "refunded".
-         * refund_status.anyOf[1] (Value): string. How much of the collected money has been
-         * refunded. It doesn't change status. Value enum: "none", "partially_refunded",
-         * "refunded". refund_status.anyOf[2] (Value): null. reminders_paused (Optional): boolean
-         * or null. Whether automatic reminders are paused. Set reminders_paused on PATCH
-         * /v1/invoices/{invoice_id} to change it. reminders_paused.anyOf[1] (Value): boolean.
-         * Whether automatic reminders are paused. Set reminders_paused on PATCH
-         * /v1/invoices/{invoice_id} to change it. reminders_paused.anyOf[2] (Value): null.
-         * reminders_paused_at (Optional): string or null. When automatic reminders were paused.
-         * Absent while reminders are active. reminders_paused_at.anyOf[1] (Value): string. When
-         * automatic reminders were paused. Absent while reminders are active. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". reminders_paused_at.anyOf[2] (Value): null.
-         * remit_to_address (Optional): {@link AddressPreviousAttributes} or null. Where the buyer
-         * sends offline payments, shown on the invoice. Defaults to the invoice settings remit-to
-         * address. remit_to_address.anyOf[1] (Value): {@link AddressPreviousAttributes}.
-         * remit_to_address.anyOf[2] (Value): null. schedule_entries (Optional): Array of {@link
-         * InvoiceScheduleEntryPreviousAttributes} or null. The payment schedule, in schedule
-         * order. Always [] when the invoice has no schedule and is collected in one balance.
-         * schedule_entries.anyOf[1] (Value): Array of {@link
-         * InvoiceScheduleEntryPreviousAttributes}. The payment schedule, in schedule order. Always
-         * [] when the invoice has no schedule and is collected in one balance.
-         * schedule_entries.anyOf[1][] (Value): {@link InvoiceScheduleEntryPreviousAttributes}.
-         * schedule_entries.anyOf[2] (Value): null. scheduled_issue_at (Optional): string or null.
-         * When Flint will issue and deliver this draft. `null` when no issue is scheduled. Cleared
-         * when the draft is issued or voided, or when you send null. scheduled_issue_at.anyOf[1]
-         * (Value): string. When Flint will issue and deliver this draft. `null` when no issue is
-         * scheduled. Cleared when the draft is issued or voided, or when you send null. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". scheduled_issue_at.anyOf[2] (Value): null.
-         * service_date (Optional): string or null. The calendar date of the billed service, in
-         * YYYY-MM-DD format. The invoice and PDF print it as written, without timezone conversion.
-         * `null` when unset. service_date.anyOf[1] (Value): string. The calendar date of the
-         * billed service, in YYYY-MM-DD format. The invoice and PDF print it as written, without
-         * timezone conversion. `null` when unset. Format: date. Example: "2026-08-02".
-         * service_date.anyOf[2] (Value): null. settlement_amounts (Optional): {@link
-         * InvoiceSettlementAmountsPreviousAttributes} or null. Payments, refunds, write-offs,
-         * allocated credit notes, late fees, and the remaining invoice balance. The remaining
-         * balance equals billed_total_money minus paid_money, credited_money, and
-         * written_off_money, floored at zero. It is 0 on paid, credited, uncollectible, and voided
-         * invoices, and equals the invoice price on a draft. Refunds and card chargebacks don't
-         * change it. Lost bank returns reopen the balance. settlement_amounts.anyOf[1] (Value):
-         * {@link InvoiceSettlementAmountsPreviousAttributes}. settlement_amounts.anyOf[2] (Value):
-         * null. snapshot (Optional): {@link InvoiceSnapshotPreviousAttributes} or null. The
-         * billing content of the invoice: line items, discounts, charges, tip, and tax. A draft
-         * previews the backing order; issue freezes it, and later order changes don't reach an
-         * issued invoice. snapshot.anyOf[1] (Value): {@link InvoiceSnapshotPreviousAttributes}.
-         * snapshot.anyOf[2] (Value): null. status (Optional): string or null. Current invoice
-         * status. paid and credited close the current balance and can reopen to open or
-         * partially_paid after a payment or credit allocation reversal; invoice.reopened reports
-         * that change. An uncollectible invoice accepts manual recovery payments and becomes paid
-         * when fully recovered; reversals restore the write-off. voided is final. Refunds change
-         * refund_status without reopening the balance. An ACH bank return reverses paid_money and
-         * reopens the balance. A lost card chargeback leaves paid_money, the balance, and status
-         * unchanged; collecting it again requires a new invoice. Value enum: "draft", "open",
-         * "partially_paid", "paid", "voided", "uncollectible", "credited". status.anyOf[1]
-         * (Value): string. Current invoice status. paid and credited close the current balance and
-         * can reopen to open or partially_paid after a payment or credit allocation reversal;
-         * invoice.reopened reports that change. An uncollectible invoice accepts manual recovery
-         * payments and becomes paid when fully recovered; reversals restore the write-off. voided
-         * is final. Refunds change refund_status without reopening the balance. An ACH bank return
-         * reverses paid_money and reopens the balance. A lost card chargeback leaves paid_money,
-         * the balance, and status unchanged; collecting it again requires a new invoice. Value
-         * enum: "draft", "open", "partially_paid", "paid", "voided", "uncollectible", "credited".
-         * status.anyOf[2] (Value): null. subscription_id (Optional): string or null. The
-         * subscription the backing order belongs to, copied when the draft is created and never
-         * changed. `null` when the order isn't part of a subscription. subscription_id.anyOf[1]
-         * (Value): string. The subscription the backing order belongs to, copied when the draft is
-         * created and never changed. `null` when the order isn't part of a subscription. Example:
-         * "sub_01KEZF7C00BVRE8YDBXQB74BBM". subscription_id.anyOf[2] (Value): null.
-         * supported_actions (Optional): Array of string or null. Lifecycle actions Flint accepts
-         * for this resource now, based on stored state. Independent of the caller's permissions;
-         * each action still requires its route's scope. Always [] when no action is available. []
-         * enum: "collect", "issue", "mark_uncollectible", "void". supported_actions.anyOf[1]
-         * (Value): Array of string. Lifecycle actions Flint accepts for this resource now, based
-         * on stored state. Independent of the caller's permissions; each action still requires its
-         * route's scope. Always [] when no action is available. [] enum: "collect", "issue",
-         * "mark_uncollectible", "void". supported_actions.anyOf[1][] (Value): string. Value enum:
-         * "collect", "issue", "mark_uncollectible", "void". supported_actions.anyOf[2] (Value):
-         * null. timezone (Optional): string or null. IANA time zone snapshot for invoice due
-         * dates, reminders, and late fee calendar days. Taken from the merchant's timezone when
-         * the draft is written, or UTC when unset. Later merchant changes do not alter this
-         * invoice's calendar. timezone.anyOf[1] (Value): string. IANA time zone snapshot for
-         * invoice due dates, reminders, and late fee calendar days. Taken from the merchant's
-         * timezone when the draft is written, or UTC when unset. Later merchant changes do not
-         * alter this invoice's calendar. timezone.anyOf[2] (Value): null. uncollectible_at
-         * (Optional): string or null. When the invoice was marked uncollectible.
-         * uncollectible_at.anyOf[1] (Value): string. When the invoice was marked uncollectible.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". uncollectible_at.anyOf[2] (Value):
-         * null. updated_at (Optional): string or null. When the invoice last changed.
-         * updated_at.anyOf[1] (Value): string. When the invoice last changed. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version (Optional):
-         * integer or null. Current invoice version. Send this as expected_version when updating
-         * the draft. version.anyOf[1] (Value): integer. Current invoice version. Send this as
-         * expected_version when updating the draft. Format: int64. minimum: 1. version.anyOf[2]
-         * (Value): null. viewed_at (Optional): string or null. When the buyer first opened the
-         * invoice through its hosted invoice link. Recorded on a best-effort basis.
-         * viewed_at.anyOf[1] (Value): string. When the buyer first opened the invoice through its
-         * hosted invoice link. Recorded on a best-effort basis. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". viewed_at.anyOf[2] (Value): null. voided_at (Optional): string
-         * or null. When the invoice was voided. voided_at.anyOf[1] (Value): string. When the
-         * invoice was voided. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * voided_at.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * Additional recipients copied on the invoice email and every reminder. anyOf[1]
-             * (Value): Array of string. Additional recipients copied on the invoice email and
-             * every reminder. anyOf[1][] (Value): string. anyOf[2] (Value): null.
-             */
-            "cc_emails"?: ((Array<string>) | (null));
-            /**
-             * When the current closed interval began. Cleared when status returns to open or
-             * partially_paid. A direct move between closed statuses preserves this timestamp.
-             * anyOf[1] (Value): string. When the current closed interval began. Cleared when
-             * status returns to open or partially_paid. A direct move between closed statuses
-             * preserves this timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-             * anyOf[2] (Value): null.
-             */
-            "closed_at"?: ((string) | (null));
-            /**
-             * How this invoice is collected, resolved when the draft is written. Send this object
-             * back when updating its collection policy. anyOf[1] (Value): {@link
-             * InvoiceCollectionPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "collection"?: ((InvoiceCollectionPreviousAttributes) | (null));
-            /**
-             * Whether collection is blocked. While it is inventory_blocked, collection attempts
-             * return 409 ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum:
-             * "none", "inventory_blocked", "resolved". anyOf[1] (Value): string. Whether
-             * collection is blocked. While it is inventory_blocked, collection attempts return 409
-             * ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum: "none",
-             * "inventory_blocked", "resolved". anyOf[2] (Value): null.
-             */
-            "collection_block_status"?: (("none" | "inventory_blocked" | "resolved" | (string & {})) | (null));
-            /**
-             * When the invoice was created. anyOf[1] (Value): string. When the invoice was
-             * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * The schedule entry that the next online payment applies to. Omitted when there is no
-             * schedule or no eligible entry due now. anyOf[1] (Value): string. The schedule entry
-             * that the next online payment applies to. Omitted when there is no schedule or no
-             * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R". anyOf[2]
-             * (Value): null.
-             */
-            "currently_due_schedule_entry_id"?: ((string) | (null));
-            /**
-             * Summary of the billed customer. Returned only with expand=customer. Present only
-             * when `expand` includes `customer`; `null` when expanded and there is no related
-             * customer. anyOf[1] (Value): {@link ExpandedCustomerSummaryPreviousAttributes}.
-             * anyOf[2] (Value): null.
-             */
-            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
-            /**
-             * Customer billed by this invoice. Absent when the invoice has no customer. anyOf[1]
-             * (Value): string. Customer billed by this invoice. Absent when the invoice has no
-             * customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". anyOf[2] (Value): null.
-             */
-            "customer_id"?: ((string) | (null));
-            /**
-             * How issue delivered the invoice. Value enum: "email", "caller_managed". anyOf[1]
-             * (Value): string. How issue delivered the invoice. Value enum: "email",
-             * "caller_managed". anyOf[2] (Value): null.
-             */
-            "delivery_mode"?: (("email" | "caller_managed" | (string & {})) | (null));
-            /**
-             * Calendar due date in YYYY-MM-DD format, interpreted in timezone (UTC when absent).
-             * The outstanding balance becomes overdue only after this date ends. Automatic
-             * collection runs at the later of issue and the start of this date. With payment
-             * terms, issue computes this date from issued_at. Absent when there is no due date.
-             * anyOf[1] (Value): string. Calendar due date in YYYY-MM-DD format, interpreted in
-             * timezone (UTC when absent). The outstanding balance becomes overdue only after this
-             * date ends. Automatic collection runs at the later of issue and the start of this
-             * date. With payment terms, issue computes this date from issued_at. Absent when there
-             * is no due date. Format: date. Example: "2026-08-02". anyOf[2] (Value): null.
-             */
-            "due_date"?: ((string) | (null));
-            /**
-             * Caller-owned identifier for this resource in an external system. Use it as your sync
-             * key: it isn't printed on the invoice. `null` when unset. anyOf[1] (Value): string.
-             * Caller-owned identifier for this resource in an external system. Use it as your sync
-             * key: it isn't printed on the invoice. `null` when unset. minLength: 1. maxLength:
-             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
-             */
-            "external_reference_id"?: ((string) | (null));
-            /**
-             * Fine print at the bottom of the invoice and PDF. It cannot change after issue.
-             * `null` when unset. anyOf[1] (Value): string. Fine print at the bottom of the invoice
-             * and PDF. It cannot change after issue. `null` when unset. anyOf[2] (Value): null.
-             */
-            "footer"?: ((string) | (null));
-            /**
-             * The Idempotency-Key of the request that created this resource. `null` when that
-             * request sent no key, Flint created the resource, the reader isn't the caller that
-             * created it (another app install, a buyer, or the merchant reading an app's or
-             * buyer's record), or the caller that created an older record is unknown. Filter its
-             * list with `idempotency_key` to find it. Recorded payloads, including replayed
-             * responses and webhook events, can return `null`. To find a key that a replay returns
-             * as `null`, read the resource. Buyer sessions on routes shared with merchants get
-             * `null`. `/v1/me` responses do not include this field. anyOf[1] (Value): string. The
-             * Idempotency-Key of the request that created this resource. `null` when that request
-             * sent no key, Flint created the resource, the reader isn't the caller that created it
-             * (another app install, a buyer, or the merchant reading an app's or buyer's record),
-             * or the caller that created an older record is unknown. Filter its list with
-             * `idempotency_key` to find it. Recorded payloads, including replayed responses and
-             * webhook events, can return `null`. To find a key that a replay returns as `null`,
-             * read the resource. Buyer sessions on routes shared with merchants get `null`.
-             * `/v1/me` responses do not include this field. anyOf[2] (Value): null.
-             */
-            "idempotency_key"?: ((string) | (null));
-            /**
-             * Flint invoice ID. anyOf[1] (Value): string. Flint invoice ID. Example:
-             * "inv_01KEZF7C00A5GEBMWHEAJFSAR4". anyOf[2] (Value): null.
-             */
-            "invoice_id"?: ((string) | (null));
-            /**
-             * Sequential document number assigned when the invoice is issued. Numbering is per
-             * merchant, with test and live mode numbered independently. anyOf[1] (Value): string.
-             * Sequential document number assigned when the invoice is issued. Numbering is per
-             * merchant, with test and live mode numbered independently. anyOf[2] (Value): null.
-             */
-            "invoice_number"?: ((string) | (null));
-            /**
-             * Whether the invoice is open or partially_paid and past due with a balance remaining.
-             * Without schedule_entries, the due_date has ended in timezone (UTC when absent) and
-             * outstanding_money is above zero; with them, at least one entry is overdue. Computed
-             * when the invoice is read. anyOf[1] (Value): boolean. Whether the invoice is open or
-             * partially_paid and past due with a balance remaining. Without schedule_entries, the
-             * due_date has ended in timezone (UTC when absent) and outstanding_money is above
-             * zero; with them, at least one entry is overdue. Computed when the invoice is read.
-             * anyOf[2] (Value): null.
-             */
-            "is_overdue"?: ((boolean) | (null));
-            /**
-             * When the invoice was issued. Absent on a draft. anyOf[1] (Value): string. When the
-             * invoice was issued. Absent on a draft. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "issued_at"?: ((string) | (null));
-            /**
-             * Late fees assessed on this invoice, each with its paid, waived, written-off, and
-             * outstanding amounts. settlement_amounts.late_fee_money is their assessed total minus
-             * waivers. anyOf[1] (Value): Array of {@link InvoiceLateFeePreviousAttributes}. Late
-             * fees assessed on this invoice, each with its paid, waived, written-off, and
-             * outstanding amounts. settlement_amounts.late_fee_money is their assessed total minus
-             * waivers. anyOf[1][] (Value): {@link InvoiceLateFeePreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "late_fees"?: ((Array<InvoiceLateFeePreviousAttributes>) | (null));
-            /**
-             * Message to the customer, printed on the invoice and PDF. It cannot change after
-             * issue. `null` when unset. anyOf[1] (Value): string. Message to the customer, printed
-             * on the invoice and PDF. It cannot change after issue. `null` when unset. anyOf[2]
-             * (Value): null.
-             */
-            "memo"?: ((string) | (null));
-            /**
-             * Merchant that owns this invoice. anyOf[1] (Value): string. Merchant that owns this
-             * invoice. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
-             */
-            "merchant_id"?: ((string) | (null));
-            /**
-             * Caller-owned metadata. anyOf[1] (Value): {@link MetadataMap}. anyOf[2] (Value):
-             * null.
-             */
-            "metadata"?: ((MetadataMap) | (null));
-            /**
-             * Summary of the backing order. Returned only with expand=order. Present only when
-             * `expand` includes `order`; `null` when expanded and there is no related order.
-             * anyOf[1] (Value): {@link ExpandedOrderSummaryPreviousAttributes}. anyOf[2] (Value):
-             * null.
-             */
-            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
-            /**
-             * The order this invoice bills. Every invoice has one; quick pay creates it. anyOf[1]
-             * (Value): string. The order this invoice bills. Every invoice has one; quick pay
-             * creates it. Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
-             */
-            "order_id"?: ((string) | (null));
-            /**
-             * When the invoice most recently became paid. Cleared when status leaves paid and set
-             * again on a later paid transition. anyOf[1] (Value): string. When the invoice most
-             * recently became paid. Cleared when status leaves paid and set again on a later paid
-             * transition. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value):
-             * null.
-             */
-            "paid_at"?: ((string) | (null));
-            /**
-             * The resolved due-date policy. Send this object back when updating the draft;
-             * payment_terms captures the term's current revision again. anyOf[1] (Value): {@link
-             * InvoicePaymentDuePreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "payment_due"?: ((InvoicePaymentDuePreviousAttributes) | (null));
-            /**
-             * The payment term captured on the draft, with its due date rule and late fee policy.
-             * Later changes to the payment term don't affect this invoice. anyOf[1] (Value):
-             * {@link InvoicePaymentTermsSnapshotPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "payment_terms_snapshot"?: ((InvoicePaymentTermsSnapshotPreviousAttributes) | (null));
-            /**
-             * The checkout session whose buyer placed this invoice's order on account. Null when
-             * you created the invoice yourself. anyOf[1] (Value): string. The checkout session
-             * whose buyer placed this invoice's order on account. Null when you created the
-             * invoice yourself. Example: "cs_01KEZF7C004JRWFW43H037MQRN". anyOf[2] (Value): null.
-             */
-            "placing_checkout_session_id"?: ((string) | (null));
-            /**
-             * The active rule for payments Flint collects for this invoice. Omitted when no rule
-             * is set. anyOf[1] (Value): {@link PlatformFeeRulePreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "platform_fee_rule"?: ((PlatformFeeRulePreviousAttributes) | (null));
-            /**
-             * The buyer's purchase order number, printed on the invoice and PDF. It cannot change
-             * after issue. `null` when unset. anyOf[1] (Value): string. The buyer's purchase order
-             * number, printed on the invoice and PDF. It cannot change after issue. `null` when
-             * unset. anyOf[2] (Value): null.
-             */
-            "po_number"?: ((string) | (null));
-            /**
-             * The invoice pricing totals, frozen at issue. A draft previews the backing order.
-             * total_money excludes late fees, which are in settlement_amounts.late_fee_money.
-             * anyOf[1] (Value): {@link PricingAmountsPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "pricing_amounts"?: ((PricingAmountsPreviousAttributes) | (null));
-            /**
-             * Where Flint emails the invoice and its reminders. Email delivery requires it at
-             * issue. `null` when unset. anyOf[1] (Value): string. Where Flint emails the invoice
-             * and its reminders. Email delivery requires it at issue. `null` when unset. anyOf[2]
-             * (Value): null.
-             */
-            "recipient_email"?: ((string) | (null));
-            /**
-             * Your reference for the invoice, printed on the invoice and PDF. The buyer's purchase
-             * order number goes in po_number. It cannot change after issue. `null` when unset.
-             * anyOf[1] (Value): string. Your reference for the invoice, printed on the invoice and
-             * PDF. The buyer's purchase order number goes in po_number. It cannot change after
-             * issue. `null` when unset. anyOf[2] (Value): null.
-             */
-            "reference"?: ((string) | (null));
-            /**
-             * How much of the collected money has been refunded. It doesn't change status. Value
-             * enum: "none", "partially_refunded", "refunded". anyOf[1] (Value): string. How much
-             * of the collected money has been refunded. It doesn't change status. Value enum:
-             * "none", "partially_refunded", "refunded". anyOf[2] (Value): null.
-             */
-            "refund_status"?: (("none" | "partially_refunded" | "refunded" | (string & {})) | (null));
-            /**
-             * Whether automatic reminders are paused. Set reminders_paused on PATCH
-             * /v1/invoices/{invoice_id} to change it. anyOf[1] (Value): boolean. Whether automatic
-             * reminders are paused. Set reminders_paused on PATCH /v1/invoices/{invoice_id} to
-             * change it. anyOf[2] (Value): null.
-             */
-            "reminders_paused"?: ((boolean) | (null));
-            /**
-             * When automatic reminders were paused. Absent while reminders are active. anyOf[1]
-             * (Value): string. When automatic reminders were paused. Absent while reminders are
-             * active. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "reminders_paused_at"?: ((string) | (null));
-            /**
-             * Where the buyer sends offline payments, shown on the invoice. Defaults to the
-             * invoice settings remit-to address. anyOf[1] (Value): {@link
-             * AddressPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "remit_to_address"?: ((AddressPreviousAttributes) | (null));
-            /**
-             * The payment schedule, in schedule order. Always [] when the invoice has no schedule
-             * and is collected in one balance. anyOf[1] (Value): Array of {@link
-             * InvoiceScheduleEntryPreviousAttributes}. The payment schedule, in schedule order.
-             * Always [] when the invoice has no schedule and is collected in one balance.
-             * anyOf[1][] (Value): {@link InvoiceScheduleEntryPreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "schedule_entries"?: ((Array<InvoiceScheduleEntryPreviousAttributes>) | (null));
-            /**
-             * When Flint will issue and deliver this draft. `null` when no issue is scheduled.
-             * Cleared when the draft is issued or voided, or when you send null. anyOf[1] (Value):
-             * string. When Flint will issue and deliver this draft. `null` when no issue is
-             * scheduled. Cleared when the draft is issued or voided, or when you send null.
-             * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "scheduled_issue_at"?: ((string) | (null));
-            /**
-             * The calendar date of the billed service, in YYYY-MM-DD format. The invoice and PDF
-             * print it as written, without timezone conversion. `null` when unset. anyOf[1]
-             * (Value): string. The calendar date of the billed service, in YYYY-MM-DD format. The
-             * invoice and PDF print it as written, without timezone conversion. `null` when unset.
-             * Format: date. Example: "2026-08-02". anyOf[2] (Value): null.
-             */
-            "service_date"?: ((string) | (null));
-            /**
-             * Payments, refunds, write-offs, allocated credit notes, late fees, and the remaining
-             * invoice balance. The remaining balance equals billed_total_money minus paid_money,
-             * credited_money, and written_off_money, floored at zero. It is 0 on paid, credited,
-             * uncollectible, and voided invoices, and equals the invoice price on a draft. Refunds
-             * and card chargebacks don't change it. Lost bank returns reopen the balance. anyOf[1]
-             * (Value): {@link InvoiceSettlementAmountsPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "settlement_amounts"?: ((InvoiceSettlementAmountsPreviousAttributes) | (null));
-            /**
-             * The billing content of the invoice: line items, discounts, charges, tip, and tax. A
-             * draft previews the backing order; issue freezes it, and later order changes don't
-             * reach an issued invoice. anyOf[1] (Value): {@link
-             * InvoiceSnapshotPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "snapshot"?: ((InvoiceSnapshotPreviousAttributes) | (null));
-            /**
-             * Current invoice status. paid and credited close the current balance and can reopen
-             * to open or partially_paid after a payment or credit allocation reversal;
-             * invoice.reopened reports that change. An uncollectible invoice accepts manual
-             * recovery payments and becomes paid when fully recovered; reversals restore the
-             * write-off. voided is final. Refunds change refund_status without reopening the
-             * balance. An ACH bank return reverses paid_money and reopens the balance. A lost card
-             * chargeback leaves paid_money, the balance, and status unchanged; collecting it again
-             * requires a new invoice. Value enum: "draft", "open", "partially_paid", "paid",
-             * "voided", "uncollectible", "credited". anyOf[1] (Value): string. Current invoice
-             * status. paid and credited close the current balance and can reopen to open or
-             * partially_paid after a payment or credit allocation reversal; invoice.reopened
-             * reports that change. An uncollectible invoice accepts manual recovery payments and
-             * becomes paid when fully recovered; reversals restore the write-off. voided is final.
-             * Refunds change refund_status without reopening the balance. An ACH bank return
-             * reverses paid_money and reopens the balance. A lost card chargeback leaves
-             * paid_money, the balance, and status unchanged; collecting it again requires a new
-             * invoice. Value enum: "draft", "open", "partially_paid", "paid", "voided",
-             * "uncollectible", "credited". anyOf[2] (Value): null.
-             */
-            "status"?: (("draft"
-                | "open"
-                | "partially_paid"
-                | "paid"
-                | "voided"
-                | "uncollectible"
-                | "credited"
-                | (string & {}))
-                | (null));
-            /**
-             * The subscription the backing order belongs to, copied when the draft is created and
-             * never changed. `null` when the order isn't part of a subscription. anyOf[1] (Value):
-             * string. The subscription the backing order belongs to, copied when the draft is
-             * created and never changed. `null` when the order isn't part of a subscription.
-             * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". anyOf[2] (Value): null.
-             */
-            "subscription_id"?: ((string) | (null));
-            /**
-             * Lifecycle actions Flint accepts for this resource now, based on stored state.
-             * Independent of the caller's permissions; each action still requires its route's
-             * scope. Always [] when no action is available. [] enum: "collect", "issue",
-             * "mark_uncollectible", "void". anyOf[1] (Value): Array of string. Lifecycle actions
-             * Flint accepts for this resource now, based on stored state. Independent of the
-             * caller's permissions; each action still requires its route's scope. Always [] when
-             * no action is available. [] enum: "collect", "issue", "mark_uncollectible", "void".
-             * anyOf[1][] (Value): string. Value enum: "collect", "issue", "mark_uncollectible",
-             * "void". anyOf[2] (Value): null.
-             */
-            "supported_actions"?: ((Array<"collect" | "issue" | "mark_uncollectible" | "void" | (string & {})>) | (null));
-            /**
-             * IANA time zone snapshot for invoice due dates, reminders, and late fee calendar
-             * days. Taken from the merchant's timezone when the draft is written, or UTC when
-             * unset. Later merchant changes do not alter this invoice's calendar. anyOf[1]
-             * (Value): string. IANA time zone snapshot for invoice due dates, reminders, and late
-             * fee calendar days. Taken from the merchant's timezone when the draft is written, or
-             * UTC when unset. Later merchant changes do not alter this invoice's calendar.
-             * anyOf[2] (Value): null.
-             */
-            "timezone"?: ((string) | (null));
-            /**
-             * When the invoice was marked uncollectible. anyOf[1] (Value): string. When the
-             * invoice was marked uncollectible. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "uncollectible_at"?: ((string) | (null));
-            /**
-             * When the invoice last changed. anyOf[1] (Value): string. When the invoice last
-             * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Current invoice version. Send this as expected_version when updating the draft.
-             * anyOf[1] (Value): integer. Current invoice version. Send this as expected_version
-             * when updating the draft. Format: int64. minimum: 1. anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-            /**
-             * When the buyer first opened the invoice through its hosted invoice link. Recorded on
-             * a best-effort basis. anyOf[1] (Value): string. When the buyer first opened the
-             * invoice through its hosted invoice link. Recorded on a best-effort basis. Format:
-             * date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "viewed_at"?: ((string) | (null));
-            /**
-             * When the invoice was voided. anyOf[1] (Value): string. When the invoice was voided.
-             * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "voided_at"?: ((string) | (null));
-        });
-    };
-    /** Value enum: "installed_merchants". */
-    "event_source"?: "installed_merchants" | (string & {});
-    /** Value enum: "invoice.issue_failed". */
-    "event_type"?: "invoice.issue_failed";
-    /**
-     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
-     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
-     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
-     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
-     * "test", "live". partner_app_install_id (Required): string. The install connecting the
-     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
-     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
-     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-     */
-    "source"?: ({
-        /**
-         * The grant authorizing delivery from this merchant environment. Example:
-         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
-         */
-        "environment_grant_id": string;
-        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-        "merchant_id": string;
-        /**
-         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
-         * "test", "live".
-         */
-        "mode": "test" | "live" | (string & {});
-        /**
-         * The install connecting the merchant to the partner app. Example:
-         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
-         */
-        "partner_app_install_id": string;
-        /**
-         * The sandbox the event came from, present only in test mode. Example:
-         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-         */
-        "sandbox_id"?: string;
-    });
-});
-/**
- * The `invoice.issue_failed` webhook payload for the `merchant` event source. Fields shared by
- * merchant webhook payloads.
- */
-export type InvoiceIssueFailedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): {@link WebhookInvoice}. The resource snapshot, without expansions.
-     * Webhooks omit these fields: `public_url`. previous_attributes (Optional): object. Previous
-     * values of changed top-level fields in data.object, at this delivery's API version. Nested
-     * changes include the whole previous top-level value. A value is null when the field was
-     * absent before the change. Omitted when Flint did not record the previous state, including
-     * synthetic test events. previous_attributes.cc_emails (Optional): Array of string or null.
-     * Additional recipients copied on the invoice email and every reminder.
-     * previous_attributes.cc_emails.anyOf[1] (Value): Array of string. Additional recipients
-     * copied on the invoice email and every reminder. previous_attributes.cc_emails.anyOf[1][]
-     * (Value): string. previous_attributes.cc_emails.anyOf[2] (Value): null.
-     * previous_attributes.closed_at (Optional): string or null. When the current closed interval
-     * began. Cleared when status returns to open or partially_paid. A direct move between closed
-     * statuses preserves this timestamp. previous_attributes.closed_at.anyOf[1] (Value): string.
-     * When the current closed interval began. Cleared when status returns to open or
-     * partially_paid. A direct move between closed statuses preserves this timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.closed_at.anyOf[2] (Value):
-     * null. previous_attributes.collection (Optional): {@link InvoiceCollectionPreviousAttributes}
-     * or null. How this invoice is collected, resolved when the draft is written. Send this object
-     * back when updating its collection policy. previous_attributes.collection.anyOf[1] (Value):
-     * {@link InvoiceCollectionPreviousAttributes}. previous_attributes.collection.anyOf[2]
-     * (Value): null. previous_attributes.collection_block_status (Optional): string or null.
-     * Whether collection is blocked. While it is inventory_blocked, collection attempts return 409
-     * ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum: "none",
-     * "inventory_blocked", "resolved". previous_attributes.collection_block_status.anyOf[1]
-     * (Value): string. Whether collection is blocked. While it is inventory_blocked, collection
-     * attempts return 409 ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum:
-     * "none", "inventory_blocked", "resolved".
-     * previous_attributes.collection_block_status.anyOf[2] (Value): null.
-     * previous_attributes.created_at (Optional): string or null. When the invoice was created.
-     * previous_attributes.created_at.anyOf[1] (Value): string. When the invoice was created.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
-     * (Value): null. previous_attributes.currently_due_schedule_entry_id (Optional): string or
-     * null. The schedule entry that the next online payment applies to. Omitted when there is no
-     * schedule or no eligible entry due now.
-     * previous_attributes.currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule
-     * entry that the next online payment applies to. Omitted when there is no schedule or no
-     * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
-     * previous_attributes.currently_due_schedule_entry_id.anyOf[2] (Value): null.
-     * previous_attributes.customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes}
-     * or null. Summary of the billed customer. Returned only with expand=customer. Present only
-     * when `expand` includes `customer`; `null` when expanded and there is no related customer.
-     * previous_attributes.customer.anyOf[1] (Value): {@link
-     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
-     * null. previous_attributes.customer_id (Optional): string or null. Customer billed by this
-     * invoice. Absent when the invoice has no customer. previous_attributes.customer_id.anyOf[1]
-     * (Value): string. Customer billed by this invoice. Absent when the invoice has no customer.
-     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value):
-     * null. previous_attributes.delivery_mode (Optional): string or null. How issue delivered the
-     * invoice. Value enum: "email", "caller_managed". previous_attributes.delivery_mode.anyOf[1]
-     * (Value): string. How issue delivered the invoice. Value enum: "email", "caller_managed".
-     * previous_attributes.delivery_mode.anyOf[2] (Value): null. previous_attributes.due_date
-     * (Optional): string or null. Calendar due date in YYYY-MM-DD format, interpreted in timezone
-     * (UTC when absent). The outstanding balance becomes overdue only after this date ends.
-     * Automatic collection runs at the later of issue and the start of this date. With payment
-     * terms, issue computes this date from issued_at. Absent when there is no due date.
-     * previous_attributes.due_date.anyOf[1] (Value): string. Calendar due date in YYYY-MM-DD
-     * format, interpreted in timezone (UTC when absent). The outstanding balance becomes overdue
-     * only after this date ends. Automatic collection runs at the later of issue and the start of
-     * this date. With payment terms, issue computes this date from issued_at. Absent when there is
-     * no due date. Format: date. Example: "2026-08-02". previous_attributes.due_date.anyOf[2]
-     * (Value): null. previous_attributes.external_reference_id (Optional): string or null.
-     * Caller-owned identifier for this resource in an external system. Use it as your sync key: it
-     * isn't printed on the invoice. `null` when unset.
-     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
-     * for this resource in an external system. Use it as your sync key: it isn't printed on the
-     * invoice. `null` when unset. minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     * previous_attributes.external_reference_id.anyOf[2] (Value): null. previous_attributes.footer
-     * (Optional): string or null. Fine print at the bottom of the invoice and PDF. It cannot
-     * change after issue. `null` when unset. previous_attributes.footer.anyOf[1] (Value): string.
-     * Fine print at the bottom of the invoice and PDF. It cannot change after issue. `null` when
-     * unset. previous_attributes.footer.anyOf[2] (Value): null.
-     * previous_attributes.idempotency_key (Optional): string or null. The Idempotency-Key of the
-     * request that created this resource. `null` when that request sent no key, Flint created the
-     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
-     * merchant reading an app's or buyer's record), or the caller that created an older record is
-     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
-     * replayed responses and webhook events, can return `null`. To find a key that a replay
-     * returns as `null`, read the resource. Buyer sessions on routes shared with merchants get
-     * `null`. `/v1/me` responses do not include this field.
-     * previous_attributes.idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the
-     * request that created this resource. `null` when that request sent no key, Flint created the
-     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
-     * merchant reading an app's or buyer's record), or the caller that created an older record is
-     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
-     * replayed responses and webhook events, can return `null`. To find a key that a replay
-     * returns as `null`, read the resource. Buyer sessions on routes shared with merchants get
-     * `null`. `/v1/me` responses do not include this field.
-     * previous_attributes.idempotency_key.anyOf[2] (Value): null. previous_attributes.invoice_id
-     * (Optional): string or null. Flint invoice ID. previous_attributes.invoice_id.anyOf[1]
-     * (Value): string. Flint invoice ID. Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
-     * previous_attributes.invoice_id.anyOf[2] (Value): null. previous_attributes.invoice_number
-     * (Optional): string or null. Sequential document number assigned when the invoice is issued.
-     * Numbering is per merchant, with test and live mode numbered independently.
-     * previous_attributes.invoice_number.anyOf[1] (Value): string. Sequential document number
-     * assigned when the invoice is issued. Numbering is per merchant, with test and live mode
-     * numbered independently. previous_attributes.invoice_number.anyOf[2] (Value): null.
-     * previous_attributes.is_overdue (Optional): boolean or null. Whether the invoice is open or
-     * partially_paid and past due with a balance remaining. Without schedule_entries, the due_date
-     * has ended in timezone (UTC when absent) and outstanding_money is above zero; with them, at
-     * least one entry is overdue. Computed when the invoice is read.
-     * previous_attributes.is_overdue.anyOf[1] (Value): boolean. Whether the invoice is open or
-     * partially_paid and past due with a balance remaining. Without schedule_entries, the due_date
-     * has ended in timezone (UTC when absent) and outstanding_money is above zero; with them, at
-     * least one entry is overdue. Computed when the invoice is read.
-     * previous_attributes.is_overdue.anyOf[2] (Value): null. previous_attributes.issued_at
-     * (Optional): string or null. When the invoice was issued. Absent on a draft.
-     * previous_attributes.issued_at.anyOf[1] (Value): string. When the invoice was issued. Absent
-     * on a draft. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.issued_at.anyOf[2] (Value): null. previous_attributes.late_fees
-     * (Optional): Array of {@link InvoiceLateFeePreviousAttributes} or null. Late fees assessed on
-     * this invoice, each with its paid, waived, written-off, and outstanding amounts.
-     * settlement_amounts.late_fee_money is their assessed total minus waivers.
-     * previous_attributes.late_fees.anyOf[1] (Value): Array of {@link
-     * InvoiceLateFeePreviousAttributes}. Late fees assessed on this invoice, each with its paid,
-     * waived, written-off, and outstanding amounts. settlement_amounts.late_fee_money is their
-     * assessed total minus waivers. previous_attributes.late_fees.anyOf[1][] (Value): {@link
-     * InvoiceLateFeePreviousAttributes}. previous_attributes.late_fees.anyOf[2] (Value): null.
-     * previous_attributes.memo (Optional): string or null. Message to the customer, printed on the
-     * invoice and PDF. It cannot change after issue. `null` when unset.
-     * previous_attributes.memo.anyOf[1] (Value): string. Message to the customer, printed on the
-     * invoice and PDF. It cannot change after issue. `null` when unset.
-     * previous_attributes.memo.anyOf[2] (Value): null. previous_attributes.merchant_id (Optional):
-     * string or null. Merchant that owns this invoice. previous_attributes.merchant_id.anyOf[1]
-     * (Value): string. Merchant that owns this invoice. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
-     * (Optional): {@link MetadataMap} or null. Caller-owned metadata.
-     * previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
-     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.order (Optional):
-     * {@link ExpandedOrderSummaryPreviousAttributes} or null. Summary of the backing order.
-     * Returned only with expand=order. Present only when `expand` includes `order`; `null` when
-     * expanded and there is no related order. previous_attributes.order.anyOf[1] (Value): {@link
-     * ExpandedOrderSummaryPreviousAttributes}. previous_attributes.order.anyOf[2] (Value): null.
-     * previous_attributes.order_id (Optional): string or null. The order this invoice bills. Every
-     * invoice has one; quick pay creates it. previous_attributes.order_id.anyOf[1] (Value):
-     * string. The order this invoice bills. Every invoice has one; quick pay creates it. Example:
-     * "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.order_id.anyOf[2] (Value): null.
-     * previous_attributes.paid_at (Optional): string or null. When the invoice most recently
-     * became paid. Cleared when status leaves paid and set again on a later paid transition.
-     * previous_attributes.paid_at.anyOf[1] (Value): string. When the invoice most recently became
-     * paid. Cleared when status leaves paid and set again on a later paid transition. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.paid_at.anyOf[2] (Value):
-     * null. previous_attributes.payment_due (Optional): {@link
-     * InvoicePaymentDuePreviousAttributes} or null. The resolved due-date policy. Send this object
-     * back when updating the draft; payment_terms captures the term's current revision again.
-     * previous_attributes.payment_due.anyOf[1] (Value): {@link
-     * InvoicePaymentDuePreviousAttributes}. previous_attributes.payment_due.anyOf[2] (Value):
-     * null. previous_attributes.payment_terms_snapshot (Optional): {@link
-     * InvoicePaymentTermsSnapshotPreviousAttributes} or null. The payment term captured on the
-     * draft, with its due date rule and late fee policy. Later changes to the payment term don't
-     * affect this invoice. previous_attributes.payment_terms_snapshot.anyOf[1] (Value): {@link
-     * InvoicePaymentTermsSnapshotPreviousAttributes}.
-     * previous_attributes.payment_terms_snapshot.anyOf[2] (Value): null.
-     * previous_attributes.placing_checkout_session_id (Optional): string or null. The checkout
-     * session whose buyer placed this invoice's order on account. Null when you created the
-     * invoice yourself. previous_attributes.placing_checkout_session_id.anyOf[1] (Value): string.
-     * The checkout session whose buyer placed this invoice's order on account. Null when you
-     * created the invoice yourself. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
-     * previous_attributes.placing_checkout_session_id.anyOf[2] (Value): null.
-     * previous_attributes.platform_fee_rule (Optional): {@link PlatformFeeRulePreviousAttributes}
-     * or null. The active rule for payments Flint collects for this invoice. Omitted when no rule
-     * is set. previous_attributes.platform_fee_rule.anyOf[1] (Value): {@link
-     * PlatformFeeRulePreviousAttributes}. previous_attributes.platform_fee_rule.anyOf[2] (Value):
-     * null. previous_attributes.po_number (Optional): string or null. The buyer's purchase order
-     * number, printed on the invoice and PDF. It cannot change after issue. `null` when unset.
-     * previous_attributes.po_number.anyOf[1] (Value): string. The buyer's purchase order number,
-     * printed on the invoice and PDF. It cannot change after issue. `null` when unset.
-     * previous_attributes.po_number.anyOf[2] (Value): null. previous_attributes.pricing_amounts
-     * (Optional): {@link PricingAmountsPreviousAttributes} or null. The invoice pricing totals,
-     * frozen at issue. A draft previews the backing order. total_money excludes late fees, which
-     * are in settlement_amounts.late_fee_money. previous_attributes.pricing_amounts.anyOf[1]
-     * (Value): {@link PricingAmountsPreviousAttributes}.
-     * previous_attributes.pricing_amounts.anyOf[2] (Value): null.
-     * previous_attributes.recipient_email (Optional): string or null. Where Flint emails the
-     * invoice and its reminders. Email delivery requires it at issue. `null` when unset.
-     * previous_attributes.recipient_email.anyOf[1] (Value): string. Where Flint emails the invoice
-     * and its reminders. Email delivery requires it at issue. `null` when unset.
-     * previous_attributes.recipient_email.anyOf[2] (Value): null. previous_attributes.reference
-     * (Optional): string or null. Your reference for the invoice, printed on the invoice and PDF.
-     * The buyer's purchase order number goes in po_number. It cannot change after issue. `null`
-     * when unset. previous_attributes.reference.anyOf[1] (Value): string. Your reference for the
-     * invoice, printed on the invoice and PDF. The buyer's purchase order number goes in
-     * po_number. It cannot change after issue. `null` when unset.
-     * previous_attributes.reference.anyOf[2] (Value): null. previous_attributes.refund_status
-     * (Optional): string or null. How much of the collected money has been refunded. It doesn't
-     * change status. Value enum: "none", "partially_refunded", "refunded".
-     * previous_attributes.refund_status.anyOf[1] (Value): string. How much of the collected money
-     * has been refunded. It doesn't change status. Value enum: "none", "partially_refunded",
-     * "refunded". previous_attributes.refund_status.anyOf[2] (Value): null.
-     * previous_attributes.reminders_paused (Optional): boolean or null. Whether automatic
-     * reminders are paused. Set reminders_paused on PATCH /v1/invoices/{invoice_id} to change it.
-     * previous_attributes.reminders_paused.anyOf[1] (Value): boolean. Whether automatic reminders
-     * are paused. Set reminders_paused on PATCH /v1/invoices/{invoice_id} to change it.
-     * previous_attributes.reminders_paused.anyOf[2] (Value): null.
-     * previous_attributes.reminders_paused_at (Optional): string or null. When automatic reminders
-     * were paused. Absent while reminders are active.
-     * previous_attributes.reminders_paused_at.anyOf[1] (Value): string. When automatic reminders
-     * were paused. Absent while reminders are active. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.reminders_paused_at.anyOf[2] (Value): null.
-     * previous_attributes.remit_to_address (Optional): {@link AddressPreviousAttributes} or null.
-     * Where the buyer sends offline payments, shown on the invoice. Defaults to the invoice
-     * settings remit-to address. previous_attributes.remit_to_address.anyOf[1] (Value): {@link
-     * AddressPreviousAttributes}. previous_attributes.remit_to_address.anyOf[2] (Value): null.
-     * previous_attributes.schedule_entries (Optional): Array of {@link
-     * InvoiceScheduleEntryPreviousAttributes} or null. The payment schedule, in schedule order.
-     * Always [] when the invoice has no schedule and is collected in one balance.
-     * previous_attributes.schedule_entries.anyOf[1] (Value): Array of {@link
-     * InvoiceScheduleEntryPreviousAttributes}. The payment schedule, in schedule order. Always []
-     * when the invoice has no schedule and is collected in one balance.
-     * previous_attributes.schedule_entries.anyOf[1][] (Value): {@link
-     * InvoiceScheduleEntryPreviousAttributes}. previous_attributes.schedule_entries.anyOf[2]
-     * (Value): null. previous_attributes.scheduled_issue_at (Optional): string or null. When Flint
-     * will issue and deliver this draft. `null` when no issue is scheduled. Cleared when the draft
-     * is issued or voided, or when you send null. previous_attributes.scheduled_issue_at.anyOf[1]
-     * (Value): string. When Flint will issue and deliver this draft. `null` when no issue is
-     * scheduled. Cleared when the draft is issued or voided, or when you send null. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.scheduled_issue_at.anyOf[2]
-     * (Value): null. previous_attributes.service_date (Optional): string or null. The calendar
-     * date of the billed service, in YYYY-MM-DD format. The invoice and PDF print it as written,
-     * without timezone conversion. `null` when unset. previous_attributes.service_date.anyOf[1]
-     * (Value): string. The calendar date of the billed service, in YYYY-MM-DD format. The invoice
-     * and PDF print it as written, without timezone conversion. `null` when unset. Format: date.
-     * Example: "2026-08-02". previous_attributes.service_date.anyOf[2] (Value): null.
-     * previous_attributes.settlement_amounts (Optional): {@link
-     * InvoiceSettlementAmountsPreviousAttributes} or null. Payments, refunds, write-offs,
-     * allocated credit notes, late fees, and the remaining invoice balance. The remaining balance
-     * equals billed_total_money minus paid_money, credited_money, and written_off_money, floored
-     * at zero. It is 0 on paid, credited, uncollectible, and voided invoices, and equals the
-     * invoice price on a draft. Refunds and card chargebacks don't change it. Lost bank returns
-     * reopen the balance. previous_attributes.settlement_amounts.anyOf[1] (Value): {@link
-     * InvoiceSettlementAmountsPreviousAttributes}. previous_attributes.settlement_amounts.anyOf[2]
-     * (Value): null. previous_attributes.snapshot (Optional): {@link
-     * InvoiceSnapshotPreviousAttributes} or null. The billing content of the invoice: line items,
-     * discounts, charges, tip, and tax. A draft previews the backing order; issue freezes it, and
-     * later order changes don't reach an issued invoice. previous_attributes.snapshot.anyOf[1]
-     * (Value): {@link InvoiceSnapshotPreviousAttributes}. previous_attributes.snapshot.anyOf[2]
-     * (Value): null. previous_attributes.status (Optional): string or null. Current invoice
-     * status. paid and credited close the current balance and can reopen to open or partially_paid
-     * after a payment or credit allocation reversal; invoice.reopened reports that change. An
-     * uncollectible invoice accepts manual recovery payments and becomes paid when fully
-     * recovered; reversals restore the write-off. voided is final. Refunds change refund_status
-     * without reopening the balance. An ACH bank return reverses paid_money and reopens the
-     * balance. A lost card chargeback leaves paid_money, the balance, and status unchanged;
-     * collecting it again requires a new invoice. Value enum: "draft", "open", "partially_paid",
-     * "paid", "voided", "uncollectible", "credited". previous_attributes.status.anyOf[1] (Value):
-     * string. Current invoice status. paid and credited close the current balance and can reopen
-     * to open or partially_paid after a payment or credit allocation reversal; invoice.reopened
-     * reports that change. An uncollectible invoice accepts manual recovery payments and becomes
-     * paid when fully recovered; reversals restore the write-off. voided is final. Refunds change
-     * refund_status without reopening the balance. An ACH bank return reverses paid_money and
-     * reopens the balance. A lost card chargeback leaves paid_money, the balance, and status
-     * unchanged; collecting it again requires a new invoice. Value enum: "draft", "open",
-     * "partially_paid", "paid", "voided", "uncollectible", "credited".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_id
-     * (Optional): string or null. The subscription the backing order belongs to, copied when the
-     * draft is created and never changed. `null` when the order isn't part of a subscription.
-     * previous_attributes.subscription_id.anyOf[1] (Value): string. The subscription the backing
-     * order belongs to, copied when the draft is created and never changed. `null` when the order
-     * isn't part of a subscription. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
-     * previous_attributes.subscription_id.anyOf[2] (Value): null.
-     * previous_attributes.supported_actions (Optional): Array of string or null. Lifecycle actions
-     * Flint accepts for this resource now, based on stored state. Independent of the caller's
-     * permissions; each action still requires its route's scope. Always [] when no action is
-     * available. [] enum: "collect", "issue", "mark_uncollectible", "void".
-     * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
-     * Flint accepts for this resource now, based on stored state. Independent of the caller's
-     * permissions; each action still requires its route's scope. Always [] when no action is
-     * available. [] enum: "collect", "issue", "mark_uncollectible", "void".
-     * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "collect",
-     * "issue", "mark_uncollectible", "void". previous_attributes.supported_actions.anyOf[2]
-     * (Value): null. previous_attributes.timezone (Optional): string or null. IANA time zone
-     * snapshot for invoice due dates, reminders, and late fee calendar days. Taken from the
-     * merchant's timezone when the draft is written, or UTC when unset. Later merchant changes do
-     * not alter this invoice's calendar. previous_attributes.timezone.anyOf[1] (Value): string.
-     * IANA time zone snapshot for invoice due dates, reminders, and late fee calendar days. Taken
-     * from the merchant's timezone when the draft is written, or UTC when unset. Later merchant
-     * changes do not alter this invoice's calendar. previous_attributes.timezone.anyOf[2] (Value):
-     * null. previous_attributes.uncollectible_at (Optional): string or null. When the invoice was
-     * marked uncollectible. previous_attributes.uncollectible_at.anyOf[1] (Value): string. When
-     * the invoice was marked uncollectible. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.uncollectible_at.anyOf[2] (Value): null. previous_attributes.updated_at
-     * (Optional): string or null. When the invoice last changed.
-     * previous_attributes.updated_at.anyOf[1] (Value): string. When the invoice last changed.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2]
-     * (Value): null. previous_attributes.version (Optional): integer or null. Current invoice
-     * version. Send this as expected_version when updating the draft.
-     * previous_attributes.version.anyOf[1] (Value): integer. Current invoice version. Send this as
-     * expected_version when updating the draft. Format: int64. minimum: 1.
-     * previous_attributes.version.anyOf[2] (Value): null. previous_attributes.viewed_at
-     * (Optional): string or null. When the buyer first opened the invoice through its hosted
-     * invoice link. Recorded on a best-effort basis. previous_attributes.viewed_at.anyOf[1]
-     * (Value): string. When the buyer first opened the invoice through its hosted invoice link.
-     * Recorded on a best-effort basis. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.viewed_at.anyOf[2] (Value): null. previous_attributes.voided_at
-     * (Optional): string or null. When the invoice was voided.
-     * previous_attributes.voided_at.anyOf[1] (Value): string. When the invoice was voided. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.voided_at.anyOf[2] (Value):
-     * null.
-     */
-    "data"?: {
-        /** The resource snapshot, without expansions. Webhooks omit these fields: `public_url`. */
-        "object": WebhookInvoice;
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. cc_emails (Optional): Array of string or null.
-         * Additional recipients copied on the invoice email and every reminder. cc_emails.anyOf[1]
-         * (Value): Array of string. Additional recipients copied on the invoice email and every
-         * reminder. cc_emails.anyOf[1][] (Value): string. cc_emails.anyOf[2] (Value): null.
-         * closed_at (Optional): string or null. When the current closed interval began. Cleared
-         * when status returns to open or partially_paid. A direct move between closed statuses
-         * preserves this timestamp. closed_at.anyOf[1] (Value): string. When the current closed
-         * interval began. Cleared when status returns to open or partially_paid. A direct move
-         * between closed statuses preserves this timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". closed_at.anyOf[2] (Value): null. collection (Optional): {@link
-         * InvoiceCollectionPreviousAttributes} or null. How this invoice is collected, resolved
-         * when the draft is written. Send this object back when updating its collection policy.
-         * collection.anyOf[1] (Value): {@link InvoiceCollectionPreviousAttributes}.
-         * collection.anyOf[2] (Value): null. collection_block_status (Optional): string or null.
-         * Whether collection is blocked. While it is inventory_blocked, collection attempts return
-         * 409 ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum: "none",
-         * "inventory_blocked", "resolved". collection_block_status.anyOf[1] (Value): string.
-         * Whether collection is blocked. While it is inventory_blocked, collection attempts return
-         * 409 ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum: "none",
-         * "inventory_blocked", "resolved". collection_block_status.anyOf[2] (Value): null.
-         * created_at (Optional): string or null. When the invoice was created. created_at.anyOf[1]
-         * (Value): string. When the invoice was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
-         * currently_due_schedule_entry_id (Optional): string or null. The schedule entry that the
-         * next online payment applies to. Omitted when there is no schedule or no eligible entry
-         * due now. currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule entry
-         * that the next online payment applies to. Omitted when there is no schedule or no
-         * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
-         * currently_due_schedule_entry_id.anyOf[2] (Value): null. customer (Optional): {@link
-         * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer.
-         * Returned only with expand=customer. Present only when `expand` includes `customer`;
-         * `null` when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
-         * ExpandedCustomerSummaryPreviousAttributes}. customer.anyOf[2] (Value): null. customer_id
-         * (Optional): string or null. Customer billed by this invoice. Absent when the invoice has
-         * no customer. customer_id.anyOf[1] (Value): string. Customer billed by this invoice.
-         * Absent when the invoice has no customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-         * customer_id.anyOf[2] (Value): null. delivery_mode (Optional): string or null. How issue
-         * delivered the invoice. Value enum: "email", "caller_managed". delivery_mode.anyOf[1]
-         * (Value): string. How issue delivered the invoice. Value enum: "email", "caller_managed".
-         * delivery_mode.anyOf[2] (Value): null. due_date (Optional): string or null. Calendar due
-         * date in YYYY-MM-DD format, interpreted in timezone (UTC when absent). The outstanding
-         * balance becomes overdue only after this date ends. Automatic collection runs at the
-         * later of issue and the start of this date. With payment terms, issue computes this date
-         * from issued_at. Absent when there is no due date. due_date.anyOf[1] (Value): string.
-         * Calendar due date in YYYY-MM-DD format, interpreted in timezone (UTC when absent). The
-         * outstanding balance becomes overdue only after this date ends. Automatic collection runs
-         * at the later of issue and the start of this date. With payment terms, issue computes
-         * this date from issued_at. Absent when there is no due date. Format: date. Example:
-         * "2026-08-02". due_date.anyOf[2] (Value): null. external_reference_id (Optional): string
-         * or null. Caller-owned identifier for this resource in an external system. Use it as your
-         * sync key: it isn't printed on the invoice. `null` when unset.
-         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
-         * resource in an external system. Use it as your sync key: it isn't printed on the
-         * invoice. `null` when unset. minLength: 1. maxLength: 255. Example: "warehouse-1842".
-         * external_reference_id.anyOf[2] (Value): null. footer (Optional): string or null. Fine
-         * print at the bottom of the invoice and PDF. It cannot change after issue. `null` when
-         * unset. footer.anyOf[1] (Value): string. Fine print at the bottom of the invoice and PDF.
-         * It cannot change after issue. `null` when unset. footer.anyOf[2] (Value): null.
-         * idempotency_key (Optional): string or null. The Idempotency-Key of the request that
-         * created this resource. `null` when that request sent no key, Flint created the resource,
-         * the reader isn't the caller that created it (another app install, a buyer, or the
-         * merchant reading an app's or buyer's record), or the caller that created an older record
-         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
-         * including replayed responses and webhook events, can return `null`. To find a key that a
-         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
-         * merchants get `null`. `/v1/me` responses do not include this field.
-         * idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the request that
-         * created this resource. `null` when that request sent no key, Flint created the resource,
-         * the reader isn't the caller that created it (another app install, a buyer, or the
-         * merchant reading an app's or buyer's record), or the caller that created an older record
-         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
-         * including replayed responses and webhook events, can return `null`. To find a key that a
-         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
-         * merchants get `null`. `/v1/me` responses do not include this field.
-         * idempotency_key.anyOf[2] (Value): null. invoice_id (Optional): string or null. Flint
-         * invoice ID. invoice_id.anyOf[1] (Value): string. Flint invoice ID. Example:
-         * "inv_01KEZF7C00A5GEBMWHEAJFSAR4". invoice_id.anyOf[2] (Value): null. invoice_number
-         * (Optional): string or null. Sequential document number assigned when the invoice is
-         * issued. Numbering is per merchant, with test and live mode numbered independently.
-         * invoice_number.anyOf[1] (Value): string. Sequential document number assigned when the
-         * invoice is issued. Numbering is per merchant, with test and live mode numbered
-         * independently. invoice_number.anyOf[2] (Value): null. is_overdue (Optional): boolean or
-         * null. Whether the invoice is open or partially_paid and past due with a balance
-         * remaining. Without schedule_entries, the due_date has ended in timezone (UTC when
-         * absent) and outstanding_money is above zero; with them, at least one entry is overdue.
-         * Computed when the invoice is read. is_overdue.anyOf[1] (Value): boolean. Whether the
-         * invoice is open or partially_paid and past due with a balance remaining. Without
-         * schedule_entries, the due_date has ended in timezone (UTC when absent) and
-         * outstanding_money is above zero; with them, at least one entry is overdue. Computed when
-         * the invoice is read. is_overdue.anyOf[2] (Value): null. issued_at (Optional): string or
-         * null. When the invoice was issued. Absent on a draft. issued_at.anyOf[1] (Value):
-         * string. When the invoice was issued. Absent on a draft. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". issued_at.anyOf[2] (Value): null. late_fees (Optional): Array of
-         * {@link InvoiceLateFeePreviousAttributes} or null. Late fees assessed on this invoice,
-         * each with its paid, waived, written-off, and outstanding amounts.
-         * settlement_amounts.late_fee_money is their assessed total minus waivers.
-         * late_fees.anyOf[1] (Value): Array of {@link InvoiceLateFeePreviousAttributes}. Late fees
-         * assessed on this invoice, each with its paid, waived, written-off, and outstanding
-         * amounts. settlement_amounts.late_fee_money is their assessed total minus waivers.
-         * late_fees.anyOf[1][] (Value): {@link InvoiceLateFeePreviousAttributes}.
-         * late_fees.anyOf[2] (Value): null. memo (Optional): string or null. Message to the
-         * customer, printed on the invoice and PDF. It cannot change after issue. `null` when
-         * unset. memo.anyOf[1] (Value): string. Message to the customer, printed on the invoice
-         * and PDF. It cannot change after issue. `null` when unset. memo.anyOf[2] (Value): null.
-         * merchant_id (Optional): string or null. Merchant that owns this invoice.
-         * merchant_id.anyOf[1] (Value): string. Merchant that owns this invoice. Example:
-         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. metadata
-         * (Optional): {@link MetadataMap} or null. Caller-owned metadata. metadata.anyOf[1]
-         * (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null. order (Optional): {@link
-         * ExpandedOrderSummaryPreviousAttributes} or null. Summary of the backing order. Returned
-         * only with expand=order. Present only when `expand` includes `order`; `null` when
-         * expanded and there is no related order. order.anyOf[1] (Value): {@link
-         * ExpandedOrderSummaryPreviousAttributes}. order.anyOf[2] (Value): null. order_id
-         * (Optional): string or null. The order this invoice bills. Every invoice has one; quick
-         * pay creates it. order_id.anyOf[1] (Value): string. The order this invoice bills. Every
-         * invoice has one; quick pay creates it. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
-         * order_id.anyOf[2] (Value): null. paid_at (Optional): string or null. When the invoice
-         * most recently became paid. Cleared when status leaves paid and set again on a later paid
-         * transition. paid_at.anyOf[1] (Value): string. When the invoice most recently became
-         * paid. Cleared when status leaves paid and set again on a later paid transition. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". paid_at.anyOf[2] (Value): null. payment_due
-         * (Optional): {@link InvoicePaymentDuePreviousAttributes} or null. The resolved due-date
-         * policy. Send this object back when updating the draft; payment_terms captures the term's
-         * current revision again. payment_due.anyOf[1] (Value): {@link
-         * InvoicePaymentDuePreviousAttributes}. payment_due.anyOf[2] (Value): null.
-         * payment_terms_snapshot (Optional): {@link InvoicePaymentTermsSnapshotPreviousAttributes}
-         * or null. The payment term captured on the draft, with its due date rule and late fee
-         * policy. Later changes to the payment term don't affect this invoice.
-         * payment_terms_snapshot.anyOf[1] (Value): {@link
-         * InvoicePaymentTermsSnapshotPreviousAttributes}. payment_terms_snapshot.anyOf[2] (Value):
-         * null. placing_checkout_session_id (Optional): string or null. The checkout session whose
-         * buyer placed this invoice's order on account. Null when you created the invoice
-         * yourself. placing_checkout_session_id.anyOf[1] (Value): string. The checkout session
-         * whose buyer placed this invoice's order on account. Null when you created the invoice
-         * yourself. Example: "cs_01KEZF7C004JRWFW43H037MQRN". placing_checkout_session_id.anyOf[2]
-         * (Value): null. platform_fee_rule (Optional): {@link PlatformFeeRulePreviousAttributes}
-         * or null. The active rule for payments Flint collects for this invoice. Omitted when no
-         * rule is set. platform_fee_rule.anyOf[1] (Value): {@link
-         * PlatformFeeRulePreviousAttributes}. platform_fee_rule.anyOf[2] (Value): null. po_number
-         * (Optional): string or null. The buyer's purchase order number, printed on the invoice
-         * and PDF. It cannot change after issue. `null` when unset. po_number.anyOf[1] (Value):
-         * string. The buyer's purchase order number, printed on the invoice and PDF. It cannot
-         * change after issue. `null` when unset. po_number.anyOf[2] (Value): null. pricing_amounts
-         * (Optional): {@link PricingAmountsPreviousAttributes} or null. The invoice pricing
-         * totals, frozen at issue. A draft previews the backing order. total_money excludes late
-         * fees, which are in settlement_amounts.late_fee_money. pricing_amounts.anyOf[1] (Value):
-         * {@link PricingAmountsPreviousAttributes}. pricing_amounts.anyOf[2] (Value): null.
-         * recipient_email (Optional): string or null. Where Flint emails the invoice and its
-         * reminders. Email delivery requires it at issue. `null` when unset.
-         * recipient_email.anyOf[1] (Value): string. Where Flint emails the invoice and its
-         * reminders. Email delivery requires it at issue. `null` when unset.
-         * recipient_email.anyOf[2] (Value): null. reference (Optional): string or null. Your
-         * reference for the invoice, printed on the invoice and PDF. The buyer's purchase order
-         * number goes in po_number. It cannot change after issue. `null` when unset.
-         * reference.anyOf[1] (Value): string. Your reference for the invoice, printed on the
-         * invoice and PDF. The buyer's purchase order number goes in po_number. It cannot change
-         * after issue. `null` when unset. reference.anyOf[2] (Value): null. refund_status
-         * (Optional): string or null. How much of the collected money has been refunded. It
-         * doesn't change status. Value enum: "none", "partially_refunded", "refunded".
-         * refund_status.anyOf[1] (Value): string. How much of the collected money has been
-         * refunded. It doesn't change status. Value enum: "none", "partially_refunded",
-         * "refunded". refund_status.anyOf[2] (Value): null. reminders_paused (Optional): boolean
-         * or null. Whether automatic reminders are paused. Set reminders_paused on PATCH
-         * /v1/invoices/{invoice_id} to change it. reminders_paused.anyOf[1] (Value): boolean.
-         * Whether automatic reminders are paused. Set reminders_paused on PATCH
-         * /v1/invoices/{invoice_id} to change it. reminders_paused.anyOf[2] (Value): null.
-         * reminders_paused_at (Optional): string or null. When automatic reminders were paused.
-         * Absent while reminders are active. reminders_paused_at.anyOf[1] (Value): string. When
-         * automatic reminders were paused. Absent while reminders are active. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". reminders_paused_at.anyOf[2] (Value): null.
-         * remit_to_address (Optional): {@link AddressPreviousAttributes} or null. Where the buyer
-         * sends offline payments, shown on the invoice. Defaults to the invoice settings remit-to
-         * address. remit_to_address.anyOf[1] (Value): {@link AddressPreviousAttributes}.
-         * remit_to_address.anyOf[2] (Value): null. schedule_entries (Optional): Array of {@link
-         * InvoiceScheduleEntryPreviousAttributes} or null. The payment schedule, in schedule
-         * order. Always [] when the invoice has no schedule and is collected in one balance.
-         * schedule_entries.anyOf[1] (Value): Array of {@link
-         * InvoiceScheduleEntryPreviousAttributes}. The payment schedule, in schedule order. Always
-         * [] when the invoice has no schedule and is collected in one balance.
-         * schedule_entries.anyOf[1][] (Value): {@link InvoiceScheduleEntryPreviousAttributes}.
-         * schedule_entries.anyOf[2] (Value): null. scheduled_issue_at (Optional): string or null.
-         * When Flint will issue and deliver this draft. `null` when no issue is scheduled. Cleared
-         * when the draft is issued or voided, or when you send null. scheduled_issue_at.anyOf[1]
-         * (Value): string. When Flint will issue and deliver this draft. `null` when no issue is
-         * scheduled. Cleared when the draft is issued or voided, or when you send null. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". scheduled_issue_at.anyOf[2] (Value): null.
-         * service_date (Optional): string or null. The calendar date of the billed service, in
-         * YYYY-MM-DD format. The invoice and PDF print it as written, without timezone conversion.
-         * `null` when unset. service_date.anyOf[1] (Value): string. The calendar date of the
-         * billed service, in YYYY-MM-DD format. The invoice and PDF print it as written, without
-         * timezone conversion. `null` when unset. Format: date. Example: "2026-08-02".
-         * service_date.anyOf[2] (Value): null. settlement_amounts (Optional): {@link
-         * InvoiceSettlementAmountsPreviousAttributes} or null. Payments, refunds, write-offs,
-         * allocated credit notes, late fees, and the remaining invoice balance. The remaining
-         * balance equals billed_total_money minus paid_money, credited_money, and
-         * written_off_money, floored at zero. It is 0 on paid, credited, uncollectible, and voided
-         * invoices, and equals the invoice price on a draft. Refunds and card chargebacks don't
-         * change it. Lost bank returns reopen the balance. settlement_amounts.anyOf[1] (Value):
-         * {@link InvoiceSettlementAmountsPreviousAttributes}. settlement_amounts.anyOf[2] (Value):
-         * null. snapshot (Optional): {@link InvoiceSnapshotPreviousAttributes} or null. The
-         * billing content of the invoice: line items, discounts, charges, tip, and tax. A draft
-         * previews the backing order; issue freezes it, and later order changes don't reach an
-         * issued invoice. snapshot.anyOf[1] (Value): {@link InvoiceSnapshotPreviousAttributes}.
-         * snapshot.anyOf[2] (Value): null. status (Optional): string or null. Current invoice
-         * status. paid and credited close the current balance and can reopen to open or
-         * partially_paid after a payment or credit allocation reversal; invoice.reopened reports
-         * that change. An uncollectible invoice accepts manual recovery payments and becomes paid
-         * when fully recovered; reversals restore the write-off. voided is final. Refunds change
-         * refund_status without reopening the balance. An ACH bank return reverses paid_money and
-         * reopens the balance. A lost card chargeback leaves paid_money, the balance, and status
-         * unchanged; collecting it again requires a new invoice. Value enum: "draft", "open",
-         * "partially_paid", "paid", "voided", "uncollectible", "credited". status.anyOf[1]
-         * (Value): string. Current invoice status. paid and credited close the current balance and
-         * can reopen to open or partially_paid after a payment or credit allocation reversal;
-         * invoice.reopened reports that change. An uncollectible invoice accepts manual recovery
-         * payments and becomes paid when fully recovered; reversals restore the write-off. voided
-         * is final. Refunds change refund_status without reopening the balance. An ACH bank return
-         * reverses paid_money and reopens the balance. A lost card chargeback leaves paid_money,
-         * the balance, and status unchanged; collecting it again requires a new invoice. Value
-         * enum: "draft", "open", "partially_paid", "paid", "voided", "uncollectible", "credited".
-         * status.anyOf[2] (Value): null. subscription_id (Optional): string or null. The
-         * subscription the backing order belongs to, copied when the draft is created and never
-         * changed. `null` when the order isn't part of a subscription. subscription_id.anyOf[1]
-         * (Value): string. The subscription the backing order belongs to, copied when the draft is
-         * created and never changed. `null` when the order isn't part of a subscription. Example:
-         * "sub_01KEZF7C00BVRE8YDBXQB74BBM". subscription_id.anyOf[2] (Value): null.
-         * supported_actions (Optional): Array of string or null. Lifecycle actions Flint accepts
-         * for this resource now, based on stored state. Independent of the caller's permissions;
-         * each action still requires its route's scope. Always [] when no action is available. []
-         * enum: "collect", "issue", "mark_uncollectible", "void". supported_actions.anyOf[1]
-         * (Value): Array of string. Lifecycle actions Flint accepts for this resource now, based
-         * on stored state. Independent of the caller's permissions; each action still requires its
-         * route's scope. Always [] when no action is available. [] enum: "collect", "issue",
-         * "mark_uncollectible", "void". supported_actions.anyOf[1][] (Value): string. Value enum:
-         * "collect", "issue", "mark_uncollectible", "void". supported_actions.anyOf[2] (Value):
-         * null. timezone (Optional): string or null. IANA time zone snapshot for invoice due
-         * dates, reminders, and late fee calendar days. Taken from the merchant's timezone when
-         * the draft is written, or UTC when unset. Later merchant changes do not alter this
-         * invoice's calendar. timezone.anyOf[1] (Value): string. IANA time zone snapshot for
-         * invoice due dates, reminders, and late fee calendar days. Taken from the merchant's
-         * timezone when the draft is written, or UTC when unset. Later merchant changes do not
-         * alter this invoice's calendar. timezone.anyOf[2] (Value): null. uncollectible_at
-         * (Optional): string or null. When the invoice was marked uncollectible.
-         * uncollectible_at.anyOf[1] (Value): string. When the invoice was marked uncollectible.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". uncollectible_at.anyOf[2] (Value):
-         * null. updated_at (Optional): string or null. When the invoice last changed.
-         * updated_at.anyOf[1] (Value): string. When the invoice last changed. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version (Optional):
-         * integer or null. Current invoice version. Send this as expected_version when updating
-         * the draft. version.anyOf[1] (Value): integer. Current invoice version. Send this as
-         * expected_version when updating the draft. Format: int64. minimum: 1. version.anyOf[2]
-         * (Value): null. viewed_at (Optional): string or null. When the buyer first opened the
-         * invoice through its hosted invoice link. Recorded on a best-effort basis.
-         * viewed_at.anyOf[1] (Value): string. When the buyer first opened the invoice through its
-         * hosted invoice link. Recorded on a best-effort basis. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". viewed_at.anyOf[2] (Value): null. voided_at (Optional): string
-         * or null. When the invoice was voided. voided_at.anyOf[1] (Value): string. When the
-         * invoice was voided. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * voided_at.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * Additional recipients copied on the invoice email and every reminder. anyOf[1]
-             * (Value): Array of string. Additional recipients copied on the invoice email and
-             * every reminder. anyOf[1][] (Value): string. anyOf[2] (Value): null.
-             */
-            "cc_emails"?: ((Array<string>) | (null));
-            /**
-             * When the current closed interval began. Cleared when status returns to open or
-             * partially_paid. A direct move between closed statuses preserves this timestamp.
-             * anyOf[1] (Value): string. When the current closed interval began. Cleared when
-             * status returns to open or partially_paid. A direct move between closed statuses
-             * preserves this timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-             * anyOf[2] (Value): null.
-             */
-            "closed_at"?: ((string) | (null));
-            /**
-             * How this invoice is collected, resolved when the draft is written. Send this object
-             * back when updating its collection policy. anyOf[1] (Value): {@link
-             * InvoiceCollectionPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "collection"?: ((InvoiceCollectionPreviousAttributes) | (null));
-            /**
-             * Whether collection is blocked. While it is inventory_blocked, collection attempts
-             * return 409 ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum:
-             * "none", "inventory_blocked", "resolved". anyOf[1] (Value): string. Whether
-             * collection is blocked. While it is inventory_blocked, collection attempts return 409
-             * ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum: "none",
-             * "inventory_blocked", "resolved". anyOf[2] (Value): null.
-             */
-            "collection_block_status"?: (("none" | "inventory_blocked" | "resolved" | (string & {})) | (null));
-            /**
-             * When the invoice was created. anyOf[1] (Value): string. When the invoice was
-             * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * The schedule entry that the next online payment applies to. Omitted when there is no
-             * schedule or no eligible entry due now. anyOf[1] (Value): string. The schedule entry
-             * that the next online payment applies to. Omitted when there is no schedule or no
-             * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R". anyOf[2]
-             * (Value): null.
-             */
-            "currently_due_schedule_entry_id"?: ((string) | (null));
-            /**
-             * Summary of the billed customer. Returned only with expand=customer. Present only
-             * when `expand` includes `customer`; `null` when expanded and there is no related
-             * customer. anyOf[1] (Value): {@link ExpandedCustomerSummaryPreviousAttributes}.
-             * anyOf[2] (Value): null.
-             */
-            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
-            /**
-             * Customer billed by this invoice. Absent when the invoice has no customer. anyOf[1]
-             * (Value): string. Customer billed by this invoice. Absent when the invoice has no
-             * customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". anyOf[2] (Value): null.
-             */
-            "customer_id"?: ((string) | (null));
-            /**
-             * How issue delivered the invoice. Value enum: "email", "caller_managed". anyOf[1]
-             * (Value): string. How issue delivered the invoice. Value enum: "email",
-             * "caller_managed". anyOf[2] (Value): null.
-             */
-            "delivery_mode"?: (("email" | "caller_managed" | (string & {})) | (null));
-            /**
-             * Calendar due date in YYYY-MM-DD format, interpreted in timezone (UTC when absent).
-             * The outstanding balance becomes overdue only after this date ends. Automatic
-             * collection runs at the later of issue and the start of this date. With payment
-             * terms, issue computes this date from issued_at. Absent when there is no due date.
-             * anyOf[1] (Value): string. Calendar due date in YYYY-MM-DD format, interpreted in
-             * timezone (UTC when absent). The outstanding balance becomes overdue only after this
-             * date ends. Automatic collection runs at the later of issue and the start of this
-             * date. With payment terms, issue computes this date from issued_at. Absent when there
-             * is no due date. Format: date. Example: "2026-08-02". anyOf[2] (Value): null.
-             */
-            "due_date"?: ((string) | (null));
-            /**
-             * Caller-owned identifier for this resource in an external system. Use it as your sync
-             * key: it isn't printed on the invoice. `null` when unset. anyOf[1] (Value): string.
-             * Caller-owned identifier for this resource in an external system. Use it as your sync
-             * key: it isn't printed on the invoice. `null` when unset. minLength: 1. maxLength:
-             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
-             */
-            "external_reference_id"?: ((string) | (null));
-            /**
-             * Fine print at the bottom of the invoice and PDF. It cannot change after issue.
-             * `null` when unset. anyOf[1] (Value): string. Fine print at the bottom of the invoice
-             * and PDF. It cannot change after issue. `null` when unset. anyOf[2] (Value): null.
-             */
-            "footer"?: ((string) | (null));
-            /**
-             * The Idempotency-Key of the request that created this resource. `null` when that
-             * request sent no key, Flint created the resource, the reader isn't the caller that
-             * created it (another app install, a buyer, or the merchant reading an app's or
-             * buyer's record), or the caller that created an older record is unknown. Filter its
-             * list with `idempotency_key` to find it. Recorded payloads, including replayed
-             * responses and webhook events, can return `null`. To find a key that a replay returns
-             * as `null`, read the resource. Buyer sessions on routes shared with merchants get
-             * `null`. `/v1/me` responses do not include this field. anyOf[1] (Value): string. The
-             * Idempotency-Key of the request that created this resource. `null` when that request
-             * sent no key, Flint created the resource, the reader isn't the caller that created it
-             * (another app install, a buyer, or the merchant reading an app's or buyer's record),
-             * or the caller that created an older record is unknown. Filter its list with
-             * `idempotency_key` to find it. Recorded payloads, including replayed responses and
-             * webhook events, can return `null`. To find a key that a replay returns as `null`,
-             * read the resource. Buyer sessions on routes shared with merchants get `null`.
-             * `/v1/me` responses do not include this field. anyOf[2] (Value): null.
-             */
-            "idempotency_key"?: ((string) | (null));
-            /**
-             * Flint invoice ID. anyOf[1] (Value): string. Flint invoice ID. Example:
-             * "inv_01KEZF7C00A5GEBMWHEAJFSAR4". anyOf[2] (Value): null.
-             */
-            "invoice_id"?: ((string) | (null));
-            /**
-             * Sequential document number assigned when the invoice is issued. Numbering is per
-             * merchant, with test and live mode numbered independently. anyOf[1] (Value): string.
-             * Sequential document number assigned when the invoice is issued. Numbering is per
-             * merchant, with test and live mode numbered independently. anyOf[2] (Value): null.
-             */
-            "invoice_number"?: ((string) | (null));
-            /**
-             * Whether the invoice is open or partially_paid and past due with a balance remaining.
-             * Without schedule_entries, the due_date has ended in timezone (UTC when absent) and
-             * outstanding_money is above zero; with them, at least one entry is overdue. Computed
-             * when the invoice is read. anyOf[1] (Value): boolean. Whether the invoice is open or
-             * partially_paid and past due with a balance remaining. Without schedule_entries, the
-             * due_date has ended in timezone (UTC when absent) and outstanding_money is above
-             * zero; with them, at least one entry is overdue. Computed when the invoice is read.
-             * anyOf[2] (Value): null.
-             */
-            "is_overdue"?: ((boolean) | (null));
-            /**
-             * When the invoice was issued. Absent on a draft. anyOf[1] (Value): string. When the
-             * invoice was issued. Absent on a draft. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "issued_at"?: ((string) | (null));
-            /**
-             * Late fees assessed on this invoice, each with its paid, waived, written-off, and
-             * outstanding amounts. settlement_amounts.late_fee_money is their assessed total minus
-             * waivers. anyOf[1] (Value): Array of {@link InvoiceLateFeePreviousAttributes}. Late
-             * fees assessed on this invoice, each with its paid, waived, written-off, and
-             * outstanding amounts. settlement_amounts.late_fee_money is their assessed total minus
-             * waivers. anyOf[1][] (Value): {@link InvoiceLateFeePreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "late_fees"?: ((Array<InvoiceLateFeePreviousAttributes>) | (null));
-            /**
-             * Message to the customer, printed on the invoice and PDF. It cannot change after
-             * issue. `null` when unset. anyOf[1] (Value): string. Message to the customer, printed
-             * on the invoice and PDF. It cannot change after issue. `null` when unset. anyOf[2]
-             * (Value): null.
-             */
-            "memo"?: ((string) | (null));
-            /**
-             * Merchant that owns this invoice. anyOf[1] (Value): string. Merchant that owns this
-             * invoice. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
-             */
-            "merchant_id"?: ((string) | (null));
-            /**
-             * Caller-owned metadata. anyOf[1] (Value): {@link MetadataMap}. anyOf[2] (Value):
-             * null.
-             */
-            "metadata"?: ((MetadataMap) | (null));
-            /**
-             * Summary of the backing order. Returned only with expand=order. Present only when
-             * `expand` includes `order`; `null` when expanded and there is no related order.
-             * anyOf[1] (Value): {@link ExpandedOrderSummaryPreviousAttributes}. anyOf[2] (Value):
-             * null.
-             */
-            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
-            /**
-             * The order this invoice bills. Every invoice has one; quick pay creates it. anyOf[1]
-             * (Value): string. The order this invoice bills. Every invoice has one; quick pay
-             * creates it. Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
-             */
-            "order_id"?: ((string) | (null));
-            /**
-             * When the invoice most recently became paid. Cleared when status leaves paid and set
-             * again on a later paid transition. anyOf[1] (Value): string. When the invoice most
-             * recently became paid. Cleared when status leaves paid and set again on a later paid
-             * transition. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value):
-             * null.
-             */
-            "paid_at"?: ((string) | (null));
-            /**
-             * The resolved due-date policy. Send this object back when updating the draft;
-             * payment_terms captures the term's current revision again. anyOf[1] (Value): {@link
-             * InvoicePaymentDuePreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "payment_due"?: ((InvoicePaymentDuePreviousAttributes) | (null));
-            /**
-             * The payment term captured on the draft, with its due date rule and late fee policy.
-             * Later changes to the payment term don't affect this invoice. anyOf[1] (Value):
-             * {@link InvoicePaymentTermsSnapshotPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "payment_terms_snapshot"?: ((InvoicePaymentTermsSnapshotPreviousAttributes) | (null));
-            /**
-             * The checkout session whose buyer placed this invoice's order on account. Null when
-             * you created the invoice yourself. anyOf[1] (Value): string. The checkout session
-             * whose buyer placed this invoice's order on account. Null when you created the
-             * invoice yourself. Example: "cs_01KEZF7C004JRWFW43H037MQRN". anyOf[2] (Value): null.
-             */
-            "placing_checkout_session_id"?: ((string) | (null));
-            /**
-             * The active rule for payments Flint collects for this invoice. Omitted when no rule
-             * is set. anyOf[1] (Value): {@link PlatformFeeRulePreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "platform_fee_rule"?: ((PlatformFeeRulePreviousAttributes) | (null));
-            /**
-             * The buyer's purchase order number, printed on the invoice and PDF. It cannot change
-             * after issue. `null` when unset. anyOf[1] (Value): string. The buyer's purchase order
-             * number, printed on the invoice and PDF. It cannot change after issue. `null` when
-             * unset. anyOf[2] (Value): null.
-             */
-            "po_number"?: ((string) | (null));
-            /**
-             * The invoice pricing totals, frozen at issue. A draft previews the backing order.
-             * total_money excludes late fees, which are in settlement_amounts.late_fee_money.
-             * anyOf[1] (Value): {@link PricingAmountsPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "pricing_amounts"?: ((PricingAmountsPreviousAttributes) | (null));
-            /**
-             * Where Flint emails the invoice and its reminders. Email delivery requires it at
-             * issue. `null` when unset. anyOf[1] (Value): string. Where Flint emails the invoice
-             * and its reminders. Email delivery requires it at issue. `null` when unset. anyOf[2]
-             * (Value): null.
-             */
-            "recipient_email"?: ((string) | (null));
-            /**
-             * Your reference for the invoice, printed on the invoice and PDF. The buyer's purchase
-             * order number goes in po_number. It cannot change after issue. `null` when unset.
-             * anyOf[1] (Value): string. Your reference for the invoice, printed on the invoice and
-             * PDF. The buyer's purchase order number goes in po_number. It cannot change after
-             * issue. `null` when unset. anyOf[2] (Value): null.
-             */
-            "reference"?: ((string) | (null));
-            /**
-             * How much of the collected money has been refunded. It doesn't change status. Value
-             * enum: "none", "partially_refunded", "refunded". anyOf[1] (Value): string. How much
-             * of the collected money has been refunded. It doesn't change status. Value enum:
-             * "none", "partially_refunded", "refunded". anyOf[2] (Value): null.
-             */
-            "refund_status"?: (("none" | "partially_refunded" | "refunded" | (string & {})) | (null));
-            /**
-             * Whether automatic reminders are paused. Set reminders_paused on PATCH
-             * /v1/invoices/{invoice_id} to change it. anyOf[1] (Value): boolean. Whether automatic
-             * reminders are paused. Set reminders_paused on PATCH /v1/invoices/{invoice_id} to
-             * change it. anyOf[2] (Value): null.
-             */
-            "reminders_paused"?: ((boolean) | (null));
-            /**
-             * When automatic reminders were paused. Absent while reminders are active. anyOf[1]
-             * (Value): string. When automatic reminders were paused. Absent while reminders are
-             * active. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "reminders_paused_at"?: ((string) | (null));
-            /**
-             * Where the buyer sends offline payments, shown on the invoice. Defaults to the
-             * invoice settings remit-to address. anyOf[1] (Value): {@link
-             * AddressPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "remit_to_address"?: ((AddressPreviousAttributes) | (null));
-            /**
-             * The payment schedule, in schedule order. Always [] when the invoice has no schedule
-             * and is collected in one balance. anyOf[1] (Value): Array of {@link
-             * InvoiceScheduleEntryPreviousAttributes}. The payment schedule, in schedule order.
-             * Always [] when the invoice has no schedule and is collected in one balance.
-             * anyOf[1][] (Value): {@link InvoiceScheduleEntryPreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "schedule_entries"?: ((Array<InvoiceScheduleEntryPreviousAttributes>) | (null));
-            /**
-             * When Flint will issue and deliver this draft. `null` when no issue is scheduled.
-             * Cleared when the draft is issued or voided, or when you send null. anyOf[1] (Value):
-             * string. When Flint will issue and deliver this draft. `null` when no issue is
-             * scheduled. Cleared when the draft is issued or voided, or when you send null.
-             * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "scheduled_issue_at"?: ((string) | (null));
-            /**
-             * The calendar date of the billed service, in YYYY-MM-DD format. The invoice and PDF
-             * print it as written, without timezone conversion. `null` when unset. anyOf[1]
-             * (Value): string. The calendar date of the billed service, in YYYY-MM-DD format. The
-             * invoice and PDF print it as written, without timezone conversion. `null` when unset.
-             * Format: date. Example: "2026-08-02". anyOf[2] (Value): null.
-             */
-            "service_date"?: ((string) | (null));
-            /**
-             * Payments, refunds, write-offs, allocated credit notes, late fees, and the remaining
-             * invoice balance. The remaining balance equals billed_total_money minus paid_money,
-             * credited_money, and written_off_money, floored at zero. It is 0 on paid, credited,
-             * uncollectible, and voided invoices, and equals the invoice price on a draft. Refunds
-             * and card chargebacks don't change it. Lost bank returns reopen the balance. anyOf[1]
-             * (Value): {@link InvoiceSettlementAmountsPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "settlement_amounts"?: ((InvoiceSettlementAmountsPreviousAttributes) | (null));
-            /**
-             * The billing content of the invoice: line items, discounts, charges, tip, and tax. A
-             * draft previews the backing order; issue freezes it, and later order changes don't
-             * reach an issued invoice. anyOf[1] (Value): {@link
-             * InvoiceSnapshotPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "snapshot"?: ((InvoiceSnapshotPreviousAttributes) | (null));
-            /**
-             * Current invoice status. paid and credited close the current balance and can reopen
-             * to open or partially_paid after a payment or credit allocation reversal;
-             * invoice.reopened reports that change. An uncollectible invoice accepts manual
-             * recovery payments and becomes paid when fully recovered; reversals restore the
-             * write-off. voided is final. Refunds change refund_status without reopening the
-             * balance. An ACH bank return reverses paid_money and reopens the balance. A lost card
-             * chargeback leaves paid_money, the balance, and status unchanged; collecting it again
-             * requires a new invoice. Value enum: "draft", "open", "partially_paid", "paid",
-             * "voided", "uncollectible", "credited". anyOf[1] (Value): string. Current invoice
-             * status. paid and credited close the current balance and can reopen to open or
-             * partially_paid after a payment or credit allocation reversal; invoice.reopened
-             * reports that change. An uncollectible invoice accepts manual recovery payments and
-             * becomes paid when fully recovered; reversals restore the write-off. voided is final.
-             * Refunds change refund_status without reopening the balance. An ACH bank return
-             * reverses paid_money and reopens the balance. A lost card chargeback leaves
-             * paid_money, the balance, and status unchanged; collecting it again requires a new
-             * invoice. Value enum: "draft", "open", "partially_paid", "paid", "voided",
-             * "uncollectible", "credited". anyOf[2] (Value): null.
-             */
-            "status"?: (("draft"
-                | "open"
-                | "partially_paid"
-                | "paid"
-                | "voided"
-                | "uncollectible"
-                | "credited"
-                | (string & {}))
-                | (null));
-            /**
-             * The subscription the backing order belongs to, copied when the draft is created and
-             * never changed. `null` when the order isn't part of a subscription. anyOf[1] (Value):
-             * string. The subscription the backing order belongs to, copied when the draft is
-             * created and never changed. `null` when the order isn't part of a subscription.
-             * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". anyOf[2] (Value): null.
-             */
-            "subscription_id"?: ((string) | (null));
-            /**
-             * Lifecycle actions Flint accepts for this resource now, based on stored state.
-             * Independent of the caller's permissions; each action still requires its route's
-             * scope. Always [] when no action is available. [] enum: "collect", "issue",
-             * "mark_uncollectible", "void". anyOf[1] (Value): Array of string. Lifecycle actions
-             * Flint accepts for this resource now, based on stored state. Independent of the
-             * caller's permissions; each action still requires its route's scope. Always [] when
-             * no action is available. [] enum: "collect", "issue", "mark_uncollectible", "void".
-             * anyOf[1][] (Value): string. Value enum: "collect", "issue", "mark_uncollectible",
-             * "void". anyOf[2] (Value): null.
-             */
-            "supported_actions"?: ((Array<"collect" | "issue" | "mark_uncollectible" | "void" | (string & {})>) | (null));
-            /**
-             * IANA time zone snapshot for invoice due dates, reminders, and late fee calendar
-             * days. Taken from the merchant's timezone when the draft is written, or UTC when
-             * unset. Later merchant changes do not alter this invoice's calendar. anyOf[1]
-             * (Value): string. IANA time zone snapshot for invoice due dates, reminders, and late
-             * fee calendar days. Taken from the merchant's timezone when the draft is written, or
-             * UTC when unset. Later merchant changes do not alter this invoice's calendar.
-             * anyOf[2] (Value): null.
-             */
-            "timezone"?: ((string) | (null));
-            /**
-             * When the invoice was marked uncollectible. anyOf[1] (Value): string. When the
-             * invoice was marked uncollectible. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "uncollectible_at"?: ((string) | (null));
-            /**
-             * When the invoice last changed. anyOf[1] (Value): string. When the invoice last
-             * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Current invoice version. Send this as expected_version when updating the draft.
-             * anyOf[1] (Value): integer. Current invoice version. Send this as expected_version
-             * when updating the draft. Format: int64. minimum: 1. anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-            /**
-             * When the buyer first opened the invoice through its hosted invoice link. Recorded on
-             * a best-effort basis. anyOf[1] (Value): string. When the buyer first opened the
-             * invoice through its hosted invoice link. Recorded on a best-effort basis. Format:
-             * date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "viewed_at"?: ((string) | (null));
-            /**
-             * When the invoice was voided. anyOf[1] (Value): string. When the invoice was voided.
-             * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "voided_at"?: ((string) | (null));
-        });
-    };
-    /** Value enum: "merchant". */
-    "event_source"?: "merchant" | (string & {});
-    /** Value enum: "invoice.issue_failed". */
-    "event_type"?: "invoice.issue_failed";
-});
-export type InvoiceIssuedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": WebhookInvoice;
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "cc_emails"?: ((Array<string>) | (null));
-            "closed_at"?: ((string) | (null));
-            "collection"?: ((InvoiceCollectionPreviousAttributes) | (null));
-            "collection_block_status"?: (("none" | "inventory_blocked" | "resolved" | (string & {})) | (null));
-            "created_at"?: ((string) | (null));
-            "currently_due_schedule_entry_id"?: ((string) | (null));
-            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
-            "customer_id"?: ((string) | (null));
-            "delivery_mode"?: (("email" | "caller_managed" | (string & {})) | (null));
-            "due_date"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "footer"?: ((string) | (null));
-            "idempotency_key"?: ((string) | (null));
-            "invoice_id"?: ((string) | (null));
-            "invoice_number"?: ((string) | (null));
-            "is_overdue"?: ((boolean) | (null));
-            "issued_at"?: ((string) | (null));
-            "late_fees"?: ((Array<InvoiceLateFeePreviousAttributes>) | (null));
-            "memo"?: ((string) | (null));
-            "merchant_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
-            "order_id"?: ((string) | (null));
-            "paid_at"?: ((string) | (null));
-            "payment_due"?: ((InvoicePaymentDuePreviousAttributes) | (null));
-            "payment_terms_snapshot"?: ((InvoicePaymentTermsSnapshotPreviousAttributes) | (null));
-            "placing_checkout_session_id"?: ((string) | (null));
-            "platform_fee_rule"?: ((PlatformFeeRulePreviousAttributes) | (null));
-            "po_number"?: ((string) | (null));
-            "pricing_amounts"?: ((PricingAmountsPreviousAttributes) | (null));
-            "recipient_email"?: ((string) | (null));
-            "reference"?: ((string) | (null));
-            "refund_status"?: (("none" | "partially_refunded" | "refunded" | (string & {})) | (null));
-            "reminders_paused"?: ((boolean) | (null));
-            "reminders_paused_at"?: ((string) | (null));
-            "remit_to_address"?: ((AddressPreviousAttributes) | (null));
-            "schedule_entries"?: ((Array<InvoiceScheduleEntryPreviousAttributes>) | (null));
-            "scheduled_issue_at"?: ((string) | (null));
-            "service_date"?: ((string) | (null));
-            "settlement_amounts"?: ((InvoiceSettlementAmountsPreviousAttributes) | (null));
-            "snapshot"?: ((InvoiceSnapshotPreviousAttributes) | (null));
-            "status"?: (("draft"
-                | "open"
-                | "partially_paid"
-                | "paid"
-                | "voided"
-                | "uncollectible"
-                | "credited"
-                | (string & {}))
-                | (null));
-            "subscription_id"?: ((string) | (null));
-            "supported_actions"?: ((Array<"collect" | "issue" | "mark_uncollectible" | "void" | (string & {})>) | (null));
-            "timezone"?: ((string) | (null));
-            "uncollectible_at"?: ((string) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-            "viewed_at"?: ((string) | (null));
-            "voided_at"?: ((string) | (null));
-        });
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "invoice.issued";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": WebhookInvoice;
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "cc_emails"?: ((Array<string>) | (null));
-            "closed_at"?: ((string) | (null));
-            "collection"?: ((InvoiceCollectionPreviousAttributes) | (null));
-            "collection_block_status"?: (("none" | "inventory_blocked" | "resolved" | (string & {})) | (null));
-            "created_at"?: ((string) | (null));
-            "currently_due_schedule_entry_id"?: ((string) | (null));
-            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
-            "customer_id"?: ((string) | (null));
-            "delivery_mode"?: (("email" | "caller_managed" | (string & {})) | (null));
-            "due_date"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "footer"?: ((string) | (null));
-            "idempotency_key"?: ((string) | (null));
-            "invoice_id"?: ((string) | (null));
-            "invoice_number"?: ((string) | (null));
-            "is_overdue"?: ((boolean) | (null));
-            "issued_at"?: ((string) | (null));
-            "late_fees"?: ((Array<InvoiceLateFeePreviousAttributes>) | (null));
-            "memo"?: ((string) | (null));
-            "merchant_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
-            "order_id"?: ((string) | (null));
-            "paid_at"?: ((string) | (null));
-            "payment_due"?: ((InvoicePaymentDuePreviousAttributes) | (null));
-            "payment_terms_snapshot"?: ((InvoicePaymentTermsSnapshotPreviousAttributes) | (null));
-            "placing_checkout_session_id"?: ((string) | (null));
-            "platform_fee_rule"?: ((PlatformFeeRulePreviousAttributes) | (null));
-            "po_number"?: ((string) | (null));
-            "pricing_amounts"?: ((PricingAmountsPreviousAttributes) | (null));
-            "recipient_email"?: ((string) | (null));
-            "reference"?: ((string) | (null));
-            "refund_status"?: (("none" | "partially_refunded" | "refunded" | (string & {})) | (null));
-            "reminders_paused"?: ((boolean) | (null));
-            "reminders_paused_at"?: ((string) | (null));
-            "remit_to_address"?: ((AddressPreviousAttributes) | (null));
-            "schedule_entries"?: ((Array<InvoiceScheduleEntryPreviousAttributes>) | (null));
-            "scheduled_issue_at"?: ((string) | (null));
-            "service_date"?: ((string) | (null));
-            "settlement_amounts"?: ((InvoiceSettlementAmountsPreviousAttributes) | (null));
-            "snapshot"?: ((InvoiceSnapshotPreviousAttributes) | (null));
-            "status"?: (("draft"
-                | "open"
-                | "partially_paid"
-                | "paid"
-                | "voided"
-                | "uncollectible"
-                | "credited"
-                | (string & {}))
-                | (null));
-            "subscription_id"?: ((string) | (null));
-            "supported_actions"?: ((Array<"collect" | "issue" | "mark_uncollectible" | "void" | (string & {})>) | (null));
-            "timezone"?: ((string) | (null));
-            "uncollectible_at"?: ((string) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-            "viewed_at"?: ((string) | (null));
-            "voided_at"?: ((string) | (null));
-        });
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "invoice.issued";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "invoice.issued";
-});
-/**
- * The `invoice.issued` webhook payload for the `installed_merchants` event source. Fields shared
- * by partner webhook payloads.
- */
-export type InvoiceIssuedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): {@link WebhookInvoice}. The resource snapshot, without expansions.
-     * Webhooks omit these fields: `public_url`. previous_attributes (Optional): object. Previous
-     * values of changed top-level fields in data.object, at this delivery's API version. Nested
-     * changes include the whole previous top-level value. A value is null when the field was
-     * absent before the change. Omitted when Flint did not record the previous state, including
-     * synthetic test events. previous_attributes.cc_emails (Optional): Array of string or null.
-     * Additional recipients copied on the invoice email and every reminder.
-     * previous_attributes.cc_emails.anyOf[1] (Value): Array of string. Additional recipients
-     * copied on the invoice email and every reminder. previous_attributes.cc_emails.anyOf[1][]
-     * (Value): string. previous_attributes.cc_emails.anyOf[2] (Value): null.
-     * previous_attributes.closed_at (Optional): string or null. When the current closed interval
-     * began. Cleared when status returns to open or partially_paid. A direct move between closed
-     * statuses preserves this timestamp. previous_attributes.closed_at.anyOf[1] (Value): string.
-     * When the current closed interval began. Cleared when status returns to open or
-     * partially_paid. A direct move between closed statuses preserves this timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.closed_at.anyOf[2] (Value):
-     * null. previous_attributes.collection (Optional): {@link InvoiceCollectionPreviousAttributes}
-     * or null. How this invoice is collected, resolved when the draft is written. Send this object
-     * back when updating its collection policy. previous_attributes.collection.anyOf[1] (Value):
-     * {@link InvoiceCollectionPreviousAttributes}. previous_attributes.collection.anyOf[2]
-     * (Value): null. previous_attributes.collection_block_status (Optional): string or null.
-     * Whether collection is blocked. While it is inventory_blocked, collection attempts return 409
-     * ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum: "none",
-     * "inventory_blocked", "resolved". previous_attributes.collection_block_status.anyOf[1]
-     * (Value): string. Whether collection is blocked. While it is inventory_blocked, collection
-     * attempts return 409 ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum:
-     * "none", "inventory_blocked", "resolved".
-     * previous_attributes.collection_block_status.anyOf[2] (Value): null.
-     * previous_attributes.created_at (Optional): string or null. When the invoice was created.
-     * previous_attributes.created_at.anyOf[1] (Value): string. When the invoice was created.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
-     * (Value): null. previous_attributes.currently_due_schedule_entry_id (Optional): string or
-     * null. The schedule entry that the next online payment applies to. Omitted when there is no
-     * schedule or no eligible entry due now.
-     * previous_attributes.currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule
-     * entry that the next online payment applies to. Omitted when there is no schedule or no
-     * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
-     * previous_attributes.currently_due_schedule_entry_id.anyOf[2] (Value): null.
-     * previous_attributes.customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes}
-     * or null. Summary of the billed customer. Returned only with expand=customer. Present only
-     * when `expand` includes `customer`; `null` when expanded and there is no related customer.
-     * previous_attributes.customer.anyOf[1] (Value): {@link
-     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
-     * null. previous_attributes.customer_id (Optional): string or null. Customer billed by this
-     * invoice. Absent when the invoice has no customer. previous_attributes.customer_id.anyOf[1]
-     * (Value): string. Customer billed by this invoice. Absent when the invoice has no customer.
-     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value):
-     * null. previous_attributes.delivery_mode (Optional): string or null. How issue delivered the
-     * invoice. Value enum: "email", "caller_managed". previous_attributes.delivery_mode.anyOf[1]
-     * (Value): string. How issue delivered the invoice. Value enum: "email", "caller_managed".
-     * previous_attributes.delivery_mode.anyOf[2] (Value): null. previous_attributes.due_date
-     * (Optional): string or null. Calendar due date in YYYY-MM-DD format, interpreted in timezone
-     * (UTC when absent). The outstanding balance becomes overdue only after this date ends.
-     * Automatic collection runs at the later of issue and the start of this date. With payment
-     * terms, issue computes this date from issued_at. Absent when there is no due date.
-     * previous_attributes.due_date.anyOf[1] (Value): string. Calendar due date in YYYY-MM-DD
-     * format, interpreted in timezone (UTC when absent). The outstanding balance becomes overdue
-     * only after this date ends. Automatic collection runs at the later of issue and the start of
-     * this date. With payment terms, issue computes this date from issued_at. Absent when there is
-     * no due date. Format: date. Example: "2026-08-02". previous_attributes.due_date.anyOf[2]
-     * (Value): null. previous_attributes.external_reference_id (Optional): string or null.
-     * Caller-owned identifier for this resource in an external system. Use it as your sync key: it
-     * isn't printed on the invoice. `null` when unset.
-     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
-     * for this resource in an external system. Use it as your sync key: it isn't printed on the
-     * invoice. `null` when unset. minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     * previous_attributes.external_reference_id.anyOf[2] (Value): null. previous_attributes.footer
-     * (Optional): string or null. Fine print at the bottom of the invoice and PDF. It cannot
-     * change after issue. `null` when unset. previous_attributes.footer.anyOf[1] (Value): string.
-     * Fine print at the bottom of the invoice and PDF. It cannot change after issue. `null` when
-     * unset. previous_attributes.footer.anyOf[2] (Value): null.
-     * previous_attributes.idempotency_key (Optional): string or null. The Idempotency-Key of the
-     * request that created this resource. `null` when that request sent no key, Flint created the
-     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
-     * merchant reading an app's or buyer's record), or the caller that created an older record is
-     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
-     * replayed responses and webhook events, can return `null`. To find a key that a replay
-     * returns as `null`, read the resource. Buyer sessions on routes shared with merchants get
-     * `null`. `/v1/me` responses do not include this field.
-     * previous_attributes.idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the
-     * request that created this resource. `null` when that request sent no key, Flint created the
-     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
-     * merchant reading an app's or buyer's record), or the caller that created an older record is
-     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
-     * replayed responses and webhook events, can return `null`. To find a key that a replay
-     * returns as `null`, read the resource. Buyer sessions on routes shared with merchants get
-     * `null`. `/v1/me` responses do not include this field.
-     * previous_attributes.idempotency_key.anyOf[2] (Value): null. previous_attributes.invoice_id
-     * (Optional): string or null. Flint invoice ID. previous_attributes.invoice_id.anyOf[1]
-     * (Value): string. Flint invoice ID. Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
-     * previous_attributes.invoice_id.anyOf[2] (Value): null. previous_attributes.invoice_number
-     * (Optional): string or null. Sequential document number assigned when the invoice is issued.
-     * Numbering is per merchant, with test and live mode numbered independently.
-     * previous_attributes.invoice_number.anyOf[1] (Value): string. Sequential document number
-     * assigned when the invoice is issued. Numbering is per merchant, with test and live mode
-     * numbered independently. previous_attributes.invoice_number.anyOf[2] (Value): null.
-     * previous_attributes.is_overdue (Optional): boolean or null. Whether the invoice is open or
-     * partially_paid and past due with a balance remaining. Without schedule_entries, the due_date
-     * has ended in timezone (UTC when absent) and outstanding_money is above zero; with them, at
-     * least one entry is overdue. Computed when the invoice is read.
-     * previous_attributes.is_overdue.anyOf[1] (Value): boolean. Whether the invoice is open or
-     * partially_paid and past due with a balance remaining. Without schedule_entries, the due_date
-     * has ended in timezone (UTC when absent) and outstanding_money is above zero; with them, at
-     * least one entry is overdue. Computed when the invoice is read.
-     * previous_attributes.is_overdue.anyOf[2] (Value): null. previous_attributes.issued_at
-     * (Optional): string or null. When the invoice was issued. Absent on a draft.
-     * previous_attributes.issued_at.anyOf[1] (Value): string. When the invoice was issued. Absent
-     * on a draft. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.issued_at.anyOf[2] (Value): null. previous_attributes.late_fees
-     * (Optional): Array of {@link InvoiceLateFeePreviousAttributes} or null. Late fees assessed on
-     * this invoice, each with its paid, waived, written-off, and outstanding amounts.
-     * settlement_amounts.late_fee_money is their assessed total minus waivers.
-     * previous_attributes.late_fees.anyOf[1] (Value): Array of {@link
-     * InvoiceLateFeePreviousAttributes}. Late fees assessed on this invoice, each with its paid,
-     * waived, written-off, and outstanding amounts. settlement_amounts.late_fee_money is their
-     * assessed total minus waivers. previous_attributes.late_fees.anyOf[1][] (Value): {@link
-     * InvoiceLateFeePreviousAttributes}. previous_attributes.late_fees.anyOf[2] (Value): null.
-     * previous_attributes.memo (Optional): string or null. Message to the customer, printed on the
-     * invoice and PDF. It cannot change after issue. `null` when unset.
-     * previous_attributes.memo.anyOf[1] (Value): string. Message to the customer, printed on the
-     * invoice and PDF. It cannot change after issue. `null` when unset.
-     * previous_attributes.memo.anyOf[2] (Value): null. previous_attributes.merchant_id (Optional):
-     * string or null. Merchant that owns this invoice. previous_attributes.merchant_id.anyOf[1]
-     * (Value): string. Merchant that owns this invoice. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
-     * (Optional): {@link MetadataMap} or null. Caller-owned metadata.
-     * previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
-     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.order (Optional):
-     * {@link ExpandedOrderSummaryPreviousAttributes} or null. Summary of the backing order.
-     * Returned only with expand=order. Present only when `expand` includes `order`; `null` when
-     * expanded and there is no related order. previous_attributes.order.anyOf[1] (Value): {@link
-     * ExpandedOrderSummaryPreviousAttributes}. previous_attributes.order.anyOf[2] (Value): null.
-     * previous_attributes.order_id (Optional): string or null. The order this invoice bills. Every
-     * invoice has one; quick pay creates it. previous_attributes.order_id.anyOf[1] (Value):
-     * string. The order this invoice bills. Every invoice has one; quick pay creates it. Example:
-     * "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.order_id.anyOf[2] (Value): null.
-     * previous_attributes.paid_at (Optional): string or null. When the invoice most recently
-     * became paid. Cleared when status leaves paid and set again on a later paid transition.
-     * previous_attributes.paid_at.anyOf[1] (Value): string. When the invoice most recently became
-     * paid. Cleared when status leaves paid and set again on a later paid transition. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.paid_at.anyOf[2] (Value):
-     * null. previous_attributes.payment_due (Optional): {@link
-     * InvoicePaymentDuePreviousAttributes} or null. The resolved due-date policy. Send this object
-     * back when updating the draft; payment_terms captures the term's current revision again.
-     * previous_attributes.payment_due.anyOf[1] (Value): {@link
-     * InvoicePaymentDuePreviousAttributes}. previous_attributes.payment_due.anyOf[2] (Value):
-     * null. previous_attributes.payment_terms_snapshot (Optional): {@link
-     * InvoicePaymentTermsSnapshotPreviousAttributes} or null. The payment term captured on the
-     * draft, with its due date rule and late fee policy. Later changes to the payment term don't
-     * affect this invoice. previous_attributes.payment_terms_snapshot.anyOf[1] (Value): {@link
-     * InvoicePaymentTermsSnapshotPreviousAttributes}.
-     * previous_attributes.payment_terms_snapshot.anyOf[2] (Value): null.
-     * previous_attributes.placing_checkout_session_id (Optional): string or null. The checkout
-     * session whose buyer placed this invoice's order on account. Null when you created the
-     * invoice yourself. previous_attributes.placing_checkout_session_id.anyOf[1] (Value): string.
-     * The checkout session whose buyer placed this invoice's order on account. Null when you
-     * created the invoice yourself. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
-     * previous_attributes.placing_checkout_session_id.anyOf[2] (Value): null.
-     * previous_attributes.platform_fee_rule (Optional): {@link PlatformFeeRulePreviousAttributes}
-     * or null. The active rule for payments Flint collects for this invoice. Omitted when no rule
-     * is set. previous_attributes.platform_fee_rule.anyOf[1] (Value): {@link
-     * PlatformFeeRulePreviousAttributes}. previous_attributes.platform_fee_rule.anyOf[2] (Value):
-     * null. previous_attributes.po_number (Optional): string or null. The buyer's purchase order
-     * number, printed on the invoice and PDF. It cannot change after issue. `null` when unset.
-     * previous_attributes.po_number.anyOf[1] (Value): string. The buyer's purchase order number,
-     * printed on the invoice and PDF. It cannot change after issue. `null` when unset.
-     * previous_attributes.po_number.anyOf[2] (Value): null. previous_attributes.pricing_amounts
-     * (Optional): {@link PricingAmountsPreviousAttributes} or null. The invoice pricing totals,
-     * frozen at issue. A draft previews the backing order. total_money excludes late fees, which
-     * are in settlement_amounts.late_fee_money. previous_attributes.pricing_amounts.anyOf[1]
-     * (Value): {@link PricingAmountsPreviousAttributes}.
-     * previous_attributes.pricing_amounts.anyOf[2] (Value): null.
-     * previous_attributes.recipient_email (Optional): string or null. Where Flint emails the
-     * invoice and its reminders. Email delivery requires it at issue. `null` when unset.
-     * previous_attributes.recipient_email.anyOf[1] (Value): string. Where Flint emails the invoice
-     * and its reminders. Email delivery requires it at issue. `null` when unset.
-     * previous_attributes.recipient_email.anyOf[2] (Value): null. previous_attributes.reference
-     * (Optional): string or null. Your reference for the invoice, printed on the invoice and PDF.
-     * The buyer's purchase order number goes in po_number. It cannot change after issue. `null`
-     * when unset. previous_attributes.reference.anyOf[1] (Value): string. Your reference for the
-     * invoice, printed on the invoice and PDF. The buyer's purchase order number goes in
-     * po_number. It cannot change after issue. `null` when unset.
-     * previous_attributes.reference.anyOf[2] (Value): null. previous_attributes.refund_status
-     * (Optional): string or null. How much of the collected money has been refunded. It doesn't
-     * change status. Value enum: "none", "partially_refunded", "refunded".
-     * previous_attributes.refund_status.anyOf[1] (Value): string. How much of the collected money
-     * has been refunded. It doesn't change status. Value enum: "none", "partially_refunded",
-     * "refunded". previous_attributes.refund_status.anyOf[2] (Value): null.
-     * previous_attributes.reminders_paused (Optional): boolean or null. Whether automatic
-     * reminders are paused. Set reminders_paused on PATCH /v1/invoices/{invoice_id} to change it.
-     * previous_attributes.reminders_paused.anyOf[1] (Value): boolean. Whether automatic reminders
-     * are paused. Set reminders_paused on PATCH /v1/invoices/{invoice_id} to change it.
-     * previous_attributes.reminders_paused.anyOf[2] (Value): null.
-     * previous_attributes.reminders_paused_at (Optional): string or null. When automatic reminders
-     * were paused. Absent while reminders are active.
-     * previous_attributes.reminders_paused_at.anyOf[1] (Value): string. When automatic reminders
-     * were paused. Absent while reminders are active. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.reminders_paused_at.anyOf[2] (Value): null.
-     * previous_attributes.remit_to_address (Optional): {@link AddressPreviousAttributes} or null.
-     * Where the buyer sends offline payments, shown on the invoice. Defaults to the invoice
-     * settings remit-to address. previous_attributes.remit_to_address.anyOf[1] (Value): {@link
-     * AddressPreviousAttributes}. previous_attributes.remit_to_address.anyOf[2] (Value): null.
-     * previous_attributes.schedule_entries (Optional): Array of {@link
-     * InvoiceScheduleEntryPreviousAttributes} or null. The payment schedule, in schedule order.
-     * Always [] when the invoice has no schedule and is collected in one balance.
-     * previous_attributes.schedule_entries.anyOf[1] (Value): Array of {@link
-     * InvoiceScheduleEntryPreviousAttributes}. The payment schedule, in schedule order. Always []
-     * when the invoice has no schedule and is collected in one balance.
-     * previous_attributes.schedule_entries.anyOf[1][] (Value): {@link
-     * InvoiceScheduleEntryPreviousAttributes}. previous_attributes.schedule_entries.anyOf[2]
-     * (Value): null. previous_attributes.scheduled_issue_at (Optional): string or null. When Flint
-     * will issue and deliver this draft. `null` when no issue is scheduled. Cleared when the draft
-     * is issued or voided, or when you send null. previous_attributes.scheduled_issue_at.anyOf[1]
-     * (Value): string. When Flint will issue and deliver this draft. `null` when no issue is
-     * scheduled. Cleared when the draft is issued or voided, or when you send null. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.scheduled_issue_at.anyOf[2]
-     * (Value): null. previous_attributes.service_date (Optional): string or null. The calendar
-     * date of the billed service, in YYYY-MM-DD format. The invoice and PDF print it as written,
-     * without timezone conversion. `null` when unset. previous_attributes.service_date.anyOf[1]
-     * (Value): string. The calendar date of the billed service, in YYYY-MM-DD format. The invoice
-     * and PDF print it as written, without timezone conversion. `null` when unset. Format: date.
-     * Example: "2026-08-02". previous_attributes.service_date.anyOf[2] (Value): null.
-     * previous_attributes.settlement_amounts (Optional): {@link
-     * InvoiceSettlementAmountsPreviousAttributes} or null. Payments, refunds, write-offs,
-     * allocated credit notes, late fees, and the remaining invoice balance. The remaining balance
-     * equals billed_total_money minus paid_money, credited_money, and written_off_money, floored
-     * at zero. It is 0 on paid, credited, uncollectible, and voided invoices, and equals the
-     * invoice price on a draft. Refunds and card chargebacks don't change it. Lost bank returns
-     * reopen the balance. previous_attributes.settlement_amounts.anyOf[1] (Value): {@link
-     * InvoiceSettlementAmountsPreviousAttributes}. previous_attributes.settlement_amounts.anyOf[2]
-     * (Value): null. previous_attributes.snapshot (Optional): {@link
-     * InvoiceSnapshotPreviousAttributes} or null. The billing content of the invoice: line items,
-     * discounts, charges, tip, and tax. A draft previews the backing order; issue freezes it, and
-     * later order changes don't reach an issued invoice. previous_attributes.snapshot.anyOf[1]
-     * (Value): {@link InvoiceSnapshotPreviousAttributes}. previous_attributes.snapshot.anyOf[2]
-     * (Value): null. previous_attributes.status (Optional): string or null. Current invoice
-     * status. paid and credited close the current balance and can reopen to open or partially_paid
-     * after a payment or credit allocation reversal; invoice.reopened reports that change. An
-     * uncollectible invoice accepts manual recovery payments and becomes paid when fully
-     * recovered; reversals restore the write-off. voided is final. Refunds change refund_status
-     * without reopening the balance. An ACH bank return reverses paid_money and reopens the
-     * balance. A lost card chargeback leaves paid_money, the balance, and status unchanged;
-     * collecting it again requires a new invoice. Value enum: "draft", "open", "partially_paid",
-     * "paid", "voided", "uncollectible", "credited". previous_attributes.status.anyOf[1] (Value):
-     * string. Current invoice status. paid and credited close the current balance and can reopen
-     * to open or partially_paid after a payment or credit allocation reversal; invoice.reopened
-     * reports that change. An uncollectible invoice accepts manual recovery payments and becomes
-     * paid when fully recovered; reversals restore the write-off. voided is final. Refunds change
-     * refund_status without reopening the balance. An ACH bank return reverses paid_money and
-     * reopens the balance. A lost card chargeback leaves paid_money, the balance, and status
-     * unchanged; collecting it again requires a new invoice. Value enum: "draft", "open",
-     * "partially_paid", "paid", "voided", "uncollectible", "credited".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_id
-     * (Optional): string or null. The subscription the backing order belongs to, copied when the
-     * draft is created and never changed. `null` when the order isn't part of a subscription.
-     * previous_attributes.subscription_id.anyOf[1] (Value): string. The subscription the backing
-     * order belongs to, copied when the draft is created and never changed. `null` when the order
-     * isn't part of a subscription. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
-     * previous_attributes.subscription_id.anyOf[2] (Value): null.
-     * previous_attributes.supported_actions (Optional): Array of string or null. Lifecycle actions
-     * Flint accepts for this resource now, based on stored state. Independent of the caller's
-     * permissions; each action still requires its route's scope. Always [] when no action is
-     * available. [] enum: "collect", "issue", "mark_uncollectible", "void".
-     * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
-     * Flint accepts for this resource now, based on stored state. Independent of the caller's
-     * permissions; each action still requires its route's scope. Always [] when no action is
-     * available. [] enum: "collect", "issue", "mark_uncollectible", "void".
-     * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "collect",
-     * "issue", "mark_uncollectible", "void". previous_attributes.supported_actions.anyOf[2]
-     * (Value): null. previous_attributes.timezone (Optional): string or null. IANA time zone
-     * snapshot for invoice due dates, reminders, and late fee calendar days. Taken from the
-     * merchant's timezone when the draft is written, or UTC when unset. Later merchant changes do
-     * not alter this invoice's calendar. previous_attributes.timezone.anyOf[1] (Value): string.
-     * IANA time zone snapshot for invoice due dates, reminders, and late fee calendar days. Taken
-     * from the merchant's timezone when the draft is written, or UTC when unset. Later merchant
-     * changes do not alter this invoice's calendar. previous_attributes.timezone.anyOf[2] (Value):
-     * null. previous_attributes.uncollectible_at (Optional): string or null. When the invoice was
-     * marked uncollectible. previous_attributes.uncollectible_at.anyOf[1] (Value): string. When
-     * the invoice was marked uncollectible. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.uncollectible_at.anyOf[2] (Value): null. previous_attributes.updated_at
-     * (Optional): string or null. When the invoice last changed.
-     * previous_attributes.updated_at.anyOf[1] (Value): string. When the invoice last changed.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2]
-     * (Value): null. previous_attributes.version (Optional): integer or null. Current invoice
-     * version. Send this as expected_version when updating the draft.
-     * previous_attributes.version.anyOf[1] (Value): integer. Current invoice version. Send this as
-     * expected_version when updating the draft. Format: int64. minimum: 1.
-     * previous_attributes.version.anyOf[2] (Value): null. previous_attributes.viewed_at
-     * (Optional): string or null. When the buyer first opened the invoice through its hosted
-     * invoice link. Recorded on a best-effort basis. previous_attributes.viewed_at.anyOf[1]
-     * (Value): string. When the buyer first opened the invoice through its hosted invoice link.
-     * Recorded on a best-effort basis. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.viewed_at.anyOf[2] (Value): null. previous_attributes.voided_at
-     * (Optional): string or null. When the invoice was voided.
-     * previous_attributes.voided_at.anyOf[1] (Value): string. When the invoice was voided. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.voided_at.anyOf[2] (Value):
-     * null.
-     */
-    "data"?: {
-        /** The resource snapshot, without expansions. Webhooks omit these fields: `public_url`. */
-        "object": WebhookInvoice;
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. cc_emails (Optional): Array of string or null.
-         * Additional recipients copied on the invoice email and every reminder. cc_emails.anyOf[1]
-         * (Value): Array of string. Additional recipients copied on the invoice email and every
-         * reminder. cc_emails.anyOf[1][] (Value): string. cc_emails.anyOf[2] (Value): null.
-         * closed_at (Optional): string or null. When the current closed interval began. Cleared
-         * when status returns to open or partially_paid. A direct move between closed statuses
-         * preserves this timestamp. closed_at.anyOf[1] (Value): string. When the current closed
-         * interval began. Cleared when status returns to open or partially_paid. A direct move
-         * between closed statuses preserves this timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". closed_at.anyOf[2] (Value): null. collection (Optional): {@link
-         * InvoiceCollectionPreviousAttributes} or null. How this invoice is collected, resolved
-         * when the draft is written. Send this object back when updating its collection policy.
-         * collection.anyOf[1] (Value): {@link InvoiceCollectionPreviousAttributes}.
-         * collection.anyOf[2] (Value): null. collection_block_status (Optional): string or null.
-         * Whether collection is blocked. While it is inventory_blocked, collection attempts return
-         * 409 ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum: "none",
-         * "inventory_blocked", "resolved". collection_block_status.anyOf[1] (Value): string.
-         * Whether collection is blocked. While it is inventory_blocked, collection attempts return
-         * 409 ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum: "none",
-         * "inventory_blocked", "resolved". collection_block_status.anyOf[2] (Value): null.
-         * created_at (Optional): string or null. When the invoice was created. created_at.anyOf[1]
-         * (Value): string. When the invoice was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
-         * currently_due_schedule_entry_id (Optional): string or null. The schedule entry that the
-         * next online payment applies to. Omitted when there is no schedule or no eligible entry
-         * due now. currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule entry
-         * that the next online payment applies to. Omitted when there is no schedule or no
-         * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
-         * currently_due_schedule_entry_id.anyOf[2] (Value): null. customer (Optional): {@link
-         * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer.
-         * Returned only with expand=customer. Present only when `expand` includes `customer`;
-         * `null` when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
-         * ExpandedCustomerSummaryPreviousAttributes}. customer.anyOf[2] (Value): null. customer_id
-         * (Optional): string or null. Customer billed by this invoice. Absent when the invoice has
-         * no customer. customer_id.anyOf[1] (Value): string. Customer billed by this invoice.
-         * Absent when the invoice has no customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-         * customer_id.anyOf[2] (Value): null. delivery_mode (Optional): string or null. How issue
-         * delivered the invoice. Value enum: "email", "caller_managed". delivery_mode.anyOf[1]
-         * (Value): string. How issue delivered the invoice. Value enum: "email", "caller_managed".
-         * delivery_mode.anyOf[2] (Value): null. due_date (Optional): string or null. Calendar due
-         * date in YYYY-MM-DD format, interpreted in timezone (UTC when absent). The outstanding
-         * balance becomes overdue only after this date ends. Automatic collection runs at the
-         * later of issue and the start of this date. With payment terms, issue computes this date
-         * from issued_at. Absent when there is no due date. due_date.anyOf[1] (Value): string.
-         * Calendar due date in YYYY-MM-DD format, interpreted in timezone (UTC when absent). The
-         * outstanding balance becomes overdue only after this date ends. Automatic collection runs
-         * at the later of issue and the start of this date. With payment terms, issue computes
-         * this date from issued_at. Absent when there is no due date. Format: date. Example:
-         * "2026-08-02". due_date.anyOf[2] (Value): null. external_reference_id (Optional): string
-         * or null. Caller-owned identifier for this resource in an external system. Use it as your
-         * sync key: it isn't printed on the invoice. `null` when unset.
-         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
-         * resource in an external system. Use it as your sync key: it isn't printed on the
-         * invoice. `null` when unset. minLength: 1. maxLength: 255. Example: "warehouse-1842".
-         * external_reference_id.anyOf[2] (Value): null. footer (Optional): string or null. Fine
-         * print at the bottom of the invoice and PDF. It cannot change after issue. `null` when
-         * unset. footer.anyOf[1] (Value): string. Fine print at the bottom of the invoice and PDF.
-         * It cannot change after issue. `null` when unset. footer.anyOf[2] (Value): null.
-         * idempotency_key (Optional): string or null. The Idempotency-Key of the request that
-         * created this resource. `null` when that request sent no key, Flint created the resource,
-         * the reader isn't the caller that created it (another app install, a buyer, or the
-         * merchant reading an app's or buyer's record), or the caller that created an older record
-         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
-         * including replayed responses and webhook events, can return `null`. To find a key that a
-         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
-         * merchants get `null`. `/v1/me` responses do not include this field.
-         * idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the request that
-         * created this resource. `null` when that request sent no key, Flint created the resource,
-         * the reader isn't the caller that created it (another app install, a buyer, or the
-         * merchant reading an app's or buyer's record), or the caller that created an older record
-         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
-         * including replayed responses and webhook events, can return `null`. To find a key that a
-         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
-         * merchants get `null`. `/v1/me` responses do not include this field.
-         * idempotency_key.anyOf[2] (Value): null. invoice_id (Optional): string or null. Flint
-         * invoice ID. invoice_id.anyOf[1] (Value): string. Flint invoice ID. Example:
-         * "inv_01KEZF7C00A5GEBMWHEAJFSAR4". invoice_id.anyOf[2] (Value): null. invoice_number
-         * (Optional): string or null. Sequential document number assigned when the invoice is
-         * issued. Numbering is per merchant, with test and live mode numbered independently.
-         * invoice_number.anyOf[1] (Value): string. Sequential document number assigned when the
-         * invoice is issued. Numbering is per merchant, with test and live mode numbered
-         * independently. invoice_number.anyOf[2] (Value): null. is_overdue (Optional): boolean or
-         * null. Whether the invoice is open or partially_paid and past due with a balance
-         * remaining. Without schedule_entries, the due_date has ended in timezone (UTC when
-         * absent) and outstanding_money is above zero; with them, at least one entry is overdue.
-         * Computed when the invoice is read. is_overdue.anyOf[1] (Value): boolean. Whether the
-         * invoice is open or partially_paid and past due with a balance remaining. Without
-         * schedule_entries, the due_date has ended in timezone (UTC when absent) and
-         * outstanding_money is above zero; with them, at least one entry is overdue. Computed when
-         * the invoice is read. is_overdue.anyOf[2] (Value): null. issued_at (Optional): string or
-         * null. When the invoice was issued. Absent on a draft. issued_at.anyOf[1] (Value):
-         * string. When the invoice was issued. Absent on a draft. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". issued_at.anyOf[2] (Value): null. late_fees (Optional): Array of
-         * {@link InvoiceLateFeePreviousAttributes} or null. Late fees assessed on this invoice,
-         * each with its paid, waived, written-off, and outstanding amounts.
-         * settlement_amounts.late_fee_money is their assessed total minus waivers.
-         * late_fees.anyOf[1] (Value): Array of {@link InvoiceLateFeePreviousAttributes}. Late fees
-         * assessed on this invoice, each with its paid, waived, written-off, and outstanding
-         * amounts. settlement_amounts.late_fee_money is their assessed total minus waivers.
-         * late_fees.anyOf[1][] (Value): {@link InvoiceLateFeePreviousAttributes}.
-         * late_fees.anyOf[2] (Value): null. memo (Optional): string or null. Message to the
-         * customer, printed on the invoice and PDF. It cannot change after issue. `null` when
-         * unset. memo.anyOf[1] (Value): string. Message to the customer, printed on the invoice
-         * and PDF. It cannot change after issue. `null` when unset. memo.anyOf[2] (Value): null.
-         * merchant_id (Optional): string or null. Merchant that owns this invoice.
-         * merchant_id.anyOf[1] (Value): string. Merchant that owns this invoice. Example:
-         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. metadata
-         * (Optional): {@link MetadataMap} or null. Caller-owned metadata. metadata.anyOf[1]
-         * (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null. order (Optional): {@link
-         * ExpandedOrderSummaryPreviousAttributes} or null. Summary of the backing order. Returned
-         * only with expand=order. Present only when `expand` includes `order`; `null` when
-         * expanded and there is no related order. order.anyOf[1] (Value): {@link
-         * ExpandedOrderSummaryPreviousAttributes}. order.anyOf[2] (Value): null. order_id
-         * (Optional): string or null. The order this invoice bills. Every invoice has one; quick
-         * pay creates it. order_id.anyOf[1] (Value): string. The order this invoice bills. Every
-         * invoice has one; quick pay creates it. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
-         * order_id.anyOf[2] (Value): null. paid_at (Optional): string or null. When the invoice
-         * most recently became paid. Cleared when status leaves paid and set again on a later paid
-         * transition. paid_at.anyOf[1] (Value): string. When the invoice most recently became
-         * paid. Cleared when status leaves paid and set again on a later paid transition. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". paid_at.anyOf[2] (Value): null. payment_due
-         * (Optional): {@link InvoicePaymentDuePreviousAttributes} or null. The resolved due-date
-         * policy. Send this object back when updating the draft; payment_terms captures the term's
-         * current revision again. payment_due.anyOf[1] (Value): {@link
-         * InvoicePaymentDuePreviousAttributes}. payment_due.anyOf[2] (Value): null.
-         * payment_terms_snapshot (Optional): {@link InvoicePaymentTermsSnapshotPreviousAttributes}
-         * or null. The payment term captured on the draft, with its due date rule and late fee
-         * policy. Later changes to the payment term don't affect this invoice.
-         * payment_terms_snapshot.anyOf[1] (Value): {@link
-         * InvoicePaymentTermsSnapshotPreviousAttributes}. payment_terms_snapshot.anyOf[2] (Value):
-         * null. placing_checkout_session_id (Optional): string or null. The checkout session whose
-         * buyer placed this invoice's order on account. Null when you created the invoice
-         * yourself. placing_checkout_session_id.anyOf[1] (Value): string. The checkout session
-         * whose buyer placed this invoice's order on account. Null when you created the invoice
-         * yourself. Example: "cs_01KEZF7C004JRWFW43H037MQRN". placing_checkout_session_id.anyOf[2]
-         * (Value): null. platform_fee_rule (Optional): {@link PlatformFeeRulePreviousAttributes}
-         * or null. The active rule for payments Flint collects for this invoice. Omitted when no
-         * rule is set. platform_fee_rule.anyOf[1] (Value): {@link
-         * PlatformFeeRulePreviousAttributes}. platform_fee_rule.anyOf[2] (Value): null. po_number
-         * (Optional): string or null. The buyer's purchase order number, printed on the invoice
-         * and PDF. It cannot change after issue. `null` when unset. po_number.anyOf[1] (Value):
-         * string. The buyer's purchase order number, printed on the invoice and PDF. It cannot
-         * change after issue. `null` when unset. po_number.anyOf[2] (Value): null. pricing_amounts
-         * (Optional): {@link PricingAmountsPreviousAttributes} or null. The invoice pricing
-         * totals, frozen at issue. A draft previews the backing order. total_money excludes late
-         * fees, which are in settlement_amounts.late_fee_money. pricing_amounts.anyOf[1] (Value):
-         * {@link PricingAmountsPreviousAttributes}. pricing_amounts.anyOf[2] (Value): null.
-         * recipient_email (Optional): string or null. Where Flint emails the invoice and its
-         * reminders. Email delivery requires it at issue. `null` when unset.
-         * recipient_email.anyOf[1] (Value): string. Where Flint emails the invoice and its
-         * reminders. Email delivery requires it at issue. `null` when unset.
-         * recipient_email.anyOf[2] (Value): null. reference (Optional): string or null. Your
-         * reference for the invoice, printed on the invoice and PDF. The buyer's purchase order
-         * number goes in po_number. It cannot change after issue. `null` when unset.
-         * reference.anyOf[1] (Value): string. Your reference for the invoice, printed on the
-         * invoice and PDF. The buyer's purchase order number goes in po_number. It cannot change
-         * after issue. `null` when unset. reference.anyOf[2] (Value): null. refund_status
-         * (Optional): string or null. How much of the collected money has been refunded. It
-         * doesn't change status. Value enum: "none", "partially_refunded", "refunded".
-         * refund_status.anyOf[1] (Value): string. How much of the collected money has been
-         * refunded. It doesn't change status. Value enum: "none", "partially_refunded",
-         * "refunded". refund_status.anyOf[2] (Value): null. reminders_paused (Optional): boolean
-         * or null. Whether automatic reminders are paused. Set reminders_paused on PATCH
-         * /v1/invoices/{invoice_id} to change it. reminders_paused.anyOf[1] (Value): boolean.
-         * Whether automatic reminders are paused. Set reminders_paused on PATCH
-         * /v1/invoices/{invoice_id} to change it. reminders_paused.anyOf[2] (Value): null.
-         * reminders_paused_at (Optional): string or null. When automatic reminders were paused.
-         * Absent while reminders are active. reminders_paused_at.anyOf[1] (Value): string. When
-         * automatic reminders were paused. Absent while reminders are active. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". reminders_paused_at.anyOf[2] (Value): null.
-         * remit_to_address (Optional): {@link AddressPreviousAttributes} or null. Where the buyer
-         * sends offline payments, shown on the invoice. Defaults to the invoice settings remit-to
-         * address. remit_to_address.anyOf[1] (Value): {@link AddressPreviousAttributes}.
-         * remit_to_address.anyOf[2] (Value): null. schedule_entries (Optional): Array of {@link
-         * InvoiceScheduleEntryPreviousAttributes} or null. The payment schedule, in schedule
-         * order. Always [] when the invoice has no schedule and is collected in one balance.
-         * schedule_entries.anyOf[1] (Value): Array of {@link
-         * InvoiceScheduleEntryPreviousAttributes}. The payment schedule, in schedule order. Always
-         * [] when the invoice has no schedule and is collected in one balance.
-         * schedule_entries.anyOf[1][] (Value): {@link InvoiceScheduleEntryPreviousAttributes}.
-         * schedule_entries.anyOf[2] (Value): null. scheduled_issue_at (Optional): string or null.
-         * When Flint will issue and deliver this draft. `null` when no issue is scheduled. Cleared
-         * when the draft is issued or voided, or when you send null. scheduled_issue_at.anyOf[1]
-         * (Value): string. When Flint will issue and deliver this draft. `null` when no issue is
-         * scheduled. Cleared when the draft is issued or voided, or when you send null. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". scheduled_issue_at.anyOf[2] (Value): null.
-         * service_date (Optional): string or null. The calendar date of the billed service, in
-         * YYYY-MM-DD format. The invoice and PDF print it as written, without timezone conversion.
-         * `null` when unset. service_date.anyOf[1] (Value): string. The calendar date of the
-         * billed service, in YYYY-MM-DD format. The invoice and PDF print it as written, without
-         * timezone conversion. `null` when unset. Format: date. Example: "2026-08-02".
-         * service_date.anyOf[2] (Value): null. settlement_amounts (Optional): {@link
-         * InvoiceSettlementAmountsPreviousAttributes} or null. Payments, refunds, write-offs,
-         * allocated credit notes, late fees, and the remaining invoice balance. The remaining
-         * balance equals billed_total_money minus paid_money, credited_money, and
-         * written_off_money, floored at zero. It is 0 on paid, credited, uncollectible, and voided
-         * invoices, and equals the invoice price on a draft. Refunds and card chargebacks don't
-         * change it. Lost bank returns reopen the balance. settlement_amounts.anyOf[1] (Value):
-         * {@link InvoiceSettlementAmountsPreviousAttributes}. settlement_amounts.anyOf[2] (Value):
-         * null. snapshot (Optional): {@link InvoiceSnapshotPreviousAttributes} or null. The
-         * billing content of the invoice: line items, discounts, charges, tip, and tax. A draft
-         * previews the backing order; issue freezes it, and later order changes don't reach an
-         * issued invoice. snapshot.anyOf[1] (Value): {@link InvoiceSnapshotPreviousAttributes}.
-         * snapshot.anyOf[2] (Value): null. status (Optional): string or null. Current invoice
-         * status. paid and credited close the current balance and can reopen to open or
-         * partially_paid after a payment or credit allocation reversal; invoice.reopened reports
-         * that change. An uncollectible invoice accepts manual recovery payments and becomes paid
-         * when fully recovered; reversals restore the write-off. voided is final. Refunds change
-         * refund_status without reopening the balance. An ACH bank return reverses paid_money and
-         * reopens the balance. A lost card chargeback leaves paid_money, the balance, and status
-         * unchanged; collecting it again requires a new invoice. Value enum: "draft", "open",
-         * "partially_paid", "paid", "voided", "uncollectible", "credited". status.anyOf[1]
-         * (Value): string. Current invoice status. paid and credited close the current balance and
-         * can reopen to open or partially_paid after a payment or credit allocation reversal;
-         * invoice.reopened reports that change. An uncollectible invoice accepts manual recovery
-         * payments and becomes paid when fully recovered; reversals restore the write-off. voided
-         * is final. Refunds change refund_status without reopening the balance. An ACH bank return
-         * reverses paid_money and reopens the balance. A lost card chargeback leaves paid_money,
-         * the balance, and status unchanged; collecting it again requires a new invoice. Value
-         * enum: "draft", "open", "partially_paid", "paid", "voided", "uncollectible", "credited".
-         * status.anyOf[2] (Value): null. subscription_id (Optional): string or null. The
-         * subscription the backing order belongs to, copied when the draft is created and never
-         * changed. `null` when the order isn't part of a subscription. subscription_id.anyOf[1]
-         * (Value): string. The subscription the backing order belongs to, copied when the draft is
-         * created and never changed. `null` when the order isn't part of a subscription. Example:
-         * "sub_01KEZF7C00BVRE8YDBXQB74BBM". subscription_id.anyOf[2] (Value): null.
-         * supported_actions (Optional): Array of string or null. Lifecycle actions Flint accepts
-         * for this resource now, based on stored state. Independent of the caller's permissions;
-         * each action still requires its route's scope. Always [] when no action is available. []
-         * enum: "collect", "issue", "mark_uncollectible", "void". supported_actions.anyOf[1]
-         * (Value): Array of string. Lifecycle actions Flint accepts for this resource now, based
-         * on stored state. Independent of the caller's permissions; each action still requires its
-         * route's scope. Always [] when no action is available. [] enum: "collect", "issue",
-         * "mark_uncollectible", "void". supported_actions.anyOf[1][] (Value): string. Value enum:
-         * "collect", "issue", "mark_uncollectible", "void". supported_actions.anyOf[2] (Value):
-         * null. timezone (Optional): string or null. IANA time zone snapshot for invoice due
-         * dates, reminders, and late fee calendar days. Taken from the merchant's timezone when
-         * the draft is written, or UTC when unset. Later merchant changes do not alter this
-         * invoice's calendar. timezone.anyOf[1] (Value): string. IANA time zone snapshot for
-         * invoice due dates, reminders, and late fee calendar days. Taken from the merchant's
-         * timezone when the draft is written, or UTC when unset. Later merchant changes do not
-         * alter this invoice's calendar. timezone.anyOf[2] (Value): null. uncollectible_at
-         * (Optional): string or null. When the invoice was marked uncollectible.
-         * uncollectible_at.anyOf[1] (Value): string. When the invoice was marked uncollectible.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". uncollectible_at.anyOf[2] (Value):
-         * null. updated_at (Optional): string or null. When the invoice last changed.
-         * updated_at.anyOf[1] (Value): string. When the invoice last changed. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version (Optional):
-         * integer or null. Current invoice version. Send this as expected_version when updating
-         * the draft. version.anyOf[1] (Value): integer. Current invoice version. Send this as
-         * expected_version when updating the draft. Format: int64. minimum: 1. version.anyOf[2]
-         * (Value): null. viewed_at (Optional): string or null. When the buyer first opened the
-         * invoice through its hosted invoice link. Recorded on a best-effort basis.
-         * viewed_at.anyOf[1] (Value): string. When the buyer first opened the invoice through its
-         * hosted invoice link. Recorded on a best-effort basis. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". viewed_at.anyOf[2] (Value): null. voided_at (Optional): string
-         * or null. When the invoice was voided. voided_at.anyOf[1] (Value): string. When the
-         * invoice was voided. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * voided_at.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * Additional recipients copied on the invoice email and every reminder. anyOf[1]
-             * (Value): Array of string. Additional recipients copied on the invoice email and
-             * every reminder. anyOf[1][] (Value): string. anyOf[2] (Value): null.
-             */
-            "cc_emails"?: ((Array<string>) | (null));
-            /**
-             * When the current closed interval began. Cleared when status returns to open or
-             * partially_paid. A direct move between closed statuses preserves this timestamp.
-             * anyOf[1] (Value): string. When the current closed interval began. Cleared when
-             * status returns to open or partially_paid. A direct move between closed statuses
-             * preserves this timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-             * anyOf[2] (Value): null.
-             */
-            "closed_at"?: ((string) | (null));
-            /**
-             * How this invoice is collected, resolved when the draft is written. Send this object
-             * back when updating its collection policy. anyOf[1] (Value): {@link
-             * InvoiceCollectionPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "collection"?: ((InvoiceCollectionPreviousAttributes) | (null));
-            /**
-             * Whether collection is blocked. While it is inventory_blocked, collection attempts
-             * return 409 ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum:
-             * "none", "inventory_blocked", "resolved". anyOf[1] (Value): string. Whether
-             * collection is blocked. While it is inventory_blocked, collection attempts return 409
-             * ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum: "none",
-             * "inventory_blocked", "resolved". anyOf[2] (Value): null.
-             */
-            "collection_block_status"?: (("none" | "inventory_blocked" | "resolved" | (string & {})) | (null));
-            /**
-             * When the invoice was created. anyOf[1] (Value): string. When the invoice was
-             * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * The schedule entry that the next online payment applies to. Omitted when there is no
-             * schedule or no eligible entry due now. anyOf[1] (Value): string. The schedule entry
-             * that the next online payment applies to. Omitted when there is no schedule or no
-             * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R". anyOf[2]
-             * (Value): null.
-             */
-            "currently_due_schedule_entry_id"?: ((string) | (null));
-            /**
-             * Summary of the billed customer. Returned only with expand=customer. Present only
-             * when `expand` includes `customer`; `null` when expanded and there is no related
-             * customer. anyOf[1] (Value): {@link ExpandedCustomerSummaryPreviousAttributes}.
-             * anyOf[2] (Value): null.
-             */
-            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
-            /**
-             * Customer billed by this invoice. Absent when the invoice has no customer. anyOf[1]
-             * (Value): string. Customer billed by this invoice. Absent when the invoice has no
-             * customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". anyOf[2] (Value): null.
-             */
-            "customer_id"?: ((string) | (null));
-            /**
-             * How issue delivered the invoice. Value enum: "email", "caller_managed". anyOf[1]
-             * (Value): string. How issue delivered the invoice. Value enum: "email",
-             * "caller_managed". anyOf[2] (Value): null.
-             */
-            "delivery_mode"?: (("email" | "caller_managed" | (string & {})) | (null));
-            /**
-             * Calendar due date in YYYY-MM-DD format, interpreted in timezone (UTC when absent).
-             * The outstanding balance becomes overdue only after this date ends. Automatic
-             * collection runs at the later of issue and the start of this date. With payment
-             * terms, issue computes this date from issued_at. Absent when there is no due date.
-             * anyOf[1] (Value): string. Calendar due date in YYYY-MM-DD format, interpreted in
-             * timezone (UTC when absent). The outstanding balance becomes overdue only after this
-             * date ends. Automatic collection runs at the later of issue and the start of this
-             * date. With payment terms, issue computes this date from issued_at. Absent when there
-             * is no due date. Format: date. Example: "2026-08-02". anyOf[2] (Value): null.
-             */
-            "due_date"?: ((string) | (null));
-            /**
-             * Caller-owned identifier for this resource in an external system. Use it as your sync
-             * key: it isn't printed on the invoice. `null` when unset. anyOf[1] (Value): string.
-             * Caller-owned identifier for this resource in an external system. Use it as your sync
-             * key: it isn't printed on the invoice. `null` when unset. minLength: 1. maxLength:
-             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
-             */
-            "external_reference_id"?: ((string) | (null));
-            /**
-             * Fine print at the bottom of the invoice and PDF. It cannot change after issue.
-             * `null` when unset. anyOf[1] (Value): string. Fine print at the bottom of the invoice
-             * and PDF. It cannot change after issue. `null` when unset. anyOf[2] (Value): null.
-             */
-            "footer"?: ((string) | (null));
-            /**
-             * The Idempotency-Key of the request that created this resource. `null` when that
-             * request sent no key, Flint created the resource, the reader isn't the caller that
-             * created it (another app install, a buyer, or the merchant reading an app's or
-             * buyer's record), or the caller that created an older record is unknown. Filter its
-             * list with `idempotency_key` to find it. Recorded payloads, including replayed
-             * responses and webhook events, can return `null`. To find a key that a replay returns
-             * as `null`, read the resource. Buyer sessions on routes shared with merchants get
-             * `null`. `/v1/me` responses do not include this field. anyOf[1] (Value): string. The
-             * Idempotency-Key of the request that created this resource. `null` when that request
-             * sent no key, Flint created the resource, the reader isn't the caller that created it
-             * (another app install, a buyer, or the merchant reading an app's or buyer's record),
-             * or the caller that created an older record is unknown. Filter its list with
-             * `idempotency_key` to find it. Recorded payloads, including replayed responses and
-             * webhook events, can return `null`. To find a key that a replay returns as `null`,
-             * read the resource. Buyer sessions on routes shared with merchants get `null`.
-             * `/v1/me` responses do not include this field. anyOf[2] (Value): null.
-             */
-            "idempotency_key"?: ((string) | (null));
-            /**
-             * Flint invoice ID. anyOf[1] (Value): string. Flint invoice ID. Example:
-             * "inv_01KEZF7C00A5GEBMWHEAJFSAR4". anyOf[2] (Value): null.
-             */
-            "invoice_id"?: ((string) | (null));
-            /**
-             * Sequential document number assigned when the invoice is issued. Numbering is per
-             * merchant, with test and live mode numbered independently. anyOf[1] (Value): string.
-             * Sequential document number assigned when the invoice is issued. Numbering is per
-             * merchant, with test and live mode numbered independently. anyOf[2] (Value): null.
-             */
-            "invoice_number"?: ((string) | (null));
-            /**
-             * Whether the invoice is open or partially_paid and past due with a balance remaining.
-             * Without schedule_entries, the due_date has ended in timezone (UTC when absent) and
-             * outstanding_money is above zero; with them, at least one entry is overdue. Computed
-             * when the invoice is read. anyOf[1] (Value): boolean. Whether the invoice is open or
-             * partially_paid and past due with a balance remaining. Without schedule_entries, the
-             * due_date has ended in timezone (UTC when absent) and outstanding_money is above
-             * zero; with them, at least one entry is overdue. Computed when the invoice is read.
-             * anyOf[2] (Value): null.
-             */
-            "is_overdue"?: ((boolean) | (null));
-            /**
-             * When the invoice was issued. Absent on a draft. anyOf[1] (Value): string. When the
-             * invoice was issued. Absent on a draft. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "issued_at"?: ((string) | (null));
-            /**
-             * Late fees assessed on this invoice, each with its paid, waived, written-off, and
-             * outstanding amounts. settlement_amounts.late_fee_money is their assessed total minus
-             * waivers. anyOf[1] (Value): Array of {@link InvoiceLateFeePreviousAttributes}. Late
-             * fees assessed on this invoice, each with its paid, waived, written-off, and
-             * outstanding amounts. settlement_amounts.late_fee_money is their assessed total minus
-             * waivers. anyOf[1][] (Value): {@link InvoiceLateFeePreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "late_fees"?: ((Array<InvoiceLateFeePreviousAttributes>) | (null));
-            /**
-             * Message to the customer, printed on the invoice and PDF. It cannot change after
-             * issue. `null` when unset. anyOf[1] (Value): string. Message to the customer, printed
-             * on the invoice and PDF. It cannot change after issue. `null` when unset. anyOf[2]
-             * (Value): null.
-             */
-            "memo"?: ((string) | (null));
-            /**
-             * Merchant that owns this invoice. anyOf[1] (Value): string. Merchant that owns this
-             * invoice. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
-             */
-            "merchant_id"?: ((string) | (null));
-            /**
-             * Caller-owned metadata. anyOf[1] (Value): {@link MetadataMap}. anyOf[2] (Value):
-             * null.
-             */
-            "metadata"?: ((MetadataMap) | (null));
-            /**
-             * Summary of the backing order. Returned only with expand=order. Present only when
-             * `expand` includes `order`; `null` when expanded and there is no related order.
-             * anyOf[1] (Value): {@link ExpandedOrderSummaryPreviousAttributes}. anyOf[2] (Value):
-             * null.
-             */
-            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
-            /**
-             * The order this invoice bills. Every invoice has one; quick pay creates it. anyOf[1]
-             * (Value): string. The order this invoice bills. Every invoice has one; quick pay
-             * creates it. Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
-             */
-            "order_id"?: ((string) | (null));
-            /**
-             * When the invoice most recently became paid. Cleared when status leaves paid and set
-             * again on a later paid transition. anyOf[1] (Value): string. When the invoice most
-             * recently became paid. Cleared when status leaves paid and set again on a later paid
-             * transition. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value):
-             * null.
-             */
-            "paid_at"?: ((string) | (null));
-            /**
-             * The resolved due-date policy. Send this object back when updating the draft;
-             * payment_terms captures the term's current revision again. anyOf[1] (Value): {@link
-             * InvoicePaymentDuePreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "payment_due"?: ((InvoicePaymentDuePreviousAttributes) | (null));
-            /**
-             * The payment term captured on the draft, with its due date rule and late fee policy.
-             * Later changes to the payment term don't affect this invoice. anyOf[1] (Value):
-             * {@link InvoicePaymentTermsSnapshotPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "payment_terms_snapshot"?: ((InvoicePaymentTermsSnapshotPreviousAttributes) | (null));
-            /**
-             * The checkout session whose buyer placed this invoice's order on account. Null when
-             * you created the invoice yourself. anyOf[1] (Value): string. The checkout session
-             * whose buyer placed this invoice's order on account. Null when you created the
-             * invoice yourself. Example: "cs_01KEZF7C004JRWFW43H037MQRN". anyOf[2] (Value): null.
-             */
-            "placing_checkout_session_id"?: ((string) | (null));
-            /**
-             * The active rule for payments Flint collects for this invoice. Omitted when no rule
-             * is set. anyOf[1] (Value): {@link PlatformFeeRulePreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "platform_fee_rule"?: ((PlatformFeeRulePreviousAttributes) | (null));
-            /**
-             * The buyer's purchase order number, printed on the invoice and PDF. It cannot change
-             * after issue. `null` when unset. anyOf[1] (Value): string. The buyer's purchase order
-             * number, printed on the invoice and PDF. It cannot change after issue. `null` when
-             * unset. anyOf[2] (Value): null.
-             */
-            "po_number"?: ((string) | (null));
-            /**
-             * The invoice pricing totals, frozen at issue. A draft previews the backing order.
-             * total_money excludes late fees, which are in settlement_amounts.late_fee_money.
-             * anyOf[1] (Value): {@link PricingAmountsPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "pricing_amounts"?: ((PricingAmountsPreviousAttributes) | (null));
-            /**
-             * Where Flint emails the invoice and its reminders. Email delivery requires it at
-             * issue. `null` when unset. anyOf[1] (Value): string. Where Flint emails the invoice
-             * and its reminders. Email delivery requires it at issue. `null` when unset. anyOf[2]
-             * (Value): null.
-             */
-            "recipient_email"?: ((string) | (null));
-            /**
-             * Your reference for the invoice, printed on the invoice and PDF. The buyer's purchase
-             * order number goes in po_number. It cannot change after issue. `null` when unset.
-             * anyOf[1] (Value): string. Your reference for the invoice, printed on the invoice and
-             * PDF. The buyer's purchase order number goes in po_number. It cannot change after
-             * issue. `null` when unset. anyOf[2] (Value): null.
-             */
-            "reference"?: ((string) | (null));
-            /**
-             * How much of the collected money has been refunded. It doesn't change status. Value
-             * enum: "none", "partially_refunded", "refunded". anyOf[1] (Value): string. How much
-             * of the collected money has been refunded. It doesn't change status. Value enum:
-             * "none", "partially_refunded", "refunded". anyOf[2] (Value): null.
-             */
-            "refund_status"?: (("none" | "partially_refunded" | "refunded" | (string & {})) | (null));
-            /**
-             * Whether automatic reminders are paused. Set reminders_paused on PATCH
-             * /v1/invoices/{invoice_id} to change it. anyOf[1] (Value): boolean. Whether automatic
-             * reminders are paused. Set reminders_paused on PATCH /v1/invoices/{invoice_id} to
-             * change it. anyOf[2] (Value): null.
-             */
-            "reminders_paused"?: ((boolean) | (null));
-            /**
-             * When automatic reminders were paused. Absent while reminders are active. anyOf[1]
-             * (Value): string. When automatic reminders were paused. Absent while reminders are
-             * active. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "reminders_paused_at"?: ((string) | (null));
-            /**
-             * Where the buyer sends offline payments, shown on the invoice. Defaults to the
-             * invoice settings remit-to address. anyOf[1] (Value): {@link
-             * AddressPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "remit_to_address"?: ((AddressPreviousAttributes) | (null));
-            /**
-             * The payment schedule, in schedule order. Always [] when the invoice has no schedule
-             * and is collected in one balance. anyOf[1] (Value): Array of {@link
-             * InvoiceScheduleEntryPreviousAttributes}. The payment schedule, in schedule order.
-             * Always [] when the invoice has no schedule and is collected in one balance.
-             * anyOf[1][] (Value): {@link InvoiceScheduleEntryPreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "schedule_entries"?: ((Array<InvoiceScheduleEntryPreviousAttributes>) | (null));
-            /**
-             * When Flint will issue and deliver this draft. `null` when no issue is scheduled.
-             * Cleared when the draft is issued or voided, or when you send null. anyOf[1] (Value):
-             * string. When Flint will issue and deliver this draft. `null` when no issue is
-             * scheduled. Cleared when the draft is issued or voided, or when you send null.
-             * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "scheduled_issue_at"?: ((string) | (null));
-            /**
-             * The calendar date of the billed service, in YYYY-MM-DD format. The invoice and PDF
-             * print it as written, without timezone conversion. `null` when unset. anyOf[1]
-             * (Value): string. The calendar date of the billed service, in YYYY-MM-DD format. The
-             * invoice and PDF print it as written, without timezone conversion. `null` when unset.
-             * Format: date. Example: "2026-08-02". anyOf[2] (Value): null.
-             */
-            "service_date"?: ((string) | (null));
-            /**
-             * Payments, refunds, write-offs, allocated credit notes, late fees, and the remaining
-             * invoice balance. The remaining balance equals billed_total_money minus paid_money,
-             * credited_money, and written_off_money, floored at zero. It is 0 on paid, credited,
-             * uncollectible, and voided invoices, and equals the invoice price on a draft. Refunds
-             * and card chargebacks don't change it. Lost bank returns reopen the balance. anyOf[1]
-             * (Value): {@link InvoiceSettlementAmountsPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "settlement_amounts"?: ((InvoiceSettlementAmountsPreviousAttributes) | (null));
-            /**
-             * The billing content of the invoice: line items, discounts, charges, tip, and tax. A
-             * draft previews the backing order; issue freezes it, and later order changes don't
-             * reach an issued invoice. anyOf[1] (Value): {@link
-             * InvoiceSnapshotPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "snapshot"?: ((InvoiceSnapshotPreviousAttributes) | (null));
-            /**
-             * Current invoice status. paid and credited close the current balance and can reopen
-             * to open or partially_paid after a payment or credit allocation reversal;
-             * invoice.reopened reports that change. An uncollectible invoice accepts manual
-             * recovery payments and becomes paid when fully recovered; reversals restore the
-             * write-off. voided is final. Refunds change refund_status without reopening the
-             * balance. An ACH bank return reverses paid_money and reopens the balance. A lost card
-             * chargeback leaves paid_money, the balance, and status unchanged; collecting it again
-             * requires a new invoice. Value enum: "draft", "open", "partially_paid", "paid",
-             * "voided", "uncollectible", "credited". anyOf[1] (Value): string. Current invoice
-             * status. paid and credited close the current balance and can reopen to open or
-             * partially_paid after a payment or credit allocation reversal; invoice.reopened
-             * reports that change. An uncollectible invoice accepts manual recovery payments and
-             * becomes paid when fully recovered; reversals restore the write-off. voided is final.
-             * Refunds change refund_status without reopening the balance. An ACH bank return
-             * reverses paid_money and reopens the balance. A lost card chargeback leaves
-             * paid_money, the balance, and status unchanged; collecting it again requires a new
-             * invoice. Value enum: "draft", "open", "partially_paid", "paid", "voided",
-             * "uncollectible", "credited". anyOf[2] (Value): null.
-             */
-            "status"?: (("draft"
-                | "open"
-                | "partially_paid"
-                | "paid"
-                | "voided"
-                | "uncollectible"
-                | "credited"
-                | (string & {}))
-                | (null));
-            /**
-             * The subscription the backing order belongs to, copied when the draft is created and
-             * never changed. `null` when the order isn't part of a subscription. anyOf[1] (Value):
-             * string. The subscription the backing order belongs to, copied when the draft is
-             * created and never changed. `null` when the order isn't part of a subscription.
-             * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". anyOf[2] (Value): null.
-             */
-            "subscription_id"?: ((string) | (null));
-            /**
-             * Lifecycle actions Flint accepts for this resource now, based on stored state.
-             * Independent of the caller's permissions; each action still requires its route's
-             * scope. Always [] when no action is available. [] enum: "collect", "issue",
-             * "mark_uncollectible", "void". anyOf[1] (Value): Array of string. Lifecycle actions
-             * Flint accepts for this resource now, based on stored state. Independent of the
-             * caller's permissions; each action still requires its route's scope. Always [] when
-             * no action is available. [] enum: "collect", "issue", "mark_uncollectible", "void".
-             * anyOf[1][] (Value): string. Value enum: "collect", "issue", "mark_uncollectible",
-             * "void". anyOf[2] (Value): null.
-             */
-            "supported_actions"?: ((Array<"collect" | "issue" | "mark_uncollectible" | "void" | (string & {})>) | (null));
-            /**
-             * IANA time zone snapshot for invoice due dates, reminders, and late fee calendar
-             * days. Taken from the merchant's timezone when the draft is written, or UTC when
-             * unset. Later merchant changes do not alter this invoice's calendar. anyOf[1]
-             * (Value): string. IANA time zone snapshot for invoice due dates, reminders, and late
-             * fee calendar days. Taken from the merchant's timezone when the draft is written, or
-             * UTC when unset. Later merchant changes do not alter this invoice's calendar.
-             * anyOf[2] (Value): null.
-             */
-            "timezone"?: ((string) | (null));
-            /**
-             * When the invoice was marked uncollectible. anyOf[1] (Value): string. When the
-             * invoice was marked uncollectible. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "uncollectible_at"?: ((string) | (null));
-            /**
-             * When the invoice last changed. anyOf[1] (Value): string. When the invoice last
-             * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Current invoice version. Send this as expected_version when updating the draft.
-             * anyOf[1] (Value): integer. Current invoice version. Send this as expected_version
-             * when updating the draft. Format: int64. minimum: 1. anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-            /**
-             * When the buyer first opened the invoice through its hosted invoice link. Recorded on
-             * a best-effort basis. anyOf[1] (Value): string. When the buyer first opened the
-             * invoice through its hosted invoice link. Recorded on a best-effort basis. Format:
-             * date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "viewed_at"?: ((string) | (null));
-            /**
-             * When the invoice was voided. anyOf[1] (Value): string. When the invoice was voided.
-             * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "voided_at"?: ((string) | (null));
-        });
-    };
-    /** Value enum: "installed_merchants". */
-    "event_source"?: "installed_merchants" | (string & {});
-    /** Value enum: "invoice.issued". */
-    "event_type"?: "invoice.issued";
-    /**
-     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
-     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
-     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
-     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
-     * "test", "live". partner_app_install_id (Required): string. The install connecting the
-     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
-     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
-     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-     */
-    "source"?: ({
-        /**
-         * The grant authorizing delivery from this merchant environment. Example:
-         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
-         */
-        "environment_grant_id": string;
-        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-        "merchant_id": string;
-        /**
-         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
-         * "test", "live".
-         */
-        "mode": "test" | "live" | (string & {});
-        /**
-         * The install connecting the merchant to the partner app. Example:
-         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
-         */
-        "partner_app_install_id": string;
-        /**
-         * The sandbox the event came from, present only in test mode. Example:
-         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-         */
-        "sandbox_id"?: string;
-    });
-});
-/**
- * The `invoice.issued` webhook payload for the `merchant` event source. Fields shared by merchant
- * webhook payloads.
- */
-export type InvoiceIssuedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): {@link WebhookInvoice}. The resource snapshot, without expansions.
-     * Webhooks omit these fields: `public_url`. previous_attributes (Optional): object. Previous
-     * values of changed top-level fields in data.object, at this delivery's API version. Nested
-     * changes include the whole previous top-level value. A value is null when the field was
-     * absent before the change. Omitted when Flint did not record the previous state, including
-     * synthetic test events. previous_attributes.cc_emails (Optional): Array of string or null.
-     * Additional recipients copied on the invoice email and every reminder.
-     * previous_attributes.cc_emails.anyOf[1] (Value): Array of string. Additional recipients
-     * copied on the invoice email and every reminder. previous_attributes.cc_emails.anyOf[1][]
-     * (Value): string. previous_attributes.cc_emails.anyOf[2] (Value): null.
-     * previous_attributes.closed_at (Optional): string or null. When the current closed interval
-     * began. Cleared when status returns to open or partially_paid. A direct move between closed
-     * statuses preserves this timestamp. previous_attributes.closed_at.anyOf[1] (Value): string.
-     * When the current closed interval began. Cleared when status returns to open or
-     * partially_paid. A direct move between closed statuses preserves this timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.closed_at.anyOf[2] (Value):
-     * null. previous_attributes.collection (Optional): {@link InvoiceCollectionPreviousAttributes}
-     * or null. How this invoice is collected, resolved when the draft is written. Send this object
-     * back when updating its collection policy. previous_attributes.collection.anyOf[1] (Value):
-     * {@link InvoiceCollectionPreviousAttributes}. previous_attributes.collection.anyOf[2]
-     * (Value): null. previous_attributes.collection_block_status (Optional): string or null.
-     * Whether collection is blocked. While it is inventory_blocked, collection attempts return 409
-     * ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum: "none",
-     * "inventory_blocked", "resolved". previous_attributes.collection_block_status.anyOf[1]
-     * (Value): string. Whether collection is blocked. While it is inventory_blocked, collection
-     * attempts return 409 ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum:
-     * "none", "inventory_blocked", "resolved".
-     * previous_attributes.collection_block_status.anyOf[2] (Value): null.
-     * previous_attributes.created_at (Optional): string or null. When the invoice was created.
-     * previous_attributes.created_at.anyOf[1] (Value): string. When the invoice was created.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
-     * (Value): null. previous_attributes.currently_due_schedule_entry_id (Optional): string or
-     * null. The schedule entry that the next online payment applies to. Omitted when there is no
-     * schedule or no eligible entry due now.
-     * previous_attributes.currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule
-     * entry that the next online payment applies to. Omitted when there is no schedule or no
-     * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
-     * previous_attributes.currently_due_schedule_entry_id.anyOf[2] (Value): null.
-     * previous_attributes.customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes}
-     * or null. Summary of the billed customer. Returned only with expand=customer. Present only
-     * when `expand` includes `customer`; `null` when expanded and there is no related customer.
-     * previous_attributes.customer.anyOf[1] (Value): {@link
-     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
-     * null. previous_attributes.customer_id (Optional): string or null. Customer billed by this
-     * invoice. Absent when the invoice has no customer. previous_attributes.customer_id.anyOf[1]
-     * (Value): string. Customer billed by this invoice. Absent when the invoice has no customer.
-     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value):
-     * null. previous_attributes.delivery_mode (Optional): string or null. How issue delivered the
-     * invoice. Value enum: "email", "caller_managed". previous_attributes.delivery_mode.anyOf[1]
-     * (Value): string. How issue delivered the invoice. Value enum: "email", "caller_managed".
-     * previous_attributes.delivery_mode.anyOf[2] (Value): null. previous_attributes.due_date
-     * (Optional): string or null. Calendar due date in YYYY-MM-DD format, interpreted in timezone
-     * (UTC when absent). The outstanding balance becomes overdue only after this date ends.
-     * Automatic collection runs at the later of issue and the start of this date. With payment
-     * terms, issue computes this date from issued_at. Absent when there is no due date.
-     * previous_attributes.due_date.anyOf[1] (Value): string. Calendar due date in YYYY-MM-DD
-     * format, interpreted in timezone (UTC when absent). The outstanding balance becomes overdue
-     * only after this date ends. Automatic collection runs at the later of issue and the start of
-     * this date. With payment terms, issue computes this date from issued_at. Absent when there is
-     * no due date. Format: date. Example: "2026-08-02". previous_attributes.due_date.anyOf[2]
-     * (Value): null. previous_attributes.external_reference_id (Optional): string or null.
-     * Caller-owned identifier for this resource in an external system. Use it as your sync key: it
-     * isn't printed on the invoice. `null` when unset.
-     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
-     * for this resource in an external system. Use it as your sync key: it isn't printed on the
-     * invoice. `null` when unset. minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     * previous_attributes.external_reference_id.anyOf[2] (Value): null. previous_attributes.footer
-     * (Optional): string or null. Fine print at the bottom of the invoice and PDF. It cannot
-     * change after issue. `null` when unset. previous_attributes.footer.anyOf[1] (Value): string.
-     * Fine print at the bottom of the invoice and PDF. It cannot change after issue. `null` when
-     * unset. previous_attributes.footer.anyOf[2] (Value): null.
-     * previous_attributes.idempotency_key (Optional): string or null. The Idempotency-Key of the
-     * request that created this resource. `null` when that request sent no key, Flint created the
-     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
-     * merchant reading an app's or buyer's record), or the caller that created an older record is
-     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
-     * replayed responses and webhook events, can return `null`. To find a key that a replay
-     * returns as `null`, read the resource. Buyer sessions on routes shared with merchants get
-     * `null`. `/v1/me` responses do not include this field.
-     * previous_attributes.idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the
-     * request that created this resource. `null` when that request sent no key, Flint created the
-     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
-     * merchant reading an app's or buyer's record), or the caller that created an older record is
-     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
-     * replayed responses and webhook events, can return `null`. To find a key that a replay
-     * returns as `null`, read the resource. Buyer sessions on routes shared with merchants get
-     * `null`. `/v1/me` responses do not include this field.
-     * previous_attributes.idempotency_key.anyOf[2] (Value): null. previous_attributes.invoice_id
-     * (Optional): string or null. Flint invoice ID. previous_attributes.invoice_id.anyOf[1]
-     * (Value): string. Flint invoice ID. Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
-     * previous_attributes.invoice_id.anyOf[2] (Value): null. previous_attributes.invoice_number
-     * (Optional): string or null. Sequential document number assigned when the invoice is issued.
-     * Numbering is per merchant, with test and live mode numbered independently.
-     * previous_attributes.invoice_number.anyOf[1] (Value): string. Sequential document number
-     * assigned when the invoice is issued. Numbering is per merchant, with test and live mode
-     * numbered independently. previous_attributes.invoice_number.anyOf[2] (Value): null.
-     * previous_attributes.is_overdue (Optional): boolean or null. Whether the invoice is open or
-     * partially_paid and past due with a balance remaining. Without schedule_entries, the due_date
-     * has ended in timezone (UTC when absent) and outstanding_money is above zero; with them, at
-     * least one entry is overdue. Computed when the invoice is read.
-     * previous_attributes.is_overdue.anyOf[1] (Value): boolean. Whether the invoice is open or
-     * partially_paid and past due with a balance remaining. Without schedule_entries, the due_date
-     * has ended in timezone (UTC when absent) and outstanding_money is above zero; with them, at
-     * least one entry is overdue. Computed when the invoice is read.
-     * previous_attributes.is_overdue.anyOf[2] (Value): null. previous_attributes.issued_at
-     * (Optional): string or null. When the invoice was issued. Absent on a draft.
-     * previous_attributes.issued_at.anyOf[1] (Value): string. When the invoice was issued. Absent
-     * on a draft. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.issued_at.anyOf[2] (Value): null. previous_attributes.late_fees
-     * (Optional): Array of {@link InvoiceLateFeePreviousAttributes} or null. Late fees assessed on
-     * this invoice, each with its paid, waived, written-off, and outstanding amounts.
-     * settlement_amounts.late_fee_money is their assessed total minus waivers.
-     * previous_attributes.late_fees.anyOf[1] (Value): Array of {@link
-     * InvoiceLateFeePreviousAttributes}. Late fees assessed on this invoice, each with its paid,
-     * waived, written-off, and outstanding amounts. settlement_amounts.late_fee_money is their
-     * assessed total minus waivers. previous_attributes.late_fees.anyOf[1][] (Value): {@link
-     * InvoiceLateFeePreviousAttributes}. previous_attributes.late_fees.anyOf[2] (Value): null.
-     * previous_attributes.memo (Optional): string or null. Message to the customer, printed on the
-     * invoice and PDF. It cannot change after issue. `null` when unset.
-     * previous_attributes.memo.anyOf[1] (Value): string. Message to the customer, printed on the
-     * invoice and PDF. It cannot change after issue. `null` when unset.
-     * previous_attributes.memo.anyOf[2] (Value): null. previous_attributes.merchant_id (Optional):
-     * string or null. Merchant that owns this invoice. previous_attributes.merchant_id.anyOf[1]
-     * (Value): string. Merchant that owns this invoice. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
-     * (Optional): {@link MetadataMap} or null. Caller-owned metadata.
-     * previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
-     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.order (Optional):
-     * {@link ExpandedOrderSummaryPreviousAttributes} or null. Summary of the backing order.
-     * Returned only with expand=order. Present only when `expand` includes `order`; `null` when
-     * expanded and there is no related order. previous_attributes.order.anyOf[1] (Value): {@link
-     * ExpandedOrderSummaryPreviousAttributes}. previous_attributes.order.anyOf[2] (Value): null.
-     * previous_attributes.order_id (Optional): string or null. The order this invoice bills. Every
-     * invoice has one; quick pay creates it. previous_attributes.order_id.anyOf[1] (Value):
-     * string. The order this invoice bills. Every invoice has one; quick pay creates it. Example:
-     * "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.order_id.anyOf[2] (Value): null.
-     * previous_attributes.paid_at (Optional): string or null. When the invoice most recently
-     * became paid. Cleared when status leaves paid and set again on a later paid transition.
-     * previous_attributes.paid_at.anyOf[1] (Value): string. When the invoice most recently became
-     * paid. Cleared when status leaves paid and set again on a later paid transition. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.paid_at.anyOf[2] (Value):
-     * null. previous_attributes.payment_due (Optional): {@link
-     * InvoicePaymentDuePreviousAttributes} or null. The resolved due-date policy. Send this object
-     * back when updating the draft; payment_terms captures the term's current revision again.
-     * previous_attributes.payment_due.anyOf[1] (Value): {@link
-     * InvoicePaymentDuePreviousAttributes}. previous_attributes.payment_due.anyOf[2] (Value):
-     * null. previous_attributes.payment_terms_snapshot (Optional): {@link
-     * InvoicePaymentTermsSnapshotPreviousAttributes} or null. The payment term captured on the
-     * draft, with its due date rule and late fee policy. Later changes to the payment term don't
-     * affect this invoice. previous_attributes.payment_terms_snapshot.anyOf[1] (Value): {@link
-     * InvoicePaymentTermsSnapshotPreviousAttributes}.
-     * previous_attributes.payment_terms_snapshot.anyOf[2] (Value): null.
-     * previous_attributes.placing_checkout_session_id (Optional): string or null. The checkout
-     * session whose buyer placed this invoice's order on account. Null when you created the
-     * invoice yourself. previous_attributes.placing_checkout_session_id.anyOf[1] (Value): string.
-     * The checkout session whose buyer placed this invoice's order on account. Null when you
-     * created the invoice yourself. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
-     * previous_attributes.placing_checkout_session_id.anyOf[2] (Value): null.
-     * previous_attributes.platform_fee_rule (Optional): {@link PlatformFeeRulePreviousAttributes}
-     * or null. The active rule for payments Flint collects for this invoice. Omitted when no rule
-     * is set. previous_attributes.platform_fee_rule.anyOf[1] (Value): {@link
-     * PlatformFeeRulePreviousAttributes}. previous_attributes.platform_fee_rule.anyOf[2] (Value):
-     * null. previous_attributes.po_number (Optional): string or null. The buyer's purchase order
-     * number, printed on the invoice and PDF. It cannot change after issue. `null` when unset.
-     * previous_attributes.po_number.anyOf[1] (Value): string. The buyer's purchase order number,
-     * printed on the invoice and PDF. It cannot change after issue. `null` when unset.
-     * previous_attributes.po_number.anyOf[2] (Value): null. previous_attributes.pricing_amounts
-     * (Optional): {@link PricingAmountsPreviousAttributes} or null. The invoice pricing totals,
-     * frozen at issue. A draft previews the backing order. total_money excludes late fees, which
-     * are in settlement_amounts.late_fee_money. previous_attributes.pricing_amounts.anyOf[1]
-     * (Value): {@link PricingAmountsPreviousAttributes}.
-     * previous_attributes.pricing_amounts.anyOf[2] (Value): null.
-     * previous_attributes.recipient_email (Optional): string or null. Where Flint emails the
-     * invoice and its reminders. Email delivery requires it at issue. `null` when unset.
-     * previous_attributes.recipient_email.anyOf[1] (Value): string. Where Flint emails the invoice
-     * and its reminders. Email delivery requires it at issue. `null` when unset.
-     * previous_attributes.recipient_email.anyOf[2] (Value): null. previous_attributes.reference
-     * (Optional): string or null. Your reference for the invoice, printed on the invoice and PDF.
-     * The buyer's purchase order number goes in po_number. It cannot change after issue. `null`
-     * when unset. previous_attributes.reference.anyOf[1] (Value): string. Your reference for the
-     * invoice, printed on the invoice and PDF. The buyer's purchase order number goes in
-     * po_number. It cannot change after issue. `null` when unset.
-     * previous_attributes.reference.anyOf[2] (Value): null. previous_attributes.refund_status
-     * (Optional): string or null. How much of the collected money has been refunded. It doesn't
-     * change status. Value enum: "none", "partially_refunded", "refunded".
-     * previous_attributes.refund_status.anyOf[1] (Value): string. How much of the collected money
-     * has been refunded. It doesn't change status. Value enum: "none", "partially_refunded",
-     * "refunded". previous_attributes.refund_status.anyOf[2] (Value): null.
-     * previous_attributes.reminders_paused (Optional): boolean or null. Whether automatic
-     * reminders are paused. Set reminders_paused on PATCH /v1/invoices/{invoice_id} to change it.
-     * previous_attributes.reminders_paused.anyOf[1] (Value): boolean. Whether automatic reminders
-     * are paused. Set reminders_paused on PATCH /v1/invoices/{invoice_id} to change it.
-     * previous_attributes.reminders_paused.anyOf[2] (Value): null.
-     * previous_attributes.reminders_paused_at (Optional): string or null. When automatic reminders
-     * were paused. Absent while reminders are active.
-     * previous_attributes.reminders_paused_at.anyOf[1] (Value): string. When automatic reminders
-     * were paused. Absent while reminders are active. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.reminders_paused_at.anyOf[2] (Value): null.
-     * previous_attributes.remit_to_address (Optional): {@link AddressPreviousAttributes} or null.
-     * Where the buyer sends offline payments, shown on the invoice. Defaults to the invoice
-     * settings remit-to address. previous_attributes.remit_to_address.anyOf[1] (Value): {@link
-     * AddressPreviousAttributes}. previous_attributes.remit_to_address.anyOf[2] (Value): null.
-     * previous_attributes.schedule_entries (Optional): Array of {@link
-     * InvoiceScheduleEntryPreviousAttributes} or null. The payment schedule, in schedule order.
-     * Always [] when the invoice has no schedule and is collected in one balance.
-     * previous_attributes.schedule_entries.anyOf[1] (Value): Array of {@link
-     * InvoiceScheduleEntryPreviousAttributes}. The payment schedule, in schedule order. Always []
-     * when the invoice has no schedule and is collected in one balance.
-     * previous_attributes.schedule_entries.anyOf[1][] (Value): {@link
-     * InvoiceScheduleEntryPreviousAttributes}. previous_attributes.schedule_entries.anyOf[2]
-     * (Value): null. previous_attributes.scheduled_issue_at (Optional): string or null. When Flint
-     * will issue and deliver this draft. `null` when no issue is scheduled. Cleared when the draft
-     * is issued or voided, or when you send null. previous_attributes.scheduled_issue_at.anyOf[1]
-     * (Value): string. When Flint will issue and deliver this draft. `null` when no issue is
-     * scheduled. Cleared when the draft is issued or voided, or when you send null. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.scheduled_issue_at.anyOf[2]
-     * (Value): null. previous_attributes.service_date (Optional): string or null. The calendar
-     * date of the billed service, in YYYY-MM-DD format. The invoice and PDF print it as written,
-     * without timezone conversion. `null` when unset. previous_attributes.service_date.anyOf[1]
-     * (Value): string. The calendar date of the billed service, in YYYY-MM-DD format. The invoice
-     * and PDF print it as written, without timezone conversion. `null` when unset. Format: date.
-     * Example: "2026-08-02". previous_attributes.service_date.anyOf[2] (Value): null.
-     * previous_attributes.settlement_amounts (Optional): {@link
-     * InvoiceSettlementAmountsPreviousAttributes} or null. Payments, refunds, write-offs,
-     * allocated credit notes, late fees, and the remaining invoice balance. The remaining balance
-     * equals billed_total_money minus paid_money, credited_money, and written_off_money, floored
-     * at zero. It is 0 on paid, credited, uncollectible, and voided invoices, and equals the
-     * invoice price on a draft. Refunds and card chargebacks don't change it. Lost bank returns
-     * reopen the balance. previous_attributes.settlement_amounts.anyOf[1] (Value): {@link
-     * InvoiceSettlementAmountsPreviousAttributes}. previous_attributes.settlement_amounts.anyOf[2]
-     * (Value): null. previous_attributes.snapshot (Optional): {@link
-     * InvoiceSnapshotPreviousAttributes} or null. The billing content of the invoice: line items,
-     * discounts, charges, tip, and tax. A draft previews the backing order; issue freezes it, and
-     * later order changes don't reach an issued invoice. previous_attributes.snapshot.anyOf[1]
-     * (Value): {@link InvoiceSnapshotPreviousAttributes}. previous_attributes.snapshot.anyOf[2]
-     * (Value): null. previous_attributes.status (Optional): string or null. Current invoice
-     * status. paid and credited close the current balance and can reopen to open or partially_paid
-     * after a payment or credit allocation reversal; invoice.reopened reports that change. An
-     * uncollectible invoice accepts manual recovery payments and becomes paid when fully
-     * recovered; reversals restore the write-off. voided is final. Refunds change refund_status
-     * without reopening the balance. An ACH bank return reverses paid_money and reopens the
-     * balance. A lost card chargeback leaves paid_money, the balance, and status unchanged;
-     * collecting it again requires a new invoice. Value enum: "draft", "open", "partially_paid",
-     * "paid", "voided", "uncollectible", "credited". previous_attributes.status.anyOf[1] (Value):
-     * string. Current invoice status. paid and credited close the current balance and can reopen
-     * to open or partially_paid after a payment or credit allocation reversal; invoice.reopened
-     * reports that change. An uncollectible invoice accepts manual recovery payments and becomes
-     * paid when fully recovered; reversals restore the write-off. voided is final. Refunds change
-     * refund_status without reopening the balance. An ACH bank return reverses paid_money and
-     * reopens the balance. A lost card chargeback leaves paid_money, the balance, and status
-     * unchanged; collecting it again requires a new invoice. Value enum: "draft", "open",
-     * "partially_paid", "paid", "voided", "uncollectible", "credited".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_id
-     * (Optional): string or null. The subscription the backing order belongs to, copied when the
-     * draft is created and never changed. `null` when the order isn't part of a subscription.
-     * previous_attributes.subscription_id.anyOf[1] (Value): string. The subscription the backing
-     * order belongs to, copied when the draft is created and never changed. `null` when the order
-     * isn't part of a subscription. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
-     * previous_attributes.subscription_id.anyOf[2] (Value): null.
-     * previous_attributes.supported_actions (Optional): Array of string or null. Lifecycle actions
-     * Flint accepts for this resource now, based on stored state. Independent of the caller's
-     * permissions; each action still requires its route's scope. Always [] when no action is
-     * available. [] enum: "collect", "issue", "mark_uncollectible", "void".
-     * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
-     * Flint accepts for this resource now, based on stored state. Independent of the caller's
-     * permissions; each action still requires its route's scope. Always [] when no action is
-     * available. [] enum: "collect", "issue", "mark_uncollectible", "void".
-     * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "collect",
-     * "issue", "mark_uncollectible", "void". previous_attributes.supported_actions.anyOf[2]
-     * (Value): null. previous_attributes.timezone (Optional): string or null. IANA time zone
-     * snapshot for invoice due dates, reminders, and late fee calendar days. Taken from the
-     * merchant's timezone when the draft is written, or UTC when unset. Later merchant changes do
-     * not alter this invoice's calendar. previous_attributes.timezone.anyOf[1] (Value): string.
-     * IANA time zone snapshot for invoice due dates, reminders, and late fee calendar days. Taken
-     * from the merchant's timezone when the draft is written, or UTC when unset. Later merchant
-     * changes do not alter this invoice's calendar. previous_attributes.timezone.anyOf[2] (Value):
-     * null. previous_attributes.uncollectible_at (Optional): string or null. When the invoice was
-     * marked uncollectible. previous_attributes.uncollectible_at.anyOf[1] (Value): string. When
-     * the invoice was marked uncollectible. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.uncollectible_at.anyOf[2] (Value): null. previous_attributes.updated_at
-     * (Optional): string or null. When the invoice last changed.
-     * previous_attributes.updated_at.anyOf[1] (Value): string. When the invoice last changed.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2]
-     * (Value): null. previous_attributes.version (Optional): integer or null. Current invoice
-     * version. Send this as expected_version when updating the draft.
-     * previous_attributes.version.anyOf[1] (Value): integer. Current invoice version. Send this as
-     * expected_version when updating the draft. Format: int64. minimum: 1.
-     * previous_attributes.version.anyOf[2] (Value): null. previous_attributes.viewed_at
-     * (Optional): string or null. When the buyer first opened the invoice through its hosted
-     * invoice link. Recorded on a best-effort basis. previous_attributes.viewed_at.anyOf[1]
-     * (Value): string. When the buyer first opened the invoice through its hosted invoice link.
-     * Recorded on a best-effort basis. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.viewed_at.anyOf[2] (Value): null. previous_attributes.voided_at
-     * (Optional): string or null. When the invoice was voided.
-     * previous_attributes.voided_at.anyOf[1] (Value): string. When the invoice was voided. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.voided_at.anyOf[2] (Value):
-     * null.
-     */
-    "data"?: {
-        /** The resource snapshot, without expansions. Webhooks omit these fields: `public_url`. */
-        "object": WebhookInvoice;
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. cc_emails (Optional): Array of string or null.
-         * Additional recipients copied on the invoice email and every reminder. cc_emails.anyOf[1]
-         * (Value): Array of string. Additional recipients copied on the invoice email and every
-         * reminder. cc_emails.anyOf[1][] (Value): string. cc_emails.anyOf[2] (Value): null.
-         * closed_at (Optional): string or null. When the current closed interval began. Cleared
-         * when status returns to open or partially_paid. A direct move between closed statuses
-         * preserves this timestamp. closed_at.anyOf[1] (Value): string. When the current closed
-         * interval began. Cleared when status returns to open or partially_paid. A direct move
-         * between closed statuses preserves this timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". closed_at.anyOf[2] (Value): null. collection (Optional): {@link
-         * InvoiceCollectionPreviousAttributes} or null. How this invoice is collected, resolved
-         * when the draft is written. Send this object back when updating its collection policy.
-         * collection.anyOf[1] (Value): {@link InvoiceCollectionPreviousAttributes}.
-         * collection.anyOf[2] (Value): null. collection_block_status (Optional): string or null.
-         * Whether collection is blocked. While it is inventory_blocked, collection attempts return
-         * 409 ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum: "none",
-         * "inventory_blocked", "resolved". collection_block_status.anyOf[1] (Value): string.
-         * Whether collection is blocked. While it is inventory_blocked, collection attempts return
-         * 409 ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum: "none",
-         * "inventory_blocked", "resolved". collection_block_status.anyOf[2] (Value): null.
-         * created_at (Optional): string or null. When the invoice was created. created_at.anyOf[1]
-         * (Value): string. When the invoice was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
-         * currently_due_schedule_entry_id (Optional): string or null. The schedule entry that the
-         * next online payment applies to. Omitted when there is no schedule or no eligible entry
-         * due now. currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule entry
-         * that the next online payment applies to. Omitted when there is no schedule or no
-         * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
-         * currently_due_schedule_entry_id.anyOf[2] (Value): null. customer (Optional): {@link
-         * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer.
-         * Returned only with expand=customer. Present only when `expand` includes `customer`;
-         * `null` when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
-         * ExpandedCustomerSummaryPreviousAttributes}. customer.anyOf[2] (Value): null. customer_id
-         * (Optional): string or null. Customer billed by this invoice. Absent when the invoice has
-         * no customer. customer_id.anyOf[1] (Value): string. Customer billed by this invoice.
-         * Absent when the invoice has no customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-         * customer_id.anyOf[2] (Value): null. delivery_mode (Optional): string or null. How issue
-         * delivered the invoice. Value enum: "email", "caller_managed". delivery_mode.anyOf[1]
-         * (Value): string. How issue delivered the invoice. Value enum: "email", "caller_managed".
-         * delivery_mode.anyOf[2] (Value): null. due_date (Optional): string or null. Calendar due
-         * date in YYYY-MM-DD format, interpreted in timezone (UTC when absent). The outstanding
-         * balance becomes overdue only after this date ends. Automatic collection runs at the
-         * later of issue and the start of this date. With payment terms, issue computes this date
-         * from issued_at. Absent when there is no due date. due_date.anyOf[1] (Value): string.
-         * Calendar due date in YYYY-MM-DD format, interpreted in timezone (UTC when absent). The
-         * outstanding balance becomes overdue only after this date ends. Automatic collection runs
-         * at the later of issue and the start of this date. With payment terms, issue computes
-         * this date from issued_at. Absent when there is no due date. Format: date. Example:
-         * "2026-08-02". due_date.anyOf[2] (Value): null. external_reference_id (Optional): string
-         * or null. Caller-owned identifier for this resource in an external system. Use it as your
-         * sync key: it isn't printed on the invoice. `null` when unset.
-         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
-         * resource in an external system. Use it as your sync key: it isn't printed on the
-         * invoice. `null` when unset. minLength: 1. maxLength: 255. Example: "warehouse-1842".
-         * external_reference_id.anyOf[2] (Value): null. footer (Optional): string or null. Fine
-         * print at the bottom of the invoice and PDF. It cannot change after issue. `null` when
-         * unset. footer.anyOf[1] (Value): string. Fine print at the bottom of the invoice and PDF.
-         * It cannot change after issue. `null` when unset. footer.anyOf[2] (Value): null.
-         * idempotency_key (Optional): string or null. The Idempotency-Key of the request that
-         * created this resource. `null` when that request sent no key, Flint created the resource,
-         * the reader isn't the caller that created it (another app install, a buyer, or the
-         * merchant reading an app's or buyer's record), or the caller that created an older record
-         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
-         * including replayed responses and webhook events, can return `null`. To find a key that a
-         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
-         * merchants get `null`. `/v1/me` responses do not include this field.
-         * idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the request that
-         * created this resource. `null` when that request sent no key, Flint created the resource,
-         * the reader isn't the caller that created it (another app install, a buyer, or the
-         * merchant reading an app's or buyer's record), or the caller that created an older record
-         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
-         * including replayed responses and webhook events, can return `null`. To find a key that a
-         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
-         * merchants get `null`. `/v1/me` responses do not include this field.
-         * idempotency_key.anyOf[2] (Value): null. invoice_id (Optional): string or null. Flint
-         * invoice ID. invoice_id.anyOf[1] (Value): string. Flint invoice ID. Example:
-         * "inv_01KEZF7C00A5GEBMWHEAJFSAR4". invoice_id.anyOf[2] (Value): null. invoice_number
-         * (Optional): string or null. Sequential document number assigned when the invoice is
-         * issued. Numbering is per merchant, with test and live mode numbered independently.
-         * invoice_number.anyOf[1] (Value): string. Sequential document number assigned when the
-         * invoice is issued. Numbering is per merchant, with test and live mode numbered
-         * independently. invoice_number.anyOf[2] (Value): null. is_overdue (Optional): boolean or
-         * null. Whether the invoice is open or partially_paid and past due with a balance
-         * remaining. Without schedule_entries, the due_date has ended in timezone (UTC when
-         * absent) and outstanding_money is above zero; with them, at least one entry is overdue.
-         * Computed when the invoice is read. is_overdue.anyOf[1] (Value): boolean. Whether the
-         * invoice is open or partially_paid and past due with a balance remaining. Without
-         * schedule_entries, the due_date has ended in timezone (UTC when absent) and
-         * outstanding_money is above zero; with them, at least one entry is overdue. Computed when
-         * the invoice is read. is_overdue.anyOf[2] (Value): null. issued_at (Optional): string or
-         * null. When the invoice was issued. Absent on a draft. issued_at.anyOf[1] (Value):
-         * string. When the invoice was issued. Absent on a draft. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". issued_at.anyOf[2] (Value): null. late_fees (Optional): Array of
-         * {@link InvoiceLateFeePreviousAttributes} or null. Late fees assessed on this invoice,
-         * each with its paid, waived, written-off, and outstanding amounts.
-         * settlement_amounts.late_fee_money is their assessed total minus waivers.
-         * late_fees.anyOf[1] (Value): Array of {@link InvoiceLateFeePreviousAttributes}. Late fees
-         * assessed on this invoice, each with its paid, waived, written-off, and outstanding
-         * amounts. settlement_amounts.late_fee_money is their assessed total minus waivers.
-         * late_fees.anyOf[1][] (Value): {@link InvoiceLateFeePreviousAttributes}.
-         * late_fees.anyOf[2] (Value): null. memo (Optional): string or null. Message to the
-         * customer, printed on the invoice and PDF. It cannot change after issue. `null` when
-         * unset. memo.anyOf[1] (Value): string. Message to the customer, printed on the invoice
-         * and PDF. It cannot change after issue. `null` when unset. memo.anyOf[2] (Value): null.
-         * merchant_id (Optional): string or null. Merchant that owns this invoice.
-         * merchant_id.anyOf[1] (Value): string. Merchant that owns this invoice. Example:
-         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. metadata
-         * (Optional): {@link MetadataMap} or null. Caller-owned metadata. metadata.anyOf[1]
-         * (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null. order (Optional): {@link
-         * ExpandedOrderSummaryPreviousAttributes} or null. Summary of the backing order. Returned
-         * only with expand=order. Present only when `expand` includes `order`; `null` when
-         * expanded and there is no related order. order.anyOf[1] (Value): {@link
-         * ExpandedOrderSummaryPreviousAttributes}. order.anyOf[2] (Value): null. order_id
-         * (Optional): string or null. The order this invoice bills. Every invoice has one; quick
-         * pay creates it. order_id.anyOf[1] (Value): string. The order this invoice bills. Every
-         * invoice has one; quick pay creates it. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
-         * order_id.anyOf[2] (Value): null. paid_at (Optional): string or null. When the invoice
-         * most recently became paid. Cleared when status leaves paid and set again on a later paid
-         * transition. paid_at.anyOf[1] (Value): string. When the invoice most recently became
-         * paid. Cleared when status leaves paid and set again on a later paid transition. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". paid_at.anyOf[2] (Value): null. payment_due
-         * (Optional): {@link InvoicePaymentDuePreviousAttributes} or null. The resolved due-date
-         * policy. Send this object back when updating the draft; payment_terms captures the term's
-         * current revision again. payment_due.anyOf[1] (Value): {@link
-         * InvoicePaymentDuePreviousAttributes}. payment_due.anyOf[2] (Value): null.
-         * payment_terms_snapshot (Optional): {@link InvoicePaymentTermsSnapshotPreviousAttributes}
-         * or null. The payment term captured on the draft, with its due date rule and late fee
-         * policy. Later changes to the payment term don't affect this invoice.
-         * payment_terms_snapshot.anyOf[1] (Value): {@link
-         * InvoicePaymentTermsSnapshotPreviousAttributes}. payment_terms_snapshot.anyOf[2] (Value):
-         * null. placing_checkout_session_id (Optional): string or null. The checkout session whose
-         * buyer placed this invoice's order on account. Null when you created the invoice
-         * yourself. placing_checkout_session_id.anyOf[1] (Value): string. The checkout session
-         * whose buyer placed this invoice's order on account. Null when you created the invoice
-         * yourself. Example: "cs_01KEZF7C004JRWFW43H037MQRN". placing_checkout_session_id.anyOf[2]
-         * (Value): null. platform_fee_rule (Optional): {@link PlatformFeeRulePreviousAttributes}
-         * or null. The active rule for payments Flint collects for this invoice. Omitted when no
-         * rule is set. platform_fee_rule.anyOf[1] (Value): {@link
-         * PlatformFeeRulePreviousAttributes}. platform_fee_rule.anyOf[2] (Value): null. po_number
-         * (Optional): string or null. The buyer's purchase order number, printed on the invoice
-         * and PDF. It cannot change after issue. `null` when unset. po_number.anyOf[1] (Value):
-         * string. The buyer's purchase order number, printed on the invoice and PDF. It cannot
-         * change after issue. `null` when unset. po_number.anyOf[2] (Value): null. pricing_amounts
-         * (Optional): {@link PricingAmountsPreviousAttributes} or null. The invoice pricing
-         * totals, frozen at issue. A draft previews the backing order. total_money excludes late
-         * fees, which are in settlement_amounts.late_fee_money. pricing_amounts.anyOf[1] (Value):
-         * {@link PricingAmountsPreviousAttributes}. pricing_amounts.anyOf[2] (Value): null.
-         * recipient_email (Optional): string or null. Where Flint emails the invoice and its
-         * reminders. Email delivery requires it at issue. `null` when unset.
-         * recipient_email.anyOf[1] (Value): string. Where Flint emails the invoice and its
-         * reminders. Email delivery requires it at issue. `null` when unset.
-         * recipient_email.anyOf[2] (Value): null. reference (Optional): string or null. Your
-         * reference for the invoice, printed on the invoice and PDF. The buyer's purchase order
-         * number goes in po_number. It cannot change after issue. `null` when unset.
-         * reference.anyOf[1] (Value): string. Your reference for the invoice, printed on the
-         * invoice and PDF. The buyer's purchase order number goes in po_number. It cannot change
-         * after issue. `null` when unset. reference.anyOf[2] (Value): null. refund_status
-         * (Optional): string or null. How much of the collected money has been refunded. It
-         * doesn't change status. Value enum: "none", "partially_refunded", "refunded".
-         * refund_status.anyOf[1] (Value): string. How much of the collected money has been
-         * refunded. It doesn't change status. Value enum: "none", "partially_refunded",
-         * "refunded". refund_status.anyOf[2] (Value): null. reminders_paused (Optional): boolean
-         * or null. Whether automatic reminders are paused. Set reminders_paused on PATCH
-         * /v1/invoices/{invoice_id} to change it. reminders_paused.anyOf[1] (Value): boolean.
-         * Whether automatic reminders are paused. Set reminders_paused on PATCH
-         * /v1/invoices/{invoice_id} to change it. reminders_paused.anyOf[2] (Value): null.
-         * reminders_paused_at (Optional): string or null. When automatic reminders were paused.
-         * Absent while reminders are active. reminders_paused_at.anyOf[1] (Value): string. When
-         * automatic reminders were paused. Absent while reminders are active. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". reminders_paused_at.anyOf[2] (Value): null.
-         * remit_to_address (Optional): {@link AddressPreviousAttributes} or null. Where the buyer
-         * sends offline payments, shown on the invoice. Defaults to the invoice settings remit-to
-         * address. remit_to_address.anyOf[1] (Value): {@link AddressPreviousAttributes}.
-         * remit_to_address.anyOf[2] (Value): null. schedule_entries (Optional): Array of {@link
-         * InvoiceScheduleEntryPreviousAttributes} or null. The payment schedule, in schedule
-         * order. Always [] when the invoice has no schedule and is collected in one balance.
-         * schedule_entries.anyOf[1] (Value): Array of {@link
-         * InvoiceScheduleEntryPreviousAttributes}. The payment schedule, in schedule order. Always
-         * [] when the invoice has no schedule and is collected in one balance.
-         * schedule_entries.anyOf[1][] (Value): {@link InvoiceScheduleEntryPreviousAttributes}.
-         * schedule_entries.anyOf[2] (Value): null. scheduled_issue_at (Optional): string or null.
-         * When Flint will issue and deliver this draft. `null` when no issue is scheduled. Cleared
-         * when the draft is issued or voided, or when you send null. scheduled_issue_at.anyOf[1]
-         * (Value): string. When Flint will issue and deliver this draft. `null` when no issue is
-         * scheduled. Cleared when the draft is issued or voided, or when you send null. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". scheduled_issue_at.anyOf[2] (Value): null.
-         * service_date (Optional): string or null. The calendar date of the billed service, in
-         * YYYY-MM-DD format. The invoice and PDF print it as written, without timezone conversion.
-         * `null` when unset. service_date.anyOf[1] (Value): string. The calendar date of the
-         * billed service, in YYYY-MM-DD format. The invoice and PDF print it as written, without
-         * timezone conversion. `null` when unset. Format: date. Example: "2026-08-02".
-         * service_date.anyOf[2] (Value): null. settlement_amounts (Optional): {@link
-         * InvoiceSettlementAmountsPreviousAttributes} or null. Payments, refunds, write-offs,
-         * allocated credit notes, late fees, and the remaining invoice balance. The remaining
-         * balance equals billed_total_money minus paid_money, credited_money, and
-         * written_off_money, floored at zero. It is 0 on paid, credited, uncollectible, and voided
-         * invoices, and equals the invoice price on a draft. Refunds and card chargebacks don't
-         * change it. Lost bank returns reopen the balance. settlement_amounts.anyOf[1] (Value):
-         * {@link InvoiceSettlementAmountsPreviousAttributes}. settlement_amounts.anyOf[2] (Value):
-         * null. snapshot (Optional): {@link InvoiceSnapshotPreviousAttributes} or null. The
-         * billing content of the invoice: line items, discounts, charges, tip, and tax. A draft
-         * previews the backing order; issue freezes it, and later order changes don't reach an
-         * issued invoice. snapshot.anyOf[1] (Value): {@link InvoiceSnapshotPreviousAttributes}.
-         * snapshot.anyOf[2] (Value): null. status (Optional): string or null. Current invoice
-         * status. paid and credited close the current balance and can reopen to open or
-         * partially_paid after a payment or credit allocation reversal; invoice.reopened reports
-         * that change. An uncollectible invoice accepts manual recovery payments and becomes paid
-         * when fully recovered; reversals restore the write-off. voided is final. Refunds change
-         * refund_status without reopening the balance. An ACH bank return reverses paid_money and
-         * reopens the balance. A lost card chargeback leaves paid_money, the balance, and status
-         * unchanged; collecting it again requires a new invoice. Value enum: "draft", "open",
-         * "partially_paid", "paid", "voided", "uncollectible", "credited". status.anyOf[1]
-         * (Value): string. Current invoice status. paid and credited close the current balance and
-         * can reopen to open or partially_paid after a payment or credit allocation reversal;
-         * invoice.reopened reports that change. An uncollectible invoice accepts manual recovery
-         * payments and becomes paid when fully recovered; reversals restore the write-off. voided
-         * is final. Refunds change refund_status without reopening the balance. An ACH bank return
-         * reverses paid_money and reopens the balance. A lost card chargeback leaves paid_money,
-         * the balance, and status unchanged; collecting it again requires a new invoice. Value
-         * enum: "draft", "open", "partially_paid", "paid", "voided", "uncollectible", "credited".
-         * status.anyOf[2] (Value): null. subscription_id (Optional): string or null. The
-         * subscription the backing order belongs to, copied when the draft is created and never
-         * changed. `null` when the order isn't part of a subscription. subscription_id.anyOf[1]
-         * (Value): string. The subscription the backing order belongs to, copied when the draft is
-         * created and never changed. `null` when the order isn't part of a subscription. Example:
-         * "sub_01KEZF7C00BVRE8YDBXQB74BBM". subscription_id.anyOf[2] (Value): null.
-         * supported_actions (Optional): Array of string or null. Lifecycle actions Flint accepts
-         * for this resource now, based on stored state. Independent of the caller's permissions;
-         * each action still requires its route's scope. Always [] when no action is available. []
-         * enum: "collect", "issue", "mark_uncollectible", "void". supported_actions.anyOf[1]
-         * (Value): Array of string. Lifecycle actions Flint accepts for this resource now, based
-         * on stored state. Independent of the caller's permissions; each action still requires its
-         * route's scope. Always [] when no action is available. [] enum: "collect", "issue",
-         * "mark_uncollectible", "void". supported_actions.anyOf[1][] (Value): string. Value enum:
-         * "collect", "issue", "mark_uncollectible", "void". supported_actions.anyOf[2] (Value):
-         * null. timezone (Optional): string or null. IANA time zone snapshot for invoice due
-         * dates, reminders, and late fee calendar days. Taken from the merchant's timezone when
-         * the draft is written, or UTC when unset. Later merchant changes do not alter this
-         * invoice's calendar. timezone.anyOf[1] (Value): string. IANA time zone snapshot for
-         * invoice due dates, reminders, and late fee calendar days. Taken from the merchant's
-         * timezone when the draft is written, or UTC when unset. Later merchant changes do not
-         * alter this invoice's calendar. timezone.anyOf[2] (Value): null. uncollectible_at
-         * (Optional): string or null. When the invoice was marked uncollectible.
-         * uncollectible_at.anyOf[1] (Value): string. When the invoice was marked uncollectible.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". uncollectible_at.anyOf[2] (Value):
-         * null. updated_at (Optional): string or null. When the invoice last changed.
-         * updated_at.anyOf[1] (Value): string. When the invoice last changed. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version (Optional):
-         * integer or null. Current invoice version. Send this as expected_version when updating
-         * the draft. version.anyOf[1] (Value): integer. Current invoice version. Send this as
-         * expected_version when updating the draft. Format: int64. minimum: 1. version.anyOf[2]
-         * (Value): null. viewed_at (Optional): string or null. When the buyer first opened the
-         * invoice through its hosted invoice link. Recorded on a best-effort basis.
-         * viewed_at.anyOf[1] (Value): string. When the buyer first opened the invoice through its
-         * hosted invoice link. Recorded on a best-effort basis. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". viewed_at.anyOf[2] (Value): null. voided_at (Optional): string
-         * or null. When the invoice was voided. voided_at.anyOf[1] (Value): string. When the
-         * invoice was voided. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * voided_at.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * Additional recipients copied on the invoice email and every reminder. anyOf[1]
-             * (Value): Array of string. Additional recipients copied on the invoice email and
-             * every reminder. anyOf[1][] (Value): string. anyOf[2] (Value): null.
-             */
-            "cc_emails"?: ((Array<string>) | (null));
-            /**
-             * When the current closed interval began. Cleared when status returns to open or
-             * partially_paid. A direct move between closed statuses preserves this timestamp.
-             * anyOf[1] (Value): string. When the current closed interval began. Cleared when
-             * status returns to open or partially_paid. A direct move between closed statuses
-             * preserves this timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-             * anyOf[2] (Value): null.
-             */
-            "closed_at"?: ((string) | (null));
-            /**
-             * How this invoice is collected, resolved when the draft is written. Send this object
-             * back when updating its collection policy. anyOf[1] (Value): {@link
-             * InvoiceCollectionPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "collection"?: ((InvoiceCollectionPreviousAttributes) | (null));
-            /**
-             * Whether collection is blocked. While it is inventory_blocked, collection attempts
-             * return 409 ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum:
-             * "none", "inventory_blocked", "resolved". anyOf[1] (Value): string. Whether
-             * collection is blocked. While it is inventory_blocked, collection attempts return 409
-             * ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum: "none",
-             * "inventory_blocked", "resolved". anyOf[2] (Value): null.
-             */
-            "collection_block_status"?: (("none" | "inventory_blocked" | "resolved" | (string & {})) | (null));
-            /**
-             * When the invoice was created. anyOf[1] (Value): string. When the invoice was
-             * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * The schedule entry that the next online payment applies to. Omitted when there is no
-             * schedule or no eligible entry due now. anyOf[1] (Value): string. The schedule entry
-             * that the next online payment applies to. Omitted when there is no schedule or no
-             * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R". anyOf[2]
-             * (Value): null.
-             */
-            "currently_due_schedule_entry_id"?: ((string) | (null));
-            /**
-             * Summary of the billed customer. Returned only with expand=customer. Present only
-             * when `expand` includes `customer`; `null` when expanded and there is no related
-             * customer. anyOf[1] (Value): {@link ExpandedCustomerSummaryPreviousAttributes}.
-             * anyOf[2] (Value): null.
-             */
-            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
-            /**
-             * Customer billed by this invoice. Absent when the invoice has no customer. anyOf[1]
-             * (Value): string. Customer billed by this invoice. Absent when the invoice has no
-             * customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". anyOf[2] (Value): null.
-             */
-            "customer_id"?: ((string) | (null));
-            /**
-             * How issue delivered the invoice. Value enum: "email", "caller_managed". anyOf[1]
-             * (Value): string. How issue delivered the invoice. Value enum: "email",
-             * "caller_managed". anyOf[2] (Value): null.
-             */
-            "delivery_mode"?: (("email" | "caller_managed" | (string & {})) | (null));
-            /**
-             * Calendar due date in YYYY-MM-DD format, interpreted in timezone (UTC when absent).
-             * The outstanding balance becomes overdue only after this date ends. Automatic
-             * collection runs at the later of issue and the start of this date. With payment
-             * terms, issue computes this date from issued_at. Absent when there is no due date.
-             * anyOf[1] (Value): string. Calendar due date in YYYY-MM-DD format, interpreted in
-             * timezone (UTC when absent). The outstanding balance becomes overdue only after this
-             * date ends. Automatic collection runs at the later of issue and the start of this
-             * date. With payment terms, issue computes this date from issued_at. Absent when there
-             * is no due date. Format: date. Example: "2026-08-02". anyOf[2] (Value): null.
-             */
-            "due_date"?: ((string) | (null));
-            /**
-             * Caller-owned identifier for this resource in an external system. Use it as your sync
-             * key: it isn't printed on the invoice. `null` when unset. anyOf[1] (Value): string.
-             * Caller-owned identifier for this resource in an external system. Use it as your sync
-             * key: it isn't printed on the invoice. `null` when unset. minLength: 1. maxLength:
-             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
-             */
-            "external_reference_id"?: ((string) | (null));
-            /**
-             * Fine print at the bottom of the invoice and PDF. It cannot change after issue.
-             * `null` when unset. anyOf[1] (Value): string. Fine print at the bottom of the invoice
-             * and PDF. It cannot change after issue. `null` when unset. anyOf[2] (Value): null.
-             */
-            "footer"?: ((string) | (null));
-            /**
-             * The Idempotency-Key of the request that created this resource. `null` when that
-             * request sent no key, Flint created the resource, the reader isn't the caller that
-             * created it (another app install, a buyer, or the merchant reading an app's or
-             * buyer's record), or the caller that created an older record is unknown. Filter its
-             * list with `idempotency_key` to find it. Recorded payloads, including replayed
-             * responses and webhook events, can return `null`. To find a key that a replay returns
-             * as `null`, read the resource. Buyer sessions on routes shared with merchants get
-             * `null`. `/v1/me` responses do not include this field. anyOf[1] (Value): string. The
-             * Idempotency-Key of the request that created this resource. `null` when that request
-             * sent no key, Flint created the resource, the reader isn't the caller that created it
-             * (another app install, a buyer, or the merchant reading an app's or buyer's record),
-             * or the caller that created an older record is unknown. Filter its list with
-             * `idempotency_key` to find it. Recorded payloads, including replayed responses and
-             * webhook events, can return `null`. To find a key that a replay returns as `null`,
-             * read the resource. Buyer sessions on routes shared with merchants get `null`.
-             * `/v1/me` responses do not include this field. anyOf[2] (Value): null.
-             */
-            "idempotency_key"?: ((string) | (null));
-            /**
-             * Flint invoice ID. anyOf[1] (Value): string. Flint invoice ID. Example:
-             * "inv_01KEZF7C00A5GEBMWHEAJFSAR4". anyOf[2] (Value): null.
-             */
-            "invoice_id"?: ((string) | (null));
-            /**
-             * Sequential document number assigned when the invoice is issued. Numbering is per
-             * merchant, with test and live mode numbered independently. anyOf[1] (Value): string.
-             * Sequential document number assigned when the invoice is issued. Numbering is per
-             * merchant, with test and live mode numbered independently. anyOf[2] (Value): null.
-             */
-            "invoice_number"?: ((string) | (null));
-            /**
-             * Whether the invoice is open or partially_paid and past due with a balance remaining.
-             * Without schedule_entries, the due_date has ended in timezone (UTC when absent) and
-             * outstanding_money is above zero; with them, at least one entry is overdue. Computed
-             * when the invoice is read. anyOf[1] (Value): boolean. Whether the invoice is open or
-             * partially_paid and past due with a balance remaining. Without schedule_entries, the
-             * due_date has ended in timezone (UTC when absent) and outstanding_money is above
-             * zero; with them, at least one entry is overdue. Computed when the invoice is read.
-             * anyOf[2] (Value): null.
-             */
-            "is_overdue"?: ((boolean) | (null));
-            /**
-             * When the invoice was issued. Absent on a draft. anyOf[1] (Value): string. When the
-             * invoice was issued. Absent on a draft. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "issued_at"?: ((string) | (null));
-            /**
-             * Late fees assessed on this invoice, each with its paid, waived, written-off, and
-             * outstanding amounts. settlement_amounts.late_fee_money is their assessed total minus
-             * waivers. anyOf[1] (Value): Array of {@link InvoiceLateFeePreviousAttributes}. Late
-             * fees assessed on this invoice, each with its paid, waived, written-off, and
-             * outstanding amounts. settlement_amounts.late_fee_money is their assessed total minus
-             * waivers. anyOf[1][] (Value): {@link InvoiceLateFeePreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "late_fees"?: ((Array<InvoiceLateFeePreviousAttributes>) | (null));
-            /**
-             * Message to the customer, printed on the invoice and PDF. It cannot change after
-             * issue. `null` when unset. anyOf[1] (Value): string. Message to the customer, printed
-             * on the invoice and PDF. It cannot change after issue. `null` when unset. anyOf[2]
-             * (Value): null.
-             */
-            "memo"?: ((string) | (null));
-            /**
-             * Merchant that owns this invoice. anyOf[1] (Value): string. Merchant that owns this
-             * invoice. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
-             */
-            "merchant_id"?: ((string) | (null));
-            /**
-             * Caller-owned metadata. anyOf[1] (Value): {@link MetadataMap}. anyOf[2] (Value):
-             * null.
-             */
-            "metadata"?: ((MetadataMap) | (null));
-            /**
-             * Summary of the backing order. Returned only with expand=order. Present only when
-             * `expand` includes `order`; `null` when expanded and there is no related order.
-             * anyOf[1] (Value): {@link ExpandedOrderSummaryPreviousAttributes}. anyOf[2] (Value):
-             * null.
-             */
-            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
-            /**
-             * The order this invoice bills. Every invoice has one; quick pay creates it. anyOf[1]
-             * (Value): string. The order this invoice bills. Every invoice has one; quick pay
-             * creates it. Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
-             */
-            "order_id"?: ((string) | (null));
-            /**
-             * When the invoice most recently became paid. Cleared when status leaves paid and set
-             * again on a later paid transition. anyOf[1] (Value): string. When the invoice most
-             * recently became paid. Cleared when status leaves paid and set again on a later paid
-             * transition. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value):
-             * null.
-             */
-            "paid_at"?: ((string) | (null));
-            /**
-             * The resolved due-date policy. Send this object back when updating the draft;
-             * payment_terms captures the term's current revision again. anyOf[1] (Value): {@link
-             * InvoicePaymentDuePreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "payment_due"?: ((InvoicePaymentDuePreviousAttributes) | (null));
-            /**
-             * The payment term captured on the draft, with its due date rule and late fee policy.
-             * Later changes to the payment term don't affect this invoice. anyOf[1] (Value):
-             * {@link InvoicePaymentTermsSnapshotPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "payment_terms_snapshot"?: ((InvoicePaymentTermsSnapshotPreviousAttributes) | (null));
-            /**
-             * The checkout session whose buyer placed this invoice's order on account. Null when
-             * you created the invoice yourself. anyOf[1] (Value): string. The checkout session
-             * whose buyer placed this invoice's order on account. Null when you created the
-             * invoice yourself. Example: "cs_01KEZF7C004JRWFW43H037MQRN". anyOf[2] (Value): null.
-             */
-            "placing_checkout_session_id"?: ((string) | (null));
-            /**
-             * The active rule for payments Flint collects for this invoice. Omitted when no rule
-             * is set. anyOf[1] (Value): {@link PlatformFeeRulePreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "platform_fee_rule"?: ((PlatformFeeRulePreviousAttributes) | (null));
-            /**
-             * The buyer's purchase order number, printed on the invoice and PDF. It cannot change
-             * after issue. `null` when unset. anyOf[1] (Value): string. The buyer's purchase order
-             * number, printed on the invoice and PDF. It cannot change after issue. `null` when
-             * unset. anyOf[2] (Value): null.
-             */
-            "po_number"?: ((string) | (null));
-            /**
-             * The invoice pricing totals, frozen at issue. A draft previews the backing order.
-             * total_money excludes late fees, which are in settlement_amounts.late_fee_money.
-             * anyOf[1] (Value): {@link PricingAmountsPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "pricing_amounts"?: ((PricingAmountsPreviousAttributes) | (null));
-            /**
-             * Where Flint emails the invoice and its reminders. Email delivery requires it at
-             * issue. `null` when unset. anyOf[1] (Value): string. Where Flint emails the invoice
-             * and its reminders. Email delivery requires it at issue. `null` when unset. anyOf[2]
-             * (Value): null.
-             */
-            "recipient_email"?: ((string) | (null));
-            /**
-             * Your reference for the invoice, printed on the invoice and PDF. The buyer's purchase
-             * order number goes in po_number. It cannot change after issue. `null` when unset.
-             * anyOf[1] (Value): string. Your reference for the invoice, printed on the invoice and
-             * PDF. The buyer's purchase order number goes in po_number. It cannot change after
-             * issue. `null` when unset. anyOf[2] (Value): null.
-             */
-            "reference"?: ((string) | (null));
-            /**
-             * How much of the collected money has been refunded. It doesn't change status. Value
-             * enum: "none", "partially_refunded", "refunded". anyOf[1] (Value): string. How much
-             * of the collected money has been refunded. It doesn't change status. Value enum:
-             * "none", "partially_refunded", "refunded". anyOf[2] (Value): null.
-             */
-            "refund_status"?: (("none" | "partially_refunded" | "refunded" | (string & {})) | (null));
-            /**
-             * Whether automatic reminders are paused. Set reminders_paused on PATCH
-             * /v1/invoices/{invoice_id} to change it. anyOf[1] (Value): boolean. Whether automatic
-             * reminders are paused. Set reminders_paused on PATCH /v1/invoices/{invoice_id} to
-             * change it. anyOf[2] (Value): null.
-             */
-            "reminders_paused"?: ((boolean) | (null));
-            /**
-             * When automatic reminders were paused. Absent while reminders are active. anyOf[1]
-             * (Value): string. When automatic reminders were paused. Absent while reminders are
-             * active. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "reminders_paused_at"?: ((string) | (null));
-            /**
-             * Where the buyer sends offline payments, shown on the invoice. Defaults to the
-             * invoice settings remit-to address. anyOf[1] (Value): {@link
-             * AddressPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "remit_to_address"?: ((AddressPreviousAttributes) | (null));
-            /**
-             * The payment schedule, in schedule order. Always [] when the invoice has no schedule
-             * and is collected in one balance. anyOf[1] (Value): Array of {@link
-             * InvoiceScheduleEntryPreviousAttributes}. The payment schedule, in schedule order.
-             * Always [] when the invoice has no schedule and is collected in one balance.
-             * anyOf[1][] (Value): {@link InvoiceScheduleEntryPreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "schedule_entries"?: ((Array<InvoiceScheduleEntryPreviousAttributes>) | (null));
-            /**
-             * When Flint will issue and deliver this draft. `null` when no issue is scheduled.
-             * Cleared when the draft is issued or voided, or when you send null. anyOf[1] (Value):
-             * string. When Flint will issue and deliver this draft. `null` when no issue is
-             * scheduled. Cleared when the draft is issued or voided, or when you send null.
-             * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "scheduled_issue_at"?: ((string) | (null));
-            /**
-             * The calendar date of the billed service, in YYYY-MM-DD format. The invoice and PDF
-             * print it as written, without timezone conversion. `null` when unset. anyOf[1]
-             * (Value): string. The calendar date of the billed service, in YYYY-MM-DD format. The
-             * invoice and PDF print it as written, without timezone conversion. `null` when unset.
-             * Format: date. Example: "2026-08-02". anyOf[2] (Value): null.
-             */
-            "service_date"?: ((string) | (null));
-            /**
-             * Payments, refunds, write-offs, allocated credit notes, late fees, and the remaining
-             * invoice balance. The remaining balance equals billed_total_money minus paid_money,
-             * credited_money, and written_off_money, floored at zero. It is 0 on paid, credited,
-             * uncollectible, and voided invoices, and equals the invoice price on a draft. Refunds
-             * and card chargebacks don't change it. Lost bank returns reopen the balance. anyOf[1]
-             * (Value): {@link InvoiceSettlementAmountsPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "settlement_amounts"?: ((InvoiceSettlementAmountsPreviousAttributes) | (null));
-            /**
-             * The billing content of the invoice: line items, discounts, charges, tip, and tax. A
-             * draft previews the backing order; issue freezes it, and later order changes don't
-             * reach an issued invoice. anyOf[1] (Value): {@link
-             * InvoiceSnapshotPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "snapshot"?: ((InvoiceSnapshotPreviousAttributes) | (null));
-            /**
-             * Current invoice status. paid and credited close the current balance and can reopen
-             * to open or partially_paid after a payment or credit allocation reversal;
-             * invoice.reopened reports that change. An uncollectible invoice accepts manual
-             * recovery payments and becomes paid when fully recovered; reversals restore the
-             * write-off. voided is final. Refunds change refund_status without reopening the
-             * balance. An ACH bank return reverses paid_money and reopens the balance. A lost card
-             * chargeback leaves paid_money, the balance, and status unchanged; collecting it again
-             * requires a new invoice. Value enum: "draft", "open", "partially_paid", "paid",
-             * "voided", "uncollectible", "credited". anyOf[1] (Value): string. Current invoice
-             * status. paid and credited close the current balance and can reopen to open or
-             * partially_paid after a payment or credit allocation reversal; invoice.reopened
-             * reports that change. An uncollectible invoice accepts manual recovery payments and
-             * becomes paid when fully recovered; reversals restore the write-off. voided is final.
-             * Refunds change refund_status without reopening the balance. An ACH bank return
-             * reverses paid_money and reopens the balance. A lost card chargeback leaves
-             * paid_money, the balance, and status unchanged; collecting it again requires a new
-             * invoice. Value enum: "draft", "open", "partially_paid", "paid", "voided",
-             * "uncollectible", "credited". anyOf[2] (Value): null.
-             */
-            "status"?: (("draft"
-                | "open"
-                | "partially_paid"
-                | "paid"
-                | "voided"
-                | "uncollectible"
-                | "credited"
-                | (string & {}))
-                | (null));
-            /**
-             * The subscription the backing order belongs to, copied when the draft is created and
-             * never changed. `null` when the order isn't part of a subscription. anyOf[1] (Value):
-             * string. The subscription the backing order belongs to, copied when the draft is
-             * created and never changed. `null` when the order isn't part of a subscription.
-             * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". anyOf[2] (Value): null.
-             */
-            "subscription_id"?: ((string) | (null));
-            /**
-             * Lifecycle actions Flint accepts for this resource now, based on stored state.
-             * Independent of the caller's permissions; each action still requires its route's
-             * scope. Always [] when no action is available. [] enum: "collect", "issue",
-             * "mark_uncollectible", "void". anyOf[1] (Value): Array of string. Lifecycle actions
-             * Flint accepts for this resource now, based on stored state. Independent of the
-             * caller's permissions; each action still requires its route's scope. Always [] when
-             * no action is available. [] enum: "collect", "issue", "mark_uncollectible", "void".
-             * anyOf[1][] (Value): string. Value enum: "collect", "issue", "mark_uncollectible",
-             * "void". anyOf[2] (Value): null.
-             */
-            "supported_actions"?: ((Array<"collect" | "issue" | "mark_uncollectible" | "void" | (string & {})>) | (null));
-            /**
-             * IANA time zone snapshot for invoice due dates, reminders, and late fee calendar
-             * days. Taken from the merchant's timezone when the draft is written, or UTC when
-             * unset. Later merchant changes do not alter this invoice's calendar. anyOf[1]
-             * (Value): string. IANA time zone snapshot for invoice due dates, reminders, and late
-             * fee calendar days. Taken from the merchant's timezone when the draft is written, or
-             * UTC when unset. Later merchant changes do not alter this invoice's calendar.
-             * anyOf[2] (Value): null.
-             */
-            "timezone"?: ((string) | (null));
-            /**
-             * When the invoice was marked uncollectible. anyOf[1] (Value): string. When the
-             * invoice was marked uncollectible. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "uncollectible_at"?: ((string) | (null));
-            /**
-             * When the invoice last changed. anyOf[1] (Value): string. When the invoice last
-             * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Current invoice version. Send this as expected_version when updating the draft.
-             * anyOf[1] (Value): integer. Current invoice version. Send this as expected_version
-             * when updating the draft. Format: int64. minimum: 1. anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-            /**
-             * When the buyer first opened the invoice through its hosted invoice link. Recorded on
-             * a best-effort basis. anyOf[1] (Value): string. When the buyer first opened the
-             * invoice through its hosted invoice link. Recorded on a best-effort basis. Format:
-             * date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "viewed_at"?: ((string) | (null));
-            /**
-             * When the invoice was voided. anyOf[1] (Value): string. When the invoice was voided.
-             * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "voided_at"?: ((string) | (null));
-        });
-    };
-    /** Value enum: "merchant". */
-    "event_source"?: "merchant" | (string & {});
-    /** Value enum: "invoice.issued". */
-    "event_type"?: "invoice.issued";
-});
-/** A charge assessed because an invoice payment is overdue. */
-export type InvoiceLateFee = {
-    /**
-     * The assessed fee: the policy's fixed amount, or its percent of base_outstanding_money.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "amount_money": MoneyValue;
-    /** When the fee was assessed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "assessed_at": string;
-    /**
-     * The unpaid balance the fee was calculated from, excluding late fees, captured at assessment.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "base_outstanding_money": MoneyValue;
-    /** Invoice that owns this late fee. Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4". */
-    "invoice_id": string;
-    /** Flint invoice late fee ID. Example: "inlf_01KEZF7C00NVR97MBH5AHR4W1X". */
-    "invoice_late_fee_id": string;
-    /**
-     * The schedule entry this fee applies to. Absent on an invoice without a schedule, where the
-     * fee applies to the whole invoice. Each invoice, or each entry, takes at most one fee, even
-     * after a waiver. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
-     */
-    "invoice_schedule_entry_id"?: string;
-    /**
-     * The late fee policy from payment_terms_snapshot, copied when the fee was assessed. `null`
-     * when no policy was captured. anyOf[1] (Value): {@link InvoiceLateFeePolicy}. A late fee for
-     * overdue invoices: a fixed amount or a percentage, a grace period in days, and whether Flint
-     * applies it automatically. anyOf[2] (Value): null.
-     */
-    "late_fee_policy": ((InvoiceLateFeePolicy) | (null) | (unknown));
-    /**
-     * What is still owed on this fee: amount_money - paid_money - waived_money -
-     * written_off_money, never below zero. Monetary amount represented as integer minor units plus
-     * an ISO 4217 currency code.
-     */
-    "outstanding_money": MoneyValue;
-    /**
-     * Payments applied to this fee, minus reversed payments. Dispute losses don't reduce it.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "paid_money": MoneyValue;
-    /**
-     * Lifecycle actions Flint accepts for this resource now, based on stored state. Independent of
-     * the caller's permissions; each action still requires its route's scope. Always [] when no
-     * action is available. [] enum: "waive". [] (Value): string. Value enum: "waive".
-     */
-    "supported_actions": Array<"waive" | (string & {})>;
-    /**
-     * When the fee was waived. Absent unless it was waived. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "waived_at"?: string;
-    /**
-     * The amount waived. A waiver removes the fee's whole outstanding amount at that time, so it
-     * is less than amount_money when part of the fee was already paid. Monetary amount represented
-     * as integer minor units plus an ISO 4217 currency code.
-     */
-    "waived_money": MoneyValue;
-    /** Why the fee was waived, as given when waiving it. */
-    "waiver_reason_message"?: string;
-    /**
-     * The part of this fee written off when the invoice was marked uncollectible. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "written_off_money": MoneyValue;
-};
-export type InvoiceLateFeeAssessedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": WebhookInvoice;
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "cc_emails"?: ((Array<string>) | (null));
-            "closed_at"?: ((string) | (null));
-            "collection"?: ((InvoiceCollectionPreviousAttributes) | (null));
-            "collection_block_status"?: (("none" | "inventory_blocked" | "resolved" | (string & {})) | (null));
-            "created_at"?: ((string) | (null));
-            "currently_due_schedule_entry_id"?: ((string) | (null));
-            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
-            "customer_id"?: ((string) | (null));
-            "delivery_mode"?: (("email" | "caller_managed" | (string & {})) | (null));
-            "due_date"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "footer"?: ((string) | (null));
-            "idempotency_key"?: ((string) | (null));
-            "invoice_id"?: ((string) | (null));
-            "invoice_number"?: ((string) | (null));
-            "is_overdue"?: ((boolean) | (null));
-            "issued_at"?: ((string) | (null));
-            "late_fees"?: ((Array<InvoiceLateFeePreviousAttributes>) | (null));
-            "memo"?: ((string) | (null));
-            "merchant_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
-            "order_id"?: ((string) | (null));
-            "paid_at"?: ((string) | (null));
-            "payment_due"?: ((InvoicePaymentDuePreviousAttributes) | (null));
-            "payment_terms_snapshot"?: ((InvoicePaymentTermsSnapshotPreviousAttributes) | (null));
-            "placing_checkout_session_id"?: ((string) | (null));
-            "platform_fee_rule"?: ((PlatformFeeRulePreviousAttributes) | (null));
-            "po_number"?: ((string) | (null));
-            "pricing_amounts"?: ((PricingAmountsPreviousAttributes) | (null));
-            "recipient_email"?: ((string) | (null));
-            "reference"?: ((string) | (null));
-            "refund_status"?: (("none" | "partially_refunded" | "refunded" | (string & {})) | (null));
-            "reminders_paused"?: ((boolean) | (null));
-            "reminders_paused_at"?: ((string) | (null));
-            "remit_to_address"?: ((AddressPreviousAttributes) | (null));
-            "schedule_entries"?: ((Array<InvoiceScheduleEntryPreviousAttributes>) | (null));
-            "scheduled_issue_at"?: ((string) | (null));
-            "service_date"?: ((string) | (null));
-            "settlement_amounts"?: ((InvoiceSettlementAmountsPreviousAttributes) | (null));
-            "snapshot"?: ((InvoiceSnapshotPreviousAttributes) | (null));
-            "status"?: (("draft"
-                | "open"
-                | "partially_paid"
-                | "paid"
-                | "voided"
-                | "uncollectible"
-                | "credited"
-                | (string & {}))
-                | (null));
-            "subscription_id"?: ((string) | (null));
-            "supported_actions"?: ((Array<"collect" | "issue" | "mark_uncollectible" | "void" | (string & {})>) | (null));
-            "timezone"?: ((string) | (null));
-            "uncollectible_at"?: ((string) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-            "viewed_at"?: ((string) | (null));
-            "voided_at"?: ((string) | (null));
-        });
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "invoice.late_fee_assessed";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": WebhookInvoice;
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "cc_emails"?: ((Array<string>) | (null));
-            "closed_at"?: ((string) | (null));
-            "collection"?: ((InvoiceCollectionPreviousAttributes) | (null));
-            "collection_block_status"?: (("none" | "inventory_blocked" | "resolved" | (string & {})) | (null));
-            "created_at"?: ((string) | (null));
-            "currently_due_schedule_entry_id"?: ((string) | (null));
-            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
-            "customer_id"?: ((string) | (null));
-            "delivery_mode"?: (("email" | "caller_managed" | (string & {})) | (null));
-            "due_date"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "footer"?: ((string) | (null));
-            "idempotency_key"?: ((string) | (null));
-            "invoice_id"?: ((string) | (null));
-            "invoice_number"?: ((string) | (null));
-            "is_overdue"?: ((boolean) | (null));
-            "issued_at"?: ((string) | (null));
-            "late_fees"?: ((Array<InvoiceLateFeePreviousAttributes>) | (null));
-            "memo"?: ((string) | (null));
-            "merchant_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
-            "order_id"?: ((string) | (null));
-            "paid_at"?: ((string) | (null));
-            "payment_due"?: ((InvoicePaymentDuePreviousAttributes) | (null));
-            "payment_terms_snapshot"?: ((InvoicePaymentTermsSnapshotPreviousAttributes) | (null));
-            "placing_checkout_session_id"?: ((string) | (null));
-            "platform_fee_rule"?: ((PlatformFeeRulePreviousAttributes) | (null));
-            "po_number"?: ((string) | (null));
-            "pricing_amounts"?: ((PricingAmountsPreviousAttributes) | (null));
-            "recipient_email"?: ((string) | (null));
-            "reference"?: ((string) | (null));
-            "refund_status"?: (("none" | "partially_refunded" | "refunded" | (string & {})) | (null));
-            "reminders_paused"?: ((boolean) | (null));
-            "reminders_paused_at"?: ((string) | (null));
-            "remit_to_address"?: ((AddressPreviousAttributes) | (null));
-            "schedule_entries"?: ((Array<InvoiceScheduleEntryPreviousAttributes>) | (null));
-            "scheduled_issue_at"?: ((string) | (null));
-            "service_date"?: ((string) | (null));
-            "settlement_amounts"?: ((InvoiceSettlementAmountsPreviousAttributes) | (null));
-            "snapshot"?: ((InvoiceSnapshotPreviousAttributes) | (null));
-            "status"?: (("draft"
-                | "open"
-                | "partially_paid"
-                | "paid"
-                | "voided"
-                | "uncollectible"
-                | "credited"
-                | (string & {}))
-                | (null));
-            "subscription_id"?: ((string) | (null));
-            "supported_actions"?: ((Array<"collect" | "issue" | "mark_uncollectible" | "void" | (string & {})>) | (null));
-            "timezone"?: ((string) | (null));
-            "uncollectible_at"?: ((string) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-            "viewed_at"?: ((string) | (null));
-            "voided_at"?: ((string) | (null));
-        });
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "invoice.late_fee_assessed";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "invoice.late_fee_assessed";
-});
-/**
- * The `invoice.late_fee_assessed` webhook payload for the `installed_merchants` event source.
- * Fields shared by partner webhook payloads.
- */
-export type InvoiceLateFeeAssessedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): {@link WebhookInvoice}. The resource snapshot, without expansions.
-     * Webhooks omit these fields: `public_url`. previous_attributes (Optional): object. Previous
-     * values of changed top-level fields in data.object, at this delivery's API version. Nested
-     * changes include the whole previous top-level value. A value is null when the field was
-     * absent before the change. Omitted when Flint did not record the previous state, including
-     * synthetic test events. previous_attributes.cc_emails (Optional): Array of string or null.
-     * Additional recipients copied on the invoice email and every reminder.
-     * previous_attributes.cc_emails.anyOf[1] (Value): Array of string. Additional recipients
-     * copied on the invoice email and every reminder. previous_attributes.cc_emails.anyOf[1][]
-     * (Value): string. previous_attributes.cc_emails.anyOf[2] (Value): null.
-     * previous_attributes.closed_at (Optional): string or null. When the current closed interval
-     * began. Cleared when status returns to open or partially_paid. A direct move between closed
-     * statuses preserves this timestamp. previous_attributes.closed_at.anyOf[1] (Value): string.
-     * When the current closed interval began. Cleared when status returns to open or
-     * partially_paid. A direct move between closed statuses preserves this timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.closed_at.anyOf[2] (Value):
-     * null. previous_attributes.collection (Optional): {@link InvoiceCollectionPreviousAttributes}
-     * or null. How this invoice is collected, resolved when the draft is written. Send this object
-     * back when updating its collection policy. previous_attributes.collection.anyOf[1] (Value):
-     * {@link InvoiceCollectionPreviousAttributes}. previous_attributes.collection.anyOf[2]
-     * (Value): null. previous_attributes.collection_block_status (Optional): string or null.
-     * Whether collection is blocked. While it is inventory_blocked, collection attempts return 409
-     * ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum: "none",
-     * "inventory_blocked", "resolved". previous_attributes.collection_block_status.anyOf[1]
-     * (Value): string. Whether collection is blocked. While it is inventory_blocked, collection
-     * attempts return 409 ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum:
-     * "none", "inventory_blocked", "resolved".
-     * previous_attributes.collection_block_status.anyOf[2] (Value): null.
-     * previous_attributes.created_at (Optional): string or null. When the invoice was created.
-     * previous_attributes.created_at.anyOf[1] (Value): string. When the invoice was created.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
-     * (Value): null. previous_attributes.currently_due_schedule_entry_id (Optional): string or
-     * null. The schedule entry that the next online payment applies to. Omitted when there is no
-     * schedule or no eligible entry due now.
-     * previous_attributes.currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule
-     * entry that the next online payment applies to. Omitted when there is no schedule or no
-     * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
-     * previous_attributes.currently_due_schedule_entry_id.anyOf[2] (Value): null.
-     * previous_attributes.customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes}
-     * or null. Summary of the billed customer. Returned only with expand=customer. Present only
-     * when `expand` includes `customer`; `null` when expanded and there is no related customer.
-     * previous_attributes.customer.anyOf[1] (Value): {@link
-     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
-     * null. previous_attributes.customer_id (Optional): string or null. Customer billed by this
-     * invoice. Absent when the invoice has no customer. previous_attributes.customer_id.anyOf[1]
-     * (Value): string. Customer billed by this invoice. Absent when the invoice has no customer.
-     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value):
-     * null. previous_attributes.delivery_mode (Optional): string or null. How issue delivered the
-     * invoice. Value enum: "email", "caller_managed". previous_attributes.delivery_mode.anyOf[1]
-     * (Value): string. How issue delivered the invoice. Value enum: "email", "caller_managed".
-     * previous_attributes.delivery_mode.anyOf[2] (Value): null. previous_attributes.due_date
-     * (Optional): string or null. Calendar due date in YYYY-MM-DD format, interpreted in timezone
-     * (UTC when absent). The outstanding balance becomes overdue only after this date ends.
-     * Automatic collection runs at the later of issue and the start of this date. With payment
-     * terms, issue computes this date from issued_at. Absent when there is no due date.
-     * previous_attributes.due_date.anyOf[1] (Value): string. Calendar due date in YYYY-MM-DD
-     * format, interpreted in timezone (UTC when absent). The outstanding balance becomes overdue
-     * only after this date ends. Automatic collection runs at the later of issue and the start of
-     * this date. With payment terms, issue computes this date from issued_at. Absent when there is
-     * no due date. Format: date. Example: "2026-08-02". previous_attributes.due_date.anyOf[2]
-     * (Value): null. previous_attributes.external_reference_id (Optional): string or null.
-     * Caller-owned identifier for this resource in an external system. Use it as your sync key: it
-     * isn't printed on the invoice. `null` when unset.
-     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
-     * for this resource in an external system. Use it as your sync key: it isn't printed on the
-     * invoice. `null` when unset. minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     * previous_attributes.external_reference_id.anyOf[2] (Value): null. previous_attributes.footer
-     * (Optional): string or null. Fine print at the bottom of the invoice and PDF. It cannot
-     * change after issue. `null` when unset. previous_attributes.footer.anyOf[1] (Value): string.
-     * Fine print at the bottom of the invoice and PDF. It cannot change after issue. `null` when
-     * unset. previous_attributes.footer.anyOf[2] (Value): null.
-     * previous_attributes.idempotency_key (Optional): string or null. The Idempotency-Key of the
-     * request that created this resource. `null` when that request sent no key, Flint created the
-     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
-     * merchant reading an app's or buyer's record), or the caller that created an older record is
-     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
-     * replayed responses and webhook events, can return `null`. To find a key that a replay
-     * returns as `null`, read the resource. Buyer sessions on routes shared with merchants get
-     * `null`. `/v1/me` responses do not include this field.
-     * previous_attributes.idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the
-     * request that created this resource. `null` when that request sent no key, Flint created the
-     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
-     * merchant reading an app's or buyer's record), or the caller that created an older record is
-     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
-     * replayed responses and webhook events, can return `null`. To find a key that a replay
-     * returns as `null`, read the resource. Buyer sessions on routes shared with merchants get
-     * `null`. `/v1/me` responses do not include this field.
-     * previous_attributes.idempotency_key.anyOf[2] (Value): null. previous_attributes.invoice_id
-     * (Optional): string or null. Flint invoice ID. previous_attributes.invoice_id.anyOf[1]
-     * (Value): string. Flint invoice ID. Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
-     * previous_attributes.invoice_id.anyOf[2] (Value): null. previous_attributes.invoice_number
-     * (Optional): string or null. Sequential document number assigned when the invoice is issued.
-     * Numbering is per merchant, with test and live mode numbered independently.
-     * previous_attributes.invoice_number.anyOf[1] (Value): string. Sequential document number
-     * assigned when the invoice is issued. Numbering is per merchant, with test and live mode
-     * numbered independently. previous_attributes.invoice_number.anyOf[2] (Value): null.
-     * previous_attributes.is_overdue (Optional): boolean or null. Whether the invoice is open or
-     * partially_paid and past due with a balance remaining. Without schedule_entries, the due_date
-     * has ended in timezone (UTC when absent) and outstanding_money is above zero; with them, at
-     * least one entry is overdue. Computed when the invoice is read.
-     * previous_attributes.is_overdue.anyOf[1] (Value): boolean. Whether the invoice is open or
-     * partially_paid and past due with a balance remaining. Without schedule_entries, the due_date
-     * has ended in timezone (UTC when absent) and outstanding_money is above zero; with them, at
-     * least one entry is overdue. Computed when the invoice is read.
-     * previous_attributes.is_overdue.anyOf[2] (Value): null. previous_attributes.issued_at
-     * (Optional): string or null. When the invoice was issued. Absent on a draft.
-     * previous_attributes.issued_at.anyOf[1] (Value): string. When the invoice was issued. Absent
-     * on a draft. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.issued_at.anyOf[2] (Value): null. previous_attributes.late_fees
-     * (Optional): Array of {@link InvoiceLateFeePreviousAttributes} or null. Late fees assessed on
-     * this invoice, each with its paid, waived, written-off, and outstanding amounts.
-     * settlement_amounts.late_fee_money is their assessed total minus waivers.
-     * previous_attributes.late_fees.anyOf[1] (Value): Array of {@link
-     * InvoiceLateFeePreviousAttributes}. Late fees assessed on this invoice, each with its paid,
-     * waived, written-off, and outstanding amounts. settlement_amounts.late_fee_money is their
-     * assessed total minus waivers. previous_attributes.late_fees.anyOf[1][] (Value): {@link
-     * InvoiceLateFeePreviousAttributes}. previous_attributes.late_fees.anyOf[2] (Value): null.
-     * previous_attributes.memo (Optional): string or null. Message to the customer, printed on the
-     * invoice and PDF. It cannot change after issue. `null` when unset.
-     * previous_attributes.memo.anyOf[1] (Value): string. Message to the customer, printed on the
-     * invoice and PDF. It cannot change after issue. `null` when unset.
-     * previous_attributes.memo.anyOf[2] (Value): null. previous_attributes.merchant_id (Optional):
-     * string or null. Merchant that owns this invoice. previous_attributes.merchant_id.anyOf[1]
-     * (Value): string. Merchant that owns this invoice. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
-     * (Optional): {@link MetadataMap} or null. Caller-owned metadata.
-     * previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
-     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.order (Optional):
-     * {@link ExpandedOrderSummaryPreviousAttributes} or null. Summary of the backing order.
-     * Returned only with expand=order. Present only when `expand` includes `order`; `null` when
-     * expanded and there is no related order. previous_attributes.order.anyOf[1] (Value): {@link
-     * ExpandedOrderSummaryPreviousAttributes}. previous_attributes.order.anyOf[2] (Value): null.
-     * previous_attributes.order_id (Optional): string or null. The order this invoice bills. Every
-     * invoice has one; quick pay creates it. previous_attributes.order_id.anyOf[1] (Value):
-     * string. The order this invoice bills. Every invoice has one; quick pay creates it. Example:
-     * "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.order_id.anyOf[2] (Value): null.
-     * previous_attributes.paid_at (Optional): string or null. When the invoice most recently
-     * became paid. Cleared when status leaves paid and set again on a later paid transition.
-     * previous_attributes.paid_at.anyOf[1] (Value): string. When the invoice most recently became
-     * paid. Cleared when status leaves paid and set again on a later paid transition. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.paid_at.anyOf[2] (Value):
-     * null. previous_attributes.payment_due (Optional): {@link
-     * InvoicePaymentDuePreviousAttributes} or null. The resolved due-date policy. Send this object
-     * back when updating the draft; payment_terms captures the term's current revision again.
-     * previous_attributes.payment_due.anyOf[1] (Value): {@link
-     * InvoicePaymentDuePreviousAttributes}. previous_attributes.payment_due.anyOf[2] (Value):
-     * null. previous_attributes.payment_terms_snapshot (Optional): {@link
-     * InvoicePaymentTermsSnapshotPreviousAttributes} or null. The payment term captured on the
-     * draft, with its due date rule and late fee policy. Later changes to the payment term don't
-     * affect this invoice. previous_attributes.payment_terms_snapshot.anyOf[1] (Value): {@link
-     * InvoicePaymentTermsSnapshotPreviousAttributes}.
-     * previous_attributes.payment_terms_snapshot.anyOf[2] (Value): null.
-     * previous_attributes.placing_checkout_session_id (Optional): string or null. The checkout
-     * session whose buyer placed this invoice's order on account. Null when you created the
-     * invoice yourself. previous_attributes.placing_checkout_session_id.anyOf[1] (Value): string.
-     * The checkout session whose buyer placed this invoice's order on account. Null when you
-     * created the invoice yourself. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
-     * previous_attributes.placing_checkout_session_id.anyOf[2] (Value): null.
-     * previous_attributes.platform_fee_rule (Optional): {@link PlatformFeeRulePreviousAttributes}
-     * or null. The active rule for payments Flint collects for this invoice. Omitted when no rule
-     * is set. previous_attributes.platform_fee_rule.anyOf[1] (Value): {@link
-     * PlatformFeeRulePreviousAttributes}. previous_attributes.platform_fee_rule.anyOf[2] (Value):
-     * null. previous_attributes.po_number (Optional): string or null. The buyer's purchase order
-     * number, printed on the invoice and PDF. It cannot change after issue. `null` when unset.
-     * previous_attributes.po_number.anyOf[1] (Value): string. The buyer's purchase order number,
-     * printed on the invoice and PDF. It cannot change after issue. `null` when unset.
-     * previous_attributes.po_number.anyOf[2] (Value): null. previous_attributes.pricing_amounts
-     * (Optional): {@link PricingAmountsPreviousAttributes} or null. The invoice pricing totals,
-     * frozen at issue. A draft previews the backing order. total_money excludes late fees, which
-     * are in settlement_amounts.late_fee_money. previous_attributes.pricing_amounts.anyOf[1]
-     * (Value): {@link PricingAmountsPreviousAttributes}.
-     * previous_attributes.pricing_amounts.anyOf[2] (Value): null.
-     * previous_attributes.recipient_email (Optional): string or null. Where Flint emails the
-     * invoice and its reminders. Email delivery requires it at issue. `null` when unset.
-     * previous_attributes.recipient_email.anyOf[1] (Value): string. Where Flint emails the invoice
-     * and its reminders. Email delivery requires it at issue. `null` when unset.
-     * previous_attributes.recipient_email.anyOf[2] (Value): null. previous_attributes.reference
-     * (Optional): string or null. Your reference for the invoice, printed on the invoice and PDF.
-     * The buyer's purchase order number goes in po_number. It cannot change after issue. `null`
-     * when unset. previous_attributes.reference.anyOf[1] (Value): string. Your reference for the
-     * invoice, printed on the invoice and PDF. The buyer's purchase order number goes in
-     * po_number. It cannot change after issue. `null` when unset.
-     * previous_attributes.reference.anyOf[2] (Value): null. previous_attributes.refund_status
-     * (Optional): string or null. How much of the collected money has been refunded. It doesn't
-     * change status. Value enum: "none", "partially_refunded", "refunded".
-     * previous_attributes.refund_status.anyOf[1] (Value): string. How much of the collected money
-     * has been refunded. It doesn't change status. Value enum: "none", "partially_refunded",
-     * "refunded". previous_attributes.refund_status.anyOf[2] (Value): null.
-     * previous_attributes.reminders_paused (Optional): boolean or null. Whether automatic
-     * reminders are paused. Set reminders_paused on PATCH /v1/invoices/{invoice_id} to change it.
-     * previous_attributes.reminders_paused.anyOf[1] (Value): boolean. Whether automatic reminders
-     * are paused. Set reminders_paused on PATCH /v1/invoices/{invoice_id} to change it.
-     * previous_attributes.reminders_paused.anyOf[2] (Value): null.
-     * previous_attributes.reminders_paused_at (Optional): string or null. When automatic reminders
-     * were paused. Absent while reminders are active.
-     * previous_attributes.reminders_paused_at.anyOf[1] (Value): string. When automatic reminders
-     * were paused. Absent while reminders are active. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.reminders_paused_at.anyOf[2] (Value): null.
-     * previous_attributes.remit_to_address (Optional): {@link AddressPreviousAttributes} or null.
-     * Where the buyer sends offline payments, shown on the invoice. Defaults to the invoice
-     * settings remit-to address. previous_attributes.remit_to_address.anyOf[1] (Value): {@link
-     * AddressPreviousAttributes}. previous_attributes.remit_to_address.anyOf[2] (Value): null.
-     * previous_attributes.schedule_entries (Optional): Array of {@link
-     * InvoiceScheduleEntryPreviousAttributes} or null. The payment schedule, in schedule order.
-     * Always [] when the invoice has no schedule and is collected in one balance.
-     * previous_attributes.schedule_entries.anyOf[1] (Value): Array of {@link
-     * InvoiceScheduleEntryPreviousAttributes}. The payment schedule, in schedule order. Always []
-     * when the invoice has no schedule and is collected in one balance.
-     * previous_attributes.schedule_entries.anyOf[1][] (Value): {@link
-     * InvoiceScheduleEntryPreviousAttributes}. previous_attributes.schedule_entries.anyOf[2]
-     * (Value): null. previous_attributes.scheduled_issue_at (Optional): string or null. When Flint
-     * will issue and deliver this draft. `null` when no issue is scheduled. Cleared when the draft
-     * is issued or voided, or when you send null. previous_attributes.scheduled_issue_at.anyOf[1]
-     * (Value): string. When Flint will issue and deliver this draft. `null` when no issue is
-     * scheduled. Cleared when the draft is issued or voided, or when you send null. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.scheduled_issue_at.anyOf[2]
-     * (Value): null. previous_attributes.service_date (Optional): string or null. The calendar
-     * date of the billed service, in YYYY-MM-DD format. The invoice and PDF print it as written,
-     * without timezone conversion. `null` when unset. previous_attributes.service_date.anyOf[1]
-     * (Value): string. The calendar date of the billed service, in YYYY-MM-DD format. The invoice
-     * and PDF print it as written, without timezone conversion. `null` when unset. Format: date.
-     * Example: "2026-08-02". previous_attributes.service_date.anyOf[2] (Value): null.
-     * previous_attributes.settlement_amounts (Optional): {@link
-     * InvoiceSettlementAmountsPreviousAttributes} or null. Payments, refunds, write-offs,
-     * allocated credit notes, late fees, and the remaining invoice balance. The remaining balance
-     * equals billed_total_money minus paid_money, credited_money, and written_off_money, floored
-     * at zero. It is 0 on paid, credited, uncollectible, and voided invoices, and equals the
-     * invoice price on a draft. Refunds and card chargebacks don't change it. Lost bank returns
-     * reopen the balance. previous_attributes.settlement_amounts.anyOf[1] (Value): {@link
-     * InvoiceSettlementAmountsPreviousAttributes}. previous_attributes.settlement_amounts.anyOf[2]
-     * (Value): null. previous_attributes.snapshot (Optional): {@link
-     * InvoiceSnapshotPreviousAttributes} or null. The billing content of the invoice: line items,
-     * discounts, charges, tip, and tax. A draft previews the backing order; issue freezes it, and
-     * later order changes don't reach an issued invoice. previous_attributes.snapshot.anyOf[1]
-     * (Value): {@link InvoiceSnapshotPreviousAttributes}. previous_attributes.snapshot.anyOf[2]
-     * (Value): null. previous_attributes.status (Optional): string or null. Current invoice
-     * status. paid and credited close the current balance and can reopen to open or partially_paid
-     * after a payment or credit allocation reversal; invoice.reopened reports that change. An
-     * uncollectible invoice accepts manual recovery payments and becomes paid when fully
-     * recovered; reversals restore the write-off. voided is final. Refunds change refund_status
-     * without reopening the balance. An ACH bank return reverses paid_money and reopens the
-     * balance. A lost card chargeback leaves paid_money, the balance, and status unchanged;
-     * collecting it again requires a new invoice. Value enum: "draft", "open", "partially_paid",
-     * "paid", "voided", "uncollectible", "credited". previous_attributes.status.anyOf[1] (Value):
-     * string. Current invoice status. paid and credited close the current balance and can reopen
-     * to open or partially_paid after a payment or credit allocation reversal; invoice.reopened
-     * reports that change. An uncollectible invoice accepts manual recovery payments and becomes
-     * paid when fully recovered; reversals restore the write-off. voided is final. Refunds change
-     * refund_status without reopening the balance. An ACH bank return reverses paid_money and
-     * reopens the balance. A lost card chargeback leaves paid_money, the balance, and status
-     * unchanged; collecting it again requires a new invoice. Value enum: "draft", "open",
-     * "partially_paid", "paid", "voided", "uncollectible", "credited".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_id
-     * (Optional): string or null. The subscription the backing order belongs to, copied when the
-     * draft is created and never changed. `null` when the order isn't part of a subscription.
-     * previous_attributes.subscription_id.anyOf[1] (Value): string. The subscription the backing
-     * order belongs to, copied when the draft is created and never changed. `null` when the order
-     * isn't part of a subscription. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
-     * previous_attributes.subscription_id.anyOf[2] (Value): null.
-     * previous_attributes.supported_actions (Optional): Array of string or null. Lifecycle actions
-     * Flint accepts for this resource now, based on stored state. Independent of the caller's
-     * permissions; each action still requires its route's scope. Always [] when no action is
-     * available. [] enum: "collect", "issue", "mark_uncollectible", "void".
-     * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
-     * Flint accepts for this resource now, based on stored state. Independent of the caller's
-     * permissions; each action still requires its route's scope. Always [] when no action is
-     * available. [] enum: "collect", "issue", "mark_uncollectible", "void".
-     * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "collect",
-     * "issue", "mark_uncollectible", "void". previous_attributes.supported_actions.anyOf[2]
-     * (Value): null. previous_attributes.timezone (Optional): string or null. IANA time zone
-     * snapshot for invoice due dates, reminders, and late fee calendar days. Taken from the
-     * merchant's timezone when the draft is written, or UTC when unset. Later merchant changes do
-     * not alter this invoice's calendar. previous_attributes.timezone.anyOf[1] (Value): string.
-     * IANA time zone snapshot for invoice due dates, reminders, and late fee calendar days. Taken
-     * from the merchant's timezone when the draft is written, or UTC when unset. Later merchant
-     * changes do not alter this invoice's calendar. previous_attributes.timezone.anyOf[2] (Value):
-     * null. previous_attributes.uncollectible_at (Optional): string or null. When the invoice was
-     * marked uncollectible. previous_attributes.uncollectible_at.anyOf[1] (Value): string. When
-     * the invoice was marked uncollectible. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.uncollectible_at.anyOf[2] (Value): null. previous_attributes.updated_at
-     * (Optional): string or null. When the invoice last changed.
-     * previous_attributes.updated_at.anyOf[1] (Value): string. When the invoice last changed.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2]
-     * (Value): null. previous_attributes.version (Optional): integer or null. Current invoice
-     * version. Send this as expected_version when updating the draft.
-     * previous_attributes.version.anyOf[1] (Value): integer. Current invoice version. Send this as
-     * expected_version when updating the draft. Format: int64. minimum: 1.
-     * previous_attributes.version.anyOf[2] (Value): null. previous_attributes.viewed_at
-     * (Optional): string or null. When the buyer first opened the invoice through its hosted
-     * invoice link. Recorded on a best-effort basis. previous_attributes.viewed_at.anyOf[1]
-     * (Value): string. When the buyer first opened the invoice through its hosted invoice link.
-     * Recorded on a best-effort basis. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.viewed_at.anyOf[2] (Value): null. previous_attributes.voided_at
-     * (Optional): string or null. When the invoice was voided.
-     * previous_attributes.voided_at.anyOf[1] (Value): string. When the invoice was voided. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.voided_at.anyOf[2] (Value):
-     * null.
-     */
-    "data"?: {
-        /** The resource snapshot, without expansions. Webhooks omit these fields: `public_url`. */
-        "object": WebhookInvoice;
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. cc_emails (Optional): Array of string or null.
-         * Additional recipients copied on the invoice email and every reminder. cc_emails.anyOf[1]
-         * (Value): Array of string. Additional recipients copied on the invoice email and every
-         * reminder. cc_emails.anyOf[1][] (Value): string. cc_emails.anyOf[2] (Value): null.
-         * closed_at (Optional): string or null. When the current closed interval began. Cleared
-         * when status returns to open or partially_paid. A direct move between closed statuses
-         * preserves this timestamp. closed_at.anyOf[1] (Value): string. When the current closed
-         * interval began. Cleared when status returns to open or partially_paid. A direct move
-         * between closed statuses preserves this timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". closed_at.anyOf[2] (Value): null. collection (Optional): {@link
-         * InvoiceCollectionPreviousAttributes} or null. How this invoice is collected, resolved
-         * when the draft is written. Send this object back when updating its collection policy.
-         * collection.anyOf[1] (Value): {@link InvoiceCollectionPreviousAttributes}.
-         * collection.anyOf[2] (Value): null. collection_block_status (Optional): string or null.
-         * Whether collection is blocked. While it is inventory_blocked, collection attempts return
-         * 409 ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum: "none",
-         * "inventory_blocked", "resolved". collection_block_status.anyOf[1] (Value): string.
-         * Whether collection is blocked. While it is inventory_blocked, collection attempts return
-         * 409 ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum: "none",
-         * "inventory_blocked", "resolved". collection_block_status.anyOf[2] (Value): null.
-         * created_at (Optional): string or null. When the invoice was created. created_at.anyOf[1]
-         * (Value): string. When the invoice was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
-         * currently_due_schedule_entry_id (Optional): string or null. The schedule entry that the
-         * next online payment applies to. Omitted when there is no schedule or no eligible entry
-         * due now. currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule entry
-         * that the next online payment applies to. Omitted when there is no schedule or no
-         * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
-         * currently_due_schedule_entry_id.anyOf[2] (Value): null. customer (Optional): {@link
-         * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer.
-         * Returned only with expand=customer. Present only when `expand` includes `customer`;
-         * `null` when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
-         * ExpandedCustomerSummaryPreviousAttributes}. customer.anyOf[2] (Value): null. customer_id
-         * (Optional): string or null. Customer billed by this invoice. Absent when the invoice has
-         * no customer. customer_id.anyOf[1] (Value): string. Customer billed by this invoice.
-         * Absent when the invoice has no customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-         * customer_id.anyOf[2] (Value): null. delivery_mode (Optional): string or null. How issue
-         * delivered the invoice. Value enum: "email", "caller_managed". delivery_mode.anyOf[1]
-         * (Value): string. How issue delivered the invoice. Value enum: "email", "caller_managed".
-         * delivery_mode.anyOf[2] (Value): null. due_date (Optional): string or null. Calendar due
-         * date in YYYY-MM-DD format, interpreted in timezone (UTC when absent). The outstanding
-         * balance becomes overdue only after this date ends. Automatic collection runs at the
-         * later of issue and the start of this date. With payment terms, issue computes this date
-         * from issued_at. Absent when there is no due date. due_date.anyOf[1] (Value): string.
-         * Calendar due date in YYYY-MM-DD format, interpreted in timezone (UTC when absent). The
-         * outstanding balance becomes overdue only after this date ends. Automatic collection runs
-         * at the later of issue and the start of this date. With payment terms, issue computes
-         * this date from issued_at. Absent when there is no due date. Format: date. Example:
-         * "2026-08-02". due_date.anyOf[2] (Value): null. external_reference_id (Optional): string
-         * or null. Caller-owned identifier for this resource in an external system. Use it as your
-         * sync key: it isn't printed on the invoice. `null` when unset.
-         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
-         * resource in an external system. Use it as your sync key: it isn't printed on the
-         * invoice. `null` when unset. minLength: 1. maxLength: 255. Example: "warehouse-1842".
-         * external_reference_id.anyOf[2] (Value): null. footer (Optional): string or null. Fine
-         * print at the bottom of the invoice and PDF. It cannot change after issue. `null` when
-         * unset. footer.anyOf[1] (Value): string. Fine print at the bottom of the invoice and PDF.
-         * It cannot change after issue. `null` when unset. footer.anyOf[2] (Value): null.
-         * idempotency_key (Optional): string or null. The Idempotency-Key of the request that
-         * created this resource. `null` when that request sent no key, Flint created the resource,
-         * the reader isn't the caller that created it (another app install, a buyer, or the
-         * merchant reading an app's or buyer's record), or the caller that created an older record
-         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
-         * including replayed responses and webhook events, can return `null`. To find a key that a
-         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
-         * merchants get `null`. `/v1/me` responses do not include this field.
-         * idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the request that
-         * created this resource. `null` when that request sent no key, Flint created the resource,
-         * the reader isn't the caller that created it (another app install, a buyer, or the
-         * merchant reading an app's or buyer's record), or the caller that created an older record
-         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
-         * including replayed responses and webhook events, can return `null`. To find a key that a
-         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
-         * merchants get `null`. `/v1/me` responses do not include this field.
-         * idempotency_key.anyOf[2] (Value): null. invoice_id (Optional): string or null. Flint
-         * invoice ID. invoice_id.anyOf[1] (Value): string. Flint invoice ID. Example:
-         * "inv_01KEZF7C00A5GEBMWHEAJFSAR4". invoice_id.anyOf[2] (Value): null. invoice_number
-         * (Optional): string or null. Sequential document number assigned when the invoice is
-         * issued. Numbering is per merchant, with test and live mode numbered independently.
-         * invoice_number.anyOf[1] (Value): string. Sequential document number assigned when the
-         * invoice is issued. Numbering is per merchant, with test and live mode numbered
-         * independently. invoice_number.anyOf[2] (Value): null. is_overdue (Optional): boolean or
-         * null. Whether the invoice is open or partially_paid and past due with a balance
-         * remaining. Without schedule_entries, the due_date has ended in timezone (UTC when
-         * absent) and outstanding_money is above zero; with them, at least one entry is overdue.
-         * Computed when the invoice is read. is_overdue.anyOf[1] (Value): boolean. Whether the
-         * invoice is open or partially_paid and past due with a balance remaining. Without
-         * schedule_entries, the due_date has ended in timezone (UTC when absent) and
-         * outstanding_money is above zero; with them, at least one entry is overdue. Computed when
-         * the invoice is read. is_overdue.anyOf[2] (Value): null. issued_at (Optional): string or
-         * null. When the invoice was issued. Absent on a draft. issued_at.anyOf[1] (Value):
-         * string. When the invoice was issued. Absent on a draft. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". issued_at.anyOf[2] (Value): null. late_fees (Optional): Array of
-         * {@link InvoiceLateFeePreviousAttributes} or null. Late fees assessed on this invoice,
-         * each with its paid, waived, written-off, and outstanding amounts.
-         * settlement_amounts.late_fee_money is their assessed total minus waivers.
-         * late_fees.anyOf[1] (Value): Array of {@link InvoiceLateFeePreviousAttributes}. Late fees
-         * assessed on this invoice, each with its paid, waived, written-off, and outstanding
-         * amounts. settlement_amounts.late_fee_money is their assessed total minus waivers.
-         * late_fees.anyOf[1][] (Value): {@link InvoiceLateFeePreviousAttributes}.
-         * late_fees.anyOf[2] (Value): null. memo (Optional): string or null. Message to the
-         * customer, printed on the invoice and PDF. It cannot change after issue. `null` when
-         * unset. memo.anyOf[1] (Value): string. Message to the customer, printed on the invoice
-         * and PDF. It cannot change after issue. `null` when unset. memo.anyOf[2] (Value): null.
-         * merchant_id (Optional): string or null. Merchant that owns this invoice.
-         * merchant_id.anyOf[1] (Value): string. Merchant that owns this invoice. Example:
-         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. metadata
-         * (Optional): {@link MetadataMap} or null. Caller-owned metadata. metadata.anyOf[1]
-         * (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null. order (Optional): {@link
-         * ExpandedOrderSummaryPreviousAttributes} or null. Summary of the backing order. Returned
-         * only with expand=order. Present only when `expand` includes `order`; `null` when
-         * expanded and there is no related order. order.anyOf[1] (Value): {@link
-         * ExpandedOrderSummaryPreviousAttributes}. order.anyOf[2] (Value): null. order_id
-         * (Optional): string or null. The order this invoice bills. Every invoice has one; quick
-         * pay creates it. order_id.anyOf[1] (Value): string. The order this invoice bills. Every
-         * invoice has one; quick pay creates it. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
-         * order_id.anyOf[2] (Value): null. paid_at (Optional): string or null. When the invoice
-         * most recently became paid. Cleared when status leaves paid and set again on a later paid
-         * transition. paid_at.anyOf[1] (Value): string. When the invoice most recently became
-         * paid. Cleared when status leaves paid and set again on a later paid transition. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". paid_at.anyOf[2] (Value): null. payment_due
-         * (Optional): {@link InvoicePaymentDuePreviousAttributes} or null. The resolved due-date
-         * policy. Send this object back when updating the draft; payment_terms captures the term's
-         * current revision again. payment_due.anyOf[1] (Value): {@link
-         * InvoicePaymentDuePreviousAttributes}. payment_due.anyOf[2] (Value): null.
-         * payment_terms_snapshot (Optional): {@link InvoicePaymentTermsSnapshotPreviousAttributes}
-         * or null. The payment term captured on the draft, with its due date rule and late fee
-         * policy. Later changes to the payment term don't affect this invoice.
-         * payment_terms_snapshot.anyOf[1] (Value): {@link
-         * InvoicePaymentTermsSnapshotPreviousAttributes}. payment_terms_snapshot.anyOf[2] (Value):
-         * null. placing_checkout_session_id (Optional): string or null. The checkout session whose
-         * buyer placed this invoice's order on account. Null when you created the invoice
-         * yourself. placing_checkout_session_id.anyOf[1] (Value): string. The checkout session
-         * whose buyer placed this invoice's order on account. Null when you created the invoice
-         * yourself. Example: "cs_01KEZF7C004JRWFW43H037MQRN". placing_checkout_session_id.anyOf[2]
-         * (Value): null. platform_fee_rule (Optional): {@link PlatformFeeRulePreviousAttributes}
-         * or null. The active rule for payments Flint collects for this invoice. Omitted when no
-         * rule is set. platform_fee_rule.anyOf[1] (Value): {@link
-         * PlatformFeeRulePreviousAttributes}. platform_fee_rule.anyOf[2] (Value): null. po_number
-         * (Optional): string or null. The buyer's purchase order number, printed on the invoice
-         * and PDF. It cannot change after issue. `null` when unset. po_number.anyOf[1] (Value):
-         * string. The buyer's purchase order number, printed on the invoice and PDF. It cannot
-         * change after issue. `null` when unset. po_number.anyOf[2] (Value): null. pricing_amounts
-         * (Optional): {@link PricingAmountsPreviousAttributes} or null. The invoice pricing
-         * totals, frozen at issue. A draft previews the backing order. total_money excludes late
-         * fees, which are in settlement_amounts.late_fee_money. pricing_amounts.anyOf[1] (Value):
-         * {@link PricingAmountsPreviousAttributes}. pricing_amounts.anyOf[2] (Value): null.
-         * recipient_email (Optional): string or null. Where Flint emails the invoice and its
-         * reminders. Email delivery requires it at issue. `null` when unset.
-         * recipient_email.anyOf[1] (Value): string. Where Flint emails the invoice and its
-         * reminders. Email delivery requires it at issue. `null` when unset.
-         * recipient_email.anyOf[2] (Value): null. reference (Optional): string or null. Your
-         * reference for the invoice, printed on the invoice and PDF. The buyer's purchase order
-         * number goes in po_number. It cannot change after issue. `null` when unset.
-         * reference.anyOf[1] (Value): string. Your reference for the invoice, printed on the
-         * invoice and PDF. The buyer's purchase order number goes in po_number. It cannot change
-         * after issue. `null` when unset. reference.anyOf[2] (Value): null. refund_status
-         * (Optional): string or null. How much of the collected money has been refunded. It
-         * doesn't change status. Value enum: "none", "partially_refunded", "refunded".
-         * refund_status.anyOf[1] (Value): string. How much of the collected money has been
-         * refunded. It doesn't change status. Value enum: "none", "partially_refunded",
-         * "refunded". refund_status.anyOf[2] (Value): null. reminders_paused (Optional): boolean
-         * or null. Whether automatic reminders are paused. Set reminders_paused on PATCH
-         * /v1/invoices/{invoice_id} to change it. reminders_paused.anyOf[1] (Value): boolean.
-         * Whether automatic reminders are paused. Set reminders_paused on PATCH
-         * /v1/invoices/{invoice_id} to change it. reminders_paused.anyOf[2] (Value): null.
-         * reminders_paused_at (Optional): string or null. When automatic reminders were paused.
-         * Absent while reminders are active. reminders_paused_at.anyOf[1] (Value): string. When
-         * automatic reminders were paused. Absent while reminders are active. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". reminders_paused_at.anyOf[2] (Value): null.
-         * remit_to_address (Optional): {@link AddressPreviousAttributes} or null. Where the buyer
-         * sends offline payments, shown on the invoice. Defaults to the invoice settings remit-to
-         * address. remit_to_address.anyOf[1] (Value): {@link AddressPreviousAttributes}.
-         * remit_to_address.anyOf[2] (Value): null. schedule_entries (Optional): Array of {@link
-         * InvoiceScheduleEntryPreviousAttributes} or null. The payment schedule, in schedule
-         * order. Always [] when the invoice has no schedule and is collected in one balance.
-         * schedule_entries.anyOf[1] (Value): Array of {@link
-         * InvoiceScheduleEntryPreviousAttributes}. The payment schedule, in schedule order. Always
-         * [] when the invoice has no schedule and is collected in one balance.
-         * schedule_entries.anyOf[1][] (Value): {@link InvoiceScheduleEntryPreviousAttributes}.
-         * schedule_entries.anyOf[2] (Value): null. scheduled_issue_at (Optional): string or null.
-         * When Flint will issue and deliver this draft. `null` when no issue is scheduled. Cleared
-         * when the draft is issued or voided, or when you send null. scheduled_issue_at.anyOf[1]
-         * (Value): string. When Flint will issue and deliver this draft. `null` when no issue is
-         * scheduled. Cleared when the draft is issued or voided, or when you send null. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". scheduled_issue_at.anyOf[2] (Value): null.
-         * service_date (Optional): string or null. The calendar date of the billed service, in
-         * YYYY-MM-DD format. The invoice and PDF print it as written, without timezone conversion.
-         * `null` when unset. service_date.anyOf[1] (Value): string. The calendar date of the
-         * billed service, in YYYY-MM-DD format. The invoice and PDF print it as written, without
-         * timezone conversion. `null` when unset. Format: date. Example: "2026-08-02".
-         * service_date.anyOf[2] (Value): null. settlement_amounts (Optional): {@link
-         * InvoiceSettlementAmountsPreviousAttributes} or null. Payments, refunds, write-offs,
-         * allocated credit notes, late fees, and the remaining invoice balance. The remaining
-         * balance equals billed_total_money minus paid_money, credited_money, and
-         * written_off_money, floored at zero. It is 0 on paid, credited, uncollectible, and voided
-         * invoices, and equals the invoice price on a draft. Refunds and card chargebacks don't
-         * change it. Lost bank returns reopen the balance. settlement_amounts.anyOf[1] (Value):
-         * {@link InvoiceSettlementAmountsPreviousAttributes}. settlement_amounts.anyOf[2] (Value):
-         * null. snapshot (Optional): {@link InvoiceSnapshotPreviousAttributes} or null. The
-         * billing content of the invoice: line items, discounts, charges, tip, and tax. A draft
-         * previews the backing order; issue freezes it, and later order changes don't reach an
-         * issued invoice. snapshot.anyOf[1] (Value): {@link InvoiceSnapshotPreviousAttributes}.
-         * snapshot.anyOf[2] (Value): null. status (Optional): string or null. Current invoice
-         * status. paid and credited close the current balance and can reopen to open or
-         * partially_paid after a payment or credit allocation reversal; invoice.reopened reports
-         * that change. An uncollectible invoice accepts manual recovery payments and becomes paid
-         * when fully recovered; reversals restore the write-off. voided is final. Refunds change
-         * refund_status without reopening the balance. An ACH bank return reverses paid_money and
-         * reopens the balance. A lost card chargeback leaves paid_money, the balance, and status
-         * unchanged; collecting it again requires a new invoice. Value enum: "draft", "open",
-         * "partially_paid", "paid", "voided", "uncollectible", "credited". status.anyOf[1]
-         * (Value): string. Current invoice status. paid and credited close the current balance and
-         * can reopen to open or partially_paid after a payment or credit allocation reversal;
-         * invoice.reopened reports that change. An uncollectible invoice accepts manual recovery
-         * payments and becomes paid when fully recovered; reversals restore the write-off. voided
-         * is final. Refunds change refund_status without reopening the balance. An ACH bank return
-         * reverses paid_money and reopens the balance. A lost card chargeback leaves paid_money,
-         * the balance, and status unchanged; collecting it again requires a new invoice. Value
-         * enum: "draft", "open", "partially_paid", "paid", "voided", "uncollectible", "credited".
-         * status.anyOf[2] (Value): null. subscription_id (Optional): string or null. The
-         * subscription the backing order belongs to, copied when the draft is created and never
-         * changed. `null` when the order isn't part of a subscription. subscription_id.anyOf[1]
-         * (Value): string. The subscription the backing order belongs to, copied when the draft is
-         * created and never changed. `null` when the order isn't part of a subscription. Example:
-         * "sub_01KEZF7C00BVRE8YDBXQB74BBM". subscription_id.anyOf[2] (Value): null.
-         * supported_actions (Optional): Array of string or null. Lifecycle actions Flint accepts
-         * for this resource now, based on stored state. Independent of the caller's permissions;
-         * each action still requires its route's scope. Always [] when no action is available. []
-         * enum: "collect", "issue", "mark_uncollectible", "void". supported_actions.anyOf[1]
-         * (Value): Array of string. Lifecycle actions Flint accepts for this resource now, based
-         * on stored state. Independent of the caller's permissions; each action still requires its
-         * route's scope. Always [] when no action is available. [] enum: "collect", "issue",
-         * "mark_uncollectible", "void". supported_actions.anyOf[1][] (Value): string. Value enum:
-         * "collect", "issue", "mark_uncollectible", "void". supported_actions.anyOf[2] (Value):
-         * null. timezone (Optional): string or null. IANA time zone snapshot for invoice due
-         * dates, reminders, and late fee calendar days. Taken from the merchant's timezone when
-         * the draft is written, or UTC when unset. Later merchant changes do not alter this
-         * invoice's calendar. timezone.anyOf[1] (Value): string. IANA time zone snapshot for
-         * invoice due dates, reminders, and late fee calendar days. Taken from the merchant's
-         * timezone when the draft is written, or UTC when unset. Later merchant changes do not
-         * alter this invoice's calendar. timezone.anyOf[2] (Value): null. uncollectible_at
-         * (Optional): string or null. When the invoice was marked uncollectible.
-         * uncollectible_at.anyOf[1] (Value): string. When the invoice was marked uncollectible.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". uncollectible_at.anyOf[2] (Value):
-         * null. updated_at (Optional): string or null. When the invoice last changed.
-         * updated_at.anyOf[1] (Value): string. When the invoice last changed. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version (Optional):
-         * integer or null. Current invoice version. Send this as expected_version when updating
-         * the draft. version.anyOf[1] (Value): integer. Current invoice version. Send this as
-         * expected_version when updating the draft. Format: int64. minimum: 1. version.anyOf[2]
-         * (Value): null. viewed_at (Optional): string or null. When the buyer first opened the
-         * invoice through its hosted invoice link. Recorded on a best-effort basis.
-         * viewed_at.anyOf[1] (Value): string. When the buyer first opened the invoice through its
-         * hosted invoice link. Recorded on a best-effort basis. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". viewed_at.anyOf[2] (Value): null. voided_at (Optional): string
-         * or null. When the invoice was voided. voided_at.anyOf[1] (Value): string. When the
-         * invoice was voided. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * voided_at.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * Additional recipients copied on the invoice email and every reminder. anyOf[1]
-             * (Value): Array of string. Additional recipients copied on the invoice email and
-             * every reminder. anyOf[1][] (Value): string. anyOf[2] (Value): null.
-             */
-            "cc_emails"?: ((Array<string>) | (null));
-            /**
-             * When the current closed interval began. Cleared when status returns to open or
-             * partially_paid. A direct move between closed statuses preserves this timestamp.
-             * anyOf[1] (Value): string. When the current closed interval began. Cleared when
-             * status returns to open or partially_paid. A direct move between closed statuses
-             * preserves this timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-             * anyOf[2] (Value): null.
-             */
-            "closed_at"?: ((string) | (null));
-            /**
-             * How this invoice is collected, resolved when the draft is written. Send this object
-             * back when updating its collection policy. anyOf[1] (Value): {@link
-             * InvoiceCollectionPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "collection"?: ((InvoiceCollectionPreviousAttributes) | (null));
-            /**
-             * Whether collection is blocked. While it is inventory_blocked, collection attempts
-             * return 409 ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum:
-             * "none", "inventory_blocked", "resolved". anyOf[1] (Value): string. Whether
-             * collection is blocked. While it is inventory_blocked, collection attempts return 409
-             * ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum: "none",
-             * "inventory_blocked", "resolved". anyOf[2] (Value): null.
-             */
-            "collection_block_status"?: (("none" | "inventory_blocked" | "resolved" | (string & {})) | (null));
-            /**
-             * When the invoice was created. anyOf[1] (Value): string. When the invoice was
-             * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * The schedule entry that the next online payment applies to. Omitted when there is no
-             * schedule or no eligible entry due now. anyOf[1] (Value): string. The schedule entry
-             * that the next online payment applies to. Omitted when there is no schedule or no
-             * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R". anyOf[2]
-             * (Value): null.
-             */
-            "currently_due_schedule_entry_id"?: ((string) | (null));
-            /**
-             * Summary of the billed customer. Returned only with expand=customer. Present only
-             * when `expand` includes `customer`; `null` when expanded and there is no related
-             * customer. anyOf[1] (Value): {@link ExpandedCustomerSummaryPreviousAttributes}.
-             * anyOf[2] (Value): null.
-             */
-            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
-            /**
-             * Customer billed by this invoice. Absent when the invoice has no customer. anyOf[1]
-             * (Value): string. Customer billed by this invoice. Absent when the invoice has no
-             * customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". anyOf[2] (Value): null.
-             */
-            "customer_id"?: ((string) | (null));
-            /**
-             * How issue delivered the invoice. Value enum: "email", "caller_managed". anyOf[1]
-             * (Value): string. How issue delivered the invoice. Value enum: "email",
-             * "caller_managed". anyOf[2] (Value): null.
-             */
-            "delivery_mode"?: (("email" | "caller_managed" | (string & {})) | (null));
-            /**
-             * Calendar due date in YYYY-MM-DD format, interpreted in timezone (UTC when absent).
-             * The outstanding balance becomes overdue only after this date ends. Automatic
-             * collection runs at the later of issue and the start of this date. With payment
-             * terms, issue computes this date from issued_at. Absent when there is no due date.
-             * anyOf[1] (Value): string. Calendar due date in YYYY-MM-DD format, interpreted in
-             * timezone (UTC when absent). The outstanding balance becomes overdue only after this
-             * date ends. Automatic collection runs at the later of issue and the start of this
-             * date. With payment terms, issue computes this date from issued_at. Absent when there
-             * is no due date. Format: date. Example: "2026-08-02". anyOf[2] (Value): null.
-             */
-            "due_date"?: ((string) | (null));
-            /**
-             * Caller-owned identifier for this resource in an external system. Use it as your sync
-             * key: it isn't printed on the invoice. `null` when unset. anyOf[1] (Value): string.
-             * Caller-owned identifier for this resource in an external system. Use it as your sync
-             * key: it isn't printed on the invoice. `null` when unset. minLength: 1. maxLength:
-             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
-             */
-            "external_reference_id"?: ((string) | (null));
-            /**
-             * Fine print at the bottom of the invoice and PDF. It cannot change after issue.
-             * `null` when unset. anyOf[1] (Value): string. Fine print at the bottom of the invoice
-             * and PDF. It cannot change after issue. `null` when unset. anyOf[2] (Value): null.
-             */
-            "footer"?: ((string) | (null));
-            /**
-             * The Idempotency-Key of the request that created this resource. `null` when that
-             * request sent no key, Flint created the resource, the reader isn't the caller that
-             * created it (another app install, a buyer, or the merchant reading an app's or
-             * buyer's record), or the caller that created an older record is unknown. Filter its
-             * list with `idempotency_key` to find it. Recorded payloads, including replayed
-             * responses and webhook events, can return `null`. To find a key that a replay returns
-             * as `null`, read the resource. Buyer sessions on routes shared with merchants get
-             * `null`. `/v1/me` responses do not include this field. anyOf[1] (Value): string. The
-             * Idempotency-Key of the request that created this resource. `null` when that request
-             * sent no key, Flint created the resource, the reader isn't the caller that created it
-             * (another app install, a buyer, or the merchant reading an app's or buyer's record),
-             * or the caller that created an older record is unknown. Filter its list with
-             * `idempotency_key` to find it. Recorded payloads, including replayed responses and
-             * webhook events, can return `null`. To find a key that a replay returns as `null`,
-             * read the resource. Buyer sessions on routes shared with merchants get `null`.
-             * `/v1/me` responses do not include this field. anyOf[2] (Value): null.
-             */
-            "idempotency_key"?: ((string) | (null));
-            /**
-             * Flint invoice ID. anyOf[1] (Value): string. Flint invoice ID. Example:
-             * "inv_01KEZF7C00A5GEBMWHEAJFSAR4". anyOf[2] (Value): null.
-             */
-            "invoice_id"?: ((string) | (null));
-            /**
-             * Sequential document number assigned when the invoice is issued. Numbering is per
-             * merchant, with test and live mode numbered independently. anyOf[1] (Value): string.
-             * Sequential document number assigned when the invoice is issued. Numbering is per
-             * merchant, with test and live mode numbered independently. anyOf[2] (Value): null.
-             */
-            "invoice_number"?: ((string) | (null));
-            /**
-             * Whether the invoice is open or partially_paid and past due with a balance remaining.
-             * Without schedule_entries, the due_date has ended in timezone (UTC when absent) and
-             * outstanding_money is above zero; with them, at least one entry is overdue. Computed
-             * when the invoice is read. anyOf[1] (Value): boolean. Whether the invoice is open or
-             * partially_paid and past due with a balance remaining. Without schedule_entries, the
-             * due_date has ended in timezone (UTC when absent) and outstanding_money is above
-             * zero; with them, at least one entry is overdue. Computed when the invoice is read.
-             * anyOf[2] (Value): null.
-             */
-            "is_overdue"?: ((boolean) | (null));
-            /**
-             * When the invoice was issued. Absent on a draft. anyOf[1] (Value): string. When the
-             * invoice was issued. Absent on a draft. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "issued_at"?: ((string) | (null));
-            /**
-             * Late fees assessed on this invoice, each with its paid, waived, written-off, and
-             * outstanding amounts. settlement_amounts.late_fee_money is their assessed total minus
-             * waivers. anyOf[1] (Value): Array of {@link InvoiceLateFeePreviousAttributes}. Late
-             * fees assessed on this invoice, each with its paid, waived, written-off, and
-             * outstanding amounts. settlement_amounts.late_fee_money is their assessed total minus
-             * waivers. anyOf[1][] (Value): {@link InvoiceLateFeePreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "late_fees"?: ((Array<InvoiceLateFeePreviousAttributes>) | (null));
-            /**
-             * Message to the customer, printed on the invoice and PDF. It cannot change after
-             * issue. `null` when unset. anyOf[1] (Value): string. Message to the customer, printed
-             * on the invoice and PDF. It cannot change after issue. `null` when unset. anyOf[2]
-             * (Value): null.
-             */
-            "memo"?: ((string) | (null));
-            /**
-             * Merchant that owns this invoice. anyOf[1] (Value): string. Merchant that owns this
-             * invoice. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
-             */
-            "merchant_id"?: ((string) | (null));
-            /**
-             * Caller-owned metadata. anyOf[1] (Value): {@link MetadataMap}. anyOf[2] (Value):
-             * null.
-             */
-            "metadata"?: ((MetadataMap) | (null));
-            /**
-             * Summary of the backing order. Returned only with expand=order. Present only when
-             * `expand` includes `order`; `null` when expanded and there is no related order.
-             * anyOf[1] (Value): {@link ExpandedOrderSummaryPreviousAttributes}. anyOf[2] (Value):
-             * null.
-             */
-            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
-            /**
-             * The order this invoice bills. Every invoice has one; quick pay creates it. anyOf[1]
-             * (Value): string. The order this invoice bills. Every invoice has one; quick pay
-             * creates it. Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
-             */
-            "order_id"?: ((string) | (null));
-            /**
-             * When the invoice most recently became paid. Cleared when status leaves paid and set
-             * again on a later paid transition. anyOf[1] (Value): string. When the invoice most
-             * recently became paid. Cleared when status leaves paid and set again on a later paid
-             * transition. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value):
-             * null.
-             */
-            "paid_at"?: ((string) | (null));
-            /**
-             * The resolved due-date policy. Send this object back when updating the draft;
-             * payment_terms captures the term's current revision again. anyOf[1] (Value): {@link
-             * InvoicePaymentDuePreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "payment_due"?: ((InvoicePaymentDuePreviousAttributes) | (null));
-            /**
-             * The payment term captured on the draft, with its due date rule and late fee policy.
-             * Later changes to the payment term don't affect this invoice. anyOf[1] (Value):
-             * {@link InvoicePaymentTermsSnapshotPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "payment_terms_snapshot"?: ((InvoicePaymentTermsSnapshotPreviousAttributes) | (null));
-            /**
-             * The checkout session whose buyer placed this invoice's order on account. Null when
-             * you created the invoice yourself. anyOf[1] (Value): string. The checkout session
-             * whose buyer placed this invoice's order on account. Null when you created the
-             * invoice yourself. Example: "cs_01KEZF7C004JRWFW43H037MQRN". anyOf[2] (Value): null.
-             */
-            "placing_checkout_session_id"?: ((string) | (null));
-            /**
-             * The active rule for payments Flint collects for this invoice. Omitted when no rule
-             * is set. anyOf[1] (Value): {@link PlatformFeeRulePreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "platform_fee_rule"?: ((PlatformFeeRulePreviousAttributes) | (null));
-            /**
-             * The buyer's purchase order number, printed on the invoice and PDF. It cannot change
-             * after issue. `null` when unset. anyOf[1] (Value): string. The buyer's purchase order
-             * number, printed on the invoice and PDF. It cannot change after issue. `null` when
-             * unset. anyOf[2] (Value): null.
-             */
-            "po_number"?: ((string) | (null));
-            /**
-             * The invoice pricing totals, frozen at issue. A draft previews the backing order.
-             * total_money excludes late fees, which are in settlement_amounts.late_fee_money.
-             * anyOf[1] (Value): {@link PricingAmountsPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "pricing_amounts"?: ((PricingAmountsPreviousAttributes) | (null));
-            /**
-             * Where Flint emails the invoice and its reminders. Email delivery requires it at
-             * issue. `null` when unset. anyOf[1] (Value): string. Where Flint emails the invoice
-             * and its reminders. Email delivery requires it at issue. `null` when unset. anyOf[2]
-             * (Value): null.
-             */
-            "recipient_email"?: ((string) | (null));
-            /**
-             * Your reference for the invoice, printed on the invoice and PDF. The buyer's purchase
-             * order number goes in po_number. It cannot change after issue. `null` when unset.
-             * anyOf[1] (Value): string. Your reference for the invoice, printed on the invoice and
-             * PDF. The buyer's purchase order number goes in po_number. It cannot change after
-             * issue. `null` when unset. anyOf[2] (Value): null.
-             */
-            "reference"?: ((string) | (null));
-            /**
-             * How much of the collected money has been refunded. It doesn't change status. Value
-             * enum: "none", "partially_refunded", "refunded". anyOf[1] (Value): string. How much
-             * of the collected money has been refunded. It doesn't change status. Value enum:
-             * "none", "partially_refunded", "refunded". anyOf[2] (Value): null.
-             */
-            "refund_status"?: (("none" | "partially_refunded" | "refunded" | (string & {})) | (null));
-            /**
-             * Whether automatic reminders are paused. Set reminders_paused on PATCH
-             * /v1/invoices/{invoice_id} to change it. anyOf[1] (Value): boolean. Whether automatic
-             * reminders are paused. Set reminders_paused on PATCH /v1/invoices/{invoice_id} to
-             * change it. anyOf[2] (Value): null.
-             */
-            "reminders_paused"?: ((boolean) | (null));
-            /**
-             * When automatic reminders were paused. Absent while reminders are active. anyOf[1]
-             * (Value): string. When automatic reminders were paused. Absent while reminders are
-             * active. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "reminders_paused_at"?: ((string) | (null));
-            /**
-             * Where the buyer sends offline payments, shown on the invoice. Defaults to the
-             * invoice settings remit-to address. anyOf[1] (Value): {@link
-             * AddressPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "remit_to_address"?: ((AddressPreviousAttributes) | (null));
-            /**
-             * The payment schedule, in schedule order. Always [] when the invoice has no schedule
-             * and is collected in one balance. anyOf[1] (Value): Array of {@link
-             * InvoiceScheduleEntryPreviousAttributes}. The payment schedule, in schedule order.
-             * Always [] when the invoice has no schedule and is collected in one balance.
-             * anyOf[1][] (Value): {@link InvoiceScheduleEntryPreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "schedule_entries"?: ((Array<InvoiceScheduleEntryPreviousAttributes>) | (null));
-            /**
-             * When Flint will issue and deliver this draft. `null` when no issue is scheduled.
-             * Cleared when the draft is issued or voided, or when you send null. anyOf[1] (Value):
-             * string. When Flint will issue and deliver this draft. `null` when no issue is
-             * scheduled. Cleared when the draft is issued or voided, or when you send null.
-             * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "scheduled_issue_at"?: ((string) | (null));
-            /**
-             * The calendar date of the billed service, in YYYY-MM-DD format. The invoice and PDF
-             * print it as written, without timezone conversion. `null` when unset. anyOf[1]
-             * (Value): string. The calendar date of the billed service, in YYYY-MM-DD format. The
-             * invoice and PDF print it as written, without timezone conversion. `null` when unset.
-             * Format: date. Example: "2026-08-02". anyOf[2] (Value): null.
-             */
-            "service_date"?: ((string) | (null));
-            /**
-             * Payments, refunds, write-offs, allocated credit notes, late fees, and the remaining
-             * invoice balance. The remaining balance equals billed_total_money minus paid_money,
-             * credited_money, and written_off_money, floored at zero. It is 0 on paid, credited,
-             * uncollectible, and voided invoices, and equals the invoice price on a draft. Refunds
-             * and card chargebacks don't change it. Lost bank returns reopen the balance. anyOf[1]
-             * (Value): {@link InvoiceSettlementAmountsPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "settlement_amounts"?: ((InvoiceSettlementAmountsPreviousAttributes) | (null));
-            /**
-             * The billing content of the invoice: line items, discounts, charges, tip, and tax. A
-             * draft previews the backing order; issue freezes it, and later order changes don't
-             * reach an issued invoice. anyOf[1] (Value): {@link
-             * InvoiceSnapshotPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "snapshot"?: ((InvoiceSnapshotPreviousAttributes) | (null));
-            /**
-             * Current invoice status. paid and credited close the current balance and can reopen
-             * to open or partially_paid after a payment or credit allocation reversal;
-             * invoice.reopened reports that change. An uncollectible invoice accepts manual
-             * recovery payments and becomes paid when fully recovered; reversals restore the
-             * write-off. voided is final. Refunds change refund_status without reopening the
-             * balance. An ACH bank return reverses paid_money and reopens the balance. A lost card
-             * chargeback leaves paid_money, the balance, and status unchanged; collecting it again
-             * requires a new invoice. Value enum: "draft", "open", "partially_paid", "paid",
-             * "voided", "uncollectible", "credited". anyOf[1] (Value): string. Current invoice
-             * status. paid and credited close the current balance and can reopen to open or
-             * partially_paid after a payment or credit allocation reversal; invoice.reopened
-             * reports that change. An uncollectible invoice accepts manual recovery payments and
-             * becomes paid when fully recovered; reversals restore the write-off. voided is final.
-             * Refunds change refund_status without reopening the balance. An ACH bank return
-             * reverses paid_money and reopens the balance. A lost card chargeback leaves
-             * paid_money, the balance, and status unchanged; collecting it again requires a new
-             * invoice. Value enum: "draft", "open", "partially_paid", "paid", "voided",
-             * "uncollectible", "credited". anyOf[2] (Value): null.
-             */
-            "status"?: (("draft"
-                | "open"
-                | "partially_paid"
-                | "paid"
-                | "voided"
-                | "uncollectible"
-                | "credited"
-                | (string & {}))
-                | (null));
-            /**
-             * The subscription the backing order belongs to, copied when the draft is created and
-             * never changed. `null` when the order isn't part of a subscription. anyOf[1] (Value):
-             * string. The subscription the backing order belongs to, copied when the draft is
-             * created and never changed. `null` when the order isn't part of a subscription.
-             * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". anyOf[2] (Value): null.
-             */
-            "subscription_id"?: ((string) | (null));
-            /**
-             * Lifecycle actions Flint accepts for this resource now, based on stored state.
-             * Independent of the caller's permissions; each action still requires its route's
-             * scope. Always [] when no action is available. [] enum: "collect", "issue",
-             * "mark_uncollectible", "void". anyOf[1] (Value): Array of string. Lifecycle actions
-             * Flint accepts for this resource now, based on stored state. Independent of the
-             * caller's permissions; each action still requires its route's scope. Always [] when
-             * no action is available. [] enum: "collect", "issue", "mark_uncollectible", "void".
-             * anyOf[1][] (Value): string. Value enum: "collect", "issue", "mark_uncollectible",
-             * "void". anyOf[2] (Value): null.
-             */
-            "supported_actions"?: ((Array<"collect" | "issue" | "mark_uncollectible" | "void" | (string & {})>) | (null));
-            /**
-             * IANA time zone snapshot for invoice due dates, reminders, and late fee calendar
-             * days. Taken from the merchant's timezone when the draft is written, or UTC when
-             * unset. Later merchant changes do not alter this invoice's calendar. anyOf[1]
-             * (Value): string. IANA time zone snapshot for invoice due dates, reminders, and late
-             * fee calendar days. Taken from the merchant's timezone when the draft is written, or
-             * UTC when unset. Later merchant changes do not alter this invoice's calendar.
-             * anyOf[2] (Value): null.
-             */
-            "timezone"?: ((string) | (null));
-            /**
-             * When the invoice was marked uncollectible. anyOf[1] (Value): string. When the
-             * invoice was marked uncollectible. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "uncollectible_at"?: ((string) | (null));
-            /**
-             * When the invoice last changed. anyOf[1] (Value): string. When the invoice last
-             * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Current invoice version. Send this as expected_version when updating the draft.
-             * anyOf[1] (Value): integer. Current invoice version. Send this as expected_version
-             * when updating the draft. Format: int64. minimum: 1. anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-            /**
-             * When the buyer first opened the invoice through its hosted invoice link. Recorded on
-             * a best-effort basis. anyOf[1] (Value): string. When the buyer first opened the
-             * invoice through its hosted invoice link. Recorded on a best-effort basis. Format:
-             * date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "viewed_at"?: ((string) | (null));
-            /**
-             * When the invoice was voided. anyOf[1] (Value): string. When the invoice was voided.
-             * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "voided_at"?: ((string) | (null));
-        });
-    };
-    /** Value enum: "installed_merchants". */
-    "event_source"?: "installed_merchants" | (string & {});
-    /** Value enum: "invoice.late_fee_assessed". */
-    "event_type"?: "invoice.late_fee_assessed";
-    /**
-     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
-     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
-     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
-     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
-     * "test", "live". partner_app_install_id (Required): string. The install connecting the
-     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
-     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
-     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-     */
-    "source"?: ({
-        /**
-         * The grant authorizing delivery from this merchant environment. Example:
-         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
-         */
-        "environment_grant_id": string;
-        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-        "merchant_id": string;
-        /**
-         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
-         * "test", "live".
-         */
-        "mode": "test" | "live" | (string & {});
-        /**
-         * The install connecting the merchant to the partner app. Example:
-         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
-         */
-        "partner_app_install_id": string;
-        /**
-         * The sandbox the event came from, present only in test mode. Example:
-         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-         */
-        "sandbox_id"?: string;
-    });
-});
-/**
- * The `invoice.late_fee_assessed` webhook payload for the `merchant` event source. Fields shared
- * by merchant webhook payloads.
- */
-export type InvoiceLateFeeAssessedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): {@link WebhookInvoice}. The resource snapshot, without expansions.
-     * Webhooks omit these fields: `public_url`. previous_attributes (Optional): object. Previous
-     * values of changed top-level fields in data.object, at this delivery's API version. Nested
-     * changes include the whole previous top-level value. A value is null when the field was
-     * absent before the change. Omitted when Flint did not record the previous state, including
-     * synthetic test events. previous_attributes.cc_emails (Optional): Array of string or null.
-     * Additional recipients copied on the invoice email and every reminder.
-     * previous_attributes.cc_emails.anyOf[1] (Value): Array of string. Additional recipients
-     * copied on the invoice email and every reminder. previous_attributes.cc_emails.anyOf[1][]
-     * (Value): string. previous_attributes.cc_emails.anyOf[2] (Value): null.
-     * previous_attributes.closed_at (Optional): string or null. When the current closed interval
-     * began. Cleared when status returns to open or partially_paid. A direct move between closed
-     * statuses preserves this timestamp. previous_attributes.closed_at.anyOf[1] (Value): string.
-     * When the current closed interval began. Cleared when status returns to open or
-     * partially_paid. A direct move between closed statuses preserves this timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.closed_at.anyOf[2] (Value):
-     * null. previous_attributes.collection (Optional): {@link InvoiceCollectionPreviousAttributes}
-     * or null. How this invoice is collected, resolved when the draft is written. Send this object
-     * back when updating its collection policy. previous_attributes.collection.anyOf[1] (Value):
-     * {@link InvoiceCollectionPreviousAttributes}. previous_attributes.collection.anyOf[2]
-     * (Value): null. previous_attributes.collection_block_status (Optional): string or null.
-     * Whether collection is blocked. While it is inventory_blocked, collection attempts return 409
-     * ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum: "none",
-     * "inventory_blocked", "resolved". previous_attributes.collection_block_status.anyOf[1]
-     * (Value): string. Whether collection is blocked. While it is inventory_blocked, collection
-     * attempts return 409 ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum:
-     * "none", "inventory_blocked", "resolved".
-     * previous_attributes.collection_block_status.anyOf[2] (Value): null.
-     * previous_attributes.created_at (Optional): string or null. When the invoice was created.
-     * previous_attributes.created_at.anyOf[1] (Value): string. When the invoice was created.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
-     * (Value): null. previous_attributes.currently_due_schedule_entry_id (Optional): string or
-     * null. The schedule entry that the next online payment applies to. Omitted when there is no
-     * schedule or no eligible entry due now.
-     * previous_attributes.currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule
-     * entry that the next online payment applies to. Omitted when there is no schedule or no
-     * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
-     * previous_attributes.currently_due_schedule_entry_id.anyOf[2] (Value): null.
-     * previous_attributes.customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes}
-     * or null. Summary of the billed customer. Returned only with expand=customer. Present only
-     * when `expand` includes `customer`; `null` when expanded and there is no related customer.
-     * previous_attributes.customer.anyOf[1] (Value): {@link
-     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
-     * null. previous_attributes.customer_id (Optional): string or null. Customer billed by this
-     * invoice. Absent when the invoice has no customer. previous_attributes.customer_id.anyOf[1]
-     * (Value): string. Customer billed by this invoice. Absent when the invoice has no customer.
-     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value):
-     * null. previous_attributes.delivery_mode (Optional): string or null. How issue delivered the
-     * invoice. Value enum: "email", "caller_managed". previous_attributes.delivery_mode.anyOf[1]
-     * (Value): string. How issue delivered the invoice. Value enum: "email", "caller_managed".
-     * previous_attributes.delivery_mode.anyOf[2] (Value): null. previous_attributes.due_date
-     * (Optional): string or null. Calendar due date in YYYY-MM-DD format, interpreted in timezone
-     * (UTC when absent). The outstanding balance becomes overdue only after this date ends.
-     * Automatic collection runs at the later of issue and the start of this date. With payment
-     * terms, issue computes this date from issued_at. Absent when there is no due date.
-     * previous_attributes.due_date.anyOf[1] (Value): string. Calendar due date in YYYY-MM-DD
-     * format, interpreted in timezone (UTC when absent). The outstanding balance becomes overdue
-     * only after this date ends. Automatic collection runs at the later of issue and the start of
-     * this date. With payment terms, issue computes this date from issued_at. Absent when there is
-     * no due date. Format: date. Example: "2026-08-02". previous_attributes.due_date.anyOf[2]
-     * (Value): null. previous_attributes.external_reference_id (Optional): string or null.
-     * Caller-owned identifier for this resource in an external system. Use it as your sync key: it
-     * isn't printed on the invoice. `null` when unset.
-     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
-     * for this resource in an external system. Use it as your sync key: it isn't printed on the
-     * invoice. `null` when unset. minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     * previous_attributes.external_reference_id.anyOf[2] (Value): null. previous_attributes.footer
-     * (Optional): string or null. Fine print at the bottom of the invoice and PDF. It cannot
-     * change after issue. `null` when unset. previous_attributes.footer.anyOf[1] (Value): string.
-     * Fine print at the bottom of the invoice and PDF. It cannot change after issue. `null` when
-     * unset. previous_attributes.footer.anyOf[2] (Value): null.
-     * previous_attributes.idempotency_key (Optional): string or null. The Idempotency-Key of the
-     * request that created this resource. `null` when that request sent no key, Flint created the
-     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
-     * merchant reading an app's or buyer's record), or the caller that created an older record is
-     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
-     * replayed responses and webhook events, can return `null`. To find a key that a replay
-     * returns as `null`, read the resource. Buyer sessions on routes shared with merchants get
-     * `null`. `/v1/me` responses do not include this field.
-     * previous_attributes.idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the
-     * request that created this resource. `null` when that request sent no key, Flint created the
-     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
-     * merchant reading an app's or buyer's record), or the caller that created an older record is
-     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
-     * replayed responses and webhook events, can return `null`. To find a key that a replay
-     * returns as `null`, read the resource. Buyer sessions on routes shared with merchants get
-     * `null`. `/v1/me` responses do not include this field.
-     * previous_attributes.idempotency_key.anyOf[2] (Value): null. previous_attributes.invoice_id
-     * (Optional): string or null. Flint invoice ID. previous_attributes.invoice_id.anyOf[1]
-     * (Value): string. Flint invoice ID. Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
-     * previous_attributes.invoice_id.anyOf[2] (Value): null. previous_attributes.invoice_number
-     * (Optional): string or null. Sequential document number assigned when the invoice is issued.
-     * Numbering is per merchant, with test and live mode numbered independently.
-     * previous_attributes.invoice_number.anyOf[1] (Value): string. Sequential document number
-     * assigned when the invoice is issued. Numbering is per merchant, with test and live mode
-     * numbered independently. previous_attributes.invoice_number.anyOf[2] (Value): null.
-     * previous_attributes.is_overdue (Optional): boolean or null. Whether the invoice is open or
-     * partially_paid and past due with a balance remaining. Without schedule_entries, the due_date
-     * has ended in timezone (UTC when absent) and outstanding_money is above zero; with them, at
-     * least one entry is overdue. Computed when the invoice is read.
-     * previous_attributes.is_overdue.anyOf[1] (Value): boolean. Whether the invoice is open or
-     * partially_paid and past due with a balance remaining. Without schedule_entries, the due_date
-     * has ended in timezone (UTC when absent) and outstanding_money is above zero; with them, at
-     * least one entry is overdue. Computed when the invoice is read.
-     * previous_attributes.is_overdue.anyOf[2] (Value): null. previous_attributes.issued_at
-     * (Optional): string or null. When the invoice was issued. Absent on a draft.
-     * previous_attributes.issued_at.anyOf[1] (Value): string. When the invoice was issued. Absent
-     * on a draft. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.issued_at.anyOf[2] (Value): null. previous_attributes.late_fees
-     * (Optional): Array of {@link InvoiceLateFeePreviousAttributes} or null. Late fees assessed on
-     * this invoice, each with its paid, waived, written-off, and outstanding amounts.
-     * settlement_amounts.late_fee_money is their assessed total minus waivers.
-     * previous_attributes.late_fees.anyOf[1] (Value): Array of {@link
-     * InvoiceLateFeePreviousAttributes}. Late fees assessed on this invoice, each with its paid,
-     * waived, written-off, and outstanding amounts. settlement_amounts.late_fee_money is their
-     * assessed total minus waivers. previous_attributes.late_fees.anyOf[1][] (Value): {@link
-     * InvoiceLateFeePreviousAttributes}. previous_attributes.late_fees.anyOf[2] (Value): null.
-     * previous_attributes.memo (Optional): string or null. Message to the customer, printed on the
-     * invoice and PDF. It cannot change after issue. `null` when unset.
-     * previous_attributes.memo.anyOf[1] (Value): string. Message to the customer, printed on the
-     * invoice and PDF. It cannot change after issue. `null` when unset.
-     * previous_attributes.memo.anyOf[2] (Value): null. previous_attributes.merchant_id (Optional):
-     * string or null. Merchant that owns this invoice. previous_attributes.merchant_id.anyOf[1]
-     * (Value): string. Merchant that owns this invoice. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
-     * (Optional): {@link MetadataMap} or null. Caller-owned metadata.
-     * previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
-     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.order (Optional):
-     * {@link ExpandedOrderSummaryPreviousAttributes} or null. Summary of the backing order.
-     * Returned only with expand=order. Present only when `expand` includes `order`; `null` when
-     * expanded and there is no related order. previous_attributes.order.anyOf[1] (Value): {@link
-     * ExpandedOrderSummaryPreviousAttributes}. previous_attributes.order.anyOf[2] (Value): null.
-     * previous_attributes.order_id (Optional): string or null. The order this invoice bills. Every
-     * invoice has one; quick pay creates it. previous_attributes.order_id.anyOf[1] (Value):
-     * string. The order this invoice bills. Every invoice has one; quick pay creates it. Example:
-     * "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.order_id.anyOf[2] (Value): null.
-     * previous_attributes.paid_at (Optional): string or null. When the invoice most recently
-     * became paid. Cleared when status leaves paid and set again on a later paid transition.
-     * previous_attributes.paid_at.anyOf[1] (Value): string. When the invoice most recently became
-     * paid. Cleared when status leaves paid and set again on a later paid transition. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.paid_at.anyOf[2] (Value):
-     * null. previous_attributes.payment_due (Optional): {@link
-     * InvoicePaymentDuePreviousAttributes} or null. The resolved due-date policy. Send this object
-     * back when updating the draft; payment_terms captures the term's current revision again.
-     * previous_attributes.payment_due.anyOf[1] (Value): {@link
-     * InvoicePaymentDuePreviousAttributes}. previous_attributes.payment_due.anyOf[2] (Value):
-     * null. previous_attributes.payment_terms_snapshot (Optional): {@link
-     * InvoicePaymentTermsSnapshotPreviousAttributes} or null. The payment term captured on the
-     * draft, with its due date rule and late fee policy. Later changes to the payment term don't
-     * affect this invoice. previous_attributes.payment_terms_snapshot.anyOf[1] (Value): {@link
-     * InvoicePaymentTermsSnapshotPreviousAttributes}.
-     * previous_attributes.payment_terms_snapshot.anyOf[2] (Value): null.
-     * previous_attributes.placing_checkout_session_id (Optional): string or null. The checkout
-     * session whose buyer placed this invoice's order on account. Null when you created the
-     * invoice yourself. previous_attributes.placing_checkout_session_id.anyOf[1] (Value): string.
-     * The checkout session whose buyer placed this invoice's order on account. Null when you
-     * created the invoice yourself. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
-     * previous_attributes.placing_checkout_session_id.anyOf[2] (Value): null.
-     * previous_attributes.platform_fee_rule (Optional): {@link PlatformFeeRulePreviousAttributes}
-     * or null. The active rule for payments Flint collects for this invoice. Omitted when no rule
-     * is set. previous_attributes.platform_fee_rule.anyOf[1] (Value): {@link
-     * PlatformFeeRulePreviousAttributes}. previous_attributes.platform_fee_rule.anyOf[2] (Value):
-     * null. previous_attributes.po_number (Optional): string or null. The buyer's purchase order
-     * number, printed on the invoice and PDF. It cannot change after issue. `null` when unset.
-     * previous_attributes.po_number.anyOf[1] (Value): string. The buyer's purchase order number,
-     * printed on the invoice and PDF. It cannot change after issue. `null` when unset.
-     * previous_attributes.po_number.anyOf[2] (Value): null. previous_attributes.pricing_amounts
-     * (Optional): {@link PricingAmountsPreviousAttributes} or null. The invoice pricing totals,
-     * frozen at issue. A draft previews the backing order. total_money excludes late fees, which
-     * are in settlement_amounts.late_fee_money. previous_attributes.pricing_amounts.anyOf[1]
-     * (Value): {@link PricingAmountsPreviousAttributes}.
-     * previous_attributes.pricing_amounts.anyOf[2] (Value): null.
-     * previous_attributes.recipient_email (Optional): string or null. Where Flint emails the
-     * invoice and its reminders. Email delivery requires it at issue. `null` when unset.
-     * previous_attributes.recipient_email.anyOf[1] (Value): string. Where Flint emails the invoice
-     * and its reminders. Email delivery requires it at issue. `null` when unset.
-     * previous_attributes.recipient_email.anyOf[2] (Value): null. previous_attributes.reference
-     * (Optional): string or null. Your reference for the invoice, printed on the invoice and PDF.
-     * The buyer's purchase order number goes in po_number. It cannot change after issue. `null`
-     * when unset. previous_attributes.reference.anyOf[1] (Value): string. Your reference for the
-     * invoice, printed on the invoice and PDF. The buyer's purchase order number goes in
-     * po_number. It cannot change after issue. `null` when unset.
-     * previous_attributes.reference.anyOf[2] (Value): null. previous_attributes.refund_status
-     * (Optional): string or null. How much of the collected money has been refunded. It doesn't
-     * change status. Value enum: "none", "partially_refunded", "refunded".
-     * previous_attributes.refund_status.anyOf[1] (Value): string. How much of the collected money
-     * has been refunded. It doesn't change status. Value enum: "none", "partially_refunded",
-     * "refunded". previous_attributes.refund_status.anyOf[2] (Value): null.
-     * previous_attributes.reminders_paused (Optional): boolean or null. Whether automatic
-     * reminders are paused. Set reminders_paused on PATCH /v1/invoices/{invoice_id} to change it.
-     * previous_attributes.reminders_paused.anyOf[1] (Value): boolean. Whether automatic reminders
-     * are paused. Set reminders_paused on PATCH /v1/invoices/{invoice_id} to change it.
-     * previous_attributes.reminders_paused.anyOf[2] (Value): null.
-     * previous_attributes.reminders_paused_at (Optional): string or null. When automatic reminders
-     * were paused. Absent while reminders are active.
-     * previous_attributes.reminders_paused_at.anyOf[1] (Value): string. When automatic reminders
-     * were paused. Absent while reminders are active. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.reminders_paused_at.anyOf[2] (Value): null.
-     * previous_attributes.remit_to_address (Optional): {@link AddressPreviousAttributes} or null.
-     * Where the buyer sends offline payments, shown on the invoice. Defaults to the invoice
-     * settings remit-to address. previous_attributes.remit_to_address.anyOf[1] (Value): {@link
-     * AddressPreviousAttributes}. previous_attributes.remit_to_address.anyOf[2] (Value): null.
-     * previous_attributes.schedule_entries (Optional): Array of {@link
-     * InvoiceScheduleEntryPreviousAttributes} or null. The payment schedule, in schedule order.
-     * Always [] when the invoice has no schedule and is collected in one balance.
-     * previous_attributes.schedule_entries.anyOf[1] (Value): Array of {@link
-     * InvoiceScheduleEntryPreviousAttributes}. The payment schedule, in schedule order. Always []
-     * when the invoice has no schedule and is collected in one balance.
-     * previous_attributes.schedule_entries.anyOf[1][] (Value): {@link
-     * InvoiceScheduleEntryPreviousAttributes}. previous_attributes.schedule_entries.anyOf[2]
-     * (Value): null. previous_attributes.scheduled_issue_at (Optional): string or null. When Flint
-     * will issue and deliver this draft. `null` when no issue is scheduled. Cleared when the draft
-     * is issued or voided, or when you send null. previous_attributes.scheduled_issue_at.anyOf[1]
-     * (Value): string. When Flint will issue and deliver this draft. `null` when no issue is
-     * scheduled. Cleared when the draft is issued or voided, or when you send null. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.scheduled_issue_at.anyOf[2]
-     * (Value): null. previous_attributes.service_date (Optional): string or null. The calendar
-     * date of the billed service, in YYYY-MM-DD format. The invoice and PDF print it as written,
-     * without timezone conversion. `null` when unset. previous_attributes.service_date.anyOf[1]
-     * (Value): string. The calendar date of the billed service, in YYYY-MM-DD format. The invoice
-     * and PDF print it as written, without timezone conversion. `null` when unset. Format: date.
-     * Example: "2026-08-02". previous_attributes.service_date.anyOf[2] (Value): null.
-     * previous_attributes.settlement_amounts (Optional): {@link
-     * InvoiceSettlementAmountsPreviousAttributes} or null. Payments, refunds, write-offs,
-     * allocated credit notes, late fees, and the remaining invoice balance. The remaining balance
-     * equals billed_total_money minus paid_money, credited_money, and written_off_money, floored
-     * at zero. It is 0 on paid, credited, uncollectible, and voided invoices, and equals the
-     * invoice price on a draft. Refunds and card chargebacks don't change it. Lost bank returns
-     * reopen the balance. previous_attributes.settlement_amounts.anyOf[1] (Value): {@link
-     * InvoiceSettlementAmountsPreviousAttributes}. previous_attributes.settlement_amounts.anyOf[2]
-     * (Value): null. previous_attributes.snapshot (Optional): {@link
-     * InvoiceSnapshotPreviousAttributes} or null. The billing content of the invoice: line items,
-     * discounts, charges, tip, and tax. A draft previews the backing order; issue freezes it, and
-     * later order changes don't reach an issued invoice. previous_attributes.snapshot.anyOf[1]
-     * (Value): {@link InvoiceSnapshotPreviousAttributes}. previous_attributes.snapshot.anyOf[2]
-     * (Value): null. previous_attributes.status (Optional): string or null. Current invoice
-     * status. paid and credited close the current balance and can reopen to open or partially_paid
-     * after a payment or credit allocation reversal; invoice.reopened reports that change. An
-     * uncollectible invoice accepts manual recovery payments and becomes paid when fully
-     * recovered; reversals restore the write-off. voided is final. Refunds change refund_status
-     * without reopening the balance. An ACH bank return reverses paid_money and reopens the
-     * balance. A lost card chargeback leaves paid_money, the balance, and status unchanged;
-     * collecting it again requires a new invoice. Value enum: "draft", "open", "partially_paid",
-     * "paid", "voided", "uncollectible", "credited". previous_attributes.status.anyOf[1] (Value):
-     * string. Current invoice status. paid and credited close the current balance and can reopen
-     * to open or partially_paid after a payment or credit allocation reversal; invoice.reopened
-     * reports that change. An uncollectible invoice accepts manual recovery payments and becomes
-     * paid when fully recovered; reversals restore the write-off. voided is final. Refunds change
-     * refund_status without reopening the balance. An ACH bank return reverses paid_money and
-     * reopens the balance. A lost card chargeback leaves paid_money, the balance, and status
-     * unchanged; collecting it again requires a new invoice. Value enum: "draft", "open",
-     * "partially_paid", "paid", "voided", "uncollectible", "credited".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_id
-     * (Optional): string or null. The subscription the backing order belongs to, copied when the
-     * draft is created and never changed. `null` when the order isn't part of a subscription.
-     * previous_attributes.subscription_id.anyOf[1] (Value): string. The subscription the backing
-     * order belongs to, copied when the draft is created and never changed. `null` when the order
-     * isn't part of a subscription. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
-     * previous_attributes.subscription_id.anyOf[2] (Value): null.
-     * previous_attributes.supported_actions (Optional): Array of string or null. Lifecycle actions
-     * Flint accepts for this resource now, based on stored state. Independent of the caller's
-     * permissions; each action still requires its route's scope. Always [] when no action is
-     * available. [] enum: "collect", "issue", "mark_uncollectible", "void".
-     * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
-     * Flint accepts for this resource now, based on stored state. Independent of the caller's
-     * permissions; each action still requires its route's scope. Always [] when no action is
-     * available. [] enum: "collect", "issue", "mark_uncollectible", "void".
-     * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "collect",
-     * "issue", "mark_uncollectible", "void". previous_attributes.supported_actions.anyOf[2]
-     * (Value): null. previous_attributes.timezone (Optional): string or null. IANA time zone
-     * snapshot for invoice due dates, reminders, and late fee calendar days. Taken from the
-     * merchant's timezone when the draft is written, or UTC when unset. Later merchant changes do
-     * not alter this invoice's calendar. previous_attributes.timezone.anyOf[1] (Value): string.
-     * IANA time zone snapshot for invoice due dates, reminders, and late fee calendar days. Taken
-     * from the merchant's timezone when the draft is written, or UTC when unset. Later merchant
-     * changes do not alter this invoice's calendar. previous_attributes.timezone.anyOf[2] (Value):
-     * null. previous_attributes.uncollectible_at (Optional): string or null. When the invoice was
-     * marked uncollectible. previous_attributes.uncollectible_at.anyOf[1] (Value): string. When
-     * the invoice was marked uncollectible. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.uncollectible_at.anyOf[2] (Value): null. previous_attributes.updated_at
-     * (Optional): string or null. When the invoice last changed.
-     * previous_attributes.updated_at.anyOf[1] (Value): string. When the invoice last changed.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2]
-     * (Value): null. previous_attributes.version (Optional): integer or null. Current invoice
-     * version. Send this as expected_version when updating the draft.
-     * previous_attributes.version.anyOf[1] (Value): integer. Current invoice version. Send this as
-     * expected_version when updating the draft. Format: int64. minimum: 1.
-     * previous_attributes.version.anyOf[2] (Value): null. previous_attributes.viewed_at
-     * (Optional): string or null. When the buyer first opened the invoice through its hosted
-     * invoice link. Recorded on a best-effort basis. previous_attributes.viewed_at.anyOf[1]
-     * (Value): string. When the buyer first opened the invoice through its hosted invoice link.
-     * Recorded on a best-effort basis. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.viewed_at.anyOf[2] (Value): null. previous_attributes.voided_at
-     * (Optional): string or null. When the invoice was voided.
-     * previous_attributes.voided_at.anyOf[1] (Value): string. When the invoice was voided. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.voided_at.anyOf[2] (Value):
-     * null.
-     */
-    "data"?: {
-        /** The resource snapshot, without expansions. Webhooks omit these fields: `public_url`. */
-        "object": WebhookInvoice;
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. cc_emails (Optional): Array of string or null.
-         * Additional recipients copied on the invoice email and every reminder. cc_emails.anyOf[1]
-         * (Value): Array of string. Additional recipients copied on the invoice email and every
-         * reminder. cc_emails.anyOf[1][] (Value): string. cc_emails.anyOf[2] (Value): null.
-         * closed_at (Optional): string or null. When the current closed interval began. Cleared
-         * when status returns to open or partially_paid. A direct move between closed statuses
-         * preserves this timestamp. closed_at.anyOf[1] (Value): string. When the current closed
-         * interval began. Cleared when status returns to open or partially_paid. A direct move
-         * between closed statuses preserves this timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". closed_at.anyOf[2] (Value): null. collection (Optional): {@link
-         * InvoiceCollectionPreviousAttributes} or null. How this invoice is collected, resolved
-         * when the draft is written. Send this object back when updating its collection policy.
-         * collection.anyOf[1] (Value): {@link InvoiceCollectionPreviousAttributes}.
-         * collection.anyOf[2] (Value): null. collection_block_status (Optional): string or null.
-         * Whether collection is blocked. While it is inventory_blocked, collection attempts return
-         * 409 ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum: "none",
-         * "inventory_blocked", "resolved". collection_block_status.anyOf[1] (Value): string.
-         * Whether collection is blocked. While it is inventory_blocked, collection attempts return
-         * 409 ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum: "none",
-         * "inventory_blocked", "resolved". collection_block_status.anyOf[2] (Value): null.
-         * created_at (Optional): string or null. When the invoice was created. created_at.anyOf[1]
-         * (Value): string. When the invoice was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
-         * currently_due_schedule_entry_id (Optional): string or null. The schedule entry that the
-         * next online payment applies to. Omitted when there is no schedule or no eligible entry
-         * due now. currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule entry
-         * that the next online payment applies to. Omitted when there is no schedule or no
-         * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
-         * currently_due_schedule_entry_id.anyOf[2] (Value): null. customer (Optional): {@link
-         * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer.
-         * Returned only with expand=customer. Present only when `expand` includes `customer`;
-         * `null` when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
-         * ExpandedCustomerSummaryPreviousAttributes}. customer.anyOf[2] (Value): null. customer_id
-         * (Optional): string or null. Customer billed by this invoice. Absent when the invoice has
-         * no customer. customer_id.anyOf[1] (Value): string. Customer billed by this invoice.
-         * Absent when the invoice has no customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-         * customer_id.anyOf[2] (Value): null. delivery_mode (Optional): string or null. How issue
-         * delivered the invoice. Value enum: "email", "caller_managed". delivery_mode.anyOf[1]
-         * (Value): string. How issue delivered the invoice. Value enum: "email", "caller_managed".
-         * delivery_mode.anyOf[2] (Value): null. due_date (Optional): string or null. Calendar due
-         * date in YYYY-MM-DD format, interpreted in timezone (UTC when absent). The outstanding
-         * balance becomes overdue only after this date ends. Automatic collection runs at the
-         * later of issue and the start of this date. With payment terms, issue computes this date
-         * from issued_at. Absent when there is no due date. due_date.anyOf[1] (Value): string.
-         * Calendar due date in YYYY-MM-DD format, interpreted in timezone (UTC when absent). The
-         * outstanding balance becomes overdue only after this date ends. Automatic collection runs
-         * at the later of issue and the start of this date. With payment terms, issue computes
-         * this date from issued_at. Absent when there is no due date. Format: date. Example:
-         * "2026-08-02". due_date.anyOf[2] (Value): null. external_reference_id (Optional): string
-         * or null. Caller-owned identifier for this resource in an external system. Use it as your
-         * sync key: it isn't printed on the invoice. `null` when unset.
-         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
-         * resource in an external system. Use it as your sync key: it isn't printed on the
-         * invoice. `null` when unset. minLength: 1. maxLength: 255. Example: "warehouse-1842".
-         * external_reference_id.anyOf[2] (Value): null. footer (Optional): string or null. Fine
-         * print at the bottom of the invoice and PDF. It cannot change after issue. `null` when
-         * unset. footer.anyOf[1] (Value): string. Fine print at the bottom of the invoice and PDF.
-         * It cannot change after issue. `null` when unset. footer.anyOf[2] (Value): null.
-         * idempotency_key (Optional): string or null. The Idempotency-Key of the request that
-         * created this resource. `null` when that request sent no key, Flint created the resource,
-         * the reader isn't the caller that created it (another app install, a buyer, or the
-         * merchant reading an app's or buyer's record), or the caller that created an older record
-         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
-         * including replayed responses and webhook events, can return `null`. To find a key that a
-         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
-         * merchants get `null`. `/v1/me` responses do not include this field.
-         * idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the request that
-         * created this resource. `null` when that request sent no key, Flint created the resource,
-         * the reader isn't the caller that created it (another app install, a buyer, or the
-         * merchant reading an app's or buyer's record), or the caller that created an older record
-         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
-         * including replayed responses and webhook events, can return `null`. To find a key that a
-         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
-         * merchants get `null`. `/v1/me` responses do not include this field.
-         * idempotency_key.anyOf[2] (Value): null. invoice_id (Optional): string or null. Flint
-         * invoice ID. invoice_id.anyOf[1] (Value): string. Flint invoice ID. Example:
-         * "inv_01KEZF7C00A5GEBMWHEAJFSAR4". invoice_id.anyOf[2] (Value): null. invoice_number
-         * (Optional): string or null. Sequential document number assigned when the invoice is
-         * issued. Numbering is per merchant, with test and live mode numbered independently.
-         * invoice_number.anyOf[1] (Value): string. Sequential document number assigned when the
-         * invoice is issued. Numbering is per merchant, with test and live mode numbered
-         * independently. invoice_number.anyOf[2] (Value): null. is_overdue (Optional): boolean or
-         * null. Whether the invoice is open or partially_paid and past due with a balance
-         * remaining. Without schedule_entries, the due_date has ended in timezone (UTC when
-         * absent) and outstanding_money is above zero; with them, at least one entry is overdue.
-         * Computed when the invoice is read. is_overdue.anyOf[1] (Value): boolean. Whether the
-         * invoice is open or partially_paid and past due with a balance remaining. Without
-         * schedule_entries, the due_date has ended in timezone (UTC when absent) and
-         * outstanding_money is above zero; with them, at least one entry is overdue. Computed when
-         * the invoice is read. is_overdue.anyOf[2] (Value): null. issued_at (Optional): string or
-         * null. When the invoice was issued. Absent on a draft. issued_at.anyOf[1] (Value):
-         * string. When the invoice was issued. Absent on a draft. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". issued_at.anyOf[2] (Value): null. late_fees (Optional): Array of
-         * {@link InvoiceLateFeePreviousAttributes} or null. Late fees assessed on this invoice,
-         * each with its paid, waived, written-off, and outstanding amounts.
-         * settlement_amounts.late_fee_money is their assessed total minus waivers.
-         * late_fees.anyOf[1] (Value): Array of {@link InvoiceLateFeePreviousAttributes}. Late fees
-         * assessed on this invoice, each with its paid, waived, written-off, and outstanding
-         * amounts. settlement_amounts.late_fee_money is their assessed total minus waivers.
-         * late_fees.anyOf[1][] (Value): {@link InvoiceLateFeePreviousAttributes}.
-         * late_fees.anyOf[2] (Value): null. memo (Optional): string or null. Message to the
-         * customer, printed on the invoice and PDF. It cannot change after issue. `null` when
-         * unset. memo.anyOf[1] (Value): string. Message to the customer, printed on the invoice
-         * and PDF. It cannot change after issue. `null` when unset. memo.anyOf[2] (Value): null.
-         * merchant_id (Optional): string or null. Merchant that owns this invoice.
-         * merchant_id.anyOf[1] (Value): string. Merchant that owns this invoice. Example:
-         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. metadata
-         * (Optional): {@link MetadataMap} or null. Caller-owned metadata. metadata.anyOf[1]
-         * (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null. order (Optional): {@link
-         * ExpandedOrderSummaryPreviousAttributes} or null. Summary of the backing order. Returned
-         * only with expand=order. Present only when `expand` includes `order`; `null` when
-         * expanded and there is no related order. order.anyOf[1] (Value): {@link
-         * ExpandedOrderSummaryPreviousAttributes}. order.anyOf[2] (Value): null. order_id
-         * (Optional): string or null. The order this invoice bills. Every invoice has one; quick
-         * pay creates it. order_id.anyOf[1] (Value): string. The order this invoice bills. Every
-         * invoice has one; quick pay creates it. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
-         * order_id.anyOf[2] (Value): null. paid_at (Optional): string or null. When the invoice
-         * most recently became paid. Cleared when status leaves paid and set again on a later paid
-         * transition. paid_at.anyOf[1] (Value): string. When the invoice most recently became
-         * paid. Cleared when status leaves paid and set again on a later paid transition. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". paid_at.anyOf[2] (Value): null. payment_due
-         * (Optional): {@link InvoicePaymentDuePreviousAttributes} or null. The resolved due-date
-         * policy. Send this object back when updating the draft; payment_terms captures the term's
-         * current revision again. payment_due.anyOf[1] (Value): {@link
-         * InvoicePaymentDuePreviousAttributes}. payment_due.anyOf[2] (Value): null.
-         * payment_terms_snapshot (Optional): {@link InvoicePaymentTermsSnapshotPreviousAttributes}
-         * or null. The payment term captured on the draft, with its due date rule and late fee
-         * policy. Later changes to the payment term don't affect this invoice.
-         * payment_terms_snapshot.anyOf[1] (Value): {@link
-         * InvoicePaymentTermsSnapshotPreviousAttributes}. payment_terms_snapshot.anyOf[2] (Value):
-         * null. placing_checkout_session_id (Optional): string or null. The checkout session whose
-         * buyer placed this invoice's order on account. Null when you created the invoice
-         * yourself. placing_checkout_session_id.anyOf[1] (Value): string. The checkout session
-         * whose buyer placed this invoice's order on account. Null when you created the invoice
-         * yourself. Example: "cs_01KEZF7C004JRWFW43H037MQRN". placing_checkout_session_id.anyOf[2]
-         * (Value): null. platform_fee_rule (Optional): {@link PlatformFeeRulePreviousAttributes}
-         * or null. The active rule for payments Flint collects for this invoice. Omitted when no
-         * rule is set. platform_fee_rule.anyOf[1] (Value): {@link
-         * PlatformFeeRulePreviousAttributes}. platform_fee_rule.anyOf[2] (Value): null. po_number
-         * (Optional): string or null. The buyer's purchase order number, printed on the invoice
-         * and PDF. It cannot change after issue. `null` when unset. po_number.anyOf[1] (Value):
-         * string. The buyer's purchase order number, printed on the invoice and PDF. It cannot
-         * change after issue. `null` when unset. po_number.anyOf[2] (Value): null. pricing_amounts
-         * (Optional): {@link PricingAmountsPreviousAttributes} or null. The invoice pricing
-         * totals, frozen at issue. A draft previews the backing order. total_money excludes late
-         * fees, which are in settlement_amounts.late_fee_money. pricing_amounts.anyOf[1] (Value):
-         * {@link PricingAmountsPreviousAttributes}. pricing_amounts.anyOf[2] (Value): null.
-         * recipient_email (Optional): string or null. Where Flint emails the invoice and its
-         * reminders. Email delivery requires it at issue. `null` when unset.
-         * recipient_email.anyOf[1] (Value): string. Where Flint emails the invoice and its
-         * reminders. Email delivery requires it at issue. `null` when unset.
-         * recipient_email.anyOf[2] (Value): null. reference (Optional): string or null. Your
-         * reference for the invoice, printed on the invoice and PDF. The buyer's purchase order
-         * number goes in po_number. It cannot change after issue. `null` when unset.
-         * reference.anyOf[1] (Value): string. Your reference for the invoice, printed on the
-         * invoice and PDF. The buyer's purchase order number goes in po_number. It cannot change
-         * after issue. `null` when unset. reference.anyOf[2] (Value): null. refund_status
-         * (Optional): string or null. How much of the collected money has been refunded. It
-         * doesn't change status. Value enum: "none", "partially_refunded", "refunded".
-         * refund_status.anyOf[1] (Value): string. How much of the collected money has been
-         * refunded. It doesn't change status. Value enum: "none", "partially_refunded",
-         * "refunded". refund_status.anyOf[2] (Value): null. reminders_paused (Optional): boolean
-         * or null. Whether automatic reminders are paused. Set reminders_paused on PATCH
-         * /v1/invoices/{invoice_id} to change it. reminders_paused.anyOf[1] (Value): boolean.
-         * Whether automatic reminders are paused. Set reminders_paused on PATCH
-         * /v1/invoices/{invoice_id} to change it. reminders_paused.anyOf[2] (Value): null.
-         * reminders_paused_at (Optional): string or null. When automatic reminders were paused.
-         * Absent while reminders are active. reminders_paused_at.anyOf[1] (Value): string. When
-         * automatic reminders were paused. Absent while reminders are active. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". reminders_paused_at.anyOf[2] (Value): null.
-         * remit_to_address (Optional): {@link AddressPreviousAttributes} or null. Where the buyer
-         * sends offline payments, shown on the invoice. Defaults to the invoice settings remit-to
-         * address. remit_to_address.anyOf[1] (Value): {@link AddressPreviousAttributes}.
-         * remit_to_address.anyOf[2] (Value): null. schedule_entries (Optional): Array of {@link
-         * InvoiceScheduleEntryPreviousAttributes} or null. The payment schedule, in schedule
-         * order. Always [] when the invoice has no schedule and is collected in one balance.
-         * schedule_entries.anyOf[1] (Value): Array of {@link
-         * InvoiceScheduleEntryPreviousAttributes}. The payment schedule, in schedule order. Always
-         * [] when the invoice has no schedule and is collected in one balance.
-         * schedule_entries.anyOf[1][] (Value): {@link InvoiceScheduleEntryPreviousAttributes}.
-         * schedule_entries.anyOf[2] (Value): null. scheduled_issue_at (Optional): string or null.
-         * When Flint will issue and deliver this draft. `null` when no issue is scheduled. Cleared
-         * when the draft is issued or voided, or when you send null. scheduled_issue_at.anyOf[1]
-         * (Value): string. When Flint will issue and deliver this draft. `null` when no issue is
-         * scheduled. Cleared when the draft is issued or voided, or when you send null. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". scheduled_issue_at.anyOf[2] (Value): null.
-         * service_date (Optional): string or null. The calendar date of the billed service, in
-         * YYYY-MM-DD format. The invoice and PDF print it as written, without timezone conversion.
-         * `null` when unset. service_date.anyOf[1] (Value): string. The calendar date of the
-         * billed service, in YYYY-MM-DD format. The invoice and PDF print it as written, without
-         * timezone conversion. `null` when unset. Format: date. Example: "2026-08-02".
-         * service_date.anyOf[2] (Value): null. settlement_amounts (Optional): {@link
-         * InvoiceSettlementAmountsPreviousAttributes} or null. Payments, refunds, write-offs,
-         * allocated credit notes, late fees, and the remaining invoice balance. The remaining
-         * balance equals billed_total_money minus paid_money, credited_money, and
-         * written_off_money, floored at zero. It is 0 on paid, credited, uncollectible, and voided
-         * invoices, and equals the invoice price on a draft. Refunds and card chargebacks don't
-         * change it. Lost bank returns reopen the balance. settlement_amounts.anyOf[1] (Value):
-         * {@link InvoiceSettlementAmountsPreviousAttributes}. settlement_amounts.anyOf[2] (Value):
-         * null. snapshot (Optional): {@link InvoiceSnapshotPreviousAttributes} or null. The
-         * billing content of the invoice: line items, discounts, charges, tip, and tax. A draft
-         * previews the backing order; issue freezes it, and later order changes don't reach an
-         * issued invoice. snapshot.anyOf[1] (Value): {@link InvoiceSnapshotPreviousAttributes}.
-         * snapshot.anyOf[2] (Value): null. status (Optional): string or null. Current invoice
-         * status. paid and credited close the current balance and can reopen to open or
-         * partially_paid after a payment or credit allocation reversal; invoice.reopened reports
-         * that change. An uncollectible invoice accepts manual recovery payments and becomes paid
-         * when fully recovered; reversals restore the write-off. voided is final. Refunds change
-         * refund_status without reopening the balance. An ACH bank return reverses paid_money and
-         * reopens the balance. A lost card chargeback leaves paid_money, the balance, and status
-         * unchanged; collecting it again requires a new invoice. Value enum: "draft", "open",
-         * "partially_paid", "paid", "voided", "uncollectible", "credited". status.anyOf[1]
-         * (Value): string. Current invoice status. paid and credited close the current balance and
-         * can reopen to open or partially_paid after a payment or credit allocation reversal;
-         * invoice.reopened reports that change. An uncollectible invoice accepts manual recovery
-         * payments and becomes paid when fully recovered; reversals restore the write-off. voided
-         * is final. Refunds change refund_status without reopening the balance. An ACH bank return
-         * reverses paid_money and reopens the balance. A lost card chargeback leaves paid_money,
-         * the balance, and status unchanged; collecting it again requires a new invoice. Value
-         * enum: "draft", "open", "partially_paid", "paid", "voided", "uncollectible", "credited".
-         * status.anyOf[2] (Value): null. subscription_id (Optional): string or null. The
-         * subscription the backing order belongs to, copied when the draft is created and never
-         * changed. `null` when the order isn't part of a subscription. subscription_id.anyOf[1]
-         * (Value): string. The subscription the backing order belongs to, copied when the draft is
-         * created and never changed. `null` when the order isn't part of a subscription. Example:
-         * "sub_01KEZF7C00BVRE8YDBXQB74BBM". subscription_id.anyOf[2] (Value): null.
-         * supported_actions (Optional): Array of string or null. Lifecycle actions Flint accepts
-         * for this resource now, based on stored state. Independent of the caller's permissions;
-         * each action still requires its route's scope. Always [] when no action is available. []
-         * enum: "collect", "issue", "mark_uncollectible", "void". supported_actions.anyOf[1]
-         * (Value): Array of string. Lifecycle actions Flint accepts for this resource now, based
-         * on stored state. Independent of the caller's permissions; each action still requires its
-         * route's scope. Always [] when no action is available. [] enum: "collect", "issue",
-         * "mark_uncollectible", "void". supported_actions.anyOf[1][] (Value): string. Value enum:
-         * "collect", "issue", "mark_uncollectible", "void". supported_actions.anyOf[2] (Value):
-         * null. timezone (Optional): string or null. IANA time zone snapshot for invoice due
-         * dates, reminders, and late fee calendar days. Taken from the merchant's timezone when
-         * the draft is written, or UTC when unset. Later merchant changes do not alter this
-         * invoice's calendar. timezone.anyOf[1] (Value): string. IANA time zone snapshot for
-         * invoice due dates, reminders, and late fee calendar days. Taken from the merchant's
-         * timezone when the draft is written, or UTC when unset. Later merchant changes do not
-         * alter this invoice's calendar. timezone.anyOf[2] (Value): null. uncollectible_at
-         * (Optional): string or null. When the invoice was marked uncollectible.
-         * uncollectible_at.anyOf[1] (Value): string. When the invoice was marked uncollectible.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". uncollectible_at.anyOf[2] (Value):
-         * null. updated_at (Optional): string or null. When the invoice last changed.
-         * updated_at.anyOf[1] (Value): string. When the invoice last changed. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version (Optional):
-         * integer or null. Current invoice version. Send this as expected_version when updating
-         * the draft. version.anyOf[1] (Value): integer. Current invoice version. Send this as
-         * expected_version when updating the draft. Format: int64. minimum: 1. version.anyOf[2]
-         * (Value): null. viewed_at (Optional): string or null. When the buyer first opened the
-         * invoice through its hosted invoice link. Recorded on a best-effort basis.
-         * viewed_at.anyOf[1] (Value): string. When the buyer first opened the invoice through its
-         * hosted invoice link. Recorded on a best-effort basis. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". viewed_at.anyOf[2] (Value): null. voided_at (Optional): string
-         * or null. When the invoice was voided. voided_at.anyOf[1] (Value): string. When the
-         * invoice was voided. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * voided_at.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * Additional recipients copied on the invoice email and every reminder. anyOf[1]
-             * (Value): Array of string. Additional recipients copied on the invoice email and
-             * every reminder. anyOf[1][] (Value): string. anyOf[2] (Value): null.
-             */
-            "cc_emails"?: ((Array<string>) | (null));
-            /**
-             * When the current closed interval began. Cleared when status returns to open or
-             * partially_paid. A direct move between closed statuses preserves this timestamp.
-             * anyOf[1] (Value): string. When the current closed interval began. Cleared when
-             * status returns to open or partially_paid. A direct move between closed statuses
-             * preserves this timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-             * anyOf[2] (Value): null.
-             */
-            "closed_at"?: ((string) | (null));
-            /**
-             * How this invoice is collected, resolved when the draft is written. Send this object
-             * back when updating its collection policy. anyOf[1] (Value): {@link
-             * InvoiceCollectionPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "collection"?: ((InvoiceCollectionPreviousAttributes) | (null));
-            /**
-             * Whether collection is blocked. While it is inventory_blocked, collection attempts
-             * return 409 ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum:
-             * "none", "inventory_blocked", "resolved". anyOf[1] (Value): string. Whether
-             * collection is blocked. While it is inventory_blocked, collection attempts return 409
-             * ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum: "none",
-             * "inventory_blocked", "resolved". anyOf[2] (Value): null.
-             */
-            "collection_block_status"?: (("none" | "inventory_blocked" | "resolved" | (string & {})) | (null));
-            /**
-             * When the invoice was created. anyOf[1] (Value): string. When the invoice was
-             * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * The schedule entry that the next online payment applies to. Omitted when there is no
-             * schedule or no eligible entry due now. anyOf[1] (Value): string. The schedule entry
-             * that the next online payment applies to. Omitted when there is no schedule or no
-             * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R". anyOf[2]
-             * (Value): null.
-             */
-            "currently_due_schedule_entry_id"?: ((string) | (null));
-            /**
-             * Summary of the billed customer. Returned only with expand=customer. Present only
-             * when `expand` includes `customer`; `null` when expanded and there is no related
-             * customer. anyOf[1] (Value): {@link ExpandedCustomerSummaryPreviousAttributes}.
-             * anyOf[2] (Value): null.
-             */
-            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
-            /**
-             * Customer billed by this invoice. Absent when the invoice has no customer. anyOf[1]
-             * (Value): string. Customer billed by this invoice. Absent when the invoice has no
-             * customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". anyOf[2] (Value): null.
-             */
-            "customer_id"?: ((string) | (null));
-            /**
-             * How issue delivered the invoice. Value enum: "email", "caller_managed". anyOf[1]
-             * (Value): string. How issue delivered the invoice. Value enum: "email",
-             * "caller_managed". anyOf[2] (Value): null.
-             */
-            "delivery_mode"?: (("email" | "caller_managed" | (string & {})) | (null));
-            /**
-             * Calendar due date in YYYY-MM-DD format, interpreted in timezone (UTC when absent).
-             * The outstanding balance becomes overdue only after this date ends. Automatic
-             * collection runs at the later of issue and the start of this date. With payment
-             * terms, issue computes this date from issued_at. Absent when there is no due date.
-             * anyOf[1] (Value): string. Calendar due date in YYYY-MM-DD format, interpreted in
-             * timezone (UTC when absent). The outstanding balance becomes overdue only after this
-             * date ends. Automatic collection runs at the later of issue and the start of this
-             * date. With payment terms, issue computes this date from issued_at. Absent when there
-             * is no due date. Format: date. Example: "2026-08-02". anyOf[2] (Value): null.
-             */
-            "due_date"?: ((string) | (null));
-            /**
-             * Caller-owned identifier for this resource in an external system. Use it as your sync
-             * key: it isn't printed on the invoice. `null` when unset. anyOf[1] (Value): string.
-             * Caller-owned identifier for this resource in an external system. Use it as your sync
-             * key: it isn't printed on the invoice. `null` when unset. minLength: 1. maxLength:
-             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
-             */
-            "external_reference_id"?: ((string) | (null));
-            /**
-             * Fine print at the bottom of the invoice and PDF. It cannot change after issue.
-             * `null` when unset. anyOf[1] (Value): string. Fine print at the bottom of the invoice
-             * and PDF. It cannot change after issue. `null` when unset. anyOf[2] (Value): null.
-             */
-            "footer"?: ((string) | (null));
-            /**
-             * The Idempotency-Key of the request that created this resource. `null` when that
-             * request sent no key, Flint created the resource, the reader isn't the caller that
-             * created it (another app install, a buyer, or the merchant reading an app's or
-             * buyer's record), or the caller that created an older record is unknown. Filter its
-             * list with `idempotency_key` to find it. Recorded payloads, including replayed
-             * responses and webhook events, can return `null`. To find a key that a replay returns
-             * as `null`, read the resource. Buyer sessions on routes shared with merchants get
-             * `null`. `/v1/me` responses do not include this field. anyOf[1] (Value): string. The
-             * Idempotency-Key of the request that created this resource. `null` when that request
-             * sent no key, Flint created the resource, the reader isn't the caller that created it
-             * (another app install, a buyer, or the merchant reading an app's or buyer's record),
-             * or the caller that created an older record is unknown. Filter its list with
-             * `idempotency_key` to find it. Recorded payloads, including replayed responses and
-             * webhook events, can return `null`. To find a key that a replay returns as `null`,
-             * read the resource. Buyer sessions on routes shared with merchants get `null`.
-             * `/v1/me` responses do not include this field. anyOf[2] (Value): null.
-             */
-            "idempotency_key"?: ((string) | (null));
-            /**
-             * Flint invoice ID. anyOf[1] (Value): string. Flint invoice ID. Example:
-             * "inv_01KEZF7C00A5GEBMWHEAJFSAR4". anyOf[2] (Value): null.
-             */
-            "invoice_id"?: ((string) | (null));
-            /**
-             * Sequential document number assigned when the invoice is issued. Numbering is per
-             * merchant, with test and live mode numbered independently. anyOf[1] (Value): string.
-             * Sequential document number assigned when the invoice is issued. Numbering is per
-             * merchant, with test and live mode numbered independently. anyOf[2] (Value): null.
-             */
-            "invoice_number"?: ((string) | (null));
-            /**
-             * Whether the invoice is open or partially_paid and past due with a balance remaining.
-             * Without schedule_entries, the due_date has ended in timezone (UTC when absent) and
-             * outstanding_money is above zero; with them, at least one entry is overdue. Computed
-             * when the invoice is read. anyOf[1] (Value): boolean. Whether the invoice is open or
-             * partially_paid and past due with a balance remaining. Without schedule_entries, the
-             * due_date has ended in timezone (UTC when absent) and outstanding_money is above
-             * zero; with them, at least one entry is overdue. Computed when the invoice is read.
-             * anyOf[2] (Value): null.
-             */
-            "is_overdue"?: ((boolean) | (null));
-            /**
-             * When the invoice was issued. Absent on a draft. anyOf[1] (Value): string. When the
-             * invoice was issued. Absent on a draft. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "issued_at"?: ((string) | (null));
-            /**
-             * Late fees assessed on this invoice, each with its paid, waived, written-off, and
-             * outstanding amounts. settlement_amounts.late_fee_money is their assessed total minus
-             * waivers. anyOf[1] (Value): Array of {@link InvoiceLateFeePreviousAttributes}. Late
-             * fees assessed on this invoice, each with its paid, waived, written-off, and
-             * outstanding amounts. settlement_amounts.late_fee_money is their assessed total minus
-             * waivers. anyOf[1][] (Value): {@link InvoiceLateFeePreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "late_fees"?: ((Array<InvoiceLateFeePreviousAttributes>) | (null));
-            /**
-             * Message to the customer, printed on the invoice and PDF. It cannot change after
-             * issue. `null` when unset. anyOf[1] (Value): string. Message to the customer, printed
-             * on the invoice and PDF. It cannot change after issue. `null` when unset. anyOf[2]
-             * (Value): null.
-             */
-            "memo"?: ((string) | (null));
-            /**
-             * Merchant that owns this invoice. anyOf[1] (Value): string. Merchant that owns this
-             * invoice. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
-             */
-            "merchant_id"?: ((string) | (null));
-            /**
-             * Caller-owned metadata. anyOf[1] (Value): {@link MetadataMap}. anyOf[2] (Value):
-             * null.
-             */
-            "metadata"?: ((MetadataMap) | (null));
-            /**
-             * Summary of the backing order. Returned only with expand=order. Present only when
-             * `expand` includes `order`; `null` when expanded and there is no related order.
-             * anyOf[1] (Value): {@link ExpandedOrderSummaryPreviousAttributes}. anyOf[2] (Value):
-             * null.
-             */
-            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
-            /**
-             * The order this invoice bills. Every invoice has one; quick pay creates it. anyOf[1]
-             * (Value): string. The order this invoice bills. Every invoice has one; quick pay
-             * creates it. Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
-             */
-            "order_id"?: ((string) | (null));
-            /**
-             * When the invoice most recently became paid. Cleared when status leaves paid and set
-             * again on a later paid transition. anyOf[1] (Value): string. When the invoice most
-             * recently became paid. Cleared when status leaves paid and set again on a later paid
-             * transition. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value):
-             * null.
-             */
-            "paid_at"?: ((string) | (null));
-            /**
-             * The resolved due-date policy. Send this object back when updating the draft;
-             * payment_terms captures the term's current revision again. anyOf[1] (Value): {@link
-             * InvoicePaymentDuePreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "payment_due"?: ((InvoicePaymentDuePreviousAttributes) | (null));
-            /**
-             * The payment term captured on the draft, with its due date rule and late fee policy.
-             * Later changes to the payment term don't affect this invoice. anyOf[1] (Value):
-             * {@link InvoicePaymentTermsSnapshotPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "payment_terms_snapshot"?: ((InvoicePaymentTermsSnapshotPreviousAttributes) | (null));
-            /**
-             * The checkout session whose buyer placed this invoice's order on account. Null when
-             * you created the invoice yourself. anyOf[1] (Value): string. The checkout session
-             * whose buyer placed this invoice's order on account. Null when you created the
-             * invoice yourself. Example: "cs_01KEZF7C004JRWFW43H037MQRN". anyOf[2] (Value): null.
-             */
-            "placing_checkout_session_id"?: ((string) | (null));
-            /**
-             * The active rule for payments Flint collects for this invoice. Omitted when no rule
-             * is set. anyOf[1] (Value): {@link PlatformFeeRulePreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "platform_fee_rule"?: ((PlatformFeeRulePreviousAttributes) | (null));
-            /**
-             * The buyer's purchase order number, printed on the invoice and PDF. It cannot change
-             * after issue. `null` when unset. anyOf[1] (Value): string. The buyer's purchase order
-             * number, printed on the invoice and PDF. It cannot change after issue. `null` when
-             * unset. anyOf[2] (Value): null.
-             */
-            "po_number"?: ((string) | (null));
-            /**
-             * The invoice pricing totals, frozen at issue. A draft previews the backing order.
-             * total_money excludes late fees, which are in settlement_amounts.late_fee_money.
-             * anyOf[1] (Value): {@link PricingAmountsPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "pricing_amounts"?: ((PricingAmountsPreviousAttributes) | (null));
-            /**
-             * Where Flint emails the invoice and its reminders. Email delivery requires it at
-             * issue. `null` when unset. anyOf[1] (Value): string. Where Flint emails the invoice
-             * and its reminders. Email delivery requires it at issue. `null` when unset. anyOf[2]
-             * (Value): null.
-             */
-            "recipient_email"?: ((string) | (null));
-            /**
-             * Your reference for the invoice, printed on the invoice and PDF. The buyer's purchase
-             * order number goes in po_number. It cannot change after issue. `null` when unset.
-             * anyOf[1] (Value): string. Your reference for the invoice, printed on the invoice and
-             * PDF. The buyer's purchase order number goes in po_number. It cannot change after
-             * issue. `null` when unset. anyOf[2] (Value): null.
-             */
-            "reference"?: ((string) | (null));
-            /**
-             * How much of the collected money has been refunded. It doesn't change status. Value
-             * enum: "none", "partially_refunded", "refunded". anyOf[1] (Value): string. How much
-             * of the collected money has been refunded. It doesn't change status. Value enum:
-             * "none", "partially_refunded", "refunded". anyOf[2] (Value): null.
-             */
-            "refund_status"?: (("none" | "partially_refunded" | "refunded" | (string & {})) | (null));
-            /**
-             * Whether automatic reminders are paused. Set reminders_paused on PATCH
-             * /v1/invoices/{invoice_id} to change it. anyOf[1] (Value): boolean. Whether automatic
-             * reminders are paused. Set reminders_paused on PATCH /v1/invoices/{invoice_id} to
-             * change it. anyOf[2] (Value): null.
-             */
-            "reminders_paused"?: ((boolean) | (null));
-            /**
-             * When automatic reminders were paused. Absent while reminders are active. anyOf[1]
-             * (Value): string. When automatic reminders were paused. Absent while reminders are
-             * active. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "reminders_paused_at"?: ((string) | (null));
-            /**
-             * Where the buyer sends offline payments, shown on the invoice. Defaults to the
-             * invoice settings remit-to address. anyOf[1] (Value): {@link
-             * AddressPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "remit_to_address"?: ((AddressPreviousAttributes) | (null));
-            /**
-             * The payment schedule, in schedule order. Always [] when the invoice has no schedule
-             * and is collected in one balance. anyOf[1] (Value): Array of {@link
-             * InvoiceScheduleEntryPreviousAttributes}. The payment schedule, in schedule order.
-             * Always [] when the invoice has no schedule and is collected in one balance.
-             * anyOf[1][] (Value): {@link InvoiceScheduleEntryPreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "schedule_entries"?: ((Array<InvoiceScheduleEntryPreviousAttributes>) | (null));
-            /**
-             * When Flint will issue and deliver this draft. `null` when no issue is scheduled.
-             * Cleared when the draft is issued or voided, or when you send null. anyOf[1] (Value):
-             * string. When Flint will issue and deliver this draft. `null` when no issue is
-             * scheduled. Cleared when the draft is issued or voided, or when you send null.
-             * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "scheduled_issue_at"?: ((string) | (null));
-            /**
-             * The calendar date of the billed service, in YYYY-MM-DD format. The invoice and PDF
-             * print it as written, without timezone conversion. `null` when unset. anyOf[1]
-             * (Value): string. The calendar date of the billed service, in YYYY-MM-DD format. The
-             * invoice and PDF print it as written, without timezone conversion. `null` when unset.
-             * Format: date. Example: "2026-08-02". anyOf[2] (Value): null.
-             */
-            "service_date"?: ((string) | (null));
-            /**
-             * Payments, refunds, write-offs, allocated credit notes, late fees, and the remaining
-             * invoice balance. The remaining balance equals billed_total_money minus paid_money,
-             * credited_money, and written_off_money, floored at zero. It is 0 on paid, credited,
-             * uncollectible, and voided invoices, and equals the invoice price on a draft. Refunds
-             * and card chargebacks don't change it. Lost bank returns reopen the balance. anyOf[1]
-             * (Value): {@link InvoiceSettlementAmountsPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "settlement_amounts"?: ((InvoiceSettlementAmountsPreviousAttributes) | (null));
-            /**
-             * The billing content of the invoice: line items, discounts, charges, tip, and tax. A
-             * draft previews the backing order; issue freezes it, and later order changes don't
-             * reach an issued invoice. anyOf[1] (Value): {@link
-             * InvoiceSnapshotPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "snapshot"?: ((InvoiceSnapshotPreviousAttributes) | (null));
-            /**
-             * Current invoice status. paid and credited close the current balance and can reopen
-             * to open or partially_paid after a payment or credit allocation reversal;
-             * invoice.reopened reports that change. An uncollectible invoice accepts manual
-             * recovery payments and becomes paid when fully recovered; reversals restore the
-             * write-off. voided is final. Refunds change refund_status without reopening the
-             * balance. An ACH bank return reverses paid_money and reopens the balance. A lost card
-             * chargeback leaves paid_money, the balance, and status unchanged; collecting it again
-             * requires a new invoice. Value enum: "draft", "open", "partially_paid", "paid",
-             * "voided", "uncollectible", "credited". anyOf[1] (Value): string. Current invoice
-             * status. paid and credited close the current balance and can reopen to open or
-             * partially_paid after a payment or credit allocation reversal; invoice.reopened
-             * reports that change. An uncollectible invoice accepts manual recovery payments and
-             * becomes paid when fully recovered; reversals restore the write-off. voided is final.
-             * Refunds change refund_status without reopening the balance. An ACH bank return
-             * reverses paid_money and reopens the balance. A lost card chargeback leaves
-             * paid_money, the balance, and status unchanged; collecting it again requires a new
-             * invoice. Value enum: "draft", "open", "partially_paid", "paid", "voided",
-             * "uncollectible", "credited". anyOf[2] (Value): null.
-             */
-            "status"?: (("draft"
-                | "open"
-                | "partially_paid"
-                | "paid"
-                | "voided"
-                | "uncollectible"
-                | "credited"
-                | (string & {}))
-                | (null));
-            /**
-             * The subscription the backing order belongs to, copied when the draft is created and
-             * never changed. `null` when the order isn't part of a subscription. anyOf[1] (Value):
-             * string. The subscription the backing order belongs to, copied when the draft is
-             * created and never changed. `null` when the order isn't part of a subscription.
-             * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". anyOf[2] (Value): null.
-             */
-            "subscription_id"?: ((string) | (null));
-            /**
-             * Lifecycle actions Flint accepts for this resource now, based on stored state.
-             * Independent of the caller's permissions; each action still requires its route's
-             * scope. Always [] when no action is available. [] enum: "collect", "issue",
-             * "mark_uncollectible", "void". anyOf[1] (Value): Array of string. Lifecycle actions
-             * Flint accepts for this resource now, based on stored state. Independent of the
-             * caller's permissions; each action still requires its route's scope. Always [] when
-             * no action is available. [] enum: "collect", "issue", "mark_uncollectible", "void".
-             * anyOf[1][] (Value): string. Value enum: "collect", "issue", "mark_uncollectible",
-             * "void". anyOf[2] (Value): null.
-             */
-            "supported_actions"?: ((Array<"collect" | "issue" | "mark_uncollectible" | "void" | (string & {})>) | (null));
-            /**
-             * IANA time zone snapshot for invoice due dates, reminders, and late fee calendar
-             * days. Taken from the merchant's timezone when the draft is written, or UTC when
-             * unset. Later merchant changes do not alter this invoice's calendar. anyOf[1]
-             * (Value): string. IANA time zone snapshot for invoice due dates, reminders, and late
-             * fee calendar days. Taken from the merchant's timezone when the draft is written, or
-             * UTC when unset. Later merchant changes do not alter this invoice's calendar.
-             * anyOf[2] (Value): null.
-             */
-            "timezone"?: ((string) | (null));
-            /**
-             * When the invoice was marked uncollectible. anyOf[1] (Value): string. When the
-             * invoice was marked uncollectible. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "uncollectible_at"?: ((string) | (null));
-            /**
-             * When the invoice last changed. anyOf[1] (Value): string. When the invoice last
-             * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Current invoice version. Send this as expected_version when updating the draft.
-             * anyOf[1] (Value): integer. Current invoice version. Send this as expected_version
-             * when updating the draft. Format: int64. minimum: 1. anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-            /**
-             * When the buyer first opened the invoice through its hosted invoice link. Recorded on
-             * a best-effort basis. anyOf[1] (Value): string. When the buyer first opened the
-             * invoice through its hosted invoice link. Recorded on a best-effort basis. Format:
-             * date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "viewed_at"?: ((string) | (null));
-            /**
-             * When the invoice was voided. anyOf[1] (Value): string. When the invoice was voided.
-             * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "voided_at"?: ((string) | (null));
-        });
-    };
-    /** Value enum: "merchant". */
-    "event_source"?: "merchant" | (string & {});
-    /** Value enum: "invoice.late_fee_assessed". */
-    "event_type"?: "invoice.late_fee_assessed";
-});
-export type InvoiceLateFeeDueEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "invoice_schedule_entry_id"?: string;
-        "object": WebhookInvoice;
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "invoice.late_fee_due";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "invoice_schedule_entry_id"?: string;
-        "object": WebhookInvoice;
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "invoice.late_fee_due";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "invoice.late_fee_due";
 });

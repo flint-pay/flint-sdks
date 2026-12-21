@@ -4,17 +4,19 @@ namespace Flint;
 /**
  * @property-read string|null $buyer_email
  * @property-read string|null $buyer_ip_address
+ * @property-read PaymentSourceCardSummaryPreviousAttributesInput|array<array-key, mixed>|\stdClass|null $card
  * @property-read string|null $card_brand
  * @property-read string|null $card_country
  * @property-read string|null $card_fingerprint
  * @property-read string|null $card_last4
  * @property-read string|\DateTimeInterface|null $created_at
  * @property-read string|null $decline_code
+ * @property-read string|null $failure_code
  * @property-read string|null $payment_attempt_id
  * @property-read string|null $shop_id
  * Presence-aware input; omitted fields throw when accessed. */
 final class FailedPaymentAttemptPreviousAttributesInput extends Model {
-    /** @param array{'buyer_email'?: string|null, 'buyer_ip_address'?: string|null, 'card_brand'?: string|null, 'card_country'?: string|null, 'card_fingerprint'?: string|null, 'card_last4'?: string|null, 'created_at'?: string|\DateTimeInterface|null, 'decline_code'?: string|null, 'payment_attempt_id'?: string|null, 'shop_id'?: string|null, ...}|object $values */
+    /** @param array{'buyer_email'?: string|null, 'buyer_ip_address'?: string|null, 'card'?: PaymentSourceCardSummaryPreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'card_brand'?: string|null, 'card_country'?: string|null, 'card_fingerprint'?: string|null, 'card_last4'?: string|null, 'created_at'?: string|\DateTimeInterface|null, 'decline_code'?: string|null, 'failure_code'?: string|null, 'payment_attempt_id'?: string|null, 'shop_id'?: string|null, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('FailedPaymentAttemptPreviousAttributesInput')); }
     /** Email used for risk evaluation at admission. anyOf[1] (Value): string. Email used for risk evaluation at admission. anyOf[2] (Value): null.
      * @return string|null
@@ -28,6 +30,12 @@ final class FailedPaymentAttemptPreviousAttributesInput extends Model {
      */
     public function getBuyerIpAddress(): mixed { return $this->get('buyer_ip_address'); }
     public function hasBuyerIpAddress(): bool { return $this->has('buyer_ip_address'); }
+    /** Display details for a card payment source: brand, last four digits, issuing country, funding type, and payment method ID. anyOf[1] (Value): {@see PaymentSourceCardSummaryPreviousAttributesInput}. anyOf[2] (Value): null.
+     * @return PaymentSourceCardSummaryPreviousAttributesInput|array<array-key, mixed>|\stdClass|null
+     * @throws SdkError When card is omitted; use hasCard() or valueOrDefault().
+     */
+    public function getCard(): mixed { return $this->get('card'); }
+    public function hasCard(): bool { return $this->has('card'); }
     /** Card brand recorded before authorization, when available. anyOf[1] (Value): string. Card brand recorded before authorization, when available. anyOf[2] (Value): null.
      * @return string|null
      * @throws SdkError When card_brand is omitted; use hasCardBrand() or valueOrDefault().
@@ -64,6 +72,12 @@ final class FailedPaymentAttemptPreviousAttributesInput extends Model {
      */
     public function getDeclineCode(): mixed { return $this->get('decline_code'); }
     public function hasDeclineCode(): bool { return $this->has('decline_code'); }
+    /** Decline reason for a failed payment, from the same vocabulary as the payment's last_payment_error.code. Unrecognized provider reasons are payment_failed. Value enum: "card_declined", "card_declined_do_not_retry", "card_details_outdated", "insufficient_funds", "bank_account_closed", "bank_account_not_found", "bank_debit_not_authorized", "bank_account_restricted", "bank_debit_limit_exceeded", "authentication_required", "payment_blocked", "expired_card", "incorrect_cvc", "lost_card", "stolen_card", "do_not_honor", "fraudulent", "processing_error", "payment_method_unavailable", "payment_method_declined", "payment_not_completed", "payment_action_expired", "payment_method_temporarily_unavailable", "incorrect_pin", "pin_try_exceeded", "pin_required", "confirmation_token_account_mismatch", "confirmation_token_options_mismatch", "merchant_not_accepting_payments", "payment_failed". anyOf[1] (Value): string. Decline reason for a failed payment, from the same vocabulary as the payment's last_payment_error.code. Unrecognized provider reasons are payment_failed. Value enum: "card_declined", "card_declined_do_not_retry", "card_details_outdated", "insufficient_funds", "bank_account_closed", "bank_account_not_found", "bank_debit_not_authorized", "bank_account_restricted", "bank_debit_limit_exceeded", "authentication_required", "payment_blocked", "expired_card", "incorrect_cvc", "lost_card", "stolen_card", "do_not_honor", "fraudulent", "processing_error", "payment_method_unavailable", "payment_method_declined", "payment_not_completed", "payment_action_expired", "payment_method_temporarily_unavailable", "incorrect_pin", "pin_try_exceeded", "pin_required", "confirmation_token_account_mismatch", "confirmation_token_options_mismatch", "merchant_not_accepting_payments", "payment_failed". anyOf[2] (Value): null.
+     * @return string|null
+     * @throws SdkError When failure_code is omitted; use hasFailureCode() or valueOrDefault().
+     */
+    public function getFailureCode(): mixed { return $this->get('failure_code'); }
+    public function hasFailureCode(): bool { return $this->has('failure_code'); }
     /** Identity of the failed attempt. anyOf[1] (Value): string. Identity of the failed attempt. Example: "pia_01KEZF7C00CGGHWWR7KPCGNJRM". anyOf[2] (Value): null.
      * @return string|null
      * @throws SdkError When payment_attempt_id is omitted; use hasPaymentAttemptId() or valueOrDefault().

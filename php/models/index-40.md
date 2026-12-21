@@ -1,7 +1,17 @@
 [Model index](../MODELS.md)
 
-# LicenseKeyResponse to FraudWarningListResponse
+# DeliveryRateCallbackResponse to DeliveryLocationSetListResponse
 
+- [DeliveryRateCallbackResponse](DeliveryRateCallbackResponse.md)
+- [BuyerPaymentMethodResponse](BuyerPaymentMethodResponse.md)
+- [PaymentMethodResponse](PaymentMethodResponse.md)
+- [PayoutDestinationResponse](PayoutDestinationResponse.md)
+- [DeleteReturnLineItemResponse](DeleteReturnLineItemResponse.md)
+- [DeleteReturnPolicyResponse](DeleteReturnPolicyResponse.md)
+- [DeleteReturnReasonResponse](DeleteReturnReasonResponse.md)
+- [RiskListItemResponse](RiskListItemResponse.md)
+- [SandboxResponse](SandboxResponse.md)
+- [WebhookEndpointResponse](WebhookEndpointResponse.md)
 - [LicenseKeyResponse](LicenseKeyResponse.md)
 - [DisconnectTaxConnectionResponse](DisconnectTaxConnectionResponse.md)
 - [OAuthTokenResponse](OAuthTokenResponse.md)
@@ -92,14 +102,4 @@
 - [CustomerTaxExemptionListResponse](CustomerTaxExemptionListResponse.md)
 - [CustomerVerificationListResponse](CustomerVerificationListResponse.md)
 - [DeliveryLocationSetListResponse](DeliveryLocationSetListResponse.md)
-- [DeliveryMethodListResponse](DeliveryMethodListResponse.md)
-- [DeliveryProfileListResponse](DeliveryProfileListResponse.md)
-- [DeliveryQuoteListResponse](DeliveryQuoteListResponse.md)
-- [DeliveryRateCallbackListResponse](DeliveryRateCallbackListResponse.md)
-- [DeliveryRevocationListResponse](DeliveryRevocationListResponse.md)
-- [DeliverySelectionListResponse](DeliverySelectionListResponse.md)
-- [DeliveryZoneListResponse](DeliveryZoneListResponse.md)
-- [DeviceListResponse](DeviceListResponse.md)
-- [DisputeListResponse](DisputeListResponse.md)
-- [FraudWarningListResponse](FraudWarningListResponse.md)
 

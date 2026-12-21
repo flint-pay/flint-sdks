@@ -5,7 +5,7 @@ import type { ReturnLineItemRequest, ReturnLineItemRequestInput } from './types-
 import type { GetReturnResponse, GiftCard } from './types-30.js';
 import type { RiskListItemAddition } from './types-72.js';
 import type { MoneyValue } from './types-49.js';
-import type { SignedMoneyRequestInput } from './types-74.js';
+import type { SignedMoneyRequestInput } from './types-75.js';
 import type { GiftCardLoad } from './types-31.js';
 import type { GiftCardTransaction } from './types-32.js';
 import type { InputValue } from '../runtime.js';
@@ -13,8 +13,12 @@ import type { MerchantWebhookEnvelope } from './types-48.js';
 import type { CreateAPIKeyRequestInput } from './types-9.js';
 import type { ConfigurationVersionRequestInput } from './types-8.js';
 import type { UpdateAPIKeyRequestInput } from './types-82.js';
-import type { LoyaltyRewardRefRequest, LoyaltyRewardRefRequestInput } from './types-44.js';
-import type { ManualDiscountRequest, ManualDiscountRequestInput } from './types-45.js';
+import type {
+    LoyaltyRewardRefRequest,
+    ManualDiscountRequest,
+    LoyaltyRewardRefRequestInput,
+    ManualDiscountRequestInput
+} from './types-45.js';
 import type { PromotionRefRequest, PromotionRefRequestInput } from './types-64.js';
 /** A credential used to authenticate API requests. */
 export type APIKey = {
@@ -1812,7 +1816,7 @@ export type AnalyticsOverview = {
      * payments_count use currency; customer and subscription counts span currencies. Signed
      * monetary amount represented as integer minor units plus an ISO 4217 currency code.
      */
-    "disputed_money": MoneyValue;
+    "disputed_money"?: MoneyValue;
     /**
      * Fees on the payments counted in gross_volume_money, as your balance recorded them: Flint's
      * processing fee, add-on fees such as automatic tax and invoice or subscription collection, a
@@ -1826,7 +1830,7 @@ export type AnalyticsOverview = {
      * currency; customer and subscription counts span currencies. Signed monetary amount
      * represented as integer minor units plus an ISO 4217 currency code.
      */
-    "fees_money": MoneyValue;
+    "fees_money"?: MoneyValue;
     /**
      * Payments counted in payments_count whose fees your balance hasn't recorded yet, so
      * fees_money and net_volume_money leave them out. A payment captured moments ago, or one from
@@ -1835,7 +1839,7 @@ export type AnalyticsOverview = {
      * payments_count use currency; customer and subscription counts span currencies. Format:
      * int64.
      */
-    "fees_pending_payments_count": number;
+    "fees_pending_payments_count"?: number;
     /**
      * Sum of captured amounts for succeeded payments captured in the period, in currency. Excludes
      * gift card and store credit redemptions. The half-open period [period_start_at,
@@ -1851,7 +1855,7 @@ export type AnalyticsOverview = {
      * payments_count use currency; customer and subscription counts span currencies. Signed
      * monetary amount represented as integer minor units plus an ISO 4217 currency code.
      */
-    "net_volume_money": MoneyValue;
+    "net_volume_money"?: MoneyValue;
     /**
      * Customers selected by customer created_at in the period, across all currencies. The
      * half-open period [period_start_at, period_end_at) includes its start and excludes its end.
@@ -3536,10 +3540,17 @@ export type ApplyOrderGiftCardRequest = ({
      * this field or code. minLength: 1. pattern: ^gc_[0-9A-HJKMNP-TV-Z]{26}$. Example:
      * "gc_01KEZF7C00RT1618WYBM1Y94CG".
      */
+    "gift_card_id"?: string;
+    /**
+     * ID of a card in available_store_credit. Use the headless checkout token for the customer you
+     * attached to the order, or the credential issued by checkout email confirmation. Send either
+     * this field or code. minLength: 1. pattern: ^gc_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     */
     "store_credit_id"?: string;
 })
     & ((unknown)
-    | (({
+    | ((({
     /**
      * ID of a card in available_store_credit. Use the headless checkout token for the customer you
      * attached to the order, or the credential issued by checkout email confirmation. Send either
@@ -3547,7 +3558,17 @@ export type ApplyOrderGiftCardRequest = ({
      * "gc_01KEZF7C00RT1618WYBM1Y94CG".
      */
     "store_credit_id": string;
-}))
+})
+    | ({
+    /**
+     * ID of a card in available_store_credit. Use the headless checkout token for the customer you
+     * attached to the order, or the credential issued by checkout email confirmation. Send either
+     * this field or code. minLength: 1. pattern: ^gc_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     */
+    "gift_card_id": string;
+})
+    | (Record<string, unknown>)))
     | (Record<string, unknown>));
 /** The request body for: Apply a gift card to an order. */
 export type ApplyOrderGiftCardRequestInput = ({
@@ -3564,16 +3585,25 @@ export type ApplyOrderGiftCardRequestInput = ({
      * this field or code. minLength: 1. pattern: ^gc_[0-9A-HJKMNP-TV-Z]{26}$. Example:
      * "gc_01KEZF7C00RT1618WYBM1Y94CG".
      */
+    "gift_card_id"?: string;
+    /**
+     * ID of a card in available_store_credit. Use the headless checkout token for the customer you
+     * attached to the order, or the credential issued by checkout email confirmation. Send either
+     * this field or code. minLength: 1. pattern: ^gc_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     */
     "store_credit_id"?: string;
 })
     & ((({
     /** The gift card's code. Case, spaces and hyphens are ignored. minLength: 1. maxLength: 64. */
     "code": string;
 })
-    & ({
+    & (({
     "store_credit_id"?: never;
-}))
-    | (({
+}) & ({
+    "gift_card_id"?: never;
+})))
+    | ((({
     /**
      * ID of a card in available_store_credit. Use the headless checkout token for the customer you
      * attached to the order, or the credential issued by checkout email confirmation. Send either
@@ -3582,6 +3612,15 @@ export type ApplyOrderGiftCardRequestInput = ({
      */
     "store_credit_id": string;
 })
+    | ({
+    /**
+     * ID of a card in available_store_credit. Use the headless checkout token for the customer you
+     * attached to the order, or the credential issued by checkout email confirmation. Send either
+     * this field or code. minLength: 1. pattern: ^gc_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     */
+    "gift_card_id": string;
+}))
     & ({
     "code"?: never;
 })));

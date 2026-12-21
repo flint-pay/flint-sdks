@@ -1,1 +1,1 @@
-{"shared":"OrderChargeRequest","dependencies":["MetadataRequest","MoneyValue","OrderCalculatedChargeTaxRequest","OrderChargeRequest","SharedCodec2120","SharedCodec2121","SharedCodec557","SharedCodec559","TaxCalculationRequestRequest","TaxComponentRequestRequest","TaxJurisdictionRequest"]}
+{"shared":"OrderChargeRequest","dependencies":["MetadataRequest","MoneyValue","OrderCalculatedChargeTaxRequest","OrderChargeRequest","SharedCodec2137","SharedCodec2138","SharedCodec575","SharedCodec577","TaxCalculationRequestRequest","TaxComponentRequestRequest","TaxJurisdictionRequest"]}

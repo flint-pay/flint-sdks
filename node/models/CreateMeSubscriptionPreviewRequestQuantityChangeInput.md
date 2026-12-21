@@ -12,7 +12,7 @@ The `quantity_change` variant of `CreateMeSubscriptionPreviewRequest`.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `billing_starts` | Required | string | When the quantity change is billed. Previews price only prorated_now; period_end changes are billed at the next renewal. Values: `"prorated_now"`. |
+| `billing_starts` | Required | string | When the quantity change is billed. Previews price only prorated_now; period_end changes are billed at the next renewal. Values: `"prorated_now"`, `"next_renewal"`, `"period_end"`. |
 | `expected_version` | Optional | integer | Reject the preview if the subscription version has changed. Send the same value to change-quantity. Format: `uint64`. minimum: `1`. |
 | `line_items` | Required | Array of [SubscriptionQuantityChangeLineItemRequestInput](../models/SubscriptionQuantityChangeLineItemRequestInput.md#subscriptionquantitychangelineitemrequestinput) | The frozen adjustable subscription line and its quantity, within min_quantity and max_quantity. Omitted lines keep their quantities. minItems: `1`. maxItems: `50`. |
 | `mode` | Required | string | The subscription change to preview. Values: `"quantity_change"`. |

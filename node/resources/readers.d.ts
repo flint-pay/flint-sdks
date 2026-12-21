@@ -60,9 +60,9 @@ export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declar
 export type { NextAction, MoneyValue, MoneyValueInput } from '../declarations/types-49.js';
 export type { SimulateReaderRequestInput } from '../declarations/types-75.js';
 export type { UpdateReaderRequestInput } from '../declarations/types-84.js';
-export type { DisputesAcceptParams } from '../declarations/types-27.js';
-export { makeCreateReaderRequest, makeCreateSmartReaderRequest } from '../declarations/types-91.js';
-export { makeCreateTapToPayReaderRequest } from '../declarations/types-92.js';
+export type { DisputesAcceptParams } from '../declarations/types-28.js';
+export { makeCreateReaderRequest } from '../declarations/types-91.js';
+export { makeCreateSmartReaderRequest, makeCreateTapToPayReaderRequest } from '../declarations/types-92.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
 export { makeSimulateReaderRequest } from '../declarations/types-100.js';
 export { makeUpdateReaderRequest } from '../declarations/types-102.js';

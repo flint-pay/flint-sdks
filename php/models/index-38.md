@@ -1,7 +1,17 @@
 [Model index](../MODELS.md)
 
-# WebhookSnapshotReturnInspectionInput to DisputeResponseSessionResponse
+# WebhookSnapshotInvoiceManualPaymentInput to DeliveryProfileResponse
 
+- [WebhookSnapshotInvoiceManualPaymentInput](WebhookSnapshotInvoiceManualPaymentInput.md)
+- [WebhookSnapshotInvoicePaymentAttemptInput](WebhookSnapshotInvoicePaymentAttemptInput.md)
+- [WebhookSnapshotLicenseKeyInput](WebhookSnapshotLicenseKeyInput.md)
+- [WebhookSnapshotOrderPaymentAttemptInput](WebhookSnapshotOrderPaymentAttemptInput.md)
+- [WebhookSnapshotOrderPaymentAttemptPreviousAttributesInput](WebhookSnapshotOrderPaymentAttemptPreviousAttributesInput.md)
+- [WebhookSnapshotPayoutInput](WebhookSnapshotPayoutInput.md)
+- [WebhookSnapshotRefundInput](WebhookSnapshotRefundInput.md)
+- [WebhookSnapshotRefundPreviousAttributesInput](WebhookSnapshotRefundPreviousAttributesInput.md)
+- [WebhookSnapshotReturnInput](WebhookSnapshotReturnInput.md)
+- [WebhookSnapshotReturnDispositionInput](WebhookSnapshotReturnDispositionInput.md)
 - [WebhookSnapshotReturnInspectionInput](WebhookSnapshotReturnInspectionInput.md)
 - [WebhookSnapshotReturnLineItemInput](WebhookSnapshotReturnLineItemInput.md)
 - [WebhookSnapshotReturnReceiptInput](WebhookSnapshotReturnReceiptInput.md)
@@ -92,14 +102,4 @@
 - [DeliveryMethodResponse](DeliveryMethodResponse.md)
 - [DeliveryPreviewResponse](DeliveryPreviewResponse.md)
 - [DeliveryProfileResponse](DeliveryProfileResponse.md)
-- [DeliveryQuoteResponse](DeliveryQuoteResponse.md)
-- [DeliveryRateCallbackWithSecretResponse](DeliveryRateCallbackWithSecretResponse.md)
-- [DeliveryRateCallbackTestDeliveryResponse](DeliveryRateCallbackTestDeliveryResponse.md)
-- [DeliveryRevocationResponse](DeliveryRevocationResponse.md)
-- [DeliverySelectionResultResponse](DeliverySelectionResultResponse.md)
-- [DeliveryZoneResponse](DeliveryZoneResponse.md)
-- [DemoSessionResponse](DemoSessionResponse.md)
-- [DeviceResponse](DeviceResponse.md)
-- [DiscountPreviewResponse](DiscountPreviewResponse.md)
-- [DisputeResponseSessionResponse](DisputeResponseSessionResponse.md)
 

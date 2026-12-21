@@ -42,7 +42,7 @@ export type { CheckoutBuyerContact } from '../declarations/types-6.js';
 export type { DeferredPromotion } from '../declarations/types-19.js';
 export type { PricingAmounts } from '../declarations/types-62.js';
 export type { OrderSettlementAmounts } from '../declarations/types-52.js';
-export type { SettlementAmounts } from '../declarations/types-73.js';
+export type { SettlementAmounts } from '../declarations/types-74.js';
 export type { ResourceReference, ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export { makeMoneyValue } from '../declarations/types-96.js';

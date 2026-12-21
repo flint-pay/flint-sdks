@@ -43,11 +43,11 @@ anyOf variant 2.
 
 ### InvoiceScheduleEntryPreviousAttributes.collection_pending_money variant 1.amount
 
-Declared alternatives: [BalanceTransactionFeeDetailPreviousAttributes.amount_money variant 1.amount](../models/BalanceTransactionFeeDetailPreviousAttributes.md#balancetransactionfeedetailpreviousattributesamount_money-variant-1amount).
+Declared alternatives: [BalanceReservePreviousAttributes.reserved_money variant 1.amount](../models/BalanceReservePreviousAttributes.md#balancereservepreviousattributesreserved_money-variant-1amount).
 
 ### InvoiceScheduleEntryPreviousAttributes.collection_pending_money variant 1.currency
 
-Declared alternatives: [BalanceTransactionFeeDetailPreviousAttributes.amount_money variant 1.currency](../models/BalanceTransactionFeeDetailPreviousAttributes.md#balancetransactionfeedetailpreviousattributesamount_money-variant-1currency).
+Declared alternatives: [BalanceReservePolicyFixedPreviousAttributes.amount_money variant 1.currency](../models/BalanceReservePolicyFixedPreviousAttributes.md#balancereservepolicyfixedpreviousattributesamount_money-variant-1currency).
 
 ### InvoiceScheduleEntryPreviousAttributes.credited_money
 
@@ -70,11 +70,11 @@ anyOf variant 2.
 
 ### InvoiceScheduleEntryPreviousAttributes.credited_money variant 1.amount
 
-Declared alternatives: [BalanceTransactionFeeDetailPreviousAttributes.amount_money variant 1.amount](../models/BalanceTransactionFeeDetailPreviousAttributes.md#balancetransactionfeedetailpreviousattributesamount_money-variant-1amount).
+Declared alternatives: [BalanceReservePreviousAttributes.reserved_money variant 1.amount](../models/BalanceReservePreviousAttributes.md#balancereservepreviousattributesreserved_money-variant-1amount).
 
 ### InvoiceScheduleEntryPreviousAttributes.credited_money variant 1.currency
 
-Declared alternatives: [BalanceTransactionFeeDetailPreviousAttributes.amount_money variant 1.currency](../models/BalanceTransactionFeeDetailPreviousAttributes.md#balancetransactionfeedetailpreviousattributesamount_money-variant-1currency).
+Declared alternatives: [BalanceReservePolicyFixedPreviousAttributes.amount_money variant 1.currency](../models/BalanceReservePolicyFixedPreviousAttributes.md#balancereservepolicyfixedpreviousattributesamount_money-variant-1currency).
 
 ### InvoiceScheduleEntryPreviousAttributes.invoice_schedule_entry_id
 
@@ -125,11 +125,11 @@ anyOf variant 2.
 
 ### InvoiceScheduleEntryPreviousAttributes.outstanding_money variant 1.amount
 
-Declared alternatives: [BalanceTransactionFeeDetailPreviousAttributes.amount_money variant 1.amount](../models/BalanceTransactionFeeDetailPreviousAttributes.md#balancetransactionfeedetailpreviousattributesamount_money-variant-1amount).
+Declared alternatives: [BalanceReservePreviousAttributes.reserved_money variant 1.amount](../models/BalanceReservePreviousAttributes.md#balancereservepreviousattributesreserved_money-variant-1amount).
 
 ### InvoiceScheduleEntryPreviousAttributes.outstanding_money variant 1.currency
 
-Declared alternatives: [BalanceTransactionFeeDetailPreviousAttributes.amount_money variant 1.currency](../models/BalanceTransactionFeeDetailPreviousAttributes.md#balancetransactionfeedetailpreviousattributesamount_money-variant-1currency).
+Declared alternatives: [BalanceReservePolicyFixedPreviousAttributes.amount_money variant 1.currency](../models/BalanceReservePolicyFixedPreviousAttributes.md#balancereservepolicyfixedpreviousattributesamount_money-variant-1currency).
 
 ### InvoiceScheduleEntryPreviousAttributes.paid_money
 
@@ -152,11 +152,11 @@ anyOf variant 2.
 
 ### InvoiceScheduleEntryPreviousAttributes.paid_money variant 1.amount
 
-Declared alternatives: [BalanceTransactionFeeDetailPreviousAttributes.amount_money variant 1.amount](../models/BalanceTransactionFeeDetailPreviousAttributes.md#balancetransactionfeedetailpreviousattributesamount_money-variant-1amount).
+Declared alternatives: [BalanceReservePreviousAttributes.reserved_money variant 1.amount](../models/BalanceReservePreviousAttributes.md#balancereservepreviousattributesreserved_money-variant-1amount).
 
 ### InvoiceScheduleEntryPreviousAttributes.paid_money variant 1.currency
 
-Declared alternatives: [BalanceTransactionFeeDetailPreviousAttributes.amount_money variant 1.currency](../models/BalanceTransactionFeeDetailPreviousAttributes.md#balancetransactionfeedetailpreviousattributesamount_money-variant-1currency).
+Declared alternatives: [BalanceReservePolicyFixedPreviousAttributes.amount_money variant 1.currency](../models/BalanceReservePolicyFixedPreviousAttributes.md#balancereservepolicyfixedpreviousattributesamount_money-variant-1currency).
 
 ### InvoiceScheduleEntryPreviousAttributes.status
 
@@ -193,11 +193,11 @@ anyOf variant 2.
 
 ### InvoiceScheduleEntryPreviousAttributes.total_money variant 1.amount
 
-Declared alternatives: [BalanceTransactionFeeDetailPreviousAttributes.amount_money variant 1.amount](../models/BalanceTransactionFeeDetailPreviousAttributes.md#balancetransactionfeedetailpreviousattributesamount_money-variant-1amount).
+Declared alternatives: [BalanceReservePreviousAttributes.reserved_money variant 1.amount](../models/BalanceReservePreviousAttributes.md#balancereservepreviousattributesreserved_money-variant-1amount).
 
 ### InvoiceScheduleEntryPreviousAttributes.total_money variant 1.currency
 
-Declared alternatives: [BalanceTransactionFeeDetailPreviousAttributes.amount_money variant 1.currency](../models/BalanceTransactionFeeDetailPreviousAttributes.md#balancetransactionfeedetailpreviousattributesamount_money-variant-1currency).
+Declared alternatives: [BalanceReservePolicyFixedPreviousAttributes.amount_money variant 1.currency](../models/BalanceReservePolicyFixedPreviousAttributes.md#balancereservepolicyfixedpreviousattributesamount_money-variant-1currency).
 
 ### InvoiceScheduleEntryPreviousAttributes.written_off_money
 
@@ -220,9 +220,9 @@ anyOf variant 2.
 
 ### InvoiceScheduleEntryPreviousAttributes.written_off_money variant 1.amount
 
-Declared alternatives: [BalanceTransactionFeeDetailPreviousAttributes.amount_money variant 1.amount](../models/BalanceTransactionFeeDetailPreviousAttributes.md#balancetransactionfeedetailpreviousattributesamount_money-variant-1amount).
+Declared alternatives: [BalanceReservePreviousAttributes.reserved_money variant 1.amount](../models/BalanceReservePreviousAttributes.md#balancereservepreviousattributesreserved_money-variant-1amount).
 
 ### InvoiceScheduleEntryPreviousAttributes.written_off_money variant 1.currency
 
-Declared alternatives: [BalanceTransactionFeeDetailPreviousAttributes.amount_money variant 1.currency](../models/BalanceTransactionFeeDetailPreviousAttributes.md#balancetransactionfeedetailpreviousattributesamount_money-variant-1currency).
+Declared alternatives: [BalanceReservePolicyFixedPreviousAttributes.amount_money variant 1.currency](../models/BalanceReservePolicyFixedPreviousAttributes.md#balancereservepolicyfixedpreviousattributesamount_money-variant-1currency).
 

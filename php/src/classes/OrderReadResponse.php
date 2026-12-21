@@ -9,7 +9,7 @@ namespace Flint;
 final class OrderReadResponse extends Model {
     /** @param array{'data': mixed, 'meta'?: mixed, 'request_id': string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('OrderReadResponse')); }
-    /** Resource, collection, or operation result returned by this request. A customer's purchase and its payment and fulfillment progress.
+    /** Resource, collection, or operation result returned by this request. An order read with net dispute losses for eligible buyer credentials. A customer's purchase and its payment and fulfillment progress.
      * @return OrderRead
      */
     public function getData(): OrderRead { return $this->get('data'); }

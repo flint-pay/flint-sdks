@@ -1,7 +1,18 @@
 [Model index](../MODELS.md)
 
-# PaymentCollection to SubscriptionPromotionRecurrenceRepeating
+# TaxComponentRequest to SubscriptionDeliveryHold
 
+- [TaxComponentRequest](TaxComponentRequest.md)
+- [TaxCalculationRequest](TaxCalculationRequest.md)
+- [OrderCalculatedLineItemTax](OrderCalculatedLineItemTax.md)
+- [Dimensions](Dimensions.md)
+- [Weight](Weight.md)
+- [OrderLineItem](OrderLineItem.md)
+- [LoyaltyPointsName](LoyaltyPointsName.md)
+- [OrderLoyalty](OrderLoyalty.md)
+- [SelectableOrderPaymentIntent](SelectableOrderPaymentIntent.md)
+- [PaymentCollectionStripeElements](PaymentCollectionStripeElements.md)
+- [PaymentCollectionStripe](PaymentCollectionStripe.md)
 - [PaymentCollection](PaymentCollection.md)
 - [OrderReturnCreditSettlement](OrderReturnCreditSettlement.md)
 - [SetupCollectionStripe](SetupCollectionStripe.md)
@@ -91,15 +102,4 @@
 - [SubscriptionDeliveryDestination](SubscriptionDeliveryDestination.md)
 - [SubscriptionDelivery](SubscriptionDelivery.md)
 - [SubscriptionDeliveryHold](SubscriptionDeliveryHold.md)
-- [SubscriptionGiftRecipient](SubscriptionGiftRecipient.md)
-- [SubscriptionInventoryWait](SubscriptionInventoryWait.md)
-- [SubscriptionLineItem](SubscriptionLineItem.md)
-- [SubscriptionPausedDeliveryHold](SubscriptionPausedDeliveryHold.md)
-- [CardDetails](CardDetails.md)
-- [ExpandedPaymentMethodSummary](ExpandedPaymentMethodSummary.md)
-- [PlatformFeeRuleFixedFeeMoney](PlatformFeeRuleFixedFeeMoney.md)
-- [PlatformFeeRuleMaximumFeeMoney](PlatformFeeRuleMaximumFeeMoney.md)
-- [PlatformFeeRule](PlatformFeeRule.md)
-- [SubscriptionPromotionRecurrenceOnce](SubscriptionPromotionRecurrenceOnce.md)
-- [SubscriptionPromotionRecurrenceRepeating](SubscriptionPromotionRecurrenceRepeating.md)
 

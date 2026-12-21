@@ -20,7 +20,7 @@ The fixed amount per payment.
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `amount` | Conditional | (integer string or null) | Amount in the currency's minor unit, such as cents for USD. `amount`: [declared alternatives](../models/PlatformFeeRulePreviousAttributesInput.md#platformfeerulepreviousattributesinputfixed_fee_money-variant-1amount). |
-| `currency` | Conditional | string or null | Three-letter uppercase ISO 4217 currency code for this amount, such as USD. `currency`: [declared alternatives](../models/MoneyValuePreviousAttributesInput.md#moneyvaluepreviousattributesinputcurrency). |
+| `currency` | Conditional | string or null | Three-letter uppercase ISO 4217 currency code for this amount, such as USD. `currency`: [declared alternatives](../models/BalanceReservePolicyFixedPreviousAttributesInput.md#balancereservepolicyfixedpreviousattributesinputamount_money-variant-1currency). |
 
 ### PlatformFeeRulePreviousAttributesInput.fixed_fee_money variant 1
 
@@ -57,7 +57,7 @@ anyOf group 2 variant 1: Amount in the currency's minor unit, such as cents for 
 
 ### PlatformFeeRulePreviousAttributesInput.fixed_fee_money variant 1.currency
 
-Declared alternatives: [MoneyValuePreviousAttributesInput.currency](../models/MoneyValuePreviousAttributesInput.md#moneyvaluepreviousattributesinputcurrency).
+Declared alternatives: [BalanceReservePolicyFixedPreviousAttributesInput.amount_money variant 1.currency](../models/BalanceReservePolicyFixedPreviousAttributesInput.md#balancereservepolicyfixedpreviousattributesinputamount_money-variant-1currency).
 
 ### PlatformFeeRulePreviousAttributesInput.maximum_fee_money
 
@@ -84,7 +84,7 @@ Declared alternatives: [PlatformFeeRulePreviousAttributesInput.fixed_fee_money v
 
 ### PlatformFeeRulePreviousAttributesInput.maximum_fee_money variant 1.currency
 
-Declared alternatives: [MoneyValuePreviousAttributesInput.currency](../models/MoneyValuePreviousAttributesInput.md#moneyvaluepreviousattributesinputcurrency).
+Declared alternatives: [BalanceReservePolicyFixedPreviousAttributesInput.amount_money variant 1.currency](../models/BalanceReservePolicyFixedPreviousAttributesInput.md#balancereservepolicyfixedpreviousattributesinputamount_money-variant-1currency).
 
 ### PlatformFeeRulePreviousAttributesInput.partner_app_id
 

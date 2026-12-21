@@ -44,15 +44,21 @@ export type {
     WebhookDeliveryAction,
     WebhookDeliveryActionResponse
 } from '../declarations/types-85.js';
-export type { RequestOptions, ResendWebhookDeliveryRequestInput, ResendWebhookDeliveryRequest } from '../declarations/types-67.js';
+export type { RequestOptions } from '../declarations/types-67.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreateWebhookDeliveryRequestInput, Credentials, CreateWebhookDeliveryRequest } from '../declarations/types-16.js';
 export type { AuthMode } from '../declarations/types-1.js';
-export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
+export type {
+    ResponseMeta,
+    ResponseWarning,
+    ResourceReference,
+    ResendWebhookDeliveryRequestInput,
+    ResendWebhookDeliveryRequest
+} from '../declarations/types-68.js';
 export type { NextAction, MoneyValue } from '../declarations/types-49.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
-export type { DisputesAcceptParams } from '../declarations/types-27.js';
+export type { DisputesAcceptParams } from '../declarations/types-28.js';
 export type { CustomersListAddressesParams } from '../declarations/types-19.js';
 export { makeCreateWebhookDeliveryRequest } from '../declarations/types-92.js';
 export { makeMoneyValue } from '../declarations/types-96.js';

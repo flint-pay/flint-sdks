@@ -12,7 +12,7 @@ namespace Flint;
  * @property-read list<MoneyValueInput|array<array-key, mixed>|\stdClass> $refunded_totals
  * Presence-aware input; omitted fields throw when accessed. */
 final class PaymentLinkSalesSummaryInput extends Model {
-    /** @param array{'attempted_payment_count': int, 'checked_in_ticket_count': int, 'computed_at': string|\DateTimeInterface, 'dispute_lost_totals': list<MoneyValueInput|array<array-key, mixed>|\stdClass>, 'failed_payment_count': int, 'paid_order_count': int, 'paid_totals': list<MoneyValueInput|array<array-key, mixed>|\stdClass>, 'refunded_totals': list<MoneyValueInput|array<array-key, mixed>|\stdClass>, ...}|object $values */
+    /** @param array{'attempted_payment_count': int, 'checked_in_ticket_count': int, 'computed_at': string|\DateTimeInterface, 'dispute_lost_totals'?: list<MoneyValueInput|array<array-key, mixed>|\stdClass>, 'failed_payment_count': int, 'paid_order_count': int, 'paid_totals': list<MoneyValueInput|array<array-key, mixed>|\stdClass>, 'refunded_totals': list<MoneyValueInput|array<array-key, mixed>|\stdClass>, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PaymentLinkSalesSummaryInput')); }
     /** All recorded card attempts from this link, including pending attempts and retries. Format: int64.
      * @return int

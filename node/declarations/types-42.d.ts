@@ -1,22 +1,1672 @@
-import type { MerchantWebhookEnvelope, MetadataMap } from './types-48.js';
-import type { PartnerWebhookEnvelope } from './types-55.js';
-import type { ReturnActor, ResponseMeta, ReturnActivity, ReturnDisposition } from './types-68.js';
-import type { LicenseKeyPool, LicenseKey, LicenseKeyActivation } from './types-41.js';
-import type { InputValue } from '../runtime.js';
-import type { CreateLicenseKeyPoolKeysRequestInput, CreateLicenseKeyPoolRequestInput } from './types-12.js';
-import type { DisputesAcceptParams, DisableLicenseKeyRequestInput } from './types-27.js';
-import type { RemoveLicenseKeyPoolKeysRequestInput, ResendLicenseKeyRequestInput } from './types-67.js';
-import type { UpdateLicenseKeyPoolRequestInput, UpdateLicenseKeyRequestInput } from './types-83.js';
 import type {
     ExpandedCustomerSummary,
     ExpandedCustomerSummaryPreviousAttributes,
     ExpandedOrderSummary,
-    ExpandedOrderSummaryPreviousAttributes
+    ExpandedOrderSummaryPreviousAttributes,
+    DisputesAcceptParams
 } from './types-28.js';
+import type { MerchantWebhookEnvelope, MetadataMap } from './types-48.js';
+import type { InventoryRoutingSource, InventoryRoutingSourcePreviousAttributes } from './types-36.js';
+import type { CheckoutLicenseKey } from './types-7.js';
+import type { ResponseMeta, ReturnActor } from './types-68.js';
+import type { PartnerWebhookEnvelope } from './types-55.js';
+import type { InputValue } from '../runtime.js';
+import type { CreateLicenseKeyPoolKeysRequestInput, CreateLicenseKeyPoolRequestInput } from './types-12.js';
+import type { RemoveLicenseKeyPoolKeysRequestInput, ResendLicenseKeyRequestInput } from './types-67.js';
+import type { UpdateLicenseKeyPoolRequestInput, UpdateLicenseKeyRequestInput } from './types-83.js';
+import type { LicenseKey, LicenseKeyActivation } from './types-41.js';
+import type { DisableLicenseKeyRequestInput } from './types-27.js';
 import type { LookupLicenseKeyRequestInput } from './types-43.js';
 import type { RevealLicenseKeyRequestInput } from './types-72.js';
 import type { ValidateLicenseKeyRequestInput } from './types-85.js';
-import type { ReturnInspection, ReturnLineItem, ReturnPolicy } from './types-69.js';
+/**
+ * The `license_key.expired` webhook payload for the `merchant` event source. Fields shared by
+ * merchant webhook payloads.
+ */
+export type LicenseKeyExpiredMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.activation_limit (Required): integer or null. Maximum active
+     * installations. Null when activations are unlimited. Format: int32.
+     * object.active_activation_count (Required): integer. Number of currently active
+     * installations. Format: int32. object.bundle_component_id (Optional): string or null. ID of
+     * the component in the order line's bundle_components that this key was issued for. Null when
+     * the key belongs to a non-bundle order line or a subscription line. Example:
+     * "bunc_01KEZF7C00CQASEZGAPEANTGD1". object.created_at (Required): string. When the license
+     * key was issued. Format: date-time. Example: "2026-08-02T16:00:00Z". object.customer
+     * (Optional): {@link ExpandedCustomerSummary} or null. The linked customer. Present only when
+     * `expand` includes `customer`; `null` when expanded and there is no related customer.
+     * object.customer.anyOf[1] (Value): {@link ExpandedCustomerSummary}. A customer's summary
+     * fields, returned in place of a customer ID when the customer is expanded.
+     * object.customer.anyOf[2] (Value): null. object.customer_id (Required): string or null. The
+     * current customer of the owning order or subscription. Null when the order has no linked
+     * customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". object.expires_at (Required): string or
+     * null. When the key expires. Null when no expiry is set. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". object.key_last4 (Required): string or null. Last four characters of
+     * the assigned key. Null when the key is awaiting assignment. object.license_key_id
+     * (Required): string. Unique license key ID with the lk_ prefix. Example:
+     * "lk_01KEZF7C000QD7VJ83G43V0NSN". object.license_key_pool_id (Required): string or null. The
+     * source pool ID. Null when the key is generated. Example: "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
+     * object.metadata (Required): {@link MetadataMap}. Merchant-defined key-value pairs.
+     * Caller-owned key-value data stored on a resource. Keys starting with flint_ are reserved for
+     * Flint and are not returned. Writes follow the limits on MetadataInput and
+     * MetadataPatchInput; maps written before those limits may not satisfy them. object.order
+     * (Optional): {@link ExpandedOrderSummary} or null. The linked order. Present only when
+     * `expand` includes `order`; `null` when expanded and there is no related order.
+     * object.order.anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary fields,
+     * including status, payment and refund status, and pricing and settlement amounts, returned
+     * when the order is expanded. object.order.anyOf[2] (Value): null. object.order_id (Required):
+     * string or null. The owning order or the order that started the subscription. Null when a
+     * subscription has no starting order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     * object.order_line_item_id (Required): string or null. The owning order line. Null when the
+     * key belongs to a subscription line. Example: "li_01KEZF7C008YPRCK7VDKTGWR31".
+     * object.product_id (Required): string. The product ID. For a bundle key, this identifies the
+     * component's product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". object.restrictions
+     * (Required): Array of {@link LicenseKeyRestriction}. Restrictions currently in force.
+     * object.restrictions[] (Value): {@link LicenseKeyRestriction}. One occurrence of a cause
+     * keeping the key disabled. object.source (Required): string. How the key was supplied. Value
+     * enum: "generated", "pool". object.status (Required): string. Whether the key is usable.
+     * Expiry takes effect at expires_at. Value enum: "pending", "active", "disabled", "expired".
+     * object.subscription_id (Required): string or null. The owning subscription. Null when the
+     * key belongs to an order line. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     * object.subscription_line_item_id (Required): string or null. The owning subscription line.
+     * Null when the key belongs to an order line. Example: "sli_01KEZF7C00PPWVJ2N321V84ASA".
+     * object.supported_actions (Required): Array of string. Lifecycle actions currently available
+     * for this key. [] enum: "disable", "reinstate". object.supported_actions[] (Value): string.
+     * Value enum: "disable", "reinstate". object.unit_ordinal (Required): integer. The key's
+     * position on the owning line, starting at 1. For a bundle line, keys are numbered in
+     * bundle_components order. Use bundle_component_id to identify the component. Format: int32.
+     * object.updated_at (Required): string. When the license key version last changed. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.variant_id (Required): string. The
+     * product variant ID. For a bundle key, this identifies the component's variant. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX". object.version (Required): integer. Persisted version of
+     * this resource's owned state. Expanded resources and external observations can change
+     * independently. Format: uint64. minimum: 1. previous_attributes (Optional): object. Previous
+     * values of changed top-level fields in data.object, at this delivery's API version. Nested
+     * changes include the whole previous top-level value. A value is null when the field was
+     * absent before the change. Omitted when Flint did not record the previous state, including
+     * synthetic test events. previous_attributes.activation_limit (Optional): integer or null.
+     * Maximum active installations. Null when activations are unlimited.
+     * previous_attributes.activation_limit.anyOf[1] (Value): integer. Maximum active
+     * installations. Null when activations are unlimited. Format: int32.
+     * previous_attributes.activation_limit.anyOf[2] (Value): null.
+     * previous_attributes.active_activation_count (Optional): integer or null. Number of currently
+     * active installations. previous_attributes.active_activation_count.anyOf[1] (Value): integer.
+     * Number of currently active installations. Format: int32.
+     * previous_attributes.active_activation_count.anyOf[2] (Value): null.
+     * previous_attributes.bundle_component_id (Optional): string or null. ID of the component in
+     * the order line's bundle_components that this key was issued for. Null when the key belongs
+     * to a non-bundle order line or a subscription line.
+     * previous_attributes.bundle_component_id.anyOf[1] (Value): string. ID of the component in the
+     * order line's bundle_components that this key was issued for. Null when the key belongs to a
+     * non-bundle order line or a subscription line. Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1".
+     * previous_attributes.bundle_component_id.anyOf[2] (Value): null.
+     * previous_attributes.created_at (Optional): string or null. When the license key was issued.
+     * previous_attributes.created_at.anyOf[1] (Value): string. When the license key was issued.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
+     * (Value): null. previous_attributes.customer (Optional): {@link
+     * ExpandedCustomerSummaryPreviousAttributes} or null. The linked customer. Present only when
+     * `expand` includes `customer`; `null` when expanded and there is no related customer.
+     * previous_attributes.customer.anyOf[1] (Value): {@link
+     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
+     * null. previous_attributes.customer_id (Optional): string or null. The current customer of
+     * the owning order or subscription. Null when the order has no linked customer.
+     * previous_attributes.customer_id.anyOf[1] (Value): string. The current customer of the owning
+     * order or subscription. Null when the order has no linked customer. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value): null.
+     * previous_attributes.expires_at (Optional): string or null. When the key expires. Null when
+     * no expiry is set. previous_attributes.expires_at.anyOf[1] (Value): string. When the key
+     * expires. Null when no expiry is set. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.expires_at.anyOf[2] (Value): null. previous_attributes.key_last4
+     * (Optional): string or null. Last four characters of the assigned key. Null when the key is
+     * awaiting assignment. previous_attributes.key_last4.anyOf[1] (Value): string. Last four
+     * characters of the assigned key. Null when the key is awaiting assignment.
+     * previous_attributes.key_last4.anyOf[2] (Value): null. previous_attributes.license_key_id
+     * (Optional): string or null. Unique license key ID with the lk_ prefix.
+     * previous_attributes.license_key_id.anyOf[1] (Value): string. Unique license key ID with the
+     * lk_ prefix. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN".
+     * previous_attributes.license_key_id.anyOf[2] (Value): null.
+     * previous_attributes.license_key_pool_id (Optional): string or null. The source pool ID. Null
+     * when the key is generated. previous_attributes.license_key_pool_id.anyOf[1] (Value): string.
+     * The source pool ID. Null when the key is generated. Example:
+     * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H". previous_attributes.license_key_pool_id.anyOf[2] (Value):
+     * null. previous_attributes.metadata (Optional): {@link MetadataMap} or null. Merchant-defined
+     * key-value pairs. previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
+     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.order (Optional):
+     * {@link ExpandedOrderSummaryPreviousAttributes} or null. The linked order. Present only when
+     * `expand` includes `order`; `null` when expanded and there is no related order.
+     * previous_attributes.order.anyOf[1] (Value): {@link ExpandedOrderSummaryPreviousAttributes}.
+     * previous_attributes.order.anyOf[2] (Value): null. previous_attributes.order_id (Optional):
+     * string or null. The owning order or the order that started the subscription. Null when a
+     * subscription has no starting order. previous_attributes.order_id.anyOf[1] (Value): string.
+     * The owning order or the order that started the subscription. Null when a subscription has no
+     * starting order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     * previous_attributes.order_id.anyOf[2] (Value): null. previous_attributes.order_line_item_id
+     * (Optional): string or null. The owning order line. Null when the key belongs to a
+     * subscription line. previous_attributes.order_line_item_id.anyOf[1] (Value): string. The
+     * owning order line. Null when the key belongs to a subscription line. Example:
+     * "li_01KEZF7C008YPRCK7VDKTGWR31". previous_attributes.order_line_item_id.anyOf[2] (Value):
+     * null. previous_attributes.product_id (Optional): string or null. The product ID. For a
+     * bundle key, this identifies the component's product. previous_attributes.product_id.anyOf[1]
+     * (Value): string. The product ID. For a bundle key, this identifies the component's product.
+     * Example: "prod_01KEZF7C00BVSHCNWVH528HB66". previous_attributes.product_id.anyOf[2] (Value):
+     * null. previous_attributes.restrictions (Optional): Array of {@link
+     * LicenseKeyRestrictionPreviousAttributes} or null. Restrictions currently in force.
+     * previous_attributes.restrictions.anyOf[1] (Value): Array of {@link
+     * LicenseKeyRestrictionPreviousAttributes}. Restrictions currently in force.
+     * previous_attributes.restrictions.anyOf[1][] (Value): {@link
+     * LicenseKeyRestrictionPreviousAttributes}. previous_attributes.restrictions.anyOf[2] (Value):
+     * null. previous_attributes.source (Optional): string or null. How the key was supplied. Value
+     * enum: "generated", "pool". previous_attributes.source.anyOf[1] (Value): string. How the key
+     * was supplied. Value enum: "generated", "pool". previous_attributes.source.anyOf[2] (Value):
+     * null. previous_attributes.status (Optional): string or null. Whether the key is usable.
+     * Expiry takes effect at expires_at. Value enum: "pending", "active", "disabled", "expired".
+     * previous_attributes.status.anyOf[1] (Value): string. Whether the key is usable. Expiry takes
+     * effect at expires_at. Value enum: "pending", "active", "disabled", "expired".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_id
+     * (Optional): string or null. The owning subscription. Null when the key belongs to an order
+     * line. previous_attributes.subscription_id.anyOf[1] (Value): string. The owning subscription.
+     * Null when the key belongs to an order line. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     * previous_attributes.subscription_id.anyOf[2] (Value): null.
+     * previous_attributes.subscription_line_item_id (Optional): string or null. The owning
+     * subscription line. Null when the key belongs to an order line.
+     * previous_attributes.subscription_line_item_id.anyOf[1] (Value): string. The owning
+     * subscription line. Null when the key belongs to an order line. Example:
+     * "sli_01KEZF7C00PPWVJ2N321V84ASA". previous_attributes.subscription_line_item_id.anyOf[2]
+     * (Value): null. previous_attributes.supported_actions (Optional): Array of string or null.
+     * Lifecycle actions currently available for this key. [] enum: "disable", "reinstate".
+     * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
+     * currently available for this key. [] enum: "disable", "reinstate".
+     * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "disable",
+     * "reinstate". previous_attributes.supported_actions.anyOf[2] (Value): null.
+     * previous_attributes.unit_ordinal (Optional): integer or null. The key's position on the
+     * owning line, starting at 1. For a bundle line, keys are numbered in bundle_components order.
+     * Use bundle_component_id to identify the component. previous_attributes.unit_ordinal.anyOf[1]
+     * (Value): integer. The key's position on the owning line, starting at 1. For a bundle line,
+     * keys are numbered in bundle_components order. Use bundle_component_id to identify the
+     * component. Format: int32. previous_attributes.unit_ordinal.anyOf[2] (Value): null.
+     * previous_attributes.updated_at (Optional): string or null. When the license key version last
+     * changed. previous_attributes.updated_at.anyOf[1] (Value): string. When the license key
+     * version last changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.variant_id
+     * (Optional): string or null. The product variant ID. For a bundle key, this identifies the
+     * component's variant. previous_attributes.variant_id.anyOf[1] (Value): string. The product
+     * variant ID. For a bundle key, this identifies the component's variant. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX". previous_attributes.variant_id.anyOf[2] (Value): null.
+     * previous_attributes.version (Optional): integer or null. Persisted version of this
+     * resource's owned state. Expanded resources and external observations can change
+     * independently. previous_attributes.version.anyOf[1] (Value): integer. Persisted version of
+     * this resource's owned state. Expanded resources and external observations can change
+     * independently. Format: uint64. minimum: 1. previous_attributes.version.anyOf[2] (Value):
+     * null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * activation_limit (Required): integer or null. Maximum active installations. Null when
+         * activations are unlimited. Format: int32. active_activation_count (Required): integer.
+         * Number of currently active installations. Format: int32. bundle_component_id (Optional):
+         * string or null. ID of the component in the order line's bundle_components that this key
+         * was issued for. Null when the key belongs to a non-bundle order line or a subscription
+         * line. Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1". created_at (Required): string. When
+         * the license key was issued. Format: date-time. Example: "2026-08-02T16:00:00Z". customer
+         * (Optional): {@link ExpandedCustomerSummary} or null. The linked customer. Present only
+         * when `expand` includes `customer`; `null` when expanded and there is no related
+         * customer. customer.anyOf[1] (Value): {@link ExpandedCustomerSummary}. A customer's
+         * summary fields, returned in place of a customer ID when the customer is expanded.
+         * customer.anyOf[2] (Value): null. customer_id (Required): string or null. The current
+         * customer of the owning order or subscription. Null when the order has no linked
+         * customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". expires_at (Required): string or
+         * null. When the key expires. Null when no expiry is set. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". key_last4 (Required): string or null. Last four characters of
+         * the assigned key. Null when the key is awaiting assignment. license_key_id (Required):
+         * string. Unique license key ID with the lk_ prefix. Example:
+         * "lk_01KEZF7C000QD7VJ83G43V0NSN". license_key_pool_id (Required): string or null. The
+         * source pool ID. Null when the key is generated. Example:
+         * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H". metadata (Required): {@link MetadataMap}.
+         * Merchant-defined key-value pairs. Caller-owned key-value data stored on a resource. Keys
+         * starting with flint_ are reserved for Flint and are not returned. Writes follow the
+         * limits on MetadataInput and MetadataPatchInput; maps written before those limits may not
+         * satisfy them. order (Optional): {@link ExpandedOrderSummary} or null. The linked order.
+         * Present only when `expand` includes `order`; `null` when expanded and there is no
+         * related order. order.anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary
+         * fields, including status, payment and refund status, and pricing and settlement amounts,
+         * returned when the order is expanded. order.anyOf[2] (Value): null. order_id (Required):
+         * string or null. The owning order or the order that started the subscription. Null when a
+         * subscription has no starting order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+         * order_line_item_id (Required): string or null. The owning order line. Null when the key
+         * belongs to a subscription line. Example: "li_01KEZF7C008YPRCK7VDKTGWR31". product_id
+         * (Required): string. The product ID. For a bundle key, this identifies the component's
+         * product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". restrictions (Required): Array of
+         * {@link LicenseKeyRestriction}. Restrictions currently in force. restrictions[] (Value):
+         * {@link LicenseKeyRestriction}. One occurrence of a cause keeping the key disabled.
+         * source (Required): string. How the key was supplied. Value enum: "generated", "pool".
+         * status (Required): string. Whether the key is usable. Expiry takes effect at expires_at.
+         * Value enum: "pending", "active", "disabled", "expired". subscription_id (Required):
+         * string or null. The owning subscription. Null when the key belongs to an order line.
+         * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". subscription_line_item_id (Required): string
+         * or null. The owning subscription line. Null when the key belongs to an order line.
+         * Example: "sli_01KEZF7C00PPWVJ2N321V84ASA". supported_actions (Required): Array of
+         * string. Lifecycle actions currently available for this key. [] enum: "disable",
+         * "reinstate". supported_actions[] (Value): string. Value enum: "disable", "reinstate".
+         * unit_ordinal (Required): integer. The key's position on the owning line, starting at 1.
+         * For a bundle line, keys are numbered in bundle_components order. Use bundle_component_id
+         * to identify the component. Format: int32. updated_at (Required): string. When the
+         * license key version last changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * variant_id (Required): string. The product variant ID. For a bundle key, this identifies
+         * the component's variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". version (Required):
+         * integer. Persisted version of this resource's owned state. Expanded resources and
+         * external observations can change independently. Format: uint64. minimum: 1.
+         */
+        "object": {
+            /** Maximum active installations. Null when activations are unlimited. Format: int32. */
+            "activation_limit": number | null;
+            /** Number of currently active installations. Format: int32. */
+            "active_activation_count": number;
+            /**
+             * ID of the component in the order line's bundle_components that this key was issued
+             * for. Null when the key belongs to a non-bundle order line or a subscription line.
+             * Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1".
+             */
+            "bundle_component_id"?: string | null;
+            /**
+             * When the license key was issued. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             */
+            "created_at": string;
+            /**
+             * The linked customer. Present only when `expand` includes `customer`; `null` when
+             * expanded and there is no related customer. anyOf[1] (Value): {@link
+             * ExpandedCustomerSummary}. A customer's summary fields, returned in place of a
+             * customer ID when the customer is expanded. anyOf[2] (Value): null.
+             */
+            "customer"?: ((ExpandedCustomerSummary) | (null));
+            /**
+             * The current customer of the owning order or subscription. Null when the order has no
+             * linked customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+             */
+            "customer_id": string | null;
+            /**
+             * When the key expires. Null when no expiry is set. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "expires_at": string | null;
+            /**
+             * Last four characters of the assigned key. Null when the key is awaiting assignment.
+             */
+            "key_last4": string | null;
+            /**
+             * Unique license key ID with the lk_ prefix. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN".
+             */
+            "license_key_id": string;
+            /**
+             * The source pool ID. Null when the key is generated. Example:
+             * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
+             */
+            "license_key_pool_id": string | null;
+            /**
+             * Merchant-defined key-value pairs. Caller-owned key-value data stored on a resource.
+             * Keys starting with flint_ are reserved for Flint and are not returned. Writes follow
+             * the limits on MetadataInput and MetadataPatchInput; maps written before those limits
+             * may not satisfy them.
+             */
+            "metadata": MetadataMap;
+            /**
+             * The linked order. Present only when `expand` includes `order`; `null` when expanded
+             * and there is no related order. anyOf[1] (Value): {@link ExpandedOrderSummary}. An
+             * order's summary fields, including status, payment and refund status, and pricing and
+             * settlement amounts, returned when the order is expanded. anyOf[2] (Value): null.
+             */
+            "order"?: ((ExpandedOrderSummary) | (null));
+            /**
+             * The owning order or the order that started the subscription. Null when a
+             * subscription has no starting order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+             */
+            "order_id": string | null;
+            /**
+             * The owning order line. Null when the key belongs to a subscription line. Example:
+             * "li_01KEZF7C008YPRCK7VDKTGWR31".
+             */
+            "order_line_item_id": string | null;
+            /**
+             * The product ID. For a bundle key, this identifies the component's product. Example:
+             * "prod_01KEZF7C00BVSHCNWVH528HB66".
+             */
+            "product_id": string;
+            /**
+             * Restrictions currently in force. [] (Value): {@link LicenseKeyRestriction}. One
+             * occurrence of a cause keeping the key disabled.
+             */
+            "restrictions": Array<LicenseKeyRestriction>;
+            /** How the key was supplied. Value enum: "generated", "pool". */
+            "source": "generated" | "pool" | (string & {});
+            /**
+             * Whether the key is usable. Expiry takes effect at expires_at. Value enum: "pending",
+             * "active", "disabled", "expired".
+             */
+            "status": "pending" | "active" | "disabled" | "expired" | (string & {});
+            /**
+             * The owning subscription. Null when the key belongs to an order line. Example:
+             * "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+             */
+            "subscription_id": string | null;
+            /**
+             * The owning subscription line. Null when the key belongs to an order line. Example:
+             * "sli_01KEZF7C00PPWVJ2N321V84ASA".
+             */
+            "subscription_line_item_id": string | null;
+            /**
+             * Lifecycle actions currently available for this key. [] enum: "disable", "reinstate".
+             * [] (Value): string. Value enum: "disable", "reinstate".
+             */
+            "supported_actions": Array<"disable" | "reinstate" | (string & {})>;
+            /**
+             * The key's position on the owning line, starting at 1. For a bundle line, keys are
+             * numbered in bundle_components order. Use bundle_component_id to identify the
+             * component. Format: int32.
+             */
+            "unit_ordinal": number;
+            /**
+             * When the license key version last changed. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "updated_at": string;
+            /**
+             * The product variant ID. For a bundle key, this identifies the component's variant.
+             * Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+             */
+            "variant_id": string;
+            /**
+             * Persisted version of this resource's owned state. Expanded resources and external
+             * observations can change independently. Format: uint64. minimum: 1.
+             */
+            "version": number;
+        };
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. activation_limit (Optional): integer or null.
+         * Maximum active installations. Null when activations are unlimited.
+         * activation_limit.anyOf[1] (Value): integer. Maximum active installations. Null when
+         * activations are unlimited. Format: int32. activation_limit.anyOf[2] (Value): null.
+         * active_activation_count (Optional): integer or null. Number of currently active
+         * installations. active_activation_count.anyOf[1] (Value): integer. Number of currently
+         * active installations. Format: int32. active_activation_count.anyOf[2] (Value): null.
+         * bundle_component_id (Optional): string or null. ID of the component in the order line's
+         * bundle_components that this key was issued for. Null when the key belongs to a
+         * non-bundle order line or a subscription line. bundle_component_id.anyOf[1] (Value):
+         * string. ID of the component in the order line's bundle_components that this key was
+         * issued for. Null when the key belongs to a non-bundle order line or a subscription line.
+         * Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1". bundle_component_id.anyOf[2] (Value): null.
+         * created_at (Optional): string or null. When the license key was issued.
+         * created_at.anyOf[1] (Value): string. When the license key was issued. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. customer (Optional):
+         * {@link ExpandedCustomerSummaryPreviousAttributes} or null. The linked customer. Present
+         * only when `expand` includes `customer`; `null` when expanded and there is no related
+         * customer. customer.anyOf[1] (Value): {@link ExpandedCustomerSummaryPreviousAttributes}.
+         * customer.anyOf[2] (Value): null. customer_id (Optional): string or null. The current
+         * customer of the owning order or subscription. Null when the order has no linked
+         * customer. customer_id.anyOf[1] (Value): string. The current customer of the owning order
+         * or subscription. Null when the order has no linked customer. Example:
+         * "cus_01KEZF7C006X9JK6NZNA2SM9XD". customer_id.anyOf[2] (Value): null. expires_at
+         * (Optional): string or null. When the key expires. Null when no expiry is set.
+         * expires_at.anyOf[1] (Value): string. When the key expires. Null when no expiry is set.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z". expires_at.anyOf[2] (Value): null.
+         * key_last4 (Optional): string or null. Last four characters of the assigned key. Null
+         * when the key is awaiting assignment. key_last4.anyOf[1] (Value): string. Last four
+         * characters of the assigned key. Null when the key is awaiting assignment.
+         * key_last4.anyOf[2] (Value): null. license_key_id (Optional): string or null. Unique
+         * license key ID with the lk_ prefix. license_key_id.anyOf[1] (Value): string. Unique
+         * license key ID with the lk_ prefix. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN".
+         * license_key_id.anyOf[2] (Value): null. license_key_pool_id (Optional): string or null.
+         * The source pool ID. Null when the key is generated. license_key_pool_id.anyOf[1]
+         * (Value): string. The source pool ID. Null when the key is generated. Example:
+         * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H". license_key_pool_id.anyOf[2] (Value): null. metadata
+         * (Optional): {@link MetadataMap} or null. Merchant-defined key-value pairs.
+         * metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null. order
+         * (Optional): {@link ExpandedOrderSummaryPreviousAttributes} or null. The linked order.
+         * Present only when `expand` includes `order`; `null` when expanded and there is no
+         * related order. order.anyOf[1] (Value): {@link ExpandedOrderSummaryPreviousAttributes}.
+         * order.anyOf[2] (Value): null. order_id (Optional): string or null. The owning order or
+         * the order that started the subscription. Null when a subscription has no starting order.
+         * order_id.anyOf[1] (Value): string. The owning order or the order that started the
+         * subscription. Null when a subscription has no starting order. Example:
+         * "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null. order_line_item_id
+         * (Optional): string or null. The owning order line. Null when the key belongs to a
+         * subscription line. order_line_item_id.anyOf[1] (Value): string. The owning order line.
+         * Null when the key belongs to a subscription line. Example:
+         * "li_01KEZF7C008YPRCK7VDKTGWR31". order_line_item_id.anyOf[2] (Value): null. product_id
+         * (Optional): string or null. The product ID. For a bundle key, this identifies the
+         * component's product. product_id.anyOf[1] (Value): string. The product ID. For a bundle
+         * key, this identifies the component's product. Example:
+         * "prod_01KEZF7C00BVSHCNWVH528HB66". product_id.anyOf[2] (Value): null. restrictions
+         * (Optional): Array of {@link LicenseKeyRestrictionPreviousAttributes} or null.
+         * Restrictions currently in force. restrictions.anyOf[1] (Value): Array of {@link
+         * LicenseKeyRestrictionPreviousAttributes}. Restrictions currently in force.
+         * restrictions.anyOf[1][] (Value): {@link LicenseKeyRestrictionPreviousAttributes}.
+         * restrictions.anyOf[2] (Value): null. source (Optional): string or null. How the key was
+         * supplied. Value enum: "generated", "pool". source.anyOf[1] (Value): string. How the key
+         * was supplied. Value enum: "generated", "pool". source.anyOf[2] (Value): null. status
+         * (Optional): string or null. Whether the key is usable. Expiry takes effect at
+         * expires_at. Value enum: "pending", "active", "disabled", "expired". status.anyOf[1]
+         * (Value): string. Whether the key is usable. Expiry takes effect at expires_at. Value
+         * enum: "pending", "active", "disabled", "expired". status.anyOf[2] (Value): null.
+         * subscription_id (Optional): string or null. The owning subscription. Null when the key
+         * belongs to an order line. subscription_id.anyOf[1] (Value): string. The owning
+         * subscription. Null when the key belongs to an order line. Example:
+         * "sub_01KEZF7C00BVRE8YDBXQB74BBM". subscription_id.anyOf[2] (Value): null.
+         * subscription_line_item_id (Optional): string or null. The owning subscription line. Null
+         * when the key belongs to an order line. subscription_line_item_id.anyOf[1] (Value):
+         * string. The owning subscription line. Null when the key belongs to an order line.
+         * Example: "sli_01KEZF7C00PPWVJ2N321V84ASA". subscription_line_item_id.anyOf[2] (Value):
+         * null. supported_actions (Optional): Array of string or null. Lifecycle actions currently
+         * available for this key. [] enum: "disable", "reinstate". supported_actions.anyOf[1]
+         * (Value): Array of string. Lifecycle actions currently available for this key. [] enum:
+         * "disable", "reinstate". supported_actions.anyOf[1][] (Value): string. Value enum:
+         * "disable", "reinstate". supported_actions.anyOf[2] (Value): null. unit_ordinal
+         * (Optional): integer or null. The key's position on the owning line, starting at 1. For a
+         * bundle line, keys are numbered in bundle_components order. Use bundle_component_id to
+         * identify the component. unit_ordinal.anyOf[1] (Value): integer. The key's position on
+         * the owning line, starting at 1. For a bundle line, keys are numbered in
+         * bundle_components order. Use bundle_component_id to identify the component. Format:
+         * int32. unit_ordinal.anyOf[2] (Value): null. updated_at (Optional): string or null. When
+         * the license key version last changed. updated_at.anyOf[1] (Value): string. When the
+         * license key version last changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * updated_at.anyOf[2] (Value): null. variant_id (Optional): string or null. The product
+         * variant ID. For a bundle key, this identifies the component's variant.
+         * variant_id.anyOf[1] (Value): string. The product variant ID. For a bundle key, this
+         * identifies the component's variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+         * variant_id.anyOf[2] (Value): null. version (Optional): integer or null. Persisted
+         * version of this resource's owned state. Expanded resources and external observations can
+         * change independently. version.anyOf[1] (Value): integer. Persisted version of this
+         * resource's owned state. Expanded resources and external observations can change
+         * independently. Format: uint64. minimum: 1. version.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * Maximum active installations. Null when activations are unlimited. anyOf[1] (Value):
+             * integer. Maximum active installations. Null when activations are unlimited. Format:
+             * int32. anyOf[2] (Value): null.
+             */
+            "activation_limit"?: ((number) | (null));
+            /**
+             * Number of currently active installations. anyOf[1] (Value): integer. Number of
+             * currently active installations. Format: int32. anyOf[2] (Value): null.
+             */
+            "active_activation_count"?: ((number) | (null));
+            /**
+             * ID of the component in the order line's bundle_components that this key was issued
+             * for. Null when the key belongs to a non-bundle order line or a subscription line.
+             * anyOf[1] (Value): string. ID of the component in the order line's bundle_components
+             * that this key was issued for. Null when the key belongs to a non-bundle order line
+             * or a subscription line. Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1". anyOf[2]
+             * (Value): null.
+             */
+            "bundle_component_id"?: ((string) | (null));
+            /**
+             * When the license key was issued. anyOf[1] (Value): string. When the license key was
+             * issued. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * The linked customer. Present only when `expand` includes `customer`; `null` when
+             * expanded and there is no related customer. anyOf[1] (Value): {@link
+             * ExpandedCustomerSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
+            /**
+             * The current customer of the owning order or subscription. Null when the order has no
+             * linked customer. anyOf[1] (Value): string. The current customer of the owning order
+             * or subscription. Null when the order has no linked customer. Example:
+             * "cus_01KEZF7C006X9JK6NZNA2SM9XD". anyOf[2] (Value): null.
+             */
+            "customer_id"?: ((string) | (null));
+            /**
+             * When the key expires. Null when no expiry is set. anyOf[1] (Value): string. When the
+             * key expires. Null when no expiry is set. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "expires_at"?: ((string) | (null));
+            /**
+             * Last four characters of the assigned key. Null when the key is awaiting assignment.
+             * anyOf[1] (Value): string. Last four characters of the assigned key. Null when the
+             * key is awaiting assignment. anyOf[2] (Value): null.
+             */
+            "key_last4"?: ((string) | (null));
+            /**
+             * Unique license key ID with the lk_ prefix. anyOf[1] (Value): string. Unique license
+             * key ID with the lk_ prefix. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN". anyOf[2]
+             * (Value): null.
+             */
+            "license_key_id"?: ((string) | (null));
+            /**
+             * The source pool ID. Null when the key is generated. anyOf[1] (Value): string. The
+             * source pool ID. Null when the key is generated. Example:
+             * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H". anyOf[2] (Value): null.
+             */
+            "license_key_pool_id"?: ((string) | (null));
+            /**
+             * Merchant-defined key-value pairs. anyOf[1] (Value): {@link MetadataMap}. anyOf[2]
+             * (Value): null.
+             */
+            "metadata"?: ((MetadataMap) | (null));
+            /**
+             * The linked order. Present only when `expand` includes `order`; `null` when expanded
+             * and there is no related order. anyOf[1] (Value): {@link
+             * ExpandedOrderSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
+            /**
+             * The owning order or the order that started the subscription. Null when a
+             * subscription has no starting order. anyOf[1] (Value): string. The owning order or
+             * the order that started the subscription. Null when a subscription has no starting
+             * order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
+             */
+            "order_id"?: ((string) | (null));
+            /**
+             * The owning order line. Null when the key belongs to a subscription line. anyOf[1]
+             * (Value): string. The owning order line. Null when the key belongs to a subscription
+             * line. Example: "li_01KEZF7C008YPRCK7VDKTGWR31". anyOf[2] (Value): null.
+             */
+            "order_line_item_id"?: ((string) | (null));
+            /**
+             * The product ID. For a bundle key, this identifies the component's product. anyOf[1]
+             * (Value): string. The product ID. For a bundle key, this identifies the component's
+             * product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". anyOf[2] (Value): null.
+             */
+            "product_id"?: ((string) | (null));
+            /**
+             * Restrictions currently in force. anyOf[1] (Value): Array of {@link
+             * LicenseKeyRestrictionPreviousAttributes}. Restrictions currently in force.
+             * anyOf[1][] (Value): {@link LicenseKeyRestrictionPreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "restrictions"?: ((Array<LicenseKeyRestrictionPreviousAttributes>) | (null));
+            /**
+             * How the key was supplied. Value enum: "generated", "pool". anyOf[1] (Value): string.
+             * How the key was supplied. Value enum: "generated", "pool". anyOf[2] (Value): null.
+             */
+            "source"?: (("generated" | "pool" | (string & {})) | (null));
+            /**
+             * Whether the key is usable. Expiry takes effect at expires_at. Value enum: "pending",
+             * "active", "disabled", "expired". anyOf[1] (Value): string. Whether the key is
+             * usable. Expiry takes effect at expires_at. Value enum: "pending", "active",
+             * "disabled", "expired". anyOf[2] (Value): null.
+             */
+            "status"?: (("pending" | "active" | "disabled" | "expired" | (string & {})) | (null));
+            /**
+             * The owning subscription. Null when the key belongs to an order line. anyOf[1]
+             * (Value): string. The owning subscription. Null when the key belongs to an order
+             * line. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". anyOf[2] (Value): null.
+             */
+            "subscription_id"?: ((string) | (null));
+            /**
+             * The owning subscription line. Null when the key belongs to an order line. anyOf[1]
+             * (Value): string. The owning subscription line. Null when the key belongs to an order
+             * line. Example: "sli_01KEZF7C00PPWVJ2N321V84ASA". anyOf[2] (Value): null.
+             */
+            "subscription_line_item_id"?: ((string) | (null));
+            /**
+             * Lifecycle actions currently available for this key. [] enum: "disable", "reinstate".
+             * anyOf[1] (Value): Array of string. Lifecycle actions currently available for this
+             * key. [] enum: "disable", "reinstate". anyOf[1][] (Value): string. Value enum:
+             * "disable", "reinstate". anyOf[2] (Value): null.
+             */
+            "supported_actions"?: ((Array<"disable" | "reinstate" | (string & {})>) | (null));
+            /**
+             * The key's position on the owning line, starting at 1. For a bundle line, keys are
+             * numbered in bundle_components order. Use bundle_component_id to identify the
+             * component. anyOf[1] (Value): integer. The key's position on the owning line,
+             * starting at 1. For a bundle line, keys are numbered in bundle_components order. Use
+             * bundle_component_id to identify the component. Format: int32. anyOf[2] (Value):
+             * null.
+             */
+            "unit_ordinal"?: ((number) | (null));
+            /**
+             * When the license key version last changed. anyOf[1] (Value): string. When the
+             * license key version last changed. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * The product variant ID. For a bundle key, this identifies the component's variant.
+             * anyOf[1] (Value): string. The product variant ID. For a bundle key, this identifies
+             * the component's variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". anyOf[2]
+             * (Value): null.
+             */
+            "variant_id"?: ((string) | (null));
+            /**
+             * Persisted version of this resource's owned state. Expanded resources and external
+             * observations can change independently. anyOf[1] (Value): integer. Persisted version
+             * of this resource's owned state. Expanded resources and external observations can
+             * change independently. Format: uint64. minimum: 1. anyOf[2] (Value): null.
+             */
+            "version"?: ((number) | (null));
+        });
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "license_key.expired". */
+    "event_type"?: "license_key.expired";
+});
+/**
+ * Current stock of imported license keys for a purchase. Generated keys have no pool stock limit.
+ */
+export type LicenseKeyInventoryAvailability = {
+    /**
+     * The number of purchase units available, including keys held for the order, capped at 9,999.
+     * The count uses whole units because fractional quantities are not supported. Format: int64.
+     * minimum: 0. maximum: 9999.
+     */
+    "available_quantity": number;
+    /**
+     * Null when stock comes from a license key pool, the only stock source this object describes.
+     * anyOf[1] (Value): {@link InventoryRoutingSource}. Where an order, payment link, or
+     * reservation routes inventory from: a fixed Location, an inventory allocation policy, or one
+     * policy revision. anyOf[2] (Value): null.
+     */
+    "inventory_routing_source": ((InventoryRoutingSource) | (null));
+    /**
+     * Whether the pool can supply the quantity being checked. Value enum: "in_stock", "low_stock",
+     * "out_of_stock".
+     */
+    "status": "in_stock" | "low_stock" | "out_of_stock" | (string & {});
+};
+export type LicenseKeyInventoryAvailabilityPreviousAttributes = {
+    /**
+     * The number of purchase units available, including keys held for the order, capped at 9,999.
+     * The count uses whole units because fractional quantities are not supported. anyOf[1]
+     * (Value): integer. The number of purchase units available, including keys held for the order,
+     * capped at 9,999. The count uses whole units because fractional quantities are not supported.
+     * Format: int64. minimum: 0. maximum: 9999. anyOf[2] (Value): null.
+     */
+    "available_quantity"?: ((number) | (null));
+    /**
+     * Null when stock comes from a license key pool, the only stock source this object describes.
+     * anyOf[1] (Value): {@link InventoryRoutingSourcePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "inventory_routing_source"?: ((InventoryRoutingSourcePreviousAttributes) | (null));
+    /**
+     * Whether the pool can supply the quantity being checked. Value enum: "in_stock", "low_stock",
+     * "out_of_stock". anyOf[1] (Value): string. Whether the pool can supply the quantity being
+     * checked. Value enum: "in_stock", "low_stock", "out_of_stock". anyOf[2] (Value): null.
+     */
+    "status"?: (("in_stock" | "low_stock" | "out_of_stock" | (string & {})) | (null));
+};
+/** A page of `CheckoutLicenseKey` objects. */
+export type LicenseKeyListResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * CheckoutLicenseKey}. A listed license key with an optional holder-only key.
+     */
+    "data": Array<CheckoutLicenseKey>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** A merchant's pool of uploaded license keys. */
+export type LicenseKeyPool = {
+    /**
+     * Count of keys still for sale, expressed as a whole number because fractional quantities are
+     * not supported. Format: int64.
+     */
+    "available_quantity": number;
+    /** When the pool was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * Count of keys reserved for payments in progress, expressed as a whole number because
+     * fractional quantities are not supported. Format: int64.
+     */
+    "held_quantity": number;
+    /**
+     * Count of keys assigned to licenses, expressed as a whole number because fractional
+     * quantities are not supported. Format: int64.
+     */
+    "issued_quantity": number;
+    /**
+     * The license key pool ID. pattern: ^lkp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
+     * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
+     */
+    "license_key_pool_id": string;
+    /**
+     * Available quantity at or below which the pool is low on stock. Null when no threshold is
+     * set. Format: int64. minimum: 1. maximum: 9007199254740991.
+     */
+    "low_stock_threshold": number | null;
+    /**
+     * Merchant-defined key-value pairs. Caller-owned key-value data stored on a resource. Keys
+     * starting with flint_ are reserved for Flint and are not returned. Writes follow the limits
+     * on MetadataInput and MetadataPatchInput; maps written before those limits may not satisfy
+     * them.
+     */
+    "metadata": MetadataMap;
+    /** The name of the pool. minLength: 1. maxLength: 255. */
+    "name": string;
+    /**
+     * Count of paid units waiting for a key, expressed as a whole number because fractional
+     * quantities are not supported. Format: int64.
+     */
+    "pending_quantity": number;
+    /**
+     * Whether the pool permits validation without a credential. All keys that have not been
+     * removed must have at least 16 characters.
+     */
+    "public_validation_enabled": boolean;
+    /**
+     * Count of keys withdrawn from stock, expressed as a whole number because fractional
+     * quantities are not supported. Format: int64.
+     */
+    "removed_quantity": number;
+    /** Whether the pool is active or archived. Value enum: "active", "archived". */
+    "status": "active" | "archived" | (string & {});
+    /** When the pool's version last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at": string;
+    /**
+     * Persisted version of this resource's owned state. Expanded resources and external
+     * observations can change independently. Format: uint64. minimum: 1.
+     */
+    "version": number;
+};
+/** The results of a batch upload to the pool. */
+export type LicenseKeyPoolAdditions = {
+    /**
+     * One outcome per submitted key, in request order. [] (Value): {@link
+     * LicenseKeyPoolKeyAddition}. The result of submitting one key for upload.
+     */
+    "additions": Array<LicenseKeyPoolKeyAddition>;
+};
+/** A response containing `LicenseKeyPoolAdditions` data. */
+export type LicenseKeyPoolAdditionsResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. The results of a batch
+     * upload to the pool.
+     */
+    "data": LicenseKeyPoolAdditions;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+export type LicenseKeyPoolArchivedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "actor"?: ReturnActor;
+        "object": {
+            "available_quantity": number;
+            "created_at": string;
+            "held_quantity": number;
+            "issued_quantity": number;
+            "license_key_pool_id": string;
+            "low_stock_threshold": number | null;
+            "metadata": MetadataMap;
+            "name": string;
+            "pending_quantity": number;
+            "public_validation_enabled": boolean;
+            "removed_quantity": number;
+            "status": "active" | "archived" | (string & {});
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "available_quantity"?: ((number) | (null));
+            "created_at"?: ((string) | (null));
+            "held_quantity"?: ((number) | (null));
+            "issued_quantity"?: ((number) | (null));
+            "license_key_pool_id"?: ((string) | (null));
+            "low_stock_threshold"?: ((number) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "name"?: ((string) | (null));
+            "pending_quantity"?: ((number) | (null));
+            "public_validation_enabled"?: ((boolean) | (null));
+            "removed_quantity"?: ((number) | (null));
+            "status"?: (("active" | "archived" | (string & {})) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "license_key_pool.archived";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "actor"?: ReturnActor;
+        "object": {
+            "available_quantity": number;
+            "created_at": string;
+            "held_quantity": number;
+            "issued_quantity": number;
+            "license_key_pool_id": string;
+            "low_stock_threshold": number | null;
+            "metadata": MetadataMap;
+            "name": string;
+            "pending_quantity": number;
+            "public_validation_enabled": boolean;
+            "removed_quantity": number;
+            "status": "active" | "archived" | (string & {});
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "available_quantity"?: ((number) | (null));
+            "created_at"?: ((string) | (null));
+            "held_quantity"?: ((number) | (null));
+            "issued_quantity"?: ((number) | (null));
+            "license_key_pool_id"?: ((string) | (null));
+            "low_stock_threshold"?: ((number) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "name"?: ((string) | (null));
+            "pending_quantity"?: ((number) | (null));
+            "public_validation_enabled"?: ((boolean) | (null));
+            "removed_quantity"?: ((number) | (null));
+            "status"?: (("active" | "archived" | (string & {})) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "license_key_pool.archived";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "license_key_pool.archived";
+});
+/**
+ * The `license_key_pool.archived` webhook payload for the `installed_merchants` event source.
+ * Fields shared by partner webhook payloads.
+ */
+export type LicenseKeyPoolArchivedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  actor (Optional): {@link ReturnActor}. Who caused this event, captured when the change
+     * commits. Omitted when the event predates actor attribution or attribution is unavailable.
+     * Who performed a return action: a buyer, merchant, integration, or the system, with an
+     * optional ID. object (Required): object. The resource snapshot, without expansions. Webhooks
+     * omit no additional fields. object.available_quantity (Required): integer. Count of keys
+     * still for sale, expressed as a whole number because fractional quantities are not supported.
+     * Format: int64. object.created_at (Required): string. When the pool was created. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.held_quantity (Required): integer. Count
+     * of keys reserved for payments in progress, expressed as a whole number because fractional
+     * quantities are not supported. Format: int64. object.issued_quantity (Required): integer.
+     * Count of keys assigned to licenses, expressed as a whole number because fractional
+     * quantities are not supported. Format: int64. object.license_key_pool_id (Required): string.
+     * The license key pool ID. pattern: ^lkp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
+     * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H". object.low_stock_threshold (Required): integer or null.
+     * Available quantity at or below which the pool is low on stock. Null when no threshold is
+     * set. Format: int64. minimum: 1. maximum: 9007199254740991. object.metadata (Required):
+     * {@link MetadataMap}. Merchant-defined key-value pairs. Caller-owned key-value data stored on
+     * a resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
+     * follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits
+     * may not satisfy them. object.name (Required): string. The name of the pool. minLength: 1.
+     * maxLength: 255. object.pending_quantity (Required): integer. Count of paid units waiting for
+     * a key, expressed as a whole number because fractional quantities are not supported. Format:
+     * int64. object.public_validation_enabled (Required): boolean. Whether the pool permits
+     * validation without a credential. All keys that have not been removed must have at least 16
+     * characters. object.removed_quantity (Required): integer. Count of keys withdrawn from stock,
+     * expressed as a whole number because fractional quantities are not supported. Format: int64.
+     * object.status (Required): string. Whether the pool is active or archived. Value enum:
+     * "active", "archived". object.updated_at (Required): string. When the pool's version last
+     * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version (Required):
+     * integer. Persisted version of this resource's owned state. Expanded resources and external
+     * observations can change independently. Format: uint64. minimum: 1. previous_attributes
+     * (Optional): object. Previous values of changed top-level fields in data.object, at this
+     * delivery's API version. Nested changes include the whole previous top-level value. A value
+     * is null when the field was absent before the change. Omitted when Flint did not record the
+     * previous state, including synthetic test events. previous_attributes.available_quantity
+     * (Optional): integer or null. Count of keys still for sale, expressed as a whole number
+     * because fractional quantities are not supported.
+     * previous_attributes.available_quantity.anyOf[1] (Value): integer. Count of keys still for
+     * sale, expressed as a whole number because fractional quantities are not supported. Format:
+     * int64. previous_attributes.available_quantity.anyOf[2] (Value): null.
+     * previous_attributes.created_at (Optional): string or null. When the pool was created.
+     * previous_attributes.created_at.anyOf[1] (Value): string. When the pool was created. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
+     * null. previous_attributes.held_quantity (Optional): integer or null. Count of keys reserved
+     * for payments in progress, expressed as a whole number because fractional quantities are not
+     * supported. previous_attributes.held_quantity.anyOf[1] (Value): integer. Count of keys
+     * reserved for payments in progress, expressed as a whole number because fractional quantities
+     * are not supported. Format: int64. previous_attributes.held_quantity.anyOf[2] (Value): null.
+     * previous_attributes.issued_quantity (Optional): integer or null. Count of keys assigned to
+     * licenses, expressed as a whole number because fractional quantities are not supported.
+     * previous_attributes.issued_quantity.anyOf[1] (Value): integer. Count of keys assigned to
+     * licenses, expressed as a whole number because fractional quantities are not supported.
+     * Format: int64. previous_attributes.issued_quantity.anyOf[2] (Value): null.
+     * previous_attributes.license_key_pool_id (Optional): string or null. The license key pool ID.
+     * previous_attributes.license_key_pool_id.anyOf[1] (Value): string. The license key pool ID.
+     * pattern: ^lkp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
+     * previous_attributes.license_key_pool_id.anyOf[2] (Value): null.
+     * previous_attributes.low_stock_threshold (Optional): integer or null. Available quantity at
+     * or below which the pool is low on stock. Null when no threshold is set.
+     * previous_attributes.low_stock_threshold.anyOf[1] (Value): integer. Available quantity at or
+     * below which the pool is low on stock. Null when no threshold is set. Format: int64. minimum:
+     * 1. maximum: 9007199254740991. previous_attributes.low_stock_threshold.anyOf[2] (Value):
+     * null. previous_attributes.metadata (Optional): {@link MetadataMap} or null. Merchant-defined
+     * key-value pairs. previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
+     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.name (Optional):
+     * string or null. The name of the pool. previous_attributes.name.anyOf[1] (Value): string. The
+     * name of the pool. minLength: 1. maxLength: 255. previous_attributes.name.anyOf[2] (Value):
+     * null. previous_attributes.pending_quantity (Optional): integer or null. Count of paid units
+     * waiting for a key, expressed as a whole number because fractional quantities are not
+     * supported. previous_attributes.pending_quantity.anyOf[1] (Value): integer. Count of paid
+     * units waiting for a key, expressed as a whole number because fractional quantities are not
+     * supported. Format: int64. previous_attributes.pending_quantity.anyOf[2] (Value): null.
+     * previous_attributes.public_validation_enabled (Optional): boolean or null. Whether the pool
+     * permits validation without a credential. All keys that have not been removed must have at
+     * least 16 characters. previous_attributes.public_validation_enabled.anyOf[1] (Value):
+     * boolean. Whether the pool permits validation without a credential. All keys that have not
+     * been removed must have at least 16 characters.
+     * previous_attributes.public_validation_enabled.anyOf[2] (Value): null.
+     * previous_attributes.removed_quantity (Optional): integer or null. Count of keys withdrawn
+     * from stock, expressed as a whole number because fractional quantities are not supported.
+     * previous_attributes.removed_quantity.anyOf[1] (Value): integer. Count of keys withdrawn from
+     * stock, expressed as a whole number because fractional quantities are not supported. Format:
+     * int64. previous_attributes.removed_quantity.anyOf[2] (Value): null.
+     * previous_attributes.status (Optional): string or null. Whether the pool is active or
+     * archived. Value enum: "active", "archived". previous_attributes.status.anyOf[1] (Value):
+     * string. Whether the pool is active or archived. Value enum: "active", "archived".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.updated_at
+     * (Optional): string or null. When the pool's version last changed.
+     * previous_attributes.updated_at.anyOf[1] (Value): string. When the pool's version last
+     * changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.version
+     * (Optional): integer or null. Persisted version of this resource's owned state. Expanded
+     * resources and external observations can change independently.
+     * previous_attributes.version.anyOf[1] (Value): integer. Persisted version of this resource's
+     * owned state. Expanded resources and external observations can change independently. Format:
+     * uint64. minimum: 1. previous_attributes.version.anyOf[2] (Value): null.
+     */
+    "data"?: {
+        /**
+         * Who caused this event, captured when the change commits. Omitted when the event predates
+         * actor attribution or attribution is unavailable. Who performed a return action: a buyer,
+         * merchant, integration, or the system, with an optional ID.
+         */
+        "actor"?: ReturnActor;
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * available_quantity (Required): integer. Count of keys still for sale, expressed as a
+         * whole number because fractional quantities are not supported. Format: int64. created_at
+         * (Required): string. When the pool was created. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". held_quantity (Required): integer. Count of keys reserved for
+         * payments in progress, expressed as a whole number because fractional quantities are not
+         * supported. Format: int64. issued_quantity (Required): integer. Count of keys assigned to
+         * licenses, expressed as a whole number because fractional quantities are not supported.
+         * Format: int64. license_key_pool_id (Required): string. The license key pool ID. pattern:
+         * ^lkp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
+         * low_stock_threshold (Required): integer or null. Available quantity at or below which
+         * the pool is low on stock. Null when no threshold is set. Format: int64. minimum: 1.
+         * maximum: 9007199254740991. metadata (Required): {@link MetadataMap}. Merchant-defined
+         * key-value pairs. Caller-owned key-value data stored on a resource. Keys starting with
+         * flint_ are reserved for Flint and are not returned. Writes follow the limits on
+         * MetadataInput and MetadataPatchInput; maps written before those limits may not satisfy
+         * them. name (Required): string. The name of the pool. minLength: 1. maxLength: 255.
+         * pending_quantity (Required): integer. Count of paid units waiting for a key, expressed
+         * as a whole number because fractional quantities are not supported. Format: int64.
+         * public_validation_enabled (Required): boolean. Whether the pool permits validation
+         * without a credential. All keys that have not been removed must have at least 16
+         * characters. removed_quantity (Required): integer. Count of keys withdrawn from stock,
+         * expressed as a whole number because fractional quantities are not supported. Format:
+         * int64. status (Required): string. Whether the pool is active or archived. Value enum:
+         * "active", "archived". updated_at (Required): string. When the pool's version last
+         * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". version (Required):
+         * integer. Persisted version of this resource's owned state. Expanded resources and
+         * external observations can change independently. Format: uint64. minimum: 1.
+         */
+        "object": {
+            /**
+             * Count of keys still for sale, expressed as a whole number because fractional
+             * quantities are not supported. Format: int64.
+             */
+            "available_quantity": number;
+            /** When the pool was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "created_at": string;
+            /**
+             * Count of keys reserved for payments in progress, expressed as a whole number because
+             * fractional quantities are not supported. Format: int64.
+             */
+            "held_quantity": number;
+            /**
+             * Count of keys assigned to licenses, expressed as a whole number because fractional
+             * quantities are not supported. Format: int64.
+             */
+            "issued_quantity": number;
+            /**
+             * The license key pool ID. pattern: ^lkp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
+             * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
+             */
+            "license_key_pool_id": string;
+            /**
+             * Available quantity at or below which the pool is low on stock. Null when no
+             * threshold is set. Format: int64. minimum: 1. maximum: 9007199254740991.
+             */
+            "low_stock_threshold": number | null;
+            /**
+             * Merchant-defined key-value pairs. Caller-owned key-value data stored on a resource.
+             * Keys starting with flint_ are reserved for Flint and are not returned. Writes follow
+             * the limits on MetadataInput and MetadataPatchInput; maps written before those limits
+             * may not satisfy them.
+             */
+            "metadata": MetadataMap;
+            /** The name of the pool. minLength: 1. maxLength: 255. */
+            "name": string;
+            /**
+             * Count of paid units waiting for a key, expressed as a whole number because
+             * fractional quantities are not supported. Format: int64.
+             */
+            "pending_quantity": number;
+            /**
+             * Whether the pool permits validation without a credential. All keys that have not
+             * been removed must have at least 16 characters.
+             */
+            "public_validation_enabled": boolean;
+            /**
+             * Count of keys withdrawn from stock, expressed as a whole number because fractional
+             * quantities are not supported. Format: int64.
+             */
+            "removed_quantity": number;
+            /** Whether the pool is active or archived. Value enum: "active", "archived". */
+            "status": "active" | "archived" | (string & {});
+            /**
+             * When the pool's version last changed. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "updated_at": string;
+            /**
+             * Persisted version of this resource's owned state. Expanded resources and external
+             * observations can change independently. Format: uint64. minimum: 1.
+             */
+            "version": number;
+        };
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. available_quantity (Optional): integer or null.
+         * Count of keys still for sale, expressed as a whole number because fractional quantities
+         * are not supported. available_quantity.anyOf[1] (Value): integer. Count of keys still for
+         * sale, expressed as a whole number because fractional quantities are not supported.
+         * Format: int64. available_quantity.anyOf[2] (Value): null. created_at (Optional): string
+         * or null. When the pool was created. created_at.anyOf[1] (Value): string. When the pool
+         * was created. Format: date-time. Example: "2026-08-02T16:00:00Z". created_at.anyOf[2]
+         * (Value): null. held_quantity (Optional): integer or null. Count of keys reserved for
+         * payments in progress, expressed as a whole number because fractional quantities are not
+         * supported. held_quantity.anyOf[1] (Value): integer. Count of keys reserved for payments
+         * in progress, expressed as a whole number because fractional quantities are not
+         * supported. Format: int64. held_quantity.anyOf[2] (Value): null. issued_quantity
+         * (Optional): integer or null. Count of keys assigned to licenses, expressed as a whole
+         * number because fractional quantities are not supported. issued_quantity.anyOf[1]
+         * (Value): integer. Count of keys assigned to licenses, expressed as a whole number
+         * because fractional quantities are not supported. Format: int64. issued_quantity.anyOf[2]
+         * (Value): null. license_key_pool_id (Optional): string or null. The license key pool ID.
+         * license_key_pool_id.anyOf[1] (Value): string. The license key pool ID. pattern:
+         * ^lkp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
+         * license_key_pool_id.anyOf[2] (Value): null. low_stock_threshold (Optional): integer or
+         * null. Available quantity at or below which the pool is low on stock. Null when no
+         * threshold is set. low_stock_threshold.anyOf[1] (Value): integer. Available quantity at
+         * or below which the pool is low on stock. Null when no threshold is set. Format: int64.
+         * minimum: 1. maximum: 9007199254740991. low_stock_threshold.anyOf[2] (Value): null.
+         * metadata (Optional): {@link MetadataMap} or null. Merchant-defined key-value pairs.
+         * metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null. name
+         * (Optional): string or null. The name of the pool. name.anyOf[1] (Value): string. The
+         * name of the pool. minLength: 1. maxLength: 255. name.anyOf[2] (Value): null.
+         * pending_quantity (Optional): integer or null. Count of paid units waiting for a key,
+         * expressed as a whole number because fractional quantities are not supported.
+         * pending_quantity.anyOf[1] (Value): integer. Count of paid units waiting for a key,
+         * expressed as a whole number because fractional quantities are not supported. Format:
+         * int64. pending_quantity.anyOf[2] (Value): null. public_validation_enabled (Optional):
+         * boolean or null. Whether the pool permits validation without a credential. All keys that
+         * have not been removed must have at least 16 characters.
+         * public_validation_enabled.anyOf[1] (Value): boolean. Whether the pool permits validation
+         * without a credential. All keys that have not been removed must have at least 16
+         * characters. public_validation_enabled.anyOf[2] (Value): null. removed_quantity
+         * (Optional): integer or null. Count of keys withdrawn from stock, expressed as a whole
+         * number because fractional quantities are not supported. removed_quantity.anyOf[1]
+         * (Value): integer. Count of keys withdrawn from stock, expressed as a whole number
+         * because fractional quantities are not supported. Format: int64.
+         * removed_quantity.anyOf[2] (Value): null. status (Optional): string or null. Whether the
+         * pool is active or archived. Value enum: "active", "archived". status.anyOf[1] (Value):
+         * string. Whether the pool is active or archived. Value enum: "active", "archived".
+         * status.anyOf[2] (Value): null. updated_at (Optional): string or null. When the pool's
+         * version last changed. updated_at.anyOf[1] (Value): string. When the pool's version last
+         * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2]
+         * (Value): null. version (Optional): integer or null. Persisted version of this resource's
+         * owned state. Expanded resources and external observations can change independently.
+         * version.anyOf[1] (Value): integer. Persisted version of this resource's owned state.
+         * Expanded resources and external observations can change independently. Format: uint64.
+         * minimum: 1. version.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * Count of keys still for sale, expressed as a whole number because fractional
+             * quantities are not supported. anyOf[1] (Value): integer. Count of keys still for
+             * sale, expressed as a whole number because fractional quantities are not supported.
+             * Format: int64. anyOf[2] (Value): null.
+             */
+            "available_quantity"?: ((number) | (null));
+            /**
+             * When the pool was created. anyOf[1] (Value): string. When the pool was created.
+             * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * Count of keys reserved for payments in progress, expressed as a whole number because
+             * fractional quantities are not supported. anyOf[1] (Value): integer. Count of keys
+             * reserved for payments in progress, expressed as a whole number because fractional
+             * quantities are not supported. Format: int64. anyOf[2] (Value): null.
+             */
+            "held_quantity"?: ((number) | (null));
+            /**
+             * Count of keys assigned to licenses, expressed as a whole number because fractional
+             * quantities are not supported. anyOf[1] (Value): integer. Count of keys assigned to
+             * licenses, expressed as a whole number because fractional quantities are not
+             * supported. Format: int64. anyOf[2] (Value): null.
+             */
+            "issued_quantity"?: ((number) | (null));
+            /**
+             * The license key pool ID. anyOf[1] (Value): string. The license key pool ID. pattern:
+             * ^lkp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
+             * anyOf[2] (Value): null.
+             */
+            "license_key_pool_id"?: ((string) | (null));
+            /**
+             * Available quantity at or below which the pool is low on stock. Null when no
+             * threshold is set. anyOf[1] (Value): integer. Available quantity at or below which
+             * the pool is low on stock. Null when no threshold is set. Format: int64. minimum: 1.
+             * maximum: 9007199254740991. anyOf[2] (Value): null.
+             */
+            "low_stock_threshold"?: ((number) | (null));
+            /**
+             * Merchant-defined key-value pairs. anyOf[1] (Value): {@link MetadataMap}. anyOf[2]
+             * (Value): null.
+             */
+            "metadata"?: ((MetadataMap) | (null));
+            /**
+             * The name of the pool. anyOf[1] (Value): string. The name of the pool. minLength: 1.
+             * maxLength: 255. anyOf[2] (Value): null.
+             */
+            "name"?: ((string) | (null));
+            /**
+             * Count of paid units waiting for a key, expressed as a whole number because
+             * fractional quantities are not supported. anyOf[1] (Value): integer. Count of paid
+             * units waiting for a key, expressed as a whole number because fractional quantities
+             * are not supported. Format: int64. anyOf[2] (Value): null.
+             */
+            "pending_quantity"?: ((number) | (null));
+            /**
+             * Whether the pool permits validation without a credential. All keys that have not
+             * been removed must have at least 16 characters. anyOf[1] (Value): boolean. Whether
+             * the pool permits validation without a credential. All keys that have not been
+             * removed must have at least 16 characters. anyOf[2] (Value): null.
+             */
+            "public_validation_enabled"?: ((boolean) | (null));
+            /**
+             * Count of keys withdrawn from stock, expressed as a whole number because fractional
+             * quantities are not supported. anyOf[1] (Value): integer. Count of keys withdrawn
+             * from stock, expressed as a whole number because fractional quantities are not
+             * supported. Format: int64. anyOf[2] (Value): null.
+             */
+            "removed_quantity"?: ((number) | (null));
+            /**
+             * Whether the pool is active or archived. Value enum: "active", "archived". anyOf[1]
+             * (Value): string. Whether the pool is active or archived. Value enum: "active",
+             * "archived". anyOf[2] (Value): null.
+             */
+            "status"?: (("active" | "archived" | (string & {})) | (null));
+            /**
+             * When the pool's version last changed. anyOf[1] (Value): string. When the pool's
+             * version last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2]
+             * (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * Persisted version of this resource's owned state. Expanded resources and external
+             * observations can change independently. anyOf[1] (Value): integer. Persisted version
+             * of this resource's owned state. Expanded resources and external observations can
+             * change independently. Format: uint64. minimum: 1. anyOf[2] (Value): null.
+             */
+            "version"?: ((number) | (null));
+        });
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "license_key_pool.archived". */
+    "event_type"?: "license_key_pool.archived";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});
+/**
+ * The `license_key_pool.archived` webhook payload for the `merchant` event source. Fields shared
+ * by merchant webhook payloads.
+ */
+export type LicenseKeyPoolArchivedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  actor (Optional): {@link ReturnActor}. Who caused this event, captured when the change
+     * commits. Omitted when the event predates actor attribution or attribution is unavailable.
+     * Who performed a return action: a buyer, merchant, integration, or the system, with an
+     * optional ID. object (Required): object. The resource snapshot, without expansions. Webhooks
+     * omit no additional fields. object.available_quantity (Required): integer. Count of keys
+     * still for sale, expressed as a whole number because fractional quantities are not supported.
+     * Format: int64. object.created_at (Required): string. When the pool was created. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.held_quantity (Required): integer. Count
+     * of keys reserved for payments in progress, expressed as a whole number because fractional
+     * quantities are not supported. Format: int64. object.issued_quantity (Required): integer.
+     * Count of keys assigned to licenses, expressed as a whole number because fractional
+     * quantities are not supported. Format: int64. object.license_key_pool_id (Required): string.
+     * The license key pool ID. pattern: ^lkp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
+     * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H". object.low_stock_threshold (Required): integer or null.
+     * Available quantity at or below which the pool is low on stock. Null when no threshold is
+     * set. Format: int64. minimum: 1. maximum: 9007199254740991. object.metadata (Required):
+     * {@link MetadataMap}. Merchant-defined key-value pairs. Caller-owned key-value data stored on
+     * a resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
+     * follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits
+     * may not satisfy them. object.name (Required): string. The name of the pool. minLength: 1.
+     * maxLength: 255. object.pending_quantity (Required): integer. Count of paid units waiting for
+     * a key, expressed as a whole number because fractional quantities are not supported. Format:
+     * int64. object.public_validation_enabled (Required): boolean. Whether the pool permits
+     * validation without a credential. All keys that have not been removed must have at least 16
+     * characters. object.removed_quantity (Required): integer. Count of keys withdrawn from stock,
+     * expressed as a whole number because fractional quantities are not supported. Format: int64.
+     * object.status (Required): string. Whether the pool is active or archived. Value enum:
+     * "active", "archived". object.updated_at (Required): string. When the pool's version last
+     * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version (Required):
+     * integer. Persisted version of this resource's owned state. Expanded resources and external
+     * observations can change independently. Format: uint64. minimum: 1. previous_attributes
+     * (Optional): object. Previous values of changed top-level fields in data.object, at this
+     * delivery's API version. Nested changes include the whole previous top-level value. A value
+     * is null when the field was absent before the change. Omitted when Flint did not record the
+     * previous state, including synthetic test events. previous_attributes.available_quantity
+     * (Optional): integer or null. Count of keys still for sale, expressed as a whole number
+     * because fractional quantities are not supported.
+     * previous_attributes.available_quantity.anyOf[1] (Value): integer. Count of keys still for
+     * sale, expressed as a whole number because fractional quantities are not supported. Format:
+     * int64. previous_attributes.available_quantity.anyOf[2] (Value): null.
+     * previous_attributes.created_at (Optional): string or null. When the pool was created.
+     * previous_attributes.created_at.anyOf[1] (Value): string. When the pool was created. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
+     * null. previous_attributes.held_quantity (Optional): integer or null. Count of keys reserved
+     * for payments in progress, expressed as a whole number because fractional quantities are not
+     * supported. previous_attributes.held_quantity.anyOf[1] (Value): integer. Count of keys
+     * reserved for payments in progress, expressed as a whole number because fractional quantities
+     * are not supported. Format: int64. previous_attributes.held_quantity.anyOf[2] (Value): null.
+     * previous_attributes.issued_quantity (Optional): integer or null. Count of keys assigned to
+     * licenses, expressed as a whole number because fractional quantities are not supported.
+     * previous_attributes.issued_quantity.anyOf[1] (Value): integer. Count of keys assigned to
+     * licenses, expressed as a whole number because fractional quantities are not supported.
+     * Format: int64. previous_attributes.issued_quantity.anyOf[2] (Value): null.
+     * previous_attributes.license_key_pool_id (Optional): string or null. The license key pool ID.
+     * previous_attributes.license_key_pool_id.anyOf[1] (Value): string. The license key pool ID.
+     * pattern: ^lkp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
+     * previous_attributes.license_key_pool_id.anyOf[2] (Value): null.
+     * previous_attributes.low_stock_threshold (Optional): integer or null. Available quantity at
+     * or below which the pool is low on stock. Null when no threshold is set.
+     * previous_attributes.low_stock_threshold.anyOf[1] (Value): integer. Available quantity at or
+     * below which the pool is low on stock. Null when no threshold is set. Format: int64. minimum:
+     * 1. maximum: 9007199254740991. previous_attributes.low_stock_threshold.anyOf[2] (Value):
+     * null. previous_attributes.metadata (Optional): {@link MetadataMap} or null. Merchant-defined
+     * key-value pairs. previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
+     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.name (Optional):
+     * string or null. The name of the pool. previous_attributes.name.anyOf[1] (Value): string. The
+     * name of the pool. minLength: 1. maxLength: 255. previous_attributes.name.anyOf[2] (Value):
+     * null. previous_attributes.pending_quantity (Optional): integer or null. Count of paid units
+     * waiting for a key, expressed as a whole number because fractional quantities are not
+     * supported. previous_attributes.pending_quantity.anyOf[1] (Value): integer. Count of paid
+     * units waiting for a key, expressed as a whole number because fractional quantities are not
+     * supported. Format: int64. previous_attributes.pending_quantity.anyOf[2] (Value): null.
+     * previous_attributes.public_validation_enabled (Optional): boolean or null. Whether the pool
+     * permits validation without a credential. All keys that have not been removed must have at
+     * least 16 characters. previous_attributes.public_validation_enabled.anyOf[1] (Value):
+     * boolean. Whether the pool permits validation without a credential. All keys that have not
+     * been removed must have at least 16 characters.
+     * previous_attributes.public_validation_enabled.anyOf[2] (Value): null.
+     * previous_attributes.removed_quantity (Optional): integer or null. Count of keys withdrawn
+     * from stock, expressed as a whole number because fractional quantities are not supported.
+     * previous_attributes.removed_quantity.anyOf[1] (Value): integer. Count of keys withdrawn from
+     * stock, expressed as a whole number because fractional quantities are not supported. Format:
+     * int64. previous_attributes.removed_quantity.anyOf[2] (Value): null.
+     * previous_attributes.status (Optional): string or null. Whether the pool is active or
+     * archived. Value enum: "active", "archived". previous_attributes.status.anyOf[1] (Value):
+     * string. Whether the pool is active or archived. Value enum: "active", "archived".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.updated_at
+     * (Optional): string or null. When the pool's version last changed.
+     * previous_attributes.updated_at.anyOf[1] (Value): string. When the pool's version last
+     * changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.version
+     * (Optional): integer or null. Persisted version of this resource's owned state. Expanded
+     * resources and external observations can change independently.
+     * previous_attributes.version.anyOf[1] (Value): integer. Persisted version of this resource's
+     * owned state. Expanded resources and external observations can change independently. Format:
+     * uint64. minimum: 1. previous_attributes.version.anyOf[2] (Value): null.
+     */
+    "data"?: {
+        /**
+         * Who caused this event, captured when the change commits. Omitted when the event predates
+         * actor attribution or attribution is unavailable. Who performed a return action: a buyer,
+         * merchant, integration, or the system, with an optional ID.
+         */
+        "actor"?: ReturnActor;
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * available_quantity (Required): integer. Count of keys still for sale, expressed as a
+         * whole number because fractional quantities are not supported. Format: int64. created_at
+         * (Required): string. When the pool was created. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". held_quantity (Required): integer. Count of keys reserved for
+         * payments in progress, expressed as a whole number because fractional quantities are not
+         * supported. Format: int64. issued_quantity (Required): integer. Count of keys assigned to
+         * licenses, expressed as a whole number because fractional quantities are not supported.
+         * Format: int64. license_key_pool_id (Required): string. The license key pool ID. pattern:
+         * ^lkp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
+         * low_stock_threshold (Required): integer or null. Available quantity at or below which
+         * the pool is low on stock. Null when no threshold is set. Format: int64. minimum: 1.
+         * maximum: 9007199254740991. metadata (Required): {@link MetadataMap}. Merchant-defined
+         * key-value pairs. Caller-owned key-value data stored on a resource. Keys starting with
+         * flint_ are reserved for Flint and are not returned. Writes follow the limits on
+         * MetadataInput and MetadataPatchInput; maps written before those limits may not satisfy
+         * them. name (Required): string. The name of the pool. minLength: 1. maxLength: 255.
+         * pending_quantity (Required): integer. Count of paid units waiting for a key, expressed
+         * as a whole number because fractional quantities are not supported. Format: int64.
+         * public_validation_enabled (Required): boolean. Whether the pool permits validation
+         * without a credential. All keys that have not been removed must have at least 16
+         * characters. removed_quantity (Required): integer. Count of keys withdrawn from stock,
+         * expressed as a whole number because fractional quantities are not supported. Format:
+         * int64. status (Required): string. Whether the pool is active or archived. Value enum:
+         * "active", "archived". updated_at (Required): string. When the pool's version last
+         * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". version (Required):
+         * integer. Persisted version of this resource's owned state. Expanded resources and
+         * external observations can change independently. Format: uint64. minimum: 1.
+         */
+        "object": {
+            /**
+             * Count of keys still for sale, expressed as a whole number because fractional
+             * quantities are not supported. Format: int64.
+             */
+            "available_quantity": number;
+            /** When the pool was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "created_at": string;
+            /**
+             * Count of keys reserved for payments in progress, expressed as a whole number because
+             * fractional quantities are not supported. Format: int64.
+             */
+            "held_quantity": number;
+            /**
+             * Count of keys assigned to licenses, expressed as a whole number because fractional
+             * quantities are not supported. Format: int64.
+             */
+            "issued_quantity": number;
+            /**
+             * The license key pool ID. pattern: ^lkp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
+             * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
+             */
+            "license_key_pool_id": string;
+            /**
+             * Available quantity at or below which the pool is low on stock. Null when no
+             * threshold is set. Format: int64. minimum: 1. maximum: 9007199254740991.
+             */
+            "low_stock_threshold": number | null;
+            /**
+             * Merchant-defined key-value pairs. Caller-owned key-value data stored on a resource.
+             * Keys starting with flint_ are reserved for Flint and are not returned. Writes follow
+             * the limits on MetadataInput and MetadataPatchInput; maps written before those limits
+             * may not satisfy them.
+             */
+            "metadata": MetadataMap;
+            /** The name of the pool. minLength: 1. maxLength: 255. */
+            "name": string;
+            /**
+             * Count of paid units waiting for a key, expressed as a whole number because
+             * fractional quantities are not supported. Format: int64.
+             */
+            "pending_quantity": number;
+            /**
+             * Whether the pool permits validation without a credential. All keys that have not
+             * been removed must have at least 16 characters.
+             */
+            "public_validation_enabled": boolean;
+            /**
+             * Count of keys withdrawn from stock, expressed as a whole number because fractional
+             * quantities are not supported. Format: int64.
+             */
+            "removed_quantity": number;
+            /** Whether the pool is active or archived. Value enum: "active", "archived". */
+            "status": "active" | "archived" | (string & {});
+            /**
+             * When the pool's version last changed. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "updated_at": string;
+            /**
+             * Persisted version of this resource's owned state. Expanded resources and external
+             * observations can change independently. Format: uint64. minimum: 1.
+             */
+            "version": number;
+        };
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. available_quantity (Optional): integer or null.
+         * Count of keys still for sale, expressed as a whole number because fractional quantities
+         * are not supported. available_quantity.anyOf[1] (Value): integer. Count of keys still for
+         * sale, expressed as a whole number because fractional quantities are not supported.
+         * Format: int64. available_quantity.anyOf[2] (Value): null. created_at (Optional): string
+         * or null. When the pool was created. created_at.anyOf[1] (Value): string. When the pool
+         * was created. Format: date-time. Example: "2026-08-02T16:00:00Z". created_at.anyOf[2]
+         * (Value): null. held_quantity (Optional): integer or null. Count of keys reserved for
+         * payments in progress, expressed as a whole number because fractional quantities are not
+         * supported. held_quantity.anyOf[1] (Value): integer. Count of keys reserved for payments
+         * in progress, expressed as a whole number because fractional quantities are not
+         * supported. Format: int64. held_quantity.anyOf[2] (Value): null. issued_quantity
+         * (Optional): integer or null. Count of keys assigned to licenses, expressed as a whole
+         * number because fractional quantities are not supported. issued_quantity.anyOf[1]
+         * (Value): integer. Count of keys assigned to licenses, expressed as a whole number
+         * because fractional quantities are not supported. Format: int64. issued_quantity.anyOf[2]
+         * (Value): null. license_key_pool_id (Optional): string or null. The license key pool ID.
+         * license_key_pool_id.anyOf[1] (Value): string. The license key pool ID. pattern:
+         * ^lkp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
+         * license_key_pool_id.anyOf[2] (Value): null. low_stock_threshold (Optional): integer or
+         * null. Available quantity at or below which the pool is low on stock. Null when no
+         * threshold is set. low_stock_threshold.anyOf[1] (Value): integer. Available quantity at
+         * or below which the pool is low on stock. Null when no threshold is set. Format: int64.
+         * minimum: 1. maximum: 9007199254740991. low_stock_threshold.anyOf[2] (Value): null.
+         * metadata (Optional): {@link MetadataMap} or null. Merchant-defined key-value pairs.
+         * metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null. name
+         * (Optional): string or null. The name of the pool. name.anyOf[1] (Value): string. The
+         * name of the pool. minLength: 1. maxLength: 255. name.anyOf[2] (Value): null.
+         * pending_quantity (Optional): integer or null. Count of paid units waiting for a key,
+         * expressed as a whole number because fractional quantities are not supported.
+         * pending_quantity.anyOf[1] (Value): integer. Count of paid units waiting for a key,
+         * expressed as a whole number because fractional quantities are not supported. Format:
+         * int64. pending_quantity.anyOf[2] (Value): null. public_validation_enabled (Optional):
+         * boolean or null. Whether the pool permits validation without a credential. All keys that
+         * have not been removed must have at least 16 characters.
+         * public_validation_enabled.anyOf[1] (Value): boolean. Whether the pool permits validation
+         * without a credential. All keys that have not been removed must have at least 16
+         * characters. public_validation_enabled.anyOf[2] (Value): null. removed_quantity
+         * (Optional): integer or null. Count of keys withdrawn from stock, expressed as a whole
+         * number because fractional quantities are not supported. removed_quantity.anyOf[1]
+         * (Value): integer. Count of keys withdrawn from stock, expressed as a whole number
+         * because fractional quantities are not supported. Format: int64.
+         * removed_quantity.anyOf[2] (Value): null. status (Optional): string or null. Whether the
+         * pool is active or archived. Value enum: "active", "archived". status.anyOf[1] (Value):
+         * string. Whether the pool is active or archived. Value enum: "active", "archived".
+         * status.anyOf[2] (Value): null. updated_at (Optional): string or null. When the pool's
+         * version last changed. updated_at.anyOf[1] (Value): string. When the pool's version last
+         * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2]
+         * (Value): null. version (Optional): integer or null. Persisted version of this resource's
+         * owned state. Expanded resources and external observations can change independently.
+         * version.anyOf[1] (Value): integer. Persisted version of this resource's owned state.
+         * Expanded resources and external observations can change independently. Format: uint64.
+         * minimum: 1. version.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * Count of keys still for sale, expressed as a whole number because fractional
+             * quantities are not supported. anyOf[1] (Value): integer. Count of keys still for
+             * sale, expressed as a whole number because fractional quantities are not supported.
+             * Format: int64. anyOf[2] (Value): null.
+             */
+            "available_quantity"?: ((number) | (null));
+            /**
+             * When the pool was created. anyOf[1] (Value): string. When the pool was created.
+             * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * Count of keys reserved for payments in progress, expressed as a whole number because
+             * fractional quantities are not supported. anyOf[1] (Value): integer. Count of keys
+             * reserved for payments in progress, expressed as a whole number because fractional
+             * quantities are not supported. Format: int64. anyOf[2] (Value): null.
+             */
+            "held_quantity"?: ((number) | (null));
+            /**
+             * Count of keys assigned to licenses, expressed as a whole number because fractional
+             * quantities are not supported. anyOf[1] (Value): integer. Count of keys assigned to
+             * licenses, expressed as a whole number because fractional quantities are not
+             * supported. Format: int64. anyOf[2] (Value): null.
+             */
+            "issued_quantity"?: ((number) | (null));
+            /**
+             * The license key pool ID. anyOf[1] (Value): string. The license key pool ID. pattern:
+             * ^lkp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
+             * anyOf[2] (Value): null.
+             */
+            "license_key_pool_id"?: ((string) | (null));
+            /**
+             * Available quantity at or below which the pool is low on stock. Null when no
+             * threshold is set. anyOf[1] (Value): integer. Available quantity at or below which
+             * the pool is low on stock. Null when no threshold is set. Format: int64. minimum: 1.
+             * maximum: 9007199254740991. anyOf[2] (Value): null.
+             */
+            "low_stock_threshold"?: ((number) | (null));
+            /**
+             * Merchant-defined key-value pairs. anyOf[1] (Value): {@link MetadataMap}. anyOf[2]
+             * (Value): null.
+             */
+            "metadata"?: ((MetadataMap) | (null));
+            /**
+             * The name of the pool. anyOf[1] (Value): string. The name of the pool. minLength: 1.
+             * maxLength: 255. anyOf[2] (Value): null.
+             */
+            "name"?: ((string) | (null));
+            /**
+             * Count of paid units waiting for a key, expressed as a whole number because
+             * fractional quantities are not supported. anyOf[1] (Value): integer. Count of paid
+             * units waiting for a key, expressed as a whole number because fractional quantities
+             * are not supported. Format: int64. anyOf[2] (Value): null.
+             */
+            "pending_quantity"?: ((number) | (null));
+            /**
+             * Whether the pool permits validation without a credential. All keys that have not
+             * been removed must have at least 16 characters. anyOf[1] (Value): boolean. Whether
+             * the pool permits validation without a credential. All keys that have not been
+             * removed must have at least 16 characters. anyOf[2] (Value): null.
+             */
+            "public_validation_enabled"?: ((boolean) | (null));
+            /**
+             * Count of keys withdrawn from stock, expressed as a whole number because fractional
+             * quantities are not supported. anyOf[1] (Value): integer. Count of keys withdrawn
+             * from stock, expressed as a whole number because fractional quantities are not
+             * supported. Format: int64. anyOf[2] (Value): null.
+             */
+            "removed_quantity"?: ((number) | (null));
+            /**
+             * Whether the pool is active or archived. Value enum: "active", "archived". anyOf[1]
+             * (Value): string. Whether the pool is active or archived. Value enum: "active",
+             * "archived". anyOf[2] (Value): null.
+             */
+            "status"?: (("active" | "archived" | (string & {})) | (null));
+            /**
+             * When the pool's version last changed. anyOf[1] (Value): string. When the pool's
+             * version last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2]
+             * (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * Persisted version of this resource's owned state. Expanded resources and external
+             * observations can change independently. anyOf[1] (Value): integer. Persisted version
+             * of this resource's owned state. Expanded resources and external observations can
+             * change independently. Format: uint64. minimum: 1. anyOf[2] (Value): null.
+             */
+            "version"?: ((number) | (null));
+        });
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "license_key_pool.archived". */
+    "event_type"?: "license_key_pool.archived";
+});
 export type LicenseKeyPoolCreatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
     & ({
     "data"?: {
@@ -4334,188 +5984,4 @@ export type LineItemInventoryDemand = {
     "inventory_item_id": string;
     /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
     "quantity_per_line_item_unit": number;
-};
-export type LineItemInventoryDemandPreviousAttributes = {
-    /**
-     * ID of the bundle component this demand comes from. Present only on a line item that sells a
-     * bundle. anyOf[1] (Value): string. ID of the bundle component this demand comes from. Present
-     * only on a line item that sells a bundle. Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1".
-     * anyOf[2] (Value): null.
-     */
-    "bundle_component_id"?: ((string) | (null));
-    /**
-     * Identifier of the bundle component as it was frozen on the line item. Present only when the
-     * bundle component has one. Inventory reservations for the demand use it in place of
-     * `bundle_component_id`. anyOf[1] (Value): string. Identifier of the bundle component as it
-     * was frozen on the line item. Present only when the bundle component has one. Inventory
-     * reservations for the demand use it in place of `bundle_component_id`. Example:
-     * "component-1842". anyOf[2] (Value): null.
-     */
-    "component_snapshot_id"?: ((string) | (null));
-    /**
-     * ID of the inventory item each unit of the line item uses. anyOf[1] (Value): string. ID of
-     * the inventory item each unit of the line item uses. Example:
-     * "invi_01KEZF7C00A6YEM25MTHW2MPZY". anyOf[2] (Value): null.
-     */
-    "inventory_item_id"?: ((string) | (null));
-    /**
-     * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value): integer.
-     * Whole-number quantity; fractional quantities are not supported. Format: int64. anyOf[2]
-     * (Value): null.
-     */
-    "quantity_per_line_item_unit"?: ((number) | (null));
-};
-/**
- * Whether an order line item tracks inventory, and the inventory item quantities each unit
- * demands.
- */
-export type LineItemInventorySnapshot = {
-    /**
-     * The inventory items and quantities each unit of the line item uses. [] (Value): {@link
-     * LineItemInventoryDemand}. The quantity of one inventory item that each unit of an order line
-     * item uses.
-     */
-    "demands": Array<LineItemInventoryDemand>;
-    /** Whether the line item draws on tracked stock. Value enum: "not_tracked", "tracked". */
-    "inventory_tracking": "not_tracked" | "tracked" | (string & {});
-};
-export type LineItemInventorySnapshotPreviousAttributes = {
-    /**
-     * The inventory items and quantities each unit of the line item uses. anyOf[1] (Value): Array
-     * of {@link LineItemInventoryDemandPreviousAttributes}. The inventory items and quantities
-     * each unit of the line item uses. anyOf[1][] (Value): {@link
-     * LineItemInventoryDemandPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "demands"?: ((Array<LineItemInventoryDemandPreviousAttributes>) | (null));
-    /**
-     * Whether the line item draws on tracked stock. Value enum: "not_tracked", "tracked". anyOf[1]
-     * (Value): string. Whether the line item draws on tracked stock. Value enum: "not_tracked",
-     * "tracked". anyOf[2] (Value): null.
-     */
-    "inventory_tracking"?: (("not_tracked" | "tracked" | (string & {})) | (null));
-};
-/** The request body for: Link guest purchases to a customer. */
-export type LinkCustomerGuestPurchasesRequest = {
-    /**
-     * ID of a confirmed customer verification with purpose `link_guest_purchases`. Linking uses it
-     * up. minLength: 1. Example: "cver_01KEZF7C00E7S01991S7457CVK".
-     */
-    "customer_verification_id": string;
-};
-/** The request body for: Link guest purchases to a customer. */
-export type LinkCustomerGuestPurchasesRequestInput = LinkCustomerGuestPurchasesRequest;
-/** A page of `ReturnActivity` objects. */
-export type ListReturnActivitiesResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * ReturnActivity}. One entry in a return's activity history.
-     */
-    "data": Array<ReturnActivity>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** A page of `ReturnDisposition` objects. */
-export type ListReturnDispositionsResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * ReturnDisposition}. A decision about how returned merchandise will be handled.
-     */
-    "data": Array<ReturnDisposition>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** A page of `ReturnInspection` objects. */
-export type ListReturnInspectionsResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * ReturnInspection}. An assessment of the condition of returned items.
-     */
-    "data": Array<ReturnInspection>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** A page of `ReturnLineItem` objects. */
-export type ListReturnLineItemsResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * ReturnLineItem}. An item included in a return request.
-     */
-    "data": Array<ReturnLineItem>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** A page of `ReturnPolicy` objects. */
-export type ListReturnPoliciesResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * ReturnPolicy}. Rules governing whether and how purchased items can be returned.
-     */
-    "data": Array<ReturnPolicy>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
 };

@@ -1,6 +1,6 @@
 # Flint Public API runtime guide
 
-Package 8.0.0; API 2026-12-14.
+Package 9.0.0-beta.1; API 2026-12-14.
 
 [Back to the quickstart](README.md) · [API index](REFERENCE.md) · [Models](MODELS.md)
 

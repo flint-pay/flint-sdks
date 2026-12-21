@@ -1,16 +1,17 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { BlockFailedAttemptSignalsResponse, BlockFailedAttemptSignalsResult } from '../declarations/types-1.js';
-import type { ClientOptions, ConfirmPaymentIntentResponse } from '../declarations/types-8.js';
+import type { ClientOptions } from '../declarations/types-8.js';
+import type { ConfirmPaymentIntentResponse } from '../declarations/types-9.js';
 import type {
     PaymentIntent,
     PaymentIntentActivity,
     PaymentIntentActivityListResponse,
     PaymentIntentListResponse,
     PaymentIntentRead,
-    PaymentIntentReadResponse,
-    PaymentIntentResponse
+    PaymentIntentReadResponse
 } from '../declarations/types-56.js';
 import type {
+    PaymentIntentResponse,
     PaymentIntentWithAction,
     PaymentIntentWithCollection,
     PaymentIntentsBlockAttemptSignalsParams,
@@ -44,6 +45,7 @@ export type {
 export type {
     PaymentIntentsBlockAttemptSignalsParams,
     PaymentIntentsCancelParams,
+    PaymentIntentResponse,
     PaymentIntentsCaptureParams,
     PaymentIntentsConfirmParams,
     PaymentIntentWithAction,
@@ -61,12 +63,12 @@ export type { RequestOptions } from '../declarations/types-67.js';
 export type { BlockFailedAttemptSignalsResult, BlockFailedAttemptSignalsResponse, AuthMode } from '../declarations/types-1.js';
 export type {
     PaymentIntent,
-    PaymentIntentResponse,
     PaymentIntentRead,
     PaymentIntentReadResponse,
     PaymentIntentActivityListResponse,
     PaymentIntentActivity,
     PaymentIntentListResponse,
+    PaymentAddOnFee,
     PaymentFulfillmentHold,
     PaymentErrorSummary,
     PaymentIntentOvercapture,
@@ -77,47 +79,33 @@ export type {
     PaymentCollection,
     PaymentCollectionStripe,
     PaymentCollectionStripeElements,
-    PaymentDisputeOutcome
+    PaymentDisputeOutcome,
+    PaymentActivityActor
 } from '../declarations/types-56.js';
-export type { ConfirmPaymentIntentResponse, ClientOptions, ConfirmPaymentIntentRequestInput } from '../declarations/types-8.js';
+export type { ConfirmPaymentIntentResponse, ConfirmPaymentIntentRequestInput } from '../declarations/types-9.js';
 export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-87.js';
+export type { ClientOptions } from '../declarations/types-8.js';
 export type { Credentials } from '../declarations/types-16.js';
 export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { NextAction, MoneyValue, MoneyValueInput } from '../declarations/types-49.js';
 export type { ReadinessMerchantAccountSession, ReaderPaymentSourceTipInput, ReaderPaymentSourceTip } from '../declarations/types-65.js';
-export type {
-    CancelPaymentIntentRequestInput,
-    CapturePaymentIntentRequestInput,
-    CapturePaymentSplitRequestInput
-} from '../declarations/types-5.js';
-export type { PaymentAddOnFee, PaymentActivityActor } from '../declarations/types-55.js';
+export type { CancelPaymentIntentRequestInput } from '../declarations/types-5.js';
 export type {
     ExpandedCustomerSummary,
     FailedPaymentAttempt,
     ExpandedInvoiceSummary,
     ErrorRemediation,
-    ExpandedOrderSummary
+    ExpandedOrderSummary,
+    DisputesAcceptParams
 } from '../declarations/types-28.js';
-export type { PricingAmounts } from '../declarations/types-62.js';
-export type { InvoiceSettlementAmounts } from '../declarations/types-40.js';
-export type { SettlementAmounts, SelectableOrderPaymentIntent, SendPaymentIntentReceiptRequestInput } from '../declarations/types-73.js';
-export type { MetadataMap, MetadataRequestInput, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-48.js';
-export type { CheckoutBuyerContact } from '../declarations/types-6.js';
-export type { DeferredPromotion } from '../declarations/types-19.js';
 export type {
-    OrderSettlementAmounts,
-    OrderPaymentSourceSelectionInput,
-    OrderPaymentSourceCardSelectionInput,
-    OrderPaymentSourceCardSelection
-} from '../declarations/types-52.js';
-export type {
-    PaymentSourceSummary,
-    PaymentSourceAchDebitSummary,
     PaymentSourceCardSummary,
     PaymentSourceCardPresentDetails,
+    PaymentSourceSummary,
+    PaymentSourceAchDebitSummary,
+    PaymentProcessingFeeDetail,
     PaymentRisk,
     PaymentSplit,
-    PaymentSplitReversal,
     PaymentSourceCredentialInput,
     PaymentSourceCredentialPaymentMethodInput,
     PaymentSourceCredentialStripeConfirmationTokenInput,
@@ -125,24 +113,41 @@ export type {
     PaymentSourceCredentialReaderInput,
     PaymentSplitRequestInput
 } from '../declarations/types-59.js';
-export type { PaymentProcessingFeeDetail } from '../declarations/types-58.js';
-export type { PlatformFeeRequestInput, PlatformFeeMoneyInput } from '../declarations/types-61.js';
+export type { PricingAmounts } from '../declarations/types-62.js';
+export type { InvoiceSettlementAmounts } from '../declarations/types-40.js';
+export type { SettlementAmounts, SendPaymentIntentReceiptRequestInput } from '../declarations/types-74.js';
+export type { MetadataMap, MetadataRequestInput, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-48.js';
+export type { CheckoutBuyerContact, CapturePaymentIntentRequestInput, CapturePaymentSplitRequestInput } from '../declarations/types-6.js';
+export type { DeferredPromotion } from '../declarations/types-19.js';
 export type {
+    OrderSettlementAmounts,
+    OrderPaymentSourceSelectionInput,
+    OrderPaymentSourceCardSelectionInput,
+    OrderPaymentSourceCardSelection
+} from '../declarations/types-52.js';
+export type { PaymentSplitReversal } from '../declarations/types-60.js';
+export type {
+    PlatformFeeRequestInput,
+    PlatformFeeMoneyInput,
     PendingPaymentAction,
     PendingPaymentActionSubject,
     PendingPaymentActionPaymentIntentSubject,
     PendingPaymentActionSetupPaymentSourceSubject
-} from '../declarations/types-60.js';
+} from '../declarations/types-61.js';
 export type {
     StripePaymentClientAction,
     StripeSetupIntentClientAction,
     StripeTerminalPaymentIntentClientAction
 } from '../declarations/types-75.js';
 export type { CreatePaymentIntentRequestInput } from '../declarations/types-13.js';
+export type { SelectableOrderPaymentIntent } from '../declarations/types-73.js';
 export type { UpdatePaymentIntentRequestInput } from '../declarations/types-83.js';
-export type { DisputesAcceptParams } from '../declarations/types-27.js';
-export { makeCancelPaymentIntentRequest } from '../declarations/types-87.js';
-export { makeCapturePaymentIntentRequest, makeCapturePaymentSplitRequest, makeConfirmPaymentIntentRequest } from '../declarations/types-88.js';
+export {
+    makeCancelPaymentIntentRequest,
+    makeCapturePaymentIntentRequest,
+    makeCapturePaymentSplitRequest,
+    makeConfirmPaymentIntentRequest
+} from '../declarations/types-88.js';
 export { makeCreatePaymentIntentRequest } from '../declarations/types-91.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
 export { makeOrderPaymentSourceCardSelection, makeOrderPaymentSourceSelection } from '../declarations/types-97.js';
@@ -154,9 +159,9 @@ export {
     makePaymentSourceCredentialStripePaymentMethod,
     makePaymentSplitRequest,
     makePlatformFeeMoney,
-    makePlatformFeeRequest,
-    makeReaderPaymentSourceTip
+    makePlatformFeeRequest
 } from '../declarations/types-98.js';
+export { makeReaderPaymentSourceTip } from '../declarations/types-99.js';
 export { makeSendPaymentIntentReceiptRequest } from '../declarations/types-100.js';
 export { makeUpdatePaymentIntentRequest } from '../declarations/types-102.js';
 export interface PaymentIntentsResource {

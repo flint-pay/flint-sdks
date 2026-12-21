@@ -40,7 +40,7 @@ export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
 export type { MoneyValue, NextAction } from '../declarations/types-49.js';
-export type { PaymentActivityActor } from '../declarations/types-55.js';
+export type { PaymentActivityActor } from '../declarations/types-56.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
 export interface ResourceTimelinesResource {

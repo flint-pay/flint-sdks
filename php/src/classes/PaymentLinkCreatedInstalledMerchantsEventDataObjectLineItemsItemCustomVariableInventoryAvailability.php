@@ -14,7 +14,7 @@ final class PaymentLinkCreatedInstalledMerchantsEventDataObjectLineItemsItemCust
      */
     public function getAvailableQuantity(): int|null { return $this->get('available_quantity'); }
     public function hasAvailableQuantity(): bool { return $this->has('available_quantity'); }
-    /**  anyOf[1] (Value): {@see InventoryRoutingSource}. The routing source evaluated for the catalog item, payment link, or shop. For an evaluated policy, `inventory_allocation_policy_revision_id` names the revision used. `null` when no routing source applies or Flint could not select one. anyOf[2] (Value): null.
+    /**  anyOf[1] (Value): {@see InventoryRoutingSource}. The routing source evaluated for the catalog item, payment link, or shop. For an evaluated policy, `inventory_allocation_policy_revision_id` names the revision used. `null` on buyer and unauthenticated reads, when no routing source applies, or when Flint could not select one. anyOf[2] (Value): null.
      * @return InventoryRoutingSource|null
      */
     public function getInventoryRoutingSource(): InventoryRoutingSource|null { return $this->get('inventory_routing_source'); }

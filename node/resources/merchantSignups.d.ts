@@ -1,9 +1,7 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
+import type { MerchantSignup, MerchantSignupListResponse, MerchantSignupResponse } from '../declarations/types-47.js';
 import type {
-    MerchantSignup,
-    MerchantSignupListResponse,
-    MerchantSignupResponse,
     MerchantSignupWithAuthorizationCodes,
     MerchantSignupWithAuthorizationCodesResponse,
     MerchantSignupsCancelParams,
@@ -11,9 +9,9 @@ import type {
     MerchantSignupsGetParams,
     MerchantSignupsListParams,
     MerchantSignupsResendCodeParams,
-    MerchantSignupsRotateAuthorizationCodesParams
-} from '../declarations/types-47.js';
-import type { MerchantSignupsVerifyParams } from '../declarations/types-48.js';
+    MerchantSignupsRotateAuthorizationCodesParams,
+    MerchantSignupsVerifyParams
+} from '../declarations/types-48.js';
 import type { RequestOptions } from '../declarations/types-67.js';
 import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
@@ -32,28 +30,30 @@ export type {
 } from '../runtime.js';
 export type {
     MerchantSignupsCancelParams,
-    MerchantSignup,
-    MerchantSignupResponse,
     MerchantSignupsCreateParams,
     MerchantSignupsGetParams,
     MerchantSignupsListParams,
-    MerchantSignupListResponse,
     MerchantSignupsResendCodeParams,
     MerchantSignupsRotateAuthorizationCodesParams,
     MerchantSignupWithAuthorizationCodes,
     MerchantSignupWithAuthorizationCodesResponse,
+    MerchantSignupsVerifyParams,
     MerchantSignupVersionRequestInput,
+    MerchantSignupTermsAcceptanceRequestInput
+} from '../declarations/types-48.js';
+export type { RequestOptions } from '../declarations/types-67.js';
+export type {
+    MerchantSignup,
+    MerchantSignupResponse,
+    MerchantSignupListResponse,
     MerchantSignupTerms,
     MerchantSignupOwner,
     MerchantSignupPermission,
     MerchantSignupTermsAcceptance,
     MerchantSignupOwnerRequestInput,
-    MerchantSignupTermsAcceptanceRequestInput,
     MerchantSignupTermsAcceptanceRequest
 } from '../declarations/types-47.js';
-export type { RequestOptions } from '../declarations/types-67.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
-export type { MerchantSignupsVerifyParams } from '../declarations/types-48.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';

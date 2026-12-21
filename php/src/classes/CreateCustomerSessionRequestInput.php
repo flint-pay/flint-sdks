@@ -6,9 +6,10 @@ namespace Flint;
  * @property-read string $customer_id
  * @property-read int $expires_in_seconds
  * @property-read int $refresh_expires_in_seconds
+ * @property-read list<string> $scopes
  * Presence-aware input; omitted fields throw when accessed. */
 final class CreateCustomerSessionRequestInput extends Model {
-    /** @param array{'capabilities'?: list<string>, 'customer_id': string, 'expires_in_seconds'?: int, 'refresh_expires_in_seconds'?: int}|object $values */
+    /** @param array{'capabilities'?: list<string>, 'customer_id': string, 'expires_in_seconds'?: int, 'refresh_expires_in_seconds'?: int, 'scopes'?: list<string>}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CreateCustomerSessionRequestInput')); }
     /** Operation capabilities granted to this session. Omit for full access; an empty list grants no operations except self-revocation. Refresh preserves this list. uniqueItems: true. [] enum: "account.read", "account.manage", "account.delete", "orders.read", "returns.read", "returns.create", "subscriptions.read", "subscriptions.manage", "payments.create", "payment_methods.read", "payment_methods.manage", "addresses.read", "addresses.manage", "gift_cards.read", "gift_cards.manage", "license_keys.read", "license_keys.manage". [] (Value): string.  Value enum: "account.read", "account.manage", "account.delete", "orders.read", "returns.read", "returns.create", "subscriptions.read", "subscriptions.manage", "payments.create", "payment_methods.read", "payment_methods.manage", "addresses.read", "addresses.manage", "gift_cards.read", "gift_cards.manage", "license_keys.read", "license_keys.manage".
      * @return list<string>
@@ -34,4 +35,10 @@ final class CreateCustomerSessionRequestInput extends Model {
      */
     public function getRefreshExpiresInSeconds(): int { return $this->get('refresh_expires_in_seconds'); }
     public function hasRefreshExpiresInSeconds(): bool { return $this->has('refresh_expires_in_seconds'); }
+    /** Operation capabilities granted to this session. Omit for full access; an empty list grants no operations except self-revocation. Refresh preserves this list. uniqueItems: true. [] enum: "account.read", "account.manage", "account.delete", "orders.read", "returns.read", "returns.create", "subscriptions.read", "subscriptions.manage", "payments.create", "payment_methods.read", "payment_methods.manage", "addresses.read", "addresses.manage", "gift_cards.read", "gift_cards.manage", "license_keys.read", "license_keys.manage". [] (Value): string.  Value enum: "account.read", "account.manage", "account.delete", "orders.read", "returns.read", "returns.create", "subscriptions.read", "subscriptions.manage", "payments.create", "payment_methods.read", "payment_methods.manage", "addresses.read", "addresses.manage", "gift_cards.read", "gift_cards.manage", "license_keys.read", "license_keys.manage".
+     * @return list<string>
+     * @throws SdkError When scopes is omitted; use hasScopes() or valueOrDefault().
+     */
+    public function getScopes(): array { return $this->get('scopes'); }
+    public function hasScopes(): bool { return $this->has('scopes'); }
 }

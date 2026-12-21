@@ -1,7 +1,17 @@
 [Model index](../MODELS.md)
 
-# LocationListResponse to LoyaltyTransactionCreatedInstalledMerchantsEvent
+# ListReturnLineItemsResponse to LoyaltyRewardResponse
 
+- [ListReturnLineItemsResponse](ListReturnLineItemsResponse.md)
+- [ListReturnPoliciesResponse](ListReturnPoliciesResponse.md)
+- [ListReturnPolicyRevisionsResponse](ListReturnPolicyRevisionsResponse.md)
+- [ListReturnReasonsResponse](ListReturnReasonsResponse.md)
+- [ListReturnReceiptsResponse](ListReturnReceiptsResponse.md)
+- [ListReturnResolutionsResponse](ListReturnResolutionsResponse.md)
+- [ListReturnsResponse](ListReturnsResponse.md)
+- [Location](Location.md)
+- [LocationCoordinate](LocationCoordinate.md)
+- [LocationCoordinateRequestInput](LocationCoordinateRequestInput.md)
 - [LocationListResponse](LocationListResponse.md)
 - [LocationResponse](LocationResponse.md)
 - [LookupEmailPreferencesRequest](LookupEmailPreferencesRequest.md)
@@ -92,14 +102,4 @@
 - [LoyaltyRewardRefRequest](LoyaltyRewardRefRequest.md)
 - [LoyaltyRewardRefRequestInput](LoyaltyRewardRefRequestInput.md)
 - [LoyaltyRewardResponse](LoyaltyRewardResponse.md)
-- [LoyaltyRewardUpdatedInstalledMerchantsEvent](LoyaltyRewardUpdatedInstalledMerchantsEvent.md)
-- [LoyaltyRewardUpdatedMerchantEvent](LoyaltyRewardUpdatedMerchantEvent.md)
-- [LoyaltySpendEarningRule](LoyaltySpendEarningRule.md)
-- [LoyaltySpendEarningRuleCreateRequest](LoyaltySpendEarningRuleCreateRequest.md)
-- [LoyaltySpendEarningRuleCreateRequestInput](LoyaltySpendEarningRuleCreateRequestInput.md)
-- [LoyaltySpendEarningRulePreviousAttributes](LoyaltySpendEarningRulePreviousAttributes.md)
-- [LoyaltySpendEarningRuleUpdateRequest](LoyaltySpendEarningRuleUpdateRequest.md)
-- [LoyaltySpendEarningRuleUpdateRequestInput](LoyaltySpendEarningRuleUpdateRequestInput.md)
-- [LoyaltyTransaction](LoyaltyTransaction.md)
-- [LoyaltyTransactionCreatedInstalledMerchantsEvent](LoyaltyTransactionCreatedInstalledMerchantsEvent.md)
 

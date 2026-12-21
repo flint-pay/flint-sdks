@@ -45,7 +45,9 @@ import type {
     MerchantSignupResponse,
     MerchantSignupTerms,
     MerchantSignupTermsAcceptance,
-    MerchantSignupTermsAcceptanceRequest,
+    MerchantSignupTermsAcceptanceRequest
+} from '../declarations/types-47.js';
+import type {
     MerchantSignupTermsAcceptanceRequestInput,
     MerchantSignupVersionRequestInput,
     MerchantSignupWithAuthorizationCodes,
@@ -55,9 +57,7 @@ import type {
     MerchantSignupsGetParams,
     MerchantSignupsListParams,
     MerchantSignupsResendCodeParams,
-    MerchantSignupsRotateAuthorizationCodesParams
-} from '../declarations/types-47.js';
-import type {
+    MerchantSignupsRotateAuthorizationCodesParams,
     MerchantSignupsVerifyParams,
     MerchantSimulateParams,
     MerchantUpdateParams,
@@ -120,32 +120,32 @@ export type {
     MerchantSignupTerms,
     MerchantSignupTermsAcceptance,
     MerchantSignupTermsAcceptanceRequest,
-    MerchantSignupTermsAcceptanceRequestInput,
-    MerchantSignupVersionRequestInput,
-    MerchantSignupWithAuthorizationCodes,
-    MerchantSignupWithAuthorizationCodesResponse,
-    MerchantSignupsCancelParams,
     MerchantAccountSessionsCreateParams,
-    MerchantSignupsCreateParams,
     MerchantBillingBalancesGetParams,
     MerchantBillingInvoicesGetParams,
-    MerchantSignupsGetParams,
     MerchantBillingBalancesListParams,
     MerchantBillingEntriesListParams,
     MerchantBillingInvoicesListParams,
-    MerchantSignupsListParams,
-    MerchantAccountSessionsRefreshParams,
-    MerchantSignupsResendCodeParams,
-    MerchantSignupsRotateAuthorizationCodesParams
+    MerchantAccountSessionsRefreshParams
 } from '../declarations/types-47.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { RequestOptions } from '../declarations/types-67.js';
 export type {
     MerchantSimulateParams,
     MerchantUpdateParams,
+    MerchantSignupTermsAcceptanceRequestInput,
+    MerchantSignupVersionRequestInput,
+    MerchantSignupWithAuthorizationCodes,
+    MerchantSignupWithAuthorizationCodesResponse,
     MerchantUpdatedInstalledMerchantsEvent,
     MerchantUpdatedMerchantEvent,
     MerchantWebhookEnvelope,
+    MerchantSignupsCancelParams,
+    MerchantSignupsCreateParams,
+    MerchantSignupsGetParams,
+    MerchantSignupsListParams,
+    MerchantSignupsResendCodeParams,
+    MerchantSignupsRotateAuthorizationCodesParams,
     MerchantSignupsVerifyParams,
     MetadataMap,
     MetadataPatchRequestInput,
@@ -155,39 +155,42 @@ export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
 export type { Address, AddressRequestInput, AddressPreviousAttributes, AddressRequest } from '../declarations/types-0.js';
-export type { ImageAttachment } from '../declarations/types-32.js';
-export type { PaymentsAccount, PaymentsAccountPreviousAttributes } from '../declarations/types-59.js';
-export type { ResponseMeta, ResponseWarning, ResourceReference, ReturnActor } from '../declarations/types-68.js';
-export type { NextAction, MoneyValue, MoneyValuePreviousAttributes } from '../declarations/types-49.js';
 export type {
-    ReadinessMerchantAccountSession,
-    ReadinessAction,
-    ReadinessRequirements,
-    ReadinessRequirementError,
-    ReadinessAxis,
-    ReadinessRecommendation,
-    ReadinessActionPreviousAttributes,
-    ReadinessMerchantAccountSessionPreviousAttributes,
-    ReadinessRequirementsPreviousAttributes,
-    ReadinessRequirementErrorPreviousAttributes,
-    ReadinessAxisPreviousAttributes,
-    ReadinessRecommendationPreviousAttributes
-} from '../declarations/types-65.js';
-export type { SimulateMerchantRequestInput } from '../declarations/types-74.js';
-export type { UpdateMerchantRequestInput } from '../declarations/types-83.js';
-export type {
+    ImageAttachment,
     ImageRequestInput,
     ImageInputSourceURLInput,
     ImageInputFileInput,
     ImageAttachmentPreviousAttributes
 } from '../declarations/types-33.js';
-export type { DisputeResponseSessionStripeAccountSession, DisputesAcceptParams } from '../declarations/types-27.js';
-export type { CapabilityReadiness, CapabilityReadinessPreviousAttributes } from '../declarations/types-5.js';
+export type { PaymentsAccount, PaymentsAccountPreviousAttributes } from '../declarations/types-60.js';
+export type { ResponseMeta, ResponseWarning, ResourceReference, ReturnActor } from '../declarations/types-68.js';
+export type { NextAction, MoneyValue, MoneyValuePreviousAttributes } from '../declarations/types-49.js';
+export type {
+    ReadinessMerchantAccountSession,
+    ReadinessAction,
+    ReadinessAxis,
+    ReadinessRecommendation,
+    ReadinessActionPreviousAttributes,
+    ReadinessMerchantAccountSessionPreviousAttributes,
+    ReadinessAxisPreviousAttributes
+} from '../declarations/types-65.js';
+export type { SimulateMerchantRequestInput } from '../declarations/types-75.js';
+export type { UpdateMerchantRequestInput } from '../declarations/types-83.js';
+export type { DisputeResponseSessionStripeAccountSession } from '../declarations/types-27.js';
+export type { CapabilityReadiness, CapabilityReadinessPreviousAttributes } from '../declarations/types-6.js';
+export type {
+    ReadinessRequirements,
+    ReadinessRequirementError,
+    ReadinessRequirementsPreviousAttributes,
+    ReadinessRequirementErrorPreviousAttributes,
+    ReadinessRecommendationPreviousAttributes
+} from '../declarations/types-66.js';
 export type { PartnerWebhookEnvelope } from '../declarations/types-55.js';
-export type { WebhookEventSource, VerifyMerchantSignupRequestInput } from '../declarations/types-85.js';
-export type { WebhookMerchant } from '../declarations/types-86.js';
+export type { WebhookEventSource, WebhookMerchant } from '../declarations/types-86.js';
 export type { PlatformFeeCap } from '../declarations/types-61.js';
 export type { CreateMerchantSignupRequestInput } from '../declarations/types-12.js';
+export type { VerifyMerchantSignupRequestInput } from '../declarations/types-85.js';
+export type { DisputesAcceptParams } from '../declarations/types-28.js';
 export type { LicenseKeyVersionRequestInput } from '../declarations/types-42.js';
 export { makeAddressRequest } from '../declarations/types-87.js';
 export { makeCreateMerchantSignupRequest } from '../declarations/types-90.js';

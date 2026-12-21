@@ -1,5 +1,14 @@
 import type { InputValue, Model } from '../runtime.js';
 import type {
+    CreateOrderLineItemInputCustomInput,
+    CreateOrderLineItemInputVariantInput,
+    CreateOrderLineItemRequestInput,
+    CreateOrderRequestInput,
+    CreateOrderTipInput,
+    CreateOrderTipAmountInput,
+    CreateOrderTipPercentInput,
+    CreatePackageItemRequestInput,
+    CreatePackageRequestInput,
     CreatePackageRequestCreatedInput,
     CreatePackageRequestShippedInput,
     CreatePartnerAppCredentialJWKSURLRequestInput,
@@ -9,13 +18,13 @@ import type {
     CreatePartnerAppRequestInput,
     CreatePaymentIntentRequestInput,
     CreatePaymentLinkRequestInput,
-    CreatePaymentMethodDomainRequestInput,
+    CreatePaymentMethodDomainRequestInput
+} from './types-13.js';
+import type {
     CreatePayoutRequestInput,
     CreatePickupFulfillmentDetailsInput,
     CreatePriceListPricesRequestInput,
-    CreatePriceListRequestInput
-} from './types-13.js';
-import type {
+    CreatePriceListRequestInput,
     CreatePricePreviewRequestInput,
     CreateProductImportEntriesRequestInput,
     CreateProductOptionRequestInput,
@@ -38,14 +47,14 @@ import type {
     CreateReturnDispositionRequestReceiptLineInput,
     CreateReturnEligibilityPreviewRequestInput,
     CreateReturnInspectionRequestInput,
-    CreateReturnPolicyRequestInput,
+    CreateReturnPolicyRequestInput
+} from './types-14.js';
+import type {
     CreateReturnPreviewRequestInput,
     CreateReturnPreviewRequestEligibilityInput,
     CreateReturnPreviewRequestResolutionInput,
     CreateReturnReasonRequestInput,
-    CreateReturnReceiptRequestInput
-} from './types-14.js';
-import type {
+    CreateReturnReceiptRequestInput,
     CreateReturnRequestInput,
     CreateReturnResolutionPreviewRequestInput,
     CreateReturnResolutionPreviewRequestCorrectionInput,
@@ -58,17 +67,17 @@ import type {
     CreateRiskPreviewRequestInlineInput,
     CreateRiskPreviewRequestStoredRuleInput,
     CreateRiskRuleRequestInput,
-    CreateSandboxRequestInput,
-    CreateServiceFulfillmentDetailsInput,
-    CreateShipmentRequestInput,
-    CreateShipmentRequestOutboundInput,
-    CreateShipmentRequestReturnInput,
-    CreateShopRequestInput,
-    CreateSmartReaderRequestInput,
-    CreateSubscriptionAccessLinkRequestInput,
-    CreateSubscriptionDeliveryMigrationRequestInput,
-    CreateSubscriptionLineItemRequestInput
+    CreateSandboxRequestInput
 } from './types-15.js';
+export declare function makeCreateOrderLineItemInputCustom(value: InputValue<CreateOrderLineItemInputCustomInput>): Model<CreateOrderLineItemInputCustomInput>;
+export declare function makeCreateOrderLineItemInputVariant(value: InputValue<CreateOrderLineItemInputVariantInput>): Model<CreateOrderLineItemInputVariantInput>;
+export declare function makeCreateOrderLineItemRequest(value: InputValue<CreateOrderLineItemRequestInput>): Model<CreateOrderLineItemRequestInput>;
+export declare function makeCreateOrderRequest(value: InputValue<CreateOrderRequestInput>): Model<CreateOrderRequestInput>;
+export declare function makeCreateOrderTip(value: InputValue<CreateOrderTipInput>): Model<CreateOrderTipInput>;
+export declare function makeCreateOrderTipAmount(value: InputValue<CreateOrderTipAmountInput>): Model<CreateOrderTipAmountInput>;
+export declare function makeCreateOrderTipPercent(value: InputValue<CreateOrderTipPercentInput>): Model<CreateOrderTipPercentInput>;
+export declare function makeCreatePackageItemRequest(value: InputValue<CreatePackageItemRequestInput>): Model<CreatePackageItemRequestInput>;
+export declare function makeCreatePackageRequest(value: InputValue<CreatePackageRequestInput>): Model<CreatePackageRequestInput>;
 export declare function makeCreatePackageRequestCreated(value: InputValue<CreatePackageRequestCreatedInput>): Model<CreatePackageRequestCreatedInput>;
 export declare function makeCreatePackageRequestShipped(value: InputValue<CreatePackageRequestShippedInput>): Model<CreatePackageRequestShippedInput>;
 export declare function makeCreatePartnerAppCredentialJWKSURLRequest(value: InputValue<CreatePartnerAppCredentialJWKSURLRequestInput>): Model<CreatePartnerAppCredentialJWKSURLRequestInput>;
@@ -126,12 +135,3 @@ export declare function makeCreateRiskPreviewRequestInline(value: InputValue<Cre
 export declare function makeCreateRiskPreviewRequestStoredRule(value: InputValue<CreateRiskPreviewRequestStoredRuleInput>): Model<CreateRiskPreviewRequestStoredRuleInput>;
 export declare function makeCreateRiskRuleRequest(value: InputValue<CreateRiskRuleRequestInput>): Model<CreateRiskRuleRequestInput>;
 export declare function makeCreateSandboxRequest(value: InputValue<CreateSandboxRequestInput>): Model<CreateSandboxRequestInput>;
-export declare function makeCreateServiceFulfillmentDetails(value: InputValue<CreateServiceFulfillmentDetailsInput>): Model<CreateServiceFulfillmentDetailsInput>;
-export declare function makeCreateShipmentRequest(value: InputValue<CreateShipmentRequestInput>): Model<CreateShipmentRequestInput>;
-export declare function makeCreateShipmentRequestOutbound(value: InputValue<CreateShipmentRequestOutboundInput>): Model<CreateShipmentRequestOutboundInput>;
-export declare function makeCreateShipmentRequestReturn(value: InputValue<CreateShipmentRequestReturnInput>): Model<CreateShipmentRequestReturnInput>;
-export declare function makeCreateShopRequest(value: InputValue<CreateShopRequestInput>): Model<CreateShopRequestInput>;
-export declare function makeCreateSmartReaderRequest(value: InputValue<CreateSmartReaderRequestInput>): Model<CreateSmartReaderRequestInput>;
-export declare function makeCreateSubscriptionAccessLinkRequest(value: InputValue<CreateSubscriptionAccessLinkRequestInput>): Model<CreateSubscriptionAccessLinkRequestInput>;
-export declare function makeCreateSubscriptionDeliveryMigrationRequest(value: InputValue<CreateSubscriptionDeliveryMigrationRequestInput>): Model<CreateSubscriptionDeliveryMigrationRequestInput>;
-export declare function makeCreateSubscriptionLineItemRequest(value: InputValue<CreateSubscriptionLineItemRequestInput>): Model<CreateSubscriptionLineItemRequestInput>;

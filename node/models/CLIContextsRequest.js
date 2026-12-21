@@ -1,7 +1,7 @@
-import { d139 as c0 } from '../descriptors/data/7.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
-import { d139 as d139 } from '../descriptors/data/7.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d147 as c0 } from '../descriptors/data/7.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
+import { d147 as d147 } from '../descriptors/data/7.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d139;
+const read = d147;
 let prepared;
 function codec() { return prepared ??= preparedCodec(read(), {["CLIContextsRequest"]:c0()}); }
 export { codec as _validate };

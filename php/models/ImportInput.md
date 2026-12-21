@@ -18,13 +18,13 @@ Request input.
 | `failed_count` | Required | integer | The number of entries the caller rejected or Flint could not validate or process. Format: `int32`. |
 | `import_id` | Required | string | Unique identifier for this import, prefixed `imp_`. Example: `"imp_01KEZF7C001SNC628JC5FXZ3KT"`. |
 | `import_type` | Required | string | The type of records this import creates. Values: `"customers"`, `"products"`, `"gift_cards"`. |
-| `kept_count` | Required | integer | The number of records kept in the current or most recent removal run. Zero until removal runs. Format: `int32`. |
+| `kept_count` | Optional | integer | The number of records kept in the current or most recent removal run. Zero until removal runs. Format: `int32`. |
 | `name` | Required | string or null | The label supplied when this import was created. Null when the caller omitted the label. |
 | `pending_count` | Required | integer | The number of entries waiting to be processed. Format: `int32`. |
 | `pending_reason` | Optional | string | Why this import is waiting. Present only while pending. Values: `"queued"`, `"approval_required"`. |
 | `pending_value_money` | Optional | [MoneyValueInput](../models/MoneyValueInput.md#moneyvalueinput) | The value of entries still pending. Present on gift card imports. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
-| `removal_status` | Required | string or null | The state of record removal. Null when removal has not been requested. Values: `"processing"`, `"completed"`, `null`. |
-| `removed_count` | Required | integer | The number of records removed across removal runs. Zero until removal runs. Format: `int32`. |
+| `removal_status` | Optional | string or null | The state of record removal. Null when removal has not been requested. Values: `"processing"`, `"completed"`, `null`. |
+| `removed_count` | Optional | integer | The number of records removed across removal runs. Zero until removal runs. Format: `int32`. |
 | `send_webhook_events` | Required | boolean | Whether Flint sends ordinary events for records created or removed by this import. |
 | `started_at` | Optional | string | RFC3339 timestamp. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `status` | Required | string | The current state of the import. Values: `"draft"`, `"pending"`, `"processing"`, `"completed"`, `"canceled"`, `"expired"`. |

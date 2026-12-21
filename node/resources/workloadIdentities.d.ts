@@ -1,8 +1,9 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
 import type { RequestOptions } from '../declarations/types-67.js';
-import type { WorkloadIdentitiesCreateParams, WorkloadIdentitiesDeleteParams } from '../declarations/types-86.js';
 import type {
+    WorkloadIdentitiesCreateParams,
+    WorkloadIdentitiesDeleteParams,
     WorkloadIdentitiesGetParams,
     WorkloadIdentitiesListParams,
     WorkloadIdentitiesUpdateParams,
@@ -25,11 +26,11 @@ export type {
     WorkloadIdentityOptions,
     WorkloadIdentitySource
 } from '../runtime.js';
-export type { WorkloadIdentitiesCreateParams, WorkloadIdentitiesDeleteParams } from '../declarations/types-86.js';
-export type { RequestOptions } from '../declarations/types-67.js';
 export type {
+    WorkloadIdentitiesCreateParams,
     WorkloadIdentity,
     WorkloadIdentityResponse,
+    WorkloadIdentitiesDeleteParams,
     WorkloadIdentitiesGetParams,
     _SdkWithoutIdempotency,
     WorkloadIdentitiesListParams,
@@ -38,6 +39,7 @@ export type {
     WorkloadIdentityClaimConditionRequestInput,
     WorkloadIdentityClaimCondition
 } from '../declarations/types-87.js';
+export type { RequestOptions } from '../declarations/types-67.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreateWorkloadIdentityRequestInput, Credentials } from '../declarations/types-16.js';
 export type { AuthMode } from '../declarations/types-1.js';

@@ -1,7 +1,26 @@
-import type { Order, MoneyValue, MoneyValueInput, MoneyValuePreviousAttributes } from './types-49.js';
+import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-49.js';
+import type { TaxCalculationRequest, TaxCalculationRequestModelInput, TaxBreakdown } from './types-80.js';
+import type {
+    OrderLineItem,
+    OrderGiftCardEstimatePreviousAttributes,
+    OrderGiftCardSelectionPreviousAttributes,
+    OrderGiftCardSettlementPreviousAttributes,
+    OrderHandoverPreviousAttributes,
+    OrderLineItemPreviousAttributes
+} from './types-51.js';
 import type { ResponseMeta } from './types-68.js';
+import type { SubscriptionIntervalOption, SubscriptionIntervalOptionPreviousAttributes } from './types-77.js';
+import type {
+    Order,
+    OrderAuthorizationAmountsPreviousAttributes,
+    OrderChargePreviousAttributes,
+    OrderDeliveryDestinationPreviousAttributes,
+    OrderDeliverySummaryPreviousAttributes,
+    OrderDiscountPreviousAttributes
+} from './types-50.js';
 import type { LoyaltyPointsName } from './types-44.js';
-import type { CheckoutBillingContactPreviousAttributes, CheckoutBuyerContactPreviousAttributes } from './types-6.js';
+import type { BillingContactPreviousAttributes } from './types-1.js';
+import type { CheckoutBuyerContactPreviousAttributes } from './types-6.js';
 import type { CustomFieldAnswerPreviousAttributes } from './types-17.js';
 import type { DeferredPromotionPreviousAttributes } from './types-19.js';
 import type {
@@ -14,40 +33,328 @@ import type { FulfillmentPreviousAttributes } from './types-29.js';
 import type { InventoryRoutingSourcePreviousAttributes } from './types-36.js';
 import type { MerchantWebhookEnvelope, MetadataMap } from './types-48.js';
 import type {
-    OrderAuthorizationAmountsPreviousAttributes,
-    OrderChargePreviousAttributes,
-    OrderDeliveryDestinationPreviousAttributes,
-    OrderDeliverySummaryPreviousAttributes
-} from './types-50.js';
-import type {
-    OrderGiftCardEstimatePreviousAttributes,
-    OrderGiftCardSelectionPreviousAttributes,
-    OrderGiftCardSettlementPreviousAttributes,
-    OrderHandoverPreviousAttributes
-} from './types-51.js';
-import type { OrderTaxPreviousAttributes, OrderTaxLocation, OrderTaxJurisdictionRequestInput } from './types-53.js';
-import type { PartnerWebhookEnvelope, PaymentAttemptGiftCardRedemption } from './types-55.js';
+    OrderTaxPreviousAttributes,
+    OrderTaxExemption,
+    OrderTaxLocation,
+    OrderTaxComponentRequest,
+    OrderTaxComponentRequestInput
+} from './types-53.js';
+import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { PricingAmountsPreviousAttributes } from './types-62.js';
-import type { TicketedEventPreviousAttributes, TaxReverseCharge } from './types-81.js';
-import type { TipPreviousAttributes } from './types-82.js';
-import type {
-    WebhookOrder,
-    WebhookSnapshotOrderDiscountPreviousAttributes,
-    WebhookSnapshotOrderLineItemPreviousAttributes
-} from './types-86.js';
-import type { PaymentAttemptPaymentIntent, PaymentErrorSummary } from './types-56.js';
-import type { PendingPaymentAction } from './types-60.js';
+import type { TicketedEventPreviousAttributes, TipPreviousAttributes } from './types-82.js';
+import type { WebhookOrder } from './types-86.js';
+import type { PaymentAttemptGiftCardRedemption, PaymentAttemptPaymentIntent, PaymentErrorSummary } from './types-56.js';
+import type { PendingPaymentAction } from './types-61.js';
 import type { PaymentSourceCredential, PaymentSourceCredentialInput } from './types-59.js';
+import type { RefundTenderEstimate } from './types-67.js';
 import type { RefundCharge, RefundChargeInput } from './types-66.js';
-import type { SettlementAmounts, SettlementAmountsPreviousAttributes } from './types-73.js';
+import type { SettlementAmounts, SettlementAmountsPreviousAttributes } from './types-74.js';
 import type { DeliveryChargeTaxCalculationRequest } from './types-20.js';
-import type { TaxBreakdown } from './types-79.js';
-import type { TaxJurisdiction } from './types-80.js';
-import type {
-    CustomerTaxExemptionCoverage,
-    CustomerTaxExemptionCoverageRequestInput,
-    CustomerTaxExemptionCoveragePreviousAttributes
-} from './types-18.js';
+import type { TaxReverseCharge } from './types-81.js';
+/**
+ * Remaining refundable quantity and value of an order line, after prior refunds and order edit
+ * reservations.
+ */
+export type OrderLineItemRefundable = {
+    /**
+     * Remaining discount component. Monetary amount represented as integer minor units plus an ISO
+     * 4217 currency code.
+     */
+    "discount_money": MoneyValue;
+    /**
+     * Remaining subtotal before discounts and tax. Monetary amount represented as integer minor
+     * units plus an ISO 4217 currency code.
+     */
+    "gross_money"?: MoneyValue;
+    /**
+     * Whole-number units remaining for a quantity refund target; fractional quantities are not
+     * supported. Format: int64.
+     */
+    "quantity": number;
+    /**
+     * Remaining subtotal before discounts and tax. Monetary amount represented as integer minor
+     * units plus an ISO 4217 currency code.
+     */
+    "subtotal_money"?: MoneyValue;
+    /**
+     * Remaining tax component. Monetary amount represented as integer minor units plus an ISO 4217
+     * currency code.
+     */
+    "tax_money": MoneyValue;
+    /**
+     * Remaining target total after discounts and tax. Monetary amount represented as integer minor
+     * units plus an ISO 4217 currency code.
+     */
+    "total_money": MoneyValue;
+};
+export type OrderLineItemRefundablePreviousAttributes = {
+    /**
+     * Remaining discount component. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+     * anyOf[2] (Value): null.
+     */
+    "discount_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Remaining subtotal before discounts and tax. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "gross_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Whole-number units remaining for a quantity refund target; fractional quantities are not
+     * supported. anyOf[1] (Value): integer. Whole-number units remaining for a quantity refund
+     * target; fractional quantities are not supported. Format: int64. anyOf[2] (Value): null.
+     */
+    "quantity"?: ((number) | (null));
+    /**
+     * Remaining subtotal before discounts and tax. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "subtotal_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Remaining tax component. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2]
+     * (Value): null.
+     */
+    "tax_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Remaining target total after discounts and tax. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "total_money"?: ((MoneyValuePreviousAttributes) | (null));
+};
+/** A line item's tax category and whether it is taxable. */
+export type OrderLineItemTax = {
+    /**
+     * Flint line-item tax category. A bundle line takes the stored category shared by all
+     * component variants when added; all must also share taxability. Unset uses the merchant
+     * default and equals only another unset category. Value enum: "general", "physical_goods",
+     * "digital_goods", "software", "saas", "services", "professional_services", "food",
+     * "prepared_food", "clothing", "medical_goods", "admission".
+     */
+    "line_item_tax_category"?: "general"
+        | "physical_goods"
+        | "digital_goods"
+        | "software"
+        | "saas"
+        | "services"
+        | "professional_services"
+        | "food"
+        | "prepared_food"
+        | "clothing"
+        | "medical_goods"
+        | "admission"
+        | (string & {});
+    /**
+     * Whether the line is subject to tax. A bundle line takes the taxability shared by all
+     * component variants when added; they must also share their stored tax category.
+     */
+    "taxable"?: boolean;
+};
+/** An externally calculated tax you assign to one order line item. */
+export type OrderLineItemTaxAssignment = {
+    /**
+     * The tax you supply for this line item. Tax you calculated yourself for a line or charge:
+     * whether prices include tax, and the tax components.
+     */
+    "calculation": TaxCalculationRequest;
+    /**
+     * ID of the order line item this tax applies to. minLength: 1. Example:
+     * "li_01KEZF7C008YPRCK7VDKTGWR31".
+     */
+    "order_line_item_id": string;
+};
+/** An externally calculated tax you assign to one order line item. */
+export type OrderLineItemTaxAssignmentInput = {
+    /**
+     * The tax you supply for this line item. Tax you calculated yourself for a line or charge:
+     * whether prices include tax, and the tax components.
+     */
+    "calculation": TaxCalculationRequestModelInput;
+    /**
+     * ID of the order line item this tax applies to. minLength: 1. Example:
+     * "li_01KEZF7C008YPRCK7VDKTGWR31".
+     */
+    "order_line_item_id": string;
+};
+export type OrderLineItemTaxPreviousAttributes = {
+    /**
+     * Flint line-item tax category. A bundle line takes the stored category shared by all
+     * component variants when added; all must also share taxability. Unset uses the merchant
+     * default and equals only another unset category. Value enum: "general", "physical_goods",
+     * "digital_goods", "software", "saas", "services", "professional_services", "food",
+     * "prepared_food", "clothing", "medical_goods", "admission". anyOf[1] (Value): string. Flint
+     * line-item tax category. A bundle line takes the stored category shared by all component
+     * variants when added; all must also share taxability. Unset uses the merchant default and
+     * equals only another unset category. Value enum: "general", "physical_goods",
+     * "digital_goods", "software", "saas", "services", "professional_services", "food",
+     * "prepared_food", "clothing", "medical_goods", "admission". anyOf[2] (Value): null.
+     */
+    "line_item_tax_category"?: (("general"
+        | "physical_goods"
+        | "digital_goods"
+        | "software"
+        | "saas"
+        | "services"
+        | "professional_services"
+        | "food"
+        | "prepared_food"
+        | "clothing"
+        | "medical_goods"
+        | "admission"
+        | (string & {}))
+        | (null));
+    /**
+     * Whether the line is subject to tax. A bundle line takes the taxability shared by all
+     * component variants when added; they must also share their stored tax category. anyOf[1]
+     * (Value): boolean. Whether the line is subject to tax. A bundle line takes the taxability
+     * shared by all component variants when added; they must also share their stored tax category.
+     * anyOf[2] (Value): null.
+     */
+    "taxable"?: ((boolean) | (null));
+};
+/** A line item's tax category and whether it is taxable. */
+export type OrderLineItemTaxRequestInput = {
+    /**
+     * Flint line-item tax category. A bundle line takes the stored category shared by all
+     * component variants when added; all must also share taxability. Unset uses the merchant
+     * default and equals only another unset category. Value enum: "general", "physical_goods",
+     * "digital_goods", "software", "saas", "services", "professional_services", "food",
+     * "prepared_food", "clothing", "medical_goods", "admission".
+     */
+    "line_item_tax_category"?: "general"
+        | "physical_goods"
+        | "digital_goods"
+        | "software"
+        | "saas"
+        | "services"
+        | "professional_services"
+        | "food"
+        | "prepared_food"
+        | "clothing"
+        | "medical_goods"
+        | "admission";
+    /**
+     * Whether the line is subject to tax. A bundle line takes the taxability shared by all
+     * component variants when added; they must also share their stored tax category.
+     */
+    "taxable"?: boolean;
+};
+/** A page of `OrderLineItem` objects. */
+export type OrderLineItemsListResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * OrderLineItem}. An item purchased in an order.
+     */
+    "data": Array<OrderLineItem>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** The discount a subscription offer gives, as a fixed amount or a percentage. */
+export type OrderLineSubscriptionOfferDiscount = {
+    /**
+     * Fixed amount the promotion is set to take off, in the order's currency. Depending on the
+     * promotion's allocation it can apply to each eligible unit, so a charge can take off more.
+     * Present for an amount-off promotion, and absent for a percentage. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "amount_off_money"?: MoneyValue;
+    /**
+     * Percentage the promotion takes off each charge. Present for a percent-off promotion, and
+     * absent for a fixed amount. multipleOf: 0.0001.
+     */
+    "percent_off"?: number;
+};
+export type OrderLineSubscriptionOfferDiscountPreviousAttributes = {
+    /**
+     * Fixed amount the promotion is set to take off, in the order's currency. Depending on the
+     * promotion's allocation it can apply to each eligible unit, so a charge can take off more.
+     * Present for an amount-off promotion, and absent for a percentage. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "amount_off_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Percentage the promotion takes off each charge. Present for a percent-off promotion, and
+     * absent for a fixed amount. anyOf[1] (Value): number. Percentage the promotion takes off each
+     * charge. Present for a percent-off promotion, and absent for a fixed amount. multipleOf:
+     * 0.0001. anyOf[2] (Value): null.
+     */
+    "percent_off"?: ((number) | (null));
+};
+/**
+ * A subscription offer attached to an order line item, with its name, discount, and billing
+ * interval options.
+ */
+export type OrderLineSubscriptionOfferSummary = {
+    /**
+     * Billing intervals the offer lists for the line. On a subscribed line they are the options
+     * frozen when the buyer signed up. [] (Value): {@link SubscriptionIntervalOption}. A billing
+     * interval, such as every 2 months, that a plan, offer, or subscription lets buyers choose.
+     * Prices of lines that ship are per delivery, and each option charges for all deliveries in
+     * its period. Without a delivery cadence there is one delivery per period, so every option
+     * bills the same line prices once per period. With a delivery cadence, a longer period bills
+     * more deliveries of the lines that ship; other lines bill once per period. For a different
+     * price per interval with no delivery cadence, create separate plans.
+     */
+    "billing_interval_options": Array<SubscriptionIntervalOption>;
+    /**
+     * The recurring discount the offer's promotion gives on every charge. Omitted when the offer
+     * has no promotion or its discount can't be shown in the order's currency. The discount a
+     * subscription offer gives, as a fixed amount or a percentage.
+     */
+    "discount"?: OrderLineSubscriptionOfferDiscount;
+    /** Name of the offer. On a subscribed line it is the name frozen when the buyer signed up. */
+    "name": string;
+    /**
+     * ID of the subscription offer. On a one-time line it is the active offer that covers the
+     * line's variant, which you can send as `subscription_offer_id` to sign the buyer up. On a
+     * subscribed line it is the offer the buyer chose. Example:
+     * "soffer_01KEZF7C00KAA9Y1X1KM70YFAA".
+     */
+    "subscription_offer_id": string;
+};
+export type OrderLineSubscriptionOfferSummaryPreviousAttributes = {
+    /**
+     * Billing intervals the offer lists for the line. On a subscribed line they are the options
+     * frozen when the buyer signed up. anyOf[1] (Value): Array of {@link
+     * SubscriptionIntervalOptionPreviousAttributes}. Billing intervals the offer lists for the
+     * line. On a subscribed line they are the options frozen when the buyer signed up. anyOf[1][]
+     * (Value): {@link SubscriptionIntervalOptionPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "billing_interval_options"?: ((Array<SubscriptionIntervalOptionPreviousAttributes>) | (null));
+    /**
+     * The recurring discount the offer's promotion gives on every charge. Omitted when the offer
+     * has no promotion or its discount can't be shown in the order's currency. anyOf[1] (Value):
+     * {@link OrderLineSubscriptionOfferDiscountPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "discount"?: ((OrderLineSubscriptionOfferDiscountPreviousAttributes) | (null));
+    /**
+     * Name of the offer. On a subscribed line it is the name frozen when the buyer signed up.
+     * anyOf[1] (Value): string. Name of the offer. On a subscribed line it is the name frozen when
+     * the buyer signed up. anyOf[2] (Value): null.
+     */
+    "name"?: ((string) | (null));
+    /**
+     * ID of the subscription offer. On a one-time line it is the active offer that covers the
+     * line's variant, which you can send as `subscription_offer_id` to sign the buyer up. On a
+     * subscribed line it is the offer the buyer chose. anyOf[1] (Value): string. ID of the
+     * subscription offer. On a one-time line it is the active offer that covers the line's
+     * variant, which you can send as `subscription_offer_id` to sign the buyer up. On a subscribed
+     * line it is the offer the buyer chose. Example: "soffer_01KEZF7C00KAA9Y1X1KM70YFAA". anyOf[2]
+     * (Value): null.
+     */
+    "subscription_offer_id"?: ((string) | (null));
+};
 /** A page of `Order` objects. */
 export type OrderListResponse = {
     /**
@@ -118,10 +425,11 @@ export type OrderPaidEvent = ((((Exclude<MerchantWebhookEnvelope & object, reado
             "active_payment_review_id"?: ((string) | (null));
             "authorization_amounts"?: ((OrderAuthorizationAmountsPreviousAttributes) | (null));
             "available_store_credit"?: ((Array<OrderGiftCardSelectionPreviousAttributes>) | (null));
+            "billing_contact"?: ((BillingContactPreviousAttributes) | (null));
             "buyer_contact"?: ((CheckoutBuyerContactPreviousAttributes) | (null));
             "buyer_note"?: ((string) | (null));
             "charges"?: ((Array<OrderChargePreviousAttributes>) | (null));
-            "checkout_billing_contact"?: ((CheckoutBillingContactPreviousAttributes) | (null));
+            "checkout_billing_contact"?: ((BillingContactPreviousAttributes) | (null));
             "checkout_session_ids"?: ((Array<string>) | (null));
             "client_reference"?: ((string) | (null));
             "closed_at"?: ((string) | (null));
@@ -143,7 +451,7 @@ export type OrderPaidEvent = ((((Exclude<MerchantWebhookEnvelope & object, reado
             "deferred_promotions"?: ((Array<DeferredPromotionPreviousAttributes>) | (null));
             "delivery"?: ((OrderDeliverySummaryPreviousAttributes) | (null));
             "delivery_destination"?: ((OrderDeliveryDestinationPreviousAttributes) | (null));
-            "discounts"?: ((Array<WebhookSnapshotOrderDiscountPreviousAttributes>) | (null));
+            "discounts"?: ((Array<OrderDiscountPreviousAttributes>) | (null));
             "dispute_status"?: (("none"
                 | "inquiry_needs_response"
                 | "inquiry_under_review"
@@ -194,7 +502,7 @@ export type OrderPaidEvent = ((((Exclude<MerchantWebhookEnvelope & object, reado
             "inventory_routing_source"?: ((InventoryRoutingSourcePreviousAttributes) | (null));
             "invoice_id"?: ((string) | (null));
             "is_on_payment_terms"?: ((boolean) | (null));
-            "line_items"?: ((Array<WebhookSnapshotOrderLineItemPreviousAttributes>) | (null));
+            "line_items"?: ((Array<OrderLineItemPreviousAttributes>) | (null));
             "merchant_id"?: ((string) | (null));
             "metadata"?: ((MetadataMap) | (null));
             "order_id"?: ((string) | (null));
@@ -253,10 +561,11 @@ export type OrderPaidEvent = ((((Exclude<MerchantWebhookEnvelope & object, reado
             "active_payment_review_id"?: ((string) | (null));
             "authorization_amounts"?: ((OrderAuthorizationAmountsPreviousAttributes) | (null));
             "available_store_credit"?: ((Array<OrderGiftCardSelectionPreviousAttributes>) | (null));
+            "billing_contact"?: ((BillingContactPreviousAttributes) | (null));
             "buyer_contact"?: ((CheckoutBuyerContactPreviousAttributes) | (null));
             "buyer_note"?: ((string) | (null));
             "charges"?: ((Array<OrderChargePreviousAttributes>) | (null));
-            "checkout_billing_contact"?: ((CheckoutBillingContactPreviousAttributes) | (null));
+            "checkout_billing_contact"?: ((BillingContactPreviousAttributes) | (null));
             "checkout_session_ids"?: ((Array<string>) | (null));
             "client_reference"?: ((string) | (null));
             "closed_at"?: ((string) | (null));
@@ -278,7 +587,7 @@ export type OrderPaidEvent = ((((Exclude<MerchantWebhookEnvelope & object, reado
             "deferred_promotions"?: ((Array<DeferredPromotionPreviousAttributes>) | (null));
             "delivery"?: ((OrderDeliverySummaryPreviousAttributes) | (null));
             "delivery_destination"?: ((OrderDeliveryDestinationPreviousAttributes) | (null));
-            "discounts"?: ((Array<WebhookSnapshotOrderDiscountPreviousAttributes>) | (null));
+            "discounts"?: ((Array<OrderDiscountPreviousAttributes>) | (null));
             "dispute_status"?: (("none"
                 | "inquiry_needs_response"
                 | "inquiry_under_review"
@@ -329,7 +638,7 @@ export type OrderPaidEvent = ((((Exclude<MerchantWebhookEnvelope & object, reado
             "inventory_routing_source"?: ((InventoryRoutingSourcePreviousAttributes) | (null));
             "invoice_id"?: ((string) | (null));
             "is_on_payment_terms"?: ((boolean) | (null));
-            "line_items"?: ((Array<WebhookSnapshotOrderLineItemPreviousAttributes>) | (null));
+            "line_items"?: ((Array<OrderLineItemPreviousAttributes>) | (null));
             "merchant_id"?: ((string) | (null));
             "metadata"?: ((MetadataMap) | (null));
             "order_id"?: ((string) | (null));
@@ -427,10 +736,15 @@ export type OrderPaidInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope &
      * previous_attributes.available_store_credit.anyOf[1][] (Value): {@link
      * OrderGiftCardSelectionPreviousAttributes}.
      * previous_attributes.available_store_credit.anyOf[2] (Value): null.
-     * previous_attributes.buyer_contact (Optional): {@link CheckoutBuyerContactPreviousAttributes}
-     * or null. Email and phone saved when payment started, from the pay request or checkout
-     * session. After payment, Flint can fill an empty phone field on the linked customer and can
-     * also fill an empty email field for checkout sessions.
+     * previous_attributes.billing_contact (Optional): {@link BillingContactPreviousAttributes} or
+     * null. Read the order after payment settles for billing details supplied by its Checkout or
+     * embedded payment credential. Omitted for buyer credentials and when no billing details were
+     * recorded. previous_attributes.billing_contact.anyOf[1] (Value): {@link
+     * BillingContactPreviousAttributes}. previous_attributes.billing_contact.anyOf[2] (Value):
+     * null. previous_attributes.buyer_contact (Optional): {@link
+     * CheckoutBuyerContactPreviousAttributes} or null. Email and phone saved when payment started,
+     * from the pay request or checkout session. After payment, Flint can fill an empty phone field
+     * on the linked customer and can also fill an empty email field for checkout sessions.
      * previous_attributes.buyer_contact.anyOf[1] (Value): {@link
      * CheckoutBuyerContactPreviousAttributes}. previous_attributes.buyer_contact.anyOf[2] (Value):
      * null. previous_attributes.buyer_note (Optional): string or null. A note to the buyer.
@@ -444,18 +758,18 @@ export type OrderPaidInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope &
      * previous_attributes.charges.anyOf[1][] (Value): {@link OrderChargePreviousAttributes}.
      * previous_attributes.charges.anyOf[2] (Value): null.
      * previous_attributes.checkout_billing_contact (Optional): {@link
-     * CheckoutBillingContactPreviousAttributes} or null. Read the order after payment settles for
-     * billing details supplied by its Checkout or embedded payment credential. Omitted for buyer
+     * BillingContactPreviousAttributes} or null. Read the order after payment settles for billing
+     * details supplied by its Checkout or embedded payment credential. Omitted for buyer
      * credentials and when no billing details were recorded.
      * previous_attributes.checkout_billing_contact.anyOf[1] (Value): {@link
-     * CheckoutBillingContactPreviousAttributes}.
-     * previous_attributes.checkout_billing_contact.anyOf[2] (Value): null.
-     * previous_attributes.checkout_session_ids (Optional): Array of string or null. IDs of the
-     * checkout sessions opened for this order. previous_attributes.checkout_session_ids.anyOf[1]
-     * (Value): Array of string. IDs of the checkout sessions opened for this order.
-     * previous_attributes.checkout_session_ids.anyOf[1][] (Value): string. Example:
-     * "cs_01KEZF7C004JRWFW43H037MQRN". previous_attributes.checkout_session_ids.anyOf[2] (Value):
-     * null. previous_attributes.client_reference (Optional): string or null. Your server sets this
+     * BillingContactPreviousAttributes}. previous_attributes.checkout_billing_contact.anyOf[2]
+     * (Value): null. previous_attributes.checkout_session_ids (Optional): Array of string or null.
+     * IDs of the checkout sessions opened for this order.
+     * previous_attributes.checkout_session_ids.anyOf[1] (Value): Array of string. IDs of the
+     * checkout sessions opened for this order. previous_attributes.checkout_session_ids.anyOf[1][]
+     * (Value): string. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
+     * previous_attributes.checkout_session_ids.anyOf[2] (Value): null.
+     * previous_attributes.client_reference (Optional): string or null. Your server sets this
      * reference when it creates the checkout session or order. For checkout started from a payment
      * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
      * verify it before using it to identify the buyer. `null` when no reference was set. Available
@@ -537,14 +851,12 @@ export type OrderPaidInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope &
      * the customer the buyer verified. previous_attributes.delivery_destination.anyOf[1] (Value):
      * {@link OrderDeliveryDestinationPreviousAttributes}.
      * previous_attributes.delivery_destination.anyOf[2] (Value): null.
-     * previous_attributes.discounts (Optional): Array of {@link
-     * WebhookSnapshotOrderDiscountPreviousAttributes} or null. Discounts applied to the order,
-     * each with its amount, status, and the line items and charges it covers.
-     * previous_attributes.discounts.anyOf[1] (Value): Array of {@link
-     * WebhookSnapshotOrderDiscountPreviousAttributes}. Discounts applied to the order, each with
-     * its amount, status, and the line items and charges it covers.
-     * previous_attributes.discounts.anyOf[1][] (Value): {@link
-     * WebhookSnapshotOrderDiscountPreviousAttributes}. previous_attributes.discounts.anyOf[2]
+     * previous_attributes.discounts (Optional): Array of {@link OrderDiscountPreviousAttributes}
+     * or null. Discounts applied to the order, each with its amount, status, and the line items
+     * and charges it covers. previous_attributes.discounts.anyOf[1] (Value): Array of {@link
+     * OrderDiscountPreviousAttributes}. Discounts applied to the order, each with its amount,
+     * status, and the line items and charges it covers. previous_attributes.discounts.anyOf[1][]
+     * (Value): {@link OrderDiscountPreviousAttributes}. previous_attributes.discounts.anyOf[2]
      * (Value): null. previous_attributes.dispute_status (Optional): string or null. Aggregate
      * dispute state across the order's counted payment intents, excluding payment_returned. Always
      * returned to merchant credentials and omitted from buyer reads. Open states take precedence
@@ -710,16 +1022,15 @@ export type OrderPaidInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope &
      * invoice, so it changes without advancing the order's `version`. `false` for an order with no
      * invoice, a draft or voided invoice, an invoice due on receipt, and an invoice that is paid,
      * credited or written off. previous_attributes.is_on_payment_terms.anyOf[2] (Value): null.
-     * previous_attributes.line_items (Optional): Array of {@link
-     * WebhookSnapshotOrderLineItemPreviousAttributes} or null. Items the order sells, each with
-     * its pricing, tax, and fulfillment quantities. previous_attributes.line_items.anyOf[1]
-     * (Value): Array of {@link WebhookSnapshotOrderLineItemPreviousAttributes}. Items the order
-     * sells, each with its pricing, tax, and fulfillment quantities.
-     * previous_attributes.line_items.anyOf[1][] (Value): {@link
-     * WebhookSnapshotOrderLineItemPreviousAttributes}. previous_attributes.line_items.anyOf[2]
-     * (Value): null. previous_attributes.merchant_id (Optional): string or null. ID of the
-     * merchant this resource belongs to. previous_attributes.merchant_id.anyOf[1] (Value): string.
-     * ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.line_items (Optional): Array of {@link OrderLineItemPreviousAttributes}
+     * or null. Items the order sells, each with its pricing, tax, and fulfillment quantities.
+     * previous_attributes.line_items.anyOf[1] (Value): Array of {@link
+     * OrderLineItemPreviousAttributes}. Items the order sells, each with its pricing, tax, and
+     * fulfillment quantities. previous_attributes.line_items.anyOf[1][] (Value): {@link
+     * OrderLineItemPreviousAttributes}. previous_attributes.line_items.anyOf[2] (Value): null.
+     * previous_attributes.merchant_id (Optional): string or null. ID of the merchant this resource
+     * belongs to. previous_attributes.merchant_id.anyOf[1] (Value): string. ID of the merchant
+     * this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
      * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
      * (Optional): {@link MetadataMap} or null. Stored caller-owned key-value data. See
      * `MetadataInput` for key, value, and size rules. previous_attributes.metadata.anyOf[1]
@@ -963,10 +1274,15 @@ export type OrderPaidInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope &
          * checkout email confirmation. Omitted when no credit is available.
          * available_store_credit.anyOf[1][] (Value): {@link
          * OrderGiftCardSelectionPreviousAttributes}. available_store_credit.anyOf[2] (Value):
-         * null. buyer_contact (Optional): {@link CheckoutBuyerContactPreviousAttributes} or null.
-         * Email and phone saved when payment started, from the pay request or checkout session.
-         * After payment, Flint can fill an empty phone field on the linked customer and can also
-         * fill an empty email field for checkout sessions. buyer_contact.anyOf[1] (Value): {@link
+         * null. billing_contact (Optional): {@link BillingContactPreviousAttributes} or null. Read
+         * the order after payment settles for billing details supplied by its Checkout or embedded
+         * payment credential. Omitted for buyer credentials and when no billing details were
+         * recorded. billing_contact.anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
+         * billing_contact.anyOf[2] (Value): null. buyer_contact (Optional): {@link
+         * CheckoutBuyerContactPreviousAttributes} or null. Email and phone saved when payment
+         * started, from the pay request or checkout session. After payment, Flint can fill an
+         * empty phone field on the linked customer and can also fill an empty email field for
+         * checkout sessions. buyer_contact.anyOf[1] (Value): {@link
          * CheckoutBuyerContactPreviousAttributes}. buyer_contact.anyOf[2] (Value): null.
          * buyer_note (Optional): string or null. A note to the buyer. buyer_note.anyOf[1] (Value):
          * string. A note to the buyer. buyer_note.anyOf[2] (Value): null. charges (Optional):
@@ -976,36 +1292,36 @@ export type OrderPaidInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope &
          * to the order, such as delivery or service fees, each with its applied amount, tax, and
          * refunded amount. charges.anyOf[1][] (Value): {@link OrderChargePreviousAttributes}.
          * charges.anyOf[2] (Value): null. checkout_billing_contact (Optional): {@link
-         * CheckoutBillingContactPreviousAttributes} or null. Read the order after payment settles
-         * for billing details supplied by its Checkout or embedded payment credential. Omitted for
+         * BillingContactPreviousAttributes} or null. Read the order after payment settles for
+         * billing details supplied by its Checkout or embedded payment credential. Omitted for
          * buyer credentials and when no billing details were recorded.
-         * checkout_billing_contact.anyOf[1] (Value): {@link
-         * CheckoutBillingContactPreviousAttributes}. checkout_billing_contact.anyOf[2] (Value):
-         * null. checkout_session_ids (Optional): Array of string or null. IDs of the checkout
-         * sessions opened for this order. checkout_session_ids.anyOf[1] (Value): Array of string.
-         * IDs of the checkout sessions opened for this order. checkout_session_ids.anyOf[1][]
-         * (Value): string. Example: "cs_01KEZF7C004JRWFW43H037MQRN". checkout_session_ids.anyOf[2]
-         * (Value): null. client_reference (Optional): string or null. Your server sets this
-         * reference when it creates the checkout session or order. For checkout started from a
-         * payment link or shop, the buyer's browser sets it. Treat a browser-supplied reference as
-         * a claim and verify it before using it to identify the buyer. `null` when no reference
-         * was set. Available only to merchant credentials and in webhooks. Always present with
-         * merchant credentials. client_reference.anyOf[1] (Value): string. Your server sets this
-         * reference when it creates the checkout session or order. For checkout started from a
-         * payment link or shop, the buyer's browser sets it. Treat a browser-supplied reference as
-         * a claim and verify it before using it to identify the buyer. `null` when no reference
-         * was set. Available only to merchant credentials and in webhooks. Always present with
-         * merchant credentials. minLength: 1. maxLength: 255. client_reference.anyOf[2] (Value):
-         * null. closed_at (Optional): string or null. When the order last closed. Present exactly
-         * when status is closed. closed_at.anyOf[1] (Value): string. When the order last closed.
-         * Present exactly when status is closed. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". closed_at.anyOf[2] (Value): null. closed_reason (Optional):
-         * string or null. Why the order closed. Present exactly when status is closed. Flint
-         * returns other for an unrecognized reason and may add new values. Value enum:
-         * "invoice_voided", "paid", "closed_by_merchant", "checkout_expired", "written_off",
-         * "superseded", "return_resolution_canceled", "other". closed_reason.anyOf[1] (Value):
-         * string. Why the order closed. Present exactly when status is closed. Flint returns other
-         * for an unrecognized reason and may add new values. Value enum: "invoice_voided", "paid",
+         * checkout_billing_contact.anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
+         * checkout_billing_contact.anyOf[2] (Value): null. checkout_session_ids (Optional): Array
+         * of string or null. IDs of the checkout sessions opened for this order.
+         * checkout_session_ids.anyOf[1] (Value): Array of string. IDs of the checkout sessions
+         * opened for this order. checkout_session_ids.anyOf[1][] (Value): string. Example:
+         * "cs_01KEZF7C004JRWFW43H037MQRN". checkout_session_ids.anyOf[2] (Value): null.
+         * client_reference (Optional): string or null. Your server sets this reference when it
+         * creates the checkout session or order. For checkout started from a payment link or shop,
+         * the buyer's browser sets it. Treat a browser-supplied reference as a claim and verify it
+         * before using it to identify the buyer. `null` when no reference was set. Available only
+         * to merchant credentials and in webhooks. Always present with merchant credentials.
+         * client_reference.anyOf[1] (Value): string. Your server sets this reference when it
+         * creates the checkout session or order. For checkout started from a payment link or shop,
+         * the buyer's browser sets it. Treat a browser-supplied reference as a claim and verify it
+         * before using it to identify the buyer. `null` when no reference was set. Available only
+         * to merchant credentials and in webhooks. Always present with merchant credentials.
+         * minLength: 1. maxLength: 255. client_reference.anyOf[2] (Value): null. closed_at
+         * (Optional): string or null. When the order last closed. Present exactly when status is
+         * closed. closed_at.anyOf[1] (Value): string. When the order last closed. Present exactly
+         * when status is closed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * closed_at.anyOf[2] (Value): null. closed_reason (Optional): string or null. Why the
+         * order closed. Present exactly when status is closed. Flint returns other for an
+         * unrecognized reason and may add new values. Value enum: "invoice_voided", "paid",
+         * "closed_by_merchant", "checkout_expired", "written_off", "superseded",
+         * "return_resolution_canceled", "other". closed_reason.anyOf[1] (Value): string. Why the
+         * order closed. Present exactly when status is closed. Flint returns other for an
+         * unrecognized reason and may add new values. Value enum: "invoice_voided", "paid",
          * "closed_by_merchant", "checkout_expired", "written_off", "superseded",
          * "return_resolution_canceled", "other". closed_reason.anyOf[2] (Value): null.
          * closed_reason_message (Optional): string or null. The caller note supplied when closing
@@ -1059,46 +1375,45 @@ export type OrderPaidInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope &
          * changes do not replace it. Omitted for a checkout session credential that doesn't act
          * for the customer the buyer verified. delivery_destination.anyOf[1] (Value): {@link
          * OrderDeliveryDestinationPreviousAttributes}. delivery_destination.anyOf[2] (Value):
-         * null. discounts (Optional): Array of {@link
-         * WebhookSnapshotOrderDiscountPreviousAttributes} or null. Discounts applied to the order,
-         * each with its amount, status, and the line items and charges it covers.
-         * discounts.anyOf[1] (Value): Array of {@link
-         * WebhookSnapshotOrderDiscountPreviousAttributes}. Discounts applied to the order, each
-         * with its amount, status, and the line items and charges it covers. discounts.anyOf[1][]
-         * (Value): {@link WebhookSnapshotOrderDiscountPreviousAttributes}. discounts.anyOf[2]
-         * (Value): null. dispute_status (Optional): string or null. Aggregate dispute state across
-         * the order's counted payment intents, excluding payment_returned. Always returned to
-         * merchant credentials and omitted from buyer reads. Open states take precedence in this
-         * order: needs_response, under_review, inquiry_needs_response, inquiry_under_review,
-         * other. Otherwise the most severe closed state wins: lost, won, prevented,
-         * inquiry_closed; none when no disputes count. List individual cases with GET
+         * null. discounts (Optional): Array of {@link OrderDiscountPreviousAttributes} or null.
+         * Discounts applied to the order, each with its amount, status, and the line items and
+         * charges it covers. discounts.anyOf[1] (Value): Array of {@link
+         * OrderDiscountPreviousAttributes}. Discounts applied to the order, each with its amount,
+         * status, and the line items and charges it covers. discounts.anyOf[1][] (Value): {@link
+         * OrderDiscountPreviousAttributes}. discounts.anyOf[2] (Value): null. dispute_status
+         * (Optional): string or null. Aggregate dispute state across the order's counted payment
+         * intents, excluding payment_returned. Always returned to merchant credentials and omitted
+         * from buyer reads. Open states take precedence in this order: needs_response,
+         * under_review, inquiry_needs_response, inquiry_under_review, other. Otherwise the most
+         * severe closed state wins: lost, won, prevented, inquiry_closed; none when no disputes
+         * count. List individual cases with GET /v1/disputes?order_id={order_id}. Always present
+         * with merchant credentials. Value enum: "none", "inquiry_needs_response",
+         * "inquiry_under_review", "inquiry_closed", "needs_response", "under_review", "won",
+         * "lost", "prevented", "other". dispute_status.anyOf[1] (Value): string. Aggregate dispute
+         * state across the order's counted payment intents, excluding payment_returned. Always
+         * returned to merchant credentials and omitted from buyer reads. Open states take
+         * precedence in this order: needs_response, under_review, inquiry_needs_response,
+         * inquiry_under_review, other. Otherwise the most severe closed state wins: lost, won,
+         * prevented, inquiry_closed; none when no disputes count. List individual cases with GET
          * /v1/disputes?order_id={order_id}. Always present with merchant credentials. Value enum:
          * "none", "inquiry_needs_response", "inquiry_under_review", "inquiry_closed",
          * "needs_response", "under_review", "won", "lost", "prevented", "other".
-         * dispute_status.anyOf[1] (Value): string. Aggregate dispute state across the order's
-         * counted payment intents, excluding payment_returned. Always returned to merchant
-         * credentials and omitted from buyer reads. Open states take precedence in this order:
-         * needs_response, under_review, inquiry_needs_response, inquiry_under_review, other.
-         * Otherwise the most severe closed state wins: lost, won, prevented, inquiry_closed; none
-         * when no disputes count. List individual cases with GET /v1/disputes?order_id={order_id}.
-         * Always present with merchant credentials. Value enum: "none", "inquiry_needs_response",
-         * "inquiry_under_review", "inquiry_closed", "needs_response", "under_review", "won",
-         * "lost", "prevented", "other". dispute_status.anyOf[2] (Value): null.
-         * external_reference_id (Optional): string or null. Caller-owned identifier for this
-         * resource in an external system. external_reference_id.anyOf[1] (Value): string.
-         * Caller-owned identifier for this resource in an external system. maxLength: 255.
-         * Example: "warehouse-1842". external_reference_id.anyOf[2] (Value): null.
-         * fulfillment_status (Optional): string or null. Aggregate progress across the order's
+         * dispute_status.anyOf[2] (Value): null. external_reference_id (Optional): string or null.
+         * Caller-owned identifier for this resource in an external system.
+         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
+         * resource in an external system. maxLength: 255. Example: "warehouse-1842".
+         * external_reference_id.anyOf[2] (Value): null. fulfillment_status (Optional): string or
+         * null. Aggregate progress across the order's fulfillment quantities. Units refunded
+         * before handoff are no longer required. Value enum: "not_fulfilled",
+         * "partially_fulfilled", "fulfilled", "canceled", "not_applicable", "closed".
+         * fulfillment_status.anyOf[1] (Value): string. Aggregate progress across the order's
          * fulfillment quantities. Units refunded before handoff are no longer required. Value
          * enum: "not_fulfilled", "partially_fulfilled", "fulfilled", "canceled", "not_applicable",
-         * "closed". fulfillment_status.anyOf[1] (Value): string. Aggregate progress across the
-         * order's fulfillment quantities. Units refunded before handoff are no longer required.
-         * Value enum: "not_fulfilled", "partially_fulfilled", "fulfilled", "canceled",
-         * "not_applicable", "closed". fulfillment_status.anyOf[2] (Value): null. fulfillments
-         * (Optional): Array of {@link FulfillmentPreviousAttributes} or null. Fulfillments created
-         * for the order, each covering a set of its line items. fulfillments.anyOf[1] (Value):
-         * Array of {@link FulfillmentPreviousAttributes}. Fulfillments created for the order, each
-         * covering a set of its line items. fulfillments.anyOf[1][] (Value): {@link
+         * "closed". fulfillment_status.anyOf[2] (Value): null. fulfillments (Optional): Array of
+         * {@link FulfillmentPreviousAttributes} or null. Fulfillments created for the order, each
+         * covering a set of its line items. fulfillments.anyOf[1] (Value): Array of {@link
+         * FulfillmentPreviousAttributes}. Fulfillments created for the order, each covering a set
+         * of its line items. fulfillments.anyOf[1][] (Value): {@link
          * FulfillmentPreviousAttributes}. fulfillments.anyOf[2] (Value): null. gift_card_estimate
          * (Optional): {@link OrderGiftCardEstimatePreviousAttributes} or null. An estimate of how
          * the order balance splits between gift cards and the payment processor.
@@ -1218,21 +1533,20 @@ export type OrderPaidInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope &
          * the invoice, so it changes without advancing the order's `version`. `false` for an order
          * with no invoice, a draft or voided invoice, an invoice due on receipt, and an invoice
          * that is paid, credited or written off. is_on_payment_terms.anyOf[2] (Value): null.
-         * line_items (Optional): Array of {@link WebhookSnapshotOrderLineItemPreviousAttributes}
-         * or null. Items the order sells, each with its pricing, tax, and fulfillment quantities.
-         * line_items.anyOf[1] (Value): Array of {@link
-         * WebhookSnapshotOrderLineItemPreviousAttributes}. Items the order sells, each with its
-         * pricing, tax, and fulfillment quantities. line_items.anyOf[1][] (Value): {@link
-         * WebhookSnapshotOrderLineItemPreviousAttributes}. line_items.anyOf[2] (Value): null.
-         * merchant_id (Optional): string or null. ID of the merchant this resource belongs to.
-         * merchant_id.anyOf[1] (Value): string. ID of the merchant this resource belongs to.
-         * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. metadata
-         * (Optional): {@link MetadataMap} or null. Stored caller-owned key-value data. See
-         * `MetadataInput` for key, value, and size rules. metadata.anyOf[1] (Value): {@link
-         * MetadataMap}. metadata.anyOf[2] (Value): null. order_id (Optional): string or null.
-         * Unique identifier for this order, prefixed `ord_`. order_id.anyOf[1] (Value): string.
-         * Unique identifier for this order, prefixed `ord_`. Example:
-         * "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null. order_number
+         * line_items (Optional): Array of {@link OrderLineItemPreviousAttributes} or null. Items
+         * the order sells, each with its pricing, tax, and fulfillment quantities.
+         * line_items.anyOf[1] (Value): Array of {@link OrderLineItemPreviousAttributes}. Items the
+         * order sells, each with its pricing, tax, and fulfillment quantities.
+         * line_items.anyOf[1][] (Value): {@link OrderLineItemPreviousAttributes}.
+         * line_items.anyOf[2] (Value): null. merchant_id (Optional): string or null. ID of the
+         * merchant this resource belongs to. merchant_id.anyOf[1] (Value): string. ID of the
+         * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+         * merchant_id.anyOf[2] (Value): null. metadata (Optional): {@link MetadataMap} or null.
+         * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
+         * metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null.
+         * order_id (Optional): string or null. Unique identifier for this order, prefixed `ord_`.
+         * order_id.anyOf[1] (Value): string. Unique identifier for this order, prefixed `ord_`.
+         * Example: "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null. order_number
          * (Optional): string or null. Human-readable order number for receipts and merchant
          * reference. order_number.anyOf[1] (Value): string. Human-readable order number for
          * receipts and merchant reference. order_number.anyOf[2] (Value): null. origin (Optional):
@@ -1441,6 +1755,13 @@ export type OrderPaidInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope &
              */
             "available_store_credit"?: ((Array<OrderGiftCardSelectionPreviousAttributes>) | (null));
             /**
+             * Read the order after payment settles for billing details supplied by its Checkout or
+             * embedded payment credential. Omitted for buyer credentials and when no billing
+             * details were recorded. anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
+             * anyOf[2] (Value): null.
+             */
+            "billing_contact"?: ((BillingContactPreviousAttributes) | (null));
+            /**
              * Email and phone saved when payment started, from the pay request or checkout
              * session. After payment, Flint can fill an empty phone field on the linked customer
              * and can also fill an empty email field for checkout sessions. anyOf[1] (Value):
@@ -1463,10 +1784,10 @@ export type OrderPaidInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope &
             /**
              * Read the order after payment settles for billing details supplied by its Checkout or
              * embedded payment credential. Omitted for buyer credentials and when no billing
-             * details were recorded. anyOf[1] (Value): {@link
-             * CheckoutBillingContactPreviousAttributes}. anyOf[2] (Value): null.
+             * details were recorded. anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
+             * anyOf[2] (Value): null.
              */
-            "checkout_billing_contact"?: ((CheckoutBillingContactPreviousAttributes) | (null));
+            "checkout_billing_contact"?: ((BillingContactPreviousAttributes) | (null));
             /**
              * IDs of the checkout sessions opened for this order. anyOf[1] (Value): Array of
              * string. IDs of the checkout sessions opened for this order. anyOf[1][] (Value):
@@ -1585,12 +1906,11 @@ export type OrderPaidInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope &
             /**
              * Discounts applied to the order, each with its amount, status, and the line items and
              * charges it covers. anyOf[1] (Value): Array of {@link
-             * WebhookSnapshotOrderDiscountPreviousAttributes}. Discounts applied to the order,
-             * each with its amount, status, and the line items and charges it covers. anyOf[1][]
-             * (Value): {@link WebhookSnapshotOrderDiscountPreviousAttributes}. anyOf[2] (Value):
-             * null.
+             * OrderDiscountPreviousAttributes}. Discounts applied to the order, each with its
+             * amount, status, and the line items and charges it covers. anyOf[1][] (Value): {@link
+             * OrderDiscountPreviousAttributes}. anyOf[2] (Value): null.
              */
-            "discounts"?: ((Array<WebhookSnapshotOrderDiscountPreviousAttributes>) | (null));
+            "discounts"?: ((Array<OrderDiscountPreviousAttributes>) | (null));
             /**
              * Aggregate dispute state across the order's counted payment intents, excluding
              * payment_returned. Always returned to merchant credentials and omitted from buyer
@@ -1823,12 +2143,11 @@ export type OrderPaidInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope &
             "is_on_payment_terms"?: ((boolean) | (null));
             /**
              * Items the order sells, each with its pricing, tax, and fulfillment quantities.
-             * anyOf[1] (Value): Array of {@link WebhookSnapshotOrderLineItemPreviousAttributes}.
-             * Items the order sells, each with its pricing, tax, and fulfillment quantities.
-             * anyOf[1][] (Value): {@link WebhookSnapshotOrderLineItemPreviousAttributes}. anyOf[2]
-             * (Value): null.
+             * anyOf[1] (Value): Array of {@link OrderLineItemPreviousAttributes}. Items the order
+             * sells, each with its pricing, tax, and fulfillment quantities. anyOf[1][] (Value):
+             * {@link OrderLineItemPreviousAttributes}. anyOf[2] (Value): null.
              */
-            "line_items"?: ((Array<WebhookSnapshotOrderLineItemPreviousAttributes>) | (null));
+            "line_items"?: ((Array<OrderLineItemPreviousAttributes>) | (null));
             /**
              * ID of the merchant this resource belongs to. anyOf[1] (Value): string. ID of the
              * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
@@ -2186,10 +2505,15 @@ export type OrderPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, 
      * previous_attributes.available_store_credit.anyOf[1][] (Value): {@link
      * OrderGiftCardSelectionPreviousAttributes}.
      * previous_attributes.available_store_credit.anyOf[2] (Value): null.
-     * previous_attributes.buyer_contact (Optional): {@link CheckoutBuyerContactPreviousAttributes}
-     * or null. Email and phone saved when payment started, from the pay request or checkout
-     * session. After payment, Flint can fill an empty phone field on the linked customer and can
-     * also fill an empty email field for checkout sessions.
+     * previous_attributes.billing_contact (Optional): {@link BillingContactPreviousAttributes} or
+     * null. Read the order after payment settles for billing details supplied by its Checkout or
+     * embedded payment credential. Omitted for buyer credentials and when no billing details were
+     * recorded. previous_attributes.billing_contact.anyOf[1] (Value): {@link
+     * BillingContactPreviousAttributes}. previous_attributes.billing_contact.anyOf[2] (Value):
+     * null. previous_attributes.buyer_contact (Optional): {@link
+     * CheckoutBuyerContactPreviousAttributes} or null. Email and phone saved when payment started,
+     * from the pay request or checkout session. After payment, Flint can fill an empty phone field
+     * on the linked customer and can also fill an empty email field for checkout sessions.
      * previous_attributes.buyer_contact.anyOf[1] (Value): {@link
      * CheckoutBuyerContactPreviousAttributes}. previous_attributes.buyer_contact.anyOf[2] (Value):
      * null. previous_attributes.buyer_note (Optional): string or null. A note to the buyer.
@@ -2203,18 +2527,18 @@ export type OrderPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, 
      * previous_attributes.charges.anyOf[1][] (Value): {@link OrderChargePreviousAttributes}.
      * previous_attributes.charges.anyOf[2] (Value): null.
      * previous_attributes.checkout_billing_contact (Optional): {@link
-     * CheckoutBillingContactPreviousAttributes} or null. Read the order after payment settles for
-     * billing details supplied by its Checkout or embedded payment credential. Omitted for buyer
+     * BillingContactPreviousAttributes} or null. Read the order after payment settles for billing
+     * details supplied by its Checkout or embedded payment credential. Omitted for buyer
      * credentials and when no billing details were recorded.
      * previous_attributes.checkout_billing_contact.anyOf[1] (Value): {@link
-     * CheckoutBillingContactPreviousAttributes}.
-     * previous_attributes.checkout_billing_contact.anyOf[2] (Value): null.
-     * previous_attributes.checkout_session_ids (Optional): Array of string or null. IDs of the
-     * checkout sessions opened for this order. previous_attributes.checkout_session_ids.anyOf[1]
-     * (Value): Array of string. IDs of the checkout sessions opened for this order.
-     * previous_attributes.checkout_session_ids.anyOf[1][] (Value): string. Example:
-     * "cs_01KEZF7C004JRWFW43H037MQRN". previous_attributes.checkout_session_ids.anyOf[2] (Value):
-     * null. previous_attributes.client_reference (Optional): string or null. Your server sets this
+     * BillingContactPreviousAttributes}. previous_attributes.checkout_billing_contact.anyOf[2]
+     * (Value): null. previous_attributes.checkout_session_ids (Optional): Array of string or null.
+     * IDs of the checkout sessions opened for this order.
+     * previous_attributes.checkout_session_ids.anyOf[1] (Value): Array of string. IDs of the
+     * checkout sessions opened for this order. previous_attributes.checkout_session_ids.anyOf[1][]
+     * (Value): string. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
+     * previous_attributes.checkout_session_ids.anyOf[2] (Value): null.
+     * previous_attributes.client_reference (Optional): string or null. Your server sets this
      * reference when it creates the checkout session or order. For checkout started from a payment
      * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
      * verify it before using it to identify the buyer. `null` when no reference was set. Available
@@ -2296,14 +2620,12 @@ export type OrderPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, 
      * the customer the buyer verified. previous_attributes.delivery_destination.anyOf[1] (Value):
      * {@link OrderDeliveryDestinationPreviousAttributes}.
      * previous_attributes.delivery_destination.anyOf[2] (Value): null.
-     * previous_attributes.discounts (Optional): Array of {@link
-     * WebhookSnapshotOrderDiscountPreviousAttributes} or null. Discounts applied to the order,
-     * each with its amount, status, and the line items and charges it covers.
-     * previous_attributes.discounts.anyOf[1] (Value): Array of {@link
-     * WebhookSnapshotOrderDiscountPreviousAttributes}. Discounts applied to the order, each with
-     * its amount, status, and the line items and charges it covers.
-     * previous_attributes.discounts.anyOf[1][] (Value): {@link
-     * WebhookSnapshotOrderDiscountPreviousAttributes}. previous_attributes.discounts.anyOf[2]
+     * previous_attributes.discounts (Optional): Array of {@link OrderDiscountPreviousAttributes}
+     * or null. Discounts applied to the order, each with its amount, status, and the line items
+     * and charges it covers. previous_attributes.discounts.anyOf[1] (Value): Array of {@link
+     * OrderDiscountPreviousAttributes}. Discounts applied to the order, each with its amount,
+     * status, and the line items and charges it covers. previous_attributes.discounts.anyOf[1][]
+     * (Value): {@link OrderDiscountPreviousAttributes}. previous_attributes.discounts.anyOf[2]
      * (Value): null. previous_attributes.dispute_status (Optional): string or null. Aggregate
      * dispute state across the order's counted payment intents, excluding payment_returned. Always
      * returned to merchant credentials and omitted from buyer reads. Open states take precedence
@@ -2469,16 +2791,15 @@ export type OrderPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, 
      * invoice, so it changes without advancing the order's `version`. `false` for an order with no
      * invoice, a draft or voided invoice, an invoice due on receipt, and an invoice that is paid,
      * credited or written off. previous_attributes.is_on_payment_terms.anyOf[2] (Value): null.
-     * previous_attributes.line_items (Optional): Array of {@link
-     * WebhookSnapshotOrderLineItemPreviousAttributes} or null. Items the order sells, each with
-     * its pricing, tax, and fulfillment quantities. previous_attributes.line_items.anyOf[1]
-     * (Value): Array of {@link WebhookSnapshotOrderLineItemPreviousAttributes}. Items the order
-     * sells, each with its pricing, tax, and fulfillment quantities.
-     * previous_attributes.line_items.anyOf[1][] (Value): {@link
-     * WebhookSnapshotOrderLineItemPreviousAttributes}. previous_attributes.line_items.anyOf[2]
-     * (Value): null. previous_attributes.merchant_id (Optional): string or null. ID of the
-     * merchant this resource belongs to. previous_attributes.merchant_id.anyOf[1] (Value): string.
-     * ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.line_items (Optional): Array of {@link OrderLineItemPreviousAttributes}
+     * or null. Items the order sells, each with its pricing, tax, and fulfillment quantities.
+     * previous_attributes.line_items.anyOf[1] (Value): Array of {@link
+     * OrderLineItemPreviousAttributes}. Items the order sells, each with its pricing, tax, and
+     * fulfillment quantities. previous_attributes.line_items.anyOf[1][] (Value): {@link
+     * OrderLineItemPreviousAttributes}. previous_attributes.line_items.anyOf[2] (Value): null.
+     * previous_attributes.merchant_id (Optional): string or null. ID of the merchant this resource
+     * belongs to. previous_attributes.merchant_id.anyOf[1] (Value): string. ID of the merchant
+     * this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
      * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
      * (Optional): {@link MetadataMap} or null. Stored caller-owned key-value data. See
      * `MetadataInput` for key, value, and size rules. previous_attributes.metadata.anyOf[1]
@@ -2722,10 +3043,15 @@ export type OrderPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, 
          * checkout email confirmation. Omitted when no credit is available.
          * available_store_credit.anyOf[1][] (Value): {@link
          * OrderGiftCardSelectionPreviousAttributes}. available_store_credit.anyOf[2] (Value):
-         * null. buyer_contact (Optional): {@link CheckoutBuyerContactPreviousAttributes} or null.
-         * Email and phone saved when payment started, from the pay request or checkout session.
-         * After payment, Flint can fill an empty phone field on the linked customer and can also
-         * fill an empty email field for checkout sessions. buyer_contact.anyOf[1] (Value): {@link
+         * null. billing_contact (Optional): {@link BillingContactPreviousAttributes} or null. Read
+         * the order after payment settles for billing details supplied by its Checkout or embedded
+         * payment credential. Omitted for buyer credentials and when no billing details were
+         * recorded. billing_contact.anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
+         * billing_contact.anyOf[2] (Value): null. buyer_contact (Optional): {@link
+         * CheckoutBuyerContactPreviousAttributes} or null. Email and phone saved when payment
+         * started, from the pay request or checkout session. After payment, Flint can fill an
+         * empty phone field on the linked customer and can also fill an empty email field for
+         * checkout sessions. buyer_contact.anyOf[1] (Value): {@link
          * CheckoutBuyerContactPreviousAttributes}. buyer_contact.anyOf[2] (Value): null.
          * buyer_note (Optional): string or null. A note to the buyer. buyer_note.anyOf[1] (Value):
          * string. A note to the buyer. buyer_note.anyOf[2] (Value): null. charges (Optional):
@@ -2735,36 +3061,36 @@ export type OrderPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, 
          * to the order, such as delivery or service fees, each with its applied amount, tax, and
          * refunded amount. charges.anyOf[1][] (Value): {@link OrderChargePreviousAttributes}.
          * charges.anyOf[2] (Value): null. checkout_billing_contact (Optional): {@link
-         * CheckoutBillingContactPreviousAttributes} or null. Read the order after payment settles
-         * for billing details supplied by its Checkout or embedded payment credential. Omitted for
+         * BillingContactPreviousAttributes} or null. Read the order after payment settles for
+         * billing details supplied by its Checkout or embedded payment credential. Omitted for
          * buyer credentials and when no billing details were recorded.
-         * checkout_billing_contact.anyOf[1] (Value): {@link
-         * CheckoutBillingContactPreviousAttributes}. checkout_billing_contact.anyOf[2] (Value):
-         * null. checkout_session_ids (Optional): Array of string or null. IDs of the checkout
-         * sessions opened for this order. checkout_session_ids.anyOf[1] (Value): Array of string.
-         * IDs of the checkout sessions opened for this order. checkout_session_ids.anyOf[1][]
-         * (Value): string. Example: "cs_01KEZF7C004JRWFW43H037MQRN". checkout_session_ids.anyOf[2]
-         * (Value): null. client_reference (Optional): string or null. Your server sets this
-         * reference when it creates the checkout session or order. For checkout started from a
-         * payment link or shop, the buyer's browser sets it. Treat a browser-supplied reference as
-         * a claim and verify it before using it to identify the buyer. `null` when no reference
-         * was set. Available only to merchant credentials and in webhooks. Always present with
-         * merchant credentials. client_reference.anyOf[1] (Value): string. Your server sets this
-         * reference when it creates the checkout session or order. For checkout started from a
-         * payment link or shop, the buyer's browser sets it. Treat a browser-supplied reference as
-         * a claim and verify it before using it to identify the buyer. `null` when no reference
-         * was set. Available only to merchant credentials and in webhooks. Always present with
-         * merchant credentials. minLength: 1. maxLength: 255. client_reference.anyOf[2] (Value):
-         * null. closed_at (Optional): string or null. When the order last closed. Present exactly
-         * when status is closed. closed_at.anyOf[1] (Value): string. When the order last closed.
-         * Present exactly when status is closed. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". closed_at.anyOf[2] (Value): null. closed_reason (Optional):
-         * string or null. Why the order closed. Present exactly when status is closed. Flint
-         * returns other for an unrecognized reason and may add new values. Value enum:
-         * "invoice_voided", "paid", "closed_by_merchant", "checkout_expired", "written_off",
-         * "superseded", "return_resolution_canceled", "other". closed_reason.anyOf[1] (Value):
-         * string. Why the order closed. Present exactly when status is closed. Flint returns other
-         * for an unrecognized reason and may add new values. Value enum: "invoice_voided", "paid",
+         * checkout_billing_contact.anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
+         * checkout_billing_contact.anyOf[2] (Value): null. checkout_session_ids (Optional): Array
+         * of string or null. IDs of the checkout sessions opened for this order.
+         * checkout_session_ids.anyOf[1] (Value): Array of string. IDs of the checkout sessions
+         * opened for this order. checkout_session_ids.anyOf[1][] (Value): string. Example:
+         * "cs_01KEZF7C004JRWFW43H037MQRN". checkout_session_ids.anyOf[2] (Value): null.
+         * client_reference (Optional): string or null. Your server sets this reference when it
+         * creates the checkout session or order. For checkout started from a payment link or shop,
+         * the buyer's browser sets it. Treat a browser-supplied reference as a claim and verify it
+         * before using it to identify the buyer. `null` when no reference was set. Available only
+         * to merchant credentials and in webhooks. Always present with merchant credentials.
+         * client_reference.anyOf[1] (Value): string. Your server sets this reference when it
+         * creates the checkout session or order. For checkout started from a payment link or shop,
+         * the buyer's browser sets it. Treat a browser-supplied reference as a claim and verify it
+         * before using it to identify the buyer. `null` when no reference was set. Available only
+         * to merchant credentials and in webhooks. Always present with merchant credentials.
+         * minLength: 1. maxLength: 255. client_reference.anyOf[2] (Value): null. closed_at
+         * (Optional): string or null. When the order last closed. Present exactly when status is
+         * closed. closed_at.anyOf[1] (Value): string. When the order last closed. Present exactly
+         * when status is closed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * closed_at.anyOf[2] (Value): null. closed_reason (Optional): string or null. Why the
+         * order closed. Present exactly when status is closed. Flint returns other for an
+         * unrecognized reason and may add new values. Value enum: "invoice_voided", "paid",
+         * "closed_by_merchant", "checkout_expired", "written_off", "superseded",
+         * "return_resolution_canceled", "other". closed_reason.anyOf[1] (Value): string. Why the
+         * order closed. Present exactly when status is closed. Flint returns other for an
+         * unrecognized reason and may add new values. Value enum: "invoice_voided", "paid",
          * "closed_by_merchant", "checkout_expired", "written_off", "superseded",
          * "return_resolution_canceled", "other". closed_reason.anyOf[2] (Value): null.
          * closed_reason_message (Optional): string or null. The caller note supplied when closing
@@ -2818,46 +3144,45 @@ export type OrderPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, 
          * changes do not replace it. Omitted for a checkout session credential that doesn't act
          * for the customer the buyer verified. delivery_destination.anyOf[1] (Value): {@link
          * OrderDeliveryDestinationPreviousAttributes}. delivery_destination.anyOf[2] (Value):
-         * null. discounts (Optional): Array of {@link
-         * WebhookSnapshotOrderDiscountPreviousAttributes} or null. Discounts applied to the order,
-         * each with its amount, status, and the line items and charges it covers.
-         * discounts.anyOf[1] (Value): Array of {@link
-         * WebhookSnapshotOrderDiscountPreviousAttributes}. Discounts applied to the order, each
-         * with its amount, status, and the line items and charges it covers. discounts.anyOf[1][]
-         * (Value): {@link WebhookSnapshotOrderDiscountPreviousAttributes}. discounts.anyOf[2]
-         * (Value): null. dispute_status (Optional): string or null. Aggregate dispute state across
-         * the order's counted payment intents, excluding payment_returned. Always returned to
-         * merchant credentials and omitted from buyer reads. Open states take precedence in this
-         * order: needs_response, under_review, inquiry_needs_response, inquiry_under_review,
-         * other. Otherwise the most severe closed state wins: lost, won, prevented,
-         * inquiry_closed; none when no disputes count. List individual cases with GET
+         * null. discounts (Optional): Array of {@link OrderDiscountPreviousAttributes} or null.
+         * Discounts applied to the order, each with its amount, status, and the line items and
+         * charges it covers. discounts.anyOf[1] (Value): Array of {@link
+         * OrderDiscountPreviousAttributes}. Discounts applied to the order, each with its amount,
+         * status, and the line items and charges it covers. discounts.anyOf[1][] (Value): {@link
+         * OrderDiscountPreviousAttributes}. discounts.anyOf[2] (Value): null. dispute_status
+         * (Optional): string or null. Aggregate dispute state across the order's counted payment
+         * intents, excluding payment_returned. Always returned to merchant credentials and omitted
+         * from buyer reads. Open states take precedence in this order: needs_response,
+         * under_review, inquiry_needs_response, inquiry_under_review, other. Otherwise the most
+         * severe closed state wins: lost, won, prevented, inquiry_closed; none when no disputes
+         * count. List individual cases with GET /v1/disputes?order_id={order_id}. Always present
+         * with merchant credentials. Value enum: "none", "inquiry_needs_response",
+         * "inquiry_under_review", "inquiry_closed", "needs_response", "under_review", "won",
+         * "lost", "prevented", "other". dispute_status.anyOf[1] (Value): string. Aggregate dispute
+         * state across the order's counted payment intents, excluding payment_returned. Always
+         * returned to merchant credentials and omitted from buyer reads. Open states take
+         * precedence in this order: needs_response, under_review, inquiry_needs_response,
+         * inquiry_under_review, other. Otherwise the most severe closed state wins: lost, won,
+         * prevented, inquiry_closed; none when no disputes count. List individual cases with GET
          * /v1/disputes?order_id={order_id}. Always present with merchant credentials. Value enum:
          * "none", "inquiry_needs_response", "inquiry_under_review", "inquiry_closed",
          * "needs_response", "under_review", "won", "lost", "prevented", "other".
-         * dispute_status.anyOf[1] (Value): string. Aggregate dispute state across the order's
-         * counted payment intents, excluding payment_returned. Always returned to merchant
-         * credentials and omitted from buyer reads. Open states take precedence in this order:
-         * needs_response, under_review, inquiry_needs_response, inquiry_under_review, other.
-         * Otherwise the most severe closed state wins: lost, won, prevented, inquiry_closed; none
-         * when no disputes count. List individual cases with GET /v1/disputes?order_id={order_id}.
-         * Always present with merchant credentials. Value enum: "none", "inquiry_needs_response",
-         * "inquiry_under_review", "inquiry_closed", "needs_response", "under_review", "won",
-         * "lost", "prevented", "other". dispute_status.anyOf[2] (Value): null.
-         * external_reference_id (Optional): string or null. Caller-owned identifier for this
-         * resource in an external system. external_reference_id.anyOf[1] (Value): string.
-         * Caller-owned identifier for this resource in an external system. maxLength: 255.
-         * Example: "warehouse-1842". external_reference_id.anyOf[2] (Value): null.
-         * fulfillment_status (Optional): string or null. Aggregate progress across the order's
+         * dispute_status.anyOf[2] (Value): null. external_reference_id (Optional): string or null.
+         * Caller-owned identifier for this resource in an external system.
+         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
+         * resource in an external system. maxLength: 255. Example: "warehouse-1842".
+         * external_reference_id.anyOf[2] (Value): null. fulfillment_status (Optional): string or
+         * null. Aggregate progress across the order's fulfillment quantities. Units refunded
+         * before handoff are no longer required. Value enum: "not_fulfilled",
+         * "partially_fulfilled", "fulfilled", "canceled", "not_applicable", "closed".
+         * fulfillment_status.anyOf[1] (Value): string. Aggregate progress across the order's
          * fulfillment quantities. Units refunded before handoff are no longer required. Value
          * enum: "not_fulfilled", "partially_fulfilled", "fulfilled", "canceled", "not_applicable",
-         * "closed". fulfillment_status.anyOf[1] (Value): string. Aggregate progress across the
-         * order's fulfillment quantities. Units refunded before handoff are no longer required.
-         * Value enum: "not_fulfilled", "partially_fulfilled", "fulfilled", "canceled",
-         * "not_applicable", "closed". fulfillment_status.anyOf[2] (Value): null. fulfillments
-         * (Optional): Array of {@link FulfillmentPreviousAttributes} or null. Fulfillments created
-         * for the order, each covering a set of its line items. fulfillments.anyOf[1] (Value):
-         * Array of {@link FulfillmentPreviousAttributes}. Fulfillments created for the order, each
-         * covering a set of its line items. fulfillments.anyOf[1][] (Value): {@link
+         * "closed". fulfillment_status.anyOf[2] (Value): null. fulfillments (Optional): Array of
+         * {@link FulfillmentPreviousAttributes} or null. Fulfillments created for the order, each
+         * covering a set of its line items. fulfillments.anyOf[1] (Value): Array of {@link
+         * FulfillmentPreviousAttributes}. Fulfillments created for the order, each covering a set
+         * of its line items. fulfillments.anyOf[1][] (Value): {@link
          * FulfillmentPreviousAttributes}. fulfillments.anyOf[2] (Value): null. gift_card_estimate
          * (Optional): {@link OrderGiftCardEstimatePreviousAttributes} or null. An estimate of how
          * the order balance splits between gift cards and the payment processor.
@@ -2977,21 +3302,20 @@ export type OrderPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, 
          * the invoice, so it changes without advancing the order's `version`. `false` for an order
          * with no invoice, a draft or voided invoice, an invoice due on receipt, and an invoice
          * that is paid, credited or written off. is_on_payment_terms.anyOf[2] (Value): null.
-         * line_items (Optional): Array of {@link WebhookSnapshotOrderLineItemPreviousAttributes}
-         * or null. Items the order sells, each with its pricing, tax, and fulfillment quantities.
-         * line_items.anyOf[1] (Value): Array of {@link
-         * WebhookSnapshotOrderLineItemPreviousAttributes}. Items the order sells, each with its
-         * pricing, tax, and fulfillment quantities. line_items.anyOf[1][] (Value): {@link
-         * WebhookSnapshotOrderLineItemPreviousAttributes}. line_items.anyOf[2] (Value): null.
-         * merchant_id (Optional): string or null. ID of the merchant this resource belongs to.
-         * merchant_id.anyOf[1] (Value): string. ID of the merchant this resource belongs to.
-         * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. metadata
-         * (Optional): {@link MetadataMap} or null. Stored caller-owned key-value data. See
-         * `MetadataInput` for key, value, and size rules. metadata.anyOf[1] (Value): {@link
-         * MetadataMap}. metadata.anyOf[2] (Value): null. order_id (Optional): string or null.
-         * Unique identifier for this order, prefixed `ord_`. order_id.anyOf[1] (Value): string.
-         * Unique identifier for this order, prefixed `ord_`. Example:
-         * "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null. order_number
+         * line_items (Optional): Array of {@link OrderLineItemPreviousAttributes} or null. Items
+         * the order sells, each with its pricing, tax, and fulfillment quantities.
+         * line_items.anyOf[1] (Value): Array of {@link OrderLineItemPreviousAttributes}. Items the
+         * order sells, each with its pricing, tax, and fulfillment quantities.
+         * line_items.anyOf[1][] (Value): {@link OrderLineItemPreviousAttributes}.
+         * line_items.anyOf[2] (Value): null. merchant_id (Optional): string or null. ID of the
+         * merchant this resource belongs to. merchant_id.anyOf[1] (Value): string. ID of the
+         * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+         * merchant_id.anyOf[2] (Value): null. metadata (Optional): {@link MetadataMap} or null.
+         * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
+         * metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null.
+         * order_id (Optional): string or null. Unique identifier for this order, prefixed `ord_`.
+         * order_id.anyOf[1] (Value): string. Unique identifier for this order, prefixed `ord_`.
+         * Example: "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null. order_number
          * (Optional): string or null. Human-readable order number for receipts and merchant
          * reference. order_number.anyOf[1] (Value): string. Human-readable order number for
          * receipts and merchant reference. order_number.anyOf[2] (Value): null. origin (Optional):
@@ -3200,6 +3524,13 @@ export type OrderPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, 
              */
             "available_store_credit"?: ((Array<OrderGiftCardSelectionPreviousAttributes>) | (null));
             /**
+             * Read the order after payment settles for billing details supplied by its Checkout or
+             * embedded payment credential. Omitted for buyer credentials and when no billing
+             * details were recorded. anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
+             * anyOf[2] (Value): null.
+             */
+            "billing_contact"?: ((BillingContactPreviousAttributes) | (null));
+            /**
              * Email and phone saved when payment started, from the pay request or checkout
              * session. After payment, Flint can fill an empty phone field on the linked customer
              * and can also fill an empty email field for checkout sessions. anyOf[1] (Value):
@@ -3222,10 +3553,10 @@ export type OrderPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, 
             /**
              * Read the order after payment settles for billing details supplied by its Checkout or
              * embedded payment credential. Omitted for buyer credentials and when no billing
-             * details were recorded. anyOf[1] (Value): {@link
-             * CheckoutBillingContactPreviousAttributes}. anyOf[2] (Value): null.
+             * details were recorded. anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
+             * anyOf[2] (Value): null.
              */
-            "checkout_billing_contact"?: ((CheckoutBillingContactPreviousAttributes) | (null));
+            "checkout_billing_contact"?: ((BillingContactPreviousAttributes) | (null));
             /**
              * IDs of the checkout sessions opened for this order. anyOf[1] (Value): Array of
              * string. IDs of the checkout sessions opened for this order. anyOf[1][] (Value):
@@ -3344,12 +3675,11 @@ export type OrderPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, 
             /**
              * Discounts applied to the order, each with its amount, status, and the line items and
              * charges it covers. anyOf[1] (Value): Array of {@link
-             * WebhookSnapshotOrderDiscountPreviousAttributes}. Discounts applied to the order,
-             * each with its amount, status, and the line items and charges it covers. anyOf[1][]
-             * (Value): {@link WebhookSnapshotOrderDiscountPreviousAttributes}. anyOf[2] (Value):
-             * null.
+             * OrderDiscountPreviousAttributes}. Discounts applied to the order, each with its
+             * amount, status, and the line items and charges it covers. anyOf[1][] (Value): {@link
+             * OrderDiscountPreviousAttributes}. anyOf[2] (Value): null.
              */
-            "discounts"?: ((Array<WebhookSnapshotOrderDiscountPreviousAttributes>) | (null));
+            "discounts"?: ((Array<OrderDiscountPreviousAttributes>) | (null));
             /**
              * Aggregate dispute state across the order's counted payment intents, excluding
              * payment_returned. Always returned to merchant credentials and omitted from buyer
@@ -3582,12 +3912,11 @@ export type OrderPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, 
             "is_on_payment_terms"?: ((boolean) | (null));
             /**
              * Items the order sells, each with its pricing, tax, and fulfillment quantities.
-             * anyOf[1] (Value): Array of {@link WebhookSnapshotOrderLineItemPreviousAttributes}.
-             * Items the order sells, each with its pricing, tax, and fulfillment quantities.
-             * anyOf[1][] (Value): {@link WebhookSnapshotOrderLineItemPreviousAttributes}. anyOf[2]
-             * (Value): null.
+             * anyOf[1] (Value): Array of {@link OrderLineItemPreviousAttributes}. Items the order
+             * sells, each with its pricing, tax, and fulfillment quantities. anyOf[1][] (Value):
+             * {@link OrderLineItemPreviousAttributes}. anyOf[2] (Value): null.
              */
-            "line_items"?: ((Array<WebhookSnapshotOrderLineItemPreviousAttributes>) | (null));
+            "line_items"?: ((Array<OrderLineItemPreviousAttributes>) | (null));
             /**
              * ID of the merchant this resource belongs to. anyOf[1] (Value): string. ID of the
              * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
@@ -3882,10 +4211,11 @@ export type OrderPartiallyPaidEvent = ((((Exclude<MerchantWebhookEnvelope & obje
             "active_payment_review_id"?: ((string) | (null));
             "authorization_amounts"?: ((OrderAuthorizationAmountsPreviousAttributes) | (null));
             "available_store_credit"?: ((Array<OrderGiftCardSelectionPreviousAttributes>) | (null));
+            "billing_contact"?: ((BillingContactPreviousAttributes) | (null));
             "buyer_contact"?: ((CheckoutBuyerContactPreviousAttributes) | (null));
             "buyer_note"?: ((string) | (null));
             "charges"?: ((Array<OrderChargePreviousAttributes>) | (null));
-            "checkout_billing_contact"?: ((CheckoutBillingContactPreviousAttributes) | (null));
+            "checkout_billing_contact"?: ((BillingContactPreviousAttributes) | (null));
             "checkout_session_ids"?: ((Array<string>) | (null));
             "client_reference"?: ((string) | (null));
             "closed_at"?: ((string) | (null));
@@ -3907,7 +4237,7 @@ export type OrderPartiallyPaidEvent = ((((Exclude<MerchantWebhookEnvelope & obje
             "deferred_promotions"?: ((Array<DeferredPromotionPreviousAttributes>) | (null));
             "delivery"?: ((OrderDeliverySummaryPreviousAttributes) | (null));
             "delivery_destination"?: ((OrderDeliveryDestinationPreviousAttributes) | (null));
-            "discounts"?: ((Array<WebhookSnapshotOrderDiscountPreviousAttributes>) | (null));
+            "discounts"?: ((Array<OrderDiscountPreviousAttributes>) | (null));
             "dispute_status"?: (("none"
                 | "inquiry_needs_response"
                 | "inquiry_under_review"
@@ -3958,7 +4288,7 @@ export type OrderPartiallyPaidEvent = ((((Exclude<MerchantWebhookEnvelope & obje
             "inventory_routing_source"?: ((InventoryRoutingSourcePreviousAttributes) | (null));
             "invoice_id"?: ((string) | (null));
             "is_on_payment_terms"?: ((boolean) | (null));
-            "line_items"?: ((Array<WebhookSnapshotOrderLineItemPreviousAttributes>) | (null));
+            "line_items"?: ((Array<OrderLineItemPreviousAttributes>) | (null));
             "merchant_id"?: ((string) | (null));
             "metadata"?: ((MetadataMap) | (null));
             "order_id"?: ((string) | (null));
@@ -4017,10 +4347,11 @@ export type OrderPartiallyPaidEvent = ((((Exclude<MerchantWebhookEnvelope & obje
             "active_payment_review_id"?: ((string) | (null));
             "authorization_amounts"?: ((OrderAuthorizationAmountsPreviousAttributes) | (null));
             "available_store_credit"?: ((Array<OrderGiftCardSelectionPreviousAttributes>) | (null));
+            "billing_contact"?: ((BillingContactPreviousAttributes) | (null));
             "buyer_contact"?: ((CheckoutBuyerContactPreviousAttributes) | (null));
             "buyer_note"?: ((string) | (null));
             "charges"?: ((Array<OrderChargePreviousAttributes>) | (null));
-            "checkout_billing_contact"?: ((CheckoutBillingContactPreviousAttributes) | (null));
+            "checkout_billing_contact"?: ((BillingContactPreviousAttributes) | (null));
             "checkout_session_ids"?: ((Array<string>) | (null));
             "client_reference"?: ((string) | (null));
             "closed_at"?: ((string) | (null));
@@ -4042,7 +4373,7 @@ export type OrderPartiallyPaidEvent = ((((Exclude<MerchantWebhookEnvelope & obje
             "deferred_promotions"?: ((Array<DeferredPromotionPreviousAttributes>) | (null));
             "delivery"?: ((OrderDeliverySummaryPreviousAttributes) | (null));
             "delivery_destination"?: ((OrderDeliveryDestinationPreviousAttributes) | (null));
-            "discounts"?: ((Array<WebhookSnapshotOrderDiscountPreviousAttributes>) | (null));
+            "discounts"?: ((Array<OrderDiscountPreviousAttributes>) | (null));
             "dispute_status"?: (("none"
                 | "inquiry_needs_response"
                 | "inquiry_under_review"
@@ -4093,7 +4424,7 @@ export type OrderPartiallyPaidEvent = ((((Exclude<MerchantWebhookEnvelope & obje
             "inventory_routing_source"?: ((InventoryRoutingSourcePreviousAttributes) | (null));
             "invoice_id"?: ((string) | (null));
             "is_on_payment_terms"?: ((boolean) | (null));
-            "line_items"?: ((Array<WebhookSnapshotOrderLineItemPreviousAttributes>) | (null));
+            "line_items"?: ((Array<OrderLineItemPreviousAttributes>) | (null));
             "merchant_id"?: ((string) | (null));
             "metadata"?: ((MetadataMap) | (null));
             "order_id"?: ((string) | (null));
@@ -4191,10 +4522,15 @@ export type OrderPartiallyPaidInstalledMerchantsEvent = (Exclude<PartnerWebhookE
      * previous_attributes.available_store_credit.anyOf[1][] (Value): {@link
      * OrderGiftCardSelectionPreviousAttributes}.
      * previous_attributes.available_store_credit.anyOf[2] (Value): null.
-     * previous_attributes.buyer_contact (Optional): {@link CheckoutBuyerContactPreviousAttributes}
-     * or null. Email and phone saved when payment started, from the pay request or checkout
-     * session. After payment, Flint can fill an empty phone field on the linked customer and can
-     * also fill an empty email field for checkout sessions.
+     * previous_attributes.billing_contact (Optional): {@link BillingContactPreviousAttributes} or
+     * null. Read the order after payment settles for billing details supplied by its Checkout or
+     * embedded payment credential. Omitted for buyer credentials and when no billing details were
+     * recorded. previous_attributes.billing_contact.anyOf[1] (Value): {@link
+     * BillingContactPreviousAttributes}. previous_attributes.billing_contact.anyOf[2] (Value):
+     * null. previous_attributes.buyer_contact (Optional): {@link
+     * CheckoutBuyerContactPreviousAttributes} or null. Email and phone saved when payment started,
+     * from the pay request or checkout session. After payment, Flint can fill an empty phone field
+     * on the linked customer and can also fill an empty email field for checkout sessions.
      * previous_attributes.buyer_contact.anyOf[1] (Value): {@link
      * CheckoutBuyerContactPreviousAttributes}. previous_attributes.buyer_contact.anyOf[2] (Value):
      * null. previous_attributes.buyer_note (Optional): string or null. A note to the buyer.
@@ -4208,18 +4544,18 @@ export type OrderPartiallyPaidInstalledMerchantsEvent = (Exclude<PartnerWebhookE
      * previous_attributes.charges.anyOf[1][] (Value): {@link OrderChargePreviousAttributes}.
      * previous_attributes.charges.anyOf[2] (Value): null.
      * previous_attributes.checkout_billing_contact (Optional): {@link
-     * CheckoutBillingContactPreviousAttributes} or null. Read the order after payment settles for
-     * billing details supplied by its Checkout or embedded payment credential. Omitted for buyer
+     * BillingContactPreviousAttributes} or null. Read the order after payment settles for billing
+     * details supplied by its Checkout or embedded payment credential. Omitted for buyer
      * credentials and when no billing details were recorded.
      * previous_attributes.checkout_billing_contact.anyOf[1] (Value): {@link
-     * CheckoutBillingContactPreviousAttributes}.
-     * previous_attributes.checkout_billing_contact.anyOf[2] (Value): null.
-     * previous_attributes.checkout_session_ids (Optional): Array of string or null. IDs of the
-     * checkout sessions opened for this order. previous_attributes.checkout_session_ids.anyOf[1]
-     * (Value): Array of string. IDs of the checkout sessions opened for this order.
-     * previous_attributes.checkout_session_ids.anyOf[1][] (Value): string. Example:
-     * "cs_01KEZF7C004JRWFW43H037MQRN". previous_attributes.checkout_session_ids.anyOf[2] (Value):
-     * null. previous_attributes.client_reference (Optional): string or null. Your server sets this
+     * BillingContactPreviousAttributes}. previous_attributes.checkout_billing_contact.anyOf[2]
+     * (Value): null. previous_attributes.checkout_session_ids (Optional): Array of string or null.
+     * IDs of the checkout sessions opened for this order.
+     * previous_attributes.checkout_session_ids.anyOf[1] (Value): Array of string. IDs of the
+     * checkout sessions opened for this order. previous_attributes.checkout_session_ids.anyOf[1][]
+     * (Value): string. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
+     * previous_attributes.checkout_session_ids.anyOf[2] (Value): null.
+     * previous_attributes.client_reference (Optional): string or null. Your server sets this
      * reference when it creates the checkout session or order. For checkout started from a payment
      * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
      * verify it before using it to identify the buyer. `null` when no reference was set. Available
@@ -4301,14 +4637,12 @@ export type OrderPartiallyPaidInstalledMerchantsEvent = (Exclude<PartnerWebhookE
      * the customer the buyer verified. previous_attributes.delivery_destination.anyOf[1] (Value):
      * {@link OrderDeliveryDestinationPreviousAttributes}.
      * previous_attributes.delivery_destination.anyOf[2] (Value): null.
-     * previous_attributes.discounts (Optional): Array of {@link
-     * WebhookSnapshotOrderDiscountPreviousAttributes} or null. Discounts applied to the order,
-     * each with its amount, status, and the line items and charges it covers.
-     * previous_attributes.discounts.anyOf[1] (Value): Array of {@link
-     * WebhookSnapshotOrderDiscountPreviousAttributes}. Discounts applied to the order, each with
-     * its amount, status, and the line items and charges it covers.
-     * previous_attributes.discounts.anyOf[1][] (Value): {@link
-     * WebhookSnapshotOrderDiscountPreviousAttributes}. previous_attributes.discounts.anyOf[2]
+     * previous_attributes.discounts (Optional): Array of {@link OrderDiscountPreviousAttributes}
+     * or null. Discounts applied to the order, each with its amount, status, and the line items
+     * and charges it covers. previous_attributes.discounts.anyOf[1] (Value): Array of {@link
+     * OrderDiscountPreviousAttributes}. Discounts applied to the order, each with its amount,
+     * status, and the line items and charges it covers. previous_attributes.discounts.anyOf[1][]
+     * (Value): {@link OrderDiscountPreviousAttributes}. previous_attributes.discounts.anyOf[2]
      * (Value): null. previous_attributes.dispute_status (Optional): string or null. Aggregate
      * dispute state across the order's counted payment intents, excluding payment_returned. Always
      * returned to merchant credentials and omitted from buyer reads. Open states take precedence
@@ -4474,16 +4808,15 @@ export type OrderPartiallyPaidInstalledMerchantsEvent = (Exclude<PartnerWebhookE
      * invoice, so it changes without advancing the order's `version`. `false` for an order with no
      * invoice, a draft or voided invoice, an invoice due on receipt, and an invoice that is paid,
      * credited or written off. previous_attributes.is_on_payment_terms.anyOf[2] (Value): null.
-     * previous_attributes.line_items (Optional): Array of {@link
-     * WebhookSnapshotOrderLineItemPreviousAttributes} or null. Items the order sells, each with
-     * its pricing, tax, and fulfillment quantities. previous_attributes.line_items.anyOf[1]
-     * (Value): Array of {@link WebhookSnapshotOrderLineItemPreviousAttributes}. Items the order
-     * sells, each with its pricing, tax, and fulfillment quantities.
-     * previous_attributes.line_items.anyOf[1][] (Value): {@link
-     * WebhookSnapshotOrderLineItemPreviousAttributes}. previous_attributes.line_items.anyOf[2]
-     * (Value): null. previous_attributes.merchant_id (Optional): string or null. ID of the
-     * merchant this resource belongs to. previous_attributes.merchant_id.anyOf[1] (Value): string.
-     * ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.line_items (Optional): Array of {@link OrderLineItemPreviousAttributes}
+     * or null. Items the order sells, each with its pricing, tax, and fulfillment quantities.
+     * previous_attributes.line_items.anyOf[1] (Value): Array of {@link
+     * OrderLineItemPreviousAttributes}. Items the order sells, each with its pricing, tax, and
+     * fulfillment quantities. previous_attributes.line_items.anyOf[1][] (Value): {@link
+     * OrderLineItemPreviousAttributes}. previous_attributes.line_items.anyOf[2] (Value): null.
+     * previous_attributes.merchant_id (Optional): string or null. ID of the merchant this resource
+     * belongs to. previous_attributes.merchant_id.anyOf[1] (Value): string. ID of the merchant
+     * this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
      * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
      * (Optional): {@link MetadataMap} or null. Stored caller-owned key-value data. See
      * `MetadataInput` for key, value, and size rules. previous_attributes.metadata.anyOf[1]
@@ -4727,10 +5060,15 @@ export type OrderPartiallyPaidInstalledMerchantsEvent = (Exclude<PartnerWebhookE
          * checkout email confirmation. Omitted when no credit is available.
          * available_store_credit.anyOf[1][] (Value): {@link
          * OrderGiftCardSelectionPreviousAttributes}. available_store_credit.anyOf[2] (Value):
-         * null. buyer_contact (Optional): {@link CheckoutBuyerContactPreviousAttributes} or null.
-         * Email and phone saved when payment started, from the pay request or checkout session.
-         * After payment, Flint can fill an empty phone field on the linked customer and can also
-         * fill an empty email field for checkout sessions. buyer_contact.anyOf[1] (Value): {@link
+         * null. billing_contact (Optional): {@link BillingContactPreviousAttributes} or null. Read
+         * the order after payment settles for billing details supplied by its Checkout or embedded
+         * payment credential. Omitted for buyer credentials and when no billing details were
+         * recorded. billing_contact.anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
+         * billing_contact.anyOf[2] (Value): null. buyer_contact (Optional): {@link
+         * CheckoutBuyerContactPreviousAttributes} or null. Email and phone saved when payment
+         * started, from the pay request or checkout session. After payment, Flint can fill an
+         * empty phone field on the linked customer and can also fill an empty email field for
+         * checkout sessions. buyer_contact.anyOf[1] (Value): {@link
          * CheckoutBuyerContactPreviousAttributes}. buyer_contact.anyOf[2] (Value): null.
          * buyer_note (Optional): string or null. A note to the buyer. buyer_note.anyOf[1] (Value):
          * string. A note to the buyer. buyer_note.anyOf[2] (Value): null. charges (Optional):
@@ -4740,36 +5078,36 @@ export type OrderPartiallyPaidInstalledMerchantsEvent = (Exclude<PartnerWebhookE
          * to the order, such as delivery or service fees, each with its applied amount, tax, and
          * refunded amount. charges.anyOf[1][] (Value): {@link OrderChargePreviousAttributes}.
          * charges.anyOf[2] (Value): null. checkout_billing_contact (Optional): {@link
-         * CheckoutBillingContactPreviousAttributes} or null. Read the order after payment settles
-         * for billing details supplied by its Checkout or embedded payment credential. Omitted for
+         * BillingContactPreviousAttributes} or null. Read the order after payment settles for
+         * billing details supplied by its Checkout or embedded payment credential. Omitted for
          * buyer credentials and when no billing details were recorded.
-         * checkout_billing_contact.anyOf[1] (Value): {@link
-         * CheckoutBillingContactPreviousAttributes}. checkout_billing_contact.anyOf[2] (Value):
-         * null. checkout_session_ids (Optional): Array of string or null. IDs of the checkout
-         * sessions opened for this order. checkout_session_ids.anyOf[1] (Value): Array of string.
-         * IDs of the checkout sessions opened for this order. checkout_session_ids.anyOf[1][]
-         * (Value): string. Example: "cs_01KEZF7C004JRWFW43H037MQRN". checkout_session_ids.anyOf[2]
-         * (Value): null. client_reference (Optional): string or null. Your server sets this
-         * reference when it creates the checkout session or order. For checkout started from a
-         * payment link or shop, the buyer's browser sets it. Treat a browser-supplied reference as
-         * a claim and verify it before using it to identify the buyer. `null` when no reference
-         * was set. Available only to merchant credentials and in webhooks. Always present with
-         * merchant credentials. client_reference.anyOf[1] (Value): string. Your server sets this
-         * reference when it creates the checkout session or order. For checkout started from a
-         * payment link or shop, the buyer's browser sets it. Treat a browser-supplied reference as
-         * a claim and verify it before using it to identify the buyer. `null` when no reference
-         * was set. Available only to merchant credentials and in webhooks. Always present with
-         * merchant credentials. minLength: 1. maxLength: 255. client_reference.anyOf[2] (Value):
-         * null. closed_at (Optional): string or null. When the order last closed. Present exactly
-         * when status is closed. closed_at.anyOf[1] (Value): string. When the order last closed.
-         * Present exactly when status is closed. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". closed_at.anyOf[2] (Value): null. closed_reason (Optional):
-         * string or null. Why the order closed. Present exactly when status is closed. Flint
-         * returns other for an unrecognized reason and may add new values. Value enum:
-         * "invoice_voided", "paid", "closed_by_merchant", "checkout_expired", "written_off",
-         * "superseded", "return_resolution_canceled", "other". closed_reason.anyOf[1] (Value):
-         * string. Why the order closed. Present exactly when status is closed. Flint returns other
-         * for an unrecognized reason and may add new values. Value enum: "invoice_voided", "paid",
+         * checkout_billing_contact.anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
+         * checkout_billing_contact.anyOf[2] (Value): null. checkout_session_ids (Optional): Array
+         * of string or null. IDs of the checkout sessions opened for this order.
+         * checkout_session_ids.anyOf[1] (Value): Array of string. IDs of the checkout sessions
+         * opened for this order. checkout_session_ids.anyOf[1][] (Value): string. Example:
+         * "cs_01KEZF7C004JRWFW43H037MQRN". checkout_session_ids.anyOf[2] (Value): null.
+         * client_reference (Optional): string or null. Your server sets this reference when it
+         * creates the checkout session or order. For checkout started from a payment link or shop,
+         * the buyer's browser sets it. Treat a browser-supplied reference as a claim and verify it
+         * before using it to identify the buyer. `null` when no reference was set. Available only
+         * to merchant credentials and in webhooks. Always present with merchant credentials.
+         * client_reference.anyOf[1] (Value): string. Your server sets this reference when it
+         * creates the checkout session or order. For checkout started from a payment link or shop,
+         * the buyer's browser sets it. Treat a browser-supplied reference as a claim and verify it
+         * before using it to identify the buyer. `null` when no reference was set. Available only
+         * to merchant credentials and in webhooks. Always present with merchant credentials.
+         * minLength: 1. maxLength: 255. client_reference.anyOf[2] (Value): null. closed_at
+         * (Optional): string or null. When the order last closed. Present exactly when status is
+         * closed. closed_at.anyOf[1] (Value): string. When the order last closed. Present exactly
+         * when status is closed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * closed_at.anyOf[2] (Value): null. closed_reason (Optional): string or null. Why the
+         * order closed. Present exactly when status is closed. Flint returns other for an
+         * unrecognized reason and may add new values. Value enum: "invoice_voided", "paid",
+         * "closed_by_merchant", "checkout_expired", "written_off", "superseded",
+         * "return_resolution_canceled", "other". closed_reason.anyOf[1] (Value): string. Why the
+         * order closed. Present exactly when status is closed. Flint returns other for an
+         * unrecognized reason and may add new values. Value enum: "invoice_voided", "paid",
          * "closed_by_merchant", "checkout_expired", "written_off", "superseded",
          * "return_resolution_canceled", "other". closed_reason.anyOf[2] (Value): null.
          * closed_reason_message (Optional): string or null. The caller note supplied when closing
@@ -4823,46 +5161,45 @@ export type OrderPartiallyPaidInstalledMerchantsEvent = (Exclude<PartnerWebhookE
          * changes do not replace it. Omitted for a checkout session credential that doesn't act
          * for the customer the buyer verified. delivery_destination.anyOf[1] (Value): {@link
          * OrderDeliveryDestinationPreviousAttributes}. delivery_destination.anyOf[2] (Value):
-         * null. discounts (Optional): Array of {@link
-         * WebhookSnapshotOrderDiscountPreviousAttributes} or null. Discounts applied to the order,
-         * each with its amount, status, and the line items and charges it covers.
-         * discounts.anyOf[1] (Value): Array of {@link
-         * WebhookSnapshotOrderDiscountPreviousAttributes}. Discounts applied to the order, each
-         * with its amount, status, and the line items and charges it covers. discounts.anyOf[1][]
-         * (Value): {@link WebhookSnapshotOrderDiscountPreviousAttributes}. discounts.anyOf[2]
-         * (Value): null. dispute_status (Optional): string or null. Aggregate dispute state across
-         * the order's counted payment intents, excluding payment_returned. Always returned to
-         * merchant credentials and omitted from buyer reads. Open states take precedence in this
-         * order: needs_response, under_review, inquiry_needs_response, inquiry_under_review,
-         * other. Otherwise the most severe closed state wins: lost, won, prevented,
-         * inquiry_closed; none when no disputes count. List individual cases with GET
+         * null. discounts (Optional): Array of {@link OrderDiscountPreviousAttributes} or null.
+         * Discounts applied to the order, each with its amount, status, and the line items and
+         * charges it covers. discounts.anyOf[1] (Value): Array of {@link
+         * OrderDiscountPreviousAttributes}. Discounts applied to the order, each with its amount,
+         * status, and the line items and charges it covers. discounts.anyOf[1][] (Value): {@link
+         * OrderDiscountPreviousAttributes}. discounts.anyOf[2] (Value): null. dispute_status
+         * (Optional): string or null. Aggregate dispute state across the order's counted payment
+         * intents, excluding payment_returned. Always returned to merchant credentials and omitted
+         * from buyer reads. Open states take precedence in this order: needs_response,
+         * under_review, inquiry_needs_response, inquiry_under_review, other. Otherwise the most
+         * severe closed state wins: lost, won, prevented, inquiry_closed; none when no disputes
+         * count. List individual cases with GET /v1/disputes?order_id={order_id}. Always present
+         * with merchant credentials. Value enum: "none", "inquiry_needs_response",
+         * "inquiry_under_review", "inquiry_closed", "needs_response", "under_review", "won",
+         * "lost", "prevented", "other". dispute_status.anyOf[1] (Value): string. Aggregate dispute
+         * state across the order's counted payment intents, excluding payment_returned. Always
+         * returned to merchant credentials and omitted from buyer reads. Open states take
+         * precedence in this order: needs_response, under_review, inquiry_needs_response,
+         * inquiry_under_review, other. Otherwise the most severe closed state wins: lost, won,
+         * prevented, inquiry_closed; none when no disputes count. List individual cases with GET
          * /v1/disputes?order_id={order_id}. Always present with merchant credentials. Value enum:
          * "none", "inquiry_needs_response", "inquiry_under_review", "inquiry_closed",
          * "needs_response", "under_review", "won", "lost", "prevented", "other".
-         * dispute_status.anyOf[1] (Value): string. Aggregate dispute state across the order's
-         * counted payment intents, excluding payment_returned. Always returned to merchant
-         * credentials and omitted from buyer reads. Open states take precedence in this order:
-         * needs_response, under_review, inquiry_needs_response, inquiry_under_review, other.
-         * Otherwise the most severe closed state wins: lost, won, prevented, inquiry_closed; none
-         * when no disputes count. List individual cases with GET /v1/disputes?order_id={order_id}.
-         * Always present with merchant credentials. Value enum: "none", "inquiry_needs_response",
-         * "inquiry_under_review", "inquiry_closed", "needs_response", "under_review", "won",
-         * "lost", "prevented", "other". dispute_status.anyOf[2] (Value): null.
-         * external_reference_id (Optional): string or null. Caller-owned identifier for this
-         * resource in an external system. external_reference_id.anyOf[1] (Value): string.
-         * Caller-owned identifier for this resource in an external system. maxLength: 255.
-         * Example: "warehouse-1842". external_reference_id.anyOf[2] (Value): null.
-         * fulfillment_status (Optional): string or null. Aggregate progress across the order's
+         * dispute_status.anyOf[2] (Value): null. external_reference_id (Optional): string or null.
+         * Caller-owned identifier for this resource in an external system.
+         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
+         * resource in an external system. maxLength: 255. Example: "warehouse-1842".
+         * external_reference_id.anyOf[2] (Value): null. fulfillment_status (Optional): string or
+         * null. Aggregate progress across the order's fulfillment quantities. Units refunded
+         * before handoff are no longer required. Value enum: "not_fulfilled",
+         * "partially_fulfilled", "fulfilled", "canceled", "not_applicable", "closed".
+         * fulfillment_status.anyOf[1] (Value): string. Aggregate progress across the order's
          * fulfillment quantities. Units refunded before handoff are no longer required. Value
          * enum: "not_fulfilled", "partially_fulfilled", "fulfilled", "canceled", "not_applicable",
-         * "closed". fulfillment_status.anyOf[1] (Value): string. Aggregate progress across the
-         * order's fulfillment quantities. Units refunded before handoff are no longer required.
-         * Value enum: "not_fulfilled", "partially_fulfilled", "fulfilled", "canceled",
-         * "not_applicable", "closed". fulfillment_status.anyOf[2] (Value): null. fulfillments
-         * (Optional): Array of {@link FulfillmentPreviousAttributes} or null. Fulfillments created
-         * for the order, each covering a set of its line items. fulfillments.anyOf[1] (Value):
-         * Array of {@link FulfillmentPreviousAttributes}. Fulfillments created for the order, each
-         * covering a set of its line items. fulfillments.anyOf[1][] (Value): {@link
+         * "closed". fulfillment_status.anyOf[2] (Value): null. fulfillments (Optional): Array of
+         * {@link FulfillmentPreviousAttributes} or null. Fulfillments created for the order, each
+         * covering a set of its line items. fulfillments.anyOf[1] (Value): Array of {@link
+         * FulfillmentPreviousAttributes}. Fulfillments created for the order, each covering a set
+         * of its line items. fulfillments.anyOf[1][] (Value): {@link
          * FulfillmentPreviousAttributes}. fulfillments.anyOf[2] (Value): null. gift_card_estimate
          * (Optional): {@link OrderGiftCardEstimatePreviousAttributes} or null. An estimate of how
          * the order balance splits between gift cards and the payment processor.
@@ -4982,21 +5319,20 @@ export type OrderPartiallyPaidInstalledMerchantsEvent = (Exclude<PartnerWebhookE
          * the invoice, so it changes without advancing the order's `version`. `false` for an order
          * with no invoice, a draft or voided invoice, an invoice due on receipt, and an invoice
          * that is paid, credited or written off. is_on_payment_terms.anyOf[2] (Value): null.
-         * line_items (Optional): Array of {@link WebhookSnapshotOrderLineItemPreviousAttributes}
-         * or null. Items the order sells, each with its pricing, tax, and fulfillment quantities.
-         * line_items.anyOf[1] (Value): Array of {@link
-         * WebhookSnapshotOrderLineItemPreviousAttributes}. Items the order sells, each with its
-         * pricing, tax, and fulfillment quantities. line_items.anyOf[1][] (Value): {@link
-         * WebhookSnapshotOrderLineItemPreviousAttributes}. line_items.anyOf[2] (Value): null.
-         * merchant_id (Optional): string or null. ID of the merchant this resource belongs to.
-         * merchant_id.anyOf[1] (Value): string. ID of the merchant this resource belongs to.
-         * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. metadata
-         * (Optional): {@link MetadataMap} or null. Stored caller-owned key-value data. See
-         * `MetadataInput` for key, value, and size rules. metadata.anyOf[1] (Value): {@link
-         * MetadataMap}. metadata.anyOf[2] (Value): null. order_id (Optional): string or null.
-         * Unique identifier for this order, prefixed `ord_`. order_id.anyOf[1] (Value): string.
-         * Unique identifier for this order, prefixed `ord_`. Example:
-         * "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null. order_number
+         * line_items (Optional): Array of {@link OrderLineItemPreviousAttributes} or null. Items
+         * the order sells, each with its pricing, tax, and fulfillment quantities.
+         * line_items.anyOf[1] (Value): Array of {@link OrderLineItemPreviousAttributes}. Items the
+         * order sells, each with its pricing, tax, and fulfillment quantities.
+         * line_items.anyOf[1][] (Value): {@link OrderLineItemPreviousAttributes}.
+         * line_items.anyOf[2] (Value): null. merchant_id (Optional): string or null. ID of the
+         * merchant this resource belongs to. merchant_id.anyOf[1] (Value): string. ID of the
+         * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+         * merchant_id.anyOf[2] (Value): null. metadata (Optional): {@link MetadataMap} or null.
+         * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
+         * metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null.
+         * order_id (Optional): string or null. Unique identifier for this order, prefixed `ord_`.
+         * order_id.anyOf[1] (Value): string. Unique identifier for this order, prefixed `ord_`.
+         * Example: "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null. order_number
          * (Optional): string or null. Human-readable order number for receipts and merchant
          * reference. order_number.anyOf[1] (Value): string. Human-readable order number for
          * receipts and merchant reference. order_number.anyOf[2] (Value): null. origin (Optional):
@@ -5205,6 +5541,13 @@ export type OrderPartiallyPaidInstalledMerchantsEvent = (Exclude<PartnerWebhookE
              */
             "available_store_credit"?: ((Array<OrderGiftCardSelectionPreviousAttributes>) | (null));
             /**
+             * Read the order after payment settles for billing details supplied by its Checkout or
+             * embedded payment credential. Omitted for buyer credentials and when no billing
+             * details were recorded. anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
+             * anyOf[2] (Value): null.
+             */
+            "billing_contact"?: ((BillingContactPreviousAttributes) | (null));
+            /**
              * Email and phone saved when payment started, from the pay request or checkout
              * session. After payment, Flint can fill an empty phone field on the linked customer
              * and can also fill an empty email field for checkout sessions. anyOf[1] (Value):
@@ -5227,10 +5570,10 @@ export type OrderPartiallyPaidInstalledMerchantsEvent = (Exclude<PartnerWebhookE
             /**
              * Read the order after payment settles for billing details supplied by its Checkout or
              * embedded payment credential. Omitted for buyer credentials and when no billing
-             * details were recorded. anyOf[1] (Value): {@link
-             * CheckoutBillingContactPreviousAttributes}. anyOf[2] (Value): null.
+             * details were recorded. anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
+             * anyOf[2] (Value): null.
              */
-            "checkout_billing_contact"?: ((CheckoutBillingContactPreviousAttributes) | (null));
+            "checkout_billing_contact"?: ((BillingContactPreviousAttributes) | (null));
             /**
              * IDs of the checkout sessions opened for this order. anyOf[1] (Value): Array of
              * string. IDs of the checkout sessions opened for this order. anyOf[1][] (Value):
@@ -5349,12 +5692,11 @@ export type OrderPartiallyPaidInstalledMerchantsEvent = (Exclude<PartnerWebhookE
             /**
              * Discounts applied to the order, each with its amount, status, and the line items and
              * charges it covers. anyOf[1] (Value): Array of {@link
-             * WebhookSnapshotOrderDiscountPreviousAttributes}. Discounts applied to the order,
-             * each with its amount, status, and the line items and charges it covers. anyOf[1][]
-             * (Value): {@link WebhookSnapshotOrderDiscountPreviousAttributes}. anyOf[2] (Value):
-             * null.
+             * OrderDiscountPreviousAttributes}. Discounts applied to the order, each with its
+             * amount, status, and the line items and charges it covers. anyOf[1][] (Value): {@link
+             * OrderDiscountPreviousAttributes}. anyOf[2] (Value): null.
              */
-            "discounts"?: ((Array<WebhookSnapshotOrderDiscountPreviousAttributes>) | (null));
+            "discounts"?: ((Array<OrderDiscountPreviousAttributes>) | (null));
             /**
              * Aggregate dispute state across the order's counted payment intents, excluding
              * payment_returned. Always returned to merchant credentials and omitted from buyer
@@ -5587,12 +5929,11 @@ export type OrderPartiallyPaidInstalledMerchantsEvent = (Exclude<PartnerWebhookE
             "is_on_payment_terms"?: ((boolean) | (null));
             /**
              * Items the order sells, each with its pricing, tax, and fulfillment quantities.
-             * anyOf[1] (Value): Array of {@link WebhookSnapshotOrderLineItemPreviousAttributes}.
-             * Items the order sells, each with its pricing, tax, and fulfillment quantities.
-             * anyOf[1][] (Value): {@link WebhookSnapshotOrderLineItemPreviousAttributes}. anyOf[2]
-             * (Value): null.
+             * anyOf[1] (Value): Array of {@link OrderLineItemPreviousAttributes}. Items the order
+             * sells, each with its pricing, tax, and fulfillment quantities. anyOf[1][] (Value):
+             * {@link OrderLineItemPreviousAttributes}. anyOf[2] (Value): null.
              */
-            "line_items"?: ((Array<WebhookSnapshotOrderLineItemPreviousAttributes>) | (null));
+            "line_items"?: ((Array<OrderLineItemPreviousAttributes>) | (null));
             /**
              * ID of the merchant this resource belongs to. anyOf[1] (Value): string. ID of the
              * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
@@ -5950,10 +6291,15 @@ export type OrderPartiallyPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope &
      * previous_attributes.available_store_credit.anyOf[1][] (Value): {@link
      * OrderGiftCardSelectionPreviousAttributes}.
      * previous_attributes.available_store_credit.anyOf[2] (Value): null.
-     * previous_attributes.buyer_contact (Optional): {@link CheckoutBuyerContactPreviousAttributes}
-     * or null. Email and phone saved when payment started, from the pay request or checkout
-     * session. After payment, Flint can fill an empty phone field on the linked customer and can
-     * also fill an empty email field for checkout sessions.
+     * previous_attributes.billing_contact (Optional): {@link BillingContactPreviousAttributes} or
+     * null. Read the order after payment settles for billing details supplied by its Checkout or
+     * embedded payment credential. Omitted for buyer credentials and when no billing details were
+     * recorded. previous_attributes.billing_contact.anyOf[1] (Value): {@link
+     * BillingContactPreviousAttributes}. previous_attributes.billing_contact.anyOf[2] (Value):
+     * null. previous_attributes.buyer_contact (Optional): {@link
+     * CheckoutBuyerContactPreviousAttributes} or null. Email and phone saved when payment started,
+     * from the pay request or checkout session. After payment, Flint can fill an empty phone field
+     * on the linked customer and can also fill an empty email field for checkout sessions.
      * previous_attributes.buyer_contact.anyOf[1] (Value): {@link
      * CheckoutBuyerContactPreviousAttributes}. previous_attributes.buyer_contact.anyOf[2] (Value):
      * null. previous_attributes.buyer_note (Optional): string or null. A note to the buyer.
@@ -5967,18 +6313,18 @@ export type OrderPartiallyPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope &
      * previous_attributes.charges.anyOf[1][] (Value): {@link OrderChargePreviousAttributes}.
      * previous_attributes.charges.anyOf[2] (Value): null.
      * previous_attributes.checkout_billing_contact (Optional): {@link
-     * CheckoutBillingContactPreviousAttributes} or null. Read the order after payment settles for
-     * billing details supplied by its Checkout or embedded payment credential. Omitted for buyer
+     * BillingContactPreviousAttributes} or null. Read the order after payment settles for billing
+     * details supplied by its Checkout or embedded payment credential. Omitted for buyer
      * credentials and when no billing details were recorded.
      * previous_attributes.checkout_billing_contact.anyOf[1] (Value): {@link
-     * CheckoutBillingContactPreviousAttributes}.
-     * previous_attributes.checkout_billing_contact.anyOf[2] (Value): null.
-     * previous_attributes.checkout_session_ids (Optional): Array of string or null. IDs of the
-     * checkout sessions opened for this order. previous_attributes.checkout_session_ids.anyOf[1]
-     * (Value): Array of string. IDs of the checkout sessions opened for this order.
-     * previous_attributes.checkout_session_ids.anyOf[1][] (Value): string. Example:
-     * "cs_01KEZF7C004JRWFW43H037MQRN". previous_attributes.checkout_session_ids.anyOf[2] (Value):
-     * null. previous_attributes.client_reference (Optional): string or null. Your server sets this
+     * BillingContactPreviousAttributes}. previous_attributes.checkout_billing_contact.anyOf[2]
+     * (Value): null. previous_attributes.checkout_session_ids (Optional): Array of string or null.
+     * IDs of the checkout sessions opened for this order.
+     * previous_attributes.checkout_session_ids.anyOf[1] (Value): Array of string. IDs of the
+     * checkout sessions opened for this order. previous_attributes.checkout_session_ids.anyOf[1][]
+     * (Value): string. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
+     * previous_attributes.checkout_session_ids.anyOf[2] (Value): null.
+     * previous_attributes.client_reference (Optional): string or null. Your server sets this
      * reference when it creates the checkout session or order. For checkout started from a payment
      * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
      * verify it before using it to identify the buyer. `null` when no reference was set. Available
@@ -6060,14 +6406,12 @@ export type OrderPartiallyPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope &
      * the customer the buyer verified. previous_attributes.delivery_destination.anyOf[1] (Value):
      * {@link OrderDeliveryDestinationPreviousAttributes}.
      * previous_attributes.delivery_destination.anyOf[2] (Value): null.
-     * previous_attributes.discounts (Optional): Array of {@link
-     * WebhookSnapshotOrderDiscountPreviousAttributes} or null. Discounts applied to the order,
-     * each with its amount, status, and the line items and charges it covers.
-     * previous_attributes.discounts.anyOf[1] (Value): Array of {@link
-     * WebhookSnapshotOrderDiscountPreviousAttributes}. Discounts applied to the order, each with
-     * its amount, status, and the line items and charges it covers.
-     * previous_attributes.discounts.anyOf[1][] (Value): {@link
-     * WebhookSnapshotOrderDiscountPreviousAttributes}. previous_attributes.discounts.anyOf[2]
+     * previous_attributes.discounts (Optional): Array of {@link OrderDiscountPreviousAttributes}
+     * or null. Discounts applied to the order, each with its amount, status, and the line items
+     * and charges it covers. previous_attributes.discounts.anyOf[1] (Value): Array of {@link
+     * OrderDiscountPreviousAttributes}. Discounts applied to the order, each with its amount,
+     * status, and the line items and charges it covers. previous_attributes.discounts.anyOf[1][]
+     * (Value): {@link OrderDiscountPreviousAttributes}. previous_attributes.discounts.anyOf[2]
      * (Value): null. previous_attributes.dispute_status (Optional): string or null. Aggregate
      * dispute state across the order's counted payment intents, excluding payment_returned. Always
      * returned to merchant credentials and omitted from buyer reads. Open states take precedence
@@ -6233,16 +6577,15 @@ export type OrderPartiallyPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope &
      * invoice, so it changes without advancing the order's `version`. `false` for an order with no
      * invoice, a draft or voided invoice, an invoice due on receipt, and an invoice that is paid,
      * credited or written off. previous_attributes.is_on_payment_terms.anyOf[2] (Value): null.
-     * previous_attributes.line_items (Optional): Array of {@link
-     * WebhookSnapshotOrderLineItemPreviousAttributes} or null. Items the order sells, each with
-     * its pricing, tax, and fulfillment quantities. previous_attributes.line_items.anyOf[1]
-     * (Value): Array of {@link WebhookSnapshotOrderLineItemPreviousAttributes}. Items the order
-     * sells, each with its pricing, tax, and fulfillment quantities.
-     * previous_attributes.line_items.anyOf[1][] (Value): {@link
-     * WebhookSnapshotOrderLineItemPreviousAttributes}. previous_attributes.line_items.anyOf[2]
-     * (Value): null. previous_attributes.merchant_id (Optional): string or null. ID of the
-     * merchant this resource belongs to. previous_attributes.merchant_id.anyOf[1] (Value): string.
-     * ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.line_items (Optional): Array of {@link OrderLineItemPreviousAttributes}
+     * or null. Items the order sells, each with its pricing, tax, and fulfillment quantities.
+     * previous_attributes.line_items.anyOf[1] (Value): Array of {@link
+     * OrderLineItemPreviousAttributes}. Items the order sells, each with its pricing, tax, and
+     * fulfillment quantities. previous_attributes.line_items.anyOf[1][] (Value): {@link
+     * OrderLineItemPreviousAttributes}. previous_attributes.line_items.anyOf[2] (Value): null.
+     * previous_attributes.merchant_id (Optional): string or null. ID of the merchant this resource
+     * belongs to. previous_attributes.merchant_id.anyOf[1] (Value): string. ID of the merchant
+     * this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
      * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
      * (Optional): {@link MetadataMap} or null. Stored caller-owned key-value data. See
      * `MetadataInput` for key, value, and size rules. previous_attributes.metadata.anyOf[1]
@@ -6486,10 +6829,15 @@ export type OrderPartiallyPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope &
          * checkout email confirmation. Omitted when no credit is available.
          * available_store_credit.anyOf[1][] (Value): {@link
          * OrderGiftCardSelectionPreviousAttributes}. available_store_credit.anyOf[2] (Value):
-         * null. buyer_contact (Optional): {@link CheckoutBuyerContactPreviousAttributes} or null.
-         * Email and phone saved when payment started, from the pay request or checkout session.
-         * After payment, Flint can fill an empty phone field on the linked customer and can also
-         * fill an empty email field for checkout sessions. buyer_contact.anyOf[1] (Value): {@link
+         * null. billing_contact (Optional): {@link BillingContactPreviousAttributes} or null. Read
+         * the order after payment settles for billing details supplied by its Checkout or embedded
+         * payment credential. Omitted for buyer credentials and when no billing details were
+         * recorded. billing_contact.anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
+         * billing_contact.anyOf[2] (Value): null. buyer_contact (Optional): {@link
+         * CheckoutBuyerContactPreviousAttributes} or null. Email and phone saved when payment
+         * started, from the pay request or checkout session. After payment, Flint can fill an
+         * empty phone field on the linked customer and can also fill an empty email field for
+         * checkout sessions. buyer_contact.anyOf[1] (Value): {@link
          * CheckoutBuyerContactPreviousAttributes}. buyer_contact.anyOf[2] (Value): null.
          * buyer_note (Optional): string or null. A note to the buyer. buyer_note.anyOf[1] (Value):
          * string. A note to the buyer. buyer_note.anyOf[2] (Value): null. charges (Optional):
@@ -6499,36 +6847,36 @@ export type OrderPartiallyPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope &
          * to the order, such as delivery or service fees, each with its applied amount, tax, and
          * refunded amount. charges.anyOf[1][] (Value): {@link OrderChargePreviousAttributes}.
          * charges.anyOf[2] (Value): null. checkout_billing_contact (Optional): {@link
-         * CheckoutBillingContactPreviousAttributes} or null. Read the order after payment settles
-         * for billing details supplied by its Checkout or embedded payment credential. Omitted for
+         * BillingContactPreviousAttributes} or null. Read the order after payment settles for
+         * billing details supplied by its Checkout or embedded payment credential. Omitted for
          * buyer credentials and when no billing details were recorded.
-         * checkout_billing_contact.anyOf[1] (Value): {@link
-         * CheckoutBillingContactPreviousAttributes}. checkout_billing_contact.anyOf[2] (Value):
-         * null. checkout_session_ids (Optional): Array of string or null. IDs of the checkout
-         * sessions opened for this order. checkout_session_ids.anyOf[1] (Value): Array of string.
-         * IDs of the checkout sessions opened for this order. checkout_session_ids.anyOf[1][]
-         * (Value): string. Example: "cs_01KEZF7C004JRWFW43H037MQRN". checkout_session_ids.anyOf[2]
-         * (Value): null. client_reference (Optional): string or null. Your server sets this
-         * reference when it creates the checkout session or order. For checkout started from a
-         * payment link or shop, the buyer's browser sets it. Treat a browser-supplied reference as
-         * a claim and verify it before using it to identify the buyer. `null` when no reference
-         * was set. Available only to merchant credentials and in webhooks. Always present with
-         * merchant credentials. client_reference.anyOf[1] (Value): string. Your server sets this
-         * reference when it creates the checkout session or order. For checkout started from a
-         * payment link or shop, the buyer's browser sets it. Treat a browser-supplied reference as
-         * a claim and verify it before using it to identify the buyer. `null` when no reference
-         * was set. Available only to merchant credentials and in webhooks. Always present with
-         * merchant credentials. minLength: 1. maxLength: 255. client_reference.anyOf[2] (Value):
-         * null. closed_at (Optional): string or null. When the order last closed. Present exactly
-         * when status is closed. closed_at.anyOf[1] (Value): string. When the order last closed.
-         * Present exactly when status is closed. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". closed_at.anyOf[2] (Value): null. closed_reason (Optional):
-         * string or null. Why the order closed. Present exactly when status is closed. Flint
-         * returns other for an unrecognized reason and may add new values. Value enum:
-         * "invoice_voided", "paid", "closed_by_merchant", "checkout_expired", "written_off",
-         * "superseded", "return_resolution_canceled", "other". closed_reason.anyOf[1] (Value):
-         * string. Why the order closed. Present exactly when status is closed. Flint returns other
-         * for an unrecognized reason and may add new values. Value enum: "invoice_voided", "paid",
+         * checkout_billing_contact.anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
+         * checkout_billing_contact.anyOf[2] (Value): null. checkout_session_ids (Optional): Array
+         * of string or null. IDs of the checkout sessions opened for this order.
+         * checkout_session_ids.anyOf[1] (Value): Array of string. IDs of the checkout sessions
+         * opened for this order. checkout_session_ids.anyOf[1][] (Value): string. Example:
+         * "cs_01KEZF7C004JRWFW43H037MQRN". checkout_session_ids.anyOf[2] (Value): null.
+         * client_reference (Optional): string or null. Your server sets this reference when it
+         * creates the checkout session or order. For checkout started from a payment link or shop,
+         * the buyer's browser sets it. Treat a browser-supplied reference as a claim and verify it
+         * before using it to identify the buyer. `null` when no reference was set. Available only
+         * to merchant credentials and in webhooks. Always present with merchant credentials.
+         * client_reference.anyOf[1] (Value): string. Your server sets this reference when it
+         * creates the checkout session or order. For checkout started from a payment link or shop,
+         * the buyer's browser sets it. Treat a browser-supplied reference as a claim and verify it
+         * before using it to identify the buyer. `null` when no reference was set. Available only
+         * to merchant credentials and in webhooks. Always present with merchant credentials.
+         * minLength: 1. maxLength: 255. client_reference.anyOf[2] (Value): null. closed_at
+         * (Optional): string or null. When the order last closed. Present exactly when status is
+         * closed. closed_at.anyOf[1] (Value): string. When the order last closed. Present exactly
+         * when status is closed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * closed_at.anyOf[2] (Value): null. closed_reason (Optional): string or null. Why the
+         * order closed. Present exactly when status is closed. Flint returns other for an
+         * unrecognized reason and may add new values. Value enum: "invoice_voided", "paid",
+         * "closed_by_merchant", "checkout_expired", "written_off", "superseded",
+         * "return_resolution_canceled", "other". closed_reason.anyOf[1] (Value): string. Why the
+         * order closed. Present exactly when status is closed. Flint returns other for an
+         * unrecognized reason and may add new values. Value enum: "invoice_voided", "paid",
          * "closed_by_merchant", "checkout_expired", "written_off", "superseded",
          * "return_resolution_canceled", "other". closed_reason.anyOf[2] (Value): null.
          * closed_reason_message (Optional): string or null. The caller note supplied when closing
@@ -6582,46 +6930,45 @@ export type OrderPartiallyPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope &
          * changes do not replace it. Omitted for a checkout session credential that doesn't act
          * for the customer the buyer verified. delivery_destination.anyOf[1] (Value): {@link
          * OrderDeliveryDestinationPreviousAttributes}. delivery_destination.anyOf[2] (Value):
-         * null. discounts (Optional): Array of {@link
-         * WebhookSnapshotOrderDiscountPreviousAttributes} or null. Discounts applied to the order,
-         * each with its amount, status, and the line items and charges it covers.
-         * discounts.anyOf[1] (Value): Array of {@link
-         * WebhookSnapshotOrderDiscountPreviousAttributes}. Discounts applied to the order, each
-         * with its amount, status, and the line items and charges it covers. discounts.anyOf[1][]
-         * (Value): {@link WebhookSnapshotOrderDiscountPreviousAttributes}. discounts.anyOf[2]
-         * (Value): null. dispute_status (Optional): string or null. Aggregate dispute state across
-         * the order's counted payment intents, excluding payment_returned. Always returned to
-         * merchant credentials and omitted from buyer reads. Open states take precedence in this
-         * order: needs_response, under_review, inquiry_needs_response, inquiry_under_review,
-         * other. Otherwise the most severe closed state wins: lost, won, prevented,
-         * inquiry_closed; none when no disputes count. List individual cases with GET
+         * null. discounts (Optional): Array of {@link OrderDiscountPreviousAttributes} or null.
+         * Discounts applied to the order, each with its amount, status, and the line items and
+         * charges it covers. discounts.anyOf[1] (Value): Array of {@link
+         * OrderDiscountPreviousAttributes}. Discounts applied to the order, each with its amount,
+         * status, and the line items and charges it covers. discounts.anyOf[1][] (Value): {@link
+         * OrderDiscountPreviousAttributes}. discounts.anyOf[2] (Value): null. dispute_status
+         * (Optional): string or null. Aggregate dispute state across the order's counted payment
+         * intents, excluding payment_returned. Always returned to merchant credentials and omitted
+         * from buyer reads. Open states take precedence in this order: needs_response,
+         * under_review, inquiry_needs_response, inquiry_under_review, other. Otherwise the most
+         * severe closed state wins: lost, won, prevented, inquiry_closed; none when no disputes
+         * count. List individual cases with GET /v1/disputes?order_id={order_id}. Always present
+         * with merchant credentials. Value enum: "none", "inquiry_needs_response",
+         * "inquiry_under_review", "inquiry_closed", "needs_response", "under_review", "won",
+         * "lost", "prevented", "other". dispute_status.anyOf[1] (Value): string. Aggregate dispute
+         * state across the order's counted payment intents, excluding payment_returned. Always
+         * returned to merchant credentials and omitted from buyer reads. Open states take
+         * precedence in this order: needs_response, under_review, inquiry_needs_response,
+         * inquiry_under_review, other. Otherwise the most severe closed state wins: lost, won,
+         * prevented, inquiry_closed; none when no disputes count. List individual cases with GET
          * /v1/disputes?order_id={order_id}. Always present with merchant credentials. Value enum:
          * "none", "inquiry_needs_response", "inquiry_under_review", "inquiry_closed",
          * "needs_response", "under_review", "won", "lost", "prevented", "other".
-         * dispute_status.anyOf[1] (Value): string. Aggregate dispute state across the order's
-         * counted payment intents, excluding payment_returned. Always returned to merchant
-         * credentials and omitted from buyer reads. Open states take precedence in this order:
-         * needs_response, under_review, inquiry_needs_response, inquiry_under_review, other.
-         * Otherwise the most severe closed state wins: lost, won, prevented, inquiry_closed; none
-         * when no disputes count. List individual cases with GET /v1/disputes?order_id={order_id}.
-         * Always present with merchant credentials. Value enum: "none", "inquiry_needs_response",
-         * "inquiry_under_review", "inquiry_closed", "needs_response", "under_review", "won",
-         * "lost", "prevented", "other". dispute_status.anyOf[2] (Value): null.
-         * external_reference_id (Optional): string or null. Caller-owned identifier for this
-         * resource in an external system. external_reference_id.anyOf[1] (Value): string.
-         * Caller-owned identifier for this resource in an external system. maxLength: 255.
-         * Example: "warehouse-1842". external_reference_id.anyOf[2] (Value): null.
-         * fulfillment_status (Optional): string or null. Aggregate progress across the order's
+         * dispute_status.anyOf[2] (Value): null. external_reference_id (Optional): string or null.
+         * Caller-owned identifier for this resource in an external system.
+         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
+         * resource in an external system. maxLength: 255. Example: "warehouse-1842".
+         * external_reference_id.anyOf[2] (Value): null. fulfillment_status (Optional): string or
+         * null. Aggregate progress across the order's fulfillment quantities. Units refunded
+         * before handoff are no longer required. Value enum: "not_fulfilled",
+         * "partially_fulfilled", "fulfilled", "canceled", "not_applicable", "closed".
+         * fulfillment_status.anyOf[1] (Value): string. Aggregate progress across the order's
          * fulfillment quantities. Units refunded before handoff are no longer required. Value
          * enum: "not_fulfilled", "partially_fulfilled", "fulfilled", "canceled", "not_applicable",
-         * "closed". fulfillment_status.anyOf[1] (Value): string. Aggregate progress across the
-         * order's fulfillment quantities. Units refunded before handoff are no longer required.
-         * Value enum: "not_fulfilled", "partially_fulfilled", "fulfilled", "canceled",
-         * "not_applicable", "closed". fulfillment_status.anyOf[2] (Value): null. fulfillments
-         * (Optional): Array of {@link FulfillmentPreviousAttributes} or null. Fulfillments created
-         * for the order, each covering a set of its line items. fulfillments.anyOf[1] (Value):
-         * Array of {@link FulfillmentPreviousAttributes}. Fulfillments created for the order, each
-         * covering a set of its line items. fulfillments.anyOf[1][] (Value): {@link
+         * "closed". fulfillment_status.anyOf[2] (Value): null. fulfillments (Optional): Array of
+         * {@link FulfillmentPreviousAttributes} or null. Fulfillments created for the order, each
+         * covering a set of its line items. fulfillments.anyOf[1] (Value): Array of {@link
+         * FulfillmentPreviousAttributes}. Fulfillments created for the order, each covering a set
+         * of its line items. fulfillments.anyOf[1][] (Value): {@link
          * FulfillmentPreviousAttributes}. fulfillments.anyOf[2] (Value): null. gift_card_estimate
          * (Optional): {@link OrderGiftCardEstimatePreviousAttributes} or null. An estimate of how
          * the order balance splits between gift cards and the payment processor.
@@ -6741,21 +7088,20 @@ export type OrderPartiallyPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope &
          * the invoice, so it changes without advancing the order's `version`. `false` for an order
          * with no invoice, a draft or voided invoice, an invoice due on receipt, and an invoice
          * that is paid, credited or written off. is_on_payment_terms.anyOf[2] (Value): null.
-         * line_items (Optional): Array of {@link WebhookSnapshotOrderLineItemPreviousAttributes}
-         * or null. Items the order sells, each with its pricing, tax, and fulfillment quantities.
-         * line_items.anyOf[1] (Value): Array of {@link
-         * WebhookSnapshotOrderLineItemPreviousAttributes}. Items the order sells, each with its
-         * pricing, tax, and fulfillment quantities. line_items.anyOf[1][] (Value): {@link
-         * WebhookSnapshotOrderLineItemPreviousAttributes}. line_items.anyOf[2] (Value): null.
-         * merchant_id (Optional): string or null. ID of the merchant this resource belongs to.
-         * merchant_id.anyOf[1] (Value): string. ID of the merchant this resource belongs to.
-         * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. metadata
-         * (Optional): {@link MetadataMap} or null. Stored caller-owned key-value data. See
-         * `MetadataInput` for key, value, and size rules. metadata.anyOf[1] (Value): {@link
-         * MetadataMap}. metadata.anyOf[2] (Value): null. order_id (Optional): string or null.
-         * Unique identifier for this order, prefixed `ord_`. order_id.anyOf[1] (Value): string.
-         * Unique identifier for this order, prefixed `ord_`. Example:
-         * "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null. order_number
+         * line_items (Optional): Array of {@link OrderLineItemPreviousAttributes} or null. Items
+         * the order sells, each with its pricing, tax, and fulfillment quantities.
+         * line_items.anyOf[1] (Value): Array of {@link OrderLineItemPreviousAttributes}. Items the
+         * order sells, each with its pricing, tax, and fulfillment quantities.
+         * line_items.anyOf[1][] (Value): {@link OrderLineItemPreviousAttributes}.
+         * line_items.anyOf[2] (Value): null. merchant_id (Optional): string or null. ID of the
+         * merchant this resource belongs to. merchant_id.anyOf[1] (Value): string. ID of the
+         * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+         * merchant_id.anyOf[2] (Value): null. metadata (Optional): {@link MetadataMap} or null.
+         * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
+         * metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null.
+         * order_id (Optional): string or null. Unique identifier for this order, prefixed `ord_`.
+         * order_id.anyOf[1] (Value): string. Unique identifier for this order, prefixed `ord_`.
+         * Example: "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null. order_number
          * (Optional): string or null. Human-readable order number for receipts and merchant
          * reference. order_number.anyOf[1] (Value): string. Human-readable order number for
          * receipts and merchant reference. order_number.anyOf[2] (Value): null. origin (Optional):
@@ -6964,6 +7310,13 @@ export type OrderPartiallyPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope &
              */
             "available_store_credit"?: ((Array<OrderGiftCardSelectionPreviousAttributes>) | (null));
             /**
+             * Read the order after payment settles for billing details supplied by its Checkout or
+             * embedded payment credential. Omitted for buyer credentials and when no billing
+             * details were recorded. anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
+             * anyOf[2] (Value): null.
+             */
+            "billing_contact"?: ((BillingContactPreviousAttributes) | (null));
+            /**
              * Email and phone saved when payment started, from the pay request or checkout
              * session. After payment, Flint can fill an empty phone field on the linked customer
              * and can also fill an empty email field for checkout sessions. anyOf[1] (Value):
@@ -6986,10 +7339,10 @@ export type OrderPartiallyPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope &
             /**
              * Read the order after payment settles for billing details supplied by its Checkout or
              * embedded payment credential. Omitted for buyer credentials and when no billing
-             * details were recorded. anyOf[1] (Value): {@link
-             * CheckoutBillingContactPreviousAttributes}. anyOf[2] (Value): null.
+             * details were recorded. anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
+             * anyOf[2] (Value): null.
              */
-            "checkout_billing_contact"?: ((CheckoutBillingContactPreviousAttributes) | (null));
+            "checkout_billing_contact"?: ((BillingContactPreviousAttributes) | (null));
             /**
              * IDs of the checkout sessions opened for this order. anyOf[1] (Value): Array of
              * string. IDs of the checkout sessions opened for this order. anyOf[1][] (Value):
@@ -7108,12 +7461,11 @@ export type OrderPartiallyPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope &
             /**
              * Discounts applied to the order, each with its amount, status, and the line items and
              * charges it covers. anyOf[1] (Value): Array of {@link
-             * WebhookSnapshotOrderDiscountPreviousAttributes}. Discounts applied to the order,
-             * each with its amount, status, and the line items and charges it covers. anyOf[1][]
-             * (Value): {@link WebhookSnapshotOrderDiscountPreviousAttributes}. anyOf[2] (Value):
-             * null.
+             * OrderDiscountPreviousAttributes}. Discounts applied to the order, each with its
+             * amount, status, and the line items and charges it covers. anyOf[1][] (Value): {@link
+             * OrderDiscountPreviousAttributes}. anyOf[2] (Value): null.
              */
-            "discounts"?: ((Array<WebhookSnapshotOrderDiscountPreviousAttributes>) | (null));
+            "discounts"?: ((Array<OrderDiscountPreviousAttributes>) | (null));
             /**
              * Aggregate dispute state across the order's counted payment intents, excluding
              * payment_returned. Always returned to merchant credentials and omitted from buyer
@@ -7346,12 +7698,11 @@ export type OrderPartiallyPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope &
             "is_on_payment_terms"?: ((boolean) | (null));
             /**
              * Items the order sells, each with its pricing, tax, and fulfillment quantities.
-             * anyOf[1] (Value): Array of {@link WebhookSnapshotOrderLineItemPreviousAttributes}.
-             * Items the order sells, each with its pricing, tax, and fulfillment quantities.
-             * anyOf[1][] (Value): {@link WebhookSnapshotOrderLineItemPreviousAttributes}. anyOf[2]
-             * (Value): null.
+             * anyOf[1] (Value): Array of {@link OrderLineItemPreviousAttributes}. Items the order
+             * sells, each with its pricing, tax, and fulfillment quantities. anyOf[1][] (Value):
+             * {@link OrderLineItemPreviousAttributes}. anyOf[2] (Value): null.
              */
-            "line_items"?: ((Array<WebhookSnapshotOrderLineItemPreviousAttributes>) | (null));
+            "line_items"?: ((Array<OrderLineItemPreviousAttributes>) | (null));
             /**
              * ID of the merchant this resource belongs to. anyOf[1] (Value): string. ID of the
              * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
@@ -7646,10 +7997,11 @@ export type OrderPartiallyRefundedEvent = ((((Exclude<MerchantWebhookEnvelope & 
             "active_payment_review_id"?: ((string) | (null));
             "authorization_amounts"?: ((OrderAuthorizationAmountsPreviousAttributes) | (null));
             "available_store_credit"?: ((Array<OrderGiftCardSelectionPreviousAttributes>) | (null));
+            "billing_contact"?: ((BillingContactPreviousAttributes) | (null));
             "buyer_contact"?: ((CheckoutBuyerContactPreviousAttributes) | (null));
             "buyer_note"?: ((string) | (null));
             "charges"?: ((Array<OrderChargePreviousAttributes>) | (null));
-            "checkout_billing_contact"?: ((CheckoutBillingContactPreviousAttributes) | (null));
+            "checkout_billing_contact"?: ((BillingContactPreviousAttributes) | (null));
             "checkout_session_ids"?: ((Array<string>) | (null));
             "client_reference"?: ((string) | (null));
             "closed_at"?: ((string) | (null));
@@ -7671,7 +8023,7 @@ export type OrderPartiallyRefundedEvent = ((((Exclude<MerchantWebhookEnvelope & 
             "deferred_promotions"?: ((Array<DeferredPromotionPreviousAttributes>) | (null));
             "delivery"?: ((OrderDeliverySummaryPreviousAttributes) | (null));
             "delivery_destination"?: ((OrderDeliveryDestinationPreviousAttributes) | (null));
-            "discounts"?: ((Array<WebhookSnapshotOrderDiscountPreviousAttributes>) | (null));
+            "discounts"?: ((Array<OrderDiscountPreviousAttributes>) | (null));
             "dispute_status"?: (("none"
                 | "inquiry_needs_response"
                 | "inquiry_under_review"
@@ -7722,7 +8074,7 @@ export type OrderPartiallyRefundedEvent = ((((Exclude<MerchantWebhookEnvelope & 
             "inventory_routing_source"?: ((InventoryRoutingSourcePreviousAttributes) | (null));
             "invoice_id"?: ((string) | (null));
             "is_on_payment_terms"?: ((boolean) | (null));
-            "line_items"?: ((Array<WebhookSnapshotOrderLineItemPreviousAttributes>) | (null));
+            "line_items"?: ((Array<OrderLineItemPreviousAttributes>) | (null));
             "merchant_id"?: ((string) | (null));
             "metadata"?: ((MetadataMap) | (null));
             "order_id"?: ((string) | (null));
@@ -7781,10 +8133,11 @@ export type OrderPartiallyRefundedEvent = ((((Exclude<MerchantWebhookEnvelope & 
             "active_payment_review_id"?: ((string) | (null));
             "authorization_amounts"?: ((OrderAuthorizationAmountsPreviousAttributes) | (null));
             "available_store_credit"?: ((Array<OrderGiftCardSelectionPreviousAttributes>) | (null));
+            "billing_contact"?: ((BillingContactPreviousAttributes) | (null));
             "buyer_contact"?: ((CheckoutBuyerContactPreviousAttributes) | (null));
             "buyer_note"?: ((string) | (null));
             "charges"?: ((Array<OrderChargePreviousAttributes>) | (null));
-            "checkout_billing_contact"?: ((CheckoutBillingContactPreviousAttributes) | (null));
+            "checkout_billing_contact"?: ((BillingContactPreviousAttributes) | (null));
             "checkout_session_ids"?: ((Array<string>) | (null));
             "client_reference"?: ((string) | (null));
             "closed_at"?: ((string) | (null));
@@ -7806,7 +8159,7 @@ export type OrderPartiallyRefundedEvent = ((((Exclude<MerchantWebhookEnvelope & 
             "deferred_promotions"?: ((Array<DeferredPromotionPreviousAttributes>) | (null));
             "delivery"?: ((OrderDeliverySummaryPreviousAttributes) | (null));
             "delivery_destination"?: ((OrderDeliveryDestinationPreviousAttributes) | (null));
-            "discounts"?: ((Array<WebhookSnapshotOrderDiscountPreviousAttributes>) | (null));
+            "discounts"?: ((Array<OrderDiscountPreviousAttributes>) | (null));
             "dispute_status"?: (("none"
                 | "inquiry_needs_response"
                 | "inquiry_under_review"
@@ -7857,7 +8210,7 @@ export type OrderPartiallyRefundedEvent = ((((Exclude<MerchantWebhookEnvelope & 
             "inventory_routing_source"?: ((InventoryRoutingSourcePreviousAttributes) | (null));
             "invoice_id"?: ((string) | (null));
             "is_on_payment_terms"?: ((boolean) | (null));
-            "line_items"?: ((Array<WebhookSnapshotOrderLineItemPreviousAttributes>) | (null));
+            "line_items"?: ((Array<OrderLineItemPreviousAttributes>) | (null));
             "merchant_id"?: ((string) | (null));
             "metadata"?: ((MetadataMap) | (null));
             "order_id"?: ((string) | (null));
@@ -7955,10 +8308,15 @@ export type OrderPartiallyRefundedInstalledMerchantsEvent = (Exclude<PartnerWebh
      * previous_attributes.available_store_credit.anyOf[1][] (Value): {@link
      * OrderGiftCardSelectionPreviousAttributes}.
      * previous_attributes.available_store_credit.anyOf[2] (Value): null.
-     * previous_attributes.buyer_contact (Optional): {@link CheckoutBuyerContactPreviousAttributes}
-     * or null. Email and phone saved when payment started, from the pay request or checkout
-     * session. After payment, Flint can fill an empty phone field on the linked customer and can
-     * also fill an empty email field for checkout sessions.
+     * previous_attributes.billing_contact (Optional): {@link BillingContactPreviousAttributes} or
+     * null. Read the order after payment settles for billing details supplied by its Checkout or
+     * embedded payment credential. Omitted for buyer credentials and when no billing details were
+     * recorded. previous_attributes.billing_contact.anyOf[1] (Value): {@link
+     * BillingContactPreviousAttributes}. previous_attributes.billing_contact.anyOf[2] (Value):
+     * null. previous_attributes.buyer_contact (Optional): {@link
+     * CheckoutBuyerContactPreviousAttributes} or null. Email and phone saved when payment started,
+     * from the pay request or checkout session. After payment, Flint can fill an empty phone field
+     * on the linked customer and can also fill an empty email field for checkout sessions.
      * previous_attributes.buyer_contact.anyOf[1] (Value): {@link
      * CheckoutBuyerContactPreviousAttributes}. previous_attributes.buyer_contact.anyOf[2] (Value):
      * null. previous_attributes.buyer_note (Optional): string or null. A note to the buyer.
@@ -7972,18 +8330,18 @@ export type OrderPartiallyRefundedInstalledMerchantsEvent = (Exclude<PartnerWebh
      * previous_attributes.charges.anyOf[1][] (Value): {@link OrderChargePreviousAttributes}.
      * previous_attributes.charges.anyOf[2] (Value): null.
      * previous_attributes.checkout_billing_contact (Optional): {@link
-     * CheckoutBillingContactPreviousAttributes} or null. Read the order after payment settles for
-     * billing details supplied by its Checkout or embedded payment credential. Omitted for buyer
+     * BillingContactPreviousAttributes} or null. Read the order after payment settles for billing
+     * details supplied by its Checkout or embedded payment credential. Omitted for buyer
      * credentials and when no billing details were recorded.
      * previous_attributes.checkout_billing_contact.anyOf[1] (Value): {@link
-     * CheckoutBillingContactPreviousAttributes}.
-     * previous_attributes.checkout_billing_contact.anyOf[2] (Value): null.
-     * previous_attributes.checkout_session_ids (Optional): Array of string or null. IDs of the
-     * checkout sessions opened for this order. previous_attributes.checkout_session_ids.anyOf[1]
-     * (Value): Array of string. IDs of the checkout sessions opened for this order.
-     * previous_attributes.checkout_session_ids.anyOf[1][] (Value): string. Example:
-     * "cs_01KEZF7C004JRWFW43H037MQRN". previous_attributes.checkout_session_ids.anyOf[2] (Value):
-     * null. previous_attributes.client_reference (Optional): string or null. Your server sets this
+     * BillingContactPreviousAttributes}. previous_attributes.checkout_billing_contact.anyOf[2]
+     * (Value): null. previous_attributes.checkout_session_ids (Optional): Array of string or null.
+     * IDs of the checkout sessions opened for this order.
+     * previous_attributes.checkout_session_ids.anyOf[1] (Value): Array of string. IDs of the
+     * checkout sessions opened for this order. previous_attributes.checkout_session_ids.anyOf[1][]
+     * (Value): string. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
+     * previous_attributes.checkout_session_ids.anyOf[2] (Value): null.
+     * previous_attributes.client_reference (Optional): string or null. Your server sets this
      * reference when it creates the checkout session or order. For checkout started from a payment
      * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
      * verify it before using it to identify the buyer. `null` when no reference was set. Available
@@ -8065,14 +8423,12 @@ export type OrderPartiallyRefundedInstalledMerchantsEvent = (Exclude<PartnerWebh
      * the customer the buyer verified. previous_attributes.delivery_destination.anyOf[1] (Value):
      * {@link OrderDeliveryDestinationPreviousAttributes}.
      * previous_attributes.delivery_destination.anyOf[2] (Value): null.
-     * previous_attributes.discounts (Optional): Array of {@link
-     * WebhookSnapshotOrderDiscountPreviousAttributes} or null. Discounts applied to the order,
-     * each with its amount, status, and the line items and charges it covers.
-     * previous_attributes.discounts.anyOf[1] (Value): Array of {@link
-     * WebhookSnapshotOrderDiscountPreviousAttributes}. Discounts applied to the order, each with
-     * its amount, status, and the line items and charges it covers.
-     * previous_attributes.discounts.anyOf[1][] (Value): {@link
-     * WebhookSnapshotOrderDiscountPreviousAttributes}. previous_attributes.discounts.anyOf[2]
+     * previous_attributes.discounts (Optional): Array of {@link OrderDiscountPreviousAttributes}
+     * or null. Discounts applied to the order, each with its amount, status, and the line items
+     * and charges it covers. previous_attributes.discounts.anyOf[1] (Value): Array of {@link
+     * OrderDiscountPreviousAttributes}. Discounts applied to the order, each with its amount,
+     * status, and the line items and charges it covers. previous_attributes.discounts.anyOf[1][]
+     * (Value): {@link OrderDiscountPreviousAttributes}. previous_attributes.discounts.anyOf[2]
      * (Value): null. previous_attributes.dispute_status (Optional): string or null. Aggregate
      * dispute state across the order's counted payment intents, excluding payment_returned. Always
      * returned to merchant credentials and omitted from buyer reads. Open states take precedence
@@ -8238,16 +8594,15 @@ export type OrderPartiallyRefundedInstalledMerchantsEvent = (Exclude<PartnerWebh
      * invoice, so it changes without advancing the order's `version`. `false` for an order with no
      * invoice, a draft or voided invoice, an invoice due on receipt, and an invoice that is paid,
      * credited or written off. previous_attributes.is_on_payment_terms.anyOf[2] (Value): null.
-     * previous_attributes.line_items (Optional): Array of {@link
-     * WebhookSnapshotOrderLineItemPreviousAttributes} or null. Items the order sells, each with
-     * its pricing, tax, and fulfillment quantities. previous_attributes.line_items.anyOf[1]
-     * (Value): Array of {@link WebhookSnapshotOrderLineItemPreviousAttributes}. Items the order
-     * sells, each with its pricing, tax, and fulfillment quantities.
-     * previous_attributes.line_items.anyOf[1][] (Value): {@link
-     * WebhookSnapshotOrderLineItemPreviousAttributes}. previous_attributes.line_items.anyOf[2]
-     * (Value): null. previous_attributes.merchant_id (Optional): string or null. ID of the
-     * merchant this resource belongs to. previous_attributes.merchant_id.anyOf[1] (Value): string.
-     * ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.line_items (Optional): Array of {@link OrderLineItemPreviousAttributes}
+     * or null. Items the order sells, each with its pricing, tax, and fulfillment quantities.
+     * previous_attributes.line_items.anyOf[1] (Value): Array of {@link
+     * OrderLineItemPreviousAttributes}. Items the order sells, each with its pricing, tax, and
+     * fulfillment quantities. previous_attributes.line_items.anyOf[1][] (Value): {@link
+     * OrderLineItemPreviousAttributes}. previous_attributes.line_items.anyOf[2] (Value): null.
+     * previous_attributes.merchant_id (Optional): string or null. ID of the merchant this resource
+     * belongs to. previous_attributes.merchant_id.anyOf[1] (Value): string. ID of the merchant
+     * this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
      * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
      * (Optional): {@link MetadataMap} or null. Stored caller-owned key-value data. See
      * `MetadataInput` for key, value, and size rules. previous_attributes.metadata.anyOf[1]
@@ -8491,10 +8846,15 @@ export type OrderPartiallyRefundedInstalledMerchantsEvent = (Exclude<PartnerWebh
          * checkout email confirmation. Omitted when no credit is available.
          * available_store_credit.anyOf[1][] (Value): {@link
          * OrderGiftCardSelectionPreviousAttributes}. available_store_credit.anyOf[2] (Value):
-         * null. buyer_contact (Optional): {@link CheckoutBuyerContactPreviousAttributes} or null.
-         * Email and phone saved when payment started, from the pay request or checkout session.
-         * After payment, Flint can fill an empty phone field on the linked customer and can also
-         * fill an empty email field for checkout sessions. buyer_contact.anyOf[1] (Value): {@link
+         * null. billing_contact (Optional): {@link BillingContactPreviousAttributes} or null. Read
+         * the order after payment settles for billing details supplied by its Checkout or embedded
+         * payment credential. Omitted for buyer credentials and when no billing details were
+         * recorded. billing_contact.anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
+         * billing_contact.anyOf[2] (Value): null. buyer_contact (Optional): {@link
+         * CheckoutBuyerContactPreviousAttributes} or null. Email and phone saved when payment
+         * started, from the pay request or checkout session. After payment, Flint can fill an
+         * empty phone field on the linked customer and can also fill an empty email field for
+         * checkout sessions. buyer_contact.anyOf[1] (Value): {@link
          * CheckoutBuyerContactPreviousAttributes}. buyer_contact.anyOf[2] (Value): null.
          * buyer_note (Optional): string or null. A note to the buyer. buyer_note.anyOf[1] (Value):
          * string. A note to the buyer. buyer_note.anyOf[2] (Value): null. charges (Optional):
@@ -8504,36 +8864,36 @@ export type OrderPartiallyRefundedInstalledMerchantsEvent = (Exclude<PartnerWebh
          * to the order, such as delivery or service fees, each with its applied amount, tax, and
          * refunded amount. charges.anyOf[1][] (Value): {@link OrderChargePreviousAttributes}.
          * charges.anyOf[2] (Value): null. checkout_billing_contact (Optional): {@link
-         * CheckoutBillingContactPreviousAttributes} or null. Read the order after payment settles
-         * for billing details supplied by its Checkout or embedded payment credential. Omitted for
+         * BillingContactPreviousAttributes} or null. Read the order after payment settles for
+         * billing details supplied by its Checkout or embedded payment credential. Omitted for
          * buyer credentials and when no billing details were recorded.
-         * checkout_billing_contact.anyOf[1] (Value): {@link
-         * CheckoutBillingContactPreviousAttributes}. checkout_billing_contact.anyOf[2] (Value):
-         * null. checkout_session_ids (Optional): Array of string or null. IDs of the checkout
-         * sessions opened for this order. checkout_session_ids.anyOf[1] (Value): Array of string.
-         * IDs of the checkout sessions opened for this order. checkout_session_ids.anyOf[1][]
-         * (Value): string. Example: "cs_01KEZF7C004JRWFW43H037MQRN". checkout_session_ids.anyOf[2]
-         * (Value): null. client_reference (Optional): string or null. Your server sets this
-         * reference when it creates the checkout session or order. For checkout started from a
-         * payment link or shop, the buyer's browser sets it. Treat a browser-supplied reference as
-         * a claim and verify it before using it to identify the buyer. `null` when no reference
-         * was set. Available only to merchant credentials and in webhooks. Always present with
-         * merchant credentials. client_reference.anyOf[1] (Value): string. Your server sets this
-         * reference when it creates the checkout session or order. For checkout started from a
-         * payment link or shop, the buyer's browser sets it. Treat a browser-supplied reference as
-         * a claim and verify it before using it to identify the buyer. `null` when no reference
-         * was set. Available only to merchant credentials and in webhooks. Always present with
-         * merchant credentials. minLength: 1. maxLength: 255. client_reference.anyOf[2] (Value):
-         * null. closed_at (Optional): string or null. When the order last closed. Present exactly
-         * when status is closed. closed_at.anyOf[1] (Value): string. When the order last closed.
-         * Present exactly when status is closed. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". closed_at.anyOf[2] (Value): null. closed_reason (Optional):
-         * string or null. Why the order closed. Present exactly when status is closed. Flint
-         * returns other for an unrecognized reason and may add new values. Value enum:
-         * "invoice_voided", "paid", "closed_by_merchant", "checkout_expired", "written_off",
-         * "superseded", "return_resolution_canceled", "other". closed_reason.anyOf[1] (Value):
-         * string. Why the order closed. Present exactly when status is closed. Flint returns other
-         * for an unrecognized reason and may add new values. Value enum: "invoice_voided", "paid",
+         * checkout_billing_contact.anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
+         * checkout_billing_contact.anyOf[2] (Value): null. checkout_session_ids (Optional): Array
+         * of string or null. IDs of the checkout sessions opened for this order.
+         * checkout_session_ids.anyOf[1] (Value): Array of string. IDs of the checkout sessions
+         * opened for this order. checkout_session_ids.anyOf[1][] (Value): string. Example:
+         * "cs_01KEZF7C004JRWFW43H037MQRN". checkout_session_ids.anyOf[2] (Value): null.
+         * client_reference (Optional): string or null. Your server sets this reference when it
+         * creates the checkout session or order. For checkout started from a payment link or shop,
+         * the buyer's browser sets it. Treat a browser-supplied reference as a claim and verify it
+         * before using it to identify the buyer. `null` when no reference was set. Available only
+         * to merchant credentials and in webhooks. Always present with merchant credentials.
+         * client_reference.anyOf[1] (Value): string. Your server sets this reference when it
+         * creates the checkout session or order. For checkout started from a payment link or shop,
+         * the buyer's browser sets it. Treat a browser-supplied reference as a claim and verify it
+         * before using it to identify the buyer. `null` when no reference was set. Available only
+         * to merchant credentials and in webhooks. Always present with merchant credentials.
+         * minLength: 1. maxLength: 255. client_reference.anyOf[2] (Value): null. closed_at
+         * (Optional): string or null. When the order last closed. Present exactly when status is
+         * closed. closed_at.anyOf[1] (Value): string. When the order last closed. Present exactly
+         * when status is closed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * closed_at.anyOf[2] (Value): null. closed_reason (Optional): string or null. Why the
+         * order closed. Present exactly when status is closed. Flint returns other for an
+         * unrecognized reason and may add new values. Value enum: "invoice_voided", "paid",
+         * "closed_by_merchant", "checkout_expired", "written_off", "superseded",
+         * "return_resolution_canceled", "other". closed_reason.anyOf[1] (Value): string. Why the
+         * order closed. Present exactly when status is closed. Flint returns other for an
+         * unrecognized reason and may add new values. Value enum: "invoice_voided", "paid",
          * "closed_by_merchant", "checkout_expired", "written_off", "superseded",
          * "return_resolution_canceled", "other". closed_reason.anyOf[2] (Value): null.
          * closed_reason_message (Optional): string or null. The caller note supplied when closing
@@ -8587,46 +8947,45 @@ export type OrderPartiallyRefundedInstalledMerchantsEvent = (Exclude<PartnerWebh
          * changes do not replace it. Omitted for a checkout session credential that doesn't act
          * for the customer the buyer verified. delivery_destination.anyOf[1] (Value): {@link
          * OrderDeliveryDestinationPreviousAttributes}. delivery_destination.anyOf[2] (Value):
-         * null. discounts (Optional): Array of {@link
-         * WebhookSnapshotOrderDiscountPreviousAttributes} or null. Discounts applied to the order,
-         * each with its amount, status, and the line items and charges it covers.
-         * discounts.anyOf[1] (Value): Array of {@link
-         * WebhookSnapshotOrderDiscountPreviousAttributes}. Discounts applied to the order, each
-         * with its amount, status, and the line items and charges it covers. discounts.anyOf[1][]
-         * (Value): {@link WebhookSnapshotOrderDiscountPreviousAttributes}. discounts.anyOf[2]
-         * (Value): null. dispute_status (Optional): string or null. Aggregate dispute state across
-         * the order's counted payment intents, excluding payment_returned. Always returned to
-         * merchant credentials and omitted from buyer reads. Open states take precedence in this
-         * order: needs_response, under_review, inquiry_needs_response, inquiry_under_review,
-         * other. Otherwise the most severe closed state wins: lost, won, prevented,
-         * inquiry_closed; none when no disputes count. List individual cases with GET
+         * null. discounts (Optional): Array of {@link OrderDiscountPreviousAttributes} or null.
+         * Discounts applied to the order, each with its amount, status, and the line items and
+         * charges it covers. discounts.anyOf[1] (Value): Array of {@link
+         * OrderDiscountPreviousAttributes}. Discounts applied to the order, each with its amount,
+         * status, and the line items and charges it covers. discounts.anyOf[1][] (Value): {@link
+         * OrderDiscountPreviousAttributes}. discounts.anyOf[2] (Value): null. dispute_status
+         * (Optional): string or null. Aggregate dispute state across the order's counted payment
+         * intents, excluding payment_returned. Always returned to merchant credentials and omitted
+         * from buyer reads. Open states take precedence in this order: needs_response,
+         * under_review, inquiry_needs_response, inquiry_under_review, other. Otherwise the most
+         * severe closed state wins: lost, won, prevented, inquiry_closed; none when no disputes
+         * count. List individual cases with GET /v1/disputes?order_id={order_id}. Always present
+         * with merchant credentials. Value enum: "none", "inquiry_needs_response",
+         * "inquiry_under_review", "inquiry_closed", "needs_response", "under_review", "won",
+         * "lost", "prevented", "other". dispute_status.anyOf[1] (Value): string. Aggregate dispute
+         * state across the order's counted payment intents, excluding payment_returned. Always
+         * returned to merchant credentials and omitted from buyer reads. Open states take
+         * precedence in this order: needs_response, under_review, inquiry_needs_response,
+         * inquiry_under_review, other. Otherwise the most severe closed state wins: lost, won,
+         * prevented, inquiry_closed; none when no disputes count. List individual cases with GET
          * /v1/disputes?order_id={order_id}. Always present with merchant credentials. Value enum:
          * "none", "inquiry_needs_response", "inquiry_under_review", "inquiry_closed",
          * "needs_response", "under_review", "won", "lost", "prevented", "other".
-         * dispute_status.anyOf[1] (Value): string. Aggregate dispute state across the order's
-         * counted payment intents, excluding payment_returned. Always returned to merchant
-         * credentials and omitted from buyer reads. Open states take precedence in this order:
-         * needs_response, under_review, inquiry_needs_response, inquiry_under_review, other.
-         * Otherwise the most severe closed state wins: lost, won, prevented, inquiry_closed; none
-         * when no disputes count. List individual cases with GET /v1/disputes?order_id={order_id}.
-         * Always present with merchant credentials. Value enum: "none", "inquiry_needs_response",
-         * "inquiry_under_review", "inquiry_closed", "needs_response", "under_review", "won",
-         * "lost", "prevented", "other". dispute_status.anyOf[2] (Value): null.
-         * external_reference_id (Optional): string or null. Caller-owned identifier for this
-         * resource in an external system. external_reference_id.anyOf[1] (Value): string.
-         * Caller-owned identifier for this resource in an external system. maxLength: 255.
-         * Example: "warehouse-1842". external_reference_id.anyOf[2] (Value): null.
-         * fulfillment_status (Optional): string or null. Aggregate progress across the order's
+         * dispute_status.anyOf[2] (Value): null. external_reference_id (Optional): string or null.
+         * Caller-owned identifier for this resource in an external system.
+         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
+         * resource in an external system. maxLength: 255. Example: "warehouse-1842".
+         * external_reference_id.anyOf[2] (Value): null. fulfillment_status (Optional): string or
+         * null. Aggregate progress across the order's fulfillment quantities. Units refunded
+         * before handoff are no longer required. Value enum: "not_fulfilled",
+         * "partially_fulfilled", "fulfilled", "canceled", "not_applicable", "closed".
+         * fulfillment_status.anyOf[1] (Value): string. Aggregate progress across the order's
          * fulfillment quantities. Units refunded before handoff are no longer required. Value
          * enum: "not_fulfilled", "partially_fulfilled", "fulfilled", "canceled", "not_applicable",
-         * "closed". fulfillment_status.anyOf[1] (Value): string. Aggregate progress across the
-         * order's fulfillment quantities. Units refunded before handoff are no longer required.
-         * Value enum: "not_fulfilled", "partially_fulfilled", "fulfilled", "canceled",
-         * "not_applicable", "closed". fulfillment_status.anyOf[2] (Value): null. fulfillments
-         * (Optional): Array of {@link FulfillmentPreviousAttributes} or null. Fulfillments created
-         * for the order, each covering a set of its line items. fulfillments.anyOf[1] (Value):
-         * Array of {@link FulfillmentPreviousAttributes}. Fulfillments created for the order, each
-         * covering a set of its line items. fulfillments.anyOf[1][] (Value): {@link
+         * "closed". fulfillment_status.anyOf[2] (Value): null. fulfillments (Optional): Array of
+         * {@link FulfillmentPreviousAttributes} or null. Fulfillments created for the order, each
+         * covering a set of its line items. fulfillments.anyOf[1] (Value): Array of {@link
+         * FulfillmentPreviousAttributes}. Fulfillments created for the order, each covering a set
+         * of its line items. fulfillments.anyOf[1][] (Value): {@link
          * FulfillmentPreviousAttributes}. fulfillments.anyOf[2] (Value): null. gift_card_estimate
          * (Optional): {@link OrderGiftCardEstimatePreviousAttributes} or null. An estimate of how
          * the order balance splits between gift cards and the payment processor.
@@ -8746,21 +9105,20 @@ export type OrderPartiallyRefundedInstalledMerchantsEvent = (Exclude<PartnerWebh
          * the invoice, so it changes without advancing the order's `version`. `false` for an order
          * with no invoice, a draft or voided invoice, an invoice due on receipt, and an invoice
          * that is paid, credited or written off. is_on_payment_terms.anyOf[2] (Value): null.
-         * line_items (Optional): Array of {@link WebhookSnapshotOrderLineItemPreviousAttributes}
-         * or null. Items the order sells, each with its pricing, tax, and fulfillment quantities.
-         * line_items.anyOf[1] (Value): Array of {@link
-         * WebhookSnapshotOrderLineItemPreviousAttributes}. Items the order sells, each with its
-         * pricing, tax, and fulfillment quantities. line_items.anyOf[1][] (Value): {@link
-         * WebhookSnapshotOrderLineItemPreviousAttributes}. line_items.anyOf[2] (Value): null.
-         * merchant_id (Optional): string or null. ID of the merchant this resource belongs to.
-         * merchant_id.anyOf[1] (Value): string. ID of the merchant this resource belongs to.
-         * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. metadata
-         * (Optional): {@link MetadataMap} or null. Stored caller-owned key-value data. See
-         * `MetadataInput` for key, value, and size rules. metadata.anyOf[1] (Value): {@link
-         * MetadataMap}. metadata.anyOf[2] (Value): null. order_id (Optional): string or null.
-         * Unique identifier for this order, prefixed `ord_`. order_id.anyOf[1] (Value): string.
-         * Unique identifier for this order, prefixed `ord_`. Example:
-         * "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null. order_number
+         * line_items (Optional): Array of {@link OrderLineItemPreviousAttributes} or null. Items
+         * the order sells, each with its pricing, tax, and fulfillment quantities.
+         * line_items.anyOf[1] (Value): Array of {@link OrderLineItemPreviousAttributes}. Items the
+         * order sells, each with its pricing, tax, and fulfillment quantities.
+         * line_items.anyOf[1][] (Value): {@link OrderLineItemPreviousAttributes}.
+         * line_items.anyOf[2] (Value): null. merchant_id (Optional): string or null. ID of the
+         * merchant this resource belongs to. merchant_id.anyOf[1] (Value): string. ID of the
+         * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+         * merchant_id.anyOf[2] (Value): null. metadata (Optional): {@link MetadataMap} or null.
+         * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
+         * metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null.
+         * order_id (Optional): string or null. Unique identifier for this order, prefixed `ord_`.
+         * order_id.anyOf[1] (Value): string. Unique identifier for this order, prefixed `ord_`.
+         * Example: "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null. order_number
          * (Optional): string or null. Human-readable order number for receipts and merchant
          * reference. order_number.anyOf[1] (Value): string. Human-readable order number for
          * receipts and merchant reference. order_number.anyOf[2] (Value): null. origin (Optional):
@@ -8969,6 +9327,13 @@ export type OrderPartiallyRefundedInstalledMerchantsEvent = (Exclude<PartnerWebh
              */
             "available_store_credit"?: ((Array<OrderGiftCardSelectionPreviousAttributes>) | (null));
             /**
+             * Read the order after payment settles for billing details supplied by its Checkout or
+             * embedded payment credential. Omitted for buyer credentials and when no billing
+             * details were recorded. anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
+             * anyOf[2] (Value): null.
+             */
+            "billing_contact"?: ((BillingContactPreviousAttributes) | (null));
+            /**
              * Email and phone saved when payment started, from the pay request or checkout
              * session. After payment, Flint can fill an empty phone field on the linked customer
              * and can also fill an empty email field for checkout sessions. anyOf[1] (Value):
@@ -8991,10 +9356,10 @@ export type OrderPartiallyRefundedInstalledMerchantsEvent = (Exclude<PartnerWebh
             /**
              * Read the order after payment settles for billing details supplied by its Checkout or
              * embedded payment credential. Omitted for buyer credentials and when no billing
-             * details were recorded. anyOf[1] (Value): {@link
-             * CheckoutBillingContactPreviousAttributes}. anyOf[2] (Value): null.
+             * details were recorded. anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
+             * anyOf[2] (Value): null.
              */
-            "checkout_billing_contact"?: ((CheckoutBillingContactPreviousAttributes) | (null));
+            "checkout_billing_contact"?: ((BillingContactPreviousAttributes) | (null));
             /**
              * IDs of the checkout sessions opened for this order. anyOf[1] (Value): Array of
              * string. IDs of the checkout sessions opened for this order. anyOf[1][] (Value):
@@ -9113,12 +9478,11 @@ export type OrderPartiallyRefundedInstalledMerchantsEvent = (Exclude<PartnerWebh
             /**
              * Discounts applied to the order, each with its amount, status, and the line items and
              * charges it covers. anyOf[1] (Value): Array of {@link
-             * WebhookSnapshotOrderDiscountPreviousAttributes}. Discounts applied to the order,
-             * each with its amount, status, and the line items and charges it covers. anyOf[1][]
-             * (Value): {@link WebhookSnapshotOrderDiscountPreviousAttributes}. anyOf[2] (Value):
-             * null.
+             * OrderDiscountPreviousAttributes}. Discounts applied to the order, each with its
+             * amount, status, and the line items and charges it covers. anyOf[1][] (Value): {@link
+             * OrderDiscountPreviousAttributes}. anyOf[2] (Value): null.
              */
-            "discounts"?: ((Array<WebhookSnapshotOrderDiscountPreviousAttributes>) | (null));
+            "discounts"?: ((Array<OrderDiscountPreviousAttributes>) | (null));
             /**
              * Aggregate dispute state across the order's counted payment intents, excluding
              * payment_returned. Always returned to merchant credentials and omitted from buyer
@@ -9351,12 +9715,11 @@ export type OrderPartiallyRefundedInstalledMerchantsEvent = (Exclude<PartnerWebh
             "is_on_payment_terms"?: ((boolean) | (null));
             /**
              * Items the order sells, each with its pricing, tax, and fulfillment quantities.
-             * anyOf[1] (Value): Array of {@link WebhookSnapshotOrderLineItemPreviousAttributes}.
-             * Items the order sells, each with its pricing, tax, and fulfillment quantities.
-             * anyOf[1][] (Value): {@link WebhookSnapshotOrderLineItemPreviousAttributes}. anyOf[2]
-             * (Value): null.
+             * anyOf[1] (Value): Array of {@link OrderLineItemPreviousAttributes}. Items the order
+             * sells, each with its pricing, tax, and fulfillment quantities. anyOf[1][] (Value):
+             * {@link OrderLineItemPreviousAttributes}. anyOf[2] (Value): null.
              */
-            "line_items"?: ((Array<WebhookSnapshotOrderLineItemPreviousAttributes>) | (null));
+            "line_items"?: ((Array<OrderLineItemPreviousAttributes>) | (null));
             /**
              * ID of the merchant this resource belongs to. anyOf[1] (Value): string. ID of the
              * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
@@ -9714,10 +10077,15 @@ export type OrderPartiallyRefundedMerchantEvent = (Exclude<MerchantWebhookEnvelo
      * previous_attributes.available_store_credit.anyOf[1][] (Value): {@link
      * OrderGiftCardSelectionPreviousAttributes}.
      * previous_attributes.available_store_credit.anyOf[2] (Value): null.
-     * previous_attributes.buyer_contact (Optional): {@link CheckoutBuyerContactPreviousAttributes}
-     * or null. Email and phone saved when payment started, from the pay request or checkout
-     * session. After payment, Flint can fill an empty phone field on the linked customer and can
-     * also fill an empty email field for checkout sessions.
+     * previous_attributes.billing_contact (Optional): {@link BillingContactPreviousAttributes} or
+     * null. Read the order after payment settles for billing details supplied by its Checkout or
+     * embedded payment credential. Omitted for buyer credentials and when no billing details were
+     * recorded. previous_attributes.billing_contact.anyOf[1] (Value): {@link
+     * BillingContactPreviousAttributes}. previous_attributes.billing_contact.anyOf[2] (Value):
+     * null. previous_attributes.buyer_contact (Optional): {@link
+     * CheckoutBuyerContactPreviousAttributes} or null. Email and phone saved when payment started,
+     * from the pay request or checkout session. After payment, Flint can fill an empty phone field
+     * on the linked customer and can also fill an empty email field for checkout sessions.
      * previous_attributes.buyer_contact.anyOf[1] (Value): {@link
      * CheckoutBuyerContactPreviousAttributes}. previous_attributes.buyer_contact.anyOf[2] (Value):
      * null. previous_attributes.buyer_note (Optional): string or null. A note to the buyer.
@@ -9731,18 +10099,18 @@ export type OrderPartiallyRefundedMerchantEvent = (Exclude<MerchantWebhookEnvelo
      * previous_attributes.charges.anyOf[1][] (Value): {@link OrderChargePreviousAttributes}.
      * previous_attributes.charges.anyOf[2] (Value): null.
      * previous_attributes.checkout_billing_contact (Optional): {@link
-     * CheckoutBillingContactPreviousAttributes} or null. Read the order after payment settles for
-     * billing details supplied by its Checkout or embedded payment credential. Omitted for buyer
+     * BillingContactPreviousAttributes} or null. Read the order after payment settles for billing
+     * details supplied by its Checkout or embedded payment credential. Omitted for buyer
      * credentials and when no billing details were recorded.
      * previous_attributes.checkout_billing_contact.anyOf[1] (Value): {@link
-     * CheckoutBillingContactPreviousAttributes}.
-     * previous_attributes.checkout_billing_contact.anyOf[2] (Value): null.
-     * previous_attributes.checkout_session_ids (Optional): Array of string or null. IDs of the
-     * checkout sessions opened for this order. previous_attributes.checkout_session_ids.anyOf[1]
-     * (Value): Array of string. IDs of the checkout sessions opened for this order.
-     * previous_attributes.checkout_session_ids.anyOf[1][] (Value): string. Example:
-     * "cs_01KEZF7C004JRWFW43H037MQRN". previous_attributes.checkout_session_ids.anyOf[2] (Value):
-     * null. previous_attributes.client_reference (Optional): string or null. Your server sets this
+     * BillingContactPreviousAttributes}. previous_attributes.checkout_billing_contact.anyOf[2]
+     * (Value): null. previous_attributes.checkout_session_ids (Optional): Array of string or null.
+     * IDs of the checkout sessions opened for this order.
+     * previous_attributes.checkout_session_ids.anyOf[1] (Value): Array of string. IDs of the
+     * checkout sessions opened for this order. previous_attributes.checkout_session_ids.anyOf[1][]
+     * (Value): string. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
+     * previous_attributes.checkout_session_ids.anyOf[2] (Value): null.
+     * previous_attributes.client_reference (Optional): string or null. Your server sets this
      * reference when it creates the checkout session or order. For checkout started from a payment
      * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
      * verify it before using it to identify the buyer. `null` when no reference was set. Available
@@ -9824,14 +10192,12 @@ export type OrderPartiallyRefundedMerchantEvent = (Exclude<MerchantWebhookEnvelo
      * the customer the buyer verified. previous_attributes.delivery_destination.anyOf[1] (Value):
      * {@link OrderDeliveryDestinationPreviousAttributes}.
      * previous_attributes.delivery_destination.anyOf[2] (Value): null.
-     * previous_attributes.discounts (Optional): Array of {@link
-     * WebhookSnapshotOrderDiscountPreviousAttributes} or null. Discounts applied to the order,
-     * each with its amount, status, and the line items and charges it covers.
-     * previous_attributes.discounts.anyOf[1] (Value): Array of {@link
-     * WebhookSnapshotOrderDiscountPreviousAttributes}. Discounts applied to the order, each with
-     * its amount, status, and the line items and charges it covers.
-     * previous_attributes.discounts.anyOf[1][] (Value): {@link
-     * WebhookSnapshotOrderDiscountPreviousAttributes}. previous_attributes.discounts.anyOf[2]
+     * previous_attributes.discounts (Optional): Array of {@link OrderDiscountPreviousAttributes}
+     * or null. Discounts applied to the order, each with its amount, status, and the line items
+     * and charges it covers. previous_attributes.discounts.anyOf[1] (Value): Array of {@link
+     * OrderDiscountPreviousAttributes}. Discounts applied to the order, each with its amount,
+     * status, and the line items and charges it covers. previous_attributes.discounts.anyOf[1][]
+     * (Value): {@link OrderDiscountPreviousAttributes}. previous_attributes.discounts.anyOf[2]
      * (Value): null. previous_attributes.dispute_status (Optional): string or null. Aggregate
      * dispute state across the order's counted payment intents, excluding payment_returned. Always
      * returned to merchant credentials and omitted from buyer reads. Open states take precedence
@@ -9997,16 +10363,15 @@ export type OrderPartiallyRefundedMerchantEvent = (Exclude<MerchantWebhookEnvelo
      * invoice, so it changes without advancing the order's `version`. `false` for an order with no
      * invoice, a draft or voided invoice, an invoice due on receipt, and an invoice that is paid,
      * credited or written off. previous_attributes.is_on_payment_terms.anyOf[2] (Value): null.
-     * previous_attributes.line_items (Optional): Array of {@link
-     * WebhookSnapshotOrderLineItemPreviousAttributes} or null. Items the order sells, each with
-     * its pricing, tax, and fulfillment quantities. previous_attributes.line_items.anyOf[1]
-     * (Value): Array of {@link WebhookSnapshotOrderLineItemPreviousAttributes}. Items the order
-     * sells, each with its pricing, tax, and fulfillment quantities.
-     * previous_attributes.line_items.anyOf[1][] (Value): {@link
-     * WebhookSnapshotOrderLineItemPreviousAttributes}. previous_attributes.line_items.anyOf[2]
-     * (Value): null. previous_attributes.merchant_id (Optional): string or null. ID of the
-     * merchant this resource belongs to. previous_attributes.merchant_id.anyOf[1] (Value): string.
-     * ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.line_items (Optional): Array of {@link OrderLineItemPreviousAttributes}
+     * or null. Items the order sells, each with its pricing, tax, and fulfillment quantities.
+     * previous_attributes.line_items.anyOf[1] (Value): Array of {@link
+     * OrderLineItemPreviousAttributes}. Items the order sells, each with its pricing, tax, and
+     * fulfillment quantities. previous_attributes.line_items.anyOf[1][] (Value): {@link
+     * OrderLineItemPreviousAttributes}. previous_attributes.line_items.anyOf[2] (Value): null.
+     * previous_attributes.merchant_id (Optional): string or null. ID of the merchant this resource
+     * belongs to. previous_attributes.merchant_id.anyOf[1] (Value): string. ID of the merchant
+     * this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
      * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
      * (Optional): {@link MetadataMap} or null. Stored caller-owned key-value data. See
      * `MetadataInput` for key, value, and size rules. previous_attributes.metadata.anyOf[1]
@@ -10250,10 +10615,15 @@ export type OrderPartiallyRefundedMerchantEvent = (Exclude<MerchantWebhookEnvelo
          * checkout email confirmation. Omitted when no credit is available.
          * available_store_credit.anyOf[1][] (Value): {@link
          * OrderGiftCardSelectionPreviousAttributes}. available_store_credit.anyOf[2] (Value):
-         * null. buyer_contact (Optional): {@link CheckoutBuyerContactPreviousAttributes} or null.
-         * Email and phone saved when payment started, from the pay request or checkout session.
-         * After payment, Flint can fill an empty phone field on the linked customer and can also
-         * fill an empty email field for checkout sessions. buyer_contact.anyOf[1] (Value): {@link
+         * null. billing_contact (Optional): {@link BillingContactPreviousAttributes} or null. Read
+         * the order after payment settles for billing details supplied by its Checkout or embedded
+         * payment credential. Omitted for buyer credentials and when no billing details were
+         * recorded. billing_contact.anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
+         * billing_contact.anyOf[2] (Value): null. buyer_contact (Optional): {@link
+         * CheckoutBuyerContactPreviousAttributes} or null. Email and phone saved when payment
+         * started, from the pay request or checkout session. After payment, Flint can fill an
+         * empty phone field on the linked customer and can also fill an empty email field for
+         * checkout sessions. buyer_contact.anyOf[1] (Value): {@link
          * CheckoutBuyerContactPreviousAttributes}. buyer_contact.anyOf[2] (Value): null.
          * buyer_note (Optional): string or null. A note to the buyer. buyer_note.anyOf[1] (Value):
          * string. A note to the buyer. buyer_note.anyOf[2] (Value): null. charges (Optional):
@@ -10263,36 +10633,36 @@ export type OrderPartiallyRefundedMerchantEvent = (Exclude<MerchantWebhookEnvelo
          * to the order, such as delivery or service fees, each with its applied amount, tax, and
          * refunded amount. charges.anyOf[1][] (Value): {@link OrderChargePreviousAttributes}.
          * charges.anyOf[2] (Value): null. checkout_billing_contact (Optional): {@link
-         * CheckoutBillingContactPreviousAttributes} or null. Read the order after payment settles
-         * for billing details supplied by its Checkout or embedded payment credential. Omitted for
+         * BillingContactPreviousAttributes} or null. Read the order after payment settles for
+         * billing details supplied by its Checkout or embedded payment credential. Omitted for
          * buyer credentials and when no billing details were recorded.
-         * checkout_billing_contact.anyOf[1] (Value): {@link
-         * CheckoutBillingContactPreviousAttributes}. checkout_billing_contact.anyOf[2] (Value):
-         * null. checkout_session_ids (Optional): Array of string or null. IDs of the checkout
-         * sessions opened for this order. checkout_session_ids.anyOf[1] (Value): Array of string.
-         * IDs of the checkout sessions opened for this order. checkout_session_ids.anyOf[1][]
-         * (Value): string. Example: "cs_01KEZF7C004JRWFW43H037MQRN". checkout_session_ids.anyOf[2]
-         * (Value): null. client_reference (Optional): string or null. Your server sets this
-         * reference when it creates the checkout session or order. For checkout started from a
-         * payment link or shop, the buyer's browser sets it. Treat a browser-supplied reference as
-         * a claim and verify it before using it to identify the buyer. `null` when no reference
-         * was set. Available only to merchant credentials and in webhooks. Always present with
-         * merchant credentials. client_reference.anyOf[1] (Value): string. Your server sets this
-         * reference when it creates the checkout session or order. For checkout started from a
-         * payment link or shop, the buyer's browser sets it. Treat a browser-supplied reference as
-         * a claim and verify it before using it to identify the buyer. `null` when no reference
-         * was set. Available only to merchant credentials and in webhooks. Always present with
-         * merchant credentials. minLength: 1. maxLength: 255. client_reference.anyOf[2] (Value):
-         * null. closed_at (Optional): string or null. When the order last closed. Present exactly
-         * when status is closed. closed_at.anyOf[1] (Value): string. When the order last closed.
-         * Present exactly when status is closed. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". closed_at.anyOf[2] (Value): null. closed_reason (Optional):
-         * string or null. Why the order closed. Present exactly when status is closed. Flint
-         * returns other for an unrecognized reason and may add new values. Value enum:
-         * "invoice_voided", "paid", "closed_by_merchant", "checkout_expired", "written_off",
-         * "superseded", "return_resolution_canceled", "other". closed_reason.anyOf[1] (Value):
-         * string. Why the order closed. Present exactly when status is closed. Flint returns other
-         * for an unrecognized reason and may add new values. Value enum: "invoice_voided", "paid",
+         * checkout_billing_contact.anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
+         * checkout_billing_contact.anyOf[2] (Value): null. checkout_session_ids (Optional): Array
+         * of string or null. IDs of the checkout sessions opened for this order.
+         * checkout_session_ids.anyOf[1] (Value): Array of string. IDs of the checkout sessions
+         * opened for this order. checkout_session_ids.anyOf[1][] (Value): string. Example:
+         * "cs_01KEZF7C004JRWFW43H037MQRN". checkout_session_ids.anyOf[2] (Value): null.
+         * client_reference (Optional): string or null. Your server sets this reference when it
+         * creates the checkout session or order. For checkout started from a payment link or shop,
+         * the buyer's browser sets it. Treat a browser-supplied reference as a claim and verify it
+         * before using it to identify the buyer. `null` when no reference was set. Available only
+         * to merchant credentials and in webhooks. Always present with merchant credentials.
+         * client_reference.anyOf[1] (Value): string. Your server sets this reference when it
+         * creates the checkout session or order. For checkout started from a payment link or shop,
+         * the buyer's browser sets it. Treat a browser-supplied reference as a claim and verify it
+         * before using it to identify the buyer. `null` when no reference was set. Available only
+         * to merchant credentials and in webhooks. Always present with merchant credentials.
+         * minLength: 1. maxLength: 255. client_reference.anyOf[2] (Value): null. closed_at
+         * (Optional): string or null. When the order last closed. Present exactly when status is
+         * closed. closed_at.anyOf[1] (Value): string. When the order last closed. Present exactly
+         * when status is closed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * closed_at.anyOf[2] (Value): null. closed_reason (Optional): string or null. Why the
+         * order closed. Present exactly when status is closed. Flint returns other for an
+         * unrecognized reason and may add new values. Value enum: "invoice_voided", "paid",
+         * "closed_by_merchant", "checkout_expired", "written_off", "superseded",
+         * "return_resolution_canceled", "other". closed_reason.anyOf[1] (Value): string. Why the
+         * order closed. Present exactly when status is closed. Flint returns other for an
+         * unrecognized reason and may add new values. Value enum: "invoice_voided", "paid",
          * "closed_by_merchant", "checkout_expired", "written_off", "superseded",
          * "return_resolution_canceled", "other". closed_reason.anyOf[2] (Value): null.
          * closed_reason_message (Optional): string or null. The caller note supplied when closing
@@ -10346,46 +10716,45 @@ export type OrderPartiallyRefundedMerchantEvent = (Exclude<MerchantWebhookEnvelo
          * changes do not replace it. Omitted for a checkout session credential that doesn't act
          * for the customer the buyer verified. delivery_destination.anyOf[1] (Value): {@link
          * OrderDeliveryDestinationPreviousAttributes}. delivery_destination.anyOf[2] (Value):
-         * null. discounts (Optional): Array of {@link
-         * WebhookSnapshotOrderDiscountPreviousAttributes} or null. Discounts applied to the order,
-         * each with its amount, status, and the line items and charges it covers.
-         * discounts.anyOf[1] (Value): Array of {@link
-         * WebhookSnapshotOrderDiscountPreviousAttributes}. Discounts applied to the order, each
-         * with its amount, status, and the line items and charges it covers. discounts.anyOf[1][]
-         * (Value): {@link WebhookSnapshotOrderDiscountPreviousAttributes}. discounts.anyOf[2]
-         * (Value): null. dispute_status (Optional): string or null. Aggregate dispute state across
-         * the order's counted payment intents, excluding payment_returned. Always returned to
-         * merchant credentials and omitted from buyer reads. Open states take precedence in this
-         * order: needs_response, under_review, inquiry_needs_response, inquiry_under_review,
-         * other. Otherwise the most severe closed state wins: lost, won, prevented,
-         * inquiry_closed; none when no disputes count. List individual cases with GET
+         * null. discounts (Optional): Array of {@link OrderDiscountPreviousAttributes} or null.
+         * Discounts applied to the order, each with its amount, status, and the line items and
+         * charges it covers. discounts.anyOf[1] (Value): Array of {@link
+         * OrderDiscountPreviousAttributes}. Discounts applied to the order, each with its amount,
+         * status, and the line items and charges it covers. discounts.anyOf[1][] (Value): {@link
+         * OrderDiscountPreviousAttributes}. discounts.anyOf[2] (Value): null. dispute_status
+         * (Optional): string or null. Aggregate dispute state across the order's counted payment
+         * intents, excluding payment_returned. Always returned to merchant credentials and omitted
+         * from buyer reads. Open states take precedence in this order: needs_response,
+         * under_review, inquiry_needs_response, inquiry_under_review, other. Otherwise the most
+         * severe closed state wins: lost, won, prevented, inquiry_closed; none when no disputes
+         * count. List individual cases with GET /v1/disputes?order_id={order_id}. Always present
+         * with merchant credentials. Value enum: "none", "inquiry_needs_response",
+         * "inquiry_under_review", "inquiry_closed", "needs_response", "under_review", "won",
+         * "lost", "prevented", "other". dispute_status.anyOf[1] (Value): string. Aggregate dispute
+         * state across the order's counted payment intents, excluding payment_returned. Always
+         * returned to merchant credentials and omitted from buyer reads. Open states take
+         * precedence in this order: needs_response, under_review, inquiry_needs_response,
+         * inquiry_under_review, other. Otherwise the most severe closed state wins: lost, won,
+         * prevented, inquiry_closed; none when no disputes count. List individual cases with GET
          * /v1/disputes?order_id={order_id}. Always present with merchant credentials. Value enum:
          * "none", "inquiry_needs_response", "inquiry_under_review", "inquiry_closed",
          * "needs_response", "under_review", "won", "lost", "prevented", "other".
-         * dispute_status.anyOf[1] (Value): string. Aggregate dispute state across the order's
-         * counted payment intents, excluding payment_returned. Always returned to merchant
-         * credentials and omitted from buyer reads. Open states take precedence in this order:
-         * needs_response, under_review, inquiry_needs_response, inquiry_under_review, other.
-         * Otherwise the most severe closed state wins: lost, won, prevented, inquiry_closed; none
-         * when no disputes count. List individual cases with GET /v1/disputes?order_id={order_id}.
-         * Always present with merchant credentials. Value enum: "none", "inquiry_needs_response",
-         * "inquiry_under_review", "inquiry_closed", "needs_response", "under_review", "won",
-         * "lost", "prevented", "other". dispute_status.anyOf[2] (Value): null.
-         * external_reference_id (Optional): string or null. Caller-owned identifier for this
-         * resource in an external system. external_reference_id.anyOf[1] (Value): string.
-         * Caller-owned identifier for this resource in an external system. maxLength: 255.
-         * Example: "warehouse-1842". external_reference_id.anyOf[2] (Value): null.
-         * fulfillment_status (Optional): string or null. Aggregate progress across the order's
+         * dispute_status.anyOf[2] (Value): null. external_reference_id (Optional): string or null.
+         * Caller-owned identifier for this resource in an external system.
+         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
+         * resource in an external system. maxLength: 255. Example: "warehouse-1842".
+         * external_reference_id.anyOf[2] (Value): null. fulfillment_status (Optional): string or
+         * null. Aggregate progress across the order's fulfillment quantities. Units refunded
+         * before handoff are no longer required. Value enum: "not_fulfilled",
+         * "partially_fulfilled", "fulfilled", "canceled", "not_applicable", "closed".
+         * fulfillment_status.anyOf[1] (Value): string. Aggregate progress across the order's
          * fulfillment quantities. Units refunded before handoff are no longer required. Value
          * enum: "not_fulfilled", "partially_fulfilled", "fulfilled", "canceled", "not_applicable",
-         * "closed". fulfillment_status.anyOf[1] (Value): string. Aggregate progress across the
-         * order's fulfillment quantities. Units refunded before handoff are no longer required.
-         * Value enum: "not_fulfilled", "partially_fulfilled", "fulfilled", "canceled",
-         * "not_applicable", "closed". fulfillment_status.anyOf[2] (Value): null. fulfillments
-         * (Optional): Array of {@link FulfillmentPreviousAttributes} or null. Fulfillments created
-         * for the order, each covering a set of its line items. fulfillments.anyOf[1] (Value):
-         * Array of {@link FulfillmentPreviousAttributes}. Fulfillments created for the order, each
-         * covering a set of its line items. fulfillments.anyOf[1][] (Value): {@link
+         * "closed". fulfillment_status.anyOf[2] (Value): null. fulfillments (Optional): Array of
+         * {@link FulfillmentPreviousAttributes} or null. Fulfillments created for the order, each
+         * covering a set of its line items. fulfillments.anyOf[1] (Value): Array of {@link
+         * FulfillmentPreviousAttributes}. Fulfillments created for the order, each covering a set
+         * of its line items. fulfillments.anyOf[1][] (Value): {@link
          * FulfillmentPreviousAttributes}. fulfillments.anyOf[2] (Value): null. gift_card_estimate
          * (Optional): {@link OrderGiftCardEstimatePreviousAttributes} or null. An estimate of how
          * the order balance splits between gift cards and the payment processor.
@@ -10505,21 +10874,20 @@ export type OrderPartiallyRefundedMerchantEvent = (Exclude<MerchantWebhookEnvelo
          * the invoice, so it changes without advancing the order's `version`. `false` for an order
          * with no invoice, a draft or voided invoice, an invoice due on receipt, and an invoice
          * that is paid, credited or written off. is_on_payment_terms.anyOf[2] (Value): null.
-         * line_items (Optional): Array of {@link WebhookSnapshotOrderLineItemPreviousAttributes}
-         * or null. Items the order sells, each with its pricing, tax, and fulfillment quantities.
-         * line_items.anyOf[1] (Value): Array of {@link
-         * WebhookSnapshotOrderLineItemPreviousAttributes}. Items the order sells, each with its
-         * pricing, tax, and fulfillment quantities. line_items.anyOf[1][] (Value): {@link
-         * WebhookSnapshotOrderLineItemPreviousAttributes}. line_items.anyOf[2] (Value): null.
-         * merchant_id (Optional): string or null. ID of the merchant this resource belongs to.
-         * merchant_id.anyOf[1] (Value): string. ID of the merchant this resource belongs to.
-         * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. metadata
-         * (Optional): {@link MetadataMap} or null. Stored caller-owned key-value data. See
-         * `MetadataInput` for key, value, and size rules. metadata.anyOf[1] (Value): {@link
-         * MetadataMap}. metadata.anyOf[2] (Value): null. order_id (Optional): string or null.
-         * Unique identifier for this order, prefixed `ord_`. order_id.anyOf[1] (Value): string.
-         * Unique identifier for this order, prefixed `ord_`. Example:
-         * "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null. order_number
+         * line_items (Optional): Array of {@link OrderLineItemPreviousAttributes} or null. Items
+         * the order sells, each with its pricing, tax, and fulfillment quantities.
+         * line_items.anyOf[1] (Value): Array of {@link OrderLineItemPreviousAttributes}. Items the
+         * order sells, each with its pricing, tax, and fulfillment quantities.
+         * line_items.anyOf[1][] (Value): {@link OrderLineItemPreviousAttributes}.
+         * line_items.anyOf[2] (Value): null. merchant_id (Optional): string or null. ID of the
+         * merchant this resource belongs to. merchant_id.anyOf[1] (Value): string. ID of the
+         * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+         * merchant_id.anyOf[2] (Value): null. metadata (Optional): {@link MetadataMap} or null.
+         * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
+         * metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null.
+         * order_id (Optional): string or null. Unique identifier for this order, prefixed `ord_`.
+         * order_id.anyOf[1] (Value): string. Unique identifier for this order, prefixed `ord_`.
+         * Example: "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null. order_number
          * (Optional): string or null. Human-readable order number for receipts and merchant
          * reference. order_number.anyOf[1] (Value): string. Human-readable order number for
          * receipts and merchant reference. order_number.anyOf[2] (Value): null. origin (Optional):
@@ -10728,6 +11096,13 @@ export type OrderPartiallyRefundedMerchantEvent = (Exclude<MerchantWebhookEnvelo
              */
             "available_store_credit"?: ((Array<OrderGiftCardSelectionPreviousAttributes>) | (null));
             /**
+             * Read the order after payment settles for billing details supplied by its Checkout or
+             * embedded payment credential. Omitted for buyer credentials and when no billing
+             * details were recorded. anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
+             * anyOf[2] (Value): null.
+             */
+            "billing_contact"?: ((BillingContactPreviousAttributes) | (null));
+            /**
              * Email and phone saved when payment started, from the pay request or checkout
              * session. After payment, Flint can fill an empty phone field on the linked customer
              * and can also fill an empty email field for checkout sessions. anyOf[1] (Value):
@@ -10750,10 +11125,10 @@ export type OrderPartiallyRefundedMerchantEvent = (Exclude<MerchantWebhookEnvelo
             /**
              * Read the order after payment settles for billing details supplied by its Checkout or
              * embedded payment credential. Omitted for buyer credentials and when no billing
-             * details were recorded. anyOf[1] (Value): {@link
-             * CheckoutBillingContactPreviousAttributes}. anyOf[2] (Value): null.
+             * details were recorded. anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
+             * anyOf[2] (Value): null.
              */
-            "checkout_billing_contact"?: ((CheckoutBillingContactPreviousAttributes) | (null));
+            "checkout_billing_contact"?: ((BillingContactPreviousAttributes) | (null));
             /**
              * IDs of the checkout sessions opened for this order. anyOf[1] (Value): Array of
              * string. IDs of the checkout sessions opened for this order. anyOf[1][] (Value):
@@ -10872,12 +11247,11 @@ export type OrderPartiallyRefundedMerchantEvent = (Exclude<MerchantWebhookEnvelo
             /**
              * Discounts applied to the order, each with its amount, status, and the line items and
              * charges it covers. anyOf[1] (Value): Array of {@link
-             * WebhookSnapshotOrderDiscountPreviousAttributes}. Discounts applied to the order,
-             * each with its amount, status, and the line items and charges it covers. anyOf[1][]
-             * (Value): {@link WebhookSnapshotOrderDiscountPreviousAttributes}. anyOf[2] (Value):
-             * null.
+             * OrderDiscountPreviousAttributes}. Discounts applied to the order, each with its
+             * amount, status, and the line items and charges it covers. anyOf[1][] (Value): {@link
+             * OrderDiscountPreviousAttributes}. anyOf[2] (Value): null.
              */
-            "discounts"?: ((Array<WebhookSnapshotOrderDiscountPreviousAttributes>) | (null));
+            "discounts"?: ((Array<OrderDiscountPreviousAttributes>) | (null));
             /**
              * Aggregate dispute state across the order's counted payment intents, excluding
              * payment_returned. Always returned to merchant credentials and omitted from buyer
@@ -11110,12 +11484,11 @@ export type OrderPartiallyRefundedMerchantEvent = (Exclude<MerchantWebhookEnvelo
             "is_on_payment_terms"?: ((boolean) | (null));
             /**
              * Items the order sells, each with its pricing, tax, and fulfillment quantities.
-             * anyOf[1] (Value): Array of {@link WebhookSnapshotOrderLineItemPreviousAttributes}.
-             * Items the order sells, each with its pricing, tax, and fulfillment quantities.
-             * anyOf[1][] (Value): {@link WebhookSnapshotOrderLineItemPreviousAttributes}. anyOf[2]
-             * (Value): null.
+             * anyOf[1] (Value): Array of {@link OrderLineItemPreviousAttributes}. Items the order
+             * sells, each with its pricing, tax, and fulfillment quantities. anyOf[1][] (Value):
+             * {@link OrderLineItemPreviousAttributes}. anyOf[2] (Value): null.
              */
-            "line_items"?: ((Array<WebhookSnapshotOrderLineItemPreviousAttributes>) | (null));
+            "line_items"?: ((Array<OrderLineItemPreviousAttributes>) | (null));
             /**
              * ID of the merchant this resource belongs to. anyOf[1] (Value): string. ID of the
              * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
@@ -11571,7 +11944,7 @@ export type OrderPaymentAttempt = {
      * outcome to the order and terminal attempts list no actions. [] enum: "cancel". [] (Value):
      * string. Value enum: "cancel".
      */
-    "supported_actions": Array<"cancel" | (string & {})>;
+    "supported_actions"?: Array<"cancel" | (string & {})>;
 };
 /** A page of `OrderPaymentAttempt` objects. */
 export type OrderPaymentAttemptListResponse = {
@@ -11723,10 +12096,11 @@ export type OrderPlacedOnAccountEvent = ((Exclude<MerchantWebhookEnvelope & obje
             "active_payment_review_id"?: ((string) | (null));
             "authorization_amounts"?: ((OrderAuthorizationAmountsPreviousAttributes) | (null));
             "available_store_credit"?: ((Array<OrderGiftCardSelectionPreviousAttributes>) | (null));
+            "billing_contact"?: ((BillingContactPreviousAttributes) | (null));
             "buyer_contact"?: ((CheckoutBuyerContactPreviousAttributes) | (null));
             "buyer_note"?: ((string) | (null));
             "charges"?: ((Array<OrderChargePreviousAttributes>) | (null));
-            "checkout_billing_contact"?: ((CheckoutBillingContactPreviousAttributes) | (null));
+            "checkout_billing_contact"?: ((BillingContactPreviousAttributes) | (null));
             "checkout_session_ids"?: ((Array<string>) | (null));
             "client_reference"?: ((string) | (null));
             "closed_at"?: ((string) | (null));
@@ -11748,7 +12122,7 @@ export type OrderPlacedOnAccountEvent = ((Exclude<MerchantWebhookEnvelope & obje
             "deferred_promotions"?: ((Array<DeferredPromotionPreviousAttributes>) | (null));
             "delivery"?: ((OrderDeliverySummaryPreviousAttributes) | (null));
             "delivery_destination"?: ((OrderDeliveryDestinationPreviousAttributes) | (null));
-            "discounts"?: ((Array<WebhookSnapshotOrderDiscountPreviousAttributes>) | (null));
+            "discounts"?: ((Array<OrderDiscountPreviousAttributes>) | (null));
             "dispute_status"?: (("none"
                 | "inquiry_needs_response"
                 | "inquiry_under_review"
@@ -11799,7 +12173,7 @@ export type OrderPlacedOnAccountEvent = ((Exclude<MerchantWebhookEnvelope & obje
             "inventory_routing_source"?: ((InventoryRoutingSourcePreviousAttributes) | (null));
             "invoice_id"?: ((string) | (null));
             "is_on_payment_terms"?: ((boolean) | (null));
-            "line_items"?: ((Array<WebhookSnapshotOrderLineItemPreviousAttributes>) | (null));
+            "line_items"?: ((Array<OrderLineItemPreviousAttributes>) | (null));
             "merchant_id"?: ((string) | (null));
             "metadata"?: ((MetadataMap) | (null));
             "order_id"?: ((string) | (null));
@@ -11850,10 +12224,14 @@ export type OrderPlacedOnAccountEvent = ((Exclude<MerchantWebhookEnvelope & obje
     & {
     "event_type": "order.placed_on_account";
 });
-/** A customer's purchase and its payment and fulfillment progress. */
+/**
+ * An order read with net dispute losses for eligible buyer credentials. A customer's purchase and
+ * its payment and fulfillment progress.
+ */
 export type OrderRead = (Exclude<Order & object, readonly unknown[]>)
     & ({
     /**
+     * Order settlement amounts with the net dispute loss available to eligible buyer credentials.
      * The bill settlement amounts plus order overpayments, settled tips, debt discharged by final
      * capture, and value order edits removed. Money collected, returned, waived, and still owed on
      * a bill.
@@ -11863,8 +12241,9 @@ export type OrderRead = (Exclude<Order & object, readonly unknown[]>)
 /** A response containing `OrderRead` data. */
 export type OrderReadResponse = {
     /**
-     * Resource, collection, or operation result returned by this request. A customer's purchase
-     * and its payment and fulfillment progress.
+     * Resource, collection, or operation result returned by this request. An order read with net
+     * dispute losses for eligible buyer credentials. A customer's purchase and its payment and
+     * fulfillment progress.
      */
     "data": OrderRead;
     /**
@@ -11890,12 +12269,17 @@ export type OrderRefundPreview = {
      * The total that would return to the original gift cards. Monetary amount represented as
      * integer minor units plus an ISO 4217 currency code.
      */
-    "original_gift_card_money": MoneyValue;
+    "original_gift_card_money"?: MoneyValue;
     /**
      * The total that would return to the original payments. Monetary amount represented as integer
      * minor units plus an ISO 4217 currency code.
      */
-    "original_payment_money": MoneyValue;
+    "original_payment_money"?: MoneyValue;
+    /**
+     *  [] (Value): {@link RefundTenderEstimate}. One original tender and its estimated share of a
+     * return refund.
+     */
+    "tender_estimates"?: Array<RefundTenderEstimate>;
 };
 /** An order line and the quantity or amount to include in a refund preview. */
 export type OrderRefundPreviewLine = {
@@ -12009,10 +12393,11 @@ export type OrderRefundedEvent = ((((Exclude<MerchantWebhookEnvelope & object, r
             "active_payment_review_id"?: ((string) | (null));
             "authorization_amounts"?: ((OrderAuthorizationAmountsPreviousAttributes) | (null));
             "available_store_credit"?: ((Array<OrderGiftCardSelectionPreviousAttributes>) | (null));
+            "billing_contact"?: ((BillingContactPreviousAttributes) | (null));
             "buyer_contact"?: ((CheckoutBuyerContactPreviousAttributes) | (null));
             "buyer_note"?: ((string) | (null));
             "charges"?: ((Array<OrderChargePreviousAttributes>) | (null));
-            "checkout_billing_contact"?: ((CheckoutBillingContactPreviousAttributes) | (null));
+            "checkout_billing_contact"?: ((BillingContactPreviousAttributes) | (null));
             "checkout_session_ids"?: ((Array<string>) | (null));
             "client_reference"?: ((string) | (null));
             "closed_at"?: ((string) | (null));
@@ -12034,7 +12419,7 @@ export type OrderRefundedEvent = ((((Exclude<MerchantWebhookEnvelope & object, r
             "deferred_promotions"?: ((Array<DeferredPromotionPreviousAttributes>) | (null));
             "delivery"?: ((OrderDeliverySummaryPreviousAttributes) | (null));
             "delivery_destination"?: ((OrderDeliveryDestinationPreviousAttributes) | (null));
-            "discounts"?: ((Array<WebhookSnapshotOrderDiscountPreviousAttributes>) | (null));
+            "discounts"?: ((Array<OrderDiscountPreviousAttributes>) | (null));
             "dispute_status"?: (("none"
                 | "inquiry_needs_response"
                 | "inquiry_under_review"
@@ -12085,7 +12470,7 @@ export type OrderRefundedEvent = ((((Exclude<MerchantWebhookEnvelope & object, r
             "inventory_routing_source"?: ((InventoryRoutingSourcePreviousAttributes) | (null));
             "invoice_id"?: ((string) | (null));
             "is_on_payment_terms"?: ((boolean) | (null));
-            "line_items"?: ((Array<WebhookSnapshotOrderLineItemPreviousAttributes>) | (null));
+            "line_items"?: ((Array<OrderLineItemPreviousAttributes>) | (null));
             "merchant_id"?: ((string) | (null));
             "metadata"?: ((MetadataMap) | (null));
             "order_id"?: ((string) | (null));
@@ -12144,10 +12529,11 @@ export type OrderRefundedEvent = ((((Exclude<MerchantWebhookEnvelope & object, r
             "active_payment_review_id"?: ((string) | (null));
             "authorization_amounts"?: ((OrderAuthorizationAmountsPreviousAttributes) | (null));
             "available_store_credit"?: ((Array<OrderGiftCardSelectionPreviousAttributes>) | (null));
+            "billing_contact"?: ((BillingContactPreviousAttributes) | (null));
             "buyer_contact"?: ((CheckoutBuyerContactPreviousAttributes) | (null));
             "buyer_note"?: ((string) | (null));
             "charges"?: ((Array<OrderChargePreviousAttributes>) | (null));
-            "checkout_billing_contact"?: ((CheckoutBillingContactPreviousAttributes) | (null));
+            "checkout_billing_contact"?: ((BillingContactPreviousAttributes) | (null));
             "checkout_session_ids"?: ((Array<string>) | (null));
             "client_reference"?: ((string) | (null));
             "closed_at"?: ((string) | (null));
@@ -12169,7 +12555,7 @@ export type OrderRefundedEvent = ((((Exclude<MerchantWebhookEnvelope & object, r
             "deferred_promotions"?: ((Array<DeferredPromotionPreviousAttributes>) | (null));
             "delivery"?: ((OrderDeliverySummaryPreviousAttributes) | (null));
             "delivery_destination"?: ((OrderDeliveryDestinationPreviousAttributes) | (null));
-            "discounts"?: ((Array<WebhookSnapshotOrderDiscountPreviousAttributes>) | (null));
+            "discounts"?: ((Array<OrderDiscountPreviousAttributes>) | (null));
             "dispute_status"?: (("none"
                 | "inquiry_needs_response"
                 | "inquiry_under_review"
@@ -12220,7 +12606,7 @@ export type OrderRefundedEvent = ((((Exclude<MerchantWebhookEnvelope & object, r
             "inventory_routing_source"?: ((InventoryRoutingSourcePreviousAttributes) | (null));
             "invoice_id"?: ((string) | (null));
             "is_on_payment_terms"?: ((boolean) | (null));
-            "line_items"?: ((Array<WebhookSnapshotOrderLineItemPreviousAttributes>) | (null));
+            "line_items"?: ((Array<OrderLineItemPreviousAttributes>) | (null));
             "merchant_id"?: ((string) | (null));
             "metadata"?: ((MetadataMap) | (null));
             "order_id"?: ((string) | (null));
@@ -12318,10 +12704,15 @@ export type OrderRefundedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
      * previous_attributes.available_store_credit.anyOf[1][] (Value): {@link
      * OrderGiftCardSelectionPreviousAttributes}.
      * previous_attributes.available_store_credit.anyOf[2] (Value): null.
-     * previous_attributes.buyer_contact (Optional): {@link CheckoutBuyerContactPreviousAttributes}
-     * or null. Email and phone saved when payment started, from the pay request or checkout
-     * session. After payment, Flint can fill an empty phone field on the linked customer and can
-     * also fill an empty email field for checkout sessions.
+     * previous_attributes.billing_contact (Optional): {@link BillingContactPreviousAttributes} or
+     * null. Read the order after payment settles for billing details supplied by its Checkout or
+     * embedded payment credential. Omitted for buyer credentials and when no billing details were
+     * recorded. previous_attributes.billing_contact.anyOf[1] (Value): {@link
+     * BillingContactPreviousAttributes}. previous_attributes.billing_contact.anyOf[2] (Value):
+     * null. previous_attributes.buyer_contact (Optional): {@link
+     * CheckoutBuyerContactPreviousAttributes} or null. Email and phone saved when payment started,
+     * from the pay request or checkout session. After payment, Flint can fill an empty phone field
+     * on the linked customer and can also fill an empty email field for checkout sessions.
      * previous_attributes.buyer_contact.anyOf[1] (Value): {@link
      * CheckoutBuyerContactPreviousAttributes}. previous_attributes.buyer_contact.anyOf[2] (Value):
      * null. previous_attributes.buyer_note (Optional): string or null. A note to the buyer.
@@ -12335,18 +12726,18 @@ export type OrderRefundedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
      * previous_attributes.charges.anyOf[1][] (Value): {@link OrderChargePreviousAttributes}.
      * previous_attributes.charges.anyOf[2] (Value): null.
      * previous_attributes.checkout_billing_contact (Optional): {@link
-     * CheckoutBillingContactPreviousAttributes} or null. Read the order after payment settles for
-     * billing details supplied by its Checkout or embedded payment credential. Omitted for buyer
+     * BillingContactPreviousAttributes} or null. Read the order after payment settles for billing
+     * details supplied by its Checkout or embedded payment credential. Omitted for buyer
      * credentials and when no billing details were recorded.
      * previous_attributes.checkout_billing_contact.anyOf[1] (Value): {@link
-     * CheckoutBillingContactPreviousAttributes}.
-     * previous_attributes.checkout_billing_contact.anyOf[2] (Value): null.
-     * previous_attributes.checkout_session_ids (Optional): Array of string or null. IDs of the
-     * checkout sessions opened for this order. previous_attributes.checkout_session_ids.anyOf[1]
-     * (Value): Array of string. IDs of the checkout sessions opened for this order.
-     * previous_attributes.checkout_session_ids.anyOf[1][] (Value): string. Example:
-     * "cs_01KEZF7C004JRWFW43H037MQRN". previous_attributes.checkout_session_ids.anyOf[2] (Value):
-     * null. previous_attributes.client_reference (Optional): string or null. Your server sets this
+     * BillingContactPreviousAttributes}. previous_attributes.checkout_billing_contact.anyOf[2]
+     * (Value): null. previous_attributes.checkout_session_ids (Optional): Array of string or null.
+     * IDs of the checkout sessions opened for this order.
+     * previous_attributes.checkout_session_ids.anyOf[1] (Value): Array of string. IDs of the
+     * checkout sessions opened for this order. previous_attributes.checkout_session_ids.anyOf[1][]
+     * (Value): string. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
+     * previous_attributes.checkout_session_ids.anyOf[2] (Value): null.
+     * previous_attributes.client_reference (Optional): string or null. Your server sets this
      * reference when it creates the checkout session or order. For checkout started from a payment
      * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
      * verify it before using it to identify the buyer. `null` when no reference was set. Available
@@ -12428,14 +12819,12 @@ export type OrderRefundedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
      * the customer the buyer verified. previous_attributes.delivery_destination.anyOf[1] (Value):
      * {@link OrderDeliveryDestinationPreviousAttributes}.
      * previous_attributes.delivery_destination.anyOf[2] (Value): null.
-     * previous_attributes.discounts (Optional): Array of {@link
-     * WebhookSnapshotOrderDiscountPreviousAttributes} or null. Discounts applied to the order,
-     * each with its amount, status, and the line items and charges it covers.
-     * previous_attributes.discounts.anyOf[1] (Value): Array of {@link
-     * WebhookSnapshotOrderDiscountPreviousAttributes}. Discounts applied to the order, each with
-     * its amount, status, and the line items and charges it covers.
-     * previous_attributes.discounts.anyOf[1][] (Value): {@link
-     * WebhookSnapshotOrderDiscountPreviousAttributes}. previous_attributes.discounts.anyOf[2]
+     * previous_attributes.discounts (Optional): Array of {@link OrderDiscountPreviousAttributes}
+     * or null. Discounts applied to the order, each with its amount, status, and the line items
+     * and charges it covers. previous_attributes.discounts.anyOf[1] (Value): Array of {@link
+     * OrderDiscountPreviousAttributes}. Discounts applied to the order, each with its amount,
+     * status, and the line items and charges it covers. previous_attributes.discounts.anyOf[1][]
+     * (Value): {@link OrderDiscountPreviousAttributes}. previous_attributes.discounts.anyOf[2]
      * (Value): null. previous_attributes.dispute_status (Optional): string or null. Aggregate
      * dispute state across the order's counted payment intents, excluding payment_returned. Always
      * returned to merchant credentials and omitted from buyer reads. Open states take precedence
@@ -12601,16 +12990,15 @@ export type OrderRefundedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
      * invoice, so it changes without advancing the order's `version`. `false` for an order with no
      * invoice, a draft or voided invoice, an invoice due on receipt, and an invoice that is paid,
      * credited or written off. previous_attributes.is_on_payment_terms.anyOf[2] (Value): null.
-     * previous_attributes.line_items (Optional): Array of {@link
-     * WebhookSnapshotOrderLineItemPreviousAttributes} or null. Items the order sells, each with
-     * its pricing, tax, and fulfillment quantities. previous_attributes.line_items.anyOf[1]
-     * (Value): Array of {@link WebhookSnapshotOrderLineItemPreviousAttributes}. Items the order
-     * sells, each with its pricing, tax, and fulfillment quantities.
-     * previous_attributes.line_items.anyOf[1][] (Value): {@link
-     * WebhookSnapshotOrderLineItemPreviousAttributes}. previous_attributes.line_items.anyOf[2]
-     * (Value): null. previous_attributes.merchant_id (Optional): string or null. ID of the
-     * merchant this resource belongs to. previous_attributes.merchant_id.anyOf[1] (Value): string.
-     * ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.line_items (Optional): Array of {@link OrderLineItemPreviousAttributes}
+     * or null. Items the order sells, each with its pricing, tax, and fulfillment quantities.
+     * previous_attributes.line_items.anyOf[1] (Value): Array of {@link
+     * OrderLineItemPreviousAttributes}. Items the order sells, each with its pricing, tax, and
+     * fulfillment quantities. previous_attributes.line_items.anyOf[1][] (Value): {@link
+     * OrderLineItemPreviousAttributes}. previous_attributes.line_items.anyOf[2] (Value): null.
+     * previous_attributes.merchant_id (Optional): string or null. ID of the merchant this resource
+     * belongs to. previous_attributes.merchant_id.anyOf[1] (Value): string. ID of the merchant
+     * this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
      * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
      * (Optional): {@link MetadataMap} or null. Stored caller-owned key-value data. See
      * `MetadataInput` for key, value, and size rules. previous_attributes.metadata.anyOf[1]
@@ -12854,10 +13242,15 @@ export type OrderRefundedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
          * checkout email confirmation. Omitted when no credit is available.
          * available_store_credit.anyOf[1][] (Value): {@link
          * OrderGiftCardSelectionPreviousAttributes}. available_store_credit.anyOf[2] (Value):
-         * null. buyer_contact (Optional): {@link CheckoutBuyerContactPreviousAttributes} or null.
-         * Email and phone saved when payment started, from the pay request or checkout session.
-         * After payment, Flint can fill an empty phone field on the linked customer and can also
-         * fill an empty email field for checkout sessions. buyer_contact.anyOf[1] (Value): {@link
+         * null. billing_contact (Optional): {@link BillingContactPreviousAttributes} or null. Read
+         * the order after payment settles for billing details supplied by its Checkout or embedded
+         * payment credential. Omitted for buyer credentials and when no billing details were
+         * recorded. billing_contact.anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
+         * billing_contact.anyOf[2] (Value): null. buyer_contact (Optional): {@link
+         * CheckoutBuyerContactPreviousAttributes} or null. Email and phone saved when payment
+         * started, from the pay request or checkout session. After payment, Flint can fill an
+         * empty phone field on the linked customer and can also fill an empty email field for
+         * checkout sessions. buyer_contact.anyOf[1] (Value): {@link
          * CheckoutBuyerContactPreviousAttributes}. buyer_contact.anyOf[2] (Value): null.
          * buyer_note (Optional): string or null. A note to the buyer. buyer_note.anyOf[1] (Value):
          * string. A note to the buyer. buyer_note.anyOf[2] (Value): null. charges (Optional):
@@ -12867,36 +13260,36 @@ export type OrderRefundedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
          * to the order, such as delivery or service fees, each with its applied amount, tax, and
          * refunded amount. charges.anyOf[1][] (Value): {@link OrderChargePreviousAttributes}.
          * charges.anyOf[2] (Value): null. checkout_billing_contact (Optional): {@link
-         * CheckoutBillingContactPreviousAttributes} or null. Read the order after payment settles
-         * for billing details supplied by its Checkout or embedded payment credential. Omitted for
+         * BillingContactPreviousAttributes} or null. Read the order after payment settles for
+         * billing details supplied by its Checkout or embedded payment credential. Omitted for
          * buyer credentials and when no billing details were recorded.
-         * checkout_billing_contact.anyOf[1] (Value): {@link
-         * CheckoutBillingContactPreviousAttributes}. checkout_billing_contact.anyOf[2] (Value):
-         * null. checkout_session_ids (Optional): Array of string or null. IDs of the checkout
-         * sessions opened for this order. checkout_session_ids.anyOf[1] (Value): Array of string.
-         * IDs of the checkout sessions opened for this order. checkout_session_ids.anyOf[1][]
-         * (Value): string. Example: "cs_01KEZF7C004JRWFW43H037MQRN". checkout_session_ids.anyOf[2]
-         * (Value): null. client_reference (Optional): string or null. Your server sets this
-         * reference when it creates the checkout session or order. For checkout started from a
-         * payment link or shop, the buyer's browser sets it. Treat a browser-supplied reference as
-         * a claim and verify it before using it to identify the buyer. `null` when no reference
-         * was set. Available only to merchant credentials and in webhooks. Always present with
-         * merchant credentials. client_reference.anyOf[1] (Value): string. Your server sets this
-         * reference when it creates the checkout session or order. For checkout started from a
-         * payment link or shop, the buyer's browser sets it. Treat a browser-supplied reference as
-         * a claim and verify it before using it to identify the buyer. `null` when no reference
-         * was set. Available only to merchant credentials and in webhooks. Always present with
-         * merchant credentials. minLength: 1. maxLength: 255. client_reference.anyOf[2] (Value):
-         * null. closed_at (Optional): string or null. When the order last closed. Present exactly
-         * when status is closed. closed_at.anyOf[1] (Value): string. When the order last closed.
-         * Present exactly when status is closed. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". closed_at.anyOf[2] (Value): null. closed_reason (Optional):
-         * string or null. Why the order closed. Present exactly when status is closed. Flint
-         * returns other for an unrecognized reason and may add new values. Value enum:
-         * "invoice_voided", "paid", "closed_by_merchant", "checkout_expired", "written_off",
-         * "superseded", "return_resolution_canceled", "other". closed_reason.anyOf[1] (Value):
-         * string. Why the order closed. Present exactly when status is closed. Flint returns other
-         * for an unrecognized reason and may add new values. Value enum: "invoice_voided", "paid",
+         * checkout_billing_contact.anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
+         * checkout_billing_contact.anyOf[2] (Value): null. checkout_session_ids (Optional): Array
+         * of string or null. IDs of the checkout sessions opened for this order.
+         * checkout_session_ids.anyOf[1] (Value): Array of string. IDs of the checkout sessions
+         * opened for this order. checkout_session_ids.anyOf[1][] (Value): string. Example:
+         * "cs_01KEZF7C004JRWFW43H037MQRN". checkout_session_ids.anyOf[2] (Value): null.
+         * client_reference (Optional): string or null. Your server sets this reference when it
+         * creates the checkout session or order. For checkout started from a payment link or shop,
+         * the buyer's browser sets it. Treat a browser-supplied reference as a claim and verify it
+         * before using it to identify the buyer. `null` when no reference was set. Available only
+         * to merchant credentials and in webhooks. Always present with merchant credentials.
+         * client_reference.anyOf[1] (Value): string. Your server sets this reference when it
+         * creates the checkout session or order. For checkout started from a payment link or shop,
+         * the buyer's browser sets it. Treat a browser-supplied reference as a claim and verify it
+         * before using it to identify the buyer. `null` when no reference was set. Available only
+         * to merchant credentials and in webhooks. Always present with merchant credentials.
+         * minLength: 1. maxLength: 255. client_reference.anyOf[2] (Value): null. closed_at
+         * (Optional): string or null. When the order last closed. Present exactly when status is
+         * closed. closed_at.anyOf[1] (Value): string. When the order last closed. Present exactly
+         * when status is closed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * closed_at.anyOf[2] (Value): null. closed_reason (Optional): string or null. Why the
+         * order closed. Present exactly when status is closed. Flint returns other for an
+         * unrecognized reason and may add new values. Value enum: "invoice_voided", "paid",
+         * "closed_by_merchant", "checkout_expired", "written_off", "superseded",
+         * "return_resolution_canceled", "other". closed_reason.anyOf[1] (Value): string. Why the
+         * order closed. Present exactly when status is closed. Flint returns other for an
+         * unrecognized reason and may add new values. Value enum: "invoice_voided", "paid",
          * "closed_by_merchant", "checkout_expired", "written_off", "superseded",
          * "return_resolution_canceled", "other". closed_reason.anyOf[2] (Value): null.
          * closed_reason_message (Optional): string or null. The caller note supplied when closing
@@ -12950,46 +13343,45 @@ export type OrderRefundedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
          * changes do not replace it. Omitted for a checkout session credential that doesn't act
          * for the customer the buyer verified. delivery_destination.anyOf[1] (Value): {@link
          * OrderDeliveryDestinationPreviousAttributes}. delivery_destination.anyOf[2] (Value):
-         * null. discounts (Optional): Array of {@link
-         * WebhookSnapshotOrderDiscountPreviousAttributes} or null. Discounts applied to the order,
-         * each with its amount, status, and the line items and charges it covers.
-         * discounts.anyOf[1] (Value): Array of {@link
-         * WebhookSnapshotOrderDiscountPreviousAttributes}. Discounts applied to the order, each
-         * with its amount, status, and the line items and charges it covers. discounts.anyOf[1][]
-         * (Value): {@link WebhookSnapshotOrderDiscountPreviousAttributes}. discounts.anyOf[2]
-         * (Value): null. dispute_status (Optional): string or null. Aggregate dispute state across
-         * the order's counted payment intents, excluding payment_returned. Always returned to
-         * merchant credentials and omitted from buyer reads. Open states take precedence in this
-         * order: needs_response, under_review, inquiry_needs_response, inquiry_under_review,
-         * other. Otherwise the most severe closed state wins: lost, won, prevented,
-         * inquiry_closed; none when no disputes count. List individual cases with GET
+         * null. discounts (Optional): Array of {@link OrderDiscountPreviousAttributes} or null.
+         * Discounts applied to the order, each with its amount, status, and the line items and
+         * charges it covers. discounts.anyOf[1] (Value): Array of {@link
+         * OrderDiscountPreviousAttributes}. Discounts applied to the order, each with its amount,
+         * status, and the line items and charges it covers. discounts.anyOf[1][] (Value): {@link
+         * OrderDiscountPreviousAttributes}. discounts.anyOf[2] (Value): null. dispute_status
+         * (Optional): string or null. Aggregate dispute state across the order's counted payment
+         * intents, excluding payment_returned. Always returned to merchant credentials and omitted
+         * from buyer reads. Open states take precedence in this order: needs_response,
+         * under_review, inquiry_needs_response, inquiry_under_review, other. Otherwise the most
+         * severe closed state wins: lost, won, prevented, inquiry_closed; none when no disputes
+         * count. List individual cases with GET /v1/disputes?order_id={order_id}. Always present
+         * with merchant credentials. Value enum: "none", "inquiry_needs_response",
+         * "inquiry_under_review", "inquiry_closed", "needs_response", "under_review", "won",
+         * "lost", "prevented", "other". dispute_status.anyOf[1] (Value): string. Aggregate dispute
+         * state across the order's counted payment intents, excluding payment_returned. Always
+         * returned to merchant credentials and omitted from buyer reads. Open states take
+         * precedence in this order: needs_response, under_review, inquiry_needs_response,
+         * inquiry_under_review, other. Otherwise the most severe closed state wins: lost, won,
+         * prevented, inquiry_closed; none when no disputes count. List individual cases with GET
          * /v1/disputes?order_id={order_id}. Always present with merchant credentials. Value enum:
          * "none", "inquiry_needs_response", "inquiry_under_review", "inquiry_closed",
          * "needs_response", "under_review", "won", "lost", "prevented", "other".
-         * dispute_status.anyOf[1] (Value): string. Aggregate dispute state across the order's
-         * counted payment intents, excluding payment_returned. Always returned to merchant
-         * credentials and omitted from buyer reads. Open states take precedence in this order:
-         * needs_response, under_review, inquiry_needs_response, inquiry_under_review, other.
-         * Otherwise the most severe closed state wins: lost, won, prevented, inquiry_closed; none
-         * when no disputes count. List individual cases with GET /v1/disputes?order_id={order_id}.
-         * Always present with merchant credentials. Value enum: "none", "inquiry_needs_response",
-         * "inquiry_under_review", "inquiry_closed", "needs_response", "under_review", "won",
-         * "lost", "prevented", "other". dispute_status.anyOf[2] (Value): null.
-         * external_reference_id (Optional): string or null. Caller-owned identifier for this
-         * resource in an external system. external_reference_id.anyOf[1] (Value): string.
-         * Caller-owned identifier for this resource in an external system. maxLength: 255.
-         * Example: "warehouse-1842". external_reference_id.anyOf[2] (Value): null.
-         * fulfillment_status (Optional): string or null. Aggregate progress across the order's
+         * dispute_status.anyOf[2] (Value): null. external_reference_id (Optional): string or null.
+         * Caller-owned identifier for this resource in an external system.
+         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
+         * resource in an external system. maxLength: 255. Example: "warehouse-1842".
+         * external_reference_id.anyOf[2] (Value): null. fulfillment_status (Optional): string or
+         * null. Aggregate progress across the order's fulfillment quantities. Units refunded
+         * before handoff are no longer required. Value enum: "not_fulfilled",
+         * "partially_fulfilled", "fulfilled", "canceled", "not_applicable", "closed".
+         * fulfillment_status.anyOf[1] (Value): string. Aggregate progress across the order's
          * fulfillment quantities. Units refunded before handoff are no longer required. Value
          * enum: "not_fulfilled", "partially_fulfilled", "fulfilled", "canceled", "not_applicable",
-         * "closed". fulfillment_status.anyOf[1] (Value): string. Aggregate progress across the
-         * order's fulfillment quantities. Units refunded before handoff are no longer required.
-         * Value enum: "not_fulfilled", "partially_fulfilled", "fulfilled", "canceled",
-         * "not_applicable", "closed". fulfillment_status.anyOf[2] (Value): null. fulfillments
-         * (Optional): Array of {@link FulfillmentPreviousAttributes} or null. Fulfillments created
-         * for the order, each covering a set of its line items. fulfillments.anyOf[1] (Value):
-         * Array of {@link FulfillmentPreviousAttributes}. Fulfillments created for the order, each
-         * covering a set of its line items. fulfillments.anyOf[1][] (Value): {@link
+         * "closed". fulfillment_status.anyOf[2] (Value): null. fulfillments (Optional): Array of
+         * {@link FulfillmentPreviousAttributes} or null. Fulfillments created for the order, each
+         * covering a set of its line items. fulfillments.anyOf[1] (Value): Array of {@link
+         * FulfillmentPreviousAttributes}. Fulfillments created for the order, each covering a set
+         * of its line items. fulfillments.anyOf[1][] (Value): {@link
          * FulfillmentPreviousAttributes}. fulfillments.anyOf[2] (Value): null. gift_card_estimate
          * (Optional): {@link OrderGiftCardEstimatePreviousAttributes} or null. An estimate of how
          * the order balance splits between gift cards and the payment processor.
@@ -13109,21 +13501,20 @@ export type OrderRefundedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
          * the invoice, so it changes without advancing the order's `version`. `false` for an order
          * with no invoice, a draft or voided invoice, an invoice due on receipt, and an invoice
          * that is paid, credited or written off. is_on_payment_terms.anyOf[2] (Value): null.
-         * line_items (Optional): Array of {@link WebhookSnapshotOrderLineItemPreviousAttributes}
-         * or null. Items the order sells, each with its pricing, tax, and fulfillment quantities.
-         * line_items.anyOf[1] (Value): Array of {@link
-         * WebhookSnapshotOrderLineItemPreviousAttributes}. Items the order sells, each with its
-         * pricing, tax, and fulfillment quantities. line_items.anyOf[1][] (Value): {@link
-         * WebhookSnapshotOrderLineItemPreviousAttributes}. line_items.anyOf[2] (Value): null.
-         * merchant_id (Optional): string or null. ID of the merchant this resource belongs to.
-         * merchant_id.anyOf[1] (Value): string. ID of the merchant this resource belongs to.
-         * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. metadata
-         * (Optional): {@link MetadataMap} or null. Stored caller-owned key-value data. See
-         * `MetadataInput` for key, value, and size rules. metadata.anyOf[1] (Value): {@link
-         * MetadataMap}. metadata.anyOf[2] (Value): null. order_id (Optional): string or null.
-         * Unique identifier for this order, prefixed `ord_`. order_id.anyOf[1] (Value): string.
-         * Unique identifier for this order, prefixed `ord_`. Example:
-         * "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null. order_number
+         * line_items (Optional): Array of {@link OrderLineItemPreviousAttributes} or null. Items
+         * the order sells, each with its pricing, tax, and fulfillment quantities.
+         * line_items.anyOf[1] (Value): Array of {@link OrderLineItemPreviousAttributes}. Items the
+         * order sells, each with its pricing, tax, and fulfillment quantities.
+         * line_items.anyOf[1][] (Value): {@link OrderLineItemPreviousAttributes}.
+         * line_items.anyOf[2] (Value): null. merchant_id (Optional): string or null. ID of the
+         * merchant this resource belongs to. merchant_id.anyOf[1] (Value): string. ID of the
+         * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+         * merchant_id.anyOf[2] (Value): null. metadata (Optional): {@link MetadataMap} or null.
+         * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
+         * metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null.
+         * order_id (Optional): string or null. Unique identifier for this order, prefixed `ord_`.
+         * order_id.anyOf[1] (Value): string. Unique identifier for this order, prefixed `ord_`.
+         * Example: "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null. order_number
          * (Optional): string or null. Human-readable order number for receipts and merchant
          * reference. order_number.anyOf[1] (Value): string. Human-readable order number for
          * receipts and merchant reference. order_number.anyOf[2] (Value): null. origin (Optional):
@@ -13332,6 +13723,13 @@ export type OrderRefundedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
              */
             "available_store_credit"?: ((Array<OrderGiftCardSelectionPreviousAttributes>) | (null));
             /**
+             * Read the order after payment settles for billing details supplied by its Checkout or
+             * embedded payment credential. Omitted for buyer credentials and when no billing
+             * details were recorded. anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
+             * anyOf[2] (Value): null.
+             */
+            "billing_contact"?: ((BillingContactPreviousAttributes) | (null));
+            /**
              * Email and phone saved when payment started, from the pay request or checkout
              * session. After payment, Flint can fill an empty phone field on the linked customer
              * and can also fill an empty email field for checkout sessions. anyOf[1] (Value):
@@ -13354,10 +13752,10 @@ export type OrderRefundedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
             /**
              * Read the order after payment settles for billing details supplied by its Checkout or
              * embedded payment credential. Omitted for buyer credentials and when no billing
-             * details were recorded. anyOf[1] (Value): {@link
-             * CheckoutBillingContactPreviousAttributes}. anyOf[2] (Value): null.
+             * details were recorded. anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
+             * anyOf[2] (Value): null.
              */
-            "checkout_billing_contact"?: ((CheckoutBillingContactPreviousAttributes) | (null));
+            "checkout_billing_contact"?: ((BillingContactPreviousAttributes) | (null));
             /**
              * IDs of the checkout sessions opened for this order. anyOf[1] (Value): Array of
              * string. IDs of the checkout sessions opened for this order. anyOf[1][] (Value):
@@ -13476,12 +13874,11 @@ export type OrderRefundedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
             /**
              * Discounts applied to the order, each with its amount, status, and the line items and
              * charges it covers. anyOf[1] (Value): Array of {@link
-             * WebhookSnapshotOrderDiscountPreviousAttributes}. Discounts applied to the order,
-             * each with its amount, status, and the line items and charges it covers. anyOf[1][]
-             * (Value): {@link WebhookSnapshotOrderDiscountPreviousAttributes}. anyOf[2] (Value):
-             * null.
+             * OrderDiscountPreviousAttributes}. Discounts applied to the order, each with its
+             * amount, status, and the line items and charges it covers. anyOf[1][] (Value): {@link
+             * OrderDiscountPreviousAttributes}. anyOf[2] (Value): null.
              */
-            "discounts"?: ((Array<WebhookSnapshotOrderDiscountPreviousAttributes>) | (null));
+            "discounts"?: ((Array<OrderDiscountPreviousAttributes>) | (null));
             /**
              * Aggregate dispute state across the order's counted payment intents, excluding
              * payment_returned. Always returned to merchant credentials and omitted from buyer
@@ -13714,12 +14111,11 @@ export type OrderRefundedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
             "is_on_payment_terms"?: ((boolean) | (null));
             /**
              * Items the order sells, each with its pricing, tax, and fulfillment quantities.
-             * anyOf[1] (Value): Array of {@link WebhookSnapshotOrderLineItemPreviousAttributes}.
-             * Items the order sells, each with its pricing, tax, and fulfillment quantities.
-             * anyOf[1][] (Value): {@link WebhookSnapshotOrderLineItemPreviousAttributes}. anyOf[2]
-             * (Value): null.
+             * anyOf[1] (Value): Array of {@link OrderLineItemPreviousAttributes}. Items the order
+             * sells, each with its pricing, tax, and fulfillment quantities. anyOf[1][] (Value):
+             * {@link OrderLineItemPreviousAttributes}. anyOf[2] (Value): null.
              */
-            "line_items"?: ((Array<WebhookSnapshotOrderLineItemPreviousAttributes>) | (null));
+            "line_items"?: ((Array<OrderLineItemPreviousAttributes>) | (null));
             /**
              * ID of the merchant this resource belongs to. anyOf[1] (Value): string. ID of the
              * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
@@ -14077,10 +14473,15 @@ export type OrderRefundedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
      * previous_attributes.available_store_credit.anyOf[1][] (Value): {@link
      * OrderGiftCardSelectionPreviousAttributes}.
      * previous_attributes.available_store_credit.anyOf[2] (Value): null.
-     * previous_attributes.buyer_contact (Optional): {@link CheckoutBuyerContactPreviousAttributes}
-     * or null. Email and phone saved when payment started, from the pay request or checkout
-     * session. After payment, Flint can fill an empty phone field on the linked customer and can
-     * also fill an empty email field for checkout sessions.
+     * previous_attributes.billing_contact (Optional): {@link BillingContactPreviousAttributes} or
+     * null. Read the order after payment settles for billing details supplied by its Checkout or
+     * embedded payment credential. Omitted for buyer credentials and when no billing details were
+     * recorded. previous_attributes.billing_contact.anyOf[1] (Value): {@link
+     * BillingContactPreviousAttributes}. previous_attributes.billing_contact.anyOf[2] (Value):
+     * null. previous_attributes.buyer_contact (Optional): {@link
+     * CheckoutBuyerContactPreviousAttributes} or null. Email and phone saved when payment started,
+     * from the pay request or checkout session. After payment, Flint can fill an empty phone field
+     * on the linked customer and can also fill an empty email field for checkout sessions.
      * previous_attributes.buyer_contact.anyOf[1] (Value): {@link
      * CheckoutBuyerContactPreviousAttributes}. previous_attributes.buyer_contact.anyOf[2] (Value):
      * null. previous_attributes.buyer_note (Optional): string or null. A note to the buyer.
@@ -14094,18 +14495,18 @@ export type OrderRefundedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
      * previous_attributes.charges.anyOf[1][] (Value): {@link OrderChargePreviousAttributes}.
      * previous_attributes.charges.anyOf[2] (Value): null.
      * previous_attributes.checkout_billing_contact (Optional): {@link
-     * CheckoutBillingContactPreviousAttributes} or null. Read the order after payment settles for
-     * billing details supplied by its Checkout or embedded payment credential. Omitted for buyer
+     * BillingContactPreviousAttributes} or null. Read the order after payment settles for billing
+     * details supplied by its Checkout or embedded payment credential. Omitted for buyer
      * credentials and when no billing details were recorded.
      * previous_attributes.checkout_billing_contact.anyOf[1] (Value): {@link
-     * CheckoutBillingContactPreviousAttributes}.
-     * previous_attributes.checkout_billing_contact.anyOf[2] (Value): null.
-     * previous_attributes.checkout_session_ids (Optional): Array of string or null. IDs of the
-     * checkout sessions opened for this order. previous_attributes.checkout_session_ids.anyOf[1]
-     * (Value): Array of string. IDs of the checkout sessions opened for this order.
-     * previous_attributes.checkout_session_ids.anyOf[1][] (Value): string. Example:
-     * "cs_01KEZF7C004JRWFW43H037MQRN". previous_attributes.checkout_session_ids.anyOf[2] (Value):
-     * null. previous_attributes.client_reference (Optional): string or null. Your server sets this
+     * BillingContactPreviousAttributes}. previous_attributes.checkout_billing_contact.anyOf[2]
+     * (Value): null. previous_attributes.checkout_session_ids (Optional): Array of string or null.
+     * IDs of the checkout sessions opened for this order.
+     * previous_attributes.checkout_session_ids.anyOf[1] (Value): Array of string. IDs of the
+     * checkout sessions opened for this order. previous_attributes.checkout_session_ids.anyOf[1][]
+     * (Value): string. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
+     * previous_attributes.checkout_session_ids.anyOf[2] (Value): null.
+     * previous_attributes.client_reference (Optional): string or null. Your server sets this
      * reference when it creates the checkout session or order. For checkout started from a payment
      * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
      * verify it before using it to identify the buyer. `null` when no reference was set. Available
@@ -14187,14 +14588,12 @@ export type OrderRefundedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
      * the customer the buyer verified. previous_attributes.delivery_destination.anyOf[1] (Value):
      * {@link OrderDeliveryDestinationPreviousAttributes}.
      * previous_attributes.delivery_destination.anyOf[2] (Value): null.
-     * previous_attributes.discounts (Optional): Array of {@link
-     * WebhookSnapshotOrderDiscountPreviousAttributes} or null. Discounts applied to the order,
-     * each with its amount, status, and the line items and charges it covers.
-     * previous_attributes.discounts.anyOf[1] (Value): Array of {@link
-     * WebhookSnapshotOrderDiscountPreviousAttributes}. Discounts applied to the order, each with
-     * its amount, status, and the line items and charges it covers.
-     * previous_attributes.discounts.anyOf[1][] (Value): {@link
-     * WebhookSnapshotOrderDiscountPreviousAttributes}. previous_attributes.discounts.anyOf[2]
+     * previous_attributes.discounts (Optional): Array of {@link OrderDiscountPreviousAttributes}
+     * or null. Discounts applied to the order, each with its amount, status, and the line items
+     * and charges it covers. previous_attributes.discounts.anyOf[1] (Value): Array of {@link
+     * OrderDiscountPreviousAttributes}. Discounts applied to the order, each with its amount,
+     * status, and the line items and charges it covers. previous_attributes.discounts.anyOf[1][]
+     * (Value): {@link OrderDiscountPreviousAttributes}. previous_attributes.discounts.anyOf[2]
      * (Value): null. previous_attributes.dispute_status (Optional): string or null. Aggregate
      * dispute state across the order's counted payment intents, excluding payment_returned. Always
      * returned to merchant credentials and omitted from buyer reads. Open states take precedence
@@ -14360,16 +14759,15 @@ export type OrderRefundedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
      * invoice, so it changes without advancing the order's `version`. `false` for an order with no
      * invoice, a draft or voided invoice, an invoice due on receipt, and an invoice that is paid,
      * credited or written off. previous_attributes.is_on_payment_terms.anyOf[2] (Value): null.
-     * previous_attributes.line_items (Optional): Array of {@link
-     * WebhookSnapshotOrderLineItemPreviousAttributes} or null. Items the order sells, each with
-     * its pricing, tax, and fulfillment quantities. previous_attributes.line_items.anyOf[1]
-     * (Value): Array of {@link WebhookSnapshotOrderLineItemPreviousAttributes}. Items the order
-     * sells, each with its pricing, tax, and fulfillment quantities.
-     * previous_attributes.line_items.anyOf[1][] (Value): {@link
-     * WebhookSnapshotOrderLineItemPreviousAttributes}. previous_attributes.line_items.anyOf[2]
-     * (Value): null. previous_attributes.merchant_id (Optional): string or null. ID of the
-     * merchant this resource belongs to. previous_attributes.merchant_id.anyOf[1] (Value): string.
-     * ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.line_items (Optional): Array of {@link OrderLineItemPreviousAttributes}
+     * or null. Items the order sells, each with its pricing, tax, and fulfillment quantities.
+     * previous_attributes.line_items.anyOf[1] (Value): Array of {@link
+     * OrderLineItemPreviousAttributes}. Items the order sells, each with its pricing, tax, and
+     * fulfillment quantities. previous_attributes.line_items.anyOf[1][] (Value): {@link
+     * OrderLineItemPreviousAttributes}. previous_attributes.line_items.anyOf[2] (Value): null.
+     * previous_attributes.merchant_id (Optional): string or null. ID of the merchant this resource
+     * belongs to. previous_attributes.merchant_id.anyOf[1] (Value): string. ID of the merchant
+     * this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
      * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
      * (Optional): {@link MetadataMap} or null. Stored caller-owned key-value data. See
      * `MetadataInput` for key, value, and size rules. previous_attributes.metadata.anyOf[1]
@@ -14613,10 +15011,15 @@ export type OrderRefundedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
          * checkout email confirmation. Omitted when no credit is available.
          * available_store_credit.anyOf[1][] (Value): {@link
          * OrderGiftCardSelectionPreviousAttributes}. available_store_credit.anyOf[2] (Value):
-         * null. buyer_contact (Optional): {@link CheckoutBuyerContactPreviousAttributes} or null.
-         * Email and phone saved when payment started, from the pay request or checkout session.
-         * After payment, Flint can fill an empty phone field on the linked customer and can also
-         * fill an empty email field for checkout sessions. buyer_contact.anyOf[1] (Value): {@link
+         * null. billing_contact (Optional): {@link BillingContactPreviousAttributes} or null. Read
+         * the order after payment settles for billing details supplied by its Checkout or embedded
+         * payment credential. Omitted for buyer credentials and when no billing details were
+         * recorded. billing_contact.anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
+         * billing_contact.anyOf[2] (Value): null. buyer_contact (Optional): {@link
+         * CheckoutBuyerContactPreviousAttributes} or null. Email and phone saved when payment
+         * started, from the pay request or checkout session. After payment, Flint can fill an
+         * empty phone field on the linked customer and can also fill an empty email field for
+         * checkout sessions. buyer_contact.anyOf[1] (Value): {@link
          * CheckoutBuyerContactPreviousAttributes}. buyer_contact.anyOf[2] (Value): null.
          * buyer_note (Optional): string or null. A note to the buyer. buyer_note.anyOf[1] (Value):
          * string. A note to the buyer. buyer_note.anyOf[2] (Value): null. charges (Optional):
@@ -14626,36 +15029,36 @@ export type OrderRefundedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
          * to the order, such as delivery or service fees, each with its applied amount, tax, and
          * refunded amount. charges.anyOf[1][] (Value): {@link OrderChargePreviousAttributes}.
          * charges.anyOf[2] (Value): null. checkout_billing_contact (Optional): {@link
-         * CheckoutBillingContactPreviousAttributes} or null. Read the order after payment settles
-         * for billing details supplied by its Checkout or embedded payment credential. Omitted for
+         * BillingContactPreviousAttributes} or null. Read the order after payment settles for
+         * billing details supplied by its Checkout or embedded payment credential. Omitted for
          * buyer credentials and when no billing details were recorded.
-         * checkout_billing_contact.anyOf[1] (Value): {@link
-         * CheckoutBillingContactPreviousAttributes}. checkout_billing_contact.anyOf[2] (Value):
-         * null. checkout_session_ids (Optional): Array of string or null. IDs of the checkout
-         * sessions opened for this order. checkout_session_ids.anyOf[1] (Value): Array of string.
-         * IDs of the checkout sessions opened for this order. checkout_session_ids.anyOf[1][]
-         * (Value): string. Example: "cs_01KEZF7C004JRWFW43H037MQRN". checkout_session_ids.anyOf[2]
-         * (Value): null. client_reference (Optional): string or null. Your server sets this
-         * reference when it creates the checkout session or order. For checkout started from a
-         * payment link or shop, the buyer's browser sets it. Treat a browser-supplied reference as
-         * a claim and verify it before using it to identify the buyer. `null` when no reference
-         * was set. Available only to merchant credentials and in webhooks. Always present with
-         * merchant credentials. client_reference.anyOf[1] (Value): string. Your server sets this
-         * reference when it creates the checkout session or order. For checkout started from a
-         * payment link or shop, the buyer's browser sets it. Treat a browser-supplied reference as
-         * a claim and verify it before using it to identify the buyer. `null` when no reference
-         * was set. Available only to merchant credentials and in webhooks. Always present with
-         * merchant credentials. minLength: 1. maxLength: 255. client_reference.anyOf[2] (Value):
-         * null. closed_at (Optional): string or null. When the order last closed. Present exactly
-         * when status is closed. closed_at.anyOf[1] (Value): string. When the order last closed.
-         * Present exactly when status is closed. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". closed_at.anyOf[2] (Value): null. closed_reason (Optional):
-         * string or null. Why the order closed. Present exactly when status is closed. Flint
-         * returns other for an unrecognized reason and may add new values. Value enum:
-         * "invoice_voided", "paid", "closed_by_merchant", "checkout_expired", "written_off",
-         * "superseded", "return_resolution_canceled", "other". closed_reason.anyOf[1] (Value):
-         * string. Why the order closed. Present exactly when status is closed. Flint returns other
-         * for an unrecognized reason and may add new values. Value enum: "invoice_voided", "paid",
+         * checkout_billing_contact.anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
+         * checkout_billing_contact.anyOf[2] (Value): null. checkout_session_ids (Optional): Array
+         * of string or null. IDs of the checkout sessions opened for this order.
+         * checkout_session_ids.anyOf[1] (Value): Array of string. IDs of the checkout sessions
+         * opened for this order. checkout_session_ids.anyOf[1][] (Value): string. Example:
+         * "cs_01KEZF7C004JRWFW43H037MQRN". checkout_session_ids.anyOf[2] (Value): null.
+         * client_reference (Optional): string or null. Your server sets this reference when it
+         * creates the checkout session or order. For checkout started from a payment link or shop,
+         * the buyer's browser sets it. Treat a browser-supplied reference as a claim and verify it
+         * before using it to identify the buyer. `null` when no reference was set. Available only
+         * to merchant credentials and in webhooks. Always present with merchant credentials.
+         * client_reference.anyOf[1] (Value): string. Your server sets this reference when it
+         * creates the checkout session or order. For checkout started from a payment link or shop,
+         * the buyer's browser sets it. Treat a browser-supplied reference as a claim and verify it
+         * before using it to identify the buyer. `null` when no reference was set. Available only
+         * to merchant credentials and in webhooks. Always present with merchant credentials.
+         * minLength: 1. maxLength: 255. client_reference.anyOf[2] (Value): null. closed_at
+         * (Optional): string or null. When the order last closed. Present exactly when status is
+         * closed. closed_at.anyOf[1] (Value): string. When the order last closed. Present exactly
+         * when status is closed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * closed_at.anyOf[2] (Value): null. closed_reason (Optional): string or null. Why the
+         * order closed. Present exactly when status is closed. Flint returns other for an
+         * unrecognized reason and may add new values. Value enum: "invoice_voided", "paid",
+         * "closed_by_merchant", "checkout_expired", "written_off", "superseded",
+         * "return_resolution_canceled", "other". closed_reason.anyOf[1] (Value): string. Why the
+         * order closed. Present exactly when status is closed. Flint returns other for an
+         * unrecognized reason and may add new values. Value enum: "invoice_voided", "paid",
          * "closed_by_merchant", "checkout_expired", "written_off", "superseded",
          * "return_resolution_canceled", "other". closed_reason.anyOf[2] (Value): null.
          * closed_reason_message (Optional): string or null. The caller note supplied when closing
@@ -14709,46 +15112,45 @@ export type OrderRefundedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
          * changes do not replace it. Omitted for a checkout session credential that doesn't act
          * for the customer the buyer verified. delivery_destination.anyOf[1] (Value): {@link
          * OrderDeliveryDestinationPreviousAttributes}. delivery_destination.anyOf[2] (Value):
-         * null. discounts (Optional): Array of {@link
-         * WebhookSnapshotOrderDiscountPreviousAttributes} or null. Discounts applied to the order,
-         * each with its amount, status, and the line items and charges it covers.
-         * discounts.anyOf[1] (Value): Array of {@link
-         * WebhookSnapshotOrderDiscountPreviousAttributes}. Discounts applied to the order, each
-         * with its amount, status, and the line items and charges it covers. discounts.anyOf[1][]
-         * (Value): {@link WebhookSnapshotOrderDiscountPreviousAttributes}. discounts.anyOf[2]
-         * (Value): null. dispute_status (Optional): string or null. Aggregate dispute state across
-         * the order's counted payment intents, excluding payment_returned. Always returned to
-         * merchant credentials and omitted from buyer reads. Open states take precedence in this
-         * order: needs_response, under_review, inquiry_needs_response, inquiry_under_review,
-         * other. Otherwise the most severe closed state wins: lost, won, prevented,
-         * inquiry_closed; none when no disputes count. List individual cases with GET
+         * null. discounts (Optional): Array of {@link OrderDiscountPreviousAttributes} or null.
+         * Discounts applied to the order, each with its amount, status, and the line items and
+         * charges it covers. discounts.anyOf[1] (Value): Array of {@link
+         * OrderDiscountPreviousAttributes}. Discounts applied to the order, each with its amount,
+         * status, and the line items and charges it covers. discounts.anyOf[1][] (Value): {@link
+         * OrderDiscountPreviousAttributes}. discounts.anyOf[2] (Value): null. dispute_status
+         * (Optional): string or null. Aggregate dispute state across the order's counted payment
+         * intents, excluding payment_returned. Always returned to merchant credentials and omitted
+         * from buyer reads. Open states take precedence in this order: needs_response,
+         * under_review, inquiry_needs_response, inquiry_under_review, other. Otherwise the most
+         * severe closed state wins: lost, won, prevented, inquiry_closed; none when no disputes
+         * count. List individual cases with GET /v1/disputes?order_id={order_id}. Always present
+         * with merchant credentials. Value enum: "none", "inquiry_needs_response",
+         * "inquiry_under_review", "inquiry_closed", "needs_response", "under_review", "won",
+         * "lost", "prevented", "other". dispute_status.anyOf[1] (Value): string. Aggregate dispute
+         * state across the order's counted payment intents, excluding payment_returned. Always
+         * returned to merchant credentials and omitted from buyer reads. Open states take
+         * precedence in this order: needs_response, under_review, inquiry_needs_response,
+         * inquiry_under_review, other. Otherwise the most severe closed state wins: lost, won,
+         * prevented, inquiry_closed; none when no disputes count. List individual cases with GET
          * /v1/disputes?order_id={order_id}. Always present with merchant credentials. Value enum:
          * "none", "inquiry_needs_response", "inquiry_under_review", "inquiry_closed",
          * "needs_response", "under_review", "won", "lost", "prevented", "other".
-         * dispute_status.anyOf[1] (Value): string. Aggregate dispute state across the order's
-         * counted payment intents, excluding payment_returned. Always returned to merchant
-         * credentials and omitted from buyer reads. Open states take precedence in this order:
-         * needs_response, under_review, inquiry_needs_response, inquiry_under_review, other.
-         * Otherwise the most severe closed state wins: lost, won, prevented, inquiry_closed; none
-         * when no disputes count. List individual cases with GET /v1/disputes?order_id={order_id}.
-         * Always present with merchant credentials. Value enum: "none", "inquiry_needs_response",
-         * "inquiry_under_review", "inquiry_closed", "needs_response", "under_review", "won",
-         * "lost", "prevented", "other". dispute_status.anyOf[2] (Value): null.
-         * external_reference_id (Optional): string or null. Caller-owned identifier for this
-         * resource in an external system. external_reference_id.anyOf[1] (Value): string.
-         * Caller-owned identifier for this resource in an external system. maxLength: 255.
-         * Example: "warehouse-1842". external_reference_id.anyOf[2] (Value): null.
-         * fulfillment_status (Optional): string or null. Aggregate progress across the order's
+         * dispute_status.anyOf[2] (Value): null. external_reference_id (Optional): string or null.
+         * Caller-owned identifier for this resource in an external system.
+         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
+         * resource in an external system. maxLength: 255. Example: "warehouse-1842".
+         * external_reference_id.anyOf[2] (Value): null. fulfillment_status (Optional): string or
+         * null. Aggregate progress across the order's fulfillment quantities. Units refunded
+         * before handoff are no longer required. Value enum: "not_fulfilled",
+         * "partially_fulfilled", "fulfilled", "canceled", "not_applicable", "closed".
+         * fulfillment_status.anyOf[1] (Value): string. Aggregate progress across the order's
          * fulfillment quantities. Units refunded before handoff are no longer required. Value
          * enum: "not_fulfilled", "partially_fulfilled", "fulfilled", "canceled", "not_applicable",
-         * "closed". fulfillment_status.anyOf[1] (Value): string. Aggregate progress across the
-         * order's fulfillment quantities. Units refunded before handoff are no longer required.
-         * Value enum: "not_fulfilled", "partially_fulfilled", "fulfilled", "canceled",
-         * "not_applicable", "closed". fulfillment_status.anyOf[2] (Value): null. fulfillments
-         * (Optional): Array of {@link FulfillmentPreviousAttributes} or null. Fulfillments created
-         * for the order, each covering a set of its line items. fulfillments.anyOf[1] (Value):
-         * Array of {@link FulfillmentPreviousAttributes}. Fulfillments created for the order, each
-         * covering a set of its line items. fulfillments.anyOf[1][] (Value): {@link
+         * "closed". fulfillment_status.anyOf[2] (Value): null. fulfillments (Optional): Array of
+         * {@link FulfillmentPreviousAttributes} or null. Fulfillments created for the order, each
+         * covering a set of its line items. fulfillments.anyOf[1] (Value): Array of {@link
+         * FulfillmentPreviousAttributes}. Fulfillments created for the order, each covering a set
+         * of its line items. fulfillments.anyOf[1][] (Value): {@link
          * FulfillmentPreviousAttributes}. fulfillments.anyOf[2] (Value): null. gift_card_estimate
          * (Optional): {@link OrderGiftCardEstimatePreviousAttributes} or null. An estimate of how
          * the order balance splits between gift cards and the payment processor.
@@ -14868,21 +15270,20 @@ export type OrderRefundedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
          * the invoice, so it changes without advancing the order's `version`. `false` for an order
          * with no invoice, a draft or voided invoice, an invoice due on receipt, and an invoice
          * that is paid, credited or written off. is_on_payment_terms.anyOf[2] (Value): null.
-         * line_items (Optional): Array of {@link WebhookSnapshotOrderLineItemPreviousAttributes}
-         * or null. Items the order sells, each with its pricing, tax, and fulfillment quantities.
-         * line_items.anyOf[1] (Value): Array of {@link
-         * WebhookSnapshotOrderLineItemPreviousAttributes}. Items the order sells, each with its
-         * pricing, tax, and fulfillment quantities. line_items.anyOf[1][] (Value): {@link
-         * WebhookSnapshotOrderLineItemPreviousAttributes}. line_items.anyOf[2] (Value): null.
-         * merchant_id (Optional): string or null. ID of the merchant this resource belongs to.
-         * merchant_id.anyOf[1] (Value): string. ID of the merchant this resource belongs to.
-         * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. metadata
-         * (Optional): {@link MetadataMap} or null. Stored caller-owned key-value data. See
-         * `MetadataInput` for key, value, and size rules. metadata.anyOf[1] (Value): {@link
-         * MetadataMap}. metadata.anyOf[2] (Value): null. order_id (Optional): string or null.
-         * Unique identifier for this order, prefixed `ord_`. order_id.anyOf[1] (Value): string.
-         * Unique identifier for this order, prefixed `ord_`. Example:
-         * "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null. order_number
+         * line_items (Optional): Array of {@link OrderLineItemPreviousAttributes} or null. Items
+         * the order sells, each with its pricing, tax, and fulfillment quantities.
+         * line_items.anyOf[1] (Value): Array of {@link OrderLineItemPreviousAttributes}. Items the
+         * order sells, each with its pricing, tax, and fulfillment quantities.
+         * line_items.anyOf[1][] (Value): {@link OrderLineItemPreviousAttributes}.
+         * line_items.anyOf[2] (Value): null. merchant_id (Optional): string or null. ID of the
+         * merchant this resource belongs to. merchant_id.anyOf[1] (Value): string. ID of the
+         * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+         * merchant_id.anyOf[2] (Value): null. metadata (Optional): {@link MetadataMap} or null.
+         * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
+         * metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null.
+         * order_id (Optional): string or null. Unique identifier for this order, prefixed `ord_`.
+         * order_id.anyOf[1] (Value): string. Unique identifier for this order, prefixed `ord_`.
+         * Example: "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null. order_number
          * (Optional): string or null. Human-readable order number for receipts and merchant
          * reference. order_number.anyOf[1] (Value): string. Human-readable order number for
          * receipts and merchant reference. order_number.anyOf[2] (Value): null. origin (Optional):
@@ -15091,6 +15492,13 @@ export type OrderRefundedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
              */
             "available_store_credit"?: ((Array<OrderGiftCardSelectionPreviousAttributes>) | (null));
             /**
+             * Read the order after payment settles for billing details supplied by its Checkout or
+             * embedded payment credential. Omitted for buyer credentials and when no billing
+             * details were recorded. anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
+             * anyOf[2] (Value): null.
+             */
+            "billing_contact"?: ((BillingContactPreviousAttributes) | (null));
+            /**
              * Email and phone saved when payment started, from the pay request or checkout
              * session. After payment, Flint can fill an empty phone field on the linked customer
              * and can also fill an empty email field for checkout sessions. anyOf[1] (Value):
@@ -15113,10 +15521,10 @@ export type OrderRefundedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
             /**
              * Read the order after payment settles for billing details supplied by its Checkout or
              * embedded payment credential. Omitted for buyer credentials and when no billing
-             * details were recorded. anyOf[1] (Value): {@link
-             * CheckoutBillingContactPreviousAttributes}. anyOf[2] (Value): null.
+             * details were recorded. anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
+             * anyOf[2] (Value): null.
              */
-            "checkout_billing_contact"?: ((CheckoutBillingContactPreviousAttributes) | (null));
+            "checkout_billing_contact"?: ((BillingContactPreviousAttributes) | (null));
             /**
              * IDs of the checkout sessions opened for this order. anyOf[1] (Value): Array of
              * string. IDs of the checkout sessions opened for this order. anyOf[1][] (Value):
@@ -15235,12 +15643,11 @@ export type OrderRefundedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
             /**
              * Discounts applied to the order, each with its amount, status, and the line items and
              * charges it covers. anyOf[1] (Value): Array of {@link
-             * WebhookSnapshotOrderDiscountPreviousAttributes}. Discounts applied to the order,
-             * each with its amount, status, and the line items and charges it covers. anyOf[1][]
-             * (Value): {@link WebhookSnapshotOrderDiscountPreviousAttributes}. anyOf[2] (Value):
-             * null.
+             * OrderDiscountPreviousAttributes}. Discounts applied to the order, each with its
+             * amount, status, and the line items and charges it covers. anyOf[1][] (Value): {@link
+             * OrderDiscountPreviousAttributes}. anyOf[2] (Value): null.
              */
-            "discounts"?: ((Array<WebhookSnapshotOrderDiscountPreviousAttributes>) | (null));
+            "discounts"?: ((Array<OrderDiscountPreviousAttributes>) | (null));
             /**
              * Aggregate dispute state across the order's counted payment intents, excluding
              * payment_returned. Always returned to merchant credentials and omitted from buyer
@@ -15473,12 +15880,11 @@ export type OrderRefundedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
             "is_on_payment_terms"?: ((boolean) | (null));
             /**
              * Items the order sells, each with its pricing, tax, and fulfillment quantities.
-             * anyOf[1] (Value): Array of {@link WebhookSnapshotOrderLineItemPreviousAttributes}.
-             * Items the order sells, each with its pricing, tax, and fulfillment quantities.
-             * anyOf[1][] (Value): {@link WebhookSnapshotOrderLineItemPreviousAttributes}. anyOf[2]
-             * (Value): null.
+             * anyOf[1] (Value): Array of {@link OrderLineItemPreviousAttributes}. Items the order
+             * sells, each with its pricing, tax, and fulfillment quantities. anyOf[1][] (Value):
+             * {@link OrderLineItemPreviousAttributes}. anyOf[2] (Value): null.
              */
-            "line_items"?: ((Array<WebhookSnapshotOrderLineItemPreviousAttributes>) | (null));
+            "line_items"?: ((Array<OrderLineItemPreviousAttributes>) | (null));
             /**
              * ID of the merchant this resource belongs to. anyOf[1] (Value): string. ID of the
              * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
@@ -15877,6 +16283,8 @@ export type OrderSettlementAmounts = ({
      * owes. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      */
     "released_money": MoneyValue;
+    /** Monetary amount represented as integer minor units plus an ISO 4217 currency code. */
+    "remaining_refundable_money"?: MoneyValue;
     /**
      * Value order edits removed from the order, which it no longer owes: removed units' value plus
      * each edit's charge_refunds[].amount_money, whether that value was refunded or applied to
@@ -15969,6 +16377,11 @@ export type OrderSettlementAmountsPreviousAttributes = ({
      */
     "released_money"?: ((MoneyValuePreviousAttributes) | (null));
     /**
+     * Monetary amount represented as integer minor units plus an ISO 4217 currency code. anyOf[1]
+     * (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "remaining_refundable_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
      * Value order edits removed from the order, which it no longer owes: removed units' value plus
      * each edit's charge_refunds[].amount_money, whether that value was refunded or applied to
      * lines the edit added. This reduces outstanding_money without changing paid_money or
@@ -15991,37 +16404,11 @@ export type OrderSettlementAmountsPreviousAttributes = ({
 })
     & (Exclude<SettlementAmountsPreviousAttributes & object, readonly unknown[]>);
 /**
- * The bill settlement amounts plus order overpayments, settled tips, debt discharged by final
- * capture, and value order edits removed. Money collected, returned, waived, and still owed on a
- * bill.
+ * Order settlement amounts with the net dispute loss available to eligible buyer credentials. The
+ * bill settlement amounts plus order overpayments, settled tips, debt discharged by final capture,
+ * and value order edits removed. Money collected, returned, waived, and still owed on a bill.
  */
 export type OrderSettlementDetails = ({
-    /**
-     * Principal lost to chargebacks on counted order payments. A later win removes that dispute
-     * from this amount. Excludes dispute fees and does not reopen outstanding_money. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "dispute_lost_money": MoneyValue;
-    /**
-     * Principal of open chargebacks on counted order payments. Inquiries and disputes on
-     * payment_returned payments contribute zero. Open disputes do not reduce net_collected_money.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "disputed_money": MoneyValue;
-    /**
-     * Remaining money available for an order refund when an exchange affects the order. Excludes
-     * return credit and payments reserved for processing refunds or applied to the exchange.
-     * Present on affected order reads, including when the amount is zero. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "exchange_refundable_money"?: MoneyValue;
-    /**
-     * Collected principal: paid_money minus refunded_money minus dispute_lost_money. Can be
-     * negative when refunds and lost disputes exceed payments. Excludes processing and dispute
-     * fees; open disputes do not reduce this amount. Signed monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code.
-     */
-    "net_collected_money": MoneyValue;
     /**
      * Principal lost to disputes and bank returns on counted order payments, less confirmed
      * reinstatements. An unverified case contributes its full counted loss. Available on buyer
@@ -16029,70 +16416,8 @@ export type OrderSettlementDetails = ({
      * amount represented as integer minor units plus an ISO 4217 currency code.
      */
     "net_dispute_lost_money"?: MoneyValue;
-    /**
-     * Money collected beyond what the order is owed and still held: not refunded and not taken
-     * back by a lost dispute or bank return. Write-offs do not create overpayments, and neither
-     * does value order edits removed: an edit's unrefunded_money reports what it still owes the
-     * buyer. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "overpaid_money": MoneyValue;
-    /**
-     * Collected order money reserved for refunds that are still processing. It reduces what can be
-     * refunded as soon as Flint records the refund. Present when the amount is greater than zero.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "pending_refund_money"?: MoneyValue;
-    /**
-     * Authorized money a final capture released instead of collecting, which the order no longer
-     * owes. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "released_money": MoneyValue;
-    /**
-     * Value order edits removed from the order, which it no longer owes: removed units' value plus
-     * each edit's charge_refunds[].amount_money, whether that value was refunded or applied to
-     * lines the edit added. This reduces outstanding_money without changing paid_money or
-     * refunded_money. Monetary amount represented as integer minor units plus an ISO 4217 currency
-     * code.
-     */
-    "removed_money": MoneyValue;
-    /**
-     * Portion of the collected money settled as tips. Monetary amount represented as integer minor
-     * units plus an ISO 4217 currency code.
-     */
-    "settled_tip_money": MoneyValue;
-    /**
-     * Remaining money available for an order refund while the order funds a subscription renewal
-     * or change. Excludes money reserved for the credit, exchanges, and processing refunds.
-     * Present on affected order reads, including when the amount is zero. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "subscription_credit_refundable_money"?: MoneyValue;
-    /**
-     * Money still owed on the bill, never below zero. Refunds return money already collected and
-     * do not add to it. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "outstanding_money": MoneyValue;
-    /**
-     * Money collected toward the bill, net of reversed payments. Excludes written-off debt. On
-     * orders, dispute losses do not reduce this amount. Monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code.
-     */
-    "paid_money": MoneyValue;
-    /**
-     * Money returned to the buyer from what was collected toward the bill. On orders, this counts
-     * successful refunds. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "refunded_money": MoneyValue;
-    /**
-     * Owed money waived as uncollectible. Reduces outstanding_money without increasing paid_money
-     * or net_collected_money. Cannot be refunded or used to fund an exchange. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "written_off_money": MoneyValue;
 })
-    & (Exclude<SettlementAmounts & object, readonly unknown[]>);
+    & (Exclude<OrderSettlementAmounts & object, readonly unknown[]>);
 /**
  * An order's tax state, including its mode, price mode, status, location, exemption, and tax
  * breakdowns.
@@ -16430,548 +16755,3 @@ export type OrderTaxCallbackEvaluationPreviousAttributes = {
      */
     "tax_calculation_evaluation_id"?: ((string) | (null));
 };
-/**
- * One externally supplied order tax component, with its jurisdiction and either a flat amount or a
- * percentage.
- */
-export type OrderTaxComponentRequest = ({
-    /**
-     * How the tax is figured: a percentage of the taxable amount, or a fixed amount. Default:
-     * "flat_amount". Value enum: "flat_amount".
-     */
-    "calculation_type"?: "flat_amount" | (string & {});
-    /**
-     * Flat tax in the order currency. The amount must be at least 1 minor unit; otherwise Flint
-     * fails with `INVALID_REQUEST` and an `INVALID_VALUE` detail on `flat_money`. The amount and
-     * every computed order amount must not exceed 99999999 minor units ($999,999.99 USD). Flint
-     * rejects an input or calculation above this ceiling with INVALID_REQUEST and detail
-     * INVALID_VALUE at the responsible input field. Lower payment option limits can apply.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code. amount
-     * (Required): integer string. Use an integer string (decimal digits), not a floating-point
-     * number. Format: int64. minimum: 1. Amount in the currency's minor unit, such as cents for
-     * USD. Use an integer string (decimal digits), not a floating-point number. Format: int64.
-     * minimum: 0. currency (Required): string. Three-letter uppercase ISO 4217 currency code for
-     * this amount, such as USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-     */
-    "flat_money": ({
-        /**
-         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
-         * minimum: 1.
-         */
-        "amount"?: `${bigint}`;
-    })
-        & (Exclude<MoneyValue & object, readonly unknown[]>);
-    /**
-     * The taxing jurisdiction this component's tax is owed to. The taxing jurisdiction of an
-     * externally supplied tax component, identified by code, level, name, state, and country.
-     */
-    "jurisdiction": TaxJurisdiction;
-    /**
-     * Tax rate in percentage points, from 0 to 100 with up to four decimal places: `6.5` is 6.5%.
-     * Send it with a `percentage` component; a `flat_amount` component doesn't take it.
-     * multipleOf: 0.0001.
-     */
-    "percent"?: number;
-    /**
-     * The kind of tax this component collects. Default: "retail_delivery_fee". Value enum:
-     * "retail_delivery_fee".
-     */
-    "tax_type"?: "retail_delivery_fee" | (string & {});
-});
-/**
- * One externally supplied order tax component, with its jurisdiction and either a flat amount or a
- * percentage.
- */
-export type OrderTaxComponentRequestInput = ({
-    /**
-     * How the tax is figured: a percentage of the taxable amount, or a fixed amount. Default:
-     * "flat_amount". Value enum: "flat_amount".
-     */
-    "calculation_type"?: "flat_amount";
-    /**
-     * Flat tax in the order currency. The amount must be at least 1 minor unit; otherwise Flint
-     * fails with `INVALID_REQUEST` and an `INVALID_VALUE` detail on `flat_money`. The amount and
-     * every computed order amount must not exceed 99999999 minor units ($999,999.99 USD). Flint
-     * rejects an input or calculation above this ceiling with INVALID_REQUEST and detail
-     * INVALID_VALUE at the responsible input field. Lower payment option limits can apply.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code. amount
-     * (Required): integer string. Use an integer string (decimal digits), not a floating-point
-     * number. Format: int64. minimum: 1. Amount in the currency's minor unit, such as cents for
-     * USD. Use an integer string (decimal digits), not a floating-point number. Format: int64.
-     * minimum: 0. currency (Required): string. Three-letter uppercase ISO 4217 currency code for
-     * this amount, such as USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-     */
-    "flat_money": ({
-        /**
-         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
-         * minimum: 1.
-         */
-        "amount"?: `${bigint}` | bigint;
-    })
-        & (Exclude<MoneyValueInput & object, readonly unknown[]>);
-    /**
-     * The taxing jurisdiction this component's tax is owed to. The taxing jurisdiction of an
-     * externally supplied tax component, identified by code, level, name, state, and country.
-     */
-    "jurisdiction": OrderTaxJurisdictionRequestInput;
-    /**
-     * Tax rate in percentage points, from 0 to 100 with up to four decimal places: `6.5` is 6.5%.
-     * Send it with a `percentage` component; a `flat_amount` component doesn't take it.
-     * multipleOf: 0.0001.
-     */
-    "percent"?: number;
-    /**
-     * The kind of tax this component collects. Default: "retail_delivery_fee". Value enum:
-     * "retail_delivery_fee".
-     */
-    "tax_type"?: "retail_delivery_fee";
-})
-    & ({
-    "percent"?: never;
-});
-/**
- * The exemption assessment recorded for an order or invoice, frozen when tax commits. Fields
- * absent from historical snapshots stay omitted.
- */
-export type OrderTaxExemption = {
-    /** Certificate number recorded at assessment. Omitted when none was recorded. */
-    "certificate_number"?: string;
-    /**
-     * Jurisdictions covered by the exemption at assessment. Omitted when no coverage was recorded.
-     * Replaced as a whole: send every field you want to keep. Covers all US states or an explicit
-     * list of US states and DC.
-     */
-    "coverage"?: CustomerTaxExemptionCoverage;
-    /**
-     * ID of the customer the exemption was assessed from, when one was linked. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id"?: string;
-    /**
-     * Customer exemption record used for this assessment. Omitted for blanket flags, order
-     * declarations, and older snapshots. Example: "ctex_01KEZF7C009N0YTK0NMWP1XZPW".
-     */
-    "customer_tax_exemption_id"?: string;
-    /**
-     * Last day of the selected record's exemption, inclusive. Omitted when no end date was
-     * recorded. Format: date. Example: "2026-08-02".
-     */
-    "end_date"?: string;
-    /**
-     * Merchant-only reference to supporting evidence recorded at assessment. Buyer views omit it.
-     * Never printed on buyer documents.
-     */
-    "evidence_reference"?: string;
-    /**
-     * Exemption reason recorded at assessment. Omitted when no reason was recorded. Value enum:
-     * "federal_government", "state_or_local_government", "tribal_government", "foreign_diplomat",
-     * "charitable_organization", "religious_organization", "educational_organization", "resale",
-     * "agricultural_production", "industrial_production", "direct_pay_permit", "direct_mail",
-     * "other".
-     */
-    "reason"?: "federal_government"
-        | "state_or_local_government"
-        | "tribal_government"
-        | "foreign_diplomat"
-        | "charitable_organization"
-        | "religious_organization"
-        | "educational_organization"
-        | "resale"
-        | "agricultural_production"
-        | "industrial_production"
-        | "direct_pay_permit"
-        | "direct_mail"
-        | "other"
-        | (string & {});
-    /**
-     * The source of the tax exemption assessment. Omitted when the source has not been
-     * established. Value enum: "none", "customer", "order".
-     */
-    "source"?: "none" | "customer" | "order" | (string & {});
-    /**
-     * First day of the selected record's exemption, inclusive. Omitted when no date was recorded.
-     * Format: date. Example: "2026-08-02".
-     */
-    "start_date"?: string;
-    /**
-     * Whether an exemption applied to this sale. An exempt sale has zero tax and taxability_reason
-     * customer_exempt.
-     */
-    "tax_exempt": boolean;
-};
-/**
- * Replaced as a whole: send every field you want to keep. Choose customer assessment, no
- * exemption, or a one-off order declaration. Write-only: responses return the exemption that
- * applied in tax.exemption, not this selection. Cannot change after tax commits; a change returns
- * 409 ACTION_NOT_ALLOWED with reason payment_collected.
- */
-export type OrderTaxExemptionInputCustomer = ({}) & (({
-    /** Value enum: "customer". */
-    "type"?: "customer" | (string & {});
-}));
-/**
- * Replaced as a whole: send every field you want to keep. Choose customer assessment, no
- * exemption, or a one-off order declaration. Write-only: responses return the exemption that
- * applied in tax.exemption, not this selection. Cannot change after tax commits; a change returns
- * 409 ACTION_NOT_ALLOWED with reason payment_collected.
- */
-export type OrderTaxExemptionInputCustomerInput = ({
-    /**
-     * Required selector. customer uses the linked customer; none ignores customer exemptions;
-     * order supplies a declaration. Value enum: "customer".
-     */
-    "type": "customer";
-})
-    & (({
-    /** Value enum: "customer". */
-    "type"?: "customer";
-})
-    & (({
-    "reason"?: never;
-})
-    & ({
-    "coverage"?: never;
-})
-    & ({
-    "certificate_number"?: never;
-})
-    & ({
-    "description"?: never;
-})
-    & ({
-    "evidence_reference"?: never;
-})));
-/**
- * Replaced as a whole: send every field you want to keep. Choose customer assessment, no
- * exemption, or a one-off order declaration. Write-only: responses return the exemption that
- * applied in tax.exemption, not this selection. Cannot change after tax commits; a change returns
- * 409 ACTION_NOT_ALLOWED with reason payment_collected.
- */
-export type OrderTaxExemptionInputNone = ({}) & (({
-    /** Value enum: "none". */
-    "type"?: "none" | (string & {});
-}));
-/**
- * Replaced as a whole: send every field you want to keep. Choose customer assessment, no
- * exemption, or a one-off order declaration. Write-only: responses return the exemption that
- * applied in tax.exemption, not this selection. Cannot change after tax commits; a change returns
- * 409 ACTION_NOT_ALLOWED with reason payment_collected.
- */
-export type OrderTaxExemptionInputNoneInput = ({
-    /**
-     * Required selector. customer uses the linked customer; none ignores customer exemptions;
-     * order supplies a declaration. Value enum: "none".
-     */
-    "type": "none";
-})
-    & (({
-    /** Value enum: "none". */
-    "type"?: "none";
-})
-    & (({
-    "reason"?: never;
-})
-    & ({
-    "coverage"?: never;
-})
-    & ({
-    "certificate_number"?: never;
-})
-    & ({
-    "description"?: never;
-})
-    & ({
-    "evidence_reference"?: never;
-})));
-/**
- * Replaced as a whole: send every field you want to keep. Choose customer assessment, no
- * exemption, or a one-off order declaration. Write-only: responses return the exemption that
- * applied in tax.exemption, not this selection. Cannot change after tax commits; a change returns
- * 409 ACTION_NOT_ALLOWED with reason payment_collected.
- */
-export type OrderTaxExemptionInputOrder = ({}) & ({
-    /** Value enum: "order". */
-    "type"?: "order" | (string & {});
-});
-/**
- * Replaced as a whole: send every field you want to keep. Choose customer assessment, no
- * exemption, or a one-off order declaration. Write-only: responses return the exemption that
- * applied in tax.exemption, not this selection. Cannot change after tax commits; a change returns
- * 409 ACTION_NOT_ALLOWED with reason payment_collected.
- */
-export type OrderTaxExemptionInputOrderInput = ({
-    /**
-     * Merchant's exemption certificate number. Optional for type order. minLength: 1. maxLength:
-     * 255.
-     */
-    "certificate_number"?: string;
-    /**
-     * Replaced as a whole: send every field you want to keep. Required for type order. Covers all
-     * US states or an explicit list of states and DC. Replaced as a whole: send every field you
-     * want to keep. Covers all US states or an explicit list of US states and DC.
-     */
-    "coverage": CustomerTaxExemptionCoverageRequestInput;
-    /**
-     * Explanation of the exemption. Required when reason is other; optional for every other
-     * reason. Up to 500 characters. minLength: 1. maxLength: 500.
-     */
-    "description"?: string;
-    /**
-     * Merchant-only reference to the supporting document. Never shown to buyers or printed on
-     * buyer documents. minLength: 1. maxLength: 1024.
-     */
-    "evidence_reference"?: string;
-    /**
-     * Required for type order. other requires description; description is optional for every other
-     * reason. Value enum: "federal_government", "state_or_local_government", "tribal_government",
-     * "foreign_diplomat", "charitable_organization", "religious_organization",
-     * "educational_organization", "resale", "agricultural_production", "industrial_production",
-     * "direct_pay_permit", "direct_mail", "other".
-     */
-    "reason": "federal_government"
-        | "state_or_local_government"
-        | "tribal_government"
-        | "foreign_diplomat"
-        | "charitable_organization"
-        | "religious_organization"
-        | "educational_organization"
-        | "resale"
-        | "agricultural_production"
-        | "industrial_production"
-        | "direct_pay_permit"
-        | "direct_mail"
-        | "other";
-    /**
-     * Required selector. customer uses the linked customer; none ignores customer exemptions;
-     * order supplies a declaration. Value enum: "order".
-     */
-    "type": "order";
-})
-    & ({
-    /** Value enum: "order". */
-    "type"?: "order";
-    /**
-     * Required for type order. other requires description; description is optional for every other
-     * reason. Value enum: "federal_government", "state_or_local_government", "tribal_government",
-     * "foreign_diplomat", "charitable_organization", "religious_organization",
-     * "educational_organization", "resale", "agricultural_production", "industrial_production",
-     * "direct_pay_permit", "direct_mail", "other".
-     */
-    "reason": "federal_government"
-        | "state_or_local_government"
-        | "tribal_government"
-        | "foreign_diplomat"
-        | "charitable_organization"
-        | "religious_organization"
-        | "educational_organization"
-        | "resale"
-        | "agricultural_production"
-        | "industrial_production"
-        | "direct_pay_permit"
-        | "direct_mail"
-        | "other";
-    /**
-     * Replaced as a whole: send every field you want to keep. Required for type order. Covers all
-     * US states or an explicit list of states and DC. Replaced as a whole: send every field you
-     * want to keep. Covers all US states or an explicit list of US states and DC.
-     */
-    "coverage": CustomerTaxExemptionCoverageRequestInput;
-});
-export type OrderTaxExemptionPreviousAttributes = {
-    /**
-     * Certificate number recorded at assessment. Omitted when none was recorded. anyOf[1] (Value):
-     * string. Certificate number recorded at assessment. Omitted when none was recorded. anyOf[2]
-     * (Value): null.
-     */
-    "certificate_number"?: ((string) | (null));
-    /**
-     * Jurisdictions covered by the exemption at assessment. Omitted when no coverage was recorded.
-     * anyOf[1] (Value): {@link CustomerTaxExemptionCoveragePreviousAttributes}. anyOf[2] (Value):
-     * null.
-     */
-    "coverage"?: ((CustomerTaxExemptionCoveragePreviousAttributes) | (null));
-    /**
-     * ID of the customer the exemption was assessed from, when one was linked. anyOf[1] (Value):
-     * string. ID of the customer the exemption was assessed from, when one was linked. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD". anyOf[2] (Value): null.
-     */
-    "customer_id"?: ((string) | (null));
-    /**
-     * Customer exemption record used for this assessment. Omitted for blanket flags, order
-     * declarations, and older snapshots. anyOf[1] (Value): string. Customer exemption record used
-     * for this assessment. Omitted for blanket flags, order declarations, and older snapshots.
-     * Example: "ctex_01KEZF7C009N0YTK0NMWP1XZPW". anyOf[2] (Value): null.
-     */
-    "customer_tax_exemption_id"?: ((string) | (null));
-    /**
-     * Last day of the selected record's exemption, inclusive. Omitted when no end date was
-     * recorded. anyOf[1] (Value): string. Last day of the selected record's exemption, inclusive.
-     * Omitted when no end date was recorded. Format: date. Example: "2026-08-02". anyOf[2]
-     * (Value): null.
-     */
-    "end_date"?: ((string) | (null));
-    /**
-     * Merchant-only reference to supporting evidence recorded at assessment. Buyer views omit it.
-     * Never printed on buyer documents. anyOf[1] (Value): string. Merchant-only reference to
-     * supporting evidence recorded at assessment. Buyer views omit it. Never printed on buyer
-     * documents. anyOf[2] (Value): null.
-     */
-    "evidence_reference"?: ((string) | (null));
-    /**
-     * Exemption reason recorded at assessment. Omitted when no reason was recorded. Value enum:
-     * "federal_government", "state_or_local_government", "tribal_government", "foreign_diplomat",
-     * "charitable_organization", "religious_organization", "educational_organization", "resale",
-     * "agricultural_production", "industrial_production", "direct_pay_permit", "direct_mail",
-     * "other". anyOf[1] (Value): string. Exemption reason recorded at assessment. Omitted when no
-     * reason was recorded. Value enum: "federal_government", "state_or_local_government",
-     * "tribal_government", "foreign_diplomat", "charitable_organization",
-     * "religious_organization", "educational_organization", "resale", "agricultural_production",
-     * "industrial_production", "direct_pay_permit", "direct_mail", "other". anyOf[2] (Value):
-     * null.
-     */
-    "reason"?: (("federal_government"
-        | "state_or_local_government"
-        | "tribal_government"
-        | "foreign_diplomat"
-        | "charitable_organization"
-        | "religious_organization"
-        | "educational_organization"
-        | "resale"
-        | "agricultural_production"
-        | "industrial_production"
-        | "direct_pay_permit"
-        | "direct_mail"
-        | "other"
-        | (string & {}))
-        | (null));
-    /**
-     * The source of the tax exemption assessment. Omitted when the source has not been
-     * established. Value enum: "none", "customer", "order". anyOf[1] (Value): string. The source
-     * of the tax exemption assessment. Omitted when the source has not been established. Value
-     * enum: "none", "customer", "order". anyOf[2] (Value): null.
-     */
-    "source"?: (("none" | "customer" | "order" | (string & {})) | (null));
-    /**
-     * First day of the selected record's exemption, inclusive. Omitted when no date was recorded.
-     * anyOf[1] (Value): string. First day of the selected record's exemption, inclusive. Omitted
-     * when no date was recorded. Format: date. Example: "2026-08-02". anyOf[2] (Value): null.
-     */
-    "start_date"?: ((string) | (null));
-    /**
-     * Whether an exemption applied to this sale. An exempt sale has zero tax and taxability_reason
-     * customer_exempt. anyOf[1] (Value): boolean. Whether an exemption applied to this sale. An
-     * exempt sale has zero tax and taxability_reason customer_exempt. anyOf[2] (Value): null.
-     */
-    "tax_exempt"?: ((boolean) | (null));
-};
-/**
- * Replaced as a whole: send every field you want to keep. Choose customer assessment, no
- * exemption, or a one-off order declaration. Write-only: responses return the exemption that
- * applied in tax.exemption, not this selection. Cannot change after tax commits; a change returns
- * 409 ACTION_NOT_ALLOWED with reason payment_collected.
- */
-export type OrderTaxExemptionRequest = ({
-    /**
-     * Merchant's exemption certificate number. Optional for type order. minLength: 1. maxLength:
-     * 255.
-     */
-    "certificate_number"?: string;
-    /**
-     * Replaced as a whole: send every field you want to keep. Required for type order. Covers all
-     * US states or an explicit list of states and DC. Replaced as a whole: send every field you
-     * want to keep. Covers all US states or an explicit list of US states and DC.
-     */
-    "coverage"?: CustomerTaxExemptionCoverage;
-    /**
-     * Explanation of the exemption. Required when reason is other; optional for every other
-     * reason. Up to 500 characters. minLength: 1. maxLength: 500.
-     */
-    "description"?: string;
-    /**
-     * Merchant-only reference to the supporting document. Never shown to buyers or printed on
-     * buyer documents. minLength: 1. maxLength: 1024.
-     */
-    "evidence_reference"?: string;
-    /**
-     * Required for type order. other requires description; description is optional for every other
-     * reason. Value enum: "federal_government", "state_or_local_government", "tribal_government",
-     * "foreign_diplomat", "charitable_organization", "religious_organization",
-     * "educational_organization", "resale", "agricultural_production", "industrial_production",
-     * "direct_pay_permit", "direct_mail", "other".
-     */
-    "reason"?: "federal_government"
-        | "state_or_local_government"
-        | "tribal_government"
-        | "foreign_diplomat"
-        | "charitable_organization"
-        | "religious_organization"
-        | "educational_organization"
-        | "resale"
-        | "agricultural_production"
-        | "industrial_production"
-        | "direct_pay_permit"
-        | "direct_mail"
-        | "other"
-        | (string & {});
-})
-    & ((Exclude<OrderTaxExemptionInputCustomer & object, readonly unknown[]>)
-    | (Exclude<OrderTaxExemptionInputNone & object, readonly unknown[]>)
-    | (Exclude<OrderTaxExemptionInputOrder & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-/**
- * Replaced as a whole: send every field you want to keep. Choose customer assessment, no
- * exemption, or a one-off order declaration. Write-only: responses return the exemption that
- * applied in tax.exemption, not this selection. Cannot change after tax commits; a change returns
- * 409 ACTION_NOT_ALLOWED with reason payment_collected.
- */
-export type OrderTaxExemptionRequestInput = ({
-    /**
-     * Merchant's exemption certificate number. Optional for type order. minLength: 1. maxLength:
-     * 255.
-     */
-    "certificate_number"?: string;
-    /**
-     * Replaced as a whole: send every field you want to keep. Required for type order. Covers all
-     * US states or an explicit list of states and DC. Replaced as a whole: send every field you
-     * want to keep. Covers all US states or an explicit list of US states and DC.
-     */
-    "coverage"?: CustomerTaxExemptionCoverageRequestInput;
-    /**
-     * Explanation of the exemption. Required when reason is other; optional for every other
-     * reason. Up to 500 characters. minLength: 1. maxLength: 500.
-     */
-    "description"?: string;
-    /**
-     * Merchant-only reference to the supporting document. Never shown to buyers or printed on
-     * buyer documents. minLength: 1. maxLength: 1024.
-     */
-    "evidence_reference"?: string;
-    /**
-     * Required for type order. other requires description; description is optional for every other
-     * reason. Value enum: "federal_government", "state_or_local_government", "tribal_government",
-     * "foreign_diplomat", "charitable_organization", "religious_organization",
-     * "educational_organization", "resale", "agricultural_production", "industrial_production",
-     * "direct_pay_permit", "direct_mail", "other".
-     */
-    "reason"?: "federal_government"
-        | "state_or_local_government"
-        | "tribal_government"
-        | "foreign_diplomat"
-        | "charitable_organization"
-        | "religious_organization"
-        | "educational_organization"
-        | "resale"
-        | "agricultural_production"
-        | "industrial_production"
-        | "direct_pay_permit"
-        | "direct_mail"
-        | "other";
-    /**
-     * Required selector. customer uses the linked customer; none ignores customer exemptions;
-     * order supplies a declaration. Value enum: "customer", "none", "order".
-     */
-    "type": "customer" | "none" | "order";
-})
-    & ((Exclude<OrderTaxExemptionInputCustomerInput & object, readonly unknown[]>)
-    | (Exclude<OrderTaxExemptionInputNoneInput & object, readonly unknown[]>)
-    | (Exclude<OrderTaxExemptionInputOrderInput & object, readonly unknown[]>));

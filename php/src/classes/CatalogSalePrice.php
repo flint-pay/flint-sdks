@@ -2,24 +2,30 @@
 declare(strict_types=1);
 namespace Flint;
 /**
+ * @property-read ?bool $is_per_unit
  * @property-read MoneyValue $original_price_money
- * @property-read bool $per_unit
+ * @property-read ?bool $per_unit
  * @property-read list<string> $promotion_names
  * @property-read int $quantity
  * @property-read MoneyValue $sale_price_money
  * Presence-aware response; omitted optional fields return null. */
 final class CatalogSalePrice extends Model {
-    /** @param array{'original_price_money': mixed, 'per_unit': bool, 'promotion_names': list<string>, 'quantity': int, 'sale_price_money': mixed, ...}|object $values */
+    /** @param array{'is_per_unit'?: bool, 'original_price_money': mixed, 'per_unit'?: bool, 'promotion_names': list<string>, 'quantity': int, 'sale_price_money': mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CatalogSalePrice')); }
+    /** When true, multiply the preview by your line quantity if its current catalog unit price still matches original_price_money. When false, use it only for the given quantity and original price.
+     * @return ?bool
+     */
+    public function getIsPerUnit(): ?bool { return $this->get('is_per_unit'); }
+    public function hasIsPerUnit(): bool { return $this->has('is_per_unit'); }
     /** Catalog price before automatic promotions for the given quantity. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValue
      */
     public function getOriginalPriceMoney(): MoneyValue { return $this->get('original_price_money'); }
     public function hasOriginalPriceMoney(): bool { return $this->has('original_price_money'); }
     /** When true, multiply the preview by your line quantity if its current catalog unit price still matches original_price_money. When false, use it only for the given quantity and original price.
-     * @return bool
+     * @return ?bool
      */
-    public function getPerUnit(): bool { return $this->get('per_unit'); }
+    public function getPerUnit(): ?bool { return $this->get('per_unit'); }
     public function hasPerUnit(): bool { return $this->has('per_unit'); }
     /** Buyer-facing names of the automatic promotions included in the sale price. [] (Value): string.
      * @return list<string>

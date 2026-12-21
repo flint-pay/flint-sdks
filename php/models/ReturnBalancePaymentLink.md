@@ -9,5 +9,5 @@ Response model.
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `expires_at` | Required | string | When the link expires. Format: `date-time`. |
-| `url` | Required | string | The hosted exchange payment link to share with the buyer. Format: `uri`. |
+| `url` | Optional | string | The hosted exchange payment link to share with the buyer. Omitted when another credential replays the request. Format: `uri`. |
 

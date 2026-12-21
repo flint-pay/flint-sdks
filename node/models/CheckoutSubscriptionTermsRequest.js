@@ -1,9 +1,9 @@
-import { d8904 as c0, d8899 as c1, d8900 as c2, d8911 as c3, d8912 as c4, d8913 as c5 } from '../descriptors/data/400.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
-import { d8904 as d8904 } from '../descriptors/data/400.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d8935 as c0, d8930 as c1, d8931 as c2, d8942 as c3, d8943 as c4, d8944 as c5 } from '../descriptors/data/401.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
+import { d8935 as d8935 } from '../descriptors/data/401.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d8904;
+const read = d8935;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["CheckoutSubscriptionTermsRequest"]:c0(),["SharedCodec245"]:c1(),["SharedCodec246"]:c2(),["SharedCodec342"]:c3(),["SharedCodec343"]:c4(),["SubscriptionPlanChangeLineItemRequest"]:c5()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["CheckoutSubscriptionTermsRequest"]:c0(),["SharedCodec264"]:c1(),["SharedCodec265"]:c2(),["SharedCodec361"]:c3(),["SharedCodec362"]:c4(),["SubscriptionPlanChangeLineItemRequest"]:c5()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makeCheckoutSubscriptionTermsRequest(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

@@ -1,7 +1,19 @@
 [Model index](../MODELS.md)
 
-# CheckoutSessionResponseInput to CreateDeliveryPickupLocationsPreviewRequestInput
+# CheckoutSessionExpiredMerchantEventInput to CreateCustomerImportEntriesRequestInput
 
+- [CheckoutSessionExpiredMerchantEventInput](CheckoutSessionExpiredMerchantEventInput.md)
+- [CheckoutSessionInvalidatedInstalledMerchantsEventInput](CheckoutSessionInvalidatedInstalledMerchantsEventInput.md)
+- [CheckoutSessionInvalidatedMerchantEventInput](CheckoutSessionInvalidatedMerchantEventInput.md)
+- [CheckoutSessionLaunchInput](CheckoutSessionLaunchInput.md)
+- [CheckoutSessionLaunchResponseInput](CheckoutSessionLaunchResponseInput.md)
+- [CheckoutSessionListResponseInput](CheckoutSessionListResponseInput.md)
+- [CheckoutSessionPaidInstalledMerchantsEventInput](CheckoutSessionPaidInstalledMerchantsEventInput.md)
+- [CheckoutSessionPaidMerchantEventInput](CheckoutSessionPaidMerchantEventInput.md)
+- [CheckoutSessionPartiallyPaidInstalledMerchantsEventInput](CheckoutSessionPartiallyPaidInstalledMerchantsEventInput.md)
+- [CheckoutSessionPartiallyPaidMerchantEventInput](CheckoutSessionPartiallyPaidMerchantEventInput.md)
+- [CheckoutSessionPlacedEventInput](CheckoutSessionPlacedEventInput.md)
+- [CheckoutSessionPlatformFeeInput](CheckoutSessionPlatformFeeInput.md)
 - [CheckoutSessionResponseInput](CheckoutSessionResponseInput.md)
 - [CheckoutSessionTaxInput](CheckoutSessionTaxInput.md)
 - [CheckoutSessionTaxPreviousAttributesInput](CheckoutSessionTaxPreviousAttributesInput.md)
@@ -90,16 +102,4 @@
 - [CreateCustomerAddressRequestInput](CreateCustomerAddressRequestInput.md)
 - [CreateCustomerDeletionRequestInput](CreateCustomerDeletionRequestInput.md)
 - [CreateCustomerImportEntriesRequestInput](CreateCustomerImportEntriesRequestInput.md)
-- [CreateCustomerRequestInput](CreateCustomerRequestInput.md)
-- [CreateCustomerSessionRequestInput](CreateCustomerSessionRequestInput.md)
-- [CreateCustomerTaxExemptionRequestInput](CreateCustomerTaxExemptionRequestInput.md)
-- [CreateCustomerVerificationRequestInput](CreateCustomerVerificationRequestInput.md)
-- [CreateDeliveryFulfillmentDetailsInput](CreateDeliveryFulfillmentDetailsInput.md)
-- [CreateDeliveryLocationSetRequestInput](CreateDeliveryLocationSetRequestInput.md)
-- [CreateDeliveryMethodRequestInput](CreateDeliveryMethodRequestInput.md)
-- [CreateDeliveryMethodRequestLocalDeliveryInput](CreateDeliveryMethodRequestLocalDeliveryInput.md)
-- [CreateDeliveryMethodRequestPickupInput](CreateDeliveryMethodRequestPickupInput.md)
-- [CreateDeliveryMethodRequestShipmentInput](CreateDeliveryMethodRequestShipmentInput.md)
-- [CreateDeliveryOptionsPreviewRequestInput](CreateDeliveryOptionsPreviewRequestInput.md)
-- [CreateDeliveryPickupLocationsPreviewRequestInput](CreateDeliveryPickupLocationsPreviewRequestInput.md)
 

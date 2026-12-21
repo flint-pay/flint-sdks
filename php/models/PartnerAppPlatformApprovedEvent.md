@@ -105,29 +105,29 @@ Declared alternatives: [ApiKeyRevokedEvent.data fields 1.previous_attributes.cre
 
 ### PartnerAppPlatformApprovedEvent.data fields 1.previous_attributes.api_version_previous variant 1
 
-anyOf variant 1: Previous API version, present while a supported rollback is available..
+anyOf variant 1: The previous API version after an upgrade. Present for up to 30 days while that version is supported..
 
-- Value shape: string. Previous API version, present while a supported rollback is available. 
+- Value shape: string. The previous API version after an upgrade. Present for up to 30 days while that version is supported. 
 
 ### PartnerAppPlatformApprovedEvent.data fields 1.previous_attributes.api_version_previous variant 2
 
 anyOf variant 2.
 
-- Value shape: null. Previous API version, present while a supported rollback is available. 
+- Value shape: null. The previous API version after an upgrade. Present for up to 30 days while that version is supported. 
 
 ### PartnerAppPlatformApprovedEvent.data fields 1.previous_attributes.api_version_rollback_expires_at
 
 ### PartnerAppPlatformApprovedEvent.data fields 1.previous_attributes.api_version_rollback_expires_at variant 1
 
-anyOf variant 1: When the 72-hour rollback offer expires. Explicit changes to any supported version remain available afterward..
+anyOf variant 1: When the 30-day rollback offer expires. Explicit changes to any supported version remain available afterward..
 
-- Value shape: string. When the 72-hour rollback offer expires. Explicit changes to any supported version remain available afterward. When the 72-hour rollback offer expires. Explicit changes to any supported version remain available afterward. Format: `date-time`. 
+- Value shape: string. When the 30-day rollback offer expires. Explicit changes to any supported version remain available afterward. When the 30-day rollback offer expires. Explicit changes to any supported version remain available afterward. Format: `date-time`. 
 
 ### PartnerAppPlatformApprovedEvent.data fields 1.previous_attributes.api_version_rollback_expires_at variant 2
 
 anyOf variant 2.
 
-- Value shape: null. When the 72-hour rollback offer expires. Explicit changes to any supported version remain available afterward. 
+- Value shape: null. When the 30-day rollback offer expires. Explicit changes to any supported version remain available afterward. 
 
 ### PartnerAppPlatformApprovedEvent.data fields 1.previous_attributes.client_id
 

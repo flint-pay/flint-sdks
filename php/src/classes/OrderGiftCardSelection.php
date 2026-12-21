@@ -4,12 +4,13 @@ namespace Flint;
 /**
  * @property-read MoneyValue $available_money
  * @property-read string $gift_card_id
- * @property-read bool $is_frozen
+ * @property-read ?bool $is_frozen
  * @property-read string $last4
  * @property-read bool $requires_authorization
+ * @property-read ?string $status
  * Presence-aware response; omitted optional fields return null. */
 final class OrderGiftCardSelection extends Model {
-    /** @param array{'available_money': mixed, 'gift_card_id': string, 'is_frozen': bool, 'last4': string, 'requires_authorization': bool, ...}|object $values */
+    /** @param array{'available_money': mixed, 'gift_card_id': string, 'is_frozen'?: bool, 'last4': string, 'requires_authorization': bool, 'status'?: string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('OrderGiftCardSelection')); }
     /** The card's available balance. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValue
@@ -22,9 +23,9 @@ final class OrderGiftCardSelection extends Model {
     public function getGiftCardId(): string { return $this->get('gift_card_id'); }
     public function hasGiftCardId(): bool { return $this->has('gift_card_id'); }
     /** Whether the card is frozen, by the merchant or by a dispute on a payment that funded it. A frozen card offers no value for a new payment, so available_money is zero. A reservation made before the freeze can still capture. Can be true when the selected card also needs its current code.
-     * @return bool
+     * @return ?bool
      */
-    public function getIsFrozen(): bool { return $this->get('is_frozen'); }
+    public function getIsFrozen(): ?bool { return $this->get('is_frozen'); }
     public function hasIsFrozen(): bool { return $this->has('is_frozen'); }
     /** Last four characters of the code selected on the order. After replacement, these stay the same until the current code is applied again.
      * @return string
@@ -36,4 +37,9 @@ final class OrderGiftCardSelection extends Model {
      */
     public function getRequiresAuthorization(): bool { return $this->get('requires_authorization'); }
     public function hasRequiresAuthorization(): bool { return $this->has('requires_authorization'); }
+    /** Where the card is in its lifecycle. Only an `active` card can be spent. Value enum: "pending", "active", "frozen", "closed".
+     * @return ?string
+     */
+    public function getStatus(): ?string { return $this->get('status'); }
+    public function hasStatus(): bool { return $this->has('status'); }
 }

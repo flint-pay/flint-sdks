@@ -56,11 +56,17 @@ export type {
     CLIContextsRequestInput,
     CLIReauthorizeRequestInput
 } from '../declarations/types-5.js';
-export type { PartnerAuthorizePreview, PartnerAuthorizePreviewResponse, PartnerAppPlatformContact } from '../declarations/types-55.js';
-export type { ClientOptions, ContextSummary } from '../declarations/types-8.js';
+export type {
+    PartnerAuthorizePreview,
+    PartnerAuthorizePreviewResponse,
+    PartnerAppPaymentSplits,
+    PartnerAppPlatformContact,
+    PartnerAppPermissionManifestEntry
+} from '../declarations/types-55.js';
+export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
-export type { PartnerAppPaymentSplits, PartnerAppPermissionManifestEntry } from '../declarations/types-54.js';
+export type { ContextSummary } from '../declarations/types-9.js';
 export type { PlatformFeeCap } from '../declarations/types-61.js';
 export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';

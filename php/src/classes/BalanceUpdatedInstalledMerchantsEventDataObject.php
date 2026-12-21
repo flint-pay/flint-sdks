@@ -12,10 +12,11 @@ namespace Flint;
  * @property-read bool $payouts_enabled
  * @property-read ?array<array-key, SignedMoney> $pending_by_source_type
  * @property-read SignedMoney $pending_money
+ * @property-read ?BalanceReserve $reserve
  * @property-read MoneyValue $reserve_money
  * Presence-aware response; omitted optional fields return null. */
 final class BalanceUpdatedInstalledMerchantsEventDataObject extends Model {
-    /** @param array{'available_by_source_type'?: \stdClass, 'available_money': mixed, 'balance_id': string, 'currency': string, 'held_money': mixed, 'merchant_id': string, 'observed_at': string, 'payouts_enabled': bool, 'pending_by_source_type'?: \stdClass, 'pending_money': mixed, 'reserve_money': mixed, ...}|object $values */
+    /** @param array{'available_by_source_type'?: \stdClass, 'available_money': mixed, 'balance_id': string, 'currency': string, 'held_money': mixed, 'merchant_id': string, 'observed_at': string, 'payouts_enabled': bool, 'pending_by_source_type'?: \stdClass, 'pending_money': mixed, 'reserve'?: mixed, 'reserve_money': mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('BalanceUpdatedInstalledMerchantsEventDataObject')); }
     /** Signed available amounts grouped by balance source type. Keys are an open set; US accounts use card and bank_account. When supplied as a complete breakdown, entries sum to available_money. Active payout holds reduce both available_money and one source entry by the same amount. A payout with no recorded source type uses card. A hold whose source is absent from the map uses the largest source amount, with ties broken by source name. * (Value): {@see SignedMoney}. Signed monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return ?array<array-key, SignedMoney>
@@ -67,7 +68,12 @@ final class BalanceUpdatedInstalledMerchantsEventDataObject extends Model {
      */
     public function getPendingMoney(): SignedMoney { return $this->get('pending_money'); }
     public function hasPendingMoney(): bool { return $this->has('pending_money'); }
-    /** Amount held in reserve. It doesn't overlap available_money or held_money. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+    /** Flint-managed reserve details at observed_at. Omitted when there is no active policy or remaining reserve funds. The Flint-managed reserve for this balance currency.
+     * @return ?BalanceReserve
+     */
+    public function getReserve(): ?BalanceReserve { return $this->get('reserve'); }
+    public function hasReserve(): bool { return $this->has('reserve'); }
+    /** Total amount held in reserve, including reserve.reserved_money when present. Separate from available_money and held_money. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValue
      */
     public function getReserveMoney(): MoneyValue { return $this->get('reserve_money'); }

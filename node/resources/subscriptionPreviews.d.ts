@@ -2,15 +2,15 @@ import type { WithResponseInfo } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
 import type { RequestOptions } from '../declarations/types-67.js';
 import type { SubscriptionCreatePreview, SubscriptionDeliveryMethodImpact } from '../declarations/types-76.js';
-import type { SubscriptionPlanChangePreview } from '../declarations/types-77.js';
 import type {
+    SubscriptionPlanChangePreview,
     SubscriptionPreview,
     SubscriptionPreviewResponse,
     SubscriptionPreviewsCreateParams,
     SubscriptionPromotionApplyPreview,
-    SubscriptionQuantityChangePreview,
-    SubscriptionRenewalPreview
+    SubscriptionQuantityChangePreview
 } from '../declarations/types-78.js';
+import type { SubscriptionRenewalPreview } from '../declarations/types-79.js';
 import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
@@ -29,20 +29,20 @@ export type {
 export type {
     SubscriptionPreviewsCreateParams,
     SubscriptionPreview,
-    SubscriptionRenewalPreview,
+    SubscriptionPlanChangePreview,
     SubscriptionQuantityChangePreview,
     SubscriptionPromotionApplyPreview,
     SubscriptionPreviewResponse,
     SubscriptionPromotionRequestInput,
     SubscriptionPlanTermsRequestInput,
+    SubscriptionPlanChangeLineItemRequestInput,
     SubscriptionQuantityChangeLineItemRequestInput,
     SubscriptionPreviewError,
-    SubscriptionRenewalEstimateDiscount,
-    SubscriptionRenewalEstimateLineItem,
     SubscriptionPromotion,
+    SubscriptionPlanChangeLineItemRequest,
     SubscriptionQuantityChangeLineItemRequest
 } from '../declarations/types-78.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
+export type { _SdkWithoutIdempotency, Weight } from '../declarations/types-87.js';
 export type { RequestOptions } from '../declarations/types-67.js';
 export type {
     SubscriptionCreatePreview,
@@ -51,42 +51,55 @@ export type {
     SubscriptionDeliveryDestinationInputCustomerAddressInput,
     SubscriptionDeliveryDestinationInputAddressInput,
     SubscriptionCreatePreviewRequestInput,
-    SubscriptionDeliveryRequestInput,
-    SubscriptionEndAfterCyclesRequestInput,
-    SubscriptionEndAfterDateRequestInput,
+    SubscriptionBillingStartRequestInput,
+    SubscriptionBillingStartInputImmediateInput,
+    SubscriptionBillingStartInputScheduledInput,
+    SubscriptionBillingStartInputImportedInput,
     SubscriptionChargeEstimate,
     SubscriptionDeliveryOption,
     SubscriptionCounts
 } from '../declarations/types-76.js';
 export type {
-    SubscriptionPlanChangePreview,
-    SubscriptionEndAfterRequestInput,
-    SubscriptionGiftRecipientRequestInput,
-    SubscriptionPlanChangeLineItemRequestInput,
-    SubscriptionOfferTermsRequestInput,
-    SubscriptionOfferLineItemRequestInput,
-    SubscriptionGiftRecipientRequest,
-    SubscriptionPlanChangeLineItemRequest,
-    SubscriptionOfferLineItemRequest
-} from '../declarations/types-77.js';
+    SubscriptionRenewalPreview,
+    SubscriptionServiceLocationRequestInput,
+    SubscriptionServiceLocationInputCustomerAddressInput,
+    SubscriptionServiceLocationInputAddressInput,
+    SubscriptionTaxRequestInput,
+    SubscriptionTaxCalculationRequestInput,
+    SubscriptionTermsRequestInput,
+    SubscriptionRenewalEstimateDiscount,
+    SubscriptionRenewalEstimateLineItem
+} from '../declarations/types-79.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type {
     CreateSubscriptionPreviewRequestInput,
     CreateSubscriptionPreviewRequestDeliveryOptionsInput,
     CreateSubscriptionPreviewRequestCreateInput,
-    CreateSubscriptionPreviewRequestDeliveryMethodUpdateInput
-} from '../declarations/types-15.js';
+    CreateSubscriptionPreviewRequestDeliveryMethodUpdateInput,
+    CreateSubscriptionPreviewRequestNextRenewalInput,
+    CreateSubscriptionPreviewRequestPlanChangeInput,
+    CreateSubscriptionPreviewRequestQuantityChangeInput,
+    CreateSubscriptionPreviewRequestPromotionApplyInput,
+    Credentials
+} from '../declarations/types-16.js';
 export type { AddressRequestInput, Address, AddressRequest } from '../declarations/types-0.js';
 export type {
     SubscriptionBillingScheduleRequestInput,
     SubscriptionBillingScheduleInputFlintInput,
     SubscriptionBillingScheduleInputExternalInput,
-    SubscriptionBillingStartRequestInput,
-    SubscriptionBillingStartInputImmediateInput,
-    SubscriptionBillingStartInputScheduledInput,
-    SubscriptionBillingStartInputImportedInput,
     SubscriptionAddressVerification
 } from '../declarations/types-75.js';
+export type {
+    SubscriptionDeliveryRequestInput,
+    SubscriptionEndAfterRequestInput,
+    SubscriptionEndAfterCyclesRequestInput,
+    SubscriptionEndAfterDateRequestInput,
+    SubscriptionGiftRecipientRequestInput,
+    SubscriptionOfferTermsRequestInput,
+    SubscriptionOfferLineItemRequestInput,
+    SubscriptionGiftRecipientRequest,
+    SubscriptionOfferLineItemRequest
+} from '../declarations/types-77.js';
 export type {
     DeliverySelectionRecipientRequestInput,
     DeliveryStateConditionRequestInput,
@@ -98,6 +111,7 @@ export type {
     DeliveryTieredPricingStrategyRequestInput,
     DeliveryTieredPricingStrategyInputWeightInput,
     DeliveryTieredPricingStrategyInputQuantityOrMoneyInput,
+    DeliverySelectionRecipientRequest,
     DeliveryWindowTimeCondition,
     DeliveryWeeklyInterval
 } from '../declarations/types-26.js';
@@ -111,21 +125,11 @@ export type {
     PromotionRecurrenceRepeating,
     PromotionRecurrenceForever
 } from '../declarations/types-64.js';
-export type {
-    SubscriptionServiceLocationRequestInput,
-    SubscriptionServiceLocationInputCustomerAddressInput,
-    SubscriptionServiceLocationInputAddressInput,
-    SubscriptionTaxRequestInput,
-    SubscriptionTaxCalculationRequestInput,
-    SubscriptionTermsRequestInput
-} from '../declarations/types-79.js';
 export type { UpdateDeliveryMethodRequestInput } from '../declarations/types-82.js';
 export type {
     DeliveryMethodConfigurationPatchRequestInput,
-    DeliveryMethodOriginSelectorInputFixedLocationInput,
-    DeliveryMethodOriginSelectorInputAllocatedOriginGroupInput,
-    DeliveryMethodOriginSelectorInputAllocatedOriginGroupDeliveryLocationSetInput,
-    DeliveryMethodOriginSelectorInputAllocatedOriginGroupLocationsInput
+    DeliveryFixedPricingStrategyRequestInput,
+    DeliveryFulfillmentDetails
 } from '../declarations/types-21.js';
 export type {
     DeliveryEligibilityExpressionRequestInput,
@@ -133,18 +137,24 @@ export type {
     DeliveryCustomerBooleanConditionInput,
     DeliveryCustomerSegmentConditionInput,
     DeliveryDistanceRequestInput,
+    DeliveryBlackoutIntervalRequestInput,
+    DeliveryBusinessDayRangeRequestInput,
     DeliveryCalculatedPricingStrategyRequestInput,
     DeliveryDistanceUnitPriceRequestInput,
     DeliveryCallbackPricingStrategyRequestInput,
     DeliveryCallerSuppliedPricingStrategyRequestInput,
-    DeliveryFixedPricingStrategyRequestInput,
-    DeliveryFulfillmentDetails,
-    DeliveryCustomerBooleanCondition
+    DeliveryCustomerBooleanCondition,
+    DeliveryBlackoutInterval,
+    DeliveryBusinessDayRange
 } from '../declarations/types-20.js';
 export type {
     DeliveryPostalCodeConditionRequestInput,
     DeliveryPostalCodeValueRequestInput,
     DeliveryMethodOriginSelectorRequestInput,
+    DeliveryMethodOriginSelectorInputFixedLocationInput,
+    DeliveryMethodOriginSelectorInputAllocatedOriginGroupInput,
+    DeliveryMethodOriginSelectorInputAllocatedOriginGroupDeliveryLocationSetInput,
+    DeliveryMethodOriginSelectorInputAllocatedOriginGroupLocationsInput,
     DeliveryMethodOriginSelectorInputPickupLocationCollectionInput,
     DeliveryMethodOriginSelectorInputPickupLocationCollectionDeliveryLocationSetInput,
     DeliveryMethodOriginSelectorInputPickupLocationCollectionLocationsInput,
@@ -161,17 +171,9 @@ export type {
     DeliveryRevocationTargetLocationGeography,
     DeliveryRevocationTargetDeliveryRateCallbackSigningKey,
     DeliveryRevocationTargetDeliveryRateCallbackRevision,
-    DeliveryRevocationTargetDeliveryMethodRevision,
-    DeliverySelectionRecipientRequest
+    DeliveryRevocationTargetDeliveryMethodRevision
 } from '../declarations/types-25.js';
-export type {
-    DeliveryAvailabilityRequestInput,
-    DeliveryBlackoutIntervalRequestInput,
-    DeliveryBusinessDayRangeRequestInput,
-    DeferredPromotion,
-    DeliveryBlackoutInterval,
-    DeliveryBusinessDayRange
-} from '../declarations/types-19.js';
+export type { DeliveryAvailabilityRequestInput, DeferredPromotion } from '../declarations/types-19.js';
 export type {
     DeliveryPricingStrategyRequestInput,
     DeliveryPricingTierBandRequestInput,
@@ -183,13 +185,6 @@ export type {
     DeliveryPricingStrategyInputTieredInput
 } from '../declarations/types-23.js';
 export type { MoneyValueInput, MoneyValue, NextAction } from '../declarations/types-49.js';
-export type {
-    CreateSubscriptionPreviewRequestNextRenewalInput,
-    CreateSubscriptionPreviewRequestPlanChangeInput,
-    CreateSubscriptionPreviewRequestQuantityChangeInput,
-    CreateSubscriptionPreviewRequestPromotionApplyInput,
-    Credentials
-} from '../declarations/types-16.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type {
     ErrorDetail,
@@ -214,23 +209,15 @@ export type { TextModifierRequest } from '../declarations/types-81.js';
 export type { CheckoutBuyerContact } from '../declarations/types-6.js';
 export type { PricingAmounts } from '../declarations/types-62.js';
 export type { OrderSettlementAmounts } from '../declarations/types-52.js';
-export type {
-    SettlementAmounts,
-    ServiceFulfillmentDetails,
-    Shipment,
-    ScopeRequirement,
-    SelectableErrorResource,
-    SelectableOrderPaymentIntent
-} from '../declarations/types-73.js';
-export type { PickupFulfillmentDetails } from '../declarations/types-60.js';
-export type { ShipmentFulfillmentDetails } from '../declarations/types-74.js';
+export type { SettlementAmounts, ServiceFulfillmentDetails, ShipmentFulfillmentDetails, Shipment } from '../declarations/types-74.js';
+export type { PickupFulfillmentDetails } from '../declarations/types-61.js';
 export type { ReturnHandoffRequirementLineItem } from '../declarations/types-69.js';
-export type { Package } from '../declarations/types-53.js';
-export type { Weight } from '../declarations/types-86.js';
+export type { Package } from '../declarations/types-54.js';
 export type { CustomDomain, CustomDomainDNSRecord } from '../declarations/types-17.js';
 export type { QuotaDetails, ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type { ResourceReference, ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
 export type { GiftCardRestriction } from '../declarations/types-32.js';
+export type { ScopeRequirement, SelectableErrorResource, SelectableOrderPaymentIntent } from '../declarations/types-73.js';
 export type { PaymentErrorSummary, PaymentCollection, PaymentCollectionStripe, PaymentCollectionStripeElements } from '../declarations/types-56.js';
 export { makeAddressRequest } from '../declarations/types-87.js';
 export {
@@ -250,14 +237,14 @@ export {
     makeDeliveryCallerSuppliedPricingStrategyRequest,
     makeDeliveryCountryConditionRequest,
     makeDeliveryCustomerBooleanCondition,
-    makeDeliveryCustomerSegmentCondition,
+    makeDeliveryCustomerSegmentCondition
+} from '../declarations/types-92.js';
+export {
     makeDeliveryDistanceRequest,
     makeDeliveryDistanceUnitPriceRequest,
     makeDeliveryEligibilityExpressionRequest,
     makeDeliveryFixedPricingStrategyRequest,
-    makeDeliveryMethodConfigurationPatchRequest
-} from '../declarations/types-92.js';
-export {
+    makeDeliveryMethodConfigurationPatchRequest,
     makeDeliveryMethodOriginSelectorInputAllocatedOriginGroup,
     makeDeliveryMethodOriginSelectorInputAllocatedOriginGroupDeliveryLocationSet,
     makeDeliveryMethodOriginSelectorInputAllocatedOriginGroupLocations,
@@ -282,7 +269,9 @@ export {
     makeDeliveryRateTablePricingStrategyRequest,
     makeDeliveryRecipientRequirementRequest,
     makeDeliveryScheduleWindowRuleRequest,
-    makeDeliverySelectionRecipientRequest,
+    makeDeliverySelectionRecipientRequest
+} from '../declarations/types-93.js';
+export {
     makeDeliveryStateConditionRequest,
     makeDeliveryTieredPricingStrategyInputQuantityOrMoney,
     makeDeliveryTieredPricingStrategyInputWeight,
@@ -290,9 +279,9 @@ export {
     makeDeliveryTransitTimeRuleRequest,
     makeDeliveryWeeklyIntervalRequest,
     makeDeliveryWeightUnitPriceRequest,
-    makeDeliveryWindowTimeCondition
-} from '../declarations/types-93.js';
-export { makeDeliveryZoneConditionRequest } from '../declarations/types-94.js';
+    makeDeliveryWindowTimeCondition,
+    makeDeliveryZoneConditionRequest
+} from '../declarations/types-94.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
 export { makePromotionRefInputPromotionCode, makePromotionRefInputPromotionID, makePromotionRefRequest } from '../declarations/types-98.js';
 export {
@@ -301,9 +290,7 @@ export {
     makeSubscriptionBillingScheduleRequest,
     makeSubscriptionBillingStartInputImmediate,
     makeSubscriptionBillingStartInputImported,
-    makeSubscriptionBillingStartInputScheduled
-} from '../declarations/types-100.js';
-export {
+    makeSubscriptionBillingStartInputScheduled,
     makeSubscriptionBillingStartRequest,
     makeSubscriptionCreatePreviewRequest,
     makeSubscriptionDeliveryDestinationInputAddress,
@@ -326,9 +313,9 @@ export {
     makeSubscriptionTaxCalculationRequest,
     makeSubscriptionTaxRequest,
     makeSubscriptionTermsRequest,
-    makeTextModifierRequest,
-    makeUpdateDeliveryMethodRequest
+    makeTextModifierRequest
 } from '../declarations/types-101.js';
+export { makeUpdateDeliveryMethodRequest } from '../declarations/types-102.js';
 export interface SubscriptionPreviewsResource {
     /**
  * Estimates the next renewal, a plan change, or a promotion attachment, or evaluates a proposed

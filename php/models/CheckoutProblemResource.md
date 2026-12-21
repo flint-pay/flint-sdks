@@ -9,7 +9,7 @@ Response model.
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `blocks_completion` | Required | boolean | Whether the checkout cannot complete until the problem is resolved. |
-| `code` | Required | string | Which condition affects the checkout. Values: [6 declared values](#checkoutproblemresource-code-values). |
+| `code` | Required | string | Which condition affects the checkout. Values: [7 declared values](#checkoutproblemresource-code-values). |
 | `remediation` | Optional | [ErrorRemediation](../models/ErrorRemediation.md#errorremediation) | What the caller can do about the problem, and whether retrying the same request can help. Recovery guidance for an error: whether and how to `retry`, plus next steps and suggested actions. |
 | `severity` | Required | string | How serious the problem is. Values: `"error"`. |
 
@@ -21,4 +21,5 @@ Response model.
 - `"payment_in_progress"`
 - `"processor_payments_paused"`
 - `"payment_account_disconnected"`
+- `"out_of_stock"`
 

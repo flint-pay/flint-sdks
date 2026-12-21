@@ -1,5 +1,23 @@
 # Changelog
 
+## 9.0.0-beta.1
+
+Node and PHP send Flint API version `2026-12-14`. This prerelease reads both
+response shapes during the public API cleanup, including retained replies to
+idempotent writes and webhook deliveries on existing endpoint versions.
+
+- Allow absent fields where the API is removing or renaming them. During the
+  rollout, use the replacement when present and fall back to the original
+  field. Keep webhook endpoint versions pinned during the SDK upgrade.
+- Existing request spellings remain available. Send the current spellings
+  before the corresponding API changes ship. Once the service accepts the
+  replacements, callers can migrate to them while still using this SDK.
+- The generated snapshot types for `FulfillmentLineItem`, `OrderDiscount`,
+  `OrderLineItem`, `PaymentLink`, `PaymentLinkSalesSummary`, and `ProductVariant`
+  now reuse those resource model names wherever the wire shapes coincide.
+  Update explicit imports of the corresponding `WebhookSnapshot*` types and
+  use the event's `previous_attributes` type for partial changes.
+
 ## 8.0.0
 
 This stable release targets Flint API version `2026-12-14`. The Node and PHP SDKs send that date on requests. Webhook endpoints keep their own API version pin. Review the [migration guide](MIGRATION.md#changes-in-800) if you use SDK 7.x or an 8.0.0 prerelease.

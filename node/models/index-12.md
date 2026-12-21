@@ -1,7 +1,17 @@
 [Model index](../MODELS.md)
 
-# CustomerVerificationListResponse to DeliveryFixedPricingStrategyPreviousAttributes
+# CustomerTaxExemptionCoverageStates to DeliveryEligibilityExpressionRequest
 
+- [CustomerTaxExemptionCoverageStates](CustomerTaxExemptionCoverageStates.md)
+- [CustomerTaxExemptionCoverageStatesPreviousAttributes](CustomerTaxExemptionCoverageStatesPreviousAttributes.md)
+- [CustomerTaxExemptionCoverageStatesRequestInput](CustomerTaxExemptionCoverageStatesRequestInput.md)
+- [CustomerTaxExemptionListResponse](CustomerTaxExemptionListResponse.md)
+- [CustomerTaxExemptionResponse](CustomerTaxExemptionResponse.md)
+- [CustomerTaxID](CustomerTaxID.md)
+- [CustomerTaxIDPreviousAttributes](CustomerTaxIDPreviousAttributes.md)
+- [CustomerUpdatedInstalledMerchantsEvent](CustomerUpdatedInstalledMerchantsEvent.md)
+- [CustomerUpdatedMerchantEvent](CustomerUpdatedMerchantEvent.md)
+- [CustomerVerification](CustomerVerification.md)
 - [CustomerVerificationListResponse](CustomerVerificationListResponse.md)
 - [CustomerVerificationResponse](CustomerVerificationResponse.md)
 - [CustomField](CustomField.md)
@@ -92,14 +102,4 @@
 - [DeliveryEligibilityExpression](DeliveryEligibilityExpression.md)
 - [DeliveryEligibilityExpressionPreviousAttributes](DeliveryEligibilityExpressionPreviousAttributes.md)
 - [DeliveryEligibilityExpressionRequest](DeliveryEligibilityExpressionRequest.md)
-- [DeliveryEligibilityExpressionRequestInput](DeliveryEligibilityExpressionRequestInput.md)
-- [DeliveryEligibilityMismatch](DeliveryEligibilityMismatch.md)
-- [DeliveryEligibilityMismatchPreviousAttributes](DeliveryEligibilityMismatchPreviousAttributes.md)
-- [DeliveryEstimateRule](DeliveryEstimateRule.md)
-- [DeliveryEstimateRulePreviousAttributes](DeliveryEstimateRulePreviousAttributes.md)
-- [DeliveryEstimateRuleRequestInput](DeliveryEstimateRuleRequestInput.md)
-- [DeliveryExternalPricingStrategy](DeliveryExternalPricingStrategy.md)
-- [DeliveryExternalPricingStrategyPreviousAttributes](DeliveryExternalPricingStrategyPreviousAttributes.md)
-- [DeliveryFixedPricingStrategy](DeliveryFixedPricingStrategy.md)
-- [DeliveryFixedPricingStrategyPreviousAttributes](DeliveryFixedPricingStrategyPreviousAttributes.md)
 

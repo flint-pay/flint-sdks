@@ -1,14 +1,29 @@
-import type { ResponseMeta } from './types-68.js';
-import type { ReturnPolicyRevision, ReturnReason, ReturnReceipt } from './types-70.js';
+import type { LineItemInventoryDemand } from './types-42.js';
+import type { ResponseMeta, ReturnActivity } from './types-68.js';
+import type { ReturnDisposition, ReturnInspection, ReturnLineItem } from './types-69.js';
+import type { ReturnPolicy, ReturnPolicyRevision, ReturnReason, ReturnReceipt } from './types-70.js';
 import type { ReturnResolution, ReturnResource } from './types-71.js';
 import type { Address } from './types-0.js';
 import type { MetadataMap, MerchantWebhookEnvelope } from './types-48.js';
 import type { InputValue } from '../runtime.js';
 import type { CreateLocationRequestInput, CreateLoyaltyAccountRequestInput } from './types-12.js';
 import type { InventoryAllocationPoliciesDeleteParams } from './types-34.js';
-import type { DisputesAcceptParams } from './types-27.js';
+import type { DisputesAcceptParams } from './types-28.js';
 import type { UpdateLocationRequestInput, UpdateLoyaltyAccountRequestInput } from './types-83.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
+import type {
+    LoyaltyOrderEarningRule,
+    LoyaltyItemEarningRuleCreateRequest,
+    LoyaltyOrderEarningRuleCreateRequest,
+    LoyaltyItemEarningRuleCreateRequestInput,
+    LoyaltyOrderEarningRuleCreateRequestInput,
+    LoyaltyItemEarningRulePreviousAttributes,
+    LoyaltyOrderEarningRulePreviousAttributes,
+    LoyaltyItemEarningRuleUpdateRequest,
+    LoyaltyOrderEarningRuleUpdateRequest,
+    LoyaltyItemEarningRuleUpdateRequestInput,
+    LoyaltyOrderEarningRuleUpdateRequestInput
+} from './types-44.js';
 import type {
     LoyaltySpendEarningRule,
     LoyaltySpendEarningRuleCreateRequest,
@@ -17,15 +32,191 @@ import type {
     LoyaltySpendEarningRuleUpdateRequest,
     LoyaltySpendEarningRuleUpdateRequestInput
 } from './types-45.js';
-import type { LoyaltyOrderEarningRuleUpdateRequestInput } from './types-44.js';
-import type {
-    PromotionSchedule,
-    PromotionSchedulePreviousAttributes,
-    PromotionRuleGroup,
-    PromotionRuleGroupRequest,
-    PromotionRuleGroupRequestInput,
-    PromotionRuleGroupPreviousAttributes
-} from './types-64.js';
+import type { PromotionSchedule, PromotionSchedulePreviousAttributes, PromotionRuleGroup } from './types-64.js';
+export type LineItemInventoryDemandPreviousAttributes = {
+    /**
+     * ID of the bundle component this demand comes from. Present only on a line item that sells a
+     * bundle. anyOf[1] (Value): string. ID of the bundle component this demand comes from. Present
+     * only on a line item that sells a bundle. Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1".
+     * anyOf[2] (Value): null.
+     */
+    "bundle_component_id"?: ((string) | (null));
+    /**
+     * Identifier of the bundle component as it was frozen on the line item. Present only when the
+     * bundle component has one. Inventory reservations for the demand use it in place of
+     * `bundle_component_id`. anyOf[1] (Value): string. Identifier of the bundle component as it
+     * was frozen on the line item. Present only when the bundle component has one. Inventory
+     * reservations for the demand use it in place of `bundle_component_id`. Example:
+     * "component-1842". anyOf[2] (Value): null.
+     */
+    "component_snapshot_id"?: ((string) | (null));
+    /**
+     * ID of the inventory item each unit of the line item uses. anyOf[1] (Value): string. ID of
+     * the inventory item each unit of the line item uses. Example:
+     * "invi_01KEZF7C00A6YEM25MTHW2MPZY". anyOf[2] (Value): null.
+     */
+    "inventory_item_id"?: ((string) | (null));
+    /**
+     * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value): integer.
+     * Whole-number quantity; fractional quantities are not supported. Format: int64. anyOf[2]
+     * (Value): null.
+     */
+    "quantity_per_line_item_unit"?: ((number) | (null));
+};
+/**
+ * Whether an order line item tracks inventory, and the inventory item quantities each unit
+ * demands.
+ */
+export type LineItemInventorySnapshot = {
+    /**
+     * The inventory items and quantities each unit of the line item uses. [] (Value): {@link
+     * LineItemInventoryDemand}. The quantity of one inventory item that each unit of an order line
+     * item uses.
+     */
+    "demands": Array<LineItemInventoryDemand>;
+    /** Whether the line item draws on tracked stock. Value enum: "not_tracked", "tracked". */
+    "inventory_tracking": "not_tracked" | "tracked" | (string & {});
+};
+export type LineItemInventorySnapshotPreviousAttributes = {
+    /**
+     * The inventory items and quantities each unit of the line item uses. anyOf[1] (Value): Array
+     * of {@link LineItemInventoryDemandPreviousAttributes}. The inventory items and quantities
+     * each unit of the line item uses. anyOf[1][] (Value): {@link
+     * LineItemInventoryDemandPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "demands"?: ((Array<LineItemInventoryDemandPreviousAttributes>) | (null));
+    /**
+     * Whether the line item draws on tracked stock. Value enum: "not_tracked", "tracked". anyOf[1]
+     * (Value): string. Whether the line item draws on tracked stock. Value enum: "not_tracked",
+     * "tracked". anyOf[2] (Value): null.
+     */
+    "inventory_tracking"?: (("not_tracked" | "tracked" | (string & {})) | (null));
+};
+/** The request body for: Link guest purchases to a customer. */
+export type LinkCustomerGuestPurchasesRequest = {
+    /**
+     * ID of a confirmed customer verification with purpose `link_guest_purchases`. Linking uses it
+     * up. minLength: 1. Example: "cver_01KEZF7C00E7S01991S7457CVK".
+     */
+    "customer_verification_id": string;
+};
+/** The request body for: Link guest purchases to a customer. */
+export type LinkCustomerGuestPurchasesRequestInput = LinkCustomerGuestPurchasesRequest;
+/** A page of `ReturnActivity` objects. */
+export type ListReturnActivitiesResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * ReturnActivity}. One entry in a return's activity history.
+     */
+    "data": Array<ReturnActivity>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** A page of `ReturnDisposition` objects. */
+export type ListReturnDispositionsResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * ReturnDisposition}. A decision about how returned merchandise will be handled.
+     */
+    "data": Array<ReturnDisposition>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** A page of `ReturnInspection` objects. */
+export type ListReturnInspectionsResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * ReturnInspection}. An assessment of the condition of returned items.
+     */
+    "data": Array<ReturnInspection>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** A page of `ReturnLineItem` objects. */
+export type ListReturnLineItemsResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * ReturnLineItem}. An item included in a return request.
+     */
+    "data": Array<ReturnLineItem>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** A page of `ReturnPolicy` objects. */
+export type ListReturnPoliciesResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * ReturnPolicy}. Rules governing whether and how purchased items can be returned.
+     */
+    "data": Array<ReturnPolicy>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
 /** A page of `ReturnPolicyRevision` objects. */
 export type ListReturnPolicyRevisionsResponse = {
     /**
@@ -2993,469 +3184,4 @@ export type LoyaltyItemEarningRule = {
     "schedule": ((PromotionSchedule) | (null));
     /** Selects how the rule earns points. Value enum: "item". */
     "type": "item" | (string & {});
-};
-/** The `item` variant of `LoyaltyEarningRuleCreateInput`. */
-export type LoyaltyItemEarningRuleCreateRequest = {
-    /**
-     * Matches orders by order.subtotal, order.merchandise_subtotal_before_discounts,
-     * order.merchandise_subtotal_after_line_item_discounts, customer.segment, or
-     * customer.is_merchant_verified. anyOf[1] (Value): {@link PromotionRuleGroupRequest}. A rule
-     * group is an object with exactly one nonempty all (AND) or any (OR) array of rules or nested
-     * groups. Arrays, empty groups, and a rules key are invalid. Omit the field for no rules, or
-     * send null where the field is clearable. Responses list rules before nested groups. Under
-     * any, a nested group containing only one rule reads back as that rule. Under all, nested
-     * groups keep their boundaries to preserve matched_items.subtotal scope. These deterministic
-     * normalizations stabilize after one round trip. matched_items.subtotal sums the line items
-     * matched by the line_item.* rules in the same all group, including its nested groups.
-     * anyOf[2] (Value): null.
-     */
-    "eligibility_rules"?: ((PromotionRuleGroupRequest) | (null) | (unknown));
-    /**
-     * Matches eligible items by line_item.product_id, line_item.variant_id, line_item.bundle_id,
-     * or line_item.categories. A rule group is an object with exactly one nonempty all (AND) or
-     * any (OR) array of rules or nested groups. Arrays, empty groups, and a rules key are invalid.
-     * Omit the field for no rules, or send null where the field is clearable. Responses list rules
-     * before nested groups. Under any, a nested group containing only one rule reads back as that
-     * rule. Under all, nested groups keep their boundaries to preserve matched_items.subtotal
-     * scope. These deterministic normalizations stabilize after one round trip.
-     * matched_items.subtotal sums the line items matched by the line_item.* rules in the same all
-     * group, including its nested groups.
-     */
-    "item_rules": PromotionRuleGroupRequest;
-    /**
-     * Name shown to buyers. Send null for an unnamed rule. Surrounding whitespace is trimmed
-     * before length validation. A supplied value cannot be blank; use null where clearing is
-     * supported. minLength: 1. maxLength: 255.
-     */
-    "name"?: string | null;
-    /**
-     * Number of points earned each time this rule awards points. Format: int64. minimum: 1.
-     * maximum: 1000000.
-     */
-    "points": number;
-    /**
-     * When the rule applies. Null when there is no schedule. anyOf[1] (Value): {@link
-     * PromotionSchedule}. Replaced as a whole: send every schedule field you want to keep.
-     * minProperties: 1. anyOf[2] (Value): null.
-     */
-    "schedule"?: ((PromotionSchedule) | (null));
-    /** Selects how the rule earns points. Value enum: "item". */
-    "type": "item" | (string & {});
-};
-/** The `item` variant of `LoyaltyEarningRuleCreateInput`. */
-export type LoyaltyItemEarningRuleCreateRequestInput = {
-    /**
-     * Matches orders by order.subtotal, order.merchandise_subtotal_before_discounts,
-     * order.merchandise_subtotal_after_line_item_discounts, customer.segment, or
-     * customer.is_merchant_verified. anyOf[1] (Value): {@link PromotionRuleGroupRequestInput}. A
-     * rule group is an object with exactly one nonempty all (AND) or any (OR) array of rules or
-     * nested groups. Arrays, empty groups, and a rules key are invalid. Omit the field for no
-     * rules, or send null where the field is clearable. Responses list rules before nested groups.
-     * Under any, a nested group containing only one rule reads back as that rule. Under all,
-     * nested groups keep their boundaries to preserve matched_items.subtotal scope. These
-     * deterministic normalizations stabilize after one round trip. matched_items.subtotal sums the
-     * line items matched by the line_item.* rules in the same all group, including its nested
-     * groups. anyOf[2] (Value): null.
-     */
-    "eligibility_rules"?: ((PromotionRuleGroupRequestInput) | (null));
-    /**
-     * Matches eligible items by line_item.product_id, line_item.variant_id, line_item.bundle_id,
-     * or line_item.categories. A rule group is an object with exactly one nonempty all (AND) or
-     * any (OR) array of rules or nested groups. Arrays, empty groups, and a rules key are invalid.
-     * Omit the field for no rules, or send null where the field is clearable. Responses list rules
-     * before nested groups. Under any, a nested group containing only one rule reads back as that
-     * rule. Under all, nested groups keep their boundaries to preserve matched_items.subtotal
-     * scope. These deterministic normalizations stabilize after one round trip.
-     * matched_items.subtotal sums the line items matched by the line_item.* rules in the same all
-     * group, including its nested groups.
-     */
-    "item_rules": PromotionRuleGroupRequestInput;
-    /**
-     * Name shown to buyers. Send null for an unnamed rule. Surrounding whitespace is trimmed
-     * before length validation. A supplied value cannot be blank; use null where clearing is
-     * supported. minLength: 1. maxLength: 255.
-     */
-    "name"?: string | null;
-    /**
-     * Number of points earned each time this rule awards points. Format: int64. minimum: 1.
-     * maximum: 1000000.
-     */
-    "points": number;
-    /**
-     * When the rule applies. Null when there is no schedule. anyOf[1] (Value): {@link
-     * LoyaltyEarningScheduleRequestInput}. Replaced as a whole: send every schedule field you want
-     * to keep. minProperties: 1. anyOf[2] (Value): null.
-     */
-    "schedule"?: ((LoyaltyEarningScheduleRequestInput) | (null));
-    /** Selects how the rule earns points. Value enum: "item". */
-    "type": "item";
-};
-export type LoyaltyItemEarningRulePreviousAttributes = {
-    /**
-     * Matches orders by order.subtotal, order.merchandise_subtotal_before_discounts,
-     * order.merchandise_subtotal_after_line_item_discounts, customer.segment, or
-     * customer.is_merchant_verified. Null when the rule has no additional conditions. anyOf[1]
-     * (Value): ({@link PromotionRuleGroupPreviousAttributes} or null). Matches orders by
-     * order.subtotal, order.merchandise_subtotal_before_discounts,
-     * order.merchandise_subtotal_after_line_item_discounts, customer.segment, or
-     * customer.is_merchant_verified. Null when the rule has no additional conditions.
-     * anyOf[1].anyOf[1] (Value): {@link PromotionRuleGroupPreviousAttributes}. A rule group is an
-     * object with exactly one nonempty all (AND) or any (OR) array of rules or nested groups.
-     * Arrays, empty groups, and a rules key are invalid. Omit the field for no rules, or send null
-     * where the field is clearable. Responses list rules before nested groups. Under any, a nested
-     * group containing only one rule reads back as that rule. Under all, nested groups keep their
-     * boundaries to preserve matched_items.subtotal scope. These deterministic normalizations
-     * stabilize after one round trip. matched_items.subtotal sums the line items matched by the
-     * line_item.* rules in the same all group, including its nested groups. anyOf[1].anyOf[2]
-     * (Value): null. anyOf[2] (Value): null.
-     */
-    "eligibility_rules"?: (((((PromotionRuleGroupPreviousAttributes) | (null) | (unknown)))) | (null) | (unknown));
-    /**
-     * Matches eligible items by line_item.product_id, line_item.variant_id, line_item.bundle_id,
-     * or line_item.categories. anyOf[1] (Value): {@link PromotionRuleGroupPreviousAttributes}. A
-     * rule group is an object with exactly one nonempty all (AND) or any (OR) array of rules or
-     * nested groups. Arrays, empty groups, and a rules key are invalid. Omit the field for no
-     * rules, or send null where the field is clearable. Responses list rules before nested groups.
-     * Under any, a nested group containing only one rule reads back as that rule. Under all,
-     * nested groups keep their boundaries to preserve matched_items.subtotal scope. These
-     * deterministic normalizations stabilize after one round trip. matched_items.subtotal sums the
-     * line items matched by the line_item.* rules in the same all group, including its nested
-     * groups. anyOf[2] (Value): null.
-     */
-    "item_rules"?: ((PromotionRuleGroupPreviousAttributes) | (null) | (unknown));
-    /**
-     * The owned rule ID. Omit on update to add a new rule. anyOf[1] (Value): string. The owned
-     * rule ID. Omit on update to add a new rule. minLength: 1. pattern:
-     * ^lyer_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyer_01KEZF7C00DE33BV27G0AAT1KS". anyOf[2]
-     * (Value): null.
-     */
-    "loyalty_earning_rule_id"?: ((string) | (null));
-    /**
-     * Name shown to buyers. Null when the rule has no name. anyOf[1] (Value): string. Name shown
-     * to buyers. Null when the rule has no name. minLength: 1. maxLength: 255. anyOf[2] (Value):
-     * null.
-     */
-    "name"?: ((string) | (null));
-    /**
-     * Number of points earned each time this rule awards points. anyOf[1] (Value): integer. Number
-     * of points earned each time this rule awards points. Format: int64. minimum: 1. maximum:
-     * 1000000. anyOf[2] (Value): null.
-     */
-    "points"?: ((number) | (null));
-    /**
-     * When the rule applies. Null when there is no schedule. anyOf[1] (Value): {@link
-     * PromotionSchedulePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "schedule"?: ((PromotionSchedulePreviousAttributes) | (null));
-    /**
-     * Selects how the rule earns points. Value enum: "item". anyOf[1] (Value): string. Selects how
-     * the rule earns points. Value enum: "item". anyOf[2] (Value): null.
-     */
-    "type"?: (("item" | (string & {})) | (null));
-};
-/** The `item` variant of `LoyaltyEarningRuleUpdateInput`. */
-export type LoyaltyItemEarningRuleUpdateRequest = {
-    /**
-     * Matches orders by order.subtotal, order.merchandise_subtotal_before_discounts,
-     * order.merchandise_subtotal_after_line_item_discounts, customer.segment, or
-     * customer.is_merchant_verified. anyOf[1] (Value): {@link PromotionRuleGroupRequest}. A rule
-     * group is an object with exactly one nonempty all (AND) or any (OR) array of rules or nested
-     * groups. Arrays, empty groups, and a rules key are invalid. Omit the field for no rules, or
-     * send null where the field is clearable. Responses list rules before nested groups. Under
-     * any, a nested group containing only one rule reads back as that rule. Under all, nested
-     * groups keep their boundaries to preserve matched_items.subtotal scope. These deterministic
-     * normalizations stabilize after one round trip. matched_items.subtotal sums the line items
-     * matched by the line_item.* rules in the same all group, including its nested groups.
-     * anyOf[2] (Value): null.
-     */
-    "eligibility_rules"?: ((PromotionRuleGroupRequest) | (null) | (unknown));
-    /**
-     * Matches eligible items by line_item.product_id, line_item.variant_id, line_item.bundle_id,
-     * or line_item.categories. A rule group is an object with exactly one nonempty all (AND) or
-     * any (OR) array of rules or nested groups. Arrays, empty groups, and a rules key are invalid.
-     * Omit the field for no rules, or send null where the field is clearable. Responses list rules
-     * before nested groups. Under any, a nested group containing only one rule reads back as that
-     * rule. Under all, nested groups keep their boundaries to preserve matched_items.subtotal
-     * scope. These deterministic normalizations stabilize after one round trip.
-     * matched_items.subtotal sums the line items matched by the line_item.* rules in the same all
-     * group, including its nested groups.
-     */
-    "item_rules": PromotionRuleGroupRequest;
-    /**
-     * The owned rule ID. Omit on update to add a new rule. minLength: 1. pattern:
-     * ^lyer_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyer_01KEZF7C00DE33BV27G0AAT1KS".
-     */
-    "loyalty_earning_rule_id"?: string;
-    /**
-     * Name shown to buyers. Send null for an unnamed rule. Surrounding whitespace is trimmed
-     * before length validation. A supplied value cannot be blank; use null where clearing is
-     * supported. minLength: 1. maxLength: 255.
-     */
-    "name"?: string | null;
-    /**
-     * Number of points earned each time this rule awards points. Format: int64. minimum: 1.
-     * maximum: 1000000.
-     */
-    "points": number;
-    /**
-     * When the rule applies. Null when there is no schedule. anyOf[1] (Value): {@link
-     * PromotionSchedule}. Replaced as a whole: send every schedule field you want to keep.
-     * minProperties: 1. anyOf[2] (Value): null.
-     */
-    "schedule"?: ((PromotionSchedule) | (null));
-    /** Selects how the rule earns points. Value enum: "item". */
-    "type": "item" | (string & {});
-};
-/** The `item` variant of `LoyaltyEarningRuleUpdateInput`. */
-export type LoyaltyItemEarningRuleUpdateRequestInput = {
-    /**
-     * Matches orders by order.subtotal, order.merchandise_subtotal_before_discounts,
-     * order.merchandise_subtotal_after_line_item_discounts, customer.segment, or
-     * customer.is_merchant_verified. anyOf[1] (Value): {@link PromotionRuleGroupRequestInput}. A
-     * rule group is an object with exactly one nonempty all (AND) or any (OR) array of rules or
-     * nested groups. Arrays, empty groups, and a rules key are invalid. Omit the field for no
-     * rules, or send null where the field is clearable. Responses list rules before nested groups.
-     * Under any, a nested group containing only one rule reads back as that rule. Under all,
-     * nested groups keep their boundaries to preserve matched_items.subtotal scope. These
-     * deterministic normalizations stabilize after one round trip. matched_items.subtotal sums the
-     * line items matched by the line_item.* rules in the same all group, including its nested
-     * groups. anyOf[2] (Value): null.
-     */
-    "eligibility_rules"?: ((PromotionRuleGroupRequestInput) | (null));
-    /**
-     * Matches eligible items by line_item.product_id, line_item.variant_id, line_item.bundle_id,
-     * or line_item.categories. A rule group is an object with exactly one nonempty all (AND) or
-     * any (OR) array of rules or nested groups. Arrays, empty groups, and a rules key are invalid.
-     * Omit the field for no rules, or send null where the field is clearable. Responses list rules
-     * before nested groups. Under any, a nested group containing only one rule reads back as that
-     * rule. Under all, nested groups keep their boundaries to preserve matched_items.subtotal
-     * scope. These deterministic normalizations stabilize after one round trip.
-     * matched_items.subtotal sums the line items matched by the line_item.* rules in the same all
-     * group, including its nested groups.
-     */
-    "item_rules": PromotionRuleGroupRequestInput;
-    /**
-     * The owned rule ID. Omit on update to add a new rule. minLength: 1. pattern:
-     * ^lyer_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyer_01KEZF7C00DE33BV27G0AAT1KS".
-     */
-    "loyalty_earning_rule_id"?: string;
-    /**
-     * Name shown to buyers. Send null for an unnamed rule. Surrounding whitespace is trimmed
-     * before length validation. A supplied value cannot be blank; use null where clearing is
-     * supported. minLength: 1. maxLength: 255.
-     */
-    "name"?: string | null;
-    /**
-     * Number of points earned each time this rule awards points. Format: int64. minimum: 1.
-     * maximum: 1000000.
-     */
-    "points": number;
-    /**
-     * When the rule applies. Null when there is no schedule. anyOf[1] (Value): {@link
-     * LoyaltyEarningScheduleRequestInput}. Replaced as a whole: send every schedule field you want
-     * to keep. minProperties: 1. anyOf[2] (Value): null.
-     */
-    "schedule"?: ((LoyaltyEarningScheduleRequestInput) | (null));
-    /** Selects how the rule earns points. Value enum: "item". */
-    "type": "item";
-};
-/** The `order` variant of `LoyaltyEarningRule`. */
-export type LoyaltyOrderEarningRule = {
-    /**
-     * Matches orders by order.subtotal, order.merchandise_subtotal_before_discounts,
-     * order.merchandise_subtotal_after_line_item_discounts, customer.segment, or
-     * customer.is_merchant_verified. Null when the rule has no additional conditions. anyOf[1]
-     * (Value): {@link PromotionRuleGroup}. A rule group is an object with exactly one nonempty all
-     * (AND) or any (OR) array of rules or nested groups. Arrays, empty groups, and a rules key are
-     * invalid. Omit the field for no rules, or send null where the field is clearable. Responses
-     * list rules before nested groups. Under any, a nested group containing only one rule reads
-     * back as that rule. Under all, nested groups keep their boundaries to preserve
-     * matched_items.subtotal scope. These deterministic normalizations stabilize after one round
-     * trip. matched_items.subtotal sums the line items matched by the line_item.* rules in the
-     * same all group, including its nested groups. anyOf[2] (Value): null.
-     */
-    "eligibility_rules": ((PromotionRuleGroup) | (null) | (unknown));
-    /**
-     * The owned rule ID. Omit on update to add a new rule. minLength: 1. pattern:
-     * ^lyer_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyer_01KEZF7C00DE33BV27G0AAT1KS".
-     */
-    "loyalty_earning_rule_id": string;
-    /** Name shown to buyers. Null when the rule has no name. minLength: 1. maxLength: 255. */
-    "name": string | null;
-    /**
-     * Number of points earned each time this rule awards points. Format: int64. minimum: 1.
-     * maximum: 1000000.
-     */
-    "points": number;
-    /**
-     * When the rule applies. Null when there is no schedule. anyOf[1] (Value): {@link
-     * PromotionSchedule}. The time window in which an earning rule applies. anyOf[2] (Value):
-     * null.
-     */
-    "schedule": ((PromotionSchedule) | (null));
-    /** Selects how the rule earns points. Value enum: "order". */
-    "type": "order" | (string & {});
-};
-/** The `order` variant of `LoyaltyEarningRuleCreateInput`. */
-export type LoyaltyOrderEarningRuleCreateRequest = {
-    /**
-     * Matches orders by order.subtotal, order.merchandise_subtotal_before_discounts,
-     * order.merchandise_subtotal_after_line_item_discounts, customer.segment, or
-     * customer.is_merchant_verified. anyOf[1] (Value): {@link PromotionRuleGroupRequest}. A rule
-     * group is an object with exactly one nonempty all (AND) or any (OR) array of rules or nested
-     * groups. Arrays, empty groups, and a rules key are invalid. Omit the field for no rules, or
-     * send null where the field is clearable. Responses list rules before nested groups. Under
-     * any, a nested group containing only one rule reads back as that rule. Under all, nested
-     * groups keep their boundaries to preserve matched_items.subtotal scope. These deterministic
-     * normalizations stabilize after one round trip. matched_items.subtotal sums the line items
-     * matched by the line_item.* rules in the same all group, including its nested groups.
-     * anyOf[2] (Value): null.
-     */
-    "eligibility_rules"?: ((PromotionRuleGroupRequest) | (null) | (unknown));
-    /**
-     * Name shown to buyers. Send null for an unnamed rule. Surrounding whitespace is trimmed
-     * before length validation. A supplied value cannot be blank; use null where clearing is
-     * supported. minLength: 1. maxLength: 255.
-     */
-    "name"?: string | null;
-    /**
-     * Number of points earned each time this rule awards points. Format: int64. minimum: 1.
-     * maximum: 1000000.
-     */
-    "points": number;
-    /**
-     * When the rule applies. Null when there is no schedule. anyOf[1] (Value): {@link
-     * PromotionSchedule}. Replaced as a whole: send every schedule field you want to keep.
-     * minProperties: 1. anyOf[2] (Value): null.
-     */
-    "schedule"?: ((PromotionSchedule) | (null));
-    /** Selects how the rule earns points. Value enum: "order". */
-    "type": "order" | (string & {});
-};
-/** The `order` variant of `LoyaltyEarningRuleCreateInput`. */
-export type LoyaltyOrderEarningRuleCreateRequestInput = {
-    /**
-     * Matches orders by order.subtotal, order.merchandise_subtotal_before_discounts,
-     * order.merchandise_subtotal_after_line_item_discounts, customer.segment, or
-     * customer.is_merchant_verified. anyOf[1] (Value): {@link PromotionRuleGroupRequestInput}. A
-     * rule group is an object with exactly one nonempty all (AND) or any (OR) array of rules or
-     * nested groups. Arrays, empty groups, and a rules key are invalid. Omit the field for no
-     * rules, or send null where the field is clearable. Responses list rules before nested groups.
-     * Under any, a nested group containing only one rule reads back as that rule. Under all,
-     * nested groups keep their boundaries to preserve matched_items.subtotal scope. These
-     * deterministic normalizations stabilize after one round trip. matched_items.subtotal sums the
-     * line items matched by the line_item.* rules in the same all group, including its nested
-     * groups. anyOf[2] (Value): null.
-     */
-    "eligibility_rules"?: ((PromotionRuleGroupRequestInput) | (null));
-    /**
-     * Name shown to buyers. Send null for an unnamed rule. Surrounding whitespace is trimmed
-     * before length validation. A supplied value cannot be blank; use null where clearing is
-     * supported. minLength: 1. maxLength: 255.
-     */
-    "name"?: string | null;
-    /**
-     * Number of points earned each time this rule awards points. Format: int64. minimum: 1.
-     * maximum: 1000000.
-     */
-    "points": number;
-    /**
-     * When the rule applies. Null when there is no schedule. anyOf[1] (Value): {@link
-     * LoyaltyEarningScheduleRequestInput}. Replaced as a whole: send every schedule field you want
-     * to keep. minProperties: 1. anyOf[2] (Value): null.
-     */
-    "schedule"?: ((LoyaltyEarningScheduleRequestInput) | (null));
-    /** Selects how the rule earns points. Value enum: "order". */
-    "type": "order";
-};
-export type LoyaltyOrderEarningRulePreviousAttributes = {
-    /**
-     * Matches orders by order.subtotal, order.merchandise_subtotal_before_discounts,
-     * order.merchandise_subtotal_after_line_item_discounts, customer.segment, or
-     * customer.is_merchant_verified. Null when the rule has no additional conditions. anyOf[1]
-     * (Value): ({@link PromotionRuleGroupPreviousAttributes} or null). Matches orders by
-     * order.subtotal, order.merchandise_subtotal_before_discounts,
-     * order.merchandise_subtotal_after_line_item_discounts, customer.segment, or
-     * customer.is_merchant_verified. Null when the rule has no additional conditions.
-     * anyOf[1].anyOf[1] (Value): {@link PromotionRuleGroupPreviousAttributes}. A rule group is an
-     * object with exactly one nonempty all (AND) or any (OR) array of rules or nested groups.
-     * Arrays, empty groups, and a rules key are invalid. Omit the field for no rules, or send null
-     * where the field is clearable. Responses list rules before nested groups. Under any, a nested
-     * group containing only one rule reads back as that rule. Under all, nested groups keep their
-     * boundaries to preserve matched_items.subtotal scope. These deterministic normalizations
-     * stabilize after one round trip. matched_items.subtotal sums the line items matched by the
-     * line_item.* rules in the same all group, including its nested groups. anyOf[1].anyOf[2]
-     * (Value): null. anyOf[2] (Value): null.
-     */
-    "eligibility_rules"?: (((((PromotionRuleGroupPreviousAttributes) | (null) | (unknown)))) | (null) | (unknown));
-    /**
-     * The owned rule ID. Omit on update to add a new rule. anyOf[1] (Value): string. The owned
-     * rule ID. Omit on update to add a new rule. minLength: 1. pattern:
-     * ^lyer_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyer_01KEZF7C00DE33BV27G0AAT1KS". anyOf[2]
-     * (Value): null.
-     */
-    "loyalty_earning_rule_id"?: ((string) | (null));
-    /**
-     * Name shown to buyers. Null when the rule has no name. anyOf[1] (Value): string. Name shown
-     * to buyers. Null when the rule has no name. minLength: 1. maxLength: 255. anyOf[2] (Value):
-     * null.
-     */
-    "name"?: ((string) | (null));
-    /**
-     * Number of points earned each time this rule awards points. anyOf[1] (Value): integer. Number
-     * of points earned each time this rule awards points. Format: int64. minimum: 1. maximum:
-     * 1000000. anyOf[2] (Value): null.
-     */
-    "points"?: ((number) | (null));
-    /**
-     * When the rule applies. Null when there is no schedule. anyOf[1] (Value): {@link
-     * PromotionSchedulePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "schedule"?: ((PromotionSchedulePreviousAttributes) | (null));
-    /**
-     * Selects how the rule earns points. Value enum: "order". anyOf[1] (Value): string. Selects
-     * how the rule earns points. Value enum: "order". anyOf[2] (Value): null.
-     */
-    "type"?: (("order" | (string & {})) | (null));
-};
-/** The `order` variant of `LoyaltyEarningRuleUpdateInput`. */
-export type LoyaltyOrderEarningRuleUpdateRequest = {
-    /**
-     * Matches orders by order.subtotal, order.merchandise_subtotal_before_discounts,
-     * order.merchandise_subtotal_after_line_item_discounts, customer.segment, or
-     * customer.is_merchant_verified. anyOf[1] (Value): {@link PromotionRuleGroupRequest}. A rule
-     * group is an object with exactly one nonempty all (AND) or any (OR) array of rules or nested
-     * groups. Arrays, empty groups, and a rules key are invalid. Omit the field for no rules, or
-     * send null where the field is clearable. Responses list rules before nested groups. Under
-     * any, a nested group containing only one rule reads back as that rule. Under all, nested
-     * groups keep their boundaries to preserve matched_items.subtotal scope. These deterministic
-     * normalizations stabilize after one round trip. matched_items.subtotal sums the line items
-     * matched by the line_item.* rules in the same all group, including its nested groups.
-     * anyOf[2] (Value): null.
-     */
-    "eligibility_rules"?: ((PromotionRuleGroupRequest) | (null) | (unknown));
-    /**
-     * The owned rule ID. Omit on update to add a new rule. minLength: 1. pattern:
-     * ^lyer_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyer_01KEZF7C00DE33BV27G0AAT1KS".
-     */
-    "loyalty_earning_rule_id"?: string;
-    /**
-     * Name shown to buyers. Send null for an unnamed rule. Surrounding whitespace is trimmed
-     * before length validation. A supplied value cannot be blank; use null where clearing is
-     * supported. minLength: 1. maxLength: 255.
-     */
-    "name"?: string | null;
-    /**
-     * Number of points earned each time this rule awards points. Format: int64. minimum: 1.
-     * maximum: 1000000.
-     */
-    "points": number;
-    /**
-     * When the rule applies. Null when there is no schedule. anyOf[1] (Value): {@link
-     * PromotionSchedule}. Replaced as a whole: send every schedule field you want to keep.
-     * minProperties: 1. anyOf[2] (Value): null.
-     */
-    "schedule"?: ((PromotionSchedule) | (null));
-    /** Selects how the rule earns points. Value enum: "order". */
-    "type": "order" | (string & {});
 };

@@ -1,49 +1,639 @@
 import type {
-    DeliveryCalculatedPricingStrategyRequestInput,
-    DeliveryCallbackPricingStrategyRequestInput,
-    DeliveryCallerSuppliedPricingStrategyRequestInput,
-    DeliveryFixedPricingStrategyRequestInput,
+    DeliveryCalculatedPricingStrategyPreviousAttributes,
     DeliveryCalculatedPricingStrategy,
     DeliveryCallbackPricingStrategyRequest,
     DeliveryCallerSuppliedPricingStrategyRequest,
-    DeliveryFixedPricingStrategy,
-    DeliveryExternalPricingStrategy,
-    DeliveryCalculatedPricingStrategyPreviousAttributes,
-    DeliveryExternalPricingStrategyPreviousAttributes,
-    DeliveryFixedPricingStrategyPreviousAttributes
+    DeliveryCalculatedPricingStrategyRequestInput,
+    DeliveryCallbackPricingStrategyRequestInput,
+    DeliveryCallerSuppliedPricingStrategyRequestInput,
+    DeliveryExternalPricingStrategy
 } from './types-20.js';
 import type {
-    DeliveryRateTablePricingStrategyCreateRequestInput,
-    DeliveryRateTablePricingStrategyCreateRequest,
-    DeliveryRateTablePricingStrategy,
+    DeliveryExternalPricingStrategyPreviousAttributes,
+    DeliveryFixedPricingStrategyPreviousAttributes,
+    DeliveryFixedPricingStrategy,
+    DeliveryFixedPricingStrategyRequestInput
+} from './types-21.js';
+import type {
     DeliveryRateTablePricingStrategyPreviousAttributes,
+    DeliveryRateTablePricingStrategyCreateRequest,
+    DeliveryRateTablePricingStrategyCreateRequestInput,
+    DeliveryRateTablePricingStrategy,
     DeliveryRateTablePricingStrategyRequest,
     DeliveryRateTablePricingStrategyRequestInput
 } from './types-25.js';
 import type {
-    DeliveryTieredPricingStrategyRequestInput,
+    DeliveryTieredPricingStrategyPreviousAttributes,
     DeliveryTieredPricingStrategy,
-    DeliveryTieredPricingStrategyPreviousAttributes
+    DeliveryTieredPricingStrategyRequestInput
 } from './types-26.js';
 import type {
-    DeliveryPricingStrategyCreateInputCalculated,
-    DeliveryPricingStrategyCreateInputCallback,
-    DeliveryPricingStrategyCreateInputCallerSupplied,
-    DeliveryPricingStrategyCreateInputFixed,
-    DeliveryPricingStrategyCreateInputRateTable,
-    DeliveryPricingStrategyCreateInputCalculatedInput,
-    DeliveryPricingStrategyCreateInputCallbackInput,
-    DeliveryPricingStrategyCreateInputCallerSuppliedInput,
-    DeliveryPricingStrategyCreateInputFixedInput,
     DeliveryPricingStrategyCalculatedPreviousAttributes,
-    DeliveryPricingStrategyCallbackPreviousAttributes,
-    DeliveryPricingStrategyCallerSuppliedPreviousAttributes
+    DeliveryPricingStrategyCallbackPreviousAttributes
 } from './types-22.js';
 import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-49.js';
+import type {
+    DeliveryProfileUnconfiguredAssignment,
+    DeliveryProfileOriginPolicyRequest,
+    DeliveryProfileOriginPolicyRequestInput,
+    DeliveryProfileOriginPolicyPreviousAttributes
+} from './types-24.js';
 import type { MetadataMap, MerchantWebhookEnvelope } from './types-48.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { WebhookDeliveryProfile } from './types-85.js';
 import type { ResponseMeta } from './types-68.js';
+export type DeliveryPricingStrategyCallerSuppliedPreviousAttributes = ({
+    /**
+     * Calculated pricing settings. Set only when `type` is `calculated`. anyOf[1] (Value): {@link
+     * DeliveryCalculatedPricingStrategyPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "calculated"?: ((DeliveryCalculatedPricingStrategyPreviousAttributes) | (null));
+    /**
+     * Rate callback pricing settings. Set only when `type` is `callback`. anyOf[1] (Value): {@link
+     * DeliveryExternalPricingStrategyPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "callback"?: ((DeliveryExternalPricingStrategyPreviousAttributes) | (null));
+    /**
+     * Caller-supplied pricing settings. Set only when `type` is `caller_supplied`. anyOf[1]
+     * (Value): {@link DeliveryExternalPricingStrategyPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "caller_supplied"?: ((DeliveryExternalPricingStrategyPreviousAttributes) | (null));
+    /**
+     * Fixed pricing settings. Set only when `type` is `fixed`. anyOf[1] (Value): {@link
+     * DeliveryFixedPricingStrategyPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "fixed"?: ((DeliveryFixedPricingStrategyPreviousAttributes) | (null));
+    /**
+     * Rate table pricing settings. Set only when `type` is `rate_table`. anyOf[1] (Value): {@link
+     * DeliveryRateTablePricingStrategyPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "rate_table"?: ((DeliveryRateTablePricingStrategyPreviousAttributes) | (null));
+    /**
+     * Tiered pricing settings. Set only when `type` is `tiered`. anyOf[1] (Value): {@link
+     * DeliveryTieredPricingStrategyPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "tiered"?: ((DeliveryTieredPricingStrategyPreviousAttributes) | (null));
+    /**
+     * How the method sets its price. Set the property named by this value. Value enum:
+     * "caller_supplied". anyOf[1] (Value): string. How the method sets its price. Set the property
+     * named by this value. Value enum: "caller_supplied". anyOf[2] (Value): null.
+     */
+    "type"?: (("caller_supplied" | (string & {})) | (null));
+})
+    & ({
+    /**
+     * How the method sets its price. Set the property named by this value. Value enum:
+     * "caller_supplied". anyOf[1] (Value): any. How the method sets its price. Set the property
+     * named by this value. Value enum: "caller_supplied". anyOf[2] (Value): null.
+     */
+    "type"?: ((unknown) | (null) | (unknown));
+});
+/** The `calculated` variant of `DeliveryPricingStrategyCreateInput`. */
+export type DeliveryPricingStrategyCreateInputCalculated = ({
+    /**
+     * Calculated pricing settings. Set only when `type` is `calculated`. Calculated delivery
+     * pricing you supply for a delivery method: base fee, distance and weight rates, per-item
+     * handling, and fee limits, by currency.
+     */
+    "calculated": DeliveryCalculatedPricingStrategy;
+    /**
+     * Rate callback pricing settings. Set only when `type` is `callback`. Delivery pricing you
+     * supply that comes from a delivery rate callback (`delivery_rate_callback_id`), with minimum
+     * and maximum fees by currency.
+     */
+    "callback"?: DeliveryCallbackPricingStrategyRequest;
+    /**
+     * Caller-supplied pricing settings. Set only when `type` is `caller_supplied`. Delivery
+     * pricing where you supply the rate when creating a delivery quote, bounded by minimum and
+     * maximum fees by currency.
+     */
+    "caller_supplied"?: DeliveryCallerSuppliedPricingStrategyRequest;
+    /**
+     * Fixed pricing settings. Set only when `type` is `fixed`. A fixed delivery price by currency,
+     * supplied for a delivery method.
+     */
+    "fixed"?: DeliveryFixedPricingStrategy;
+    /**
+     * Rate table pricing settings. Set only when `type` is `rate_table`. Rate table pricing
+     * strategy you supply when creating a delivery method: a list of prioritized rates, each with
+     * a condition and prices.
+     */
+    "rate_table"?: DeliveryRateTablePricingStrategyCreateRequest;
+    /**
+     * Tiered pricing settings. Set only when `type` is `tiered`. Tiered pricing strategy you
+     * supply for a delivery method: a `basis`, a list of bands with prices, and a weight `unit`
+     * when the basis is total weight.
+     */
+    "tiered"?: DeliveryTieredPricingStrategy;
+    /**
+     * How the method sets its price. Set the property named by this value. Value enum:
+     * "calculated".
+     */
+    "type": "calculated" | (string & {});
+})
+    & (({
+    /**
+     * How the method sets its price. Set the property named by this value. Value enum:
+     * "calculated".
+     */
+    "type": unknown;
+    /**
+     * Calculated pricing settings. Set only when `type` is `calculated`. Calculated delivery
+     * pricing you supply for a delivery method: base fee, distance and weight rates, per-item
+     * handling, and fee limits, by currency.
+     */
+    "calculated": DeliveryCalculatedPricingStrategy;
+}));
+/** The `calculated` variant of `DeliveryPricingStrategyCreateInput`. */
+export type DeliveryPricingStrategyCreateInputCalculatedInput = ({
+    /**
+     * Calculated pricing settings. Set only when `type` is `calculated`. Calculated delivery
+     * pricing you supply for a delivery method: base fee, distance and weight rates, per-item
+     * handling, and fee limits, by currency.
+     */
+    "calculated": DeliveryCalculatedPricingStrategyRequestInput;
+    /**
+     * Rate callback pricing settings. Set only when `type` is `callback`. Delivery pricing you
+     * supply that comes from a delivery rate callback (`delivery_rate_callback_id`), with minimum
+     * and maximum fees by currency.
+     */
+    "callback"?: DeliveryCallbackPricingStrategyRequestInput;
+    /**
+     * Caller-supplied pricing settings. Set only when `type` is `caller_supplied`. Delivery
+     * pricing where you supply the rate when creating a delivery quote, bounded by minimum and
+     * maximum fees by currency.
+     */
+    "caller_supplied"?: DeliveryCallerSuppliedPricingStrategyRequestInput;
+    /**
+     * Fixed pricing settings. Set only when `type` is `fixed`. A fixed delivery price by currency,
+     * supplied for a delivery method.
+     */
+    "fixed"?: DeliveryFixedPricingStrategyRequestInput;
+    /**
+     * Rate table pricing settings. Set only when `type` is `rate_table`. Rate table pricing
+     * strategy you supply when creating a delivery method: a list of prioritized rates, each with
+     * a condition and prices.
+     */
+    "rate_table"?: DeliveryRateTablePricingStrategyCreateRequestInput;
+    /**
+     * Tiered pricing settings. Set only when `type` is `tiered`. Tiered pricing strategy you
+     * supply for a delivery method: a `basis`, a list of bands with prices, and a weight `unit`
+     * when the basis is total weight.
+     */
+    "tiered"?: DeliveryTieredPricingStrategyRequestInput;
+    /**
+     * How the method sets its price. Set the property named by this value. Value enum:
+     * "calculated".
+     */
+    "type": "calculated";
+})
+    & (({
+    /**
+     * How the method sets its price. Set the property named by this value. Value enum:
+     * "calculated".
+     */
+    "type": ("calculated") & ("calculated");
+    /**
+     * Calculated pricing settings. Set only when `type` is `calculated`. Calculated delivery
+     * pricing you supply for a delivery method: base fee, distance and weight rates, per-item
+     * handling, and fee limits, by currency.
+     */
+    "calculated": DeliveryCalculatedPricingStrategyRequestInput;
+})
+    & (({
+    "callback"?: never;
+})
+    & ({
+    "caller_supplied"?: never;
+})
+    & ({
+    "fixed"?: never;
+})
+    & ({
+    "rate_table"?: never;
+})
+    & ({
+    "tiered"?: never;
+})));
+/** The `callback` variant of `DeliveryPricingStrategyCreateInput`. */
+export type DeliveryPricingStrategyCreateInputCallback = ({
+    /**
+     * Calculated pricing settings. Set only when `type` is `calculated`. Calculated delivery
+     * pricing you supply for a delivery method: base fee, distance and weight rates, per-item
+     * handling, and fee limits, by currency.
+     */
+    "calculated"?: DeliveryCalculatedPricingStrategy;
+    /**
+     * Rate callback pricing settings. Set only when `type` is `callback`. Delivery pricing you
+     * supply that comes from a delivery rate callback (`delivery_rate_callback_id`), with minimum
+     * and maximum fees by currency.
+     */
+    "callback": DeliveryCallbackPricingStrategyRequest;
+    /**
+     * Caller-supplied pricing settings. Set only when `type` is `caller_supplied`. Delivery
+     * pricing where you supply the rate when creating a delivery quote, bounded by minimum and
+     * maximum fees by currency.
+     */
+    "caller_supplied"?: DeliveryCallerSuppliedPricingStrategyRequest;
+    /**
+     * Fixed pricing settings. Set only when `type` is `fixed`. A fixed delivery price by currency,
+     * supplied for a delivery method.
+     */
+    "fixed"?: DeliveryFixedPricingStrategy;
+    /**
+     * Rate table pricing settings. Set only when `type` is `rate_table`. Rate table pricing
+     * strategy you supply when creating a delivery method: a list of prioritized rates, each with
+     * a condition and prices.
+     */
+    "rate_table"?: DeliveryRateTablePricingStrategyCreateRequest;
+    /**
+     * Tiered pricing settings. Set only when `type` is `tiered`. Tiered pricing strategy you
+     * supply for a delivery method: a `basis`, a list of bands with prices, and a weight `unit`
+     * when the basis is total weight.
+     */
+    "tiered"?: DeliveryTieredPricingStrategy;
+    /**
+     * How the method sets its price. Set the property named by this value. Value enum: "callback".
+     */
+    "type": "callback" | (string & {});
+})
+    & (({
+    /**
+     * How the method sets its price. Set the property named by this value. Value enum: "callback".
+     */
+    "type": unknown;
+    /**
+     * Rate callback pricing settings. Set only when `type` is `callback`. Delivery pricing you
+     * supply that comes from a delivery rate callback (`delivery_rate_callback_id`), with minimum
+     * and maximum fees by currency.
+     */
+    "callback": DeliveryCallbackPricingStrategyRequest;
+}));
+/** The `callback` variant of `DeliveryPricingStrategyCreateInput`. */
+export type DeliveryPricingStrategyCreateInputCallbackInput = ({
+    /**
+     * Calculated pricing settings. Set only when `type` is `calculated`. Calculated delivery
+     * pricing you supply for a delivery method: base fee, distance and weight rates, per-item
+     * handling, and fee limits, by currency.
+     */
+    "calculated"?: DeliveryCalculatedPricingStrategyRequestInput;
+    /**
+     * Rate callback pricing settings. Set only when `type` is `callback`. Delivery pricing you
+     * supply that comes from a delivery rate callback (`delivery_rate_callback_id`), with minimum
+     * and maximum fees by currency.
+     */
+    "callback": DeliveryCallbackPricingStrategyRequestInput;
+    /**
+     * Caller-supplied pricing settings. Set only when `type` is `caller_supplied`. Delivery
+     * pricing where you supply the rate when creating a delivery quote, bounded by minimum and
+     * maximum fees by currency.
+     */
+    "caller_supplied"?: DeliveryCallerSuppliedPricingStrategyRequestInput;
+    /**
+     * Fixed pricing settings. Set only when `type` is `fixed`. A fixed delivery price by currency,
+     * supplied for a delivery method.
+     */
+    "fixed"?: DeliveryFixedPricingStrategyRequestInput;
+    /**
+     * Rate table pricing settings. Set only when `type` is `rate_table`. Rate table pricing
+     * strategy you supply when creating a delivery method: a list of prioritized rates, each with
+     * a condition and prices.
+     */
+    "rate_table"?: DeliveryRateTablePricingStrategyCreateRequestInput;
+    /**
+     * Tiered pricing settings. Set only when `type` is `tiered`. Tiered pricing strategy you
+     * supply for a delivery method: a `basis`, a list of bands with prices, and a weight `unit`
+     * when the basis is total weight.
+     */
+    "tiered"?: DeliveryTieredPricingStrategyRequestInput;
+    /**
+     * How the method sets its price. Set the property named by this value. Value enum: "callback".
+     */
+    "type": "callback";
+})
+    & (({
+    /**
+     * How the method sets its price. Set the property named by this value. Value enum: "callback".
+     */
+    "type": ("callback") & ("callback");
+    /**
+     * Rate callback pricing settings. Set only when `type` is `callback`. Delivery pricing you
+     * supply that comes from a delivery rate callback (`delivery_rate_callback_id`), with minimum
+     * and maximum fees by currency.
+     */
+    "callback": DeliveryCallbackPricingStrategyRequestInput;
+})
+    & (({
+    "calculated"?: never;
+})
+    & ({
+    "caller_supplied"?: never;
+})
+    & ({
+    "fixed"?: never;
+})
+    & ({
+    "rate_table"?: never;
+})
+    & ({
+    "tiered"?: never;
+})));
+/** The `caller_supplied` variant of `DeliveryPricingStrategyCreateInput`. */
+export type DeliveryPricingStrategyCreateInputCallerSupplied = ({
+    /**
+     * Calculated pricing settings. Set only when `type` is `calculated`. Calculated delivery
+     * pricing you supply for a delivery method: base fee, distance and weight rates, per-item
+     * handling, and fee limits, by currency.
+     */
+    "calculated"?: DeliveryCalculatedPricingStrategy;
+    /**
+     * Rate callback pricing settings. Set only when `type` is `callback`. Delivery pricing you
+     * supply that comes from a delivery rate callback (`delivery_rate_callback_id`), with minimum
+     * and maximum fees by currency.
+     */
+    "callback"?: DeliveryCallbackPricingStrategyRequest;
+    /**
+     * Caller-supplied pricing settings. Set only when `type` is `caller_supplied`. Delivery
+     * pricing where you supply the rate when creating a delivery quote, bounded by minimum and
+     * maximum fees by currency.
+     */
+    "caller_supplied": DeliveryCallerSuppliedPricingStrategyRequest;
+    /**
+     * Fixed pricing settings. Set only when `type` is `fixed`. A fixed delivery price by currency,
+     * supplied for a delivery method.
+     */
+    "fixed"?: DeliveryFixedPricingStrategy;
+    /**
+     * Rate table pricing settings. Set only when `type` is `rate_table`. Rate table pricing
+     * strategy you supply when creating a delivery method: a list of prioritized rates, each with
+     * a condition and prices.
+     */
+    "rate_table"?: DeliveryRateTablePricingStrategyCreateRequest;
+    /**
+     * Tiered pricing settings. Set only when `type` is `tiered`. Tiered pricing strategy you
+     * supply for a delivery method: a `basis`, a list of bands with prices, and a weight `unit`
+     * when the basis is total weight.
+     */
+    "tiered"?: DeliveryTieredPricingStrategy;
+    /**
+     * How the method sets its price. Set the property named by this value. Value enum:
+     * "caller_supplied".
+     */
+    "type": "caller_supplied" | (string & {});
+})
+    & (({
+    /**
+     * How the method sets its price. Set the property named by this value. Value enum:
+     * "caller_supplied".
+     */
+    "type": unknown;
+    /**
+     * Caller-supplied pricing settings. Set only when `type` is `caller_supplied`. Delivery
+     * pricing where you supply the rate when creating a delivery quote, bounded by minimum and
+     * maximum fees by currency.
+     */
+    "caller_supplied": DeliveryCallerSuppliedPricingStrategyRequest;
+}));
+/** The `caller_supplied` variant of `DeliveryPricingStrategyCreateInput`. */
+export type DeliveryPricingStrategyCreateInputCallerSuppliedInput = ({
+    /**
+     * Calculated pricing settings. Set only when `type` is `calculated`. Calculated delivery
+     * pricing you supply for a delivery method: base fee, distance and weight rates, per-item
+     * handling, and fee limits, by currency.
+     */
+    "calculated"?: DeliveryCalculatedPricingStrategyRequestInput;
+    /**
+     * Rate callback pricing settings. Set only when `type` is `callback`. Delivery pricing you
+     * supply that comes from a delivery rate callback (`delivery_rate_callback_id`), with minimum
+     * and maximum fees by currency.
+     */
+    "callback"?: DeliveryCallbackPricingStrategyRequestInput;
+    /**
+     * Caller-supplied pricing settings. Set only when `type` is `caller_supplied`. Delivery
+     * pricing where you supply the rate when creating a delivery quote, bounded by minimum and
+     * maximum fees by currency.
+     */
+    "caller_supplied": DeliveryCallerSuppliedPricingStrategyRequestInput;
+    /**
+     * Fixed pricing settings. Set only when `type` is `fixed`. A fixed delivery price by currency,
+     * supplied for a delivery method.
+     */
+    "fixed"?: DeliveryFixedPricingStrategyRequestInput;
+    /**
+     * Rate table pricing settings. Set only when `type` is `rate_table`. Rate table pricing
+     * strategy you supply when creating a delivery method: a list of prioritized rates, each with
+     * a condition and prices.
+     */
+    "rate_table"?: DeliveryRateTablePricingStrategyCreateRequestInput;
+    /**
+     * Tiered pricing settings. Set only when `type` is `tiered`. Tiered pricing strategy you
+     * supply for a delivery method: a `basis`, a list of bands with prices, and a weight `unit`
+     * when the basis is total weight.
+     */
+    "tiered"?: DeliveryTieredPricingStrategyRequestInput;
+    /**
+     * How the method sets its price. Set the property named by this value. Value enum:
+     * "caller_supplied".
+     */
+    "type": "caller_supplied";
+})
+    & (({
+    /**
+     * How the method sets its price. Set the property named by this value. Value enum:
+     * "caller_supplied".
+     */
+    "type": ("caller_supplied") & ("caller_supplied");
+    /**
+     * Caller-supplied pricing settings. Set only when `type` is `caller_supplied`. Delivery
+     * pricing where you supply the rate when creating a delivery quote, bounded by minimum and
+     * maximum fees by currency.
+     */
+    "caller_supplied": DeliveryCallerSuppliedPricingStrategyRequestInput;
+})
+    & (({
+    "calculated"?: never;
+})
+    & ({
+    "callback"?: never;
+})
+    & ({
+    "fixed"?: never;
+})
+    & ({
+    "rate_table"?: never;
+})
+    & ({
+    "tiered"?: never;
+})));
+/** The `fixed` variant of `DeliveryPricingStrategyCreateInput`. */
+export type DeliveryPricingStrategyCreateInputFixed = ({
+    /**
+     * Calculated pricing settings. Set only when `type` is `calculated`. Calculated delivery
+     * pricing you supply for a delivery method: base fee, distance and weight rates, per-item
+     * handling, and fee limits, by currency.
+     */
+    "calculated"?: DeliveryCalculatedPricingStrategy;
+    /**
+     * Rate callback pricing settings. Set only when `type` is `callback`. Delivery pricing you
+     * supply that comes from a delivery rate callback (`delivery_rate_callback_id`), with minimum
+     * and maximum fees by currency.
+     */
+    "callback"?: DeliveryCallbackPricingStrategyRequest;
+    /**
+     * Caller-supplied pricing settings. Set only when `type` is `caller_supplied`. Delivery
+     * pricing where you supply the rate when creating a delivery quote, bounded by minimum and
+     * maximum fees by currency.
+     */
+    "caller_supplied"?: DeliveryCallerSuppliedPricingStrategyRequest;
+    /**
+     * Fixed pricing settings. Set only when `type` is `fixed`. A fixed delivery price by currency,
+     * supplied for a delivery method.
+     */
+    "fixed": DeliveryFixedPricingStrategy;
+    /**
+     * Rate table pricing settings. Set only when `type` is `rate_table`. Rate table pricing
+     * strategy you supply when creating a delivery method: a list of prioritized rates, each with
+     * a condition and prices.
+     */
+    "rate_table"?: DeliveryRateTablePricingStrategyCreateRequest;
+    /**
+     * Tiered pricing settings. Set only when `type` is `tiered`. Tiered pricing strategy you
+     * supply for a delivery method: a `basis`, a list of bands with prices, and a weight `unit`
+     * when the basis is total weight.
+     */
+    "tiered"?: DeliveryTieredPricingStrategy;
+    /** How the method sets its price. Set the property named by this value. Value enum: "fixed". */
+    "type": "fixed" | (string & {});
+})
+    & (({
+    /** How the method sets its price. Set the property named by this value. Value enum: "fixed". */
+    "type": unknown;
+    /**
+     * Fixed pricing settings. Set only when `type` is `fixed`. A fixed delivery price by currency,
+     * supplied for a delivery method.
+     */
+    "fixed": DeliveryFixedPricingStrategy;
+}));
+/** The `fixed` variant of `DeliveryPricingStrategyCreateInput`. */
+export type DeliveryPricingStrategyCreateInputFixedInput = ({
+    /**
+     * Calculated pricing settings. Set only when `type` is `calculated`. Calculated delivery
+     * pricing you supply for a delivery method: base fee, distance and weight rates, per-item
+     * handling, and fee limits, by currency.
+     */
+    "calculated"?: DeliveryCalculatedPricingStrategyRequestInput;
+    /**
+     * Rate callback pricing settings. Set only when `type` is `callback`. Delivery pricing you
+     * supply that comes from a delivery rate callback (`delivery_rate_callback_id`), with minimum
+     * and maximum fees by currency.
+     */
+    "callback"?: DeliveryCallbackPricingStrategyRequestInput;
+    /**
+     * Caller-supplied pricing settings. Set only when `type` is `caller_supplied`. Delivery
+     * pricing where you supply the rate when creating a delivery quote, bounded by minimum and
+     * maximum fees by currency.
+     */
+    "caller_supplied"?: DeliveryCallerSuppliedPricingStrategyRequestInput;
+    /**
+     * Fixed pricing settings. Set only when `type` is `fixed`. A fixed delivery price by currency,
+     * supplied for a delivery method.
+     */
+    "fixed": DeliveryFixedPricingStrategyRequestInput;
+    /**
+     * Rate table pricing settings. Set only when `type` is `rate_table`. Rate table pricing
+     * strategy you supply when creating a delivery method: a list of prioritized rates, each with
+     * a condition and prices.
+     */
+    "rate_table"?: DeliveryRateTablePricingStrategyCreateRequestInput;
+    /**
+     * Tiered pricing settings. Set only when `type` is `tiered`. Tiered pricing strategy you
+     * supply for a delivery method: a `basis`, a list of bands with prices, and a weight `unit`
+     * when the basis is total weight.
+     */
+    "tiered"?: DeliveryTieredPricingStrategyRequestInput;
+    /** How the method sets its price. Set the property named by this value. Value enum: "fixed". */
+    "type": "fixed";
+})
+    & (({
+    /** How the method sets its price. Set the property named by this value. Value enum: "fixed". */
+    "type": ("fixed") & ("fixed");
+    /**
+     * Fixed pricing settings. Set only when `type` is `fixed`. A fixed delivery price by currency,
+     * supplied for a delivery method.
+     */
+    "fixed": DeliveryFixedPricingStrategyRequestInput;
+})
+    & (({
+    "calculated"?: never;
+})
+    & ({
+    "callback"?: never;
+})
+    & ({
+    "caller_supplied"?: never;
+})
+    & ({
+    "rate_table"?: never;
+})
+    & ({
+    "tiered"?: never;
+})));
+/** The `rate_table` variant of `DeliveryPricingStrategyCreateInput`. */
+export type DeliveryPricingStrategyCreateInputRateTable = ({
+    /**
+     * Calculated pricing settings. Set only when `type` is `calculated`. Calculated delivery
+     * pricing you supply for a delivery method: base fee, distance and weight rates, per-item
+     * handling, and fee limits, by currency.
+     */
+    "calculated"?: DeliveryCalculatedPricingStrategy;
+    /**
+     * Rate callback pricing settings. Set only when `type` is `callback`. Delivery pricing you
+     * supply that comes from a delivery rate callback (`delivery_rate_callback_id`), with minimum
+     * and maximum fees by currency.
+     */
+    "callback"?: DeliveryCallbackPricingStrategyRequest;
+    /**
+     * Caller-supplied pricing settings. Set only when `type` is `caller_supplied`. Delivery
+     * pricing where you supply the rate when creating a delivery quote, bounded by minimum and
+     * maximum fees by currency.
+     */
+    "caller_supplied"?: DeliveryCallerSuppliedPricingStrategyRequest;
+    /**
+     * Fixed pricing settings. Set only when `type` is `fixed`. A fixed delivery price by currency,
+     * supplied for a delivery method.
+     */
+    "fixed"?: DeliveryFixedPricingStrategy;
+    /**
+     * Rate table pricing settings. Set only when `type` is `rate_table`. Rate table pricing
+     * strategy you supply when creating a delivery method: a list of prioritized rates, each with
+     * a condition and prices.
+     */
+    "rate_table": DeliveryRateTablePricingStrategyCreateRequest;
+    /**
+     * Tiered pricing settings. Set only when `type` is `tiered`. Tiered pricing strategy you
+     * supply for a delivery method: a `basis`, a list of bands with prices, and a weight `unit`
+     * when the basis is total weight.
+     */
+    "tiered"?: DeliveryTieredPricingStrategy;
+    /**
+     * How the method sets its price. Set the property named by this value. Value enum:
+     * "rate_table".
+     */
+    "type": "rate_table" | (string & {});
+})
+    & (({
+    /**
+     * How the method sets its price. Set the property named by this value. Value enum:
+     * "rate_table".
+     */
+    "type": unknown;
+    /**
+     * Rate table pricing settings. Set only when `type` is `rate_table`. Rate table pricing
+     * strategy you supply when creating a delivery method: a list of prioritized rates, each with
+     * a condition and prices.
+     */
+    "rate_table": DeliveryRateTablePricingStrategyCreateRequest;
+}));
 /** The `rate_table` variant of `DeliveryPricingStrategyCreateInput`. */
 export type DeliveryPricingStrategyCreateInputRateTableInput = ({
     /**
@@ -3066,202 +3656,3 @@ export type DeliveryProfileOriginPolicyInputFixedLocation = ({
      */
     "location_id": string;
 });
-/** The `fixed_location` variant of `DeliveryProfileOriginPolicyInput`. */
-export type DeliveryProfileOriginPolicyInputFixedLocationInput = ({
-    /**
-     * ID of the Location items leave from. Required for `fixed_location` and not allowed
-     * otherwise. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id": string;
-    /** Where items under the profile leave from. Value enum: "fixed_location". */
-    "type": "fixed_location";
-})
-    & ({
-    /** Where items under the profile leave from. Value enum: "fixed_location". */
-    "type": "fixed_location";
-    /**
-     * ID of the Location items leave from. Required for `fixed_location` and not allowed
-     * otherwise. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id": string;
-});
-/** The `inventory_routing` variant of `DeliveryProfileOriginPolicyInput`. */
-export type DeliveryProfileOriginPolicyInputInventoryRouting = ({
-    /**
-     * ID of the Location items leave from. Required for `fixed_location` and not allowed
-     * otherwise. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id"?: string;
-    /** Where items under the profile leave from. Value enum: "inventory_routing". */
-    "type": "inventory_routing" | (string & {});
-})
-    & (({
-    /** Where items under the profile leave from. Value enum: "inventory_routing". */
-    "type": unknown;
-}));
-/** The `inventory_routing` variant of `DeliveryProfileOriginPolicyInput`. */
-export type DeliveryProfileOriginPolicyInputInventoryRoutingInput = ({
-    /**
-     * ID of the Location items leave from. Required for `fixed_location` and not allowed
-     * otherwise. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id"?: string;
-    /** Where items under the profile leave from. Value enum: "inventory_routing". */
-    "type": "inventory_routing";
-})
-    & (({
-    /** Where items under the profile leave from. Value enum: "inventory_routing". */
-    "type": "inventory_routing";
-})
-    & (({
-    "location_id"?: never;
-})));
-/** The `method_origin` variant of `DeliveryProfileOriginPolicyInput`. */
-export type DeliveryProfileOriginPolicyInputMethodOrigin = ({
-    /**
-     * ID of the Location items leave from. Required for `fixed_location` and not allowed
-     * otherwise. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id"?: string;
-    /** Where items under the profile leave from. Value enum: "method_origin". */
-    "type": "method_origin" | (string & {});
-})
-    & (({
-    /** Where items under the profile leave from. Value enum: "method_origin". */
-    "type": unknown;
-}));
-/** The `method_origin` variant of `DeliveryProfileOriginPolicyInput`. */
-export type DeliveryProfileOriginPolicyInputMethodOriginInput = ({
-    /**
-     * ID of the Location items leave from. Required for `fixed_location` and not allowed
-     * otherwise. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id"?: string;
-    /** Where items under the profile leave from. Value enum: "method_origin". */
-    "type": "method_origin";
-})
-    & (({
-    /** Where items under the profile leave from. Value enum: "method_origin". */
-    "type": "method_origin";
-})
-    & (({
-    "location_id"?: never;
-})));
-export type DeliveryProfileOriginPolicyPreviousAttributes = {
-    /**
-     * ID of the Location items leave from. Required for `fixed_location` and not allowed
-     * otherwise. anyOf[1] (Value): string. ID of the Location items leave from. Required for
-     * `fixed_location` and not allowed otherwise. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     * anyOf[2] (Value): null.
-     */
-    "location_id"?: ((string) | (null));
-    /**
-     * Where items under the profile leave from. Value enum: "fixed_location", "inventory_routing",
-     * "method_origin". anyOf[1] (Value): string. Where items under the profile leave from. Value
-     * enum: "fixed_location", "inventory_routing", "method_origin". anyOf[2] (Value): null.
-     */
-    "type"?: (("fixed_location" | "inventory_routing" | "method_origin" | (string & {})) | (null));
-};
-/**
- * Origin policy you supply for a delivery profile: a fixed Location (`location_id`), inventory
- * routing, or the origin set on the delivery method.
- */
-export type DeliveryProfileOriginPolicyRequest = ({
-    /**
-     * ID of the Location items leave from. Required for `fixed_location` and not allowed
-     * otherwise. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id"?: string;
-    /**
-     * Where items under the profile leave from. Value enum: "fixed_location", "inventory_routing",
-     * "method_origin".
-     */
-    "type": "fixed_location" | "inventory_routing" | "method_origin" | (string & {});
-})
-    & ((Exclude<DeliveryProfileOriginPolicyInputFixedLocation & object, readonly unknown[]>)
-    | (Exclude<DeliveryProfileOriginPolicyInputInventoryRouting & object, readonly unknown[]>)
-    | (Exclude<DeliveryProfileOriginPolicyInputMethodOrigin & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-/**
- * Origin policy you supply for a delivery profile: a fixed Location (`location_id`), inventory
- * routing, or the origin set on the delivery method.
- */
-export type DeliveryProfileOriginPolicyRequestInput = ({
-    /**
-     * ID of the Location items leave from. Required for `fixed_location` and not allowed
-     * otherwise. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id"?: string;
-    /**
-     * Where items under the profile leave from. Value enum: "fixed_location", "inventory_routing",
-     * "method_origin".
-     */
-    "type": "fixed_location" | "inventory_routing" | "method_origin";
-})
-    & ((Exclude<DeliveryProfileOriginPolicyInputFixedLocationInput & object, readonly unknown[]>)
-    | (Exclude<DeliveryProfileOriginPolicyInputInventoryRoutingInput & object, readonly unknown[]>)
-    | (Exclude<DeliveryProfileOriginPolicyInputMethodOriginInput & object, readonly unknown[]>));
-/** A response containing `DeliveryProfile` data. */
-export type DeliveryProfileResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. Reusable delivery rules
-     * assigned to catalog items.
-     */
-    "data": DeliveryProfile;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/**
- * Progress of a delivery profile's latest bulk assignment to catalog items that have no delivery
- * profile. It moves from `processing` to `completed`, to `canceled` when it stops early, or to
- * `failed` when Flint can't finish it.
- */
-export type DeliveryProfileUnconfiguredAssignment = {
-    /**
-     * Time Flint accepted the assignment request. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "accepted_at": string;
-    /**
-     * About how many bundle components the assignment hasn't reached yet, starting from those
-     * without a delivery profile when Flint accepted the request. Flint updates it between runs of
-     * batches, about every 10 seconds, so it can lag behind, and it is 0 once the assignment is
-     * `completed`. Format: int64. minimum: 0.
-     */
-    "bundle_components_remaining": number;
-    /**
-     * Why the assignment was canceled. Omitted when `status` isn't `canceled`. Value enum:
-     * "superseded", "delivery_profile_archived".
-     */
-    "cancellation_reason"?: "superseded" | "delivery_profile_archived" | (string & {});
-    /**
-     * Time the assignment reached `completed`, `canceled`, or `failed`. Omitted when `status` is
-     * `processing`. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "completed_at"?: string;
-    /**
-     * Why the assignment failed. Omitted when `status` isn't `failed`. Value enum:
-     * "assignment_failed".
-     */
-    "failure_reason"?: "assignment_failed" | (string & {});
-    /**
-     * About how many physical product variants the assignment hasn't reached yet, starting from
-     * those without a delivery profile when Flint accepted the request. Flint updates it between
-     * runs of batches, about every 10 seconds, so it can lag behind, and it is 0 once the
-     * assignment is `completed`. Format: int64. minimum: 0.
-     */
-    "product_variants_remaining": number;
-    /**
-     * Progress of the assignment. Poll the profile until it is no longer `processing`. Value enum:
-     * "processing", "completed", "canceled", "failed".
-     */
-    "status": "processing" | "completed" | "canceled" | "failed" | (string & {});
-};

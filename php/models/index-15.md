@@ -1,7 +1,19 @@
 [Model index](../MODELS.md)
 
-# GiftCardListResponseInput to InventoryActionRequiredInput
+# GiftCardFundingSourcePreviousAttributesInput to ImportEntryResourceInput
 
+- [GiftCardFundingSourcePreviousAttributesInput](GiftCardFundingSourcePreviousAttributesInput.md)
+- [GiftCardFundingSourceRequestInput](GiftCardFundingSourceRequestInput.md)
+- [GiftCardFundingSourceStoreCreditInput](GiftCardFundingSourceStoreCreditInput.md)
+- [GiftCardFundingSourceStoreCreditPreviousAttributesInput](GiftCardFundingSourceStoreCreditPreviousAttributesInput.md)
+- [GiftCardFundingSourceStoreCreditRequestInput](GiftCardFundingSourceStoreCreditRequestInput.md)
+- [GiftCardImportAllowanceInput](GiftCardImportAllowanceInput.md)
+- [GiftCardImportAllowanceCanceledEventInput](GiftCardImportAllowanceCanceledEventInput.md)
+- [GiftCardImportAllowanceCreatedEventInput](GiftCardImportAllowanceCreatedEventInput.md)
+- [GiftCardImportAllowanceExpiredEventInput](GiftCardImportAllowanceExpiredEventInput.md)
+- [GiftCardImportAllowanceListResponseInput](GiftCardImportAllowanceListResponseInput.md)
+- [GiftCardImportAllowanceUsedUpEventInput](GiftCardImportAllowanceUsedUpEventInput.md)
+- [GiftCardImportEntryRequestInput](GiftCardImportEntryRequestInput.md)
 - [GiftCardListResponseInput](GiftCardListResponseInput.md)
 - [GiftCardLoadInput](GiftCardLoadInput.md)
 - [GiftCardLoadCreatedInstalledMerchantsEventInput](GiftCardLoadCreatedInstalledMerchantsEventInput.md)
@@ -90,16 +102,4 @@
 - [ImportEntryRejectionDetailInput](ImportEntryRejectionDetailInput.md)
 - [ImportEntryRemovalInput](ImportEntryRemovalInput.md)
 - [ImportEntryResourceInput](ImportEntryResourceInput.md)
-- [ImportGiftCardFundingInput](ImportGiftCardFundingInput.md)
-- [ImportGiftCardRequestInput](ImportGiftCardRequestInput.md)
-- [ImportListResponseInput](ImportListResponseInput.md)
-- [ImportOpeningStockRequestInput](ImportOpeningStockRequestInput.md)
-- [ImportProductInputOptionedInput](ImportProductInputOptionedInput.md)
-- [ImportProductInputSimpleInput](ImportProductInputSimpleInput.md)
-- [ImportProductRequestInput](ImportProductRequestInput.md)
-- [ImportProductVariantRequestInput](ImportProductVariantRequestInput.md)
-- [ImportResponseInput](ImportResponseInput.md)
-- [InitialGiftCardFundingInput](InitialGiftCardFundingInput.md)
-- [InlineModifierGroupRequestInput](InlineModifierGroupRequestInput.md)
-- [InventoryActionRequiredInput](InventoryActionRequiredInput.md)
 

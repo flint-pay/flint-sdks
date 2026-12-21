@@ -5,9 +5,10 @@ namespace Flint;
  * @property-read string|\DateTimeInterface|null $detected_at
  * @property-read string|null $reason
  * @property-read string|\DateTimeInterface|null $retry_at
+ * @property-read string|\DateTimeInterface|null $started_at
  * Presence-aware input; omitted fields throw when accessed. */
 final class SubscriptionBillingHoldPreviousAttributesInput extends Model {
-    /** @param array{'detected_at'?: string|\DateTimeInterface|null, 'reason'?: string|null, 'retry_at'?: string|\DateTimeInterface|null, ...}|object $values */
+    /** @param array{'detected_at'?: string|\DateTimeInterface|null, 'reason'?: string|null, 'retry_at'?: string|\DateTimeInterface|null, 'started_at'?: string|\DateTimeInterface|null, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('SubscriptionBillingHoldPreviousAttributesInput')); }
     /** When Flint first detected this billing hold. anyOf[1] (Value): string. When Flint first detected this billing hold. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
      * @return string|\DateTimeInterface|null
@@ -27,4 +28,10 @@ final class SubscriptionBillingHoldPreviousAttributesInput extends Model {
      */
     public function getRetryAt(): mixed { return $this->get('retry_at'); }
     public function hasRetryAt(): bool { return $this->has('retry_at'); }
+    /** When Flint first detected this billing hold. anyOf[1] (Value): string. When Flint first detected this billing hold. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     * @return string|\DateTimeInterface|null
+     * @throws SdkError When started_at is omitted; use hasStartedAt() or valueOrDefault().
+     */
+    public function getStartedAt(): mixed { return $this->get('started_at'); }
+    public function hasStartedAt(): bool { return $this->has('started_at'); }
 }

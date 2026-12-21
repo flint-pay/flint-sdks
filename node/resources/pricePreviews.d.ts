@@ -32,7 +32,7 @@ export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreatePricePreviewRequestInput } from '../declarations/types-14.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
-export type { CatalogPricing } from '../declarations/types-5.js';
+export type { CatalogPricing } from '../declarations/types-6.js';
 export type { QuantityPriceBreak, ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type { MoneyValue, NextAction } from '../declarations/types-49.js';
 export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';

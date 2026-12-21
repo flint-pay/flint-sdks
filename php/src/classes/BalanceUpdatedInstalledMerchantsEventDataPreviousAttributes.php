@@ -12,10 +12,11 @@ namespace Flint;
  * @property-read bool|null $payouts_enabled
  * @property-read array<array-key, SignedMoneyPreviousAttributes>|null $pending_by_source_type
  * @property-read SignedMoneyPreviousAttributes|null $pending_money
+ * @property-read BalanceReservePreviousAttributes|null $reserve
  * @property-read MoneyValuePreviousAttributes|null $reserve_money
  * Presence-aware response; omitted optional fields return null. */
 final class BalanceUpdatedInstalledMerchantsEventDataPreviousAttributes extends Model {
-    /** @param array{'available_by_source_type'?: mixed, 'available_money'?: mixed, 'balance_id'?: mixed, 'currency'?: mixed, 'held_money'?: mixed, 'merchant_id'?: mixed, 'observed_at'?: mixed, 'payouts_enabled'?: mixed, 'pending_by_source_type'?: mixed, 'pending_money'?: mixed, 'reserve_money'?: mixed, ...}|object $values */
+    /** @param array{'available_by_source_type'?: mixed, 'available_money'?: mixed, 'balance_id'?: mixed, 'currency'?: mixed, 'held_money'?: mixed, 'merchant_id'?: mixed, 'observed_at'?: mixed, 'payouts_enabled'?: mixed, 'pending_by_source_type'?: mixed, 'pending_money'?: mixed, 'reserve'?: mixed, 'reserve_money'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('BalanceUpdatedInstalledMerchantsEventDataPreviousAttributes')); }
     /** Signed available amounts grouped by balance source type. Keys are an open set; US accounts use card and bank_account. When supplied as a complete breakdown, entries sum to available_money. Active payout holds reduce both available_money and one source entry by the same amount. A payout with no recorded source type uses card. A hold whose source is absent from the map uses the largest source amount, with ties broken by source name. anyOf[1] (Value): Map of {@see SignedMoneyPreviousAttributes}. anyOf[1].* (Value): {@see SignedMoneyPreviousAttributes}. anyOf[2] (Value): null.
      * @return array<array-key, SignedMoneyPreviousAttributes>|null
@@ -67,7 +68,12 @@ final class BalanceUpdatedInstalledMerchantsEventDataPreviousAttributes extends 
      */
     public function getPendingMoney(): SignedMoneyPreviousAttributes|null { return $this->get('pending_money'); }
     public function hasPendingMoney(): bool { return $this->has('pending_money'); }
-    /** Amount held in reserve. It doesn't overlap available_money or held_money. anyOf[1] (Value): {@see MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+    /** Flint-managed reserve details at observed_at. Omitted when there is no active policy or remaining reserve funds. anyOf[1] (Value): {@see BalanceReservePreviousAttributes}. anyOf[2] (Value): null.
+     * @return BalanceReservePreviousAttributes|null
+     */
+    public function getReserve(): BalanceReservePreviousAttributes|null { return $this->get('reserve'); }
+    public function hasReserve(): bool { return $this->has('reserve'); }
+    /** Total amount held in reserve, including reserve.reserved_money when present. Separate from available_money and held_money. anyOf[1] (Value): {@see MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
      * @return MoneyValuePreviousAttributes|null
      */
     public function getReserveMoney(): MoneyValuePreviousAttributes|null { return $this->get('reserve_money'); }

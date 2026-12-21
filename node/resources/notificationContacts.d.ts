@@ -43,14 +43,14 @@ export type {
 export type { RequestOptions } from '../declarations/types-67.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { ClientOptions } from '../declarations/types-8.js';
-export type { CreateNotificationContactRequestInput } from '../declarations/types-12.js';
+export type { CreateNotificationContactRequestInput } from '../declarations/types-13.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
 export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type { SendNotificationContactConfirmationRequestInput } from '../declarations/types-73.js';
 export type { UpdateNotificationContactRequestInput } from '../declarations/types-83.js';
-export type { DisputesAcceptParams } from '../declarations/types-27.js';
+export type { DisputesAcceptParams } from '../declarations/types-28.js';
 export { makeCreateNotificationContactRequest } from '../declarations/types-90.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
 export { makeSendNotificationContactConfirmationRequest } from '../declarations/types-100.js';

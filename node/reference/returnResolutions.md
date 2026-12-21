@@ -225,7 +225,7 @@ const result = await client.returnResolutions.create({line_items: [{quantity: 1,
 
 ### returnResolutions.createPaymentLink
 
-Creates a hosted payment link for the guest's balance on this return resolution's replacement order. Share it only with the buyer. The link expires after 30 days or at the return's earlier deadline. Payment or cancellation ends the link. Send no body or an empty JSON object. A retry with the same Idempotency-Key returns the original link with its original expiration.
+Creates a hosted payment link for the guest's balance on this return resolution's replacement order. Share it only with the buyer. The link expires after 30 days or at the return's earlier deadline. Payment or cancellation ends the link. Send no body or an empty JSON object. A retry by the original credential with the same Idempotency-Key returns the original link with its original expiration. A replay by another credential omits the URL.
 
 `POST /v1/return-resolutions/{return_resolution_id}/payment-link`
 

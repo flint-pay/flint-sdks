@@ -1,38 +1,45 @@
 import type {
-    CreateOrderLineItemRequest,
-    CreateOrderTip,
-    CreateOrderLineItemRequestInput,
-    CreateOrderTipInput,
-    CreateOrderDiscountManual,
-    CreateOrderDiscountPromotion,
-    CreateOrderDiscountLoyaltyRewardInput,
-    CreateOrderDiscountManualInput,
-    CreateOrderDiscountPromotionInput
-} from './types-13.js';
-import type { InventoryRoutingSourceRequest, InventoryRoutingSourceRequestInput } from './types-36.js';
-import type { InvoiceOrderDiscount, InvoiceOrderDiscountInput } from './types-38.js';
-import type { OrderDeliveryDestinationRequest, OrderDeliveryDestinationRequestInput } from './types-50.js';
-import type { OrderTaxRequest, OrderTaxRequestInput } from './types-53.js';
-import type { AddressRequest, AddressRequestInput } from './types-0.js';
-import type { CreateInvoiceIssueRequest, CreateInvoiceIssueRequestInput, CreateInlineModifierGroupRequestInput } from './types-11.js';
-import type { InvoiceCollectionRequest, InvoiceCollectionRequestInput } from './types-37.js';
-import type { InvoicePaymentDueRequest, InvoicePaymentDueRequestInput } from './types-39.js';
-import type { InvoiceScheduleEntryWrite, InvoiceScheduleEntryWriteInput } from './types-40.js';
-import type { MetadataMap, MetadataRequestInput, ModifierOverride, ModifierOverrideRequestInput } from './types-48.js';
-import type { PlatformFeeRuleRequest, PlatformFeeRuleRequestInput } from './types-61.js';
+    InventoryRoutingDemand,
+    InventoryRoutingSourceRequest,
+    InventoryReservationOwnerRequestInput,
+    InventoryRoutingDemandInput,
+    InventoryRoutingSourceRequestInput,
+    InventoryTransferLineRequest,
+    InventoryTransferLineRequestInput
+} from './types-36.js';
 import type {
+    LookupLicenseKeyRequest,
     LocationCoordinate,
     LocationCoordinateRequestInput,
     LoyaltyEarningRuleCreateRequest,
     LoyaltyEarningRuleCreateRequestInput
 } from './types-43.js';
+import type { MoneyValue, MoneyValueInput } from './types-49.js';
+import type {
+    InvoiceLateFeePolicy,
+    InvoiceLateFeePolicyRequestInput,
+    InvoiceOrderDiscount,
+    InvoiceOrderDiscountInput
+} from './types-38.js';
+import type {
+    InvoicePaymentTermCalculation,
+    InvoicePaymentTermCalculationRequestInput,
+    InvoicePaymentDueRequest,
+    InvoicePaymentDueRequestInput
+} from './types-39.js';
+import type { CreateOrderLineItemRequest, CreateOrderTip, CreateOrderLineItemRequestInput, CreateOrderTipInput } from './types-13.js';
+import type { OrderDeliveryDestinationRequest, OrderDeliveryDestinationRequestInput } from './types-50.js';
+import type { OrderTaxRequest, OrderTaxRequestInput } from './types-53.js';
+import type { AddressRequest, AddressRequestInput } from './types-0.js';
+import type { InvoiceCollectionRequest, InvoiceCollectionRequestInput } from './types-37.js';
+import type { InvoiceScheduleEntryWrite, InvoiceScheduleEntryWriteInput } from './types-40.js';
+import type { MetadataMap, MetadataRequestInput, ModifierOverride, ModifierOverrideRequestInput } from './types-48.js';
+import type { PlatformFeeRuleRequest, PlatformFeeRuleRequestInput } from './types-61.js';
 import type {
     LoyaltyPointsName,
     LoyaltyPointsNameRequestInput,
     LoyaltyRewardDiscountRequest,
-    LoyaltyRewardDiscountRequestInput,
-    LoyaltyRewardRefRequest,
-    LoyaltyRewardRefRequestInput
+    LoyaltyRewardDiscountRequestInput
 } from './types-44.js';
 import type { CheckoutRedirects, CheckoutRedirectsRequestInput } from './types-7.js';
 import type { PricePreviewLineRequest, PricePreviewLineRequestInput } from './types-62.js';
@@ -42,17 +49,240 @@ import type {
     SubscriptionSwapPreviewRequest,
     SubscriptionSwapPreviewRequestInput
 } from './types-79.js';
-import type {
-    SubscriptionDeliveryDestinationRequestInput,
-    SubscriptionDeliveryRequest,
-    SubscriptionDeliveryRequestInput
-} from './types-76.js';
+import type { SubscriptionDeliveryDestinationRequestInput } from './types-76.js';
+import type { SubscriptionDeliveryRequest, SubscriptionDeliveryRequestInput } from './types-77.js';
 import type { SubscriptionQuantityChangeLineItemRequest, SubscriptionQuantityChangeLineItemRequestInput } from './types-78.js';
 import type { MerchantSignupOwner, MerchantSignupOwnerRequestInput } from './types-47.js';
 import type { TextModifierConfigRequest } from './types-81.js';
-import type { MoneyValue, MoneyValueInput } from './types-49.js';
-import type { ManualDiscountRequest, ManualDiscountRequestInput } from './types-45.js';
-import type { PromotionRefRequest, PromotionRefRequestInput } from './types-64.js';
+import type { CreateInlineModifierGroupRequestInput } from './types-11.js';
+/** The request body for: Create inventory reservation. */
+export type CreateInventoryReservationRequest = {
+    /**
+     * Items and quantities to reserve. minItems: 1. maxItems: 100. [] (Value): {@link
+     * InventoryRoutingDemand}. Stock you ask to reserve for one item: the item and quantity, plus
+     * optional Location limits and splitting behavior.
+     */
+    "demands": Array<InventoryRoutingDemand>;
+    /**
+     * Hold deadline, after now and at most 24 hours from now. Defaults to 15 minutes after
+     * creation. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     */
+    "expires_at"?: string;
+    /**
+     * How Flint chooses the Locations that serve the reservation: one fixed Location, an
+     * allocation policy, or a specific policy revision. When omitted, the reservation uses and
+     * stores `settings.inventory.default_routing_source`; without that default the request returns
+     * `400 INVALID_REQUEST` at `inventory_routing_source`. Where you want inventory routed from: a
+     * fixed Location, an inventory allocation policy, or one policy revision, selected by `type`.
+     */
+    "inventory_routing_source"?: InventoryRoutingSourceRequest;
+    /**
+     * Who holds the reservation: a `key` you choose, or an order Flint holds the stock for. The
+     * owner of a merchant inventory reservation you create: your `key` for what holds the stock.
+     */
+    "owner": LookupLicenseKeyRequest;
+};
+/** The request body for: Create inventory reservation. */
+export type CreateInventoryReservationRequestInput = {
+    /**
+     * Items and quantities to reserve. minItems: 1. maxItems: 100. [] (Value): {@link
+     * InventoryRoutingDemandInput}. Stock you ask to reserve for one item: the item and quantity,
+     * plus optional Location limits and splitting behavior.
+     */
+    "demands": Array<InventoryRoutingDemandInput>;
+    /**
+     * Hold deadline, after now and at most 24 hours from now. Defaults to 15 minutes after
+     * creation. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     */
+    "expires_at"?: string | globalThis.Date;
+    /**
+     * How Flint chooses the Locations that serve the reservation: one fixed Location, an
+     * allocation policy, or a specific policy revision. When omitted, the reservation uses and
+     * stores `settings.inventory.default_routing_source`; without that default the request returns
+     * `400 INVALID_REQUEST` at `inventory_routing_source`. Where you want inventory routed from: a
+     * fixed Location, an inventory allocation policy, or one policy revision, selected by `type`.
+     */
+    "inventory_routing_source"?: InventoryRoutingSourceRequestInput;
+    /**
+     * Who holds the reservation: a `key` you choose, or an order Flint holds the stock for. The
+     * owner of a merchant inventory reservation you create: your `key` for what holds the stock.
+     */
+    "owner": InventoryReservationOwnerRequestInput;
+};
+/** The request body for: Create inventory transfer. */
+export type CreateInventoryTransferRequest = {
+    /**
+     * ID of the Location the stock goes to. minLength: 1. Example:
+     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "destination_location_id": string;
+    /**
+     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
+     * 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Items to transfer, from 1 to 100 lines. minItems: 1. maxItems: 100. [] (Value): {@link
+     * InventoryTransferLineRequest}. One line of an inventory transfer you create: an item and the
+     * requested quantity.
+     */
+    "lines": Array<InventoryTransferLineRequest>;
+    /** Free-text note about the transfer. minLength: 1. */
+    "note"?: string;
+    /**
+     * ID of the Location the stock leaves. minLength: 1. Example:
+     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "origin_location_id": string;
+};
+/** The request body for: Create inventory transfer. */
+export type CreateInventoryTransferRequestInput = {
+    /**
+     * ID of the Location the stock goes to. minLength: 1. Example:
+     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "destination_location_id": string;
+    /**
+     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
+     * 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Items to transfer, from 1 to 100 lines. minItems: 1. maxItems: 100. [] (Value): {@link
+     * InventoryTransferLineRequestInput}. One line of an inventory transfer you create: an item
+     * and the requested quantity.
+     */
+    "lines": Array<InventoryTransferLineRequestInput>;
+    /** Free-text note about the transfer. minLength: 1. */
+    "note"?: string;
+    /**
+     * ID of the Location the stock leaves. minLength: 1. Example:
+     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "origin_location_id": string;
+};
+/**
+ * Options for issuing an invoice as you create it. `delivery_mode` chooses how the invoice reaches
+ * its recipient.
+ */
+export type CreateInvoiceIssueRequest = {
+    /**
+     * How the invoice reaches its recipient. Omit it to use merchant_default. Default:
+     * "merchant_default". Value enum: "merchant_default", "email", "caller_managed".
+     */
+    "delivery_mode"?: "merchant_default" | "email" | "caller_managed" | (string & {});
+};
+/**
+ * Options for issuing an invoice as you create it. `delivery_mode` chooses how the invoice reaches
+ * its recipient.
+ */
+export type CreateInvoiceIssueRequestInput = {
+    /**
+     * How the invoice reaches its recipient. Omit it to use merchant_default. Default:
+     * "merchant_default". Value enum: "merchant_default", "email", "caller_managed".
+     */
+    "delivery_mode"?: "merchant_default" | "email" | "caller_managed";
+};
+/** The request body for: Create invoice manual payment. */
+export type CreateInvoiceManualPaymentRequest = {
+    /**
+     * Positive amount received outside Flint, in the invoice currency, no more than
+     * outstanding_money for an open invoice or written_off_money for an uncollectible invoice.
+     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "amount_money": MoneyValue;
+    /** Expected version of the invoice. Format: int64. minimum: 1. */
+    "expected_invoice_version"?: number;
+    /** Note about the offline payment, up to 4096 characters. minLength: 1. maxLength: 4096. */
+    "note"?: string;
+    /**
+     * Caller-owned check, wire, or bank reference, stored unmodified. minLength: 1. maxLength:
+     * 255.
+     */
+    "payment_reference"?: string;
+    /**
+     * When the payment was received. Defaults to now. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "received_at"?: string;
+};
+/** The request body for: Create invoice manual payment. */
+export type CreateInvoiceManualPaymentRequestInput = {
+    /**
+     * Positive amount received outside Flint, in the invoice currency, no more than
+     * outstanding_money for an open invoice or written_off_money for an uncollectible invoice.
+     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "amount_money": MoneyValueInput;
+    /** Expected version of the invoice. Format: int64. minimum: 1. */
+    "expected_invoice_version"?: number;
+    /** Note about the offline payment, up to 4096 characters. minLength: 1. maxLength: 4096. */
+    "note"?: string;
+    /**
+     * Caller-owned check, wire, or bank reference, stored unmodified. minLength: 1. maxLength:
+     * 255.
+     */
+    "payment_reference"?: string;
+    /**
+     * When the payment was received. Defaults to now. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "received_at"?: string | globalThis.Date;
+};
+/** The request body for: Create invoice payment term. */
+export type CreateInvoicePaymentTermRequest = {
+    /**
+     * Rule used to calculate the invoice's due date when it is issued. Required on create; omit it
+     * on update to preserve the current rule. How an invoice due date is calculated from payment
+     * terms, such as on receipt, net days, or a day of the month.
+     */
+    "calculation": InvoicePaymentTermCalculation;
+    /**
+     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
+     * 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * One-time late fee policy for unpaid invoices using this term. Omit it to use no late fee on
+     * create or preserve the current policy on update; send null on update to remove it. A late
+     * fee for overdue invoices: a fixed amount or a percentage, a grace period in days, and
+     * whether Flint applies it automatically.
+     */
+    "late_fee_policy"?: InvoiceLateFeePolicy;
+    /**
+     * Name of the payment term shown on invoices. Required on create; omit it on update to
+     * preserve the current name. Surrounding whitespace is trimmed before length validation. A
+     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
+     */
+    "name": string;
+};
+/** The request body for: Create invoice payment term. */
+export type CreateInvoicePaymentTermRequestInput = {
+    /**
+     * Rule used to calculate the invoice's due date when it is issued. Required on create; omit it
+     * on update to preserve the current rule. How an invoice due date is calculated from payment
+     * terms, such as on receipt, net days, or a day of the month.
+     */
+    "calculation": InvoicePaymentTermCalculationRequestInput;
+    /**
+     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
+     * 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * One-time late fee policy for unpaid invoices using this term. Omit it to use no late fee on
+     * create or preserve the current policy on update; send null on update to remove it. A late
+     * fee for overdue invoices: a fixed amount or a percentage, a grace period in days, and
+     * whether Flint applies it automatically.
+     */
+    "late_fee_policy"?: InvoiceLateFeePolicyRequestInput;
+    /**
+     * Name of the payment term shown on invoices. Required on create; omit it on update to
+     * preserve the current name. Surrounding whitespace is trimmed before length validation. A
+     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
+     */
+    "name": string;
+};
 /**
  * Inline order details for creating an invoice as `quick_pay`: line items, discounts, notes,
  * customer, tip, and inventory routing.
@@ -2208,9 +2438,9 @@ export type CreateMeSubscriptionPreviewRequestPlanChangeInput = ({
 export type CreateMeSubscriptionPreviewRequestQuantityChangeInput = {
     /**
      * When the quantity change is billed. Previews price only prorated_now; period_end changes are
-     * billed at the next renewal. Value enum: "prorated_now".
+     * billed at the next renewal. Value enum: "prorated_now", "next_renewal", "period_end".
      */
-    "billing_starts": "prorated_now";
+    "billing_starts": "prorated_now" | "next_renewal" | "period_end";
     /**
      * Reject the preview if the subscription version has changed. Send the same value to
      * change-quantity. Format: uint64. minimum: 1.
@@ -2898,236 +3128,3 @@ export type CreateModifierSetGroupRequest = ({
     & ((Exclude<CreateModifierSetGroupInputExisting & object, readonly unknown[]>)
     | (Exclude<CreateModifierSetGroupInputInline & object, readonly unknown[]>)
     | (Record<string, unknown>));
-/**
- * A modifier group to add to a modifier set, either an existing group by ID or one defined inline,
- * chosen by `source`.
- */
-export type CreateModifierSetGroupRequestInput = ({
-    /**
-     * Overrides the group's name for this set. Omit it to use the group's name. minLength: 1.
-     * maxLength: 255.
-     */
-    "display_name"?: string;
-    /**
-     * Overrides the group's max_selected for this set. Omit it to use the group's value. Accepted
-     * only for list groups; if neither value is set, there is no limit. Format: int32.
-     */
-    "max_selected"?: number;
-    /**
-     * Overrides the group's min_selected for this set. Omit it to use the group's value. Accepted
-     * only for list groups; set min_selected: 1 to require a selection. If neither value is set,
-     * the minimum is 0. Format: int32.
-     */
-    "min_selected"?: number;
-    /**
-     * Modifier group owned by this set when source is inline. Read this group through GET
-     * /v1/modifier-sets/{modifier_set_id}; /v1/modifier-groups doesn't return it. A modifier group
-     * defined inline when creating a modifier set, with its selection limits, modifiers or text
-     * rules, and display flags.
-     */
-    "modifier_group"?: CreateInlineModifierGroupRequestInput;
-    /**
-     * Identifier of the independent modifier group referenced when source is existing. minLength:
-     * 1. Example: "mg_01KEZF7C00XKJJATARG7KDBYM9".
-     */
-    "modifier_group_id"?: string;
-    /**
-     * Overrides for individual list modifiers in this set. A choice is offered only when its
-     * status is active and its override's available is not false. [] (Value): {@link
-     * ModifierOverrideRequestInput}. Settings for one modifier that apply only within a modifier
-     * set group, overriding the modifier group's own values.
-     */
-    "modifier_overrides"?: Array<ModifierOverrideRequestInput>;
-    /** Display position of this group within the set; lower values appear first. Format: int32. */
-    "position"?: number;
-    /**
-     * Overrides the group's text.required for this set. Omit it to use the group's value. Accepted
-     * only for text groups; for a list group, set min_selected: 1 to require a selection.
-     */
-    "required"?: boolean;
-    /** Overrides the group's show_on_fulfillment for this set. Omit it to use the group's value. */
-    "show_on_fulfillment"?: boolean;
-    /** Overrides the group's show_on_receipt for this set. Omit it to use the group's value. */
-    "show_on_receipt"?: boolean;
-    /**
-     * Use inline for a modifier group owned by this modifier set, or existing to reference an
-     * independent modifier group. Value enum: "existing", "inline".
-     */
-    "source": "existing" | "inline";
-})
-    & ((Exclude<CreateModifierSetGroupInputExistingInput & object, readonly unknown[]>)
-    | (Exclude<CreateModifierSetGroupInputInlineInput & object, readonly unknown[]>));
-/** The request body for: Create modifier set. */
-export type CreateModifierSetRequest = {
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Ordered group entries in this set, including references to reusable groups and groups owned
-     * by the set. [] (Value): {@link CreateModifierSetGroupRequest}. A modifier group to add to a
-     * modifier set, either an existing group by ID or one defined inline, chosen by `source`.
-     */
-    "modifier_groups"?: Array<CreateModifierSetGroupRequest>;
-    /**
-     * Name used to identify this modifier set. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 255.
-     */
-    "name": string;
-    /**
-     * Lifecycle status of the modifier set. Only active sets can be offered to buyers; archived
-     * sets remain readable and cannot be edited. Default: "active". Value enum: "active",
-     * "inactive".
-     */
-    "status"?: "active" | "inactive" | (string & {});
-};
-/** The request body for: Create modifier set. */
-export type CreateModifierSetRequestInput = {
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /**
-     * Ordered group entries in this set, including references to reusable groups and groups owned
-     * by the set. [] (Value): {@link CreateModifierSetGroupRequestInput}. A modifier group to add
-     * to a modifier set, either an existing group by ID or one defined inline, chosen by `source`.
-     */
-    "modifier_groups"?: Array<CreateModifierSetGroupRequestInput>;
-    /**
-     * Name used to identify this modifier set. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 255.
-     */
-    "name": string;
-    /**
-     * Lifecycle status of the modifier set. Only active sets can be offered to buyers; archived
-     * sets remain readable and cannot be edited. Default: "active". Value enum: "active",
-     * "inactive".
-     */
-    "status"?: "active" | "inactive";
-};
-/** The request body for: Create a notification contact. */
-export type CreateNotificationContactRequest = {
-    /**
-     * Address to add. Flint stores it in lowercase and refuses surrounding whitespace. minLength:
-     * 1. maxLength: 254.
-     */
-    "email": string;
-    /**
-     * How often the address gets new-order emails once confirmed. Changes apply to new-order
-     * emails Flint has yet to send, including queued emails. This setting changes only new-order
-     * emails. Flint sends account alerts (paused payments or payouts, verification deadlines,
-     * disputes, and failed payouts), orders held for payment review, and the daily subscription
-     * shipment email to every confirmed contact whatever its value. Flint never emails test-mode
-     * orders. Default: "each_order". Value enum: "each_order", "daily_summary", "off".
-     */
-    "order_emails"?: "each_order" | "daily_summary" | "off" | (string & {});
-};
-/** The request body for: Create a notification contact. */
-export type CreateNotificationContactRequestInput = {
-    /**
-     * Address to add. Flint stores it in lowercase and refuses surrounding whitespace. minLength:
-     * 1. maxLength: 254.
-     */
-    "email": string;
-    /**
-     * How often the address gets new-order emails once confirmed. Changes apply to new-order
-     * emails Flint has yet to send, including queued emails. This setting changes only new-order
-     * emails. Flint sends account alerts (paused payments or payouts, verification deadlines,
-     * disputes, and failed payouts), orders held for payment review, and the daily subscription
-     * shipment email to every confirmed contact whatever its value. Flint never emails test-mode
-     * orders. Default: "each_order". Value enum: "each_order", "daily_summary", "off".
-     */
-    "order_emails"?: "each_order" | "daily_summary" | "off";
-};
-/**
- * Where Flint's hosted onboarding page sends the person when they exit, finish, or open a used or
- * expired link.
- */
-export type CreateOnboardingAccessLinkRequest = {
-    /**
-     * An absolute https URL without credentials, up to 2,048 characters. Query strings and
-     * fragments are allowed. For a partner app install token, its origin must be the origin of the
-     * app's merchant_action_url or of one of its redirect URIs. Format: uri. minLength: 1.
-     * maxLength: 2048. Example: "https://example.com/receipt".
-     */
-    "return_url": string;
-};
-/**
- * Where Flint's hosted onboarding page sends the person when they exit, finish, or open a used or
- * expired link.
- */
-export type CreateOnboardingAccessLinkRequestInput = CreateOnboardingAccessLinkRequest;
-/** A manual discount, promotion, or loyalty reward to apply when creating an order. */
-export type CreateOrderDiscount = ({
-    /** A loyalty reward to apply. Identifies the loyalty reward to apply. */
-    "loyalty_reward"?: LoyaltyRewardRefRequest;
-    /**
-     * A discount you set by hand, with a name and an amount. A discount you apply by hand to an
-     * order, with a name, an amount, and the order, line items, or charges it applies to.
-     */
-    "manual"?: ManualDiscountRequest;
-    /**
-     * The promotion to apply. Identifies the promotion to apply, by promotion code or by promotion
-     * ID.
-     */
-    "promotion"?: PromotionRefRequest;
-})
-    & ((Exclude<CreateOrderDiscountPromotion & object, readonly unknown[]>)
-    | (Exclude<CreateOrderDiscountManual & object, readonly unknown[]>)
-    | (Exclude<CreateOrderDiscountLoyaltyReward & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-/** A manual discount, promotion, or loyalty reward to apply when creating an order. */
-export type CreateOrderDiscountInput = ({
-    /** A loyalty reward to apply. Identifies the loyalty reward to apply. */
-    "loyalty_reward"?: LoyaltyRewardRefRequestInput;
-    /**
-     * A discount you set by hand, with a name and an amount. A discount you apply by hand to an
-     * order, with a name, an amount, and the order, line items, or charges it applies to.
-     */
-    "manual"?: ManualDiscountRequestInput;
-    /**
-     * The promotion to apply. Identifies the promotion to apply, by promotion code or by promotion
-     * ID.
-     */
-    "promotion"?: PromotionRefRequestInput;
-})
-    & ((Exclude<CreateOrderDiscountPromotionInput & object, readonly unknown[]>)
-    | (Exclude<CreateOrderDiscountManualInput & object, readonly unknown[]>)
-    | (Exclude<CreateOrderDiscountLoyaltyRewardInput & object, readonly unknown[]>));
-/** The `Loyalty reward` variant of `CreateOrderDiscount`. */
-export type CreateOrderDiscountLoyaltyReward = ({
-    /** A loyalty reward to apply. Identifies the loyalty reward to apply. */
-    "loyalty_reward": LoyaltyRewardRefRequest;
-    /**
-     * A discount you set by hand, with a name and an amount. A discount you apply by hand to an
-     * order, with a name, an amount, and the order, line items, or charges it applies to.
-     */
-    "manual"?: ManualDiscountRequest;
-    /**
-     * The promotion to apply. Identifies the promotion to apply, by promotion code or by promotion
-     * ID.
-     */
-    "promotion"?: PromotionRefRequest;
-});

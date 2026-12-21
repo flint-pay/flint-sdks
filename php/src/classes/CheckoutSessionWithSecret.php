@@ -9,6 +9,7 @@ namespace Flint;
  * @property-read bool $can_apply_promotion_code
  * @property-read ?bool $can_identify_customer
  * @property-read ?bool $can_place_on_account
+ * @property-read ?bool $can_retry_refunded_signup
  * @property-read ?bool $can_save_payment_method
  * @property-read ?bool $can_save_payment_method_with_phone
  * @property-read string $checkout_session_id
@@ -74,11 +75,11 @@ namespace Flint;
  * @property-read ?string $shop_id
  * @property-read ?bool $show_flint_mark
  * @property-read string $status
- * @property-read list<string> $subscription_ids
+ * @property-read ?list<string> $subscription_ids
  * @property-read ?string $subscription_plan_id
  * @property-read ?CheckoutSubscriptionTerms $subscription_terms
  * @property-read ?string $superseding_checkout_session_id
- * @property-read list<string> $supported_actions
+ * @property-read ?list<string> $supported_actions
  * @property-read string $surface
  * @property-read ?CheckoutSessionTax $tax
  * @property-read ?string $terminal_reason
@@ -92,7 +93,7 @@ namespace Flint;
  * @property-read ?string $remembered_buyer_token
  * Presence-aware response; omitted optional fields return null. */
 final class CheckoutSessionWithSecret extends Model {
-    /** @param array{'active_payment_attempt'?: mixed, 'buyer_contact'?: mixed, 'buyer_fields'?: mixed, 'can_apply_customer_prices'?: bool, 'can_apply_promotion_code': bool, 'can_identify_customer'?: bool, 'can_place_on_account'?: bool, 'can_save_payment_method'?: bool, 'can_save_payment_method_with_phone'?: bool, 'checkout_session_id': string, 'client_reference'?: string|null, 'closed_reason_message'?: string, 'completion_outcome': string|null, 'created_at': string, 'custom_field_answers'?: list<mixed>, 'custom_field_values'?: \stdClass, 'custom_fields'?: list<mixed>, 'custom_text'?: mixed, 'customer'?: mixed, 'customer_account_url'?: string, 'customer_id'?: string, 'customer_prefill'?: mixed, 'delivery'?: mixed, 'delivery_method_ids': list<string>, 'delivery_selection_required': bool, 'expires_at'?: string, 'expires_in_seconds'?: int, 'external_reference_id'?: string, 'gift_card_challenge'?: mixed, 'inventory_availability'?: mixed, 'inventory_reservation_ids'?: list<string>, 'invoice'?: mixed, 'invoice_id'?: string, 'is_in_recovery': bool, 'legal'?: mixed, 'merchant_icon'?: mixed, 'merchant_id': string, 'merchant_logo'?: mixed, 'merchant_name'?: string, 'merchant_support'?: mixed, 'metadata'?: mixed, 'on_account_invoice_id'?: string, 'on_account_terms'?: mixed, 'on_account_unavailable_reason'?: string|null, 'order'?: mixed, 'order_id'?: string, 'page_origin'?: string, 'pay_to_new_address_requires_verification'?: bool, 'payment_collection'?: mixed, 'payment_intent_ids'?: list<string>, 'payment_intents'?: list<mixed>, 'payment_link'?: mixed, 'payment_link_id'?: string, 'payment_link_image'?: mixed, 'payment_method_save'?: mixed, 'payment_return_url'?: string, 'payments'?: mixed, 'platform_fee'?: mixed, 'platform_fee_rule'?: mixed, 'prefill'?: mixed, 'problems': list<mixed>, 'promotion_config'?: mixed, 'recovery_expires_at'?: string|null, 'recovery_payment_attempt_id'?: string, 'redirects'?: mixed, 'refunds'?: list<mixed>, 'save_payment_method_requires_verification'?: bool, 'save_payment_method_types'?: list<string>, 'setup_collection'?: mixed, 'shop_id'?: string, 'show_flint_mark'?: bool, 'status': string, 'subscription_ids': list<string>, 'subscription_plan_id'?: string, 'subscription_terms'?: mixed, 'superseding_checkout_session_id'?: string, 'supported_actions': list<string>, 'surface': string, 'tax'?: mixed, 'terminal_reason'?: string, 'theme'?: mixed, 'tip'?: mixed, 'type': string, 'updated_at': string, 'url'?: string, 'version': int, 'checkout_auth_token'?: string, 'remembered_buyer_token'?: string, ...}|object $values */
+    /** @param array{'active_payment_attempt'?: mixed, 'buyer_contact'?: mixed, 'buyer_fields'?: mixed, 'can_apply_customer_prices'?: bool, 'can_apply_promotion_code': bool, 'can_identify_customer'?: bool, 'can_place_on_account'?: bool, 'can_retry_refunded_signup'?: bool, 'can_save_payment_method'?: bool, 'can_save_payment_method_with_phone'?: bool, 'checkout_session_id': string, 'client_reference'?: string|null, 'closed_reason_message'?: string, 'completion_outcome'?: string|null, 'created_at': string, 'custom_field_answers'?: list<mixed>, 'custom_field_values'?: \stdClass, 'custom_fields'?: list<mixed>, 'custom_text'?: mixed, 'customer'?: mixed, 'customer_account_url'?: string, 'customer_id'?: string, 'customer_prefill'?: mixed, 'delivery'?: mixed, 'delivery_method_ids': list<string>, 'delivery_selection_required': bool, 'expires_at'?: string, 'expires_in_seconds'?: int, 'external_reference_id'?: string, 'gift_card_challenge'?: mixed, 'inventory_availability'?: mixed, 'inventory_reservation_ids'?: list<string>, 'invoice'?: mixed, 'invoice_id'?: string, 'is_in_recovery': bool, 'legal'?: mixed, 'merchant_icon'?: mixed, 'merchant_id': string, 'merchant_logo'?: mixed, 'merchant_name'?: string, 'merchant_support'?: mixed, 'metadata'?: mixed, 'on_account_invoice_id'?: string, 'on_account_terms'?: mixed, 'on_account_unavailable_reason'?: string|null, 'order'?: mixed, 'order_id'?: string, 'page_origin'?: string, 'pay_to_new_address_requires_verification'?: bool, 'payment_collection'?: mixed, 'payment_intent_ids'?: list<string>, 'payment_intents'?: list<mixed>, 'payment_link'?: mixed, 'payment_link_id'?: string, 'payment_link_image'?: mixed, 'payment_method_save'?: mixed, 'payment_return_url'?: string, 'payments'?: mixed, 'platform_fee'?: mixed, 'platform_fee_rule'?: mixed, 'prefill'?: mixed, 'problems': list<mixed>, 'promotion_config'?: mixed, 'recovery_expires_at'?: string|null, 'recovery_payment_attempt_id'?: string, 'redirects'?: mixed, 'refunds'?: list<mixed>, 'save_payment_method_requires_verification'?: bool, 'save_payment_method_types'?: list<string>, 'setup_collection'?: mixed, 'shop_id'?: string, 'show_flint_mark'?: bool, 'status': string, 'subscription_ids'?: list<string>, 'subscription_plan_id'?: string, 'subscription_terms'?: mixed, 'superseding_checkout_session_id'?: string, 'supported_actions'?: list<string>, 'surface': string, 'tax'?: mixed, 'terminal_reason'?: string, 'theme'?: mixed, 'tip'?: mixed, 'type': string, 'updated_at': string, 'url'?: string, 'version': int, 'checkout_auth_token'?: string, 'remembered_buyer_token'?: string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CheckoutSessionWithSecret')); }
     /** The payment attempt now collecting this checkout's order, the same attempt as the order's active_payment_attempt. Read it to recover after losing a pay response, and resume it only when is_resumable is true. Omitted when no attempt is active. Pending actions that open a URL are left out; the pay response carries them. An attempt to pay an order.
      * @return ?OrderPaymentAttempt
@@ -129,6 +130,11 @@ final class CheckoutSessionWithSecret extends Model {
      */
     public function getCanPlaceOnAccount(): ?bool { return $this->get('can_place_on_account'); }
     public function hasCanPlaceOnAccount(): bool { return $this->has('can_place_on_account'); }
+    /** True when this open checkout can offer another card for an unpaid subscription signup after the earlier payment was fully refunded. Omitted when the buyer cannot retry or when Flint cannot read eligibility. Present only on single-session GET responses. PayOrder verifies the refund before accepting a new payment. Returned only to the checkout credential; never in webhook payloads.
+     * @return ?bool
+     */
+    public function getCanRetryRefundedSignup(): ?bool { return $this->get('can_retry_refunded_signup'); }
+    public function hasCanRetryRefundedSignup(): bool { return $this->has('can_retry_refunded_signup'); }
     /** Whether checkout offers the buyer the option to save the card they type for faster checkout at this merchant. When true, PayOrder accepts save_payment_method: true for one newly collected card. False when the merchant turned checkout.saved_payment_details off, customer accounts are merchant hosted, card is not an available payment option, the checkout collects an invoice, a subscription, or a return, or the checkout acts for no customer and Flint cannot email the buyer a verification code. Returned only to the checkout credential; never in webhook payloads.
      * @return ?bool
      */
@@ -455,9 +461,9 @@ final class CheckoutSessionWithSecret extends Model {
     public function getStatus(): string { return $this->get('status'); }
     public function hasStatus(): bool { return $this->has('status'); }
     /** IDs of subscriptions created by this session. Empty until provisioning finishes and for sessions paid before Flint recorded this link. This list can change without a session event or version change. Subscribe to subscription.created for new links. [] (Value): string.
-     * @return list<string>
+     * @return ?list<string>
      */
-    public function getSubscriptionIds(): array { return $this->get('subscription_ids'); }
+    public function getSubscriptionIds(): ?array { return $this->get('subscription_ids'); }
     public function hasSubscriptionIds(): bool { return $this->has('subscription_ids'); }
     /** ID of the subscription plan a session of type `subscription_plan` signs the buyer up for. Absent for other types.
      * @return ?string
@@ -475,9 +481,9 @@ final class CheckoutSessionWithSecret extends Model {
     public function getSupersedingCheckoutSessionId(): ?string { return $this->get('superseding_checkout_session_id'); }
     public function hasSupersedingCheckoutSessionId(): bool { return $this->has('superseding_checkout_session_id'); }
     /** Lifecycle actions Flint accepts now, computed from stored checkout state without checking the caller's permissions. Contains close while open and place_on_account when the current customer and order qualify. Empty when the session ends. [] enum: "close", "place_on_account". [] (Value): string.  Value enum: "close", "place_on_account".
-     * @return list<string>
+     * @return ?list<string>
      */
-    public function getSupportedActions(): array { return $this->get('supported_actions'); }
+    public function getSupportedActions(): ?array { return $this->get('supported_actions'); }
     public function hasSupportedActions(): bool { return $this->has('supported_actions'); }
     /** How the buyer opens checkout. A hosted session opens from a Flint checkout link. An embedded session opens Flint Checkout from your page. A headless session uses your own checkout UI. Value enum: "hosted", "headless", "embedded".
      * @return string

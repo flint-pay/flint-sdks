@@ -437,7 +437,7 @@ final class WebhookSubscriptionInput extends Model {
      */
     public function getResumeRequestedAt(): string|\DateTimeInterface|null { return $this->get('resume_requested_at'); }
     public function hasResumeRequestedAt(): bool { return $this->has('resume_requested_at'); }
-    /** When the scheduled cancellation takes effect: trial_end_at while trialing, current_period_end_at while active, or next_retry_at while past_due. Paid deliveries extend it to the last paid delivery when it is later. Null when cancel_at_period_end is false or no cancellation time is available. Format: date-time. Example: "2026-08-02T16:00:00Z".
+    /** When the scheduled cancellation takes effect. This is trial_end_at while trialing, current_period_end_at while active, or the automatic retry date that the cancellation replaced while past_due. Paid deliveries extend it to the last paid delivery when it is later. Null when cancel_at_period_end is false or no cancellation time is available. Format: date-time. Example: "2026-08-02T16:00:00Z".
      * @return string|\DateTimeInterface|null
      * @throws SdkError When scheduled_cancel_at is omitted; use hasScheduledCancelAt() or valueOrDefault().
      */

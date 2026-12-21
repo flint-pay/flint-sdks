@@ -10,12 +10,14 @@ Request input.
 | --- | --- | --- | --- |
 | `buyer_email` | Optional | string or null | Email used for risk evaluation at admission. `buyer_email`: [declared alternatives](../models/FailedPaymentAttemptPreviousAttributesInput.md#failedpaymentattemptpreviousattributesinputbuyer_email). |
 | `buyer_ip_address` | Optional | string or null | Canonical buyer IP stored at admission. API-key relays must supply a trusted buyer_ip_address. `buyer_ip_address`: [declared alternatives](../models/FailedPaymentAttemptPreviousAttributesInput.md#failedpaymentattemptpreviousattributesinputbuyer_ip_address). |
+| `card` | Optional | [PaymentSourceCardSummaryPreviousAttributesInput](../models/PaymentSourceCardSummaryPreviousAttributesInput.md#paymentsourcecardsummarypreviousattributesinput) or null | Display details for a card payment source: brand, last four digits, issuing country, funding type, and payment method ID. |
 | `card_brand` | Optional | string or null | Card brand recorded before authorization, when available. `card_brand`: [declared alternatives](../models/FailedPaymentAttemptPreviousAttributesInput.md#failedpaymentattemptpreviousattributesinputcard_brand). |
 | `card_country` | Optional | string or null | Card issuing country, when provided by the processor. Not the buyer IP's country. `card_country`: [declared alternatives](../models/FailedPaymentAttemptPreviousAttributesInput.md#failedpaymentattemptpreviousattributesinputcard_country). |
 | `card_fingerprint` | Optional | string or null | Merchant/environment-scoped fingerprint used by risk card-fingerprint lists. Never a raw provider fingerprint. `card_fingerprint`: [declared alternatives](../models/FailedPaymentAttemptPreviousAttributesInput.md#failedpaymentattemptpreviousattributesinputcard_fingerprint). |
 | `card_last4` | Optional | string or null | Last four card digits recorded before authorization. Not a unique card identity. `card_last4`: [declared alternatives](../models/FailedPaymentAttemptPreviousAttributesInput.md#failedpaymentattemptpreviousattributesinputcard_last4). |
 | `created_at` | Optional | string or null | UTC time the attempt was created. `created_at`: [declared alternatives](../models/FailedPaymentAttemptPreviousAttributesInput.md#failedpaymentattemptpreviousattributesinputcreated_at). |
 | `decline_code` | Optional | string or null | Stable decline code recorded for this attempt, from the same vocabulary as last_payment_error.code. merchant_not_accepting_payments means Flint returned the payment because your account couldn't accept payments when it completed; the buyer's payment method was fine, so it is no reason to block the buyer. `decline_code`: [declared alternatives](../models/FailedPaymentAttemptPreviousAttributesInput.md#failedpaymentattemptpreviousattributesinputdecline_code). |
+| `failure_code` | Optional | string or null | Decline reason for a failed payment, from the same vocabulary as the payment's last_payment_error.code. Unrecognized provider reasons are payment_failed. Values: [30 declared values](ErrorDetailInput.md#errordetailinput-failure_code-values). `failure_code`: [declared alternatives](../models/FailedPaymentAttemptPreviousAttributesInput.md#failedpaymentattemptpreviousattributesinputfailure_code). |
 | `payment_attempt_id` | Optional | string or null | Identity of the failed attempt. `payment_attempt_id`: [declared alternatives](../models/FailedPaymentAttemptPreviousAttributesInput.md#failedpaymentattemptpreviousattributesinputpayment_attempt_id). |
 | `shop_id` | Optional | string or null | Shop that created the order, when present. `shop_id`: [declared alternatives](../models/FailedPaymentAttemptPreviousAttributesInput.md#failedpaymentattemptpreviousattributesinputshop_id). |
 
@@ -130,6 +132,20 @@ anyOf variant 1: Stable decline code recorded for this attempt, from the same vo
 anyOf variant 2.
 
 - Value shape: null. Stable decline code recorded for this attempt, from the same vocabulary as last_payment_error.code. merchant_not_accepting_payments means Flint returned the payment because your account couldn't accept payments when it completed; the buyer's payment method was fine, so it is no reason to block the buyer. 
+
+### FailedPaymentAttemptPreviousAttributesInput.failure_code
+
+### FailedPaymentAttemptPreviousAttributesInput.failure_code variant 1
+
+anyOf variant 1: Decline reason for a failed payment, from the same vocabulary as the payment's last_payment_error.code. Unrecognized provider reasons are payment_failed..
+
+- Value shape: string. Decline reason for a failed payment, from the same vocabulary as the payment's last_payment_error.code. Unrecognized provider reasons are payment_failed. Values: `"card_declined"`, `"card_declined_do_not_retry"`, `"card_details_outdated"`, `"insufficient_funds"`, `"bank_account_closed"`, `"bank_account_not_found"`, `"bank_debit_not_authorized"`, `"bank_account_restricted"`, `"bank_debit_limit_exceeded"`, `"authentication_required"`, `"payment_blocked"`, `"expired_card"`, `"incorrect_cvc"`, `"lost_card"`, `"stolen_card"`, `"do_not_honor"`, `"fraudulent"`, `"processing_error"`, `"payment_method_unavailable"`, `"payment_method_declined"`, `"payment_not_completed"`, `"payment_action_expired"`, `"payment_method_temporarily_unavailable"`, `"incorrect_pin"`, `"pin_try_exceeded"`, `"pin_required"`, `"confirmation_token_account_mismatch"`, `"confirmation_token_options_mismatch"`, `"merchant_not_accepting_payments"`, `"payment_failed"`.
+
+### FailedPaymentAttemptPreviousAttributesInput.failure_code variant 2
+
+anyOf variant 2.
+
+- Value shape: null. Decline reason for a failed payment, from the same vocabulary as the payment's last_payment_error.code. Unrecognized provider reasons are payment_failed. 
 
 ### FailedPaymentAttemptPreviousAttributesInput.payment_attempt_id
 

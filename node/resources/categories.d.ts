@@ -47,8 +47,8 @@ export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declar
 export type { NextAction, MoneyValue } from '../declarations/types-49.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type { UpdateCategoryRequestInput } from '../declarations/types-82.js';
-export type { DisputesAcceptParams } from '../declarations/types-27.js';
-export { makeCreateCategoryRequest } from '../declarations/types-88.js';
+export type { DisputesAcceptParams } from '../declarations/types-28.js';
+export { makeCreateCategoryRequest } from '../declarations/types-89.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
 export { makeUpdateCategoryRequest } from '../declarations/types-101.js';
 export interface CategoriesResource {

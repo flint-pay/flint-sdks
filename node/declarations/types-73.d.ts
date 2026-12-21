@@ -1,42 +1,351 @@
-import type { ResponseMeta } from './types-68.js';
-import type { RiskRule } from './types-72.js';
+import type { MoneyValue, MoneyValueInput, MoneyValuePreviousAttributes } from './types-49.js';
+import type {
+    RiskPredicateNode,
+    RiskPredicateNodeAllRequest,
+    RiskPredicateNodeAnyRequest,
+    RiskPredicateNodeComparison,
+    RiskPredicateNodeIn,
+    RiskPredicateNodeInList,
+    RiskPredicateNodeAllRequestInput,
+    RiskPredicateNodeAnyRequestInput,
+    RiskPredicateNodeComparisonRequestInput
+} from './types-72.js';
+import type { ResponseWarning, ResponseMeta, ResourceReference } from './types-68.js';
 import type { InputValue } from '../runtime.js';
-import type { CreateRiskRuleRequestInput, CreateSandboxRequestInput } from './types-15.js';
-import type { DisputesAcceptParams } from './types-27.js';
-import type { UpdateRiskRuleRequestInput, UpdateSettingsRequestInput } from './types-84.js';
+import type { CreateRiskPreviewRequestInput, CreateRiskRuleRequestInput, CreateSandboxRequestInput } from './types-15.js';
+import type { DisputesAcceptParams } from './types-28.js';
+import type { UpdateRiskRuleRequestInput } from './types-84.js';
 import type { GiftCardNotificationRecipient, GiftCardNotificationRecipientInput, GiftCardNotification } from './types-31.js';
 import type { GiftCard } from './types-30.js';
 import type { PartnerAppWithRotatedSecret, PartnerAppsListParams } from './types-55.js';
 import type { CreateDeveloperSandboxResult } from './types-10.js';
-import type { PaymentMethodWithSetup } from './types-58.js';
-import type { MoneyValue, MoneyValuePreviousAttributes } from './types-49.js';
+import type {
+    PaymentSourceCredentialStripePaymentMethod,
+    PaymentSourceCredentialStripePaymentMethodInput,
+    PaymentMethodWithSetup
+} from './types-59.js';
 import type {
     PaymentCollection,
     PaymentErrorSummary,
     PaymentCollectionPreviousAttributes,
-    PaymentErrorSummaryPreviousAttributes,
-    PaymentCollectionStripeElements,
-    PaymentCollectionStripeElementsPreviousAttributes
+    PaymentErrorSummaryPreviousAttributes
 } from './types-56.js';
-import type { BrandingSettings } from './types-1.js';
-import type { CheckoutSettings } from './types-8.js';
-import type { CustomerAccountSettings } from './types-17.js';
-import type { CustomerEmailDeliverySettings } from './types-18.js';
-import type { FulfillmentSettings } from './types-29.js';
-import type { InventorySettings } from './types-36.js';
-import type { InvoiceSettings } from './types-40.js';
-import type { LegalSettings } from './types-41.js';
-import type { MetadataMap } from './types-48.js';
-import type { PaymentLimitSettings } from './types-57.js';
-import type { PaymentSettings } from './types-59.js';
-import type { PromotionSettings } from './types-64.js';
-import type { ReceiptSettings } from './types-65.js';
-import type { SubscriptionSettings } from './types-79.js';
-import type { TaxIdentity } from './types-80.js';
-import type { TaxSettings } from './types-81.js';
-import type { TippingSettings } from './types-82.js';
-import type { ExpandedOrderSummary, ExpandedPackageSummary } from './types-28.js';
-import type { ReturnHandoffRequirementLineItem } from './types-69.js';
+/** The `In list` variant of `RiskPredicateNode`. */
+export type RiskPredicateNodeInListRequestInput = {
+    /**
+     * The payment attribute to test. Read the attribute registry for the names a rule can use.
+     * minLength: 1. maxLength: 280.
+     */
+    "attribute": string;
+    /**
+     * Alias of the risk list to look the attribute's value up in. minLength: 1. pattern:
+     * ^[a-z][a-z0-9_]{0,127}$.
+     */
+    "list_alias": string;
+    /** How the attribute is compared. Value enum: "in_list". */
+    "operator": "in_list";
+};
+/** The `In` variant of `RiskPredicateNode`. */
+export type RiskPredicateNodeInRequestInput = {
+    /**
+     * The payment attribute to test. Read the attribute registry for the names a rule can use.
+     * minLength: 1. maxLength: 280.
+     */
+    "attribute": string;
+    /** How the attribute is compared. Value enum: "in". */
+    "operator": "in";
+    /**
+     * The values to compare with. The predicate matches when the attribute equals any of them.
+     * minItems: 1. maxItems: 100. [] (Value): string or integer or boolean. [].oneOf[1] (Value):
+     * string. minLength: 1. [].oneOf[2] (Value): integer. [].oneOf[3] (Value): boolean.
+     */
+    "values": Array<((string) | (number) | (boolean))>;
+};
+/** The `Is missing` variant of `RiskPredicateNode`. */
+export type RiskPredicateNodeIsMissing = {
+    /**
+     * The payment attribute to test. Read the attribute registry for the names a rule can use.
+     * minLength: 1. maxLength: 280.
+     */
+    "attribute": string;
+    /** How the attribute is compared. Value enum: "is_missing". */
+    "operator": "is_missing" | (string & {});
+};
+/** The `Is missing` variant of `RiskPredicateNode`. */
+export type RiskPredicateNodeIsMissingRequestInput = {
+    /**
+     * The payment attribute to test. Read the attribute registry for the names a rule can use.
+     * minLength: 1. maxLength: 280.
+     */
+    "attribute": string;
+    /** How the attribute is compared. Value enum: "is_missing". */
+    "operator": "is_missing";
+};
+/** The `Money comparison` variant of `RiskPredicateNode`. */
+export type RiskPredicateNodeMoneyComparison = {
+    /**
+     * The amount to compare with. Monetary amount represented as integer minor units plus an ISO
+     * 4217 currency code.
+     */
+    "amount_money": MoneyValue;
+    /**
+     * The payment attribute to test. Read the attribute registry for the names a rule can use.
+     * Value enum: "amount_money".
+     */
+    "attribute": "amount_money" | (string & {});
+    /** How the attribute is compared. Value enum: "eq", "neq", "gt", "gte", "lt", "lte". */
+    "operator": "eq" | "neq" | "gt" | "gte" | "lt" | "lte" | (string & {});
+};
+/** The `Money comparison` variant of `RiskPredicateNode`. */
+export type RiskPredicateNodeMoneyComparisonRequestInput = {
+    /**
+     * The amount to compare with. Monetary amount represented as integer minor units plus an ISO
+     * 4217 currency code.
+     */
+    "amount_money": MoneyValueInput;
+    /**
+     * The payment attribute to test. Read the attribute registry for the names a rule can use.
+     * Value enum: "amount_money".
+     */
+    "attribute": "amount_money";
+    /** How the attribute is compared. Value enum: "eq", "neq", "gt", "gte", "lt", "lte". */
+    "operator": "eq" | "neq" | "gt" | "gte" | "lt" | "lte";
+};
+/** The `Not` variant of `RiskPredicateNode`. */
+export type RiskPredicateNodeNot = {
+    /**
+     * The predicate that must not match. A node in a risk rule condition: a comparison of an
+     * attribute, or an `all`, `any`, or `not` group of other nodes.
+     */
+    "not": RiskPredicateNode;
+};
+/** The `Not` variant of `RiskPredicateNode`. */
+export type RiskPredicateNodeNotRequest = {
+    /**
+     * The predicate that must not match. A node in a risk rule condition: a comparison of an
+     * attribute, or an `all`, `any`, or `not` group of other nodes.
+     */
+    "not": RiskPredicateNodeRequest;
+};
+/** The `Not` variant of `RiskPredicateNode`. */
+export type RiskPredicateNodeNotRequestInput = {
+    /**
+     * The predicate that must not match. A node in a risk rule condition: a comparison of an
+     * attribute, or an `all`, `any`, or `not` group of other nodes.
+     */
+    "not": RiskPredicateNodeRequestInput;
+};
+/**
+ * A node in a risk rule condition: a comparison of an attribute, or an `all`, `any`, or `not`
+ * group of other nodes.
+ */
+export type RiskPredicateNodeRequest = ((RiskPredicateNodeAllRequest)
+    | (RiskPredicateNodeAnyRequest)
+    | (RiskPredicateNodeNotRequest)
+    | (RiskPredicateNodeComparison)
+    | (RiskPredicateNodeMoneyComparison)
+    | (RiskPredicateNodeIn)
+    | (RiskPredicateNodeInList)
+    | (RiskPredicateNodeIsMissing)
+    | (Record<string, unknown>));
+/**
+ * A node in a risk rule condition: a comparison of an attribute, or an `all`, `any`, or `not`
+ * group of other nodes.
+ */
+export type RiskPredicateNodeRequestInput = ((RiskPredicateNodeAllRequestInput)
+    | (RiskPredicateNodeAnyRequestInput)
+    | (RiskPredicateNodeNotRequestInput)
+    | (RiskPredicateNodeComparisonRequestInput)
+    | (RiskPredicateNodeMoneyComparisonRequestInput)
+    | (RiskPredicateNodeInRequestInput)
+    | (RiskPredicateNodeInListRequestInput)
+    | (RiskPredicateNodeIsMissingRequestInput));
+/**
+ * The result of validating a proposed risk rule: whether it is valid, any issues found, warnings,
+ * and an analysis of the rule.
+ */
+export type RiskPreview = {
+    /**
+     * Rule analysis. Null when the proposed rule is invalid. anyOf[1] (Value): {@link
+     * RiskRuleAnalysis}. What a valid risk rule uses: its evaluation stage, the attributes and
+     * list aliases it references, and which payments it applies to. anyOf[2] (Value): null.
+     */
+    "analysis": ((RiskRuleAnalysis) | (null));
+    /** Whether the proposed rule is valid. */
+    "is_valid": boolean;
+    /**
+     * Every rule validation issue in validation order. Empty when the rule is valid. [] (Value):
+     * {@link RiskRuleIssue}. A problem that stops a saved or proposed risk rule from running, with
+     * a `code`, a message, and the `path` to the part of the rule at fault.
+     */
+    "issues": Array<RiskRuleIssue>;
+    /**
+     * Advisory warnings. Empty when the proposed rule is invalid. [] (Value): {@link
+     * ResponseWarning}. A non-blocking condition reported with a response. The `code` identifies
+     * the condition and `severity` says how urgent it is.
+     */
+    "warnings": Array<ResponseWarning>;
+};
+/** A response containing `RiskPreview` data. */
+export type RiskPreviewResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. The result of validating
+     * a proposed risk rule: whether it is valid, any issues found, warnings, and an analysis of
+     * the rule.
+     */
+    "data": RiskPreview;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+export type RiskPreviewsCreateParams = (CreateRiskPreviewRequestInput)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+/** A rule for assessing and handling payment risk. */
+export type RiskRule = {
+    /**
+     * What Flint does with a payment the rule matches. Value enum: "allow", "block", "review",
+     * "require_3ds".
+     */
+    "action": "allow" | "block" | "review" | "require_3ds" | (string & {});
+    /** Which payments the rule applies to. Value enum: "all_payments", "on_session_only". */
+    "applicability": "all_payments" | "on_session_only" | (string & {});
+    /**
+     * RFC3339 timestamp. `null` when the resource isn't archived. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "archived_at": string | null;
+    /** Names of the payment attributes the rule reads. [] (Value): string. */
+    "attributes_used": Array<string>;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * The credential that created this rule. Null when Flint created it, as for Flint's default
+     * rules. The reference may name an API key in the other mode. anyOf[1] (Value): {@link
+     * ResourceReference}. A reference to another resource by `resource_type` and `resource_id`.
+     * anyOf[2] (Value): null.
+     */
+    "created_by": ((ResourceReference) | (null));
+    /** Your note on what the rule is for. Leading and trailing whitespace is trimmed. */
+    "description": string;
+    /**
+     * Problems that stop Flint from evaluating this rule. Empty when the rule can run. An active
+     * rule with issues is skipped on every payment and protects nothing until you fix it. An
+     * inactive rule with issues can't be activated until you fix it. [] (Value): {@link
+     * RiskRuleIssue}. A problem that stops a saved or proposed risk rule from running, with a
+     * `code`, a message, and the `path` to the part of the rule at fault.
+     */
+    "issues": Array<RiskRuleIssue>;
+    /**
+     * Whether Flint manages the rule or you created it. Value enum: "system_default", "merchant".
+     */
+    "origin": "system_default" | "merchant" | (string & {});
+    /**
+     * The condition a payment must meet for the rule to match. A node in a risk rule condition: a
+     * comparison of an attribute, or an `all`, `any`, or `not` group of other nodes.
+     */
+    "predicate": RiskPredicateNode;
+    /** ID of the saved rule to check. Example: "rule_01KEZF7C00FWGAQJXXA8CRA319". */
+    "risk_rule_id": string;
+    /**
+     * When Flint evaluates the rule for a payment. Value enum: "pre_authorization",
+     * "post_authorization".
+     */
+    "stage": "pre_authorization" | "post_authorization" | (string & {});
+    /** Whether the rule runs. Value enum: "active", "inactive", "archived". */
+    "status": "active" | "inactive" | "archived" | (string & {});
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at": string;
+    /**
+     * Increases on every change to the rule. Send it as expected_version to avoid overwriting
+     * someone else's change. Format: int64.
+     */
+    "version": number;
+};
+/**
+ * What a valid risk rule uses: its evaluation stage, the attributes and list aliases it
+ * references, and which payments it applies to.
+ */
+export type RiskRuleAnalysis = {
+    /** Which payments the rule applies to. Value enum: "all_payments", "on_session_only". */
+    "applicability": "all_payments" | "on_session_only" | (string & {});
+    /** Names of the payment attributes the rule reads. [] (Value): string. */
+    "attributes_used": Array<string>;
+    /** Aliases of the risk lists the rule references. [] (Value): string. */
+    "list_aliases_used": Array<string>;
+    /**
+     * When Flint evaluates the rule for a payment. Value enum: "pre_authorization",
+     * "post_authorization".
+     */
+    "stage": "pre_authorization" | "post_authorization" | (string & {});
+};
+/**
+ * A problem that stops a saved or proposed risk rule from running, with a `code`, a message, and
+ * the `path` to the part of the rule at fault.
+ */
+export type RiskRuleIssue = {
+    /**
+     * Extensible rule issue code. Accept new codes as they are added. Risk rules and previews
+     * share these issue codes; invalid rule writes use the standard error codes. Value enum:
+     * "invalid_predicate", "invalid_predicate_node", "invalid_predicate_group",
+     * "unknown_predicate_field", "unknown_attribute", "attribute_unavailable", "invalid_operator",
+     * "invalid_operand", "invalid_list_alias", "invalid_money", "invalid_rule_action",
+     * "rule_action_unavailable_at_stage", "list_not_found", "list_archived", "list_type_mismatch".
+     */
+    "code": "invalid_predicate"
+        | "invalid_predicate_node"
+        | "invalid_predicate_group"
+        | "unknown_predicate_field"
+        | "unknown_attribute"
+        | "attribute_unavailable"
+        | "invalid_operator"
+        | "invalid_operand"
+        | "invalid_list_alias"
+        | "invalid_money"
+        | "invalid_rule_action"
+        | "rule_action_unavailable_at_stage"
+        | "list_not_found"
+        | "list_archived"
+        | "list_type_mismatch"
+        | (string & {});
+    /** Description of the rule issue and how to correct it. */
+    "message": string;
+    /**
+     * Public request field path, as used by error param: predicate for the root,
+     * predicate.all[0].attribute for a nested field, or action.
+     */
+    "path": string;
+    /**
+     * Why an attribute is unavailable. Present only for attribute_unavailable issues. Value enum:
+     * "risk_scoring_not_enabled", "ip_geolocation_not_enabled".
+     */
+    "unavailable_reason"?: "risk_scoring_not_enabled" | "ip_geolocation_not_enabled" | (string & {});
+};
 /** A page of `RiskRule` objects. */
 export type RiskRuleListResponse = {
     /**
@@ -594,6 +903,8 @@ export type SaveMePaymentMethodRequest = {
      * "sub_01KEZF7C00BVRE8YDBXQB74BBM".
      */
     "bind_subscription_id"?: string;
+    /** The `stripe_payment_method` variant of `PaymentSourceCredential`. */
+    "payment_source"?: PaymentSourceCredentialStripePaymentMethod;
     /** HTTPS URL to return the buyer to after issuer authentication. minLength: 1. */
     "return_url"?: string;
     /**
@@ -601,6 +912,14 @@ export type SaveMePaymentMethodRequest = {
      * Stripe.js collection configuration. minLength: 1.
      */
     "stripe_payment_method"?: string;
+    /**
+     * The buyer's past-due subscription to attach the collected card to after setup succeeds.
+     * Flint skips binding if the subscription is not past due when requested, is canceled before
+     * binding, has a newer card choice, or the confirmed card is unavailable for renewals.
+     * Starting a payment retry is a separate request. minLength: 1. Example:
+     * "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     */
+    "subscription_id"?: string;
     /**
      * Kind of payment method to save. card is the only value and the default. Value enum: "card".
      */
@@ -616,6 +935,8 @@ export type SaveMePaymentMethodRequestInput = {
      * "sub_01KEZF7C00BVRE8YDBXQB74BBM".
      */
     "bind_subscription_id"?: string;
+    /** The `stripe_payment_method` variant of `PaymentSourceCredential`. */
+    "payment_source"?: PaymentSourceCredentialStripePaymentMethodInput;
     /** HTTPS URL to return the buyer to after issuer authentication. minLength: 1. */
     "return_url"?: string;
     /**
@@ -623,6 +944,14 @@ export type SaveMePaymentMethodRequestInput = {
      * Stripe.js collection configuration. minLength: 1.
      */
     "stripe_payment_method"?: string;
+    /**
+     * The buyer's past-due subscription to attach the collected card to after setup succeeds.
+     * Flint skips binding if the subscription is not past due when requested, is canceled before
+     * binding, has a newer card choice, or the confirmed card is unavailable for renewals.
+     * Starting a payment retry is a separate request. minLength: 1. Example:
+     * "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     */
+    "subscription_id"?: string;
     /**
      * Kind of payment method to save. card is the only value and the default. Value enum: "card".
      */
@@ -635,6 +964,8 @@ export type SavePaymentMethodRequest = {
      * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
      */
     "customer_id": string;
+    /** The `stripe_payment_method` variant of `PaymentSourceCredential`. */
+    "payment_source"?: PaymentSourceCredentialStripePaymentMethod;
     /** HTTPS URL to return the buyer to after issuer authentication. minLength: 1. */
     "return_url"?: string;
     /**
@@ -654,6 +985,8 @@ export type SavePaymentMethodRequestInput = {
      * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
      */
     "customer_id": string;
+    /** The `stripe_payment_method` variant of `PaymentSourceCredential`. */
+    "payment_source"?: PaymentSourceCredentialStripePaymentMethodInput;
     /** HTTPS URL to return the buyer to after issuer authentication. minLength: 1. */
     "return_url"?: string;
     /**
@@ -1177,486 +1510,3 @@ export type SellerTaxAttestationRequest = {
 export type SellerTaxAttestationRequestInput = SellerTaxAttestationRequest;
 /** The request body for: Send a notification contact confirmation. */
 export type SendNotificationContactConfirmationRequestInput = {};
-/** The request body for: Send an order receipt. */
-export type SendOrderReceiptRequest = {
-    /**
-     * Receipt email, limited to 254 characters (Unicode code points) after trimming surrounding
-     * whitespace. The local part before @ must be at most 64 octets (UTF-8 bytes). Format: email.
-     * minLength: 1. maxLength: 254. Example: "buyer@example.com".
-     */
-    "email"?: string;
-};
-/** The request body for: Send an order receipt. */
-export type SendOrderReceiptRequestInput = SendOrderReceiptRequest;
-/** The request body for: Send a payment receipt. */
-export type SendPaymentIntentReceiptRequestInput = {
-    /**
-     * Email address that receives the receipt. Omit to use receipt_email, then the order's receipt
-     * address for an order-owned intent or the customer's email for a standalone intent. The local
-     * part before @ must be at most 64 octets (UTF-8 bytes). Format: email. minLength: 1.
-     * maxLength: 254. Example: "buyer@example.com".
-     */
-    "email"?: string;
-};
-/**
- * Details of a service fulfillment: the scheduled start and end, timezone, completion time, and
- * notes.
- */
-export type ServiceFulfillmentDetails = {
-    /**
-     * When the service was completed, in RFC3339 format. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "completed_at"?: string;
-    /** Additional instructions or notes for performing the service. */
-    "notes"?: string;
-    /**
-     * Scheduled end of the service, in RFC3339 format. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "scheduled_end_at"?: string;
-    /**
-     * Scheduled start of the service, in RFC3339 format. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "scheduled_start_at"?: string;
-    /** Timezone used to display the service appointment. Uses an IANA time zone name. */
-    "timezone"?: string;
-};
-export type ServiceFulfillmentDetailsPreviousAttributes = {
-    /**
-     * When the service was completed, in RFC3339 format. anyOf[1] (Value): string. When the
-     * service was completed, in RFC3339 format. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "completed_at"?: ((string) | (null));
-    /**
-     * Additional instructions or notes for performing the service. anyOf[1] (Value): string.
-     * Additional instructions or notes for performing the service. anyOf[2] (Value): null.
-     */
-    "notes"?: ((string) | (null));
-    /**
-     * Scheduled end of the service, in RFC3339 format. anyOf[1] (Value): string. Scheduled end of
-     * the service, in RFC3339 format. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2]
-     * (Value): null.
-     */
-    "scheduled_end_at"?: ((string) | (null));
-    /**
-     * Scheduled start of the service, in RFC3339 format. anyOf[1] (Value): string. Scheduled start
-     * of the service, in RFC3339 format. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * anyOf[2] (Value): null.
-     */
-    "scheduled_start_at"?: ((string) | (null));
-    /**
-     * Timezone used to display the service appointment. Uses an IANA time zone name. anyOf[1]
-     * (Value): string. Timezone used to display the service appointment. Uses an IANA time zone
-     * name. anyOf[2] (Value): null.
-     */
-    "timezone"?: ((string) | (null));
-};
-/** The settings for one merchant environment. */
-export type Settings = {
-    /**
-     * Colors, font, and corner radius of hosted checkout, receipts, and links. Omitted until you
-     * save a value in this section; effective settings fill in Flint's defaults. A merchant's
-     * branding settings: colors, corner radius, and font family. Checkout uses them as its default
-     * theme.
-     */
-    "branding"?: BrandingSettings;
-    /**
-     * Defaults for hosted checkout, including the delivery method mode. Merchant defaults for
-     * checkout: delivery methods, expiration, payment options, required contact fields, promotion
-     * codes, recovery email, and saved payment details.
-     */
-    "checkout": CheckoutSettings;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /**
-     * The customer account where buyers manage their orders, subscriptions, returns, and invoices.
-     * Omitted until you save a value in this section; effective settings fill in Flint's defaults.
-     * Customer account settings: hosted mode, merchant account URL, presentation, route templates,
-     * and what buyers may do to their own subscriptions.
-     */
-    "customer_account"?: CustomerAccountSettings;
-    /**
-     * Whether Flint or you send each kind of buyer email. Omitted until you save a value in this
-     * section; effective settings fill in Flint's defaults. For each kind of customer email,
-     * whether Flint sends it or the merchant sends it.
-     */
-    "customer_email_delivery"?: CustomerEmailDeliverySettings;
-    /**
-     * Fulfillment workflow settings. Always includes the automatic shipment completion settings,
-     * with defaults for any values you have not set. Merchant fulfillment settings for approval
-     * and automatic shipment completion.
-     */
-    "fulfillment"?: FulfillmentSettings;
-    /**
-     * Inventory defaults, such as the low stock threshold and what happens when stock can't cover
-     * a paid order. Omitted until you save a value in this section; effective settings fill in
-     * Flint's defaults. Inventory settings: the `low_stock_threshold`, how inventory failures are
-     * handled for each order source, and the `default_routing_source` for requests that omit one.
-     */
-    "inventory"?: InventorySettings;
-    /**
-     * Defaults and policies for the invoices you issue. Omitted until you save a value in this
-     * section; effective settings fill in Flint's defaults. Merchant defaults for invoices,
-     * including numbering prefixes, default memo and footer, collection mode, reminders, and
-     * autopay retries.
-     */
-    "invoices"?: InvoiceSettings;
-    /**
-     * Legal links and terms acceptance that checkout shows. Omitted until you save a value in this
-     * section; effective settings fill in Flint's defaults. Merchant legal links and terms
-     * settings: contract, refund policy, shipping policy, and terms of service URLs, and whether
-     * buyers must accept the terms.
-     */
-    "legal"?: LegalSettings;
-    /** ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-    "merchant_id": string;
-    /**
-     * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
-     * Caller-owned key-value data stored on a resource. Keys starting with flint_ are reserved for
-     * Flint and are not returned. Writes follow the limits on MetadataInput and
-     * MetadataPatchInput; maps written before those limits may not satisfy them.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Your own lower and upper limits on payment amounts. Omitted until you save a value in this
-     * section; effective settings fill in Flint's defaults. Optional merchant limits that can
-     * lower Flint's payment-option and surface policy limits.
-     */
-    "payment_limits"?: PaymentLimitSettings;
-    /**
-     * Statement text for new payments and Stripe's current decision about the card statement name.
-     * Settings for the statement text on new payments. Omitted when payments_account.owner is
-     * merchant. Manage the descriptor in your Stripe Dashboard on your own account.
-     */
-    "payments"?: PaymentSettings;
-    /**
-     * Whether automatic promotions and promotion codes apply, and how many discounts one order can
-     * stack. Omitted until you save a value in this section; effective settings fill in Flint's
-     * defaults. Merchant promotion settings: whether automatic promotions and codes are enabled,
-     * and how many promotions can apply to one order.
-     */
-    "promotions"?: PromotionSettings;
-    /**
-     * Merchant-provided text on payment receipt emails and PDFs. Omitted until you save a value in
-     * this section; effective settings fill in Flint's defaults. Merchant-provided text on payment
-     * receipt emails and PDFs.
-     */
-    "receipts"?: ReceiptSettings;
-    /**
-     * Unique identifier for this settings, prefixed `set_`. Example:
-     * "set_01KEZF7C00SA6XKHH6GVZ1JMC2".
-     */
-    "settings_id": string;
-    /**
-     * Subscription billing behavior, such as what happens when payment retries run out. Omitted
-     * until you save a value in this section; effective settings fill in Flint's defaults.
-     * Subscription settings: the default billing schedule owner, dunning retry days and end
-     * action, and the backorder email.
-     */
-    "subscriptions"?: SubscriptionSettings;
-    /**
-     * Default tax behavior for new checkouts and orders. Omitted until you save a value in this
-     * section; effective settings fill in Flint's defaults. Tax settings: whether tax is
-     * calculated by default and the default tax categories for line items and delivery charges.
-     */
-    "tax"?: TaxSettings;
-    /**
-     * The merchant's legal identity, printed on invoices, credit notes, and receipts. `null` when
-     * none is set. anyOf[1] (Value): {@link TaxIdentity}. Merchant-provided legal identity
-     * displayed on invoices and credit notes. Flint does not verify IDs. On a customer, automatic
-     * tax sends the tax ID for an EU, GB, AU or NZ destination to its tax provider, which can
-     * apply a reverse charge; other IDs do not change tax treatment. Tax IDs are an owned
-     * collection in display order; replacing the array requires the parent's expected_version.
-     * Existing entries retain their document_tax_id; omit an entry to remove it, or omit its ID to
-     * add one. anyOf[2] (Value): null.
-     */
-    "tax_identity": ((TaxIdentity) | (null));
-    /**
-     * How tips work at checkout. Omitted until you save a value in this section; effective
-     * settings fill in Flint's defaults. Tipping settings: percent and fixed tip options, the
-     * preselected tip, and whether custom tips are allowed.
-     */
-    "tipping"?: TippingSettings;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "updated_at": string;
-    /**
-     * Current version of this resource's owned state. Send it as `expected_version` when changing
-     * the resource to reject a stale write. Format: uint64. minimum: 1.
-     */
-    "version": number;
-};
-export type SettingsGetEffectiveParams = DisputesAcceptParams;
-export type SettingsGetParams = DisputesAcceptParams;
-/** A response containing `Settings` data. */
-export type SettingsResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. The settings for one
-     * merchant environment.
-     */
-    "data": Settings;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-export type SettingsUpdateParams = (InputValue<UpdateSettingsRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-/** Money collected, returned, waived, and still owed on a bill. */
-export type SettlementAmounts = {
-    /**
-     * Money still owed on the bill, never below zero. Refunds return money already collected and
-     * do not add to it. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "outstanding_money": MoneyValue;
-    /**
-     * Money collected toward the bill, net of reversed payments. Excludes written-off debt. On
-     * orders, dispute losses do not reduce this amount. Monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code.
-     */
-    "paid_money": MoneyValue;
-    /**
-     * Money returned to the buyer from what was collected toward the bill. On orders, this counts
-     * successful refunds. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "refunded_money": MoneyValue;
-    /**
-     * Owed money waived as uncollectible. Reduces outstanding_money without increasing paid_money
-     * or net_collected_money. Cannot be refunded or used to fund an exchange. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "written_off_money": MoneyValue;
-};
-export type SettlementAmountsPreviousAttributes = {
-    /**
-     * Money still owed on the bill, never below zero. Refunds return money already collected and
-     * do not add to it. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value):
-     * null.
-     */
-    "outstanding_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Money collected toward the bill, net of reversed payments. Excludes written-off debt. On
-     * orders, dispute losses do not reduce this amount. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "paid_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Money returned to the buyer from what was collected toward the bill. On orders, this counts
-     * successful refunds. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2]
-     * (Value): null.
-     */
-    "refunded_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Owed money waived as uncollectible. Reduces outstanding_money without increasing paid_money
-     * or net_collected_money. Cannot be refunded or used to fund an exchange. anyOf[1] (Value):
-     * {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "written_off_money"?: ((MoneyValuePreviousAttributes) | (null));
-};
-/** Client guidance for saving a payment method on the merchant's connected account. */
-export type SetupCollection = {
-    /**
-     * Client configuration for saving a payment method through Stripe on the merchant's connected
-     * account. Stripe connected account details and Elements configuration for saving a payment
-     * method.
-     */
-    "stripe"?: SetupCollectionStripe;
-};
-export type SetupCollectionPreviousAttributes = {
-    /**
-     * Client configuration for saving a payment method through Stripe on the merchant's connected
-     * account. anyOf[1] (Value): {@link SetupCollectionStripePreviousAttributes}. anyOf[2]
-     * (Value): null.
-     */
-    "stripe"?: ((SetupCollectionStripePreviousAttributes) | (null));
-};
-/** Stripe connected account details and Elements configuration for saving a payment method. */
-export type SetupCollectionStripe = {
-    /**
-     * Stripe connected account ID to pass as stripeAccount when initializing Stripe.js. Example:
-     * "acct_1234567890".
-     */
-    "account_id"?: string;
-    /**
-     * Stripe Elements configuration for the available payment methods and amounts. Stripe Elements
-     * collection guidance. Follow next_step in the browser, then submit the result to submit_to
-     * through Flint.
-     */
-    "elements"?: PaymentCollectionStripeElements;
-    /** Publishable Stripe key for initializing the payment client. */
-    "publishable_key"?: string;
-    /** URL the buyer returns to after a redirect payment step. */
-    "return_url"?: string;
-};
-export type SetupCollectionStripePreviousAttributes = {
-    /**
-     * Stripe connected account ID to pass as stripeAccount when initializing Stripe.js. anyOf[1]
-     * (Value): string. Stripe connected account ID to pass as stripeAccount when initializing
-     * Stripe.js. Example: "acct_1234567890". anyOf[2] (Value): null.
-     */
-    "account_id"?: ((string) | (null));
-    /**
-     * Stripe Elements configuration for the available payment methods and amounts. anyOf[1]
-     * (Value): {@link PaymentCollectionStripeElementsPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "elements"?: ((PaymentCollectionStripeElementsPreviousAttributes) | (null));
-    /**
-     * Publishable Stripe key for initializing the payment client. anyOf[1] (Value): string.
-     * Publishable Stripe key for initializing the payment client. anyOf[2] (Value): null.
-     */
-    "publishable_key"?: ((string) | (null));
-    /**
-     * URL the buyer returns to after a redirect payment step. anyOf[1] (Value): string. URL the
-     * buyer returns to after a redirect payment step. anyOf[2] (Value): null.
-     */
-    "return_url"?: ((string) | (null));
-};
-/** A shipment carrying fulfilled order items. */
-export type Shipment = {
-    /** Creation timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /**
-     * When the shipment was delivered, in RFC3339 format. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "delivered_at"?: string;
-    /**
-     * Whether the shipment sends items to the buyer or returns items to the merchant. Value enum:
-     * "outbound", "return".
-     */
-    "direction": "outbound" | "return" | (string & {});
-    /**
-     * Caller-owned identifier for this resource in an external system. Requires external_system.
-     * External references are not unique. Use Idempotency-Key for retries. maxLength: 255.
-     * Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Name of the external system that external_reference_id belongs to. External references are
-     * not unique. Use Idempotency-Key for retries.
-     */
-    "external_system"?: string;
-    /** Fulfillment associated with this shipment. Example: "ful_01KEZF7C00F24WVSTTWR1FQX5T". */
-    "fulfillment_id": string;
-    /**
-     * Carrier handoff timestamp for outbound and return shipments, using the recorded shipped_at
-     * when no separate handoff timestamp exists. For return shipments, this can satisfy an
-     * after_handoff execution gate for the declared return_line_items. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "handed_off_at"?: string;
-    /**
-     * Caller-owned key-value metadata associated with the shipment. Caller-owned key-value data
-     * stored on a resource. Keys starting with flint_ are reserved for Flint and are not returned.
-     * Writes follow the limits on MetadataInput and MetadataPatchInput; maps written before those
-     * limits may not satisfy them.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Order summary returned when the order relationship is expanded. Present only when `expand`
-     * includes `order`; `null` when expanded and there is no related order. anyOf[1] (Value):
-     * {@link ExpandedOrderSummary}. An order's summary fields, including status, payment and
-     * refund status, and pricing and settlement amounts, returned when the order is expanded.
-     * anyOf[2] (Value): null.
-     */
-    "order"?: ((ExpandedOrderSummary) | (null));
-    /**
-     * Order whose items are transported by the shipment. Example:
-     * "ord_01KEZF7C0054GQKJ142A8X367A".
-     */
-    "order_id": string;
-    /**
-     * Total number of packages attached to the shipment, including voided packages. Format: int32.
-     * minimum: 0.
-     */
-    "package_count": number;
-    /**
-     * Summaries of the shipment's packages in creation order, returned when the packages
-     * relationship is expanded or when the shipment is created with packages. [] (Value): {@link
-     * ExpandedPackageSummary}. A package's summary fields, including carrier, tracking, status,
-     * and supported actions, returned when the package is expanded.
-     */
-    "packages"?: Array<ExpandedPackageSummary>;
-    /**
-     * Return associated with this shipment, when its direction is return. Example:
-     * "ret_01KEZF7C00PG93650ZKVQNGF7X".
-     */
-    "return_id"?: string;
-    /**
-     * Return lines and quantities allocated to this return shipment. [] (Value): {@link
-     * ReturnHandoffRequirementLineItem}. A return line and the quantity placed in a return
-     * shipment or package.
-     */
-    "return_line_items"?: Array<ReturnHandoffRequirementLineItem>;
-    /** Stable identifier of the shipment. Example: "shp_01KEZF7C00Q2AFXWXHMCDR3F68". */
-    "shipment_id": string;
-    /**
-     * When the shipment was shipped, in RFC3339 format. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "shipped_at"?: string;
-    /**
-     * Read-only shipment state derived from the shipment's package states. An empty shipment
-     * remains a created draft. - `created`: The shipment leg exists but has not been packed or
-     * handed off. - `packed`: The shipment leg is packed and awaiting carrier handoff. -
-     * `shipped`: The shipment leg was handed to the carrier. - `in_transit`: The carrier is moving
-     * the shipment through its network. - `out_for_delivery`: The shipment is on its final
-     * delivery route. - `delivered`: The carrier reported successful delivery. -
-     * `delivery_attempted`: The carrier attempted delivery but did not complete it. Follow the
-     * carrier instructions before retrying delivery. - `exception`: A carrier exception is
-     * blocking normal progress. Resolve the carrier-reported issue. - `returned`: The shipment was
-     * returned toward or to its origin. - `voided`: The shipment was voided and will not continue
-     * through delivery. Value enum: "created", "packed", "shipped", "in_transit",
-     * "out_for_delivery", "delivered", "delivery_attempted", "exception", "returned", "voided".
-     */
-    "status": "created"
-        | "packed"
-        | "shipped"
-        | "in_transit"
-        | "out_for_delivery"
-        | "delivered"
-        | "delivery_attempted"
-        | "exception"
-        | "returned"
-        | "voided"
-        | (string & {});
-    /**
-     * Lifecycle actions Flint accepts now, independent of permissions. Contains void while the
-     * shipment and its fulfillment permit voiding. [] enum: "void". [] (Value): string. Value
-     * enum: "void".
-     */
-    "supported_actions": Array<"void" | (string & {})>;
-    /** Last update timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "updated_at": string;
-    /** Monotonic shipment version for expected_version checks. Format: uint64. minimum: 1. */
-    "version": number;
-};

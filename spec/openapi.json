@@ -2999,9 +2999,13 @@
       "$ref": "#/components/schemas/SignedMoney",
       "description": "Signed amount awaiting availability. Separate from available_money; pending_by_source_type breaks down this amount when source details are supplied."
      },
+     "reserve": {
+      "$ref": "#/components/schemas/BalanceReserve",
+      "description": "Flint-managed reserve details at observed_at. Omitted when there is no active policy or remaining reserve funds."
+     },
      "reserve_money": {
       "$ref": "#/components/schemas/Money",
-      "description": "Amount held in reserve. It doesn't overlap available_money or held_money."
+      "description": "Total amount held in reserve, including reserve.reserved_money when present. Separate from available_money and held_money."
      }
     },
     "required": [
@@ -3042,6 +3046,218 @@
     "required": [
      "data",
      "request_id"
+    ],
+    "type": "object"
+   },
+   "BalanceReserve": {
+    "description": "The Flint-managed reserve for this balance currency.",
+    "properties": {
+     "explanation": {
+      "description": "Flint's explanation to the merchant for the reserve.",
+      "type": "string"
+     },
+     "policy": {
+      "$ref": "#/components/schemas/BalanceReservePolicy",
+      "description": "The active reserve terms. Omitted once the policy stops and remaining funds are awaiting release."
+     },
+     "reserved_money": {
+      "$ref": "#/components/schemas/Money",
+      "description": "The portion of reserve_money held under this Flint-managed reserve."
+     },
+     "scheduled_releases": {
+      "description": "Amounts due for release, earliest first, with one entry per release instant. An empty array means no releases are scheduled.",
+      "items": {
+       "$ref": "#/components/schemas/BalanceReserveRelease"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "explanation",
+     "reserved_money",
+     "scheduled_releases"
+    ],
+    "type": "object"
+   },
+   "BalanceReservePolicy": {
+    "description": "Active fixed or rolling reserve terms. Read scheduled_releases for release times assigned to funds already held.",
+    "discriminator": {
+     "mapping": {
+      "fixed": "#/components/schemas/BalanceReservePolicyFixed",
+      "rolling": "#/components/schemas/BalanceReservePolicyRolling"
+     },
+     "propertyName": "type"
+    },
+    "oneOf": [
+     {
+      "$ref": "#/components/schemas/BalanceReservePolicyFixed"
+     },
+     {
+      "$ref": "#/components/schemas/BalanceReservePolicyRolling"
+     }
+    ],
+    "properties": {
+     "amount_money": {
+      "allOf": [
+       {
+        "$ref": "#/components/schemas/Money"
+       }
+      ],
+      "description": "The positive amount specified by the fixed reserve policy.",
+      "properties": {
+       "amount": {
+        "minimum": 1
+       }
+      }
+     },
+     "hold_days": {
+      "description": "Number of days each new amount is scheduled to stay in reserve under the rolling policy.",
+      "format": "int32",
+      "maximum": 180,
+      "minimum": 3,
+      "type": "integer"
+     },
+     "percent": {
+      "description": "Whole percentage of each eligible payment set aside under the rolling policy.",
+      "format": "int32",
+      "maximum": 100,
+      "minimum": 1,
+      "multipleOf": 0.0001,
+      "type": "integer"
+     },
+     "release_at": {
+      "description": "The fixed policy's scheduled release instant in UTC.",
+      "example": "2026-08-02T16:00:00Z",
+      "format": "date-time",
+      "type": "string"
+     },
+     "type": {
+      "description": "How the reserve is funded.",
+      "enum": [
+       "fixed",
+       "rolling"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+       "A specified amount is set aside until the scheduled release instant.",
+       "A percentage of each eligible payment is held for a specified number of days."
+      ],
+      "x-flint-enum-kind": "extensible"
+     }
+    },
+    "required": [
+     "type"
+    ],
+    "type": "object"
+   },
+   "BalanceReservePolicyFixed": {
+    "additionalProperties": false,
+    "description": "Active fixed or rolling reserve terms. Read scheduled_releases for release times assigned to funds already held.",
+    "properties": {
+     "amount_money": {
+      "allOf": [
+       {
+        "$ref": "#/components/schemas/Money"
+       }
+      ],
+      "description": "The positive amount specified by the fixed reserve policy.",
+      "properties": {
+       "amount": {
+        "minimum": 1
+       }
+      }
+     },
+     "release_at": {
+      "description": "The fixed policy's scheduled release instant in UTC.",
+      "example": "2026-08-02T16:00:00Z",
+      "format": "date-time",
+      "type": "string"
+     },
+     "type": {
+      "description": "How the reserve is funded.",
+      "enum": [
+       "fixed"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+       "A specified amount is set aside until the scheduled release instant."
+      ],
+      "x-flint-enum-kind": "extensible"
+     }
+    },
+    "required": [
+     "type",
+     "amount_money",
+     "release_at"
+    ],
+    "title": "Fixed reserve",
+    "type": "object"
+   },
+   "BalanceReservePolicyRolling": {
+    "additionalProperties": false,
+    "description": "Active fixed or rolling reserve terms. Read scheduled_releases for release times assigned to funds already held.",
+    "properties": {
+     "hold_days": {
+      "description": "Number of days each new amount is scheduled to stay in reserve under the rolling policy.",
+      "format": "int32",
+      "maximum": 180,
+      "minimum": 3,
+      "type": "integer"
+     },
+     "percent": {
+      "description": "Whole percentage of each eligible payment set aside under the rolling policy.",
+      "format": "int32",
+      "maximum": 100,
+      "minimum": 1,
+      "multipleOf": 0.0001,
+      "type": "integer"
+     },
+     "type": {
+      "description": "How the reserve is funded.",
+      "enum": [
+       "rolling"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+       "A percentage of each eligible payment is held for a specified number of days."
+      ],
+      "x-flint-enum-kind": "extensible"
+     }
+    },
+    "required": [
+     "type",
+     "percent",
+     "hold_days"
+    ],
+    "title": "Rolling reserve",
+    "type": "object"
+   },
+   "BalanceReserveRelease": {
+    "description": "An amount scheduled for release from the Flint-managed reserve.",
+    "properties": {
+     "release_at": {
+      "description": "Scheduled release instant in UTC. Use the current balance or a later event to see whether funds are still held.",
+      "example": "2026-08-02T16:00:00Z",
+      "format": "date-time",
+      "type": "string"
+     },
+     "scheduled_amount_money": {
+      "allOf": [
+       {
+        "$ref": "#/components/schemas/Money"
+       }
+      ],
+      "description": "Amount scheduled for release at this instant.",
+      "properties": {
+       "amount": {
+        "minimum": 1
+       }
+      }
+     }
+    },
+    "required": [
+     "release_at",
+     "scheduled_amount_money"
     ],
     "type": "object"
    },
@@ -4337,6 +4553,13 @@
        "BearerAuth"
       ]
      },
+     "can_retry_refunded_signup": {
+      "description": "True when this open checkout can offer another card for an unpaid subscription signup after the earlier payment was fully refunded. Omitted when the buyer cannot retry or when Flint cannot read eligibility. Present only on single-session GET responses. PayOrder verifies the refund before accepting a new payment. Returned only to the checkout credential; never in webhook payloads.",
+      "type": "boolean",
+      "x-flint-omitted-for-auth": [
+       "BearerAuth"
+      ]
+     },
      "can_save_payment_method": {
       "description": "Whether checkout offers the buyer the option to save the card they type for faster checkout at this merchant. When true, PayOrder accepts save_payment_method: true for one newly collected card. False when the merchant turned checkout.saved_payment_details off, customer accounts are merchant hosted, card is not an available payment option, the checkout collects an invoice, a subscription, or a return, or the checkout acts for no customer and Flint cannot email the buyer a verification code. Returned only to the checkout credential; never in webhook payloads.",
       "type": "boolean",
@@ -4844,7 +5067,135 @@
      "updated_at",
      "version"
     ],
-    "type": "object"
+    "type": "object",
+    "x-flint-field-groups": [
+     {
+      "key": "core",
+      "title": "Core fields",
+      "fields": [
+       "checkout_session_id",
+       "type",
+       "status",
+       "url",
+       "expires_at",
+       "order_id",
+       "customer_id",
+       "completion_outcome",
+       "terminal_reason",
+       "problems",
+       "merchant_id",
+       "version",
+       "created_at",
+       "updated_at"
+      ]
+     },
+     {
+      "key": "payment",
+      "title": "Payment",
+      "fields": [
+       "payment_intent_ids",
+       "active_payment_attempt",
+       "payment_collection",
+       "setup_collection",
+       "gift_card_challenge",
+       "is_in_recovery",
+       "recovery_expires_at",
+       "recovery_payment_attempt_id",
+       "superseding_checkout_session_id"
+      ]
+     },
+     {
+      "key": "buyer",
+      "title": "Buyer",
+      "fields": [
+       "buyer_contact",
+       "customer_prefill",
+       "can_identify_customer",
+       "can_apply_promotion_code",
+       "can_apply_customer_prices",
+       "can_retry_refunded_signup",
+       "delivery",
+       "delivery_selection_required",
+       "inventory_availability",
+       "refunds",
+       "customer_account_url"
+      ]
+     },
+     {
+      "key": "settings",
+      "title": "Checkout settings",
+      "fields": [
+       "surface",
+       "redirects",
+       "payment_return_url",
+       "page_origin",
+       "expires_in_seconds",
+       "payments",
+       "buyer_fields",
+       "custom_fields",
+       "custom_text",
+       "prefill",
+       "tip",
+       "tax",
+       "promotion_config",
+       "legal",
+       "theme",
+       "delivery_method_ids"
+      ]
+     },
+     {
+      "key": "saved_payment_methods",
+      "title": "Saved payment methods",
+      "fields": [
+       "can_save_payment_method",
+       "can_save_payment_method_with_phone",
+       "save_payment_method_types",
+       "save_payment_method_requires_verification",
+       "pay_to_new_address_requires_verification",
+       "payment_method_save"
+      ]
+     },
+     {
+      "key": "on_account",
+      "title": "On account",
+      "fields": [
+       "can_place_on_account",
+       "on_account_terms",
+       "on_account_unavailable_reason",
+       "on_account_invoice_id"
+      ]
+     },
+     {
+      "key": "source",
+      "title": "Source",
+      "fields": [
+       "payment_link_id",
+       "shop_id",
+       "invoice_id"
+      ]
+     },
+     {
+      "key": "subscription",
+      "title": "Subscription",
+      "fields": [
+       "subscription_plan_id",
+       "subscription_terms",
+       "subscription_ids"
+      ]
+     },
+     {
+      "key": "merchant_display",
+      "title": "Merchant display",
+      "fields": [
+       "merchant_name",
+       "merchant_logo",
+       "merchant_icon",
+       "merchant_support",
+       "payment_link_image",
+       "show_flint_mark"
+      ]
+     }
+    ]
    },
    "BuyerCheckoutSessionLaunch": {
     "allOf": [
@@ -8585,6 +8936,10 @@
        "authentication_required"
       ],
       "type": "string",
+      "x-enum-descriptions": [
+       "The card issuer refused the automatic payment.",
+       "The issuer requires the buyer to authenticate the payment."
+      ],
       "x-flint-enum-kind": "extensible"
      },
      "balance_rows": {
@@ -8957,7 +9312,101 @@
      "updated_at",
      "version"
     ],
-    "type": "object"
+    "type": "object",
+    "x-flint-field-groups": [
+     {
+      "key": "core",
+      "title": "Core fields",
+      "fields": [
+       "invoice_id",
+       "invoice_number",
+       "status",
+       "refund_status",
+       "customer_id",
+       "order_id",
+       "due_date",
+       "is_overdue",
+       "pricing_amounts",
+       "settlement_amounts",
+       "buyer_actions",
+       "merchant_id",
+       "version",
+       "created_at",
+       "updated_at"
+      ]
+     },
+     {
+      "key": "content",
+      "title": "Invoice content",
+      "fields": [
+       "snapshot",
+       "issue_rows",
+       "balance_rows",
+       "memo",
+       "footer",
+       "reference",
+       "po_number",
+       "service_date",
+       "remit_to_address",
+       "timezone"
+      ]
+     },
+     {
+      "key": "collection",
+      "title": "Collection and terms",
+      "fields": [
+       "collection_mode",
+       "payment_options",
+       "payment_option_cost_comparison",
+       "active_payment_attempt",
+       "autopay_failure_reason",
+       "payment_terms_snapshot",
+       "schedule_entries",
+       "currently_due_schedule_entry_id",
+       "late_fees",
+       "collection_block_status"
+      ]
+     },
+     {
+      "key": "delivery",
+      "title": "Delivery and reminders",
+      "fields": [
+       "recipient_email",
+       "cc_emails",
+       "scheduled_issue_at",
+       "viewed_at"
+      ]
+     },
+     {
+      "key": "lifecycle",
+      "title": "Lifecycle dates",
+      "fields": [
+       "issued_at",
+       "paid_at",
+       "closed_at",
+       "voided_at"
+      ]
+     },
+     {
+      "key": "merchant_display",
+      "title": "Merchant display",
+      "fields": [
+       "merchant_logo",
+       "merchant_icon",
+       "merchant_support",
+       "theme",
+       "show_flint_mark"
+      ]
+     },
+     {
+      "key": "source",
+      "title": "Source",
+      "fields": [
+       "subscription_id",
+       "placing_checkout_session_id"
+      ]
+     }
+    ]
    },
    "BuyerInvoiceLateFee": {
     "description": "A charge assessed because an invoice payment is overdue.",
@@ -11109,7 +11558,115 @@
      "updated_at",
      "version"
     ],
-    "type": "object"
+    "type": "object",
+    "x-flint-field-groups": [
+     {
+      "key": "core",
+      "title": "Core fields",
+      "fields": [
+       "order_id",
+       "order_number",
+       "status",
+       "payment_status",
+       "fulfillment_status",
+       "refund_status",
+       "customer_id",
+       "line_items",
+       "charges",
+       "discounts",
+       "tips",
+       "tax",
+       "pricing_amounts",
+       "settlement_amounts",
+       "buyer_note",
+       "merchant_id",
+       "version",
+       "created_at",
+       "paid_at",
+       "updated_at"
+      ]
+     },
+     {
+      "key": "payment",
+      "title": "Payments",
+      "fields": [
+       "payment_intent_ids",
+       "refund_ids",
+       "checkout_session_ids",
+       "authorization_amounts",
+       "active_payment_attempt",
+       "payment_collection",
+       "setup_collection",
+       "invoice_id",
+       "is_on_payment_terms",
+       "placed_on_account_at",
+       "return_credit_settlements"
+      ]
+     },
+     {
+      "key": "fulfillment",
+      "title": "Delivery and fulfillment",
+      "fields": [
+       "fulfillments",
+       "has_unshipped_quantity",
+       "delivery",
+       "delivery_destination",
+       "governing_delivery_selection_id"
+      ]
+     },
+     {
+      "key": "buyer",
+      "title": "Buyer",
+      "fields": [
+       "buyer_contact",
+       "loyalty",
+       "buyer_actions"
+      ]
+     },
+     {
+      "key": "closure",
+      "title": "Closure",
+      "fields": [
+       "closed_at",
+       "closed_reason"
+      ]
+     },
+     {
+      "key": "source",
+      "title": "Source",
+      "fields": [
+       "origin",
+       "payment_link_id",
+       "shop_id",
+       "return_resolution_id",
+       "ticketed_event"
+      ]
+     },
+     {
+      "key": "subscription",
+      "title": "Subscription",
+      "fields": [
+       "subscription_id",
+       "subscription_plan_id",
+       "subscription_cycle",
+       "subscription_delivery_number",
+       "subscription_delivery_changed_at",
+       "prepayment_order_id",
+       "deferred_promotions"
+      ]
+     },
+     {
+      "key": "gift_cards",
+      "title": "Gift cards and store credit",
+      "fields": [
+       "gift_cards",
+       "gift_card_tender_enabled",
+       "gift_card_estimate",
+       "gift_card_settlements",
+       "available_store_credit"
+      ]
+     }
+    ]
    },
    "BuyerOrderCharge": {
     "description": "An additional charge applied to an order.",
@@ -13293,7 +13850,87 @@
      "support_reference",
      "version"
     ],
-    "type": "object"
+    "type": "object",
+    "x-flint-field-groups": [
+     {
+      "key": "core",
+      "title": "Core fields",
+      "fields": [
+       "payment_intent_id",
+       "status",
+       "cancellation_reason",
+       "amount_money",
+       "tip_money",
+       "captured_money",
+       "refunded_money",
+       "refund_status",
+       "dispute_outcomes",
+       "capture_method",
+       "payment_source",
+       "last_payment_error",
+       "customer_id",
+       "order_id",
+       "merchant_id",
+       "version",
+       "created_at",
+       "updated_at"
+      ]
+     },
+     {
+      "key": "capture_and_refunds",
+      "title": "Capture and refunds",
+      "fields": [
+       "authorized_money",
+       "authorized_at",
+       "authorization_expires_at",
+       "capturable_money",
+       "captured_at",
+       "captured_tip_money",
+       "released_money"
+      ]
+     },
+     {
+      "key": "attempts",
+      "title": "Payment method and attempts",
+      "fields": [
+       "payment_flow",
+       "payment_options",
+       "selected_payment_option",
+       "customer_presence",
+       "transaction_purpose"
+      ]
+     },
+     {
+      "key": "risk",
+      "title": "Risk and holds",
+      "fields": [
+       "fulfillment_hold"
+      ]
+     },
+     {
+      "key": "receipts",
+      "title": "Receipts and statements",
+      "fields": [
+       "receipt_email",
+       "statement_descriptor",
+       "support_reference"
+      ]
+     },
+     {
+      "key": "source",
+      "title": "Source",
+      "fields": [
+       "origin",
+       "checkout_session_id",
+       "invoice_id",
+       "invoice_schedule_entry_id",
+       "subscription_id",
+       "order_edit_id",
+       "return_id",
+       "return_resolution_id"
+      ]
+     }
+    ]
    },
    "BuyerPaymentIntentListResponse": {
     "description": "A page of `BuyerPaymentIntent` objects.",
@@ -14012,7 +14649,59 @@
      "updated_at",
      "version"
     ],
-    "type": "object"
+    "type": "object",
+    "x-flint-field-groups": [
+     {
+      "key": "core",
+      "title": "Core fields",
+      "fields": [
+       "refund_id",
+       "status",
+       "amount_money",
+       "reason",
+       "reason_message",
+       "failure_reason",
+       "pending_reason",
+       "order_id",
+       "order",
+       "payment_intent_id",
+       "payment_intent",
+       "customer_id",
+       "customer",
+       "succeeded_at",
+       "version",
+       "created_at",
+       "updated_at"
+      ]
+     },
+     {
+      "key": "allocations",
+      "title": "Allocations",
+      "fields": [
+       "payment_refunds",
+       "tender_allocations",
+       "line_item_allocations",
+       "tax_breakdown_refunds",
+       "refunded_tip_money",
+       "credit_adjustment_money"
+      ]
+     },
+     {
+      "key": "source",
+      "title": "Source and references",
+      "fields": [
+       "origin",
+       "processed_by",
+       "invoice_id",
+       "credit_note_id",
+       "return_id",
+       "return_resolution_id",
+       "order_edit_id",
+       "refund_reference",
+       "refunded_at"
+      ]
+     }
+    ]
    },
    "BuyerRefundListResponse": {
     "description": "A page of `BuyerRefund` objects.",
@@ -16413,6 +17102,7 @@
        "refund_line_value_unavailable",
        "payment_intent_creation_failed",
        "payment_failed",
+       "exchange_funding_changed",
        "replacement_order_creation_failed",
        "replacement_fulfillment_canceled",
        "resolution_effect_failed"
@@ -16427,7 +17117,8 @@
        "The Refund was created and failed; failure_message says why. Retry creates a new Refund.",
        "Another refund already covered part of this line, so this refund can't be paid. Cancel the resolution, then resolve fewer units or choose an outcome without a refund.",
        "Flint couldn't create the buyer's PaymentIntent after retrying. Retry resumes it.",
-       "The buyer's PaymentIntent was canceled or expired. Retry starts a new payment.",
+       "The buyer's PaymentIntent was canceled or expired, and the resolution has no payable replacement Order. Retry can start a new PaymentIntent. It cannot reopen a closed Order or change the approved balance.",
+       "The original payment funding changed. Retry when the funding is restored. If cancellation is available, cancel and create a new quote.",
        "Flint couldn't create the replacement Order after retrying.",
        "The replacement Order's fulfillment was canceled, so it won't be sent.",
        "Another execution failure. Retry, and contact support if it repeats."
@@ -17768,7 +18459,7 @@
       ]
      },
      "scheduled_cancel_at": {
-      "description": "When the scheduled cancellation takes effect: trial_end_at while trialing, current_period_end_at while active, or next_retry_at while past_due. Paid deliveries extend it to the last paid delivery when it is later. Null when cancel_at_period_end is false or no cancellation time is available.",
+      "description": "When the scheduled cancellation takes effect. This is trial_end_at while trialing, current_period_end_at while active, or the automatic retry date that the cancellation replaced while past_due. Paid deliveries extend it to the last paid delivery when it is later. Null when cancel_at_period_end is false or no cancellation time is available.",
       "example": "2026-08-02T16:00:00Z",
       "format": "date-time",
       "type": [
@@ -17944,7 +18635,113 @@
      "version",
      "plan_change_options"
     ],
-    "type": "object"
+    "type": "object",
+    "x-flint-field-groups": [
+     {
+      "key": "core",
+      "title": "Core fields",
+      "fields": [
+       "subscription_id",
+       "status",
+       "customer_id",
+       "line_items",
+       "billing_interval",
+       "billing_interval_count",
+       "current_period_start_at",
+       "current_period_end_at",
+       "next_billing_at",
+       "recurring_subtotal_money",
+       "payment_method_id",
+       "buyer_actions",
+       "merchant_id",
+       "version",
+       "created_at",
+       "updated_at"
+      ]
+     },
+     {
+      "key": "terms",
+      "title": "Plan and terms",
+      "fields": [
+       "terms_type",
+       "subscription_plan_id",
+       "subscription_plan",
+       "starts_at",
+       "trial_end_at",
+       "billing_anchor_day",
+       "prorate_first_period",
+       "billing_interval_options",
+       "plan_change_options",
+       "scheduled_plan_change",
+       "promotions",
+       "scheduled_promotions",
+       "completed_cycles",
+       "remaining_cycles",
+       "end_after",
+       "expires_at",
+       "contract_start_at",
+       "contract_end_at",
+       "early_termination_fee_money"
+      ]
+     },
+     {
+      "key": "billing",
+      "title": "Billing and failed payments",
+      "fields": [
+       "billing_schedule_owner",
+       "is_awaiting_billing_schedule",
+       "billing_hold",
+       "last_payment_error",
+       "missed_billing_at",
+       "next_retry_at",
+       "outstanding_money",
+       "has_replacement_renewal_card",
+       "payment_method_due_at"
+      ]
+     },
+     {
+      "key": "pause_and_cancellation",
+      "title": "Pause and cancellation",
+      "fields": [
+       "cancel_at_period_end",
+       "scheduled_cancel_at",
+       "canceled_at",
+       "cancellation_reason",
+       "cancellation_details",
+       "paused_at",
+       "pause_reason",
+       "paused_delivery_hold",
+       "scheduled_resume_at",
+       "resume_requested_at"
+      ]
+     },
+     {
+      "key": "delivery",
+      "title": "Delivery",
+      "fields": [
+       "delivery",
+       "deliveries_per_period",
+       "delivery_interval",
+       "delivery_interval_count",
+       "next_delivery_at",
+       "remaining_prepaid_deliveries",
+       "open_renewal_order_id",
+       "delivery_hold",
+       "upcoming_delivery_hold",
+       "inventory_wait",
+       "service_location",
+       "gift_recipient"
+      ]
+     },
+     {
+      "key": "source",
+      "title": "Source",
+      "fields": [
+       "checkout_session_id",
+       "test_clock_time_at"
+      ]
+     }
+    ]
    },
    "BuyerSubscriptionCancellationDetails": {
     "description": "The cancellation request behind a scheduled or completed cancellation.",
@@ -23969,6 +24766,13 @@
        "BearerAuth"
       ]
      },
+     "can_retry_refunded_signup": {
+      "description": "True when this open checkout can offer another card for an unpaid subscription signup after the earlier payment was fully refunded. Omitted when the buyer cannot retry or when Flint cannot read eligibility. Present only on single-session GET responses. PayOrder verifies the refund before accepting a new payment. Returned only to the checkout credential; never in webhook payloads.",
+      "type": "boolean",
+      "x-flint-omitted-for-auth": [
+       "BearerAuth"
+      ]
+     },
      "can_save_payment_method": {
       "description": "Whether checkout offers the buyer the option to save the card they type for faster checkout at this merchant. When true, PayOrder accepts save_payment_method: true for one newly collected card. False when the merchant turned checkout.saved_payment_details off, customer accounts are merchant hosted, card is not an available payment option, the checkout collects an invoice, a subscription, or a return, or the checkout acts for no customer and Flint cannot email the buyer a verification code. Returned only to the checkout credential; never in webhook payloads.",
       "type": "boolean",
@@ -24672,7 +25476,150 @@
      "updated_at",
      "version"
     ],
-    "type": "object"
+    "type": "object",
+    "x-flint-field-groups": [
+     {
+      "key": "core",
+      "title": "Core fields",
+      "fields": [
+       "checkout_session_id",
+       "type",
+       "status",
+       "url",
+       "expires_at",
+       "order_id",
+       "order",
+       "customer_id",
+       "customer",
+       "completion_outcome",
+       "terminal_reason",
+       "closed_reason_message",
+       "problems",
+       "supported_actions",
+       "metadata",
+       "external_reference_id",
+       "client_reference",
+       "merchant_id",
+       "version",
+       "created_at",
+       "updated_at"
+      ]
+     },
+     {
+      "key": "payment",
+      "title": "Payment",
+      "fields": [
+       "payment_intent_ids",
+       "payment_intents",
+       "active_payment_attempt",
+       "payment_collection",
+       "setup_collection",
+       "gift_card_challenge",
+       "is_in_recovery",
+       "recovery_expires_at",
+       "recovery_payment_attempt_id",
+       "superseding_checkout_session_id"
+      ]
+     },
+     {
+      "key": "buyer",
+      "title": "Buyer",
+      "fields": [
+       "buyer_contact",
+       "customer_prefill",
+       "can_identify_customer",
+       "can_apply_promotion_code",
+       "can_apply_customer_prices",
+       "can_retry_refunded_signup",
+       "custom_field_answers",
+       "custom_field_values",
+       "delivery",
+       "delivery_selection_required",
+       "inventory_availability",
+       "refunds",
+       "customer_account_url"
+      ]
+     },
+     {
+      "key": "settings",
+      "title": "Checkout settings",
+      "fields": [
+       "surface",
+       "redirects",
+       "payment_return_url",
+       "page_origin",
+       "expires_in_seconds",
+       "payments",
+       "buyer_fields",
+       "custom_fields",
+       "custom_text",
+       "prefill",
+       "tip",
+       "tax",
+       "promotion_config",
+       "legal",
+       "theme",
+       "delivery_method_ids",
+       "inventory_reservation_ids",
+       "platform_fee",
+       "platform_fee_rule"
+      ]
+     },
+     {
+      "key": "saved_payment_methods",
+      "title": "Saved payment methods",
+      "fields": [
+       "can_save_payment_method",
+       "can_save_payment_method_with_phone",
+       "save_payment_method_types",
+       "save_payment_method_requires_verification",
+       "pay_to_new_address_requires_verification",
+       "payment_method_save"
+      ]
+     },
+     {
+      "key": "on_account",
+      "title": "On account",
+      "fields": [
+       "can_place_on_account",
+       "on_account_terms",
+       "on_account_unavailable_reason",
+       "on_account_invoice_id"
+      ]
+     },
+     {
+      "key": "source",
+      "title": "Source",
+      "fields": [
+       "payment_link_id",
+       "payment_link",
+       "shop_id",
+       "invoice_id",
+       "invoice"
+      ]
+     },
+     {
+      "key": "subscription",
+      "title": "Subscription",
+      "fields": [
+       "subscription_plan_id",
+       "subscription_terms",
+       "subscription_ids"
+      ]
+     },
+     {
+      "key": "merchant_display",
+      "title": "Merchant display",
+      "fields": [
+       "merchant_name",
+       "merchant_logo",
+       "merchant_icon",
+       "merchant_support",
+       "payment_link_image",
+       "show_flint_mark"
+      ]
+     }
+    ]
    },
    "CheckoutSessionBuyerContactInput": {
     "additionalProperties": false,
@@ -26617,7 +27564,7 @@
     "description": "The request body for: Collect invoice.",
     "properties": {
      "invoice_schedule_entry_id": {
-      "description": "Optional. The schedule entry to collect. Use currently_due_schedule_entry_id to identify the selected entry. Omit this field to collect that entry. Not allowed on an invoice without a schedule.",
+      "description": "The schedule entry to collect, identified by currently_due_schedule_entry_id. On an open order, send this field explicitly to collect a later entry while an earlier payment is under verification. Otherwise, omitting it collects the entry that is currently due. Omit it for invoices without a schedule.",
       "example": "invse_01KEZF7C006JCPQBD8VZ0RNT6R",
       "minLength": 1,
       "type": "string"
@@ -38525,7 +39472,7 @@
        "description": "The error returned when the address is already a notification contact.",
        "properties": {
         "code": {
-         "description": "Stable Flint error code. Each operation lists its codes in x-flint-error-codes, and each error response lists the codes it can carry at that status.",
+         "description": "Stable Flint error code from the closed vocabulary for this API version. Each operation lists its codes in x-flint-error-codes, and each error response lists the codes it can carry at that status.",
          "enum": [
           "ACTION_NOT_ALLOWED",
           "ALREADY_EXISTS",
@@ -38613,7 +39560,8 @@
           "The request body used an unsupported Content-Type. Send JSON request bodies with Content-Type: application/json, then retry.",
           "The resource changed and the request must be rebuilt from its current state. Read the resource again, rebuild the change from its current state, and send the new version in the same field."
          ],
-         "x-flint-enum-kind": "extensible"
+         "x-flint-enum-kind": "closed",
+         "x-flint-enum-vocabulary": "error_code"
         },
         "details": {
          "description": "Individual failures belonging to this error. Present on every validation error and every error carrying facts. On non-validation errors the first item repeats the top-level code and param. Facts appear only in typed detail fields; param contains public request field paths.",
@@ -39591,7 +40539,8 @@
           "Flint failed to process the request.",
           "The request breaks an HTTP rule or uses a retired API version, or the caller canceled it."
          ],
-         "x-flint-enum-kind": "extensible"
+         "x-flint-enum-kind": "closed",
+         "x-flint-enum-vocabulary": "error_type"
         }
        },
        "required": [
@@ -51089,7 +52038,7 @@
        "An API key was created. The snapshot never includes its secret.",
        "An API key was revoked, explicitly or because its linked install ended or its sandbox was archived.",
        "An API key's name, access, scopes or expiry changed. Expiry passing and last-used telemetry send no event.",
-       "The merchant's available or pending balance changed.",
+       "The merchant's balance amounts, reserve details, or payout readiness changed.",
        "A new balance transaction (charge, refund, dispute, payout, fee, merchant billing collection, or adjustment) was recorded.",
        "A balance transaction changed state.",
        "A bundle was archived.",
@@ -76174,7 +77123,142 @@
      "version"
     ],
     "title": "DeliverySelectionOrder",
-    "type": "object"
+    "type": "object",
+    "x-flint-field-groups": [
+     {
+      "key": "core",
+      "title": "Core fields",
+      "fields": [
+       "order_id",
+       "order_number",
+       "status",
+       "payment_status",
+       "fulfillment_status",
+       "refund_status",
+       "dispute_status",
+       "customer_id",
+       "customer",
+       "line_items",
+       "charges",
+       "discounts",
+       "tips",
+       "tax",
+       "pricing_amounts",
+       "settlement_amounts",
+       "supported_actions",
+       "buyer_note",
+       "internal_note",
+       "metadata",
+       "external_reference_id",
+       "client_reference",
+       "merchant_id",
+       "version",
+       "created_at",
+       "paid_at",
+       "updated_at"
+      ]
+     },
+     {
+      "key": "payment",
+      "title": "Payments",
+      "fields": [
+       "payment_intent_ids",
+       "payment_intents",
+       "refund_ids",
+       "checkout_session_ids",
+       "authorization_amounts",
+       "active_payment_attempt",
+       "active_payment_review_id",
+       "payment_collection",
+       "setup_collection",
+       "invoice_id",
+       "is_on_payment_terms",
+       "placed_on_account_at",
+       "pending_order_edit_id",
+       "return_credit_settlements"
+      ]
+     },
+     {
+      "key": "fulfillment",
+      "title": "Delivery and fulfillment",
+      "fields": [
+       "fulfillments",
+       "has_unshipped_quantity",
+       "delivery",
+       "delivery_destination",
+       "governing_delivery_selection_id",
+       "handover"
+      ]
+     },
+     {
+      "key": "buyer",
+      "title": "Buyer",
+      "fields": [
+       "buyer_contact",
+       "checkout_billing_contact",
+       "custom_field_answers",
+       "loyalty",
+       "buyer_actions"
+      ]
+     },
+     {
+      "key": "closure",
+      "title": "Closure",
+      "fields": [
+       "closed_at",
+       "closed_reason",
+       "closed_reason_message"
+      ]
+     },
+     {
+      "key": "source",
+      "title": "Source",
+      "fields": [
+       "origin",
+       "payment_link_id",
+       "shop_id",
+       "return_resolution_id",
+       "ticketed_event"
+      ]
+     },
+     {
+      "key": "subscription",
+      "title": "Subscription",
+      "fields": [
+       "subscription_id",
+       "subscription",
+       "subscription_plan_id",
+       "subscription_plan",
+       "subscription_cycle",
+       "subscription_delivery_number",
+       "subscription_delivery_changed_at",
+       "prepayment_order_id",
+       "deferred_promotions"
+      ]
+     },
+     {
+      "key": "gift_cards",
+      "title": "Gift cards and store credit",
+      "fields": [
+       "gift_cards",
+       "gift_card_tender_enabled",
+       "gift_card_estimate",
+       "gift_card_settlements",
+       "available_store_credit"
+      ]
+     },
+     {
+      "key": "inventory",
+      "title": "Inventory",
+      "fields": [
+       "inventory_exception_status",
+       "inventory_exception_reason",
+       "inventory_exception_resolution_message",
+       "inventory_reservation_id",
+       "inventory_routing_source"
+      ]
+     }
+    ]
    },
    "DeliverySelectionRecipientRequest": {
     "additionalProperties": false,
@@ -81379,7 +82463,7 @@
       "description": "Structured resource quota state when the error is caused by quota exhaustion."
      },
      "reason": {
-      "description": "Stable Flint reason associated with this error. When code is ACTION_NOT_ALLOWED, one of: advance_limit_exceeded, already_applied, archived, attempt_superseded, authorization_expired, bank_return_not_contestable, cancellation_scheduled, choice_group_unavailable, configuration_required, confirmation_token_unusable, credit_exceeds_charge, credit_note_tax_reconciliation_required, customer_account_mode_conflict, customer_mismatch, customer_required, customer_verification_required, delivery_frozen, delivery_hold, delivery_requirement_changes, dependency_revoked, derived_from_packages, destination_not_served, disclosure_changed, dispute_payment_unavailable, end_after_reached, environment_not_granted, evidence_deadline_passed, existing_order_checkout, external_billing_schedule, field_locked, final_sale, first_period_unpaid, frozen_at_not_later, funded_by_exchange, gift_card_tender_ineligible, holds_refunded_units, image_ingestion_restart_required, import_type_not_removable, in_progress, inventory_wait, invoice_collection_unavailable, invoice_finalized, invoice_line_unpaid, jwt_signing_not_enabled, managed_by_owner, managed_externally, merchant_hosted_customer_accounts, merchant_managed_email, method_unavailable, minimum_charge, mixed_tax_treatment, no_balance_due, non_returnable_item, not_enrolled, not_itemized, not_offered, not_paused, nothing_to_remove, offer_subscription, on_hold, order_edit_pending, out_of_order, owner_identity_conflict, package_empty, paid_period_required, payload_expired, payment_attempts_exhausted, payment_collected, payment_disputed, payment_method_not_reusable, payment_method_required, payment_not_started, payment_required, payment_split_consent_required, payout_contents_need_review, payout_defaults_managed_externally, period_end_unavailable, plan_change_scheduled, platform_capability_inactive, platform_fee_consent_required, platform_onboarding_required, platform_pending_review, platform_rejected, prepaid_deliveries_remaining, previous_refund_failed, provider_action_unsupported, quantity_not_carried, quantity_unavailable, reader_offline, reader_type_not_supported, reader_unavailable, reconciliation_required, redemption_disabled, refund_created, refund_unavailable, refund_window_expired, restricted, return_checkout, return_owned, return_tax_mismatch, sales_not_started, sandbox_reset_failed, secret_not_issued, seller_not_ready, simulated_reader_required, status_not_reached, stock_at_risk, store_credit_unavailable, subscription_owned, subscription_terms_locked, tax_destination_committed, tax_destination_unsupported, terminal_status, test_event, trial_in_progress, unsupported_state, variant_not_targeted, verification_required. When code is ALREADY_EXISTS, one of: dashboard_sign_in_required, device_reader_already_exists, hardware_fingerprint_already_exists. When code is CONCURRENT_MODIFICATION, one of: credit_note_refund_retry_exhausted. When code is DELIVERY_REQUOTE_REQUIRED, one of: address_unpriced, calculation_expired, caller_rates_required, destination_changed, input_required, option_expired, quote_expired, quote_revoked, quote_stale, selection_changed, selection_expired, window_expired. When code is EXTERNAL_SERVICE_ERROR, one of: issuer_unavailable, outcome_unknown, rate_callback_failed, rate_unavailable, tax_callback_failed. When code is FORBIDDEN, one of: account_closed, checkout_launch_token_restricted, checkout_recovery_attempt_mismatch, checkout_recovery_restricted, checkout_session_order_mismatch, checkout_session_payment_required, context_mismatch, demo_session_route_not_allowed, direct_owner_required, environment_grant_required, environment_mismatch, expansion_not_permitted, full_access_required, linked_key_not_allowed, live_mode_required, merchant_access_required, merchant_credential_required, merchant_role_insufficient, not_checkout_session, not_permitted, organization_membership_required, organization_role_insufficient, owner_workflow_required, request_blocked, role_not_assignable, sandbox_not_accessible, sandbox_selection_forbidden, self_role_edit_forbidden, test_mode_required. When code is GIFT_CARD_CHALLENGE_REQUIRED, one of: page_origin_required, proof_rejected, proof_required. When code is IDEMPOTENCY_KEY_REUSED, one of: transport_mismatch. When code is INSUFFICIENT_SCOPE, one of: install_scope_not_granted, scope_not_granted, scope_not_held. When code is INTERNAL_ERROR, one of: repair_required. When code is INVALID_CREDENTIAL, one of: audience_mismatch, expired, malformed, mode_mismatch, revoked, session_ended, superseded, unknown, wrong_credential_type. When code is INVALID_REQUEST, one of: automatic_tax_category_unsupported, image_fetch_failed, image_format_unsupported, image_source_not_public, image_too_large, image_url_invalid, tax_destination_unsupported. When code is INVENTORY_INSUFFICIENT, one of: backorder_limit_reached, location_ineligible, location_limit. When code is LIMIT_EXCEEDED, one of: buyer_daily, card_balance, card_daily, credit_limit, insufficient_available_value, merchant_adjustments_daily, merchant_imports_daily, order_edit_balance_due, rejected_entries. When code is LIMIT_REACHED, one of: active_imports, active_readers, checkout_tax_calculations, consecutive_skips, customer_tax_exemptions, daily_demo_sessions, daily_gift_card_purchases, delivery_selection_replacements, enabled_risk_rules, external_paid_orders, image_storage, license_key_activations, loyalty_rewards, loyalty_rewards_per_order, merchant_signups, monthly_tax_calculations, notification_contact_confirmations, notification_contacts, owned_merchants, partner_app_credentials, partner_app_install_links, payment_intents_per_order, payment_link_completions, payment_retries_per_period, pending_reports, price_list_prices, product_variants, reader_declines_per_payment, receipt_recipients, sandbox_email_recipients, saved_card_codes, shops, test_clock_subscriptions, verification_attempts, verification_codes, webhook_event_streams, webhook_listener_signatures_daily, workload_identities. When code is MERCHANT_NOT_READY, one of: account_rejected, account_sessions_unavailable, account_setup_repair_required, account_setup_unavailable, billing_suspended, business_address_required, capability_blocked, capability_not_active, capability_not_requested, capability_pending, capability_unavailable, default_environment_required, disabled_by_merchant_settings, disabled_by_platform_policy, merchant_account_action_required, merchant_payments_disabled, onboarding_required, payment_account_context_invalid, payment_account_disconnected, payment_account_setup_incomplete, payment_option_access_not_provisioned, payment_option_activation_pending, payment_option_not_available, payment_option_not_in_plan, payment_splits_unavailable, platform_funding_unavailable, platform_review, pricing_amount_below_minimum, pricing_fee_at_or_above_amount, pricing_not_authorized, pricing_not_configured, processing_not_enabled, processing_restricted, processor_not_configured, provisioning, requirements_due, seller_origin_unsupported, tax_category_required. When code is OPERATION_IN_PROGRESS, one of: delivery_selection_materializing, reader_busy, reader_screen_clear_unresolved, sandbox_resetting. When code is PAYMENT_OPTION_UNAVAILABLE, one of: action_window_too_short, amount_out_of_range, bounded_inventory_guarantee_not_supported, capability_blocked, capability_not_active, capability_pending, disabled_by_merchant_settings, disabled_by_platform_policy, merchant_account_action_required, merchant_payments_disabled, payment_account_context_invalid, payment_account_setup_incomplete, payment_option_access_not_provisioned, payment_option_activation_pending, payment_option_not_available, payment_option_not_in_plan, platform_funding_unavailable, requirements_due, risk_action_unsupported, transaction_purpose_unresolved. When code is PAYMENT_PROCESSING_UNAVAILABLE, one of: payment_not_started, platform_funding_unavailable. When code is PROMOTION_DECLINED, one of: already_applied, automatic_disabled, buy_item_missing, code_invalid, code_required, codes_disabled, currency_mismatch, customer_limit_reached, customer_mismatch, customer_required, exhausted, expired, inactive, max_promotions_reached, minimum_not_met, no_discountable_balance, not_combinable, not_eligible, not_yet_started, recurrence_completed, superseded, superseded_by_better_offer, superseded_by_higher_priority, unknown_type. When code is RATE_LIMIT_EXCEEDED, one of: card_payments_in_progress. When code is RESOURCE_IN_USE, one of: selected_by_active_variants, subscription_balance_due, subscription_payment_pending, subscription_renewal. When code is RESOURCE_NOT_FOUND, one of: email_missing, resource_in_different_environment. When code is SERVICE_UNAVAILABLE, one of: outcome_unknown, processor_unavailable, repair_required, template_not_configured. Additional reasons may be added.",
+      "description": "Stable Flint reason associated with this error. When code is ACTION_NOT_ALLOWED, one of: advance_limit_exceeded, already_applied, archived, attempt_superseded, authorization_expired, bank_return_not_contestable, cancellation_scheduled, choice_group_unavailable, configuration_required, confirmation_token_unusable, credit_exceeds_charge, credit_note_tax_reconciliation_required, customer_account_mode_conflict, customer_mismatch, customer_required, customer_verification_required, delivery_frozen, delivery_hold, delivery_requirement_changes, dependency_revoked, derived_from_packages, destination_not_served, disclosure_changed, dispute_payment_unavailable, end_after_reached, environment_not_granted, evidence_deadline_passed, existing_order_checkout, external_billing_schedule, field_locked, final_sale, first_period_unpaid, frozen_at_not_later, funded_by_exchange, gift_card_tender_ineligible, holds_refunded_units, image_ingestion_restart_required, import_type_not_removable, in_progress, inventory_wait, invoice_collection_unavailable, invoice_finalized, invoice_line_unpaid, jwt_signing_not_enabled, managed_by_owner, managed_externally, merchant_hosted_customer_accounts, merchant_managed_email, method_unavailable, minimum_charge, mixed_tax_treatment, no_balance_due, non_returnable_item, not_enrolled, not_itemized, not_offered, not_paused, nothing_to_remove, offer_subscription, on_hold, order_edit_pending, out_of_order, owner_identity_conflict, package_empty, paid_period_required, payload_expired, payment_attempts_exhausted, payment_collected, payment_disputed, payment_method_not_reusable, payment_method_required, payment_not_started, payment_required, payment_split_consent_required, payout_contents_need_review, payout_defaults_managed_externally, period_end_unavailable, plan_change_scheduled, platform_capability_inactive, platform_fee_consent_required, platform_onboarding_required, platform_pending_review, platform_rejected, prepaid_deliveries_remaining, previous_refund_failed, provider_action_unsupported, quantity_not_carried, quantity_unavailable, reader_offline, reader_type_not_supported, reader_unavailable, reconciliation_required, redemption_disabled, refund_created, refund_unavailable, refund_window_expired, restricted, return_checkout, return_owned, return_tax_mismatch, sales_not_started, sandbox_reset_failed, secret_not_issued, seller_not_ready, simulated_reader_required, status_not_reached, stock_at_risk, store_credit_unavailable, subscription_owned, subscription_terms_locked, tax_destination_committed, tax_destination_unsupported, terminal_status, test_event, trial_in_progress, unsupported_state, variant_not_targeted, verification_required. When code is ALREADY_EXISTS, one of: dashboard_sign_in_required, device_reader_already_exists, hardware_fingerprint_already_exists. When code is CONCURRENT_MODIFICATION, one of: credit_note_refund_retry_exhausted. When code is DELIVERY_REQUOTE_REQUIRED, one of: address_unpriced, calculation_expired, caller_rates_required, destination_changed, input_required, option_expired, quote_expired, quote_revoked, quote_stale, selection_changed, selection_expired, window_expired. When code is EXTERNAL_SERVICE_ERROR, one of: issuer_unavailable, outcome_unknown, rate_callback_failed, rate_unavailable, tax_callback_failed. When code is FORBIDDEN, one of: account_closed, checkout_launch_token_restricted, checkout_recovery_attempt_mismatch, checkout_recovery_restricted, checkout_session_order_mismatch, checkout_session_payment_required, context_mismatch, demo_session_route_not_allowed, direct_owner_required, environment_grant_required, environment_mismatch, expansion_not_permitted, full_access_required, linked_key_not_allowed, live_mode_required, merchant_access_required, merchant_credential_required, merchant_role_insufficient, not_checkout_session, not_permitted, organization_membership_required, organization_role_insufficient, owner_workflow_required, request_blocked, role_not_assignable, sandbox_not_accessible, sandbox_selection_forbidden, self_role_edit_forbidden, test_mode_required. When code is GIFT_CARD_CHALLENGE_REQUIRED, one of: page_origin_required, proof_rejected, proof_required. When code is IDEMPOTENCY_KEY_REUSED, one of: transport_mismatch. When code is INSUFFICIENT_SCOPE, one of: install_scope_not_granted, scope_not_granted, scope_not_held. When code is INTERNAL_ERROR, one of: repair_required. When code is INVALID_CREDENTIAL, one of: audience_mismatch, expired, malformed, mode_mismatch, revoked, session_ended, superseded, unknown, wrong_credential_type. When code is INVALID_REQUEST, one of: automatic_tax_category_unsupported, image_fetch_failed, image_format_unsupported, image_source_not_public, image_too_large, image_url_invalid, tax_destination_unsupported. When code is INVENTORY_INSUFFICIENT, one of: backorder_limit_reached, location_ineligible, location_limit. When code is LIMIT_EXCEEDED, one of: buyer_daily, card_balance, card_daily, credit_limit, insufficient_available_value, merchant_adjustments_daily, merchant_imports_daily, order_edit_balance_due, rejected_entries. When code is LIMIT_REACHED, one of: active_imports, active_readers, checkout_tax_calculations, consecutive_skips, customer_tax_exemptions, daily_demo_sessions, daily_gift_card_purchases, delivery_selection_replacements, enabled_risk_rules, external_paid_orders, image_storage, license_key_activations, loyalty_rewards, loyalty_rewards_per_order, merchant_signups, monthly_tax_calculations, notification_contact_confirmations, notification_contacts, owned_merchants, partner_app_credentials, partner_app_install_links, payment_intents_per_order, payment_link_completions, payment_retries_per_period, pending_reports, price_list_prices, product_variants, reader_declines_per_payment, receipt_recipients, sandbox_email_recipients, saved_card_codes, shops, test_clock_subscriptions, verification_attempts, verification_codes, webhook_event_streams, webhook_listener_signatures_daily, workload_identities. When code is MERCHANT_NOT_READY, one of: account_rejected, account_sessions_unavailable, account_setup_repair_required, account_setup_unavailable, billing_suspended, business_address_required, capability_blocked, capability_not_active, capability_not_requested, capability_pending, capability_unavailable, default_environment_required, disabled_by_merchant_settings, disabled_by_platform_policy, merchant_account_action_required, merchant_payments_disabled, onboarding_required, payment_account_context_invalid, payment_account_disconnected, payment_account_setup_incomplete, payment_option_access_not_provisioned, payment_option_activation_pending, payment_option_not_available, payment_option_not_in_plan, payment_splits_unavailable, platform_funding_unavailable, platform_review, pricing_amount_below_minimum, pricing_fee_at_or_above_amount, pricing_not_authorized, pricing_not_configured, processing_not_enabled, processing_restricted, processor_not_configured, provisioning, requirements_due, seller_origin_unsupported, tax_category_required. When code is OPERATION_IN_PROGRESS, one of: delivery_selection_materializing, reader_busy, reader_screen_clear_unresolved, sandbox_resetting. When code is PAYMENT_OPTION_UNAVAILABLE, one of: action_window_too_short, amount_out_of_range, bounded_inventory_guarantee_not_supported, capability_blocked, capability_not_active, capability_pending, disabled_by_merchant_settings, disabled_by_platform_policy, merchant_account_action_required, merchant_payments_disabled, payment_account_context_invalid, payment_account_setup_incomplete, payment_option_access_not_provisioned, payment_option_activation_pending, payment_option_not_available, payment_option_not_in_plan, platform_funding_unavailable, requirements_due, risk_action_unsupported, transaction_purpose_unresolved. When code is PAYMENT_PROCESSING_UNAVAILABLE, one of: payment_not_started, platform_funding_unavailable. When code is PROMOTION_DECLINED, one of: already_applied, automatic_disabled, buy_item_missing, code_invalid, code_required, codes_disabled, currency_mismatch, customer_limit_reached, customer_mismatch, customer_required, exhausted, expired, inactive, max_promotions_reached, minimum_not_met, no_discountable_balance, not_combinable, not_eligible, not_yet_started, recurrence_completed, superseded, superseded_by_better_offer, superseded_by_higher_priority, unknown_type. When code is RATE_LIMIT_EXCEEDED, one of: card_payments_in_progress. When code is RESOURCE_IN_USE, one of: selected_by_active_variants, subscription_balance_due, subscription_payment_pending, subscription_renewal. When code is RESOURCE_NOT_FOUND, one of: email_missing, resource_in_different_environment. When code is SERVICE_UNAVAILABLE, one of: outcome_unknown, processor_unavailable, repair_required, template_not_configured. Additional reasons may be added within an API version. For an unfamiliar reason, use the recovery guidance for the top-level code and follow remediation.",
       "enum": [
        "account_closed",
        "account_rejected",
@@ -82305,7 +83389,7 @@
     "description": "The error returned for a failed request: `type`, `code`, `message`, `remediation`, `request_id`, and a list of `details` for individual failures.",
     "properties": {
      "code": {
-      "description": "Stable Flint error code. Each operation lists its codes in x-flint-error-codes, and each error response lists the codes it can carry at that status.",
+      "description": "Stable Flint error code from the closed vocabulary for this API version. Each operation lists its codes in x-flint-error-codes, and each error response lists the codes it can carry at that status.",
       "enum": [
        "ACTION_NOT_ALLOWED",
        "ALREADY_EXISTS",
@@ -82393,7 +83477,8 @@
        "The request body used an unsupported Content-Type. Send JSON request bodies with Content-Type: application/json, then retry.",
        "The resource changed and the request must be rebuilt from its current state. Read the resource again, rebuild the change from its current state, and send the new version in the same field."
       ],
-      "x-flint-enum-kind": "extensible"
+      "x-flint-enum-kind": "closed",
+      "x-flint-enum-vocabulary": "error_code"
      },
      "details": {
       "description": "Individual failures belonging to this error. Present on every validation error and every error carrying facts. On non-validation errors the first item repeats the top-level code and param. Facts appear only in typed detail fields; param contains public request field paths.",
@@ -93822,7 +94907,7 @@
         "const": null
        }
       ],
-      "description": "The routing source evaluated for the catalog item, payment link, or shop. For an evaluated policy, `inventory_allocation_policy_revision_id` names the revision used. `null` when no routing source applies or Flint could not select one."
+      "description": "The routing source evaluated for the catalog item, payment link, or shop. For an evaluated policy, `inventory_allocation_policy_revision_id` names the revision used. `null` on buyer and unauthenticated reads, when no routing source applies, or when Flint could not select one."
      },
      "status": {
       "description": "Whether the line has stock or can be backordered.",
@@ -96660,7 +97745,8 @@
          "ACTION_NOT_ALLOWED"
         ],
         "type": "string",
-        "x-flint-enum-kind": "extensible"
+        "x-flint-enum-kind": "closed",
+        "x-flint-enum-vocabulary": "error_code"
        },
        "details": {
         "items": {
@@ -96674,7 +97760,8 @@
          "conflict_error"
         ],
         "type": "string",
-        "x-flint-enum-kind": "extensible"
+        "x-flint-enum-kind": "closed",
+        "x-flint-enum-vocabulary": "error_type"
        }
       },
       "required": [
@@ -97429,7 +98516,96 @@
      "updated_at",
      "version"
     ],
-    "type": "object"
+    "type": "object",
+    "x-flint-field-groups": [
+     {
+      "key": "core",
+      "title": "Core fields",
+      "fields": [
+       "invoice_id",
+       "invoice_number",
+       "status",
+       "refund_status",
+       "customer_id",
+       "customer",
+       "order_id",
+       "order",
+       "due_date",
+       "is_overdue",
+       "pricing_amounts",
+       "settlement_amounts",
+       "public_url",
+       "supported_actions",
+       "metadata",
+       "external_reference_id",
+       "merchant_id",
+       "version",
+       "created_at",
+       "updated_at"
+      ]
+     },
+     {
+      "key": "content",
+      "title": "Invoice content",
+      "fields": [
+       "snapshot",
+       "memo",
+       "footer",
+       "reference",
+       "po_number",
+       "service_date",
+       "remit_to_address",
+       "timezone"
+      ]
+     },
+     {
+      "key": "collection",
+      "title": "Collection and terms",
+      "fields": [
+       "collection",
+       "payment_due",
+       "payment_terms_snapshot",
+       "schedule_entries",
+       "currently_due_schedule_entry_id",
+       "late_fees",
+       "collection_block_status",
+       "platform_fee_rule"
+      ]
+     },
+     {
+      "key": "delivery",
+      "title": "Delivery and reminders",
+      "fields": [
+       "recipient_email",
+       "cc_emails",
+       "delivery_mode",
+       "scheduled_issue_at",
+       "reminders_paused",
+       "reminders_paused_at",
+       "viewed_at"
+      ]
+     },
+     {
+      "key": "lifecycle",
+      "title": "Lifecycle dates",
+      "fields": [
+       "issued_at",
+       "paid_at",
+       "closed_at",
+       "voided_at",
+       "uncollectible_at"
+      ]
+     },
+     {
+      "key": "source",
+      "title": "Source",
+      "fields": [
+       "subscription_id",
+       "placing_checkout_session_id",
+       "idempotency_key"
+      ]
+     }
+    ]
    },
    "InvoiceActivity": {
     "description": "Read-only invoice history row for timeline rendering and debugging. Detail fields are present only on the activity types their descriptions list. The invoice and the referenced resources remain authoritative for state and money movement.",
@@ -109258,11 +110434,11 @@
       "type": "string"
      },
      "api_version_previous": {
-      "description": "Previous API version, present while a supported rollback is available.",
+      "description": "The previous API version after an upgrade. Present for up to 30 days while that version is supported.",
       "type": "string"
      },
      "api_version_rollback_expires_at": {
-      "description": "When the 72-hour rollback offer expires. Explicit changes to any supported version remain available afterward.",
+      "description": "When the 30-day rollback offer expires. Explicit changes to any supported version remain available afterward.",
       "example": "2026-08-02T16:00:00Z",
       "format": "date-time",
       "type": "string"
@@ -111369,7 +112545,7 @@
        "A promotion code was created.",
        "A promotion code was updated. uses_count, available and unavailable_reason change without an event when buyers redeem or schedules pass.",
        "A promotion code was archived, on its own or by archiving its promotion.",
-       "The merchant's available or pending balance changed.",
+       "The merchant's balance amounts, reserve details, or payout readiness changed.",
        "A new balance transaction (charge, refund, dispute, payout, fee, merchant billing collection, or adjustment) was recorded.",
        "A balance transaction changed state.",
        "A checkout session became partially paid.",
@@ -116832,7 +118008,143 @@
      "updated_at",
      "version"
     ],
-    "type": "object"
+    "type": "object",
+    "x-flint-field-groups": [
+     {
+      "key": "core",
+      "title": "Core fields",
+      "fields": [
+       "order_id",
+       "order_number",
+       "status",
+       "payment_status",
+       "fulfillment_status",
+       "refund_status",
+       "dispute_status",
+       "customer_id",
+       "customer",
+       "line_items",
+       "charges",
+       "discounts",
+       "tips",
+       "tax",
+       "pricing_amounts",
+       "settlement_amounts",
+       "supported_actions",
+       "buyer_note",
+       "internal_note",
+       "metadata",
+       "external_reference_id",
+       "client_reference",
+       "merchant_id",
+       "version",
+       "created_at",
+       "paid_at",
+       "updated_at"
+      ]
+     },
+     {
+      "key": "payment",
+      "title": "Payments",
+      "fields": [
+       "payment_intent_ids",
+       "payment_intents",
+       "refund_ids",
+       "checkout_session_ids",
+       "authorization_amounts",
+       "active_payment_attempt",
+       "active_payment_review_id",
+       "payment_collection",
+       "setup_collection",
+       "invoice_id",
+       "invoice",
+       "is_on_payment_terms",
+       "placed_on_account_at",
+       "pending_order_edit_id",
+       "return_credit_settlements"
+      ]
+     },
+     {
+      "key": "fulfillment",
+      "title": "Delivery and fulfillment",
+      "fields": [
+       "fulfillments",
+       "has_unshipped_quantity",
+       "delivery",
+       "delivery_destination",
+       "governing_delivery_selection_id",
+       "handover"
+      ]
+     },
+     {
+      "key": "buyer",
+      "title": "Buyer",
+      "fields": [
+       "buyer_contact",
+       "checkout_billing_contact",
+       "custom_field_answers",
+       "loyalty",
+       "buyer_actions"
+      ]
+     },
+     {
+      "key": "closure",
+      "title": "Closure",
+      "fields": [
+       "closed_at",
+       "closed_reason",
+       "closed_reason_message"
+      ]
+     },
+     {
+      "key": "source",
+      "title": "Source",
+      "fields": [
+       "origin",
+       "payment_link_id",
+       "shop_id",
+       "return_resolution_id",
+       "ticketed_event"
+      ]
+     },
+     {
+      "key": "subscription",
+      "title": "Subscription",
+      "fields": [
+       "subscription_id",
+       "subscription",
+       "subscription_plan_id",
+       "subscription_plan",
+       "subscription_cycle",
+       "subscription_delivery_number",
+       "subscription_delivery_changed_at",
+       "prepayment_order_id",
+       "deferred_promotions"
+      ]
+     },
+     {
+      "key": "gift_cards",
+      "title": "Gift cards and store credit",
+      "fields": [
+       "gift_cards",
+       "gift_card_tender_enabled",
+       "gift_card_estimate",
+       "gift_card_settlements",
+       "available_store_credit"
+      ]
+     },
+     {
+      "key": "inventory",
+      "title": "Inventory",
+      "fields": [
+       "inventory_exception_status",
+       "inventory_exception_reason",
+       "inventory_exception_resolution_message",
+       "inventory_reservation_id",
+       "inventory_routing_source"
+      ]
+     }
+    ]
    },
    "OrderActivity": {
     "description": "Read-only order history row for merchant timeline rendering and debugging. The owning resource remains authoritative for state and money movement.",
@@ -121582,7 +122894,8 @@
       },
       "type": "object"
      }
-    ]
+    ],
+    "description": "An order read with net dispute losses for eligible buyer credentials."
    },
    "OrderReadResponse": {
     "description": "A response containing `OrderRead` data.",
@@ -121612,31 +122925,11 @@
    "OrderReadSettlementAmounts": {
     "allOf": [
      {
-      "$ref": "#/components/schemas/SettlementAmounts"
+      "$ref": "#/components/schemas/OrderSettlementAmounts"
      }
     ],
-    "description": "The bill settlement amounts plus order overpayments, settled tips, debt discharged by final capture, and value order edits removed.",
+    "description": "Order settlement amounts with the net dispute loss available to eligible buyer credentials.",
     "properties": {
-     "dispute_lost_money": {
-      "$ref": "#/components/schemas/Money",
-      "description": "Principal lost to chargebacks on counted order payments. A later win removes that dispute from this amount. Excludes dispute fees and does not reopen outstanding_money."
-     },
-     "disputed_money": {
-      "$ref": "#/components/schemas/Money",
-      "description": "Principal of open chargebacks on counted order payments. Inquiries and disputes on payment_returned payments contribute zero. Open disputes do not reduce net_collected_money."
-     },
-     "exchange_refundable_money": {
-      "$ref": "#/components/schemas/Money",
-      "description": "Remaining money available for an order refund when an exchange affects the order. Excludes return credit and payments reserved for processing refunds or applied to the exchange. Present on affected order reads, including when the amount is zero."
-     },
-     "net_collected_money": {
-      "$ref": "#/components/schemas/SignedMoney",
-      "description": "Collected principal: paid_money minus refunded_money minus dispute_lost_money. Can be negative when refunds and lost disputes exceed payments. Excludes processing and dispute fees; open disputes do not reduce this amount.",
-      "example": {
-       "amount": 0,
-       "currency": "USD"
-      }
-     },
      "net_dispute_lost_money": {
       "$ref": "#/components/schemas/Money",
       "description": "Principal lost to disputes and bank returns on counted order payments, less confirmed reinstatements. An unverified case contributes its full counted loss. Available on buyer order reads with a recorded loss. Use dispute_lost_money when this field is absent.",
@@ -121644,45 +122937,8 @@
        "BearerAuth",
        "InvoiceAccessTokenBearer"
       ]
-     },
-     "overpaid_money": {
-      "$ref": "#/components/schemas/Money",
-      "description": "Money collected beyond what the order is owed and still held: not refunded and not taken back by a lost dispute or bank return. Write-offs do not create overpayments, and neither does value order edits removed: an edit's unrefunded_money reports what it still owes the buyer."
-     },
-     "pending_refund_money": {
-      "$ref": "#/components/schemas/Money",
-      "description": "Collected order money reserved for refunds that are still processing. It reduces what can be refunded as soon as Flint records the refund. Present when the amount is greater than zero."
-     },
-     "released_money": {
-      "$ref": "#/components/schemas/Money",
-      "description": "Authorized money a final capture released instead of collecting, which the order no longer owes."
-     },
-     "removed_money": {
-      "$ref": "#/components/schemas/Money",
-      "description": "Value order edits removed from the order, which it no longer owes: removed units' value plus each edit's charge_refunds[].amount_money, whether that value was refunded or applied to lines the edit added. This reduces outstanding_money without changing paid_money or refunded_money."
-     },
-     "settled_tip_money": {
-      "$ref": "#/components/schemas/Money",
-      "description": "Portion of the collected money settled as tips."
-     },
-     "subscription_credit_refundable_money": {
-      "$ref": "#/components/schemas/Money",
-      "description": "Remaining money available for an order refund while the order funds a subscription renewal or change. Excludes money reserved for the credit, exchanges, and processing refunds. Present on affected order reads, including when the amount is zero."
      }
     },
-    "required": [
-     "dispute_lost_money",
-     "disputed_money",
-     "net_collected_money",
-     "outstanding_money",
-     "overpaid_money",
-     "paid_money",
-     "refunded_money",
-     "released_money",
-     "removed_money",
-     "settled_tip_money",
-     "written_off_money"
-    ],
     "type": "object"
    },
    "OrderRefundPreview": {
@@ -124447,11 +125703,11 @@
       "type": "string"
      },
      "api_version_previous": {
-      "description": "Previous API version, present while a supported rollback is available.",
+      "description": "The previous API version after an upgrade. Present for up to 30 days while that version is supported.",
       "type": "string"
      },
      "api_version_rollback_expires_at": {
-      "description": "When the 72-hour rollback offer expires. Explicit changes to any supported version remain available afterward.",
+      "description": "When the 30-day rollback offer expires. Explicit changes to any supported version remain available afterward.",
       "example": "2026-08-02T16:00:00Z",
       "format": "date-time",
       "type": "string"
@@ -126983,7 +128239,7 @@
       ],
       "type": "string",
       "x-enum-descriptions": [
-       "The merchant's available or pending balance changed.",
+       "The merchant's balance amounts, reserve details, or payout readiness changed.",
        "A new balance transaction (charge, refund, dispute, payout, fee, merchant billing collection, or adjustment) was recorded.",
        "A balance transaction changed state.",
        "A bundle was archived.",
@@ -129646,7 +130902,117 @@
      "supported_actions",
      "version"
     ],
-    "type": "object"
+    "type": "object",
+    "x-flint-field-groups": [
+     {
+      "key": "core",
+      "title": "Core fields",
+      "fields": [
+       "payment_intent_id",
+       "status",
+       "cancellation_reason",
+       "amount_money",
+       "tip_money",
+       "captured_money",
+       "refunded_money",
+       "refund_status",
+       "dispute_status",
+       "capture_method",
+       "payment_source",
+       "last_payment_error",
+       "customer_id",
+       "customer",
+       "order_id",
+       "order",
+       "supported_actions",
+       "metadata",
+       "external_reference_id",
+       "merchant_id",
+       "version",
+       "created_at",
+       "updated_at"
+      ]
+     },
+     {
+      "key": "capture_and_refunds",
+      "title": "Capture and refunds",
+      "fields": [
+       "authorized_money",
+       "authorized_at",
+       "authorization_expires_at",
+       "capturable_money",
+       "captured_at",
+       "captured_tip_money",
+       "released_money",
+       "request_overcapture",
+       "overcapture",
+       "remaining_refundable_money",
+       "refund_expires_at"
+      ]
+     },
+     {
+      "key": "fees",
+      "title": "Fees and splits",
+      "fields": [
+       "merchant_net_money",
+       "processing_fee_money",
+       "processing_fee_details",
+       "provider_fee_money",
+       "platform_fee",
+       "add_on_fees",
+       "splits"
+      ]
+     },
+     {
+      "key": "attempts",
+      "title": "Payment method and attempts",
+      "fields": [
+       "payment_flow",
+       "payment_options",
+       "selected_payment_option",
+       "customer_presence",
+       "reader_id",
+       "transaction_purpose",
+       "card_fingerprint",
+       "failed_attempt_count",
+       "failed_attempts",
+       "latest_order_payment_attempt_id"
+      ]
+     },
+     {
+      "key": "risk",
+      "title": "Risk and holds",
+      "fields": [
+       "risk",
+       "fulfillment_hold"
+      ]
+     },
+     {
+      "key": "receipts",
+      "title": "Receipts and statements",
+      "fields": [
+       "receipt_email",
+       "statement_descriptor",
+       "support_reference"
+      ]
+     },
+     {
+      "key": "source",
+      "title": "Source",
+      "fields": [
+       "origin",
+       "checkout_session_id",
+       "invoice_id",
+       "invoice",
+       "invoice_schedule_entry_id",
+       "subscription_id",
+       "order_edit_id",
+       "return_id",
+       "return_resolution_id",
+       "idempotency_key"
+      ]
+     }
+    ]
    },
    "PaymentIntentActivity": {
     "description": "A read-only entry in a payment intent's human-readable history. Read the referenced resource for authoritative state.",
@@ -130007,7 +131373,8 @@
       },
       "type": "object"
      }
-    ]
+    ],
+    "description": "A payment intent read with collection guidance and dispute outcomes for eligible buyer credentials."
    },
    "PaymentIntentReadResponse": {
     "description": "A response containing `PaymentIntentRead` data.",
@@ -130481,7 +131848,75 @@
      "url",
      "version"
     ],
-    "type": "object"
+    "type": "object",
+    "x-flint-field-groups": [
+     {
+      "key": "core",
+      "title": "Core fields",
+      "fields": [
+       "payment_link_id",
+       "name",
+       "payment_link_type",
+       "status",
+       "url",
+       "description",
+       "image",
+       "line_items",
+       "subscription_plan_id",
+       "subscription_plan",
+       "metadata",
+       "external_reference_id",
+       "merchant_id",
+       "version",
+       "created_at",
+       "updated_at"
+      ]
+     },
+     {
+      "key": "settings",
+      "title": "Checkout settings",
+      "fields": [
+       "payments",
+       "buyer_fields",
+       "custom_fields",
+       "custom_text",
+       "tip",
+       "tax",
+       "promotion_config",
+       "redirects",
+       "legal",
+       "theme",
+       "delivery_method_ids",
+       "inventory_routing_source",
+       "checkout_session_expires_in_seconds",
+       "platform_fee_rule"
+      ]
+     },
+     {
+      "key": "availability",
+      "title": "Availability and sales",
+      "fields": [
+       "sales_start_at",
+       "sales_end_at",
+       "max_completions",
+       "inactive_message",
+       "is_sold_out",
+       "completed_count",
+       "total_quantity_sold",
+       "sales_summary"
+      ]
+     },
+     {
+      "key": "donation_and_event",
+      "title": "Donation and event settings",
+      "fields": [
+       "donation_min_amount_money",
+       "donation_max_amount_money",
+       "donation_suggested_amount_money_options",
+       "event_config"
+      ]
+     }
+    ]
    },
    "PaymentLinkCustomField": {
     "description": "A custom field on a payment link that collects an answer from the buyer.",
@@ -147665,7 +149100,69 @@
      "updated_at",
      "version"
     ],
-    "type": "object"
+    "type": "object",
+    "x-flint-field-groups": [
+     {
+      "key": "core",
+      "title": "Core fields",
+      "fields": [
+       "refund_id",
+       "status",
+       "amount_money",
+       "reason",
+       "reason_message",
+       "failure_reason",
+       "pending_reason",
+       "order_id",
+       "order",
+       "payment_intent_id",
+       "payment_intent",
+       "customer_id",
+       "customer",
+       "succeeded_at",
+       "metadata",
+       "external_reference_id",
+       "merchant_id",
+       "version",
+       "created_at",
+       "updated_at"
+      ]
+     },
+     {
+      "key": "allocations",
+      "title": "Allocations",
+      "fields": [
+       "payment_refunds",
+       "tender_allocations",
+       "line_item_allocations",
+       "charge_allocations",
+       "tax_breakdown_refunds",
+       "refunded_tip_money",
+       "credit_adjustment_money",
+       "refund_platform_fee",
+       "unissued_gift_card_recoveries"
+      ]
+     },
+     {
+      "key": "source",
+      "title": "Source and references",
+      "fields": [
+       "origin",
+       "initiated_by",
+       "processed_by",
+       "invoice_id",
+       "credit_note_id",
+       "claimed_credit_note_ids",
+       "return_id",
+       "return_resolution_id",
+       "order_edit_id",
+       "payment_review_id",
+       "refund_reference",
+       "refunded_at",
+       "idempotency_key"
+      ]
+     }
+    ]
    },
    "RefundAdjustmentAudit": {
     "additionalProperties": false,
@@ -149378,7 +150875,71 @@
      "updated_at",
      "version"
     ],
-    "type": "object"
+    "type": "object",
+    "x-flint-field-groups": [
+     {
+      "key": "core",
+      "title": "Core fields",
+      "fields": [
+       "refund_id",
+       "status",
+       "amount_money",
+       "reason",
+       "reason_message",
+       "failure_reason",
+       "pending_reason",
+       "order_id",
+       "order",
+       "payment_intent_id",
+       "payment_intent",
+       "customer_id",
+       "customer",
+       "succeeded_at",
+       "metadata",
+       "external_reference_id",
+       "merchant_id",
+       "version",
+       "created_at",
+       "updated_at"
+      ]
+     },
+     {
+      "key": "allocations",
+      "title": "Allocations",
+      "fields": [
+       "payment_refunds",
+       "tender_allocations",
+       "line_item_allocations",
+       "charge_allocations",
+       "tax_breakdown_refunds",
+       "refunded_tip_money",
+       "credit_adjustment_money",
+       "refund_platform_fee",
+       "unissued_gift_card_recoveries",
+       "gift_card_codes"
+      ]
+     },
+     {
+      "key": "source",
+      "title": "Source and references",
+      "fields": [
+       "origin",
+       "initiated_by",
+       "processed_by",
+       "invoice_id",
+       "credit_note_id",
+       "claimed_credit_note_ids",
+       "return_id",
+       "return_resolution_id",
+       "canceled_shipment_fulfillment_ids",
+       "order_edit_id",
+       "payment_review_id",
+       "refund_reference",
+       "refunded_at",
+       "idempotency_key"
+      ]
+     }
+    ]
    },
    "ReleaseFulfillmentHoldRequest": {
     "additionalProperties": false,
@@ -151071,6 +152632,13 @@
        "BearerAuth"
       ]
      },
+     "can_retry_refunded_signup": {
+      "description": "True when this open checkout can offer another card for an unpaid subscription signup after the earlier payment was fully refunded. Omitted when the buyer cannot retry or when Flint cannot read eligibility. Present only on single-session GET responses. PayOrder verifies the refund before accepting a new payment. Returned only to the checkout credential; never in webhook payloads.",
+      "type": "boolean",
+      "x-flint-omitted-for-auth": [
+       "BearerAuth"
+      ]
+     },
      "can_save_payment_method": {
       "description": "Whether checkout offers the buyer the option to save the card they type for faster checkout at this merchant. When true, PayOrder accepts save_payment_method: true for one newly collected card. False when the merchant turned checkout.saved_payment_details off, customer accounts are merchant hosted, card is not an available payment option, the checkout collects an invoice, a subscription, or a return, or the checkout acts for no customer and Flint cannot email the buyer a verification code. Returned only to the checkout credential; never in webhook payloads.",
       "type": "boolean",
@@ -152688,7 +154256,7 @@
        "An API key was created. The snapshot never includes its secret.",
        "An API key was revoked, explicitly or because its linked install ended or its sandbox was archived.",
        "An API key's name, access, scopes or expiry changed. Expiry passing and last-used telemetry send no event.",
-       "The merchant's available or pending balance changed.",
+       "The merchant's balance amounts, reserve details, or payout readiness changed.",
        "A new balance transaction (charge, refund, dispute, payout, fee, merchant billing collection, or adjustment) was recorded.",
        "A balance transaction changed state.",
        "A bundle was archived.",
@@ -154692,7 +156260,7 @@
       "type": "string"
      },
      "url": {
-      "description": "The hosted exchange payment link to share with the buyer.",
+      "description": "The hosted exchange payment link to share with the buyer. Omitted when another credential replays the request.",
       "example": "https://example.com/receipt",
       "format": "uri",
       "type": "string",
@@ -154700,8 +156268,7 @@
      }
     },
     "required": [
-     "expires_at",
-     "url"
+     "expires_at"
     ],
     "type": "object"
    },
@@ -161155,9 +162722,13 @@
       "$ref": "#/components/schemas/Money",
       "description": "Sum of the policy deduction proposals for this selection. Zero when none apply."
      },
+     "dispute_covered_money": {
+      "$ref": "#/components/schemas/Money",
+      "description": "Part of buyer_refund_amount_money already returned to the buyer through a verified lost chargeback or bank return. Applies to the original-payment refund portion of the selection. Zero when verified loss covers none of the refund. Merchant only."
+     },
      "refund_shortfall_money": {
       "$ref": "#/components/schemas/Money",
-      "description": "Selected refund and store credit value that the original payments cannot fund. Zero when fully payable. The merchandise entitlement is unchanged. Merchant only."
+      "description": "Selected refund and store credit value that the original payments cannot fund and dispute_covered_money does not settle. Zero when the selection is fully payable or covered. Dispute coverage applies only to the refund part of the selection. The merchandise entitlement is unchanged. Merchant only."
      },
      "returned_total_money": {
       "$ref": "#/components/schemas/Money",
@@ -162094,6 +163665,14 @@
       "$ref": "#/components/schemas/Money",
       "description": "Deductions taken by the resolution's adjustments, such as a restocking fee."
      },
+     "dispute_covered_money": {
+      "$ref": "#/components/schemas/Money",
+      "description": "Share of the original-payment refund entitlement already returned to the buyer through a verified lost chargeback or bank return. Returned on merchant GET, list, and Return expansion reads when coverage can be evaluated. Zero when no verified loss covers the refund. Before the first Refund, it can change without a new resolution version or event. Omitted from writes and webhooks.",
+      "x-flint-omitted-for-auth": [
+       "CheckoutSessionBearer",
+       "CustomerSessionBearer"
+      ]
+     },
      "execution_blockers": {
       "description": "What a confirmed resolution is still waiting for. Empty when nothing is.",
       "items": {
@@ -162123,6 +163702,7 @@
        "refund_line_value_unavailable",
        "payment_intent_creation_failed",
        "payment_failed",
+       "exchange_funding_changed",
        "replacement_order_creation_failed",
        "replacement_fulfillment_canceled",
        "resolution_effect_failed"
@@ -162137,7 +163717,8 @@
        "The Refund was created and failed; failure_message says why. Retry creates a new Refund.",
        "Another refund already covered part of this line, so this refund can't be paid. Cancel the resolution, then resolve fewer units or choose an outcome without a refund.",
        "Flint couldn't create the buyer's PaymentIntent after retrying. Retry resumes it.",
-       "The buyer's PaymentIntent was canceled or expired. Retry starts a new payment.",
+       "The buyer's PaymentIntent was canceled or expired, and the resolution has no payable replacement Order. Retry can start a new PaymentIntent. It cannot reopen a closed Order or change the approved balance.",
+       "The original payment funding changed. Retry when the funding is restored. If cancellation is available, cancel and create a new quote.",
        "Flint couldn't create the replacement Order after retrying.",
        "The replacement Order's fulfillment was canceled, so it won't be sent.",
        "Another execution failure. Retry, and contact support if it repeats."
@@ -162885,6 +164466,10 @@
       "$ref": "#/components/schemas/Money",
       "description": "Deductions the proposed resolution's adjustments would take, such as a restocking fee."
      },
+     "dispute_covered_money": {
+      "$ref": "#/components/schemas/Money",
+      "description": "Part of buyer_refund_amount_money already returned to the buyer through a verified lost chargeback or bank return. Applies to original-payment refund resolutions. Zero when verified loss covers none of the refund. Merchant only."
+     },
      "line_items": {
       "description": "Return lines and quantities to cover, up to 100. Not allowed on a correction.",
       "items": {
@@ -162894,7 +164479,7 @@
      },
      "refund_shortfall_money": {
       "$ref": "#/components/schemas/Money",
-      "description": "Buyer refund value that the original payments cannot fund. Zero when fully payable. buyer_refund_amount_money remains the full entitlement. Create and confirm refuse a shortfall with 409 LIMIT_EXCEEDED and maximum_money. Merchant only."
+      "description": "Buyer refund value that the original payments cannot fund and dispute_covered_money does not settle. Zero when fully payable or covered. buyer_refund_amount_money equals the tender_estimates total plus dispute_covered_money plus refund_shortfall_money. Create and confirm refuse a shortfall with 409 LIMIT_EXCEEDED and maximum_money, or 409 ACTION_NOT_ALLOWED with reason payment_disputed while a dispute holds the funds. Merchant only."
      },
      "replacement_line_items": {
       "description": "Merchandise the buyer receives instead, up to 100. Send with `exchange` or `replacement`.",
@@ -162968,6 +164553,7 @@
     "description": "One resolution type the order's current payments rule out.",
     "properties": {
      "reason": {
+      "description": "Why the order cannot fund this resolution type.",
       "enum": [
        "refund_unavailable",
        "payment_disputed",
@@ -162984,6 +164570,7 @@
       "x-flint-enum-kind": "extensible"
      },
      "resolution_type": {
+      "description": "The resolution type the order cannot fund.",
       "enum": [
        "refund",
        "store_credit"
@@ -168659,7 +170246,7 @@
       ]
      },
      "scheduled_cancel_at": {
-      "description": "When the scheduled cancellation takes effect: trial_end_at while trialing, current_period_end_at while active, or next_retry_at while past_due. Paid deliveries extend it to the last paid delivery when it is later. Null when cancel_at_period_end is false or no cancellation time is available.",
+      "description": "When the scheduled cancellation takes effect. This is trial_end_at while trialing, current_period_end_at while active, or the automatic retry date that the cancellation replaced while past_due. Paid deliveries extend it to the last paid delivery when it is later. Null when cancel_at_period_end is false or no cancellation time is available.",
       "example": "2026-08-02T16:00:00Z",
       "format": "date-time",
       "type": [
@@ -168882,7 +170469,122 @@
      "updated_at",
      "version"
     ],
-    "type": "object"
+    "type": "object",
+    "x-flint-field-groups": [
+     {
+      "key": "core",
+      "title": "Core fields",
+      "fields": [
+       "subscription_id",
+       "status",
+       "customer_id",
+       "customer",
+       "line_items",
+       "billing_interval",
+       "billing_interval_count",
+       "current_period_start_at",
+       "current_period_end_at",
+       "next_billing_at",
+       "recurring_subtotal_money",
+       "tax",
+       "payment_method_id",
+       "payment_method",
+       "supported_actions",
+       "metadata",
+       "external_reference_id",
+       "client_reference",
+       "merchant_id",
+       "version",
+       "created_at",
+       "updated_at"
+      ]
+     },
+     {
+      "key": "terms",
+      "title": "Plan and terms",
+      "fields": [
+       "terms_type",
+       "subscription_plan_id",
+       "subscription_plan",
+       "starts_at",
+       "trial_end_at",
+       "billing_anchor_day",
+       "prorate_first_period",
+       "billing_interval_options",
+       "scheduled_plan_change",
+       "promotions",
+       "scheduled_promotions",
+       "completed_cycles",
+       "remaining_cycles",
+       "end_after",
+       "expires_at",
+       "contract_start_at",
+       "contract_end_at",
+       "early_termination_fee_money"
+      ]
+     },
+     {
+      "key": "billing",
+      "title": "Billing and failed payments",
+      "fields": [
+       "billing_schedule_owner",
+       "is_awaiting_billing_schedule",
+       "billing_schedule_waiting_started_at",
+       "billing_hold",
+       "last_payment_error",
+       "missed_billing_at",
+       "next_retry_at",
+       "outstanding_money",
+       "has_replacement_renewal_card",
+       "payment_method_due_at"
+      ]
+     },
+     {
+      "key": "pause_and_cancellation",
+      "title": "Pause and cancellation",
+      "fields": [
+       "cancel_at_period_end",
+       "scheduled_cancel_at",
+       "canceled_at",
+       "cancellation_reason",
+       "cancellation_details",
+       "paused_at",
+       "pause_reason",
+       "paused_delivery_hold",
+       "scheduled_resume_at",
+       "resume_requested_at"
+      ]
+     },
+     {
+      "key": "delivery",
+      "title": "Delivery",
+      "fields": [
+       "delivery",
+       "deliveries_per_period",
+       "delivery_interval",
+       "delivery_interval_count",
+       "next_delivery_at",
+       "remaining_prepaid_deliveries",
+       "open_renewal_order_id",
+       "delivery_hold",
+       "upcoming_delivery_hold",
+       "inventory_wait",
+       "service_location",
+       "gift_recipient"
+      ]
+     },
+     {
+      "key": "source",
+      "title": "Source",
+      "fields": [
+       "checkout_session_id",
+       "payment_link_id",
+       "platform_fee_rule",
+       "idempotency_key",
+       "test_clock_id"
+      ]
+     }
+    ]
    },
    "SubscriptionAddressVerification": {
     "description": "The verification state of a subscription's delivery address: `verified`, `unverified`, `needs_review`, or `unverifiable`.",
@@ -182343,7 +184045,7 @@
       "description": "This field is shared across live and all sandboxes. Writing it requires a live-mode credential or a Dashboard session in any selected environment. Test credentials receive 403 FORBIDDEN with reason live_mode_required, including for nulls and metadata changes."
      },
      "api_version": {
-      "description": "Set the merchant default to any supported API version using a live-mode credential or a Dashboard session. Omit to leave it unchanged. Null is not accepted. The default is shared across live and test environments; requests with Flint-Version use that header instead. This field is shared across live and all sandboxes. Writing it requires a live-mode credential or a Dashboard session in any selected environment. Test credentials receive 403 FORBIDDEN with reason live_mode_required, including for nulls and metadata changes.",
+      "description": "Set the merchant default to any supported API version using a live-mode credential or a Dashboard session. Omit to leave it unchanged. Null is not accepted. An upgrade offers a rollback for 30 days. The default is shared across live and test environments. Requests with Flint-Version use that header instead. This field is shared across live and all sandboxes. Writing it requires a live-mode credential or a Dashboard session in any selected environment. Test credentials receive 403 FORBIDDEN with reason live_mode_required, including for nulls and metadata changes.",
       "minLength": 1,
       "type": "string"
      },
@@ -183174,7 +184876,7 @@
     "minProperties": 1,
     "properties": {
      "api_version": {
-      "description": "The API version to use for requests the app's tokens make without a Flint-Version header, as a supported release date. A retired or unknown version is rejected, and `null` is rejected. A change starts a 72-hour window in which `api_version_previous` offers a rollback. Send expected_api_version to apply the change only if the current version is the one you read.",
+      "description": "The API version to use for requests the app's tokens make without a Flint-Version header, as a supported release date. A retired or unknown version is rejected, and `null` is rejected. An upgrade offers a rollback through api_version_previous for 30 days. You can set any supported version after that. Send expected_api_version to apply the change only if the current version is the one you read.",
       "minLength": 1,
       "type": "string"
      },
@@ -188031,7 +189733,7 @@
     "minProperties": 1,
     "properties": {
      "api_version": {
-      "description": "Set default to follow the merchant default, or a supported YYYY-MM-DD version to pin this endpoint. Omit to leave unchanged. Null is not accepted. Switching between a pin and default clears the rollback offer.",
+      "description": "Set default to follow the merchant default, or a supported YYYY-MM-DD version to pin this endpoint. Omit to leave unchanged. Null is not accepted. Upgrading an explicit pin offers a rollback for 30 days. Switching between a pin and default clears the offer.",
       "minLength": 1,
       "type": "string"
      },
@@ -189064,6 +190766,13 @@
      {
       "not": {
        "required": [
+        "can_retry_refunded_signup"
+       ]
+      }
+     },
+     {
+      "not": {
+       "required": [
         "can_save_payment_method"
        ]
       }
@@ -189167,7 +190876,7 @@
       }
      }
     ],
-    "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
+    "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_retry_refunded_signup`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
     "properties": {
      "active_payment_attempt": {
       "$ref": "#/components/schemas/OrderPaymentAttempt",
@@ -189708,6 +191417,112 @@
      "version"
     ],
     "type": "object",
+    "x-flint-field-groups": [
+     {
+      "key": "core",
+      "title": "Core fields",
+      "fields": [
+       "checkout_session_id",
+       "type",
+       "status",
+       "expires_at",
+       "order_id",
+       "order",
+       "customer_id",
+       "customer",
+       "completion_outcome",
+       "terminal_reason",
+       "closed_reason_message",
+       "problems",
+       "supported_actions",
+       "metadata",
+       "external_reference_id",
+       "client_reference",
+       "merchant_id",
+       "version",
+       "created_at",
+       "updated_at"
+      ]
+     },
+     {
+      "key": "payment",
+      "title": "Payment",
+      "fields": [
+       "payment_intent_ids",
+       "payment_intents",
+       "active_payment_attempt",
+       "payment_collection",
+       "setup_collection",
+       "gift_card_challenge",
+       "is_in_recovery",
+       "superseding_checkout_session_id"
+      ]
+     },
+     {
+      "key": "buyer",
+      "title": "Buyer",
+      "fields": [
+       "buyer_contact",
+       "can_apply_promotion_code",
+       "custom_field_answers",
+       "delivery",
+       "delivery_selection_required",
+       "inventory_availability",
+       "refunds"
+      ]
+     },
+     {
+      "key": "settings",
+      "title": "Checkout settings",
+      "fields": [
+       "surface",
+       "redirects",
+       "payment_return_url",
+       "page_origin",
+       "expires_in_seconds",
+       "payments",
+       "buyer_fields",
+       "custom_fields",
+       "custom_text",
+       "prefill",
+       "tip",
+       "tax",
+       "promotion_config",
+       "legal",
+       "theme",
+       "delivery_method_ids",
+       "inventory_reservation_ids",
+       "platform_fee_rule"
+      ]
+     },
+     {
+      "key": "on_account",
+      "title": "On account",
+      "fields": [
+       "on_account_invoice_id"
+      ]
+     },
+     {
+      "key": "source",
+      "title": "Source",
+      "fields": [
+       "payment_link_id",
+       "payment_link",
+       "shop_id",
+       "invoice_id",
+       "invoice"
+      ]
+     },
+     {
+      "key": "subscription",
+      "title": "Subscription",
+      "fields": [
+       "subscription_plan_id",
+       "subscription_terms",
+       "subscription_ids"
+      ]
+     }
+    ],
     "x-flint-webhook-omitted-fields": [
      "can_place_on_account",
      "on_account_unavailable_reason",
@@ -189718,6 +191533,7 @@
      "recovery_expires_at",
      "can_identify_customer",
      "can_apply_customer_prices",
+     "can_retry_refunded_signup",
      "can_save_payment_method",
      "save_payment_method_types",
      "save_payment_method_requires_verification",
@@ -190481,11 +192297,11 @@
       "type": "string"
      },
      "api_version_previous": {
-      "description": "Version this endpoint used before its last upgrade. Present while a rollback is available. To roll back, send it as api_version.",
+      "description": "The explicit version this endpoint used before its last upgrade. Present for up to 30 days while that version is supported. To roll back, send it as api_version.",
       "type": "string"
      },
      "api_version_rollback_expires_at": {
-      "description": "When the rollback offer for api_version_previous ends. You can still set any supported version afterward.",
+      "description": "When the 30-day rollback offer for api_version_previous expires. You can still set any supported version afterward.",
       "example": "2026-08-02T16:00:00Z",
       "format": "date-time",
       "type": "string"
@@ -191146,7 +192962,7 @@
        "An API key was created. The snapshot never includes its secret.",
        "An API key was revoked, explicitly or because its linked install ended or its sandbox was archived.",
        "An API key's name, access, scopes or expiry changed. Expiry passing and last-used telemetry send no event.",
-       "The merchant's available or pending balance changed.",
+       "The merchant's balance amounts, reserve details, or payout readiness changed.",
        "A new balance transaction (charge, refund, dispute, payout, fee, merchant billing collection, or adjustment) was recorded.",
        "A balance transaction changed state.",
        "A bundle was archived.",
@@ -192079,7 +193895,7 @@
        "An API key was created. The snapshot never includes its secret.",
        "An API key was revoked, explicitly or because its linked install ended or its sandbox was archived.",
        "An API key's name, access, scopes or expiry changed. Expiry passing and last-used telemetry send no event.",
-       "The merchant's available or pending balance changed.",
+       "The merchant's balance amounts, reserve details, or payout readiness changed.",
        "A new balance transaction (charge, refund, dispute, payout, fee, merchant billing collection, or adjustment) was recorded.",
        "A balance transaction changed state.",
        "A bundle was archived.",
@@ -193321,6 +195137,94 @@
      "version"
     ],
     "type": "object",
+    "x-flint-field-groups": [
+     {
+      "key": "core",
+      "title": "Core fields",
+      "fields": [
+       "invoice_id",
+       "invoice_number",
+       "status",
+       "refund_status",
+       "customer_id",
+       "customer",
+       "order_id",
+       "order",
+       "due_date",
+       "is_overdue",
+       "pricing_amounts",
+       "settlement_amounts",
+       "supported_actions",
+       "metadata",
+       "external_reference_id",
+       "merchant_id",
+       "version",
+       "created_at",
+       "updated_at"
+      ]
+     },
+     {
+      "key": "content",
+      "title": "Invoice content",
+      "fields": [
+       "snapshot",
+       "memo",
+       "footer",
+       "reference",
+       "po_number",
+       "service_date",
+       "remit_to_address",
+       "timezone"
+      ]
+     },
+     {
+      "key": "collection",
+      "title": "Collection and terms",
+      "fields": [
+       "collection",
+       "payment_due",
+       "payment_terms_snapshot",
+       "schedule_entries",
+       "currently_due_schedule_entry_id",
+       "late_fees",
+       "collection_block_status",
+       "platform_fee_rule"
+      ]
+     },
+     {
+      "key": "delivery",
+      "title": "Delivery and reminders",
+      "fields": [
+       "recipient_email",
+       "cc_emails",
+       "delivery_mode",
+       "scheduled_issue_at",
+       "reminders_paused",
+       "reminders_paused_at",
+       "viewed_at"
+      ]
+     },
+     {
+      "key": "lifecycle",
+      "title": "Lifecycle dates",
+      "fields": [
+       "issued_at",
+       "paid_at",
+       "closed_at",
+       "voided_at",
+       "uncollectible_at"
+      ]
+     },
+     {
+      "key": "source",
+      "title": "Source",
+      "fields": [
+       "subscription_id",
+       "placing_checkout_session_id",
+       "idempotency_key"
+      ]
+     }
+    ],
     "x-flint-webhook-omitted-fields": [
      "public_url"
     ]
@@ -193363,11 +195267,11 @@
       "type": "string"
      },
      "api_version_previous": {
-      "description": "Previous API version, present while a supported rollback is available.",
+      "description": "The previous API version after an upgrade. Present for up to 30 days while that version is supported.",
       "type": "string"
      },
      "api_version_rollback_expires_at": {
-      "description": "When the 72-hour rollback offer expires. Explicit changes to any supported version remain available afterward.",
+      "description": "When the 30-day rollback offer expires. Explicit changes to any supported version remain available afterward.",
       "example": "2026-08-02T16:00:00Z",
       "format": "date-time",
       "type": "string"
@@ -194246,6 +196150,136 @@
      "version"
     ],
     "type": "object",
+    "x-flint-field-groups": [
+     {
+      "key": "core",
+      "title": "Core fields",
+      "fields": [
+       "order_id",
+       "order_number",
+       "status",
+       "payment_status",
+       "fulfillment_status",
+       "refund_status",
+       "dispute_status",
+       "customer_id",
+       "customer",
+       "line_items",
+       "charges",
+       "discounts",
+       "tips",
+       "tax",
+       "pricing_amounts",
+       "settlement_amounts",
+       "supported_actions",
+       "buyer_note",
+       "internal_note",
+       "metadata",
+       "external_reference_id",
+       "client_reference",
+       "merchant_id",
+       "version",
+       "created_at",
+       "paid_at",
+       "updated_at"
+      ]
+     },
+     {
+      "key": "payment",
+      "title": "Payments",
+      "fields": [
+       "payment_intent_ids",
+       "payment_intents",
+       "refund_ids",
+       "checkout_session_ids",
+       "authorization_amounts",
+       "active_payment_review_id",
+       "invoice_id",
+       "is_on_payment_terms",
+       "placed_on_account_at",
+       "pending_order_edit_id",
+       "return_credit_settlements"
+      ]
+     },
+     {
+      "key": "fulfillment",
+      "title": "Delivery and fulfillment",
+      "fields": [
+       "fulfillments",
+       "has_unshipped_quantity",
+       "delivery",
+       "delivery_destination",
+       "governing_delivery_selection_id",
+       "handover"
+      ]
+     },
+     {
+      "key": "buyer",
+      "title": "Buyer",
+      "fields": [
+       "buyer_contact",
+       "checkout_billing_contact",
+       "custom_field_answers"
+      ]
+     },
+     {
+      "key": "closure",
+      "title": "Closure",
+      "fields": [
+       "closed_at",
+       "closed_reason",
+       "closed_reason_message"
+      ]
+     },
+     {
+      "key": "source",
+      "title": "Source",
+      "fields": [
+       "origin",
+       "payment_link_id",
+       "shop_id",
+       "return_resolution_id",
+       "ticketed_event"
+      ]
+     },
+     {
+      "key": "subscription",
+      "title": "Subscription",
+      "fields": [
+       "subscription_id",
+       "subscription",
+       "subscription_plan_id",
+       "subscription_plan",
+       "subscription_cycle",
+       "subscription_delivery_number",
+       "subscription_delivery_changed_at",
+       "prepayment_order_id",
+       "deferred_promotions"
+      ]
+     },
+     {
+      "key": "gift_cards",
+      "title": "Gift cards and store credit",
+      "fields": [
+       "gift_cards",
+       "gift_card_tender_enabled",
+       "gift_card_estimate",
+       "gift_card_settlements",
+       "available_store_credit"
+      ]
+     },
+     {
+      "key": "inventory",
+      "title": "Inventory",
+      "fields": [
+       "inventory_exception_status",
+       "inventory_exception_reason",
+       "inventory_exception_resolution_message",
+       "inventory_reservation_id",
+       "inventory_routing_source"
+      ]
+     }
+    ],
     "x-flint-webhook-omitted-fields": [
      "buyer_actions",
      "active_payment_attempt",
@@ -195311,6 +197345,110 @@
      "version"
     ],
     "type": "object",
+    "x-flint-field-groups": [
+     {
+      "key": "core",
+      "title": "Core fields",
+      "fields": [
+       "payment_intent_id",
+       "status",
+       "cancellation_reason",
+       "amount_money",
+       "tip_money",
+       "captured_money",
+       "refunded_money",
+       "refund_status",
+       "dispute_status",
+       "capture_method",
+       "payment_source",
+       "last_payment_error",
+       "customer_id",
+       "customer",
+       "order_id",
+       "order",
+       "supported_actions",
+       "metadata",
+       "external_reference_id",
+       "merchant_id",
+       "version",
+       "created_at",
+       "updated_at"
+      ]
+     },
+     {
+      "key": "capture_and_refunds",
+      "title": "Capture and refunds",
+      "fields": [
+       "authorized_money",
+       "authorized_at",
+       "authorization_expires_at",
+       "capturable_money",
+       "captured_at",
+       "captured_tip_money",
+       "released_money",
+       "request_overcapture",
+       "overcapture",
+       "refund_expires_at"
+      ]
+     },
+     {
+      "key": "fees",
+      "title": "Fees and splits",
+      "fields": [
+       "platform_fee",
+       "splits"
+      ]
+     },
+     {
+      "key": "attempts",
+      "title": "Payment method and attempts",
+      "fields": [
+       "payment_flow",
+       "payment_options",
+       "selected_payment_option",
+       "customer_presence",
+       "reader_id",
+       "transaction_purpose",
+       "card_fingerprint",
+       "failed_attempt_count",
+       "failed_attempts",
+       "latest_order_payment_attempt_id"
+      ]
+     },
+     {
+      "key": "risk",
+      "title": "Risk and holds",
+      "fields": [
+       "risk",
+       "fulfillment_hold"
+      ]
+     },
+     {
+      "key": "receipts",
+      "title": "Receipts and statements",
+      "fields": [
+       "receipt_email",
+       "statement_descriptor",
+       "support_reference"
+      ]
+     },
+     {
+      "key": "source",
+      "title": "Source",
+      "fields": [
+       "origin",
+       "checkout_session_id",
+       "invoice_id",
+       "invoice",
+       "invoice_schedule_entry_id",
+       "subscription_id",
+       "order_edit_id",
+       "return_id",
+       "return_resolution_id",
+       "idempotency_key"
+      ]
+     }
+    ],
     "x-flint-webhook-omitted-fields": [
      "processing_fee_money",
      "processing_fee_details",
@@ -196497,6 +198635,481 @@
      "active_payment_intent_id"
     ]
    },
+   "WebhookReturnResolution": {
+    "description": "The resource snapshot, without expansions. Webhooks omit these fields: `dispute_covered_money`.",
+    "not": {
+     "anyOf": [
+      {
+       "required": [
+        "dispute_covered_money"
+       ]
+      }
+     ]
+    },
+    "properties": {
+     "action_reason": {
+      "description": "Why a requires_action resolution is waiting. buyer_payment means the buyer must pay the exchange balance; manual_release means the merchant must release the resolution.",
+      "enum": [
+       "buyer_payment",
+       "manual_release"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+       "The buyer must pay the exchange balance.",
+       "Waiting for POST /v1/return-resolutions/{return_resolution_id}/release."
+      ],
+      "x-flint-enum-kind": "extensible"
+     },
+     "action_required_by": {
+      "description": "Who has to act while the resolution's status is `requires_action`.",
+      "enum": [
+       "buyer",
+       "merchant"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+       "The buyer has to act, such as paying for a replacement.",
+       "You have to act, such as releasing the resolution manually."
+      ],
+      "x-flint-enum-kind": "extensible"
+     },
+     "adjustments": {
+      "description": "Fees and credits applied to the resolution's amounts.",
+      "items": {
+       "$ref": "#/components/schemas/ReturnResolutionAdjustment"
+      },
+      "type": "array"
+     },
+     "buyer_payment_amount_money": {
+      "$ref": "#/components/schemas/Money",
+      "description": "Amount the buyer owes when deduction_money and replacement_total_money exceed returned_total_money plus credit_adjustment_money. Zero when the buyer is owed a refund and for no_monetary_action."
+     },
+     "buyer_refund_amount_money": {
+      "$ref": "#/components/schemas/Money",
+      "description": "Value returned to the buyer: returned_total_money plus credit_adjustment_money, minus deduction_money and replacement_total_money, when that balance is zero or more. For store_credit, the value issued on new gift cards. Zero for no_monetary_action."
+     },
+     "canceled_at": {
+      "description": "RFC3339 timestamp.",
+      "example": "2026-08-02T16:00:00Z",
+      "format": "date-time",
+      "type": "string"
+     },
+     "canceled_by": {
+      "$ref": "#/components/schemas/ReturnActor",
+      "description": "Who canceled the resolution. Merchant reads only.",
+      "x-flint-omitted-for-auth": [
+       "CheckoutSessionBearer",
+       "CustomerSessionBearer"
+      ]
+     },
+     "cancellation_reason": {
+      "description": "Why the resolution was canceled.",
+      "enum": [
+       "buyer_request",
+       "merchant_request",
+       "duplicate",
+       "expired",
+       "created_in_error",
+       "other"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+       "The buyer asked to cancel it.",
+       "The merchant asked to cancel it.",
+       "Another record covers the same thing.",
+       "The time allowed for it ran out.",
+       "It was created by mistake.",
+       "A reason the other values don't cover."
+      ],
+      "x-flint-enum-kind": "extensible"
+     },
+     "cancellation_reason_message": {
+      "description": "Detail sent with the cancellation. Merchant reads only.",
+      "type": "string",
+      "x-flint-omitted-for-auth": [
+       "CheckoutSessionBearer",
+       "CustomerSessionBearer"
+      ]
+     },
+     "confirmed_at": {
+      "description": "RFC3339 timestamp.",
+      "example": "2026-08-02T16:00:00Z",
+      "format": "date-time",
+      "type": "string"
+     },
+     "confirmed_by": {
+      "$ref": "#/components/schemas/ReturnActor",
+      "description": "Who confirmed the resolution.",
+      "x-flint-omitted-for-auth": [
+       "CheckoutSessionBearer",
+       "CustomerSessionBearer"
+      ]
+     },
+     "corrects_return_resolution_id": {
+      "description": "ID of the settled resolution this correction adjusts. Present only when `resolution_type` is `correction`.",
+      "example": "retres_01KEZF7C00C7RZJN31W9SGMEQ3",
+      "type": "string",
+      "x-flint-omitted-for-auth": [
+       "CheckoutSessionBearer",
+       "CustomerSessionBearer"
+      ]
+     },
+     "created_at": {
+      "description": "RFC3339 timestamp.",
+      "example": "2026-08-02T16:00:00Z",
+      "format": "date-time",
+      "type": "string"
+     },
+     "created_by": {
+      "$ref": "#/components/schemas/ReturnActor",
+      "description": "Who created the resolution.",
+      "x-flint-omitted-for-auth": [
+       "CheckoutSessionBearer",
+       "CustomerSessionBearer"
+      ]
+     },
+     "credit_adjustment_money": {
+      "$ref": "#/components/schemas/Money",
+      "description": "Credits added by the resolution's adjustments."
+     },
+     "deduction_money": {
+      "$ref": "#/components/schemas/Money",
+      "description": "Deductions taken by the resolution's adjustments, such as a restocking fee."
+     },
+     "execution_blockers": {
+      "description": "What a confirmed resolution is still waiting for. Empty when nothing is.",
+      "items": {
+       "$ref": "#/components/schemas/ReturnResolutionExecutionBlocker"
+      },
+      "type": "array"
+     },
+     "external_reference_id": {
+      "description": "Caller-owned identifier for this resource in an external system.",
+      "example": "warehouse-1842",
+      "maxLength": 255,
+      "type": "string",
+      "x-flint-omitted-for-auth": [
+       "CheckoutSessionBearer",
+       "CustomerSessionBearer"
+      ]
+     },
+     "failure_code": {
+      "description": "Reason code for a failed Return resolution, when available. refund_payment_balance_unavailable means the original payments cannot fund the resolution; check for disputes and previous refunds before adjusting the resolution. refund_payment_disputed means a dispute blocked the refund. Retry after the dispute closes in your favor. refund_line_value_unavailable means another refund already returned part of an order line, so retrying cannot succeed; cancel the resolution and resolve the line for fewer units or without a refund. replacement_fulfillment_canceled means the replacement Order's fulfillment was canceled, so it won't be sent. gift_card_refund_destination_required means the original gift card cannot accept the refund; retry with gift_card_refund_destination set to new_gift_card. store_credit_unavailable means the original payment cannot fund store credit; cancel the resolution and create a refund resolution.",
+      "enum": [
+       "refund_payment_balance_unavailable",
+       "refund_payment_disputed",
+       "gift_card_refund_destination_required",
+       "store_credit_unavailable",
+       "refund_creation_failed",
+       "refund_failed",
+       "refund_line_value_unavailable",
+       "payment_intent_creation_failed",
+       "payment_failed",
+       "exchange_funding_changed",
+       "replacement_order_creation_failed",
+       "replacement_fulfillment_canceled",
+       "resolution_effect_failed"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+       "The original payments have too little refundable value for this resolution. Check for disputes and previous refunds. Cancel this resolution, then create one for the amount still owed.",
+       "A dispute blocked this refund. Retry this resolution if the dispute closes in your favor. If the buyer won, their bank returned the disputed money.",
+       "The original gift card cannot receive the refund. Retry with gift_card_refund_destination set to new_gift_card.",
+       "The original payment cannot fund store credit. Cancel this resolution, then create a refund resolution.",
+       "Flint couldn't create the Refund after retrying.",
+       "The Refund was created and failed; failure_message says why. Retry creates a new Refund.",
+       "Another refund already covered part of this line, so this refund can't be paid. Cancel the resolution, then resolve fewer units or choose an outcome without a refund.",
+       "Flint couldn't create the buyer's PaymentIntent after retrying. Retry resumes it.",
+       "The buyer's PaymentIntent was canceled or expired, and the resolution has no payable replacement Order. Retry can start a new PaymentIntent. It cannot reopen a closed Order or change the approved balance.",
+       "The original payment funding changed. Retry when the funding is restored. If cancellation is available, cancel and create a new quote.",
+       "Flint couldn't create the replacement Order after retrying.",
+       "The replacement Order's fulfillment was canceled, so it won't be sent.",
+       "Another execution failure. Retry, and contact support if it repeats."
+      ],
+      "x-flint-enum-kind": "extensible"
+     },
+     "failure_message": {
+      "description": "Explanation of a failed Return resolution, when available.",
+      "type": "string"
+     },
+     "fulfilled_at": {
+      "description": "When the resolution completed.",
+      "example": "2026-08-02T16:00:00Z",
+      "format": "date-time",
+      "type": "string"
+     },
+     "gift_card_refund_destination": {
+      "default": "original",
+      "description": "Where the gift-card-paid portion is refunded. original credits the original gift card; new_gift_card issues new gift cards. Accepted for refund, exchange, and correction, except a correction of store_credit. Omit for store_credit, replacement, and no_monetary_action; sending it returns INVALID_REQUEST with a NOT_ALLOWED detail at gift_card_refund_destination and conflicting_fields naming resolution_type. Store credit and its corrections always issue new gift cards. PATCH can change it only while proposed. Retry persists the chosen destination before starting the new attempt.",
+      "enum": [
+       "original",
+       "new_gift_card"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+       "Returns gift card value to the original gift card.",
+       "Issues gift card value on new gift cards."
+      ],
+      "x-flint-enum-kind": "extensible"
+     },
+     "line_items": {
+      "description": "Return lines and quantities the resolution covers. Absent on a correction.",
+      "items": {
+       "$ref": "#/components/schemas/ReturnResolutionLineItem"
+      },
+      "type": "array"
+     },
+     "metadata": {
+      "$ref": "#/components/schemas/Metadata",
+      "description": "Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules."
+     },
+     "payment_intent_ids": {
+      "description": "IDs of the payment intents that collect the buyer's balance for this resolution, in the order Flint linked them. Empty until a payment exists.",
+      "items": {
+       "example": "pi_01KEZF7C00G8H9D509YEV22P7R",
+       "type": "string"
+      },
+      "type": "array",
+      "x-flint-omitted-for-auth": [
+       "CheckoutSessionBearer",
+       "CustomerSessionBearer"
+      ]
+     },
+     "payment_intents": {
+      "description": "Present only when `expand` includes `payment_intents`. Summaries of the payment intents in `payment_intent_ids`, in the same order.",
+      "items": {
+       "$ref": "#/components/schemas/ExpandedPaymentIntentSummary"
+      },
+      "type": "array",
+      "x-flint-omitted-for-auth": [
+       "CheckoutSessionBearer",
+       "CustomerSessionBearer"
+      ]
+     },
+     "pricing_basis": {
+      "description": "How replacement lines are priced. Present on exchanges and replacements.",
+      "enum": [
+       "original_price",
+       "current_price",
+       "merchant_agreed_price"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+       "The net amount paid, after discounts, for matching selected returned units. Exact variant or bundle matches come first, then variants of the same product in request line order. Each source contributes its own allocated amount, using the same quantity and cent allocation as a refund. Replacement tax is calculated separately.",
+       "The variant's or bundle's current catalog price. Original purchase discounts do not carry over, so a discounted item can leave a balance even for a same-product exchange.",
+       "The `unit_price_money` you send on every replacement line."
+      ],
+      "x-flint-enum-kind": "extensible"
+     },
+     "refund_ids": {
+      "description": "IDs of the Refunds that pay the buyer for this resolution, in the order Flint linked them. Empty until a Refund exists.",
+      "items": {
+       "example": "ref_01KEZF7C003DTD59WKYHEXYQ1K",
+       "type": "string"
+      },
+      "type": "array",
+      "x-flint-omitted-for-auth": [
+       "CheckoutSessionBearer",
+       "CustomerSessionBearer"
+      ]
+     },
+     "refunds": {
+      "description": "Present only when `expand` includes `refunds`. The refunds in `refund_ids`, in the same order.",
+      "items": {
+       "$ref": "#/components/schemas/Refund"
+      },
+      "type": "array",
+      "x-flint-omitted-for-auth": [
+       "CheckoutSessionBearer",
+       "CustomerSessionBearer"
+      ]
+     },
+     "replacement_line_items": {
+      "description": "Merchandise the buyer receives instead, for an exchange or replacement.",
+      "items": {
+       "$ref": "#/components/schemas/ReturnReplacementLineItem"
+      },
+      "type": "array"
+     },
+     "replacement_order": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ExpandedOrderSummary"
+       },
+       {
+        "const": null
+       }
+      ],
+      "description": "Present only when `expand` includes `replacement_order`; `null` when expanded and there is no related order.",
+      "x-flint-omitted-for-auth": [
+       "CheckoutSessionBearer",
+       "CustomerSessionBearer"
+      ]
+     },
+     "replacement_order_id": {
+      "description": "ID of the replacement Order Flint created for an exchange or replacement. Absent until it exists.",
+      "example": "ord_01KEZF7C0054GQKJ142A8X367A",
+      "type": "string",
+      "x-flint-omitted-for-auth": [
+       "CheckoutSessionBearer",
+       "CustomerSessionBearer"
+      ]
+     },
+     "replacement_total_money": {
+      "$ref": "#/components/schemas/Money",
+      "description": "Total of the replacement items the buyer receives."
+     },
+     "resolution_type": {
+      "description": "What the buyer gets for the approved quantity.",
+      "enum": [
+       "refund",
+       "exchange",
+       "replacement",
+       "store_credit",
+       "no_monetary_action",
+       "correction"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+       "Money back to the original payment, with gift card value sent to the chosen gift card destination.",
+       "Different merchandise; the buyer may owe or be owed the difference.",
+       "The same merchandise again, with no money moving.",
+       "Refunds the returned value onto new gift cards instead of the original payment. Card, wallet and Link payments and gift cards qualify; Affirm and ACH debit payments do not.",
+       "Nothing is owed either way.",
+       "Adjusts the value of a fulfilled resolution."
+      ],
+      "x-flint-enum-kind": "extensible"
+     },
+     "return_id": {
+      "description": "ID of the Return the resolution belongs to.",
+      "example": "ret_01KEZF7C00PG93650ZKVQNGF7X",
+      "type": "string"
+     },
+     "return_policy_id": {
+      "description": "Policy that owns return_policy_revision_id. `null` when return_policy_revision_id is null.",
+      "example": "rpol_01KEZF7C00H8C042BEK6HBRANX",
+      "type": [
+       "string",
+       "null"
+      ],
+      "x-flint-omitted-for-auth": [
+       "CheckoutSessionBearer",
+       "CustomerSessionBearer"
+      ]
+     },
+     "return_policy_revision_id": {
+      "description": "ID of the return policy revision that judged the lines. Set only when Flint created the resolution itself and no merchant decision overrode the policy. Absent otherwise, including on resolutions you create and on corrections.",
+      "example": "rpolv_01KEZF7C007AWH6P4QC14Q25TC",
+      "type": "string",
+      "x-flint-omitted-for-auth": [
+       "CheckoutSessionBearer",
+       "CustomerSessionBearer"
+      ]
+     },
+     "return_resolution_id": {
+      "description": "Unique identifier for this return resolution, prefixed `retres_`.",
+      "example": "retres_01KEZF7C00C7RZJN31W9SGMEQ3",
+      "type": "string"
+     },
+     "returned_total_money": {
+      "$ref": "#/components/schemas/Money",
+      "description": "Value of the returned units this resolution covers."
+     },
+     "status": {
+      "description": "completed means the buyer has the value: every linked Refund succeeded, any balance was collected, and any replacement Order's fulfillment_status is fulfilled or not_applicable.",
+      "enum": [
+       "proposed",
+       "pending",
+       "requires_action",
+       "completed",
+       "failed",
+       "canceled"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+       "Created, not confirmed. Nothing runs until confirm.",
+       "Confirmed; executing or waiting on execution_blockers.",
+       "Waiting on a person; action_required_by and action_reason say who and why.",
+       "The buyer has the value: every linked Refund succeeded, any balance was collected, and any replacement Order's fulfillment_status is fulfilled or not_applicable. This status is final.",
+       "Execution stopped; failure_code says why and whether retry can help.",
+       "Canceled; its quantity can go to another resolution. This status is final."
+      ],
+      "x-flint-enum-kind": "closed",
+      "x-flint-enum-vocabulary": "return_resolution_status",
+      "x-flint-terminal-values": [
+       "completed",
+       "canceled"
+      ]
+     },
+     "supported_actions": {
+      "description": "Actions that can succeed now. checkout_session is listed while a replacement Order needs a buyer payment, including when the parent Return is not open. Other actions require an open Return. A failed resolution lists retry while it has a failed effect and its failure code permits retry. It lists cancel when it never created a Refund, PaymentIntent, or Order.",
+      "items": {
+       "enum": [
+        "cancel",
+        "checkout_session",
+        "confirm",
+        "release",
+        "retry"
+       ],
+       "type": "string",
+       "x-enum-descriptions": [
+        "Call POST /v1/return-resolutions/{return_resolution_id}/cancel. Cancel the resolution and release its reserved line value.",
+        "Create or retrieve the checkout session for the replacement Order's outstanding payment with POST /v1/checkout-sessions and type return_resolution.",
+        "Call POST /v1/return-resolutions/{return_resolution_id}/confirm. Freeze the proposed economic terms and start execution when its blockers clear.",
+        "Call POST /v1/return-resolutions/{return_resolution_id}/release. Release a confirmed resolution waiting for manual release.",
+        "Call POST /v1/return-resolutions/{return_resolution_id}/retry. Start a new execution attempt for a retryable failed resolution."
+       ],
+       "x-flint-enum-kind": "extensible"
+      },
+      "type": "array",
+      "x-flint-omitted-for-auth": [
+       "CheckoutSessionBearer",
+       "CustomerSessionBearer"
+      ]
+     },
+     "updated_at": {
+      "description": "RFC3339 timestamp.",
+      "example": "2026-08-02T16:00:00Z",
+      "format": "date-time",
+      "type": "string"
+     },
+     "version": {
+      "description": "Current version of this resource's owned state. Send it as `expected_version` when changing the resource to reject a stale write.",
+      "format": "int64",
+      "minimum": 0,
+      "type": "integer"
+     }
+    },
+    "required": [
+     "adjustments",
+     "buyer_payment_amount_money",
+     "buyer_refund_amount_money",
+     "created_at",
+     "created_by",
+     "credit_adjustment_money",
+     "deduction_money",
+     "execution_blockers",
+     "line_items",
+     "metadata",
+     "payment_intent_ids",
+     "refund_ids",
+     "replacement_line_items",
+     "replacement_total_money",
+     "resolution_type",
+     "return_id",
+     "return_policy_id",
+     "return_resolution_id",
+     "returned_total_money",
+     "status",
+     "supported_actions",
+     "updated_at",
+     "version"
+    ],
+    "type": "object",
+    "x-flint-webhook-omitted-fields": [
+     "dispute_covered_money"
+    ]
+   },
    "WebhookSigningMethod": {
     "description": "How Flint signs requests to this endpoint.",
     "enum": [
@@ -196942,7 +199555,7 @@
        "An API key was created. The snapshot never includes its secret.",
        "An API key was revoked, explicitly or because its linked install ended or its sandbox was archived.",
        "An API key's name, access, scopes or expiry changed. Expiry passing and last-used telemetry send no event.",
-       "The merchant's available or pending balance changed.",
+       "The merchant's balance amounts, reserve details, or payout readiness changed.",
        "A new balance transaction (charge, refund, dispute, payout, fee, merchant billing collection, or adjustment) was recorded.",
        "A balance transaction changed state.",
        "A bundle was archived.",
@@ -197809,7 +200422,7 @@
       ]
      },
      "scheduled_cancel_at": {
-      "description": "When the scheduled cancellation takes effect: trial_end_at while trialing, current_period_end_at while active, or next_retry_at while past_due. Paid deliveries extend it to the last paid delivery when it is later. Null when cancel_at_period_end is false or no cancellation time is available.",
+      "description": "When the scheduled cancellation takes effect. This is trial_end_at while trialing, current_period_end_at while active, or the automatic retry date that the cancellation replaced while past_due. Paid deliveries extend it to the last paid delivery when it is later. Null when cancel_at_period_end is false or no cancellation time is available.",
       "example": "2026-08-02T16:00:00Z",
       "format": "date-time",
       "type": [
@@ -198032,6 +200645,121 @@
      "version"
     ],
     "type": "object",
+    "x-flint-field-groups": [
+     {
+      "key": "core",
+      "title": "Core fields",
+      "fields": [
+       "subscription_id",
+       "status",
+       "customer_id",
+       "customer",
+       "line_items",
+       "billing_interval",
+       "billing_interval_count",
+       "current_period_start_at",
+       "current_period_end_at",
+       "next_billing_at",
+       "recurring_subtotal_money",
+       "tax",
+       "payment_method_id",
+       "payment_method",
+       "supported_actions",
+       "metadata",
+       "external_reference_id",
+       "client_reference",
+       "merchant_id",
+       "version",
+       "created_at",
+       "updated_at"
+      ]
+     },
+     {
+      "key": "terms",
+      "title": "Plan and terms",
+      "fields": [
+       "terms_type",
+       "subscription_plan_id",
+       "subscription_plan",
+       "starts_at",
+       "trial_end_at",
+       "billing_anchor_day",
+       "prorate_first_period",
+       "billing_interval_options",
+       "scheduled_plan_change",
+       "promotions",
+       "scheduled_promotions",
+       "completed_cycles",
+       "remaining_cycles",
+       "end_after",
+       "expires_at",
+       "contract_start_at",
+       "contract_end_at",
+       "early_termination_fee_money"
+      ]
+     },
+     {
+      "key": "billing",
+      "title": "Billing and failed payments",
+      "fields": [
+       "billing_schedule_owner",
+       "is_awaiting_billing_schedule",
+       "billing_schedule_waiting_started_at",
+       "billing_hold",
+       "last_payment_error",
+       "missed_billing_at",
+       "next_retry_at",
+       "outstanding_money",
+       "has_replacement_renewal_card",
+       "payment_method_due_at"
+      ]
+     },
+     {
+      "key": "pause_and_cancellation",
+      "title": "Pause and cancellation",
+      "fields": [
+       "cancel_at_period_end",
+       "scheduled_cancel_at",
+       "canceled_at",
+       "cancellation_reason",
+       "cancellation_details",
+       "paused_at",
+       "pause_reason",
+       "paused_delivery_hold",
+       "scheduled_resume_at",
+       "resume_requested_at"
+      ]
+     },
+     {
+      "key": "delivery",
+      "title": "Delivery",
+      "fields": [
+       "delivery",
+       "deliveries_per_period",
+       "delivery_interval",
+       "delivery_interval_count",
+       "next_delivery_at",
+       "remaining_prepaid_deliveries",
+       "open_renewal_order_id",
+       "delivery_hold",
+       "upcoming_delivery_hold",
+       "inventory_wait",
+       "service_location",
+       "gift_recipient"
+      ]
+     },
+     {
+      "key": "source",
+      "title": "Source",
+      "fields": [
+       "checkout_session_id",
+       "payment_link_id",
+       "platform_fee_rule",
+       "idempotency_key",
+       "test_clock_id"
+      ]
+     }
+    ],
     "x-flint-webhook-omitted-fields": []
    },
    "WebhookTestEventResponse": {
@@ -199690,7 +202418,7 @@
             "$ref": "#/components/schemas/WebhookCheckoutSession"
            }
           ],
-          "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
+          "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_retry_refunded_signup`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
           "x-flint-webhook-omitted-fields": [
            "can_place_on_account",
            "on_account_unavailable_reason",
@@ -199701,6 +202429,7 @@
            "recovery_expires_at",
            "can_identify_customer",
            "can_apply_customer_prices",
+           "can_retry_refunded_signup",
            "can_save_payment_method",
            "save_payment_method_types",
            "save_payment_method_requires_verification",
@@ -199834,7 +202563,7 @@
             "$ref": "#/components/schemas/WebhookCheckoutSession"
            }
           ],
-          "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
+          "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_retry_refunded_signup`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
           "x-flint-webhook-omitted-fields": [
            "can_place_on_account",
            "on_account_unavailable_reason",
@@ -199845,6 +202574,7 @@
            "recovery_expires_at",
            "can_identify_customer",
            "can_apply_customer_prices",
+           "can_retry_refunded_signup",
            "can_save_payment_method",
            "save_payment_method_types",
            "save_payment_method_requires_verification",
@@ -199907,7 +202637,7 @@
             "$ref": "#/components/schemas/WebhookCheckoutSession"
            }
           ],
-          "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
+          "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_retry_refunded_signup`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
           "x-flint-webhook-omitted-fields": [
            "can_place_on_account",
            "on_account_unavailable_reason",
@@ -199918,6 +202648,7 @@
            "recovery_expires_at",
            "can_identify_customer",
            "can_apply_customer_prices",
+           "can_retry_refunded_signup",
            "can_save_payment_method",
            "save_payment_method_types",
            "save_payment_method_requires_verification",
@@ -200042,7 +202773,7 @@
             "$ref": "#/components/schemas/WebhookCheckoutSession"
            }
           ],
-          "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
+          "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_retry_refunded_signup`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
           "x-flint-webhook-omitted-fields": [
            "can_place_on_account",
            "on_account_unavailable_reason",
@@ -200053,6 +202784,7 @@
            "recovery_expires_at",
            "can_identify_customer",
            "can_apply_customer_prices",
+           "can_retry_refunded_signup",
            "can_save_payment_method",
            "save_payment_method_types",
            "save_payment_method_requires_verification",
@@ -200106,7 +202838,7 @@
             "$ref": "#/components/schemas/WebhookCheckoutSession"
            }
           ],
-          "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
+          "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_retry_refunded_signup`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
           "x-flint-webhook-omitted-fields": [
            "can_place_on_account",
            "on_account_unavailable_reason",
@@ -200117,6 +202849,7 @@
            "recovery_expires_at",
            "can_identify_customer",
            "can_apply_customer_prices",
+           "can_retry_refunded_signup",
            "can_save_payment_method",
            "save_payment_method_types",
            "save_payment_method_requires_verification",
@@ -200250,7 +202983,7 @@
             "$ref": "#/components/schemas/WebhookCheckoutSession"
            }
           ],
-          "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
+          "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_retry_refunded_signup`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
           "x-flint-webhook-omitted-fields": [
            "can_place_on_account",
            "on_account_unavailable_reason",
@@ -200261,6 +202994,7 @@
            "recovery_expires_at",
            "can_identify_customer",
            "can_apply_customer_prices",
+           "can_retry_refunded_signup",
            "can_save_payment_method",
            "save_payment_method_types",
            "save_payment_method_requires_verification",
@@ -200323,7 +203057,7 @@
             "$ref": "#/components/schemas/WebhookCheckoutSession"
            }
           ],
-          "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
+          "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_retry_refunded_signup`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
           "x-flint-webhook-omitted-fields": [
            "can_place_on_account",
            "on_account_unavailable_reason",
@@ -200334,6 +203068,7 @@
            "recovery_expires_at",
            "can_identify_customer",
            "can_apply_customer_prices",
+           "can_retry_refunded_signup",
            "can_save_payment_method",
            "save_payment_method_types",
            "save_payment_method_requires_verification",
@@ -200467,7 +203202,7 @@
             "$ref": "#/components/schemas/WebhookCheckoutSession"
            }
           ],
-          "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
+          "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_retry_refunded_signup`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
           "x-flint-webhook-omitted-fields": [
            "can_place_on_account",
            "on_account_unavailable_reason",
@@ -200478,6 +203213,7 @@
            "recovery_expires_at",
            "can_identify_customer",
            "can_apply_customer_prices",
+           "can_retry_refunded_signup",
            "can_save_payment_method",
            "save_payment_method_types",
            "save_payment_method_requires_verification",
@@ -200540,7 +203276,7 @@
             "$ref": "#/components/schemas/WebhookCheckoutSession"
            }
           ],
-          "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
+          "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_retry_refunded_signup`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
           "x-flint-webhook-omitted-fields": [
            "can_place_on_account",
            "on_account_unavailable_reason",
@@ -200551,6 +203287,7 @@
            "recovery_expires_at",
            "can_identify_customer",
            "can_apply_customer_prices",
+           "can_retry_refunded_signup",
            "can_save_payment_method",
            "save_payment_method_types",
            "save_payment_method_requires_verification",
@@ -200684,7 +203421,7 @@
             "$ref": "#/components/schemas/WebhookCheckoutSession"
            }
           ],
-          "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
+          "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_retry_refunded_signup`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
           "x-flint-webhook-omitted-fields": [
            "can_place_on_account",
            "on_account_unavailable_reason",
@@ -200695,6 +203432,7 @@
            "recovery_expires_at",
            "can_identify_customer",
            "can_apply_customer_prices",
+           "can_retry_refunded_signup",
            "can_save_payment_method",
            "save_payment_method_types",
            "save_payment_method_requires_verification",
@@ -200757,7 +203495,7 @@
             "$ref": "#/components/schemas/WebhookCheckoutSession"
            }
           ],
-          "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
+          "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_retry_refunded_signup`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
           "x-flint-webhook-omitted-fields": [
            "can_place_on_account",
            "on_account_unavailable_reason",
@@ -200768,6 +203506,7 @@
            "recovery_expires_at",
            "can_identify_customer",
            "can_apply_customer_prices",
+           "can_retry_refunded_signup",
            "can_save_payment_method",
            "save_payment_method_types",
            "save_payment_method_requires_verification",
@@ -200901,7 +203640,7 @@
             "$ref": "#/components/schemas/WebhookCheckoutSession"
            }
           ],
-          "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
+          "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_retry_refunded_signup`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
           "x-flint-webhook-omitted-fields": [
            "can_place_on_account",
            "on_account_unavailable_reason",
@@ -200912,6 +203651,7 @@
            "recovery_expires_at",
            "can_identify_customer",
            "can_apply_customer_prices",
+           "can_retry_refunded_signup",
            "can_save_payment_method",
            "save_payment_method_types",
            "save_payment_method_requires_verification",
@@ -200974,7 +203714,7 @@
             "$ref": "#/components/schemas/WebhookCheckoutSession"
            }
           ],
-          "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
+          "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_retry_refunded_signup`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
           "x-flint-webhook-omitted-fields": [
            "can_place_on_account",
            "on_account_unavailable_reason",
@@ -200985,6 +203725,7 @@
            "recovery_expires_at",
            "can_identify_customer",
            "can_apply_customer_prices",
+           "can_retry_refunded_signup",
            "can_save_payment_method",
            "save_payment_method_types",
            "save_payment_method_requires_verification",
@@ -201047,7 +203788,7 @@
             "$ref": "#/components/schemas/WebhookCheckoutSession"
            }
           ],
-          "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
+          "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_retry_refunded_signup`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
           "x-flint-webhook-omitted-fields": [
            "can_place_on_account",
            "on_account_unavailable_reason",
@@ -201058,6 +203799,7 @@
            "recovery_expires_at",
            "can_identify_customer",
            "can_apply_customer_prices",
+           "can_retry_refunded_signup",
            "can_save_payment_method",
            "save_payment_method_types",
            "save_payment_method_requires_verification",
@@ -201191,7 +203933,7 @@
             "$ref": "#/components/schemas/WebhookCheckoutSession"
            }
           ],
-          "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
+          "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_retry_refunded_signup`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
           "x-flint-webhook-omitted-fields": [
            "can_place_on_account",
            "on_account_unavailable_reason",
@@ -201202,6 +203944,7 @@
            "recovery_expires_at",
            "can_identify_customer",
            "can_apply_customer_prices",
+           "can_retry_refunded_signup",
            "can_save_payment_method",
            "save_payment_method_types",
            "save_payment_method_requires_verification",
@@ -239238,11 +241981,13 @@
          "object": {
           "allOf": [
            {
-            "$ref": "#/components/schemas/ReturnResolution"
+            "$ref": "#/components/schemas/WebhookReturnResolution"
            }
           ],
-          "description": "The resource snapshot, without expansions. Webhooks omit no additional fields.",
-          "x-flint-webhook-omitted-fields": []
+          "description": "The resource snapshot, without expansions. Webhooks omit these fields: `dispute_covered_money`.",
+          "x-flint-webhook-omitted-fields": [
+           "dispute_covered_money"
+          ]
          }
         },
         "required": [
@@ -239348,11 +242093,13 @@
          "object": {
           "allOf": [
            {
-            "$ref": "#/components/schemas/ReturnResolution"
+            "$ref": "#/components/schemas/WebhookReturnResolution"
            }
           ],
-          "description": "The resource snapshot, without expansions. Webhooks omit no additional fields.",
-          "x-flint-webhook-omitted-fields": []
+          "description": "The resource snapshot, without expansions. Webhooks omit these fields: `dispute_covered_money`.",
+          "x-flint-webhook-omitted-fields": [
+           "dispute_covered_money"
+          ]
          }
         },
         "required": [
@@ -239387,11 +242134,13 @@
          "object": {
           "allOf": [
            {
-            "$ref": "#/components/schemas/ReturnResolution"
+            "$ref": "#/components/schemas/WebhookReturnResolution"
            }
           ],
-          "description": "The resource snapshot, without expansions. Webhooks omit no additional fields.",
-          "x-flint-webhook-omitted-fields": []
+          "description": "The resource snapshot, without expansions. Webhooks omit these fields: `dispute_covered_money`.",
+          "x-flint-webhook-omitted-fields": [
+           "dispute_covered_money"
+          ]
          },
          "previous_attributes": {
           "allOf": [
@@ -239400,7 +242149,7 @@
            }
           ],
           "description": "Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events.",
-          "x-flint-partial-of": "ReturnResolution"
+          "x-flint-partial-of": "WebhookReturnResolution"
          }
         },
         "required": [
@@ -239506,11 +242255,13 @@
          "object": {
           "allOf": [
            {
-            "$ref": "#/components/schemas/ReturnResolution"
+            "$ref": "#/components/schemas/WebhookReturnResolution"
            }
           ],
-          "description": "The resource snapshot, without expansions. Webhooks omit no additional fields.",
-          "x-flint-webhook-omitted-fields": []
+          "description": "The resource snapshot, without expansions. Webhooks omit these fields: `dispute_covered_money`.",
+          "x-flint-webhook-omitted-fields": [
+           "dispute_covered_money"
+          ]
          },
          "previous_attributes": {
           "allOf": [
@@ -239519,7 +242270,7 @@
            }
           ],
           "description": "Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events.",
-          "x-flint-partial-of": "ReturnResolution"
+          "x-flint-partial-of": "WebhookReturnResolution"
          }
         },
         "required": [
@@ -261366,10 +264117,10 @@
             "amount": 10000,
             "currency": "USD"
            },
-           "balance_id": "bal_01KEZF7C00JQ47QM3V2D34P3P3",
+           "balance_id": "bal_01KEZF7C00DE593X12REV5EFHZ",
            "currency": "USD",
            "held_money": {
-            "amount": 0,
+            "amount": 500,
             "currency": "USD"
            },
            "merchant_id": "mer_01KEZF7C00MPP0T9S0KH5BB4CC",
@@ -261385,8 +264136,32 @@
             "amount": 2000,
             "currency": "USD"
            },
+           "reserve": {
+            "explanation": "Flint set aside funds to cover potential refunds on prepaid orders.",
+            "policy": {
+             "amount_money": {
+              "amount": 3000,
+              "currency": "USD"
+             },
+             "release_at": "2026-07-17T00:00:00Z",
+             "type": "fixed"
+            },
+            "reserved_money": {
+             "amount": 3000,
+             "currency": "USD"
+            },
+            "scheduled_releases": [
+             {
+              "release_at": "2026-07-17T00:00:00Z",
+              "scheduled_amount_money": {
+               "amount": 3000,
+               "currency": "USD"
+              }
+             }
+            ]
+           },
            "reserve_money": {
-            "amount": 0,
+            "amount": 3500,
             "currency": "USD"
            }
           }
@@ -951016,6 +953791,10 @@
              "amount": 0,
              "currency": "USD"
             },
+            "dispute_covered_money": {
+             "amount": 0,
+             "currency": "USD"
+            },
             "refund_shortfall_money": {
              "amount": 0,
              "currency": "USD"
@@ -969719,7 +972498,7 @@
   },
   "/v1/return-resolutions/{return_resolution_id}/payment-link": {
    "post": {
-    "description": "Creates a hosted payment link for the guest's balance on this return resolution's replacement order. Share it only with the buyer. The link expires after 30 days or at the return's earlier deadline. Payment or cancellation ends the link. Send no body or an empty JSON object. A retry with the same Idempotency-Key returns the original link with its original expiration.",
+    "description": "Creates a hosted payment link for the guest's balance on this return resolution's replacement order. Share it only with the buyer. The link expires after 30 days or at the return's earlier deadline. Payment or cancellation ends the link. Send no body or an empty JSON object. A retry by the original credential with the same Idempotency-Key returns the original link with its original expiration. A replay by another credential omits the URL.",
     "operationId": "createReturnResolutionPaymentLink",
     "parameters": [
      {
@@ -1123468,7 +1126247,7 @@
          "An API key was created. The snapshot never includes its secret.",
          "An API key was revoked, explicitly or because its linked install ended or its sandbox was archived.",
          "An API key's name, access, scopes or expiry changed. Expiry passing and last-used telemetry send no event.",
-         "The merchant's available or pending balance changed.",
+         "The merchant's balance amounts, reserve details, or payout readiness changed.",
          "A new balance transaction (charge, refund, dispute, payout, fee, merchant billing collection, or adjustment) was recorded.",
          "A balance transaction changed state.",
          "A bundle was archived.",
@@ -1125312,7 +1128091,7 @@
          "An API key was created. The snapshot never includes its secret.",
          "An API key was revoked, explicitly or because its linked install ended or its sandbox was archived.",
          "An API key's name, access, scopes or expiry changed. Expiry passing and last-used telemetry send no event.",
-         "The merchant's available or pending balance changed.",
+         "The merchant's balance amounts, reserve details, or payout readiness changed.",
          "A new balance transaction (charge, refund, dispute, payout, fee, merchant billing collection, or adjustment) was recorded.",
          "A balance transaction changed state.",
          "A bundle was archived.",
@@ -1133344,10 +1136123,10 @@
              "amount": 10000,
              "currency": "USD"
             },
-            "balance_id": "bal_01KEZF7C00JQ47QM3V2D34P3P3",
+            "balance_id": "bal_01KEZF7C00DE593X12REV5EFHZ",
             "currency": "USD",
             "held_money": {
-             "amount": 0,
+             "amount": 500,
              "currency": "USD"
             },
             "merchant_id": "mer_01KEZF7C00MPP0T9S0KH5BB4CC",
@@ -1133363,8 +1136142,32 @@
              "amount": 2000,
              "currency": "USD"
             },
+            "reserve": {
+             "explanation": "Flint set aside funds to cover potential refunds on prepaid orders.",
+             "policy": {
+              "amount_money": {
+               "amount": 3000,
+               "currency": "USD"
+              },
+              "release_at": "2026-07-17T00:00:00Z",
+              "type": "fixed"
+             },
+             "reserved_money": {
+              "amount": 3000,
+              "currency": "USD"
+             },
+             "scheduled_releases": [
+              {
+               "release_at": "2026-07-17T00:00:00Z",
+               "scheduled_amount_money": {
+                "amount": 3000,
+                "currency": "USD"
+               }
+              }
+             ]
+            },
             "reserve_money": {
-             "amount": 0,
+             "amount": 3500,
              "currency": "USD"
             }
            }
@@ -1133400,10 +1136203,10 @@
              "amount": 10000,
              "currency": "USD"
             },
-            "balance_id": "bal_01KEZF7C00JQ47QM3V2D34P3P3",
+            "balance_id": "bal_01KEZF7C00DE593X12REV5EFHZ",
             "currency": "USD",
             "held_money": {
-             "amount": 0,
+             "amount": 500,
              "currency": "USD"
             },
             "merchant_id": "mer_01KEZF7C00MPP0T9S0KH5BB4CC",
@@ -1133419,8 +1136222,32 @@
              "amount": 2000,
              "currency": "USD"
             },
+            "reserve": {
+             "explanation": "Flint set aside funds to cover potential refunds on prepaid orders.",
+             "policy": {
+              "amount_money": {
+               "amount": 3000,
+               "currency": "USD"
+              },
+              "release_at": "2026-07-17T00:00:00Z",
+              "type": "fixed"
+             },
+             "reserved_money": {
+              "amount": 3000,
+              "currency": "USD"
+             },
+             "scheduled_releases": [
+              {
+               "release_at": "2026-07-17T00:00:00Z",
+               "scheduled_amount_money": {
+                "amount": 3000,
+                "currency": "USD"
+               }
+              }
+             ]
+            },
             "reserve_money": {
-             "amount": 0,
+             "amount": 3500,
              "currency": "USD"
             }
            }
@@ -1133464,7 +1136291,7 @@
      }
     },
     "security": [],
-    "summary": "The merchant's available or pending balance changed.",
+    "summary": "The merchant's balance amounts, reserve details, or payout readiness changed.",
     "x-flint-event-kind": "snapshot",
     "x-flint-previous-names": []
    }
@@ -1210457,6 +1213284,7 @@
  },
  "x-flint-api-releases": {
   "current_version": "2026-12-14",
+  "rollback_window_hours": 720,
   "releases": [
    {
     "version": "2026-02-01",
@@ -1212238,7 +1215066,7 @@
    },
    {
     "version": "2026-12-14",
-    "overview": "Flint now preserves the contract of each supported API version. This release serves the same requests, responses, and webhook payloads as the preceding version at the time of the release.",
+    "overview": "This release started with the same requests, responses, and webhook payloads as 2026-09-07.",
     "changes": [],
     "affected_routes": [],
     "affected_events": []
@@ -1214052,7 +1216880,7 @@
         "$ref": "#/components/schemas/WebhookCheckoutSession"
        }
       ],
-      "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
+      "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_retry_refunded_signup`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
       "x-flint-webhook-omitted-fields": [
        "can_place_on_account",
        "on_account_unavailable_reason",
@@ -1214063,6 +1216891,7 @@
        "recovery_expires_at",
        "can_identify_customer",
        "can_apply_customer_prices",
+       "can_retry_refunded_signup",
        "can_save_payment_method",
        "save_payment_method_types",
        "save_payment_method_requires_verification",
@@ -1214104,7 +1216933,7 @@
         "$ref": "#/components/schemas/WebhookCheckoutSession"
        }
       ],
-      "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
+      "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_retry_refunded_signup`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
       "x-flint-webhook-omitted-fields": [
        "can_place_on_account",
        "on_account_unavailable_reason",
@@ -1214115,6 +1216944,7 @@
        "recovery_expires_at",
        "can_identify_customer",
        "can_apply_customer_prices",
+       "can_retry_refunded_signup",
        "can_save_payment_method",
        "save_payment_method_types",
        "save_payment_method_requires_verification",
@@ -1214147,7 +1216977,7 @@
         "$ref": "#/components/schemas/WebhookCheckoutSession"
        }
       ],
-      "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
+      "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_retry_refunded_signup`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
       "x-flint-webhook-omitted-fields": [
        "can_place_on_account",
        "on_account_unavailable_reason",
@@ -1214158,6 +1216988,7 @@
        "recovery_expires_at",
        "can_identify_customer",
        "can_apply_customer_prices",
+       "can_retry_refunded_signup",
        "can_save_payment_method",
        "save_payment_method_types",
        "save_payment_method_requires_verification",
@@ -1214199,7 +1217030,7 @@
         "$ref": "#/components/schemas/WebhookCheckoutSession"
        }
       ],
-      "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
+      "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_retry_refunded_signup`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
       "x-flint-webhook-omitted-fields": [
        "can_place_on_account",
        "on_account_unavailable_reason",
@@ -1214210,6 +1217041,7 @@
        "recovery_expires_at",
        "can_identify_customer",
        "can_apply_customer_prices",
+       "can_retry_refunded_signup",
        "can_save_payment_method",
        "save_payment_method_types",
        "save_payment_method_requires_verification",
@@ -1214251,7 +1217083,7 @@
         "$ref": "#/components/schemas/WebhookCheckoutSession"
        }
       ],
-      "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
+      "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_retry_refunded_signup`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
       "x-flint-webhook-omitted-fields": [
        "can_place_on_account",
        "on_account_unavailable_reason",
@@ -1214262,6 +1217094,7 @@
        "recovery_expires_at",
        "can_identify_customer",
        "can_apply_customer_prices",
+       "can_retry_refunded_signup",
        "can_save_payment_method",
        "save_payment_method_types",
        "save_payment_method_requires_verification",
@@ -1214303,7 +1217136,7 @@
         "$ref": "#/components/schemas/WebhookCheckoutSession"
        }
       ],
-      "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
+      "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_retry_refunded_signup`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
       "x-flint-webhook-omitted-fields": [
        "can_place_on_account",
        "on_account_unavailable_reason",
@@ -1214314,6 +1217147,7 @@
        "recovery_expires_at",
        "can_identify_customer",
        "can_apply_customer_prices",
+       "can_retry_refunded_signup",
        "can_save_payment_method",
        "save_payment_method_types",
        "save_payment_method_requires_verification",
@@ -1214355,7 +1217189,7 @@
         "$ref": "#/components/schemas/WebhookCheckoutSession"
        }
       ],
-      "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
+      "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_retry_refunded_signup`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
       "x-flint-webhook-omitted-fields": [
        "can_place_on_account",
        "on_account_unavailable_reason",
@@ -1214366,6 +1217200,7 @@
        "recovery_expires_at",
        "can_identify_customer",
        "can_apply_customer_prices",
+       "can_retry_refunded_signup",
        "can_save_payment_method",
        "save_payment_method_types",
        "save_payment_method_requires_verification",
@@ -1214407,7 +1217242,7 @@
         "$ref": "#/components/schemas/WebhookCheckoutSession"
        }
       ],
-      "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
+      "description": "The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`, `can_apply_customer_prices`, `can_retry_refunded_signup`, `can_save_payment_method`, `save_payment_method_types`, `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.",
       "x-flint-webhook-omitted-fields": [
        "can_place_on_account",
        "on_account_unavailable_reason",
@@ -1214418,6 +1217253,7 @@
        "recovery_expires_at",
        "can_identify_customer",
        "can_apply_customer_prices",
+       "can_retry_refunded_signup",
        "can_save_payment_method",
        "save_payment_method_types",
        "save_payment_method_requires_verification",
@@ -1221068,11 +1223904,13 @@
      "object": {
       "allOf": [
        {
-        "$ref": "#/components/schemas/ReturnResolution"
+        "$ref": "#/components/schemas/WebhookReturnResolution"
        }
       ],
-      "description": "The resource snapshot, without expansions. Webhooks omit no additional fields.",
-      "x-flint-webhook-omitted-fields": []
+      "description": "The resource snapshot, without expansions. Webhooks omit these fields: `dispute_covered_money`.",
+      "x-flint-webhook-omitted-fields": [
+       "dispute_covered_money"
+      ]
      }
     },
     "required": [
@@ -1221086,11 +1223924,13 @@
      "object": {
       "allOf": [
        {
-        "$ref": "#/components/schemas/ReturnResolution"
+        "$ref": "#/components/schemas/WebhookReturnResolution"
        }
       ],
-      "description": "The resource snapshot, without expansions. Webhooks omit no additional fields.",
-      "x-flint-webhook-omitted-fields": []
+      "description": "The resource snapshot, without expansions. Webhooks omit these fields: `dispute_covered_money`.",
+      "x-flint-webhook-omitted-fields": [
+       "dispute_covered_money"
+      ]
      },
      "previous_attributes": {
       "allOf": [
@@ -1221099,7 +1223939,7 @@
        }
       ],
       "description": "Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events.",
-      "x-flint-partial-of": "ReturnResolution"
+      "x-flint-partial-of": "WebhookReturnResolution"
      }
     },
     "required": [

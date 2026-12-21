@@ -11,6 +11,7 @@ Response model.
 | `address_advisories` | Optional | Array of [DeliveryAddressAdvisoryResource](../models/DeliveryAddressAdvisoryResource.md#deliveryaddressadvisoryresource) | Buyer-actionable address verification results that affected this choice group. A suggested_address is an explicit correction the buyer may confirm; Flint does not apply it silently. |
 | `allowed_types` | Optional | Array of string | Delivery types permitted by this group's items. |
 | `availability_status` | Required | string | Whether this group has a delivery option the buyer can choose. Values: `"ready"`, `"needs_input"`, `"unavailable"`. |
+| `buyer_reasons` | Optional | Array of string | Buyer-safe reasons a choice group has no available option. Groups with an available option contribute no reasons. Merchant configuration details are never included. Items values: [9 declared values](#deliveryquotechoicegroupresource-buyer_reasons--values). |
 | `candidate_outcomes` | Optional | Map of (object and Alternative shapes (see declared variants)) | Evaluation result for each candidate delivery method, keyed by its method ID. `candidate_outcomes{}`: [declared alternatives](../models/CheckoutSessionResponse.md#checkoutsessionresponsedatadeliverychoice_groupscandidate_outcomes). |
 | `delivery_choice_group_id` | Required | string | Identifier used to choose one option for this group. |
 | `evaluation_status` | Required | string | How completely Flint evaluated the group's candidate delivery methods. Values: `"complete"`, `"incomplete"`, `"degraded"`. |
@@ -22,6 +23,18 @@ Response model.
 | `pickup_unavailable` | Optional | boolean | The requested pickup Location or the order's fixed inventory Location cannot be served by this group's pickup methods. |
 | `previously_selected_delivery_method_id` | Optional | string | Method chosen for this group in the previous selection. Omitted when there is none. |
 | `stable_key` | Required | string | Identifies the same group across quotes for the same delivery demands and compatible delivery types. It can change when the grouping inputs change. |
+
+#### DeliveryQuoteChoiceGroupResource buyer_reasons [] values
+
+- `"address_required"`
+- `"address_incomplete"`
+- `"address_needs_review"`
+- `"country_not_served"`
+- `"outside_delivery_area"`
+- `"no_pickup_location_nearby"`
+- `"unavailable_for_these_items"`
+- `"temporarily_unavailable"`
+- `"out_of_stock"`
 
 ### DeliveryQuoteChoiceGroupResource.candidate_outcomes{}
 

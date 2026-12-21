@@ -1,13 +1,22 @@
 import type { InputValue, Model } from '../runtime.js';
 import type {
+    PaymentLinkCustomTextConfigInput,
+    PaymentLinkCustomTextPatchRequestInput,
+    PaymentLinkEventConfigPatchRequestInput,
+    PaymentLinkEventConfigRequestInput,
+    PaymentLinkLegalConfigInput,
+    PaymentLinkLegalPatchRequestInput,
+    PaymentLinkLineItemInputBundleInput,
+    PaymentLinkLineItemInputCustomFixedInput,
+    PaymentLinkLineItemInputCustomVariableInput
+} from './types-57.js';
+import type {
     PaymentLinkLineItemInputVariantInput,
     PaymentLinkLineItemPatchInputBundleInput,
     PaymentLinkLineItemPatchInputCustomFixedInput,
     PaymentLinkLineItemPatchInputCustomVariableInput,
     PaymentLinkLineItemPatchInputVariantInput,
-    PaymentLinkLineItemPatchRequestInput
-} from './types-57.js';
-import type {
+    PaymentLinkLineItemPatchRequestInput,
     PaymentLinkLineItemRequestInput,
     PaymentLinkPaymentConfigInput,
     PaymentLinkPaymentPatchRequestInput,
@@ -25,35 +34,35 @@ import type {
     PaymentSourceCredentialStripePaymentMethodInput,
     PaymentSplitRequestInput
 } from './types-59.js';
-import type { PlaceCheckoutSessionOnAccountRequestInput } from './types-60.js';
 import type {
+    PlaceCheckoutSessionOnAccountRequestInput,
     PlatformFeeCapRequestInput,
     PlatformFeeMoneyInput,
     PlatformFeeRequestInput,
     PlatformFeeRuleRequestInput,
-    PoolLicenseKeyConfigurationRequestInput,
-    PriceListPriceRequestInput
+    PoolLicenseKeyConfigurationRequestInput
 } from './types-61.js';
 import type {
+    PriceListPriceRequestInput,
     PricePreviewLineRequestInput,
     ProcessExistingReturnLineItemRequestInput,
     ProcessExistingReturnRequestInput,
-    ProductImportEntryRequestInput,
-    ProductVariantRequestInput,
-    ProductVariantSelectedOptionRequestInput
+    ProductImportEntryRequestInput
 } from './types-62.js';
 import type {
+    ProductVariantRequestInput,
+    ProductVariantSelectedOptionRequestInput,
     PromotionAmountOffMethodRequestInput,
     PromotionApplicationMethodPatchInput,
     PromotionApplicationMethodRequestInput,
     PromotionBuyXGetYMethodRequestInput,
     PromotionCodeRequestInput,
-    PromotionCombinesWithPatchInput,
-    PromotionCombinesWithRequestInput,
-    PromotionExclusivityPatchInput,
-    PromotionExclusivityRequestInput
+    PromotionCombinesWithPatchInput
 } from './types-63.js';
 import type {
+    PromotionCombinesWithRequestInput,
+    PromotionExclusivityPatchInput,
+    PromotionExclusivityRequestInput,
     PromotionPercentOffMethodRequestInput,
     PromotionRecurrenceForeverRequestInput,
     PromotionRecurrenceOnceRequestInput,
@@ -66,19 +75,17 @@ import type {
     PromotionRuleRequestInput,
     PromotionRuleValueRequestInput,
     PromotionSchedulePatchInput,
-    PromotionScheduleRequestInput,
-    PromotionSettingsRequestInput,
-    PublicCatalogModifierInputCatalogInput,
-    PublicCatalogModifierInputTextInput,
-    PublicCatalogModifierRequestInput,
-    PublicCatalogTextModifierRequestInput
+    PromotionScheduleRequestInput
 } from './types-64.js';
-import type {
-    PublishReturnPolicyRevisionRequestInput,
-    QuantityPriceBreakRequestInput,
-    ReaderPaymentSourceTipInput,
-    ReceiptSettingsPatchInput
-} from './types-65.js';
+export declare function makePaymentLinkCustomTextConfig(value: InputValue<PaymentLinkCustomTextConfigInput>): Model<PaymentLinkCustomTextConfigInput>;
+export declare function makePaymentLinkCustomTextPatchRequest(value: InputValue<PaymentLinkCustomTextPatchRequestInput>): Model<PaymentLinkCustomTextPatchRequestInput>;
+export declare function makePaymentLinkEventConfigPatchRequest(value: InputValue<PaymentLinkEventConfigPatchRequestInput>): Model<PaymentLinkEventConfigPatchRequestInput>;
+export declare function makePaymentLinkEventConfigRequest(value: InputValue<PaymentLinkEventConfigRequestInput>): Model<PaymentLinkEventConfigRequestInput>;
+export declare function makePaymentLinkLegalConfig(value: InputValue<PaymentLinkLegalConfigInput>): Model<PaymentLinkLegalConfigInput>;
+export declare function makePaymentLinkLegalPatchRequest(value: InputValue<PaymentLinkLegalPatchRequestInput>): Model<PaymentLinkLegalPatchRequestInput>;
+export declare function makePaymentLinkLineItemInputBundle(value: InputValue<PaymentLinkLineItemInputBundleInput>): Model<PaymentLinkLineItemInputBundleInput>;
+export declare function makePaymentLinkLineItemInputCustomFixed(value: InputValue<PaymentLinkLineItemInputCustomFixedInput>): Model<PaymentLinkLineItemInputCustomFixedInput>;
+export declare function makePaymentLinkLineItemInputCustomVariable(value: InputValue<PaymentLinkLineItemInputCustomVariableInput>): Model<PaymentLinkLineItemInputCustomVariableInput>;
 export declare function makePaymentLinkLineItemInputVariant(value: InputValue<PaymentLinkLineItemInputVariantInput>): Model<PaymentLinkLineItemInputVariantInput>;
 export declare function makePaymentLinkLineItemPatchInputBundle(value: InputValue<PaymentLinkLineItemPatchInputBundleInput>): Model<PaymentLinkLineItemPatchInputBundleInput>;
 export declare function makePaymentLinkLineItemPatchInputCustomFixed(value: InputValue<PaymentLinkLineItemPatchInputCustomFixedInput>): Model<PaymentLinkLineItemPatchInputCustomFixedInput>;
@@ -138,12 +145,3 @@ export declare function makePromotionRuleValueRequest(value: InputValue<Exclude<
 export declare function makePromotionRuleValueRequest(value: InputValue<PromotionRuleValueRequestInput>): Model<PromotionRuleValueRequestInput>;
 export declare function makePromotionSchedulePatch(value: InputValue<PromotionSchedulePatchInput>): Model<PromotionSchedulePatchInput>;
 export declare function makePromotionScheduleRequest(value: InputValue<PromotionScheduleRequestInput>): Model<PromotionScheduleRequestInput>;
-export declare function makePromotionSettingsRequest(value: InputValue<PromotionSettingsRequestInput>): Model<PromotionSettingsRequestInput>;
-export declare function makePublicCatalogModifierInputCatalog(value: InputValue<PublicCatalogModifierInputCatalogInput>): Model<PublicCatalogModifierInputCatalogInput>;
-export declare function makePublicCatalogModifierInputText(value: InputValue<PublicCatalogModifierInputTextInput>): Model<PublicCatalogModifierInputTextInput>;
-export declare function makePublicCatalogModifierRequest(value: InputValue<PublicCatalogModifierRequestInput>): Model<PublicCatalogModifierRequestInput>;
-export declare function makePublicCatalogTextModifierRequest(value: InputValue<PublicCatalogTextModifierRequestInput>): Model<PublicCatalogTextModifierRequestInput>;
-export declare function makePublishReturnPolicyRevisionRequest(value: InputValue<PublishReturnPolicyRevisionRequestInput>): Model<PublishReturnPolicyRevisionRequestInput>;
-export declare function makeQuantityPriceBreakRequest(value: InputValue<QuantityPriceBreakRequestInput>): Model<QuantityPriceBreakRequestInput>;
-export declare function makeReaderPaymentSourceTip(value: InputValue<ReaderPaymentSourceTipInput>): Model<ReaderPaymentSourceTipInput>;
-export declare function makeReceiptSettingsPatch(value: InputValue<ReceiptSettingsPatchInput>): Model<ReceiptSettingsPatchInput>;

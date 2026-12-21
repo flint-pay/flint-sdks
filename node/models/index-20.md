@@ -1,7 +1,17 @@
 [Model index](../MODELS.md)
 
-# InventoryCountUpdatedMerchantEvent to InventoryTransferResponse
+# InventoryCountLinePreviousAttributes to InventoryTransferDepartedMerchantEvent
 
+- [InventoryCountLinePreviousAttributes](InventoryCountLinePreviousAttributes.md)
+- [InventoryCountListResponse](InventoryCountListResponse.md)
+- [InventoryCountObservationProvenance](InventoryCountObservationProvenance.md)
+- [InventoryCountObservationProvenancePreviousAttributes](InventoryCountObservationProvenancePreviousAttributes.md)
+- [InventoryCountObservationRequest](InventoryCountObservationRequest.md)
+- [InventoryCountObservationRequestInput](InventoryCountObservationRequestInput.md)
+- [InventoryCountResponse](InventoryCountResponse.md)
+- [InventoryCountResult](InventoryCountResult.md)
+- [InventoryCountResultResponse](InventoryCountResultResponse.md)
+- [InventoryCountUpdatedInstalledMerchantsEvent](InventoryCountUpdatedInstalledMerchantsEvent.md)
 - [InventoryCountUpdatedMerchantEvent](InventoryCountUpdatedMerchantEvent.md)
 - [InventoryItem](InventoryItem.md)
 - [InventoryItemCreateRequest](InventoryItemCreateRequest.md)
@@ -92,14 +102,4 @@
 - [InventoryTransferClosedMerchantEvent](InventoryTransferClosedMerchantEvent.md)
 - [InventoryTransferDepartedInstalledMerchantsEvent](InventoryTransferDepartedInstalledMerchantsEvent.md)
 - [InventoryTransferDepartedMerchantEvent](InventoryTransferDepartedMerchantEvent.md)
-- [InventoryTransferLine](InventoryTransferLine.md)
-- [InventoryTransferLinePreviousAttributes](InventoryTransferLinePreviousAttributes.md)
-- [InventoryTransferLineRequest](InventoryTransferLineRequest.md)
-- [InventoryTransferLineRequestInput](InventoryTransferLineRequestInput.md)
-- [InventoryTransferListResponse](InventoryTransferListResponse.md)
-- [InventoryTransferLostInstalledMerchantsEvent](InventoryTransferLostInstalledMerchantsEvent.md)
-- [InventoryTransferLostMerchantEvent](InventoryTransferLostMerchantEvent.md)
-- [InventoryTransferReceivedInstalledMerchantsEvent](InventoryTransferReceivedInstalledMerchantsEvent.md)
-- [InventoryTransferReceivedMerchantEvent](InventoryTransferReceivedMerchantEvent.md)
-- [InventoryTransferResponse](InventoryTransferResponse.md)
 

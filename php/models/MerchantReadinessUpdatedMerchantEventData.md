@@ -26,8 +26,8 @@ The affected public resource without expansions, client authority fields, or fie
 | `api_version` | Optional | string | Default API version for requests without a Flint-Version header. Shared across live and test environments. |
 | `api_version_changed_at` | Optional | string | When the merchant's default API version last changed. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `api_version_pinned_at` | Optional | string | When the merchant's default API version was first set. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
-| `api_version_previous` | Optional | string | Previous API version, present while a supported rollback is available. |
-| `api_version_rollback_expires_at` | Optional | string | When the 72-hour rollback offer expires. Explicit changes to any supported version remain available afterward. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
+| `api_version_previous` | Optional | string | The previous API version after an upgrade. Present for up to 30 days while that version is supported. |
+| `api_version_rollback_expires_at` | Optional | string | When the 30-day rollback offer expires. Explicit changes to any supported version remain available afterward. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `business_name` | Optional | string | Business name buyers see on checkout, payment links, and receipts. Once the merchant starts verification, it stays in sync with the business name on the live Stripe account: a change on either side applies, and the latest change wins. |
 | `business_type` | Optional | string | Merchant's business type. - `other`: A business type Flint does not map yet. Values: `"individual"`, `"company"`, `"non_profit"`, `"government_entity"`, `"other"`. |
 | `created_at` | Required | string | RFC3339 timestamp. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |

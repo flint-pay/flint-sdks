@@ -1,15 +1,13 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
+import type { ModifierSet, ModifierSetListResponse, ModifierSetResponse } from '../declarations/types-48.js';
 import type {
-    ModifierSet,
-    ModifierSetListResponse,
-    ModifierSetResponse,
     ModifierSetsCreateParams,
     ModifierSetsDeleteParams,
     ModifierSetsGetParams,
     ModifierSetsListParams,
     ModifierSetsUpdateParams
-} from '../declarations/types-48.js';
+} from '../declarations/types-49.js';
 import type { RequestOptions } from '../declarations/types-67.js';
 import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
@@ -28,13 +26,19 @@ export type {
 } from '../runtime.js';
 export type {
     ModifierSetsCreateParams,
-    ModifierSet,
-    ModifierSetResponse,
     ModifierSetsDeleteParams,
     ModifierSetsGetParams,
     ModifierSetsListParams,
-    ModifierSetListResponse,
     ModifierSetsUpdateParams,
+    MoneyValueInput,
+    MoneyValue,
+    NextAction
+} from '../declarations/types-49.js';
+export type { RequestOptions } from '../declarations/types-67.js';
+export type {
+    ModifierSet,
+    ModifierSetResponse,
+    ModifierSetListResponse,
     MetadataRequestInput,
     ModifierOverrideRequestInput,
     MetadataMap,
@@ -49,18 +53,15 @@ export type {
     ModifierSetGroupInputInlineInput,
     MetadataPatchRequest
 } from '../declarations/types-48.js';
-export type { RequestOptions } from '../declarations/types-67.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { ClientOptions } from '../declarations/types-8.js';
+export type { CreateModifierSetRequestInput, CreateModifierSetGroupRequestInput } from '../declarations/types-13.js';
+export type { CreateInlineModifierGroupRequestInput } from '../declarations/types-11.js';
 export type {
-    CreateModifierSetRequestInput,
-    CreateModifierSetGroupRequestInput,
     CreateModifierRequestInput,
     CreateModifierSetGroupInputExistingInput,
     CreateModifierSetGroupInputInlineInput
 } from '../declarations/types-12.js';
-export type { CreateInlineModifierGroupRequestInput } from '../declarations/types-11.js';
-export type { MoneyValueInput, MoneyValue, NextAction } from '../declarations/types-49.js';
 export type { TextModifierConfigRequestInput, TextModifierConfig, TextModifierConfigRequest } from '../declarations/types-81.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
@@ -68,7 +69,7 @@ export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declar
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type { UpdateModifierSetRequestInput } from '../declarations/types-83.js';
 export type { InlineModifierGroupRequestInput } from '../declarations/types-33.js';
-export type { DisputesAcceptParams } from '../declarations/types-27.js';
+export type { DisputesAcceptParams } from '../declarations/types-28.js';
 export {
     makeCreateInlineModifierGroupRequest,
     makeCreateModifierRequest,

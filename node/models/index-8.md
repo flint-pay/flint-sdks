@@ -1,7 +1,17 @@
 [Model index](../MODELS.md)
 
-# CreateInvoiceIssueRequestInput to CreatePackageItemRequestInput
+# CreateInventoryCountRequestInput to CreateOrderLineItemVariant
 
+- [CreateInventoryCountRequestInput](CreateInventoryCountRequestInput.md)
+- [CreateInventoryItemRequest](CreateInventoryItemRequest.md)
+- [CreateInventoryItemRequestInput](CreateInventoryItemRequestInput.md)
+- [CreateInventoryReceiptRequest](CreateInventoryReceiptRequest.md)
+- [CreateInventoryReceiptRequestInput](CreateInventoryReceiptRequestInput.md)
+- [CreateInventoryReservationRequest](CreateInventoryReservationRequest.md)
+- [CreateInventoryReservationRequestInput](CreateInventoryReservationRequestInput.md)
+- [CreateInventoryTransferRequest](CreateInventoryTransferRequest.md)
+- [CreateInventoryTransferRequestInput](CreateInventoryTransferRequestInput.md)
+- [CreateInvoiceIssueRequest](CreateInvoiceIssueRequest.md)
 - [CreateInvoiceIssueRequestInput](CreateInvoiceIssueRequestInput.md)
 - [CreateInvoiceManualPaymentRequest](CreateInvoiceManualPaymentRequest.md)
 - [CreateInvoiceManualPaymentRequestInput](CreateInvoiceManualPaymentRequestInput.md)
@@ -92,14 +102,4 @@
 - [CreateOrderLineItemRequest](CreateOrderLineItemRequest.md)
 - [CreateOrderLineItemRequestInput](CreateOrderLineItemRequestInput.md)
 - [CreateOrderLineItemVariant](CreateOrderLineItemVariant.md)
-- [CreateOrderRequest](CreateOrderRequest.md)
-- [CreateOrderRequestInput](CreateOrderRequestInput.md)
-- [CreateOrderTip](CreateOrderTip.md)
-- [CreateOrderTipInput](CreateOrderTipInput.md)
-- [CreateOrderTipAmount](CreateOrderTipAmount.md)
-- [CreateOrderTipAmountInput](CreateOrderTipAmountInput.md)
-- [CreateOrderTipPercent](CreateOrderTipPercent.md)
-- [CreateOrderTipPercentInput](CreateOrderTipPercentInput.md)
-- [CreatePackageItemRequest](CreatePackageItemRequest.md)
-- [CreatePackageItemRequestInput](CreatePackageItemRequestInput.md)
 

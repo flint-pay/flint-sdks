@@ -1,7 +1,17 @@
 [Model index](../MODELS.md)
 
-# GiftCardRefundProvenance to InventoryCountUpdatedInstalledMerchantsEvent
+# GiftCardPurchaseSnapshotPreviousAttributes to InventoryCountLine
 
+- [GiftCardPurchaseSnapshotPreviousAttributes](GiftCardPurchaseSnapshotPreviousAttributes.md)
+- [GiftCardRedemption](GiftCardRedemption.md)
+- [GiftCardRedemptionCreatedInstalledMerchantsEvent](GiftCardRedemptionCreatedInstalledMerchantsEvent.md)
+- [GiftCardRedemptionCreatedMerchantEvent](GiftCardRedemptionCreatedMerchantEvent.md)
+- [GiftCardRedemptionListResponse](GiftCardRedemptionListResponse.md)
+- [GiftCardRedemptionResponse](GiftCardRedemptionResponse.md)
+- [GiftCardRedemptionResult](GiftCardRedemptionResult.md)
+- [GiftCardRedemptionResultResponse](GiftCardRedemptionResultResponse.md)
+- [GiftCardRedemptionUpdatedInstalledMerchantsEvent](GiftCardRedemptionUpdatedInstalledMerchantsEvent.md)
+- [GiftCardRedemptionUpdatedMerchantEvent](GiftCardRedemptionUpdatedMerchantEvent.md)
 - [GiftCardRefundProvenance](GiftCardRefundProvenance.md)
 - [GiftCardRefundProvenancePreviousAttributes](GiftCardRefundProvenancePreviousAttributes.md)
 - [GiftCardResponse](GiftCardResponse.md)
@@ -92,14 +102,4 @@
 - [InventoryCountAppliedInstalledMerchantsEvent](InventoryCountAppliedInstalledMerchantsEvent.md)
 - [InventoryCountAppliedMerchantEvent](InventoryCountAppliedMerchantEvent.md)
 - [InventoryCountLine](InventoryCountLine.md)
-- [InventoryCountLinePreviousAttributes](InventoryCountLinePreviousAttributes.md)
-- [InventoryCountListResponse](InventoryCountListResponse.md)
-- [InventoryCountObservationProvenance](InventoryCountObservationProvenance.md)
-- [InventoryCountObservationProvenancePreviousAttributes](InventoryCountObservationProvenancePreviousAttributes.md)
-- [InventoryCountObservationRequest](InventoryCountObservationRequest.md)
-- [InventoryCountObservationRequestInput](InventoryCountObservationRequestInput.md)
-- [InventoryCountResponse](InventoryCountResponse.md)
-- [InventoryCountResult](InventoryCountResult.md)
-- [InventoryCountResultResponse](InventoryCountResultResponse.md)
-- [InventoryCountUpdatedInstalledMerchantsEvent](InventoryCountUpdatedInstalledMerchantsEvent.md)
 

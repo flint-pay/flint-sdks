@@ -1,8 +1,9 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
-import type { CheckoutLicenseKey } from '../declarations/types-6.js';
+import type { CheckoutLicenseKey } from '../declarations/types-7.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { LicenseKey, LicenseKeyListResponse } from '../declarations/types-41.js';
+import type { LicenseKey } from '../declarations/types-41.js';
 import type {
+    LicenseKeyListResponse,
     LicenseKeyResponse,
     LicenseKeyValidation,
     LicenseKeyValidationResponse,
@@ -40,6 +41,7 @@ export type {
     LicenseKeyResponse,
     LicenseKeysGetParams,
     LicenseKeysListParams,
+    LicenseKeyListResponse,
     LicenseKeysLookupParams,
     LicenseKeysReinstateParams,
     LicenseKeysResendParams,
@@ -55,20 +57,21 @@ export type {
     LicenseKeyVersionRequestInput
 } from '../declarations/types-42.js';
 export type { RequestOptions, ResendLicenseKeyRequestInput } from '../declarations/types-67.js';
-export type { LicenseKey, LicenseKeyListResponse, LicenseKeyActivation } from '../declarations/types-41.js';
+export type { LicenseKey, LicenseKeyActivation } from '../declarations/types-41.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
-export type { CheckoutLicenseKey, CheckoutBuyerContact } from '../declarations/types-6.js';
+export type { CheckoutLicenseKey } from '../declarations/types-7.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { DisableLicenseKeyRequestInput } from '../declarations/types-27.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
 export type { ExpandedCustomerSummary, ExpandedOrderSummary } from '../declarations/types-28.js';
 export type { MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-48.js';
+export type { CheckoutBuyerContact } from '../declarations/types-6.js';
 export type { DeferredPromotion } from '../declarations/types-19.js';
 export type { PricingAmounts } from '../declarations/types-62.js';
 export type { MoneyValue, NextAction } from '../declarations/types-49.js';
 export type { OrderSettlementAmounts } from '../declarations/types-52.js';
-export type { SettlementAmounts } from '../declarations/types-73.js';
+export type { SettlementAmounts } from '../declarations/types-74.js';
 export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type { LookupLicenseKeyRequestInput, LookupLicenseKeyRequest } from '../declarations/types-43.js';
@@ -76,8 +79,8 @@ export type { RevealLicenseKeyRequestInput } from '../declarations/types-72.js';
 export type { UpdateLicenseKeyRequestInput } from '../declarations/types-83.js';
 export type { ValidateLicenseKeyRequestInput, ValidateLicenseKeyRequest } from '../declarations/types-85.js';
 export { makeDisableLicenseKeyRequest } from '../declarations/types-94.js';
-export { makeLicenseKeyVersionRequest, makeLookupLicenseKeyRequest } from '../declarations/types-95.js';
-export { makeMetadataPatchRequest, makeMoneyValue } from '../declarations/types-96.js';
+export { makeLicenseKeyVersionRequest } from '../declarations/types-95.js';
+export { makeLookupLicenseKeyRequest, makeMetadataPatchRequest, makeMoneyValue } from '../declarations/types-96.js';
 export { makeResendLicenseKeyRequest } from '../declarations/types-99.js';
 export { makeRevealLicenseKeyRequest } from '../declarations/types-100.js';
 export { makeUpdateLicenseKeyRequest } from '../declarations/types-102.js';

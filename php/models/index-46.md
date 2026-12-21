@@ -1,7 +1,18 @@
 [Model index](../MODELS.md)
 
-# SubscriptionPromotionRecurrenceForever to PaymentRisk
+# SubscriptionGiftRecipient to OrderEditChargeRefund
 
+- [SubscriptionGiftRecipient](SubscriptionGiftRecipient.md)
+- [SubscriptionInventoryWait](SubscriptionInventoryWait.md)
+- [SubscriptionLineItem](SubscriptionLineItem.md)
+- [SubscriptionPausedDeliveryHold](SubscriptionPausedDeliveryHold.md)
+- [CardDetails](CardDetails.md)
+- [ExpandedPaymentMethodSummary](ExpandedPaymentMethodSummary.md)
+- [PlatformFeeRuleFixedFeeMoney](PlatformFeeRuleFixedFeeMoney.md)
+- [PlatformFeeRuleMaximumFeeMoney](PlatformFeeRuleMaximumFeeMoney.md)
+- [PlatformFeeRule](PlatformFeeRule.md)
+- [SubscriptionPromotionRecurrenceOnce](SubscriptionPromotionRecurrenceOnce.md)
+- [SubscriptionPromotionRecurrenceRepeating](SubscriptionPromotionRecurrenceRepeating.md)
 - [SubscriptionPromotionRecurrenceForever](SubscriptionPromotionRecurrenceForever.md)
 - [SubscriptionPromotion](SubscriptionPromotion.md)
 - [SubscriptionScheduledPlanChange](SubscriptionScheduledPlanChange.md)
@@ -91,15 +102,4 @@
 - [BuyerSubscription](BuyerSubscription.md)
 - [OrderEditLineAddition](OrderEditLineAddition.md)
 - [OrderEditChargeRefund](OrderEditChargeRefund.md)
-- [OrderEditLineRemoval](OrderEditLineRemoval.md)
-- [OrderEdit](OrderEdit.md)
-- [CancelOrderEditResult](CancelOrderEditResult.md)
-- [CancelOrderPaymentAttemptResult](CancelOrderPaymentAttemptResult.md)
-- [PaymentAddOnFee](PaymentAddOnFee.md)
-- [FailedPaymentAttempt](FailedPaymentAttempt.md)
-- [PaymentFulfillmentHold](PaymentFulfillmentHold.md)
-- [PaymentIntentOvercapture](PaymentIntentOvercapture.md)
-- [PaymentIntentPlatformFee](PaymentIntentPlatformFee.md)
-- [PaymentProcessingFeeDetail](PaymentProcessingFeeDetail.md)
-- [PaymentRisk](PaymentRisk.md)
 

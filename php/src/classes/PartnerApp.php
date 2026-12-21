@@ -46,12 +46,12 @@ final class PartnerApp extends Model {
      */
     public function getApiVersionChangedAt(): ?string { return $this->get('api_version_changed_at'); }
     public function hasApiVersionChangedAt(): bool { return $this->has('api_version_changed_at'); }
-    /** Previous API version, present while a supported rollback is available.
+    /** The previous API version after an upgrade. Present for up to 30 days while that version is supported.
      * @return ?string
      */
     public function getApiVersionPrevious(): ?string { return $this->get('api_version_previous'); }
     public function hasApiVersionPrevious(): bool { return $this->has('api_version_previous'); }
-    /** When the 72-hour rollback offer expires. Explicit changes to any supported version remain available afterward. Format: date-time.
+    /** When the 30-day rollback offer expires. Explicit changes to any supported version remain available afterward. Format: date-time.
      * @return ?string
      */
     public function getApiVersionRollbackExpiresAt(): ?string { return $this->get('api_version_rollback_expires_at'); }

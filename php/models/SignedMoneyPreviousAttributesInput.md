@@ -9,7 +9,7 @@ Request input.
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `amount` | Optional | integer string or null | Signed amount in the currency's minor unit, such as cents for USD. `amount`: [declared alternatives](../models/SignedMoneyPreviousAttributesInput.md#signedmoneypreviousattributesinputamount). |
-| `currency` | Optional | string or null | Three-letter uppercase ISO 4217 currency code for this amount, such as USD. `currency`: [declared alternatives](../models/MoneyValuePreviousAttributesInput.md#moneyvaluepreviousattributesinputcurrency). |
+| `currency` | Optional | string or null | Three-letter uppercase ISO 4217 currency code for this amount, such as USD. `currency`: [declared alternatives](../models/BalanceReservePolicyFixedPreviousAttributesInput.md#balancereservepolicyfixedpreviousattributesinputamount_money-variant-1currency). |
 
 ### SignedMoneyPreviousAttributesInput.amount
 
@@ -27,5 +27,5 @@ anyOf variant 2.
 
 ### SignedMoneyPreviousAttributesInput.currency
 
-Declared alternatives: [MoneyValuePreviousAttributesInput.currency](../models/MoneyValuePreviousAttributesInput.md#moneyvaluepreviousattributesinputcurrency).
+Declared alternatives: [BalanceReservePolicyFixedPreviousAttributesInput.amount_money variant 1.currency](../models/BalanceReservePolicyFixedPreviousAttributesInput.md#balancereservepolicyfixedpreviousattributesinputamount_money-variant-1currency).
 

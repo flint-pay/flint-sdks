@@ -154,7 +154,7 @@ A synthetic event published to the webhook event stream for flint listen. Public
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `delivery_method` | Required | string | This event is available through the webhook event stream. Values: `"listener_stream"`. |
+| `delivery_method` | Optional | string | This event is available through the webhook event stream. Values: `"listener_stream"`. |
 | `webhook_event_id` | Required | string | ID of the synthetic webhook event. |
 
 #### Errors
@@ -522,7 +522,7 @@ Body model: [UpdateWebhookEndpointRequestInput](../models/UpdateWebhookEndpointR
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `api_version` | Optional | string | Set default to follow the merchant default, or a supported YYYY-MM-DD version to pin this endpoint. Omit to leave unchanged. Null is not accepted. Switching between a pin and default clears the rollback offer. minLength: `1`. |
+| `api_version` | Optional | string | Set default to follow the merchant default, or a supported YYYY-MM-DD version to pin this endpoint. Omit to leave unchanged. Null is not accepted. Upgrading an explicit pin offers a rollback for 30 days. Switching between a pin and default clears the offer. minLength: `1`. |
 | `description` | Optional | string or null | Endpoint description. Omit to leave unchanged; null clears it. Send null to clear it. minLength: `1`. maxLength: `500`. |
 | `enabled_events` | Optional | Array of string | Event types to deliver. Send ["*"] for every type the endpoint's event_sources deliver, including types added later; * must be the only entry and is not available with installed_merchants. At least one entry is required. Use only current event type names; previous and removed names are rejected. Stored subscriptions map previous names permanently and drop removed names on read. See the changelog. minItems: `1`. Items: minLength: `1`. |
 | `event_sources` | Optional | Array of string | Event sources this endpoint receives. Defaults to merchant. Use partner_app for app lifecycle events and installed_merchants for events from merchants that installed the partner app. Items values: `"merchant"`, `"partner_app"`, `"installed_merchants"`. |

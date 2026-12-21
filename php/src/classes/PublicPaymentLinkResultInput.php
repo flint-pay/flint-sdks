@@ -16,12 +16,13 @@ namespace Flint;
  * @property-read string $resolution_context
  * @property-read string|\DateTimeInterface $resolution_context_expires_at
  * @property-read list<PublicResolvedLineItemInfoInput|array<array-key, mixed>|\stdClass> $resolved_line_items
+ * @property-read string|\DateTimeInterface $sale_prices_expires_at
  * @property-read string|\DateTimeInterface $sale_prices_refresh_at
  * @property-read bool $show_flint_mark
  * @property-read PaymentLinkSubscriptionPreviewInput|array<array-key, mixed>|\stdClass $subscription_preview
  * Presence-aware input; omitted fields throw when accessed. */
 final class PublicPaymentLinkResultInput extends Model {
-    /** @param array{'checkout_start_due_at': string|\DateTimeInterface, 'checkout_theme'?: CheckoutThemeInput|array<array-key, mixed>|\stdClass, 'is_before_sales_start'?: bool, 'is_past_sales_end': bool, 'is_sold_out': bool, 'merchant_icon'?: ImageInput|array<array-key, mixed>|\stdClass, 'merchant_logo'?: ImageInput|array<array-key, mixed>|\stdClass, 'merchant_name'?: string, 'merchant_support'?: CheckoutMerchantSupportInput|array<array-key, mixed>|\stdClass, 'payment_link': PublicPaymentLinkInput|array<array-key, mixed>|\stdClass, 'remaining_quantity'?: int, 'resolution_context': string, 'resolution_context_expires_at': string|\DateTimeInterface, 'resolved_line_items'?: list<PublicResolvedLineItemInfoInput|array<array-key, mixed>|\stdClass>, 'sale_prices_refresh_at'?: string|\DateTimeInterface, 'show_flint_mark': bool, 'subscription_preview'?: PaymentLinkSubscriptionPreviewInput|array<array-key, mixed>|\stdClass, ...}|object $values */
+    /** @param array{'checkout_start_due_at': string|\DateTimeInterface, 'checkout_theme'?: CheckoutThemeInput|array<array-key, mixed>|\stdClass, 'is_before_sales_start'?: bool, 'is_past_sales_end': bool, 'is_sold_out': bool, 'merchant_icon'?: ImageInput|array<array-key, mixed>|\stdClass, 'merchant_logo'?: ImageInput|array<array-key, mixed>|\stdClass, 'merchant_name'?: string, 'merchant_support'?: CheckoutMerchantSupportInput|array<array-key, mixed>|\stdClass, 'payment_link': PublicPaymentLinkInput|array<array-key, mixed>|\stdClass, 'remaining_quantity'?: int, 'resolution_context': string, 'resolution_context_expires_at': string|\DateTimeInterface, 'resolved_line_items'?: list<PublicResolvedLineItemInfoInput|array<array-key, mixed>|\stdClass>, 'sale_prices_expires_at'?: string|\DateTimeInterface, 'sale_prices_refresh_at'?: string|\DateTimeInterface, 'show_flint_mark': bool, 'subscription_preview'?: PaymentLinkSubscriptionPreviewInput|array<array-key, mixed>|\stdClass, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PublicPaymentLinkResultInput')); }
     /** Start a new checkout before this instant. At or after it, read the public payment link again for a new resolution_context; its credential expiry is resolution_context_expires_at. Format: date-time. Example: "2026-08-02T16:00:00Z".
      * @return string|\DateTimeInterface
@@ -107,6 +108,12 @@ final class PublicPaymentLinkResultInput extends Model {
      */
     public function getResolvedLineItems(): array { return $this->get('resolved_line_items'); }
     public function hasResolvedLineItems(): bool { return $this->has('resolved_line_items'); }
+    /** When to reread this page for the next scheduled automatic line promotion start or end. Omitted when no change is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * @return string|\DateTimeInterface
+     * @throws SdkError When sale_prices_expires_at is omitted; use hasSalePricesExpiresAt() or valueOrDefault().
+     */
+    public function getSalePricesExpiresAt(): string|\DateTimeInterface { return $this->get('sale_prices_expires_at'); }
+    public function hasSalePricesExpiresAt(): bool { return $this->has('sale_prices_expires_at'); }
     /** When to reread this page for the next scheduled automatic line promotion start or end. Omitted when no change is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
      * @return string|\DateTimeInterface
      * @throws SdkError When sale_prices_refresh_at is omitted; use hasSalePricesRefreshAt() or valueOrDefault().

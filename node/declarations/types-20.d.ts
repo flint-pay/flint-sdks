@@ -1,10 +1,6 @@
 import type {
     DeliveryAddressRequest,
-    DeliveryBuyerLocationInputAddress,
-    DeliveryBuyerLocationInputCoordinate,
     DeliveryAddressRequestInput,
-    DeliveryBuyerLocationInputAddressInput,
-    DeliveryBuyerLocationInputCoordinateInput,
     DeliveryAddressAdvisoryResource,
     DeliveryAddressAdvisoryResourcePreviousAttributes
 } from './types-19.js';
@@ -25,11 +21,10 @@ import type {
     DeliveryZoneConditionRequestInput,
     DeliveryTransitTimeRule,
     DeliveryTransitTimeRulePreviousAttributes,
-    DeliveryTransitTimeRuleRequestInput,
-    DeliveryWindowRequest,
-    DeliveryWindowResourcePreviousAttributes
+    DeliveryTransitTimeRuleRequestInput
 } from './types-26.js';
 import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-49.js';
+import type { DeliveryInputRequirement, DeliveryInputRequirementPreviousAttributes } from './types-21.js';
 import type {
     DeliveryOptionProjection,
     DeliveryOptionProjectionPreviousAttributes,
@@ -48,6 +43,164 @@ import type {
     DeliveryScheduleWindowRulePreviousAttributes,
     DeliveryScheduleWindowRuleRequestInput
 } from './types-25.js';
+/** A local start and end time during which a delivery schedule offers no windows. */
+export type DeliveryBlackoutInterval = {
+    /**
+     * Local date and time the blackout ends, as `YYYY-MM-DDTHH:MM:SS` in the schedule's timezone.
+     * minLength: 1.
+     */
+    "end_local": string;
+    /**
+     * Local date and time the blackout starts, as `YYYY-MM-DDTHH:MM:SS` in the schedule's
+     * timezone. minLength: 1.
+     */
+    "start_local": string;
+};
+export type DeliveryBlackoutIntervalPreviousAttributes = {
+    /**
+     * Local date and time the blackout ends, as `YYYY-MM-DDTHH:MM:SS` in the schedule's timezone.
+     * anyOf[1] (Value): string. Local date and time the blackout ends, as `YYYY-MM-DDTHH:MM:SS` in
+     * the schedule's timezone. minLength: 1. anyOf[2] (Value): null.
+     */
+    "end_local"?: ((string) | (null));
+    /**
+     * Local date and time the blackout starts, as `YYYY-MM-DDTHH:MM:SS` in the schedule's
+     * timezone. anyOf[1] (Value): string. Local date and time the blackout starts, as
+     * `YYYY-MM-DDTHH:MM:SS` in the schedule's timezone. minLength: 1. anyOf[2] (Value): null.
+     */
+    "start_local"?: ((string) | (null));
+};
+/** A local start and end time during which a delivery schedule offers no windows. */
+export type DeliveryBlackoutIntervalRequestInput = DeliveryBlackoutInterval;
+/** A minimum and maximum number of business days, used in transit time estimates. */
+export type DeliveryBusinessDayRange = {
+    /** Most business days, from `minimum` to 365. */
+    "maximum": number;
+    /** Fewest business days, from 0. */
+    "minimum": number;
+};
+export type DeliveryBusinessDayRangePreviousAttributes = {
+    /**
+     * Most business days, from `minimum` to 365. anyOf[1] (Value): integer. Most business days,
+     * from `minimum` to 365. anyOf[2] (Value): null.
+     */
+    "maximum"?: ((number) | (null));
+    /**
+     * Fewest business days, from 0. anyOf[1] (Value): integer. Fewest business days, from 0.
+     * anyOf[2] (Value): null.
+     */
+    "minimum"?: ((number) | (null));
+};
+/** A minimum and maximum number of business days, used in transit time estimates. */
+export type DeliveryBusinessDayRangeRequestInput = DeliveryBusinessDayRange;
+/** The `address` variant of `DeliveryBuyerLocationInput`. */
+export type DeliveryBuyerLocationInputAddress = ({
+    /**
+     * The buyer location as an address. Set only when `type` is `address`. A partial address for
+     * delivery quotes, previews, and buyer locations. Country is required when any member is
+     * present.
+     */
+    "address": DeliveryAddressRequest;
+    /**
+     * The buyer location as a coordinate. Set only when `type` is `coordinate`. A latitude and
+     * longitude.
+     */
+    "coordinate"?: LocationCoordinate;
+    /** Whether the buyer location is an address or a coordinate. Value enum: "address". */
+    "type": "address" | (string & {});
+})
+    & (({
+    /** Whether the buyer location is an address or a coordinate. Value enum: "address". */
+    "type": unknown;
+    /**
+     * The buyer location as an address. Set only when `type` is `address`. A partial address for
+     * delivery quotes, previews, and buyer locations. Country is required when any member is
+     * present.
+     */
+    "address": DeliveryAddressRequest;
+}));
+/** The `address` variant of `DeliveryBuyerLocationInput`. */
+export type DeliveryBuyerLocationInputAddressInput = ({
+    /**
+     * The buyer location as an address. Set only when `type` is `address`. A partial address for
+     * delivery quotes, previews, and buyer locations. Country is required when any member is
+     * present.
+     */
+    "address": DeliveryAddressRequestInput;
+    /**
+     * The buyer location as a coordinate. Set only when `type` is `coordinate`. A latitude and
+     * longitude.
+     */
+    "coordinate"?: DeliveryCoordinateRequestInput;
+    /** Whether the buyer location is an address or a coordinate. Value enum: "address". */
+    "type": "address";
+})
+    & (({
+    /** Whether the buyer location is an address or a coordinate. Value enum: "address". */
+    "type": ("address") & ("address");
+    /**
+     * The buyer location as an address. Set only when `type` is `address`. A partial address for
+     * delivery quotes, previews, and buyer locations. Country is required when any member is
+     * present.
+     */
+    "address": DeliveryAddressRequestInput;
+})
+    & ({
+    "coordinate"?: never;
+}));
+/** The `coordinate` variant of `DeliveryBuyerLocationInput`. */
+export type DeliveryBuyerLocationInputCoordinate = ({
+    /**
+     * The buyer location as an address. Set only when `type` is `address`. A partial address for
+     * delivery quotes, previews, and buyer locations. Country is required when any member is
+     * present.
+     */
+    "address"?: DeliveryAddressRequest;
+    /**
+     * The buyer location as a coordinate. Set only when `type` is `coordinate`. A latitude and
+     * longitude.
+     */
+    "coordinate": LocationCoordinate;
+    /** Whether the buyer location is an address or a coordinate. Value enum: "coordinate". */
+    "type": "coordinate" | (string & {});
+})
+    & (({
+    /** Whether the buyer location is an address or a coordinate. Value enum: "coordinate". */
+    "type": unknown;
+    /**
+     * The buyer location as a coordinate. Set only when `type` is `coordinate`. A latitude and
+     * longitude.
+     */
+    "coordinate": LocationCoordinate;
+}));
+/** The `coordinate` variant of `DeliveryBuyerLocationInput`. */
+export type DeliveryBuyerLocationInputCoordinateInput = ({
+    /**
+     * The buyer location as an address. Set only when `type` is `address`. A partial address for
+     * delivery quotes, previews, and buyer locations. Country is required when any member is
+     * present.
+     */
+    "address"?: DeliveryAddressRequestInput;
+    /**
+     * The buyer location as a coordinate. Set only when `type` is `coordinate`. A latitude and
+     * longitude.
+     */
+    "coordinate": DeliveryCoordinateRequestInput;
+    /** Whether the buyer location is an address or a coordinate. Value enum: "coordinate". */
+    "type": "coordinate";
+})
+    & (({
+    /** Whether the buyer location is an address or a coordinate. Value enum: "coordinate". */
+    "type": ("coordinate") & ("coordinate");
+    /**
+     * The buyer location as a coordinate. Set only when `type` is `coordinate`. A latitude and
+     * longitude.
+     */
+    "coordinate": DeliveryCoordinateRequestInput;
+})
+    & ({
+    "address"?: never;
+}));
 /**
  * The buyer's location for pickup or local delivery, supplied as an address or a coordinate,
  * chosen by `type`.
@@ -4253,535 +4406,4 @@ export type DeliveryExternalPricingStrategy = {
      * and the callback's `preview_enabled` setting are both `true`.
      */
     "preview_enabled"?: boolean;
-};
-export type DeliveryExternalPricingStrategyPreviousAttributes = {
-    /**
-     * ID of the delivery rate callback that supplies the price. anyOf[1] (Value): string. ID of
-     * the delivery rate callback that supplies the price. Example:
-     * "dcb_01KEZF7C00Q4GZ7YPQ60GC4HV1". anyOf[2] (Value): null.
-     */
-    "delivery_rate_callback_id"?: ((string) | (null));
-    /**
-     * ID of the rate callback revision the method uses. anyOf[1] (Value): string. ID of the rate
-     * callback revision the method uses. Example: "dcbr_01KEZF7C003QAPFXXMCHC59T5J". anyOf[2]
-     * (Value): null.
-     */
-    "delivery_rate_callback_revision_id"?: ((string) | (null));
-    /**
-     * Maximum delivery fee by ISO currency code. Each key must equal the Money object's currency.
-     * anyOf[1] (Value): Map of {@link MoneyValuePreviousAttributes}. anyOf[1].* (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "maximum_fee_currency_options"?: ((Record<string, MoneyValuePreviousAttributes>) | (null));
-    /**
-     * Minimum delivery fee by ISO currency code. Each key must equal the Money object's currency.
-     * anyOf[1] (Value): Map of {@link MoneyValuePreviousAttributes}. anyOf[1].* (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "minimum_fee_currency_options"?: ((Record<string, MoneyValuePreviousAttributes>) | (null));
-    /**
-     * Whether delivery previews call the rate callback. Previews call it only when this setting
-     * and the callback's `preview_enabled` setting are both `true`. anyOf[1] (Value): boolean.
-     * Whether delivery previews call the rate callback. Previews call it only when this setting
-     * and the callback's `preview_enabled` setting are both `true`. anyOf[2] (Value): null.
-     */
-    "preview_enabled"?: ((boolean) | (null));
-};
-/** A fixed delivery price, by currency. */
-export type DeliveryFixedPricingStrategy = {
-    /**
-     * Price by ISO 4217 currency code. Each key must equal the currency of its Money value. *
-     * (Value): {@link MoneyValue}. Monetary amount represented as integer minor units plus an ISO
-     * 4217 currency code.
-     */
-    "currency_options": Record<string, MoneyValue>;
-};
-export type DeliveryFixedPricingStrategyPreviousAttributes = {
-    /**
-     * Price by ISO 4217 currency code. Each key must equal the currency of its Money value.
-     * anyOf[1] (Value): Map of {@link MoneyValuePreviousAttributes}. anyOf[1].* (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "currency_options"?: ((Record<string, MoneyValuePreviousAttributes>) | (null));
-};
-/** A fixed delivery price by currency, supplied for a delivery method. */
-export type DeliveryFixedPricingStrategyRequestInput = {
-    /**
-     * Price by ISO 4217 currency code. Each key must equal the currency of its Money value. *
-     * (Value): {@link MoneyValueInput}. Monetary amount represented as integer minor units plus an
-     * ISO 4217 currency code.
-     */
-    "currency_options": Record<string, MoneyValueInput>;
-};
-/**
- * Details of a local delivery fulfillment: courier, timing window, instructions, and tracking.
- * Some fields are omitted for credentials that don't act for the verified customer.
- */
-export type DeliveryFulfillmentDetails = {
-    /** Carrier responsible for the local delivery. */
-    "carrier"?: string;
-    /**
-     * Time at which the courier collected the order. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "courier_pickup_at"?: string;
-    /**
-     * Width of the promised courier pickup window, from 0 to 86400 seconds. Format: int64.
-     * minimum: 0. maximum: 86400.
-     */
-    "courier_pickup_window_duration_seconds"?: number;
-    /** Delivery network or merchant fleet provider handling the job. maxLength: 255. */
-    "courier_provider_name"?: string;
-    /** Buyer-safe support number for the courier or merchant fleet. maxLength: 30. */
-    "courier_support_phone"?: string;
-    /**
-     * When the items were delivered, in RFC3339 format. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "delivered_at"?: string;
-    /**
-     * Time by which the order should be delivered. Passing it does not change status or emit an
-     * event automatically; the merchant decides how to follow up. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "delivery_due_at"?: string;
-    /**
-     * When the delivery was dispatched, in RFC3339 format. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "dispatched_at"?: string;
-    /**
-     * Driver-facing notes for the final handoff. Omitted for a checkout session credential that
-     * doesn't act for the customer the buyer verified. maxLength: 2048.
-     */
-    "dropoff_notes"?: string;
-    /**
-     * Stable delivery job ID owned by the courier or merchant dispatch system. maxLength: 255.
-     * Example: "warehouse-1842".
-     */
-    "external_delivery_id"?: string;
-    /**
-     * Omitted for a checkout session credential that doesn't act for the customer the buyer
-     * verified.
-     */
-    "instructions"?: string;
-    /**
-     * Whether the buyer requested a no-contact handoff. Omitted for a checkout session credential
-     * that doesn't act for the customer the buyer verified.
-     */
-    "no_contact"?: boolean;
-    /**
-     * Expected preparation time before courier pickup, from 0 to 86400 seconds. Format: int64.
-     * minimum: 0. maximum: 86400.
-     */
-    "prep_time_duration_seconds"?: number;
-    /**
-     * Time at which the order became ready for courier pickup. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "ready_at"?: string;
-    /** Delivery service area assigned to this fulfillment. Example: "boston-north". */
-    "service_area_id"?: string;
-    /** Timezone used to display the local delivery window. Uses an IANA time zone name. */
-    "timezone"?: string;
-    /**
-     * Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. Omitted for a
-     * checkout session credential that doesn't act for the customer the buyer verified.
-     */
-    "tracking_url"?: string;
-    /**
-     * End of the promised delivery window, in RFC3339 format. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "window_end_at"?: string;
-    /**
-     * Start of the promised delivery window, in RFC3339 format. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "window_start_at"?: string;
-};
-export type DeliveryFulfillmentDetailsPreviousAttributes = {
-    /**
-     * Carrier responsible for the local delivery. anyOf[1] (Value): string. Carrier responsible
-     * for the local delivery. anyOf[2] (Value): null.
-     */
-    "carrier"?: ((string) | (null));
-    /**
-     * Time at which the courier collected the order. anyOf[1] (Value): string. Time at which the
-     * courier collected the order. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2]
-     * (Value): null.
-     */
-    "courier_pickup_at"?: ((string) | (null));
-    /**
-     * Width of the promised courier pickup window, from 0 to 86400 seconds. anyOf[1] (Value):
-     * integer. Width of the promised courier pickup window, from 0 to 86400 seconds. Format:
-     * int64. minimum: 0. maximum: 86400. anyOf[2] (Value): null.
-     */
-    "courier_pickup_window_duration_seconds"?: ((number) | (null));
-    /**
-     * Delivery network or merchant fleet provider handling the job. anyOf[1] (Value): string.
-     * Delivery network or merchant fleet provider handling the job. maxLength: 255. anyOf[2]
-     * (Value): null.
-     */
-    "courier_provider_name"?: ((string) | (null));
-    /**
-     * Buyer-safe support number for the courier or merchant fleet. anyOf[1] (Value): string.
-     * Buyer-safe support number for the courier or merchant fleet. maxLength: 30. anyOf[2]
-     * (Value): null.
-     */
-    "courier_support_phone"?: ((string) | (null));
-    /**
-     * When the items were delivered, in RFC3339 format. anyOf[1] (Value): string. When the items
-     * were delivered, in RFC3339 format. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * anyOf[2] (Value): null.
-     */
-    "delivered_at"?: ((string) | (null));
-    /**
-     * Time by which the order should be delivered. Passing it does not change status or emit an
-     * event automatically; the merchant decides how to follow up. anyOf[1] (Value): string. Time
-     * by which the order should be delivered. Passing it does not change status or emit an event
-     * automatically; the merchant decides how to follow up. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "delivery_due_at"?: ((string) | (null));
-    /**
-     * When the delivery was dispatched, in RFC3339 format. anyOf[1] (Value): string. When the
-     * delivery was dispatched, in RFC3339 format. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "dispatched_at"?: ((string) | (null));
-    /**
-     * Driver-facing notes for the final handoff. Omitted for a checkout session credential that
-     * doesn't act for the customer the buyer verified. anyOf[1] (Value): string. Driver-facing
-     * notes for the final handoff. Omitted for a checkout session credential that doesn't act for
-     * the customer the buyer verified. maxLength: 2048. anyOf[2] (Value): null.
-     */
-    "dropoff_notes"?: ((string) | (null));
-    /**
-     * Stable delivery job ID owned by the courier or merchant dispatch system. anyOf[1] (Value):
-     * string. Stable delivery job ID owned by the courier or merchant dispatch system. maxLength:
-     * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
-     */
-    "external_delivery_id"?: ((string) | (null));
-    /**
-     * Omitted for a checkout session credential that doesn't act for the customer the buyer
-     * verified. anyOf[1] (Value): string. Omitted for a checkout session credential that doesn't
-     * act for the customer the buyer verified. anyOf[2] (Value): null.
-     */
-    "instructions"?: ((string) | (null));
-    /**
-     * Whether the buyer requested a no-contact handoff. Omitted for a checkout session credential
-     * that doesn't act for the customer the buyer verified. anyOf[1] (Value): boolean. Whether the
-     * buyer requested a no-contact handoff. Omitted for a checkout session credential that doesn't
-     * act for the customer the buyer verified. anyOf[2] (Value): null.
-     */
-    "no_contact"?: ((boolean) | (null));
-    /**
-     * Expected preparation time before courier pickup, from 0 to 86400 seconds. anyOf[1] (Value):
-     * integer. Expected preparation time before courier pickup, from 0 to 86400 seconds. Format:
-     * int64. minimum: 0. maximum: 86400. anyOf[2] (Value): null.
-     */
-    "prep_time_duration_seconds"?: ((number) | (null));
-    /**
-     * Time at which the order became ready for courier pickup. anyOf[1] (Value): string. Time at
-     * which the order became ready for courier pickup. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "ready_at"?: ((string) | (null));
-    /**
-     * Delivery service area assigned to this fulfillment. anyOf[1] (Value): string. Delivery
-     * service area assigned to this fulfillment. Example: "boston-north". anyOf[2] (Value): null.
-     */
-    "service_area_id"?: ((string) | (null));
-    /**
-     * Timezone used to display the local delivery window. Uses an IANA time zone name. anyOf[1]
-     * (Value): string. Timezone used to display the local delivery window. Uses an IANA time zone
-     * name. anyOf[2] (Value): null.
-     */
-    "timezone"?: ((string) | (null));
-    /**
-     * Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. Omitted for a
-     * checkout session credential that doesn't act for the customer the buyer verified. anyOf[1]
-     * (Value): string. Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected.
-     * Omitted for a checkout session credential that doesn't act for the customer the buyer
-     * verified. anyOf[2] (Value): null.
-     */
-    "tracking_url"?: ((string) | (null));
-    /**
-     * End of the promised delivery window, in RFC3339 format. anyOf[1] (Value): string. End of the
-     * promised delivery window, in RFC3339 format. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "window_end_at"?: ((string) | (null));
-    /**
-     * Start of the promised delivery window, in RFC3339 format. anyOf[1] (Value): string. Start of
-     * the promised delivery window, in RFC3339 format. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "window_start_at"?: ((string) | (null));
-};
-/**
- * The rules for an input a delivery method needs, chosen by `type`, such as allowed values, length
- * limits, supported countries, or offered time windows.
- */
-export type DeliveryInputConstraint = {
-    /** Values the input must be one of. [] (Value): string. */
-    "allowed_values"?: Array<string>;
-    /** Earliest time the input can name. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "earliest_at"?: string;
-    /** Format the input must follow. */
-    "format"?: string;
-    /** Latest time the input can name. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "latest_at"?: string;
-    /** Most characters the input can have. Format: int32. */
-    "maximum_length"?: number;
-    /** Fewest characters the input can have. Format: int32. */
-    "minimum_length"?: number;
-    /**
-     * Delivery windows the buyer can choose from. [] (Value): {@link DeliveryWindowRequest}. A
-     * time window a buyer can choose for a delivery, with its start, end, price, and the last
-     * moment it can be chosen.
-     */
-    "offered_windows"?: Array<DeliveryWindowRequest>;
-    /**
-     * Sorted ISO 3166-1 alpha-2 countries the delivery methods can serve, derived from eligibility
-     * and rate-table conditions. Only methods that need this address contribute countries.
-     * Alternative methods are unioned within each choice group; intersect across groups and
-     * intersect with order.tax.supported_countries when the order includes it. A listed country
-     * may still require state, postal code, or other eligibility input. Excludes CU, IR, KP, and
-     * SY; sanctioned regions within UA and RU are excluded when address data identifies them. []
-     * (Value): string.
-     */
-    "supported_countries"?: Array<string>;
-    /**
-     * Kind of input the requirement asks for. Value enum: "string", "address_field", "email",
-     * "phone", "time_window", "coordinate", "caller_supplied_rate".
-     */
-    "type": "string"
-        | "address_field"
-        | "email"
-        | "phone"
-        | "time_window"
-        | "coordinate"
-        | "caller_supplied_rate"
-        | (string & {});
-};
-export type DeliveryInputConstraintPreviousAttributes = {
-    /**
-     * Values the input must be one of. anyOf[1] (Value): Array of string. Values the input must be
-     * one of. anyOf[1][] (Value): string. anyOf[2] (Value): null.
-     */
-    "allowed_values"?: ((Array<string>) | (null));
-    /**
-     * Earliest time the input can name. anyOf[1] (Value): string. Earliest time the input can
-     * name. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "earliest_at"?: ((string) | (null));
-    /**
-     * Format the input must follow. anyOf[1] (Value): string. Format the input must follow.
-     * anyOf[2] (Value): null.
-     */
-    "format"?: ((string) | (null));
-    /**
-     * Latest time the input can name. anyOf[1] (Value): string. Latest time the input can name.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "latest_at"?: ((string) | (null));
-    /**
-     * Most characters the input can have. anyOf[1] (Value): integer. Most characters the input can
-     * have. Format: int32. anyOf[2] (Value): null.
-     */
-    "maximum_length"?: ((number) | (null));
-    /**
-     * Fewest characters the input can have. anyOf[1] (Value): integer. Fewest characters the input
-     * can have. Format: int32. anyOf[2] (Value): null.
-     */
-    "minimum_length"?: ((number) | (null));
-    /**
-     * Delivery windows the buyer can choose from. anyOf[1] (Value): Array of {@link
-     * DeliveryWindowResourcePreviousAttributes}. Delivery windows the buyer can choose from.
-     * anyOf[1][] (Value): {@link DeliveryWindowResourcePreviousAttributes}. anyOf[2] (Value):
-     * null.
-     */
-    "offered_windows"?: ((Array<DeliveryWindowResourcePreviousAttributes>) | (null));
-    /**
-     * Sorted ISO 3166-1 alpha-2 countries the delivery methods can serve, derived from eligibility
-     * and rate-table conditions. Only methods that need this address contribute countries.
-     * Alternative methods are unioned within each choice group; intersect across groups and
-     * intersect with order.tax.supported_countries when the order includes it. A listed country
-     * may still require state, postal code, or other eligibility input. Excludes CU, IR, KP, and
-     * SY; sanctioned regions within UA and RU are excluded when address data identifies them.
-     * anyOf[1] (Value): Array of string. Sorted ISO 3166-1 alpha-2 countries the delivery methods
-     * can serve, derived from eligibility and rate-table conditions. Only methods that need this
-     * address contribute countries. Alternative methods are unioned within each choice group;
-     * intersect across groups and intersect with order.tax.supported_countries when the order
-     * includes it. A listed country may still require state, postal code, or other eligibility
-     * input. Excludes CU, IR, KP, and SY; sanctioned regions within UA and RU are excluded when
-     * address data identifies them. anyOf[1][] (Value): string. anyOf[2] (Value): null.
-     */
-    "supported_countries"?: ((Array<string>) | (null));
-    /**
-     * Kind of input the requirement asks for. Value enum: "string", "address_field", "email",
-     * "phone", "time_window", "coordinate", "caller_supplied_rate". anyOf[1] (Value): string. Kind
-     * of input the requirement asks for. Value enum: "string", "address_field", "email", "phone",
-     * "time_window", "coordinate", "caller_supplied_rate". anyOf[2] (Value): null.
-     */
-    "type"?: (("string"
-        | "address_field"
-        | "email"
-        | "phone"
-        | "time_window"
-        | "coordinate"
-        | "caller_supplied_rate"
-        | (string & {}))
-        | (null));
-};
-/**
- * An input a delivery method needs, such as an address field or time window, with its
- * `field_path`, purpose, and constraint.
- */
-export type DeliveryInputRequirement = {
-    /**
-     * The rules the input must follow. The rules for an input a delivery method needs, chosen by
-     * `type`, such as allowed values, length limits, supported countries, or offered time windows.
-     */
-    "constraint": DeliveryInputConstraint;
-    /**
-     * Choice groups that need this input. [] (Value): string. Example:
-     * "dcgrp_01KEZF7C00KYKJQ897HWM86AT8".
-     */
-    "delivery_choice_group_ids"?: Array<string>;
-    /**
-     * Unique ID of this requirement. Example:
-     * "req_24c2628d965d791d993ab70c2c9f77882cc189e3039ef9ef68bf935e59717580".
-     */
-    "delivery_input_requirement_id": string;
-    /**
-     * Delivery methods that need this input. [] (Value): string. Example:
-     * "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
-     */
-    "delivery_method_ids"?: Array<string>;
-    /**
-     * Delivery options that need this input. Omitted when the requirement applies to the choice
-     * group or method as a whole. [] (Value): string. Example: "dopt_01KEZF7C00JM9TDZQZ5KQJ6923".
-     */
-    "delivery_option_ids"?: Array<string>;
-    /**
-     * Request property to fill in, using the same path as error params. Array templates use [] in
-     * place of an index. Value enum: "destination_address", "destination_address.line1",
-     * "destination_address.line2", "destination_address.city", "destination_address.country",
-     * "destination_address.state", "destination_address.postal_code", "buyer_location",
-     * "buyer_location.address.line1", "buyer_location.address.line2",
-     * "buyer_location.address.city", "buyer_location.address.country",
-     * "buyer_location.address.state", "buyer_location.address.postal_code",
-     * "buyer_location.coordinate", "pickup_location_id", "recipient.name", "recipient.email",
-     * "recipient.phone", "choices[].input.delivery_window_id", "method_results".
-     */
-    "field_path": "destination_address"
-        | "destination_address.line1"
-        | "destination_address.line2"
-        | "destination_address.city"
-        | "destination_address.country"
-        | "destination_address.state"
-        | "destination_address.postal_code"
-        | "buyer_location"
-        | "buyer_location.address.line1"
-        | "buyer_location.address.line2"
-        | "buyer_location.address.city"
-        | "buyer_location.address.country"
-        | "buyer_location.address.state"
-        | "buyer_location.address.postal_code"
-        | "buyer_location.coordinate"
-        | "pickup_location_id"
-        | "recipient.name"
-        | "recipient.email"
-        | "recipient.phone"
-        | "choices[].input.delivery_window_id"
-        | "method_results"
-        | (string & {});
-    /** When the input is needed. Value enum: "quote", "selection", "pickup_availability". */
-    "purpose": "quote" | "selection" | "pickup_availability" | (string & {});
-};
-export type DeliveryInputRequirementPreviousAttributes = {
-    /**
-     * The rules the input must follow. anyOf[1] (Value): {@link
-     * DeliveryInputConstraintPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "constraint"?: ((DeliveryInputConstraintPreviousAttributes) | (null));
-    /**
-     * Choice groups that need this input. anyOf[1] (Value): Array of string. Choice groups that
-     * need this input. anyOf[1][] (Value): string. Example: "dcgrp_01KEZF7C00KYKJQ897HWM86AT8".
-     * anyOf[2] (Value): null.
-     */
-    "delivery_choice_group_ids"?: ((Array<string>) | (null));
-    /**
-     * Unique ID of this requirement. anyOf[1] (Value): string. Unique ID of this requirement.
-     * Example: "req_24c2628d965d791d993ab70c2c9f77882cc189e3039ef9ef68bf935e59717580". anyOf[2]
-     * (Value): null.
-     */
-    "delivery_input_requirement_id"?: ((string) | (null));
-    /**
-     * Delivery methods that need this input. anyOf[1] (Value): Array of string. Delivery methods
-     * that need this input. anyOf[1][] (Value): string. Example:
-     * "dmet_01KEZF7C00YSG3X2D1TZJ36TM0". anyOf[2] (Value): null.
-     */
-    "delivery_method_ids"?: ((Array<string>) | (null));
-    /**
-     * Delivery options that need this input. Omitted when the requirement applies to the choice
-     * group or method as a whole. anyOf[1] (Value): Array of string. Delivery options that need
-     * this input. Omitted when the requirement applies to the choice group or method as a whole.
-     * anyOf[1][] (Value): string. Example: "dopt_01KEZF7C00JM9TDZQZ5KQJ6923". anyOf[2] (Value):
-     * null.
-     */
-    "delivery_option_ids"?: ((Array<string>) | (null));
-    /**
-     * Request property to fill in, using the same path as error params. Array templates use [] in
-     * place of an index. Value enum: "destination_address", "destination_address.line1",
-     * "destination_address.line2", "destination_address.city", "destination_address.country",
-     * "destination_address.state", "destination_address.postal_code", "buyer_location",
-     * "buyer_location.address.line1", "buyer_location.address.line2",
-     * "buyer_location.address.city", "buyer_location.address.country",
-     * "buyer_location.address.state", "buyer_location.address.postal_code",
-     * "buyer_location.coordinate", "pickup_location_id", "recipient.name", "recipient.email",
-     * "recipient.phone", "choices[].input.delivery_window_id", "method_results". anyOf[1] (Value):
-     * string. Request property to fill in, using the same path as error params. Array templates
-     * use [] in place of an index. Value enum: "destination_address", "destination_address.line1",
-     * "destination_address.line2", "destination_address.city", "destination_address.country",
-     * "destination_address.state", "destination_address.postal_code", "buyer_location",
-     * "buyer_location.address.line1", "buyer_location.address.line2",
-     * "buyer_location.address.city", "buyer_location.address.country",
-     * "buyer_location.address.state", "buyer_location.address.postal_code",
-     * "buyer_location.coordinate", "pickup_location_id", "recipient.name", "recipient.email",
-     * "recipient.phone", "choices[].input.delivery_window_id", "method_results". anyOf[2] (Value):
-     * null.
-     */
-    "field_path"?: (("destination_address"
-        | "destination_address.line1"
-        | "destination_address.line2"
-        | "destination_address.city"
-        | "destination_address.country"
-        | "destination_address.state"
-        | "destination_address.postal_code"
-        | "buyer_location"
-        | "buyer_location.address.line1"
-        | "buyer_location.address.line2"
-        | "buyer_location.address.city"
-        | "buyer_location.address.country"
-        | "buyer_location.address.state"
-        | "buyer_location.address.postal_code"
-        | "buyer_location.coordinate"
-        | "pickup_location_id"
-        | "recipient.name"
-        | "recipient.email"
-        | "recipient.phone"
-        | "choices[].input.delivery_window_id"
-        | "method_results"
-        | (string & {}))
-        | (null));
-    /**
-     * When the input is needed. Value enum: "quote", "selection", "pickup_availability". anyOf[1]
-     * (Value): string. When the input is needed. Value enum: "quote", "selection",
-     * "pickup_availability". anyOf[2] (Value): null.
-     */
-    "purpose"?: (("quote" | "selection" | "pickup_availability" | (string & {})) | (null));
 };

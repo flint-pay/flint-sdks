@@ -1,7 +1,6 @@
 import type { WithResponseInfo } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { OrderEditPreview } from '../declarations/types-50.js';
-import type { OrderEditPreviewResponse, OrderEditPreviewsCreateParams } from '../declarations/types-51.js';
+import type { OrderEditPreview, OrderEditPreviewResponse, OrderEditPreviewsCreateParams } from '../declarations/types-51.js';
 import type { RequestOptions } from '../declarations/types-67.js';
 import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
@@ -20,28 +19,19 @@ export type {
 } from '../runtime.js';
 export type {
     OrderEditPreviewsCreateParams,
+    OrderEditPreview,
     OrderEditPreviewResponse,
     OrderEditPreviewRequestInput,
     OrderLineItemModifierRequestModelInput,
     OrderLineItemModifierInputCatalogRequestInput,
     OrderLineItemModifierInputTextRequestInput,
     OrderEditRemovalRequestInput,
+    OrderEditPreviewAddition,
     OrderEditRemoval,
     OrderEditRemovalRequest
 } from '../declarations/types-51.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
+export type { _SdkWithoutIdempotency, WeightRequestInput } from '../declarations/types-87.js';
 export type { RequestOptions } from '../declarations/types-67.js';
-export type {
-    OrderEditPreview,
-    OrderDraftLineItemInventoryDemandRequestInput,
-    OrderDraftLineItemTaxRequestModelInput,
-    OrderDraftLineItemTaxCalculationRequestModelInput,
-    OrderDraftTaxComponentRequestModelInput,
-    OrderDraftTaxJurisdictionRequestModelInput,
-    OrderEditPreviewAddition,
-    OrderEditChargeRefund,
-    OrderDraftLineItemInventoryDemandRequest
-} from '../declarations/types-50.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type {
     CreateOrderLineItemRequestInput,
@@ -50,26 +40,33 @@ export type {
     CreateOrderLineItemInputCustomInput
 } from '../declarations/types-13.js';
 export type { LineItemFulfillmentRequestModelInput, LineItemFulfillmentOriginRequestModelInput } from '../declarations/types-42.js';
-export type { GiftCardPurchaseDetailsRequestInput } from '../declarations/types-31.js';
+export type { GiftCardPurchaseDetailsRequestInput, GiftCardPurchaseRecipientRequestInput } from '../declarations/types-32.js';
 export type { MoneyValueInput, MoneyValue, NextAction } from '../declarations/types-49.js';
-export type { GiftCardPurchaseRecipientRequestInput } from '../declarations/types-32.js';
 export type { ImageReferenceRequestInput, ImageReferenceRequest } from '../declarations/types-33.js';
+export type {
+    OrderDraftLineItemInventoryDemandRequestInput,
+    OrderDraftLineItemTaxRequestModelInput,
+    OrderDraftLineItemTaxCalculationRequestModelInput,
+    OrderDraftTaxComponentRequestModelInput,
+    OrderDraftTaxJurisdictionRequestModelInput,
+    OrderEditChargeRefund,
+    OrderDraftLineItemInventoryDemandRequest
+} from '../declarations/types-50.js';
 export type { MetadataRequestInput, MetadataMap } from '../declarations/types-48.js';
 export type { TextModifierRequestInput, TextModifierRequest } from '../declarations/types-81.js';
 export type { SubscribedLineRequestModelInput } from '../declarations/types-75.js';
 export type { DimensionsRequestInput } from '../declarations/types-27.js';
-export type { WeightRequestInput } from '../declarations/types-86.js';
 export type { RefundChargeInput, RefundDestinationsInput } from '../declarations/types-66.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
 export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
+export { makeCreateOrderLineItemInputBundle } from '../declarations/types-90.js';
 export {
-    makeCreateOrderLineItemInputBundle,
     makeCreateOrderLineItemInputCustom,
     makeCreateOrderLineItemInputVariant,
     makeCreateOrderLineItemRequest
-} from '../declarations/types-90.js';
+} from '../declarations/types-91.js';
 export {
     makeDimensionsRequest,
     makeGiftCardPurchaseDetailsRequest,

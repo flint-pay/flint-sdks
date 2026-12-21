@@ -1,7 +1,19 @@
 [Model index](../MODELS.md)
 
-# CreateSubscriptionPreviewRequestQuantityChangeInput to CustomerReceivableBalancePreviousAttributesInput
+# CreateSubscriptionLineItemRequestInput to CustomerEmailPreferencesInput
 
+- [CreateSubscriptionLineItemRequestInput](CreateSubscriptionLineItemRequestInput.md)
+- [CreateSubscriptionLineItemRequestBundleInput](CreateSubscriptionLineItemRequestBundleInput.md)
+- [CreateSubscriptionLineItemRequestVariantInput](CreateSubscriptionLineItemRequestVariantInput.md)
+- [CreateSubscriptionOfferRequestInput](CreateSubscriptionOfferRequestInput.md)
+- [CreateSubscriptionPlanRequestInput](CreateSubscriptionPlanRequestInput.md)
+- [CreateSubscriptionPreviewRequestInput](CreateSubscriptionPreviewRequestInput.md)
+- [CreateSubscriptionPreviewRequestCreateInput](CreateSubscriptionPreviewRequestCreateInput.md)
+- [CreateSubscriptionPreviewRequestDeliveryMethodUpdateInput](CreateSubscriptionPreviewRequestDeliveryMethodUpdateInput.md)
+- [CreateSubscriptionPreviewRequestDeliveryOptionsInput](CreateSubscriptionPreviewRequestDeliveryOptionsInput.md)
+- [CreateSubscriptionPreviewRequestNextRenewalInput](CreateSubscriptionPreviewRequestNextRenewalInput.md)
+- [CreateSubscriptionPreviewRequestPlanChangeInput](CreateSubscriptionPreviewRequestPlanChangeInput.md)
+- [CreateSubscriptionPreviewRequestPromotionApplyInput](CreateSubscriptionPreviewRequestPromotionApplyInput.md)
 - [CreateSubscriptionPreviewRequestQuantityChangeInput](CreateSubscriptionPreviewRequestQuantityChangeInput.md)
 - [CreateSubscriptionRequestInput](CreateSubscriptionRequestInput.md)
 - [CreateTapToPayReaderRequestInput](CreateTapToPayReaderRequestInput.md)
@@ -90,16 +102,4 @@
 - [CustomerEmailDeliverySettingsInput](CustomerEmailDeliverySettingsInput.md)
 - [CustomerEmailDeliverySettingsRequestInput](CustomerEmailDeliverySettingsRequestInput.md)
 - [CustomerEmailPreferencesInput](CustomerEmailPreferencesInput.md)
-- [CustomerEmailPreferencesResponseInput](CustomerEmailPreferencesResponseInput.md)
-- [CustomerEmailPreferencesUpdatedInstalledMerchantsEventInput](CustomerEmailPreferencesUpdatedInstalledMerchantsEventInput.md)
-- [CustomerEmailPreferencesUpdatedMerchantEventInput](CustomerEmailPreferencesUpdatedMerchantEventInput.md)
-- [CustomerImportEntryRequestInput](CustomerImportEntryRequestInput.md)
-- [CustomerListResponseInput](CustomerListResponseInput.md)
-- [CustomerOnAccountInput](CustomerOnAccountInput.md)
-- [CustomerOnAccountPreviousAttributesInput](CustomerOnAccountPreviousAttributesInput.md)
-- [CustomerOnAccountRequestInput](CustomerOnAccountRequestInput.md)
-- [CustomerPurchasesInput](CustomerPurchasesInput.md)
-- [CustomerPurchasesPreviousAttributesInput](CustomerPurchasesPreviousAttributesInput.md)
-- [CustomerReceivableBalanceInput](CustomerReceivableBalanceInput.md)
-- [CustomerReceivableBalancePreviousAttributesInput](CustomerReceivableBalancePreviousAttributesInput.md)
 

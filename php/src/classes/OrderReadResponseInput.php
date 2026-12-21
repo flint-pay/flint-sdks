@@ -9,7 +9,7 @@ namespace Flint;
 final class OrderReadResponseInput extends Model {
     /** @param array{'data': OrderReadInput|array<array-key, mixed>|\stdClass, 'meta'?: ResponseMetaInput|array<array-key, mixed>|\stdClass, 'request_id': string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('OrderReadResponseInput')); }
-    /** Resource, collection, or operation result returned by this request. A customer's purchase and its payment and fulfillment progress.
+    /** Resource, collection, or operation result returned by this request. An order read with net dispute losses for eligible buyer credentials. A customer's purchase and its payment and fulfillment progress.
      * @return OrderReadInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When data is omitted; use hasData() or valueOrDefault().
      */

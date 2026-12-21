@@ -10,7 +10,7 @@ The delivery options Flint derived for a checkout as a buyer sees them: choice g
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `buyer_reasons` | Required | Array of string | Buyer-safe reasons a choice group has no available option. Groups with an available option contribute no reasons. Merchant configuration details are never included. Items values: [8 declared values](#checkoutderiveddeliveryresource-buyer_reasons--values). |
+| `buyer_reasons` | Required | Array of string | Buyer-safe reasons a choice group has no available option. Groups with an available option contribute no reasons. Merchant configuration details are never included. Items values: [9 declared values](#checkoutderiveddeliveryresource-buyer_reasons--values). |
 | `choice_groups` | Required | Array of [DeliveryQuoteChoiceGroupResource](../models/DeliveryQuoteChoiceGroupResource.md#deliveryquotechoicegroupresource) | Groups of order items that each choose their own delivery option. Empty until the checkout has a delivery quote. |
 | `delivery_quote_id` | Optional | string | ID of the checkout's current delivery quote. Omitted until the checkout has one. Example: `"dqt_01KEZF7C009EB1AVCDJBN4BBVV"`. |
 | `delivery_selection_id` | Required | string or null | Current delivery selection ID after reconciliation. `null` when no selection is current. Assert this value with expected_delivery_selection_id on checkout delivery writes. Example: `"dsel_01KEZF7C00QC35XBXVXQSCEB2D"`. |
@@ -30,4 +30,5 @@ The delivery options Flint derived for a checkout as a buyer sees them: choice g
 - `"no_pickup_location_nearby"`
 - `"unavailable_for_these_items"`
 - `"temporarily_unavailable"`
+- `"out_of_stock"`
 

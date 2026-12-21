@@ -68,11 +68,11 @@ export type { ResourceReference, ResponseMeta, ResponseWarning } from '../declar
 export type { NextAction, MoneyValue } from '../declarations/types-49.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type { UpdateRiskListRequestInput, UpdateRiskListRequest } from '../declarations/types-84.js';
-export type { DisputesAcceptParams } from '../declarations/types-27.js';
+export type { DisputesAcceptParams } from '../declarations/types-28.js';
 export { makeAddRiskListItemsRequest } from '../declarations/types-87.js';
 export { makeCreateRiskListRequest } from '../declarations/types-91.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
-export { makeUpdateRiskListRequest } from '../declarations/types-102.js';
+export { makeUpdateRiskListRequest } from '../declarations/types-103.js';
 export interface RiskListsResource {
     /**
  * Creates an empty list. Rules refer to it by alias, which can't be changed or reused, even after

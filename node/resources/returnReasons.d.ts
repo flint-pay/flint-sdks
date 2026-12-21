@@ -1,6 +1,6 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { CreateReturnReasonResponse } from '../declarations/types-14.js';
+import type { CreateReturnReasonResponse } from '../declarations/types-15.js';
 import type { DeleteReturnReasonResponse } from '../declarations/types-19.js';
 import type { GetReturnReasonResponse } from '../declarations/types-30.js';
 import type { ListReturnReasonsResponse } from '../declarations/types-43.js';
@@ -38,7 +38,7 @@ export type {
     ReturnReasonsUpdateParams
 } from '../declarations/types-70.js';
 export type { RequestOptions } from '../declarations/types-67.js';
-export type { CreateReturnReasonResponse, CreateReturnReasonRequestInput, CreateReturnReasonRequest } from '../declarations/types-14.js';
+export type { CreateReturnReasonResponse, CreateReturnReasonRequestInput, CreateReturnReasonRequest } from '../declarations/types-15.js';
 export type { DeleteReturnReasonResponse } from '../declarations/types-19.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { GetReturnReasonResponse } from '../declarations/types-30.js';
@@ -50,7 +50,7 @@ export type { Credentials } from '../declarations/types-16.js';
 export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { NextAction, MoneyValue } from '../declarations/types-49.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
-export type { DisputesAcceptParams } from '../declarations/types-27.js';
+export type { DisputesAcceptParams } from '../declarations/types-28.js';
 export { makeCreateReturnReasonRequest } from '../declarations/types-91.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
 export { makeUpdateReturnReasonRequest } from '../declarations/types-102.js';

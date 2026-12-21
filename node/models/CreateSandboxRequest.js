@@ -1,12 +1,12 @@
-import { d441 as c0 } from '../descriptors/data/27.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
-import { d8610 as c1, d8611 as c4, d8612 as c5 } from '../descriptors/data/381.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
-import { d8582 as c2 } from '../descriptors/data/379.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
-import { d11679 as c3, d11680 as c6, d11681 as c7 } from '../descriptors/data/564.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
-import { d441 as d441 } from '../descriptors/data/27.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d449 as c0 } from '../descriptors/data/27.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
+import { d8634 as c1, d8635 as c4, d8636 as c5 } from '../descriptors/data/382.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
+import { d8604 as c2 } from '../descriptors/data/380.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
+import { d11718 as c3, d11719 as c6, d11720 as c7 } from '../descriptors/data/566.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
+import { d449 as d449 } from '../descriptors/data/27.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d441;
+const read = d449;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["CreateSandboxRequest"]:c0(),["SharedCodec369"]:c1(),["SharedCodec5"]:c2(),["SharedCodec629"]:c3(),["SharedCodec630"]:c4(),["SharedCodec631"]:c5(),["SharedCodec632"]:c6(),["SharedCodec633"]:c7()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["CreateSandboxRequest"]:c0(),["SharedCodec388"]:c1(),["SharedCodec5"]:c2(),["SharedCodec647"]:c3(),["SharedCodec648"]:c4(),["SharedCodec649"]:c5(),["SharedCodec650"]:c6(),["SharedCodec651"]:c7()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makeCreateSandboxRequest(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

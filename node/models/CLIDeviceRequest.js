@@ -1,7 +1,7 @@
-import { d141 as c0 } from '../descriptors/data/7.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
-import { d141 as d141 } from '../descriptors/data/7.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d149 as c0 } from '../descriptors/data/7.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
+import { d149 as d149 } from '../descriptors/data/7.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d141;
+const read = d149;
 let prepared;
 function codec() { return prepared ??= preparedCodec(read(), {["CLIDeviceRequest"]:c0()}); }
 export { codec as _validate };

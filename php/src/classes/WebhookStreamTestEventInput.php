@@ -6,7 +6,7 @@ namespace Flint;
  * @property-read string $webhook_event_id
  * Presence-aware input; omitted fields throw when accessed. */
 final class WebhookStreamTestEventInput extends Model {
-    /** @param array{'delivery_method': string, 'webhook_event_id': string}|object $values */
+    /** @param array{'delivery_method'?: string, 'webhook_event_id': string}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('WebhookStreamTestEventInput')); }
     /** This event is available through the webhook event stream. Value enum: "listener_stream".
      * @return string

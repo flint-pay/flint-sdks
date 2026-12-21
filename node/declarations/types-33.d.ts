@@ -1,3 +1,8 @@
+import type { InputValue } from '../runtime.js';
+import type { LookupGiftCardRequestInput } from './types-43.js';
+import type { RotateGiftCardCodeRequestInput } from './types-73.js';
+import type { UnfreezeGiftCardRequestInput, UpdateGiftCardRequestInput } from './types-82.js';
+import type { ResponseMeta, ResourceReference } from './types-68.js';
 import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-49.js';
 import type {
     MerchantWebhookEnvelope,
@@ -6,27 +11,248 @@ import type {
     ModifierRequest,
     ModifierRequestInput
 } from './types-48.js';
-import type { ResourceReference, ResponseMeta } from './types-68.js';
-import type { ErrorDetail } from './types-28.js';
+import type { ErrorDetail, DisputesAcceptParams } from './types-28.js';
 import type { GiftCardFundingSource } from './types-30.js';
 import type {
     GiftCardFundingSourceRequestInput,
     GiftCardNotificationRecipient,
-    GiftCardNotificationRecipientInput,
-    GiftCardProductConfiguration,
-    GiftCardProductConfigurationRequestInput
+    GiftCardNotificationRecipientInput
 } from './types-31.js';
 import type { CreateProductOptionRequest, CreateProductOptionRequestInput } from './types-14.js';
-import type { Dimensions, DimensionsRequestInput, DisputesAcceptParams } from './types-27.js';
-import type { InventoryItemCreateRequest, InventoryItemCreateRequestInput, InventoryLevel } from './types-34.js';
+import type { Dimensions, DimensionsRequestInput } from './types-27.js';
+import type { GiftCardProductConfiguration, GiftCardProductConfigurationRequestInput } from './types-32.js';
+import type { InventoryItemCreateRequest, InventoryItemCreateRequestInput } from './types-34.js';
 import type { LicenseKeyConfigurationRequest, LicenseKeyConfigurationRequestInput } from './types-41.js';
-import type { ProductVariantSelectedOptionRequest, ProductVariantSelectedOptionRequestInput } from './types-62.js';
+import type { ProductVariantSelectedOptionRequest, ProductVariantSelectedOptionRequestInput } from './types-63.js';
 import type { QuantityPriceBreak, QuantityPriceBreakRequestInput } from './types-65.js';
-import type { Weight, WeightRequestInput } from './types-86.js';
-import type { InputValue } from '../runtime.js';
-import type { CreateImportEntriesRequestInput, CreateImportRequestInput, CreateInventoryAdjustmentRequestInput } from './types-11.js';
+import type { Weight, WeightRequestInput } from './types-87.js';
+import type { CreateImportEntriesRequestInput, CreateImportRequestInput } from './types-11.js';
 import type { TextModifierConfigRequest, TextModifierConfigRequestInput } from './types-81.js';
 import type { InventorySourceSystem } from './types-36.js';
+export type GiftCardsLookupParams = (InputValue<LookupGiftCardRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type GiftCardsRotateCodeParams = (InputValue<RotateGiftCardCodeRequestInput>
+    | {
+    "expected_version"?: never;
+    "notification"?: never;
+})
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type GiftCardsUnfreezeParams = (InputValue<UnfreezeGiftCardRequestInput> | {
+    "expected_version"?: never;
+})
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type GiftCardsUpdateParams = (InputValue<UpdateGiftCardRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+/**
+ * Result of linking a guest's purchases to a customer, with the customer, the email, and the
+ * number of orders linked.
+ */
+export type GuestPurchaseLink = {
+    /**
+     * ID of the customer the guest purchases now belong to. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id": string;
+    /** The verified email address whose guest purchases were linked. */
+    "email": string;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "linked_at": string;
+    /** Number of guest orders linked to the customer by this request. Format: int64. */
+    "linked_order_count": number;
+};
+/** A response containing `GuestPurchaseLink` data. */
+export type GuestPurchaseLinkResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. Result of linking a
+     * guest's purchases to a customer, with the customer, the email, and the number of orders
+     * linked.
+     */
+    "data": GuestPurchaseLink;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** Pauses fulfillment work with a required merchant hold reason. */
+export type HoldFulfillmentRequest = {
+    /**
+     * Whether to send or suppress the buyer notification for this action. Value enum: "send",
+     * "suppress".
+     */
+    "buyer_notification_behavior"?: "send" | "suppress" | (string & {});
+    /** Resource version the caller last read. Format: uint64. minimum: 1. */
+    "expected_version"?: number;
+    /**
+     * When the action occurred, as an RFC 3339 timestamp. On complete, also records completion
+     * evidence. Use a time on or after the order's creation. Format: date-time. minLength: 1.
+     * Example: "2026-08-02T16:00:00Z".
+     */
+    "occurred_at"?: string;
+    /**
+     * Why fulfillment work is paused or the service appointment was missed. Value enum:
+     * "inventory_issue", "address_issue", "customer_request", "provider_issue",
+     * "scheduling_issue", "fraud_review", "other".
+     */
+    "reason": "inventory_issue"
+        | "address_issue"
+        | "customer_request"
+        | "provider_issue"
+        | "scheduling_issue"
+        | "fraud_review"
+        | "other"
+        | (string & {});
+    /**
+     * Your internal note explaining this transition. Not included in buyer emails. minLength: 1.
+     * maxLength: 500.
+     */
+    "reason_message"?: string;
+};
+/** Pauses fulfillment work with a required merchant hold reason. */
+export type HoldFulfillmentRequestInput = {
+    /**
+     * Whether to send or suppress the buyer notification for this action. Value enum: "send",
+     * "suppress".
+     */
+    "buyer_notification_behavior"?: "send" | "suppress";
+    /** Resource version the caller last read. Format: uint64. minimum: 1. */
+    "expected_version"?: number;
+    /**
+     * When the action occurred, as an RFC 3339 timestamp. On complete, also records completion
+     * evidence. Use a time on or after the order's creation. Format: date-time. minLength: 1.
+     * Example: "2026-08-02T16:00:00Z".
+     */
+    "occurred_at"?: string | globalThis.Date;
+    /**
+     * Why fulfillment work is paused or the service appointment was missed. Value enum:
+     * "inventory_issue", "address_issue", "customer_request", "provider_issue",
+     * "scheduling_issue", "fraud_review", "other".
+     */
+    "reason": "inventory_issue"
+        | "address_issue"
+        | "customer_request"
+        | "provider_issue"
+        | "scheduling_issue"
+        | "fraud_review"
+        | "other";
+    /**
+     * Your internal note explaining this transition. Not included in buyer emails. minLength: 1.
+     * maxLength: 500.
+     */
+    "reason_message"?: string;
+};
+/** An image with its URL, size, and alt text. */
+export type Image = {
+    /** Alternative text describing the image for accessibility. */
+    "alt"?: string;
+    /** Image height in pixels, when known. Format: int32. */
+    "height": number;
+    /** URL of the image. */
+    "url": string;
+    /** Image width in pixels, when known. Format: int32. */
+    "width": number;
+};
+/** An image attached to a resource, with its display properties and attachment metadata. */
+export type ImageAttachment = {
+    /** Alternative text describing the image for accessibility. */
+    "alt"?: string;
+    /**
+     * Identifier of the file attached as this image. Example: "file_01KEZF7C00BZ179303GY9R0P03".
+     */
+    "file_id"?: string;
+    /** Image height in pixels, when known. Format: int32. */
+    "height": number;
+    /**
+     * Caller-owned reference identifying this attachment within its gallery. minLength: 1.
+     * maxLength: 255.
+     */
+    "source_reference"?: string;
+    /** URL of the image. */
+    "url": string;
+    /** Image width in pixels, when known. Format: int32. */
+    "width": number;
+};
 export type ImageAttachmentPreviousAttributes = {
     /**
      * Alternative text describing the image for accessibility. anyOf[1] (Value): string.
@@ -275,7 +501,7 @@ export type Import = {
      * The number of records kept in the current or most recent removal run. Zero until removal
      * runs. Format: int32.
      */
-    "kept_count": number;
+    "kept_count"?: number;
     /** The label supplied when this import was created. Null when the caller omitted the label. */
     "name": string | null;
     /** The number of entries waiting to be processed. Format: int32. */
@@ -294,11 +520,11 @@ export type Import = {
      * The state of record removal. Null when removal has not been requested. Value enum:
      * "processing", "completed", null.
      */
-    "removal_status": "processing" | "completed" | null | (string & {}) | null;
+    "removal_status"?: "processing" | "completed" | null | (string & {}) | null;
     /**
      * The number of records removed across removal runs. Zero until removal runs. Format: int32.
      */
-    "removed_count": number;
+    "removed_count"?: number;
     /** Whether Flint sends ordinary events for records created or removed by this import. */
     "send_webhook_events": boolean;
     /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
@@ -332,13 +558,13 @@ export type ImportCanceledEvent = ((Exclude<MerchantWebhookEnvelope & object, re
             "failed_count": number;
             "import_id": string;
             "import_type": "customers" | "products" | "gift_cards" | (string & {});
-            "kept_count": number;
+            "kept_count"?: number;
             "name": string | null;
             "pending_count": number;
             "pending_reason"?: "queued" | "approval_required" | (string & {});
             "pending_value_money"?: MoneyValue;
-            "removal_status": "processing" | "completed" | null | (string & {}) | null;
-            "removed_count": number;
+            "removal_status"?: "processing" | "completed" | null | (string & {}) | null;
+            "removed_count"?: number;
             "send_webhook_events": boolean;
             "started_at"?: string;
             "status": "draft" | "pending" | "processing" | "completed" | "canceled" | "expired" | (string & {});
@@ -395,13 +621,13 @@ export type ImportCompletedEvent = ((Exclude<MerchantWebhookEnvelope & object, r
             "failed_count": number;
             "import_id": string;
             "import_type": "customers" | "products" | "gift_cards" | (string & {});
-            "kept_count": number;
+            "kept_count"?: number;
             "name": string | null;
             "pending_count": number;
             "pending_reason"?: "queued" | "approval_required" | (string & {});
             "pending_value_money"?: MoneyValue;
-            "removal_status": "processing" | "completed" | null | (string & {}) | null;
-            "removed_count": number;
+            "removal_status"?: "processing" | "completed" | null | (string & {}) | null;
+            "removed_count"?: number;
             "send_webhook_events": boolean;
             "started_at"?: string;
             "status": "draft" | "pending" | "processing" | "completed" | "canceled" | "expired" | (string & {});
@@ -474,7 +700,7 @@ export type ImportEntry = {
      * {@link ImportEntryRemoval}. The result of checking a record for removal. anyOf[2] (Value):
      * null.
      */
-    "removal": ((ImportEntryRemoval) | (null));
+    "removal"?: ((ImportEntryRemoval) | (null));
     /**
      * The record this entry created or matched. Can also be present when a product was created but
      * its opening stock failed. A reference to the record associated with an import entry.
@@ -2544,308 +2770,3 @@ export type InventoryAdjustmentLine = {
     /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
     "quarantined_quantity_delta": number;
 };
-/** A page of `InventoryAdjustment` objects. */
-export type InventoryAdjustmentListResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * InventoryAdjustment}. A recorded stock change with its reason and the quantity changes Flint
-     * computed.
-     */
-    "data": Array<InventoryAdjustment>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/**
- * One line of an inventory quantity adjustment: a `quantity` of an item at a Location, in the
- * given `condition`.
- */
-export type InventoryAdjustmentQuantityLineRequest = {
-    /**
-     * Condition of the units. Defaults to `sellable`. Default: "sellable". Value enum: "sellable",
-     * "quality_control", "damaged", "quarantined".
-     */
-    "condition"?: "sellable" | "quality_control" | "damaged" | "quarantined" | (string & {});
-    /**
-     * ID of the inventory item the stock is for. minLength: 1. Example:
-     * "invi_01KEZF7C00A6YEM25MTHW2MPZY".
-     */
-    "inventory_item_id": string;
-    /**
-     * ID of the Location that holds the stock. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id": string;
-    /**
-     * Units this line records. Must be at least 1. Whole-number quantity; fractional quantities
-     * are not supported. Format: int64. minimum: 1.
-     */
-    "quantity": number;
-};
-/**
- * One line of an inventory quantity adjustment: a `quantity` of an item at a Location, in the
- * given `condition`.
- */
-export type InventoryAdjustmentQuantityLineRequestInput = {
-    /**
-     * Condition of the units. Defaults to `sellable`. Default: "sellable". Value enum: "sellable",
-     * "quality_control", "damaged", "quarantined".
-     */
-    "condition"?: "sellable" | "quality_control" | "damaged" | "quarantined";
-    /**
-     * ID of the inventory item the stock is for. minLength: 1. Example:
-     * "invi_01KEZF7C00A6YEM25MTHW2MPZY".
-     */
-    "inventory_item_id": string;
-    /**
-     * ID of the Location that holds the stock. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id": string;
-    /**
-     * Units this line records. Must be at least 1. Whole-number quantity; fractional quantities
-     * are not supported. Format: int64. minimum: 1.
-     */
-    "quantity": number;
-};
-/** A response containing `InventoryAdjustment` data. */
-export type InventoryAdjustmentResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. A recorded stock change
-     * with its reason and the quantity changes Flint computed.
-     */
-    "data": InventoryAdjustment;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/**
- * Inventory adjustment and the levels it changed. inventory_adjustment is the primary resource and
- * expected_version target.
- */
-export type InventoryAdjustmentResult = {
-    /**
-     * The recorded adjustment. A recorded stock change with its reason and the quantity changes
-     * Flint computed.
-     */
-    "inventory_adjustment": InventoryAdjustment;
-    /**
-     * Post-commit state of every level this command touched, one entry per level. A replay returns
-     * the levels the original command produced. Empty when no levels changed. [] (Value): {@link
-     * InventoryLevel}. The quantity state of one inventory item at one Location.
-     */
-    "inventory_levels": Array<InventoryLevel>;
-};
-/** A response containing `InventoryAdjustmentResult` data. */
-export type InventoryAdjustmentResultResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. Inventory adjustment and
-     * the levels it changed. inventory_adjustment is the primary resource and expected_version
-     * target.
-     */
-    "data": InventoryAdjustmentResult;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/**
- * One line of an inventory adjustment that sets absolute quantities for an item at a Location.
- * Omitted quantities stay unchanged.
- */
-export type InventoryAdjustmentSetLineRequest = ({
-    /**
-     * Absolute damaged quantity to record. Omit to leave it unchanged. Whole-number quantity;
-     * fractional quantities are not supported. Format: int64. minimum: 0.
-     */
-    "damaged_quantity"?: number;
-    /**
-     * Refuse the line unless the level's `physical_version` still equals this value. A level that
-     * doesn't exist yet has physical version 0. Holds and commitments do not change it. Format:
-     * int64. minimum: 0.
-     */
-    "expected_physical_version"?: number;
-    /**
-     * ID of the inventory item the stock is for. minLength: 1. Example:
-     * "invi_01KEZF7C00A6YEM25MTHW2MPZY".
-     */
-    "inventory_item_id": string;
-    /**
-     * ID of the Location that holds the stock. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id": string;
-    /**
-     * Absolute on-hand quantity to record. Omit to leave it unchanged. Whole-number quantity;
-     * fractional quantities are not supported. Format: int64. minimum: 0.
-     */
-    "on_hand_quantity"?: number;
-    /**
-     * Absolute quality-control quantity to record. Omit to leave it unchanged. Whole-number
-     * quantity; fractional quantities are not supported. Format: int64. minimum: 0.
-     */
-    "quality_control_quantity"?: number;
-    /**
-     * Absolute quarantined quantity to record. Omit to leave it unchanged. Whole-number quantity;
-     * fractional quantities are not supported. Format: int64. minimum: 0.
-     */
-    "quarantined_quantity"?: number;
-    /**
-     * Monotonic sequence of this observation in the source system. Flint refuses a value that is
-     * not greater than the last accepted one for the same source, item, and Location. Format:
-     * int64. minimum: 1.
-     */
-    "source_observation_sequence"?: number;
-})
-    & (({
-    /**
-     * Absolute on-hand quantity to record. Omit to leave it unchanged. Whole-number quantity;
-     * fractional quantities are not supported. Format: int64. minimum: 0.
-     */
-    "on_hand_quantity": number;
-})
-    | ({
-    /**
-     * Absolute quality-control quantity to record. Omit to leave it unchanged. Whole-number
-     * quantity; fractional quantities are not supported. Format: int64. minimum: 0.
-     */
-    "quality_control_quantity": number;
-})
-    | ({
-    /**
-     * Absolute damaged quantity to record. Omit to leave it unchanged. Whole-number quantity;
-     * fractional quantities are not supported. Format: int64. minimum: 0.
-     */
-    "damaged_quantity": number;
-})
-    | ({
-    /**
-     * Absolute quarantined quantity to record. Omit to leave it unchanged. Whole-number quantity;
-     * fractional quantities are not supported. Format: int64. minimum: 0.
-     */
-    "quarantined_quantity": number;
-})
-    | (Record<string, unknown>));
-/**
- * One line of an inventory adjustment that sets absolute quantities for an item at a Location.
- * Omitted quantities stay unchanged.
- */
-export type InventoryAdjustmentSetLineRequestInput = ({
-    /**
-     * Absolute damaged quantity to record. Omit to leave it unchanged. Whole-number quantity;
-     * fractional quantities are not supported. Format: int64. minimum: 0.
-     */
-    "damaged_quantity"?: number;
-    /**
-     * Refuse the line unless the level's `physical_version` still equals this value. A level that
-     * doesn't exist yet has physical version 0. Holds and commitments do not change it. Format:
-     * int64. minimum: 0.
-     */
-    "expected_physical_version"?: number;
-    /**
-     * ID of the inventory item the stock is for. minLength: 1. Example:
-     * "invi_01KEZF7C00A6YEM25MTHW2MPZY".
-     */
-    "inventory_item_id": string;
-    /**
-     * ID of the Location that holds the stock. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id": string;
-    /**
-     * Absolute on-hand quantity to record. Omit to leave it unchanged. Whole-number quantity;
-     * fractional quantities are not supported. Format: int64. minimum: 0.
-     */
-    "on_hand_quantity"?: number;
-    /**
-     * Absolute quality-control quantity to record. Omit to leave it unchanged. Whole-number
-     * quantity; fractional quantities are not supported. Format: int64. minimum: 0.
-     */
-    "quality_control_quantity"?: number;
-    /**
-     * Absolute quarantined quantity to record. Omit to leave it unchanged. Whole-number quantity;
-     * fractional quantities are not supported. Format: int64. minimum: 0.
-     */
-    "quarantined_quantity"?: number;
-    /**
-     * Monotonic sequence of this observation in the source system. Flint refuses a value that is
-     * not greater than the last accepted one for the same source, item, and Location. Format:
-     * int64. minimum: 1.
-     */
-    "source_observation_sequence"?: number;
-})
-    & (({
-    /**
-     * Absolute on-hand quantity to record. Omit to leave it unchanged. Whole-number quantity;
-     * fractional quantities are not supported. Format: int64. minimum: 0.
-     */
-    "on_hand_quantity": number;
-})
-    | ({
-    /**
-     * Absolute quality-control quantity to record. Omit to leave it unchanged. Whole-number
-     * quantity; fractional quantities are not supported. Format: int64. minimum: 0.
-     */
-    "quality_control_quantity": number;
-})
-    | ({
-    /**
-     * Absolute damaged quantity to record. Omit to leave it unchanged. Whole-number quantity;
-     * fractional quantities are not supported. Format: int64. minimum: 0.
-     */
-    "damaged_quantity": number;
-})
-    | ({
-    /**
-     * Absolute quarantined quantity to record. Omit to leave it unchanged. Whole-number quantity;
-     * fractional quantities are not supported. Format: int64. minimum: 0.
-     */
-    "quarantined_quantity": number;
-}));
-export type InventoryAdjustmentsCreateParams = (CreateInventoryAdjustmentRequestInput)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type InventoryAdjustmentsGetParams = DisputesAcceptParams;

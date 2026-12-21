@@ -10,7 +10,7 @@ namespace Flint;
  * @property-read string $recipient_email
  * Presence-aware response; omitted optional fields return null. */
 final class CheckoutOnAccountTerms extends Model {
-    /** @param array{'due_date': string, 'invoice_number': string|null, 'invoice_public_url': string|null, 'payment_term_name': string, 'po_number': string|null, 'recipient_email': string, ...}|object $values */
+    /** @param array{'due_date': string, 'invoice_number': string|null, 'invoice_public_url': string|null, 'payment_term_name': string, 'po_number'?: string|null, 'recipient_email': string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CheckoutOnAccountTerms')); }
     /** The date an invoice issued now would be due, in the merchant's invoice timezone. Format: date.
      * @return string

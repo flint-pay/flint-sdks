@@ -7,13 +7,14 @@ namespace Flint;
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $discount_money
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $inclusive_tax_money
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $invoice_late_fee_money
+ * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $late_fee_money
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $requested_tip_money
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $subtotal_money
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $tax_money
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $total_money
  * Presence-aware input; omitted fields throw when accessed. */
 final class PricingAmountsInput extends Model {
-    /** @param array{'additive_tax_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'charge_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'discount_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'inclusive_tax_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'invoice_late_fee_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'requested_tip_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'subtotal_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'tax_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'total_money': MoneyValueInput|array<array-key, mixed>|\stdClass, ...}|object $values */
+    /** @param array{'additive_tax_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'charge_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'discount_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'inclusive_tax_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'invoice_late_fee_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'late_fee_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'requested_tip_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'subtotal_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'tax_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'total_money': MoneyValueInput|array<array-key, mixed>|\stdClass, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PricingAmountsInput')); }
     /** Tax added on top of prices, included in total_money. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValueInput|array<array-key, mixed>|\stdClass
@@ -45,6 +46,12 @@ final class PricingAmountsInput extends Model {
      */
     public function getInvoiceLateFeeMoney(): mixed { return $this->get('invoice_late_fee_money'); }
     public function hasInvoiceLateFeeMoney(): bool { return $this->has('invoice_late_fee_money'); }
+    /** Invoice late fees after waivers. Included in total_money on order reads, lists, PayOrder responses, and order webhook snapshots. Omitted when there is no fee. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * @return MoneyValueInput|array<array-key, mixed>|\stdClass
+     * @throws SdkError When late_fee_money is omitted; use hasLateFeeMoney() or valueOrDefault().
+     */
+    public function getLateFeeMoney(): mixed { return $this->get('late_fee_money'); }
+    public function hasLateFeeMoney(): bool { return $this->has('late_fee_money'); }
     /** Tip money included in the price. After payment, it includes the original settled tip. Each tip reports any refund in its refunded_money field. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValueInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When requested_tip_money is omitted; use hasRequestedTipMoney() or valueOrDefault().

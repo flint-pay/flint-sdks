@@ -1,23 +1,490 @@
 import type {
+    PromotionRuleGroupRequest,
+    PromotionSchedule,
+    PromotionRuleGroupRequestInput,
+    PromotionRuleGroupPreviousAttributes,
+    PromotionSchedulePreviousAttributes,
+    PromotionRuleGroup
+} from './types-64.js';
+import type {
     LoyaltyEarningScheduleRequestInput,
     LoyaltyEarningRule,
     LoyaltyEarningRulePreviousAttributes,
     LoyaltyAccountsDeleteParams
 } from './types-43.js';
-import type {
-    PromotionRuleGroupRequestInput,
-    PromotionRuleGroup,
-    PromotionRuleGroupPreviousAttributes,
-    PromotionRuleGroupRequest
-} from './types-64.js';
 import type { MetadataMap, MerchantWebhookEnvelope } from './types-48.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { ResponseMeta } from './types-68.js';
 import type { InputValue } from '../runtime.js';
-import type { CreateLoyaltyProgramRequestInput, CreateLoyaltyRewardRequestInput } from './types-12.js';
-import type { DisputesAcceptParams } from './types-27.js';
+import type { CreateLoyaltyProgramRequestInput } from './types-12.js';
+import type { DisputesAcceptParams } from './types-28.js';
 import type { UpdateLoyaltyProgramRequestInput } from './types-83.js';
 import type { MoneyValue, MoneyValuePreviousAttributes } from './types-49.js';
+/** The `item` variant of `LoyaltyEarningRuleCreateInput`. */
+export type LoyaltyItemEarningRuleCreateRequest = {
+    /**
+     * Matches orders by order.subtotal, order.merchandise_subtotal_before_discounts,
+     * order.merchandise_subtotal_after_line_item_discounts, customer.segment, or
+     * customer.is_merchant_verified. anyOf[1] (Value): {@link PromotionRuleGroupRequest}. A rule
+     * group is an object with exactly one nonempty all (AND) or any (OR) array of rules or nested
+     * groups. Arrays, empty groups, and a rules key are invalid. Omit the field for no rules, or
+     * send null where the field is clearable. Responses list rules before nested groups. Under
+     * any, a nested group containing only one rule reads back as that rule. Under all, nested
+     * groups keep their boundaries to preserve matched_items.subtotal scope. These deterministic
+     * normalizations stabilize after one round trip. matched_items.subtotal sums the line items
+     * matched by the line_item.* rules in the same all group, including its nested groups.
+     * anyOf[2] (Value): null.
+     */
+    "eligibility_rules"?: ((PromotionRuleGroupRequest) | (null) | (unknown));
+    /**
+     * Matches eligible items by line_item.product_id, line_item.variant_id, line_item.bundle_id,
+     * or line_item.categories. A rule group is an object with exactly one nonempty all (AND) or
+     * any (OR) array of rules or nested groups. Arrays, empty groups, and a rules key are invalid.
+     * Omit the field for no rules, or send null where the field is clearable. Responses list rules
+     * before nested groups. Under any, a nested group containing only one rule reads back as that
+     * rule. Under all, nested groups keep their boundaries to preserve matched_items.subtotal
+     * scope. These deterministic normalizations stabilize after one round trip.
+     * matched_items.subtotal sums the line items matched by the line_item.* rules in the same all
+     * group, including its nested groups.
+     */
+    "item_rules": PromotionRuleGroupRequest;
+    /**
+     * Name shown to buyers. Send null for an unnamed rule. Surrounding whitespace is trimmed
+     * before length validation. A supplied value cannot be blank; use null where clearing is
+     * supported. minLength: 1. maxLength: 255.
+     */
+    "name"?: string | null;
+    /**
+     * Number of points earned each time this rule awards points. Format: int64. minimum: 1.
+     * maximum: 1000000.
+     */
+    "points": number;
+    /**
+     * When the rule applies. Null when there is no schedule. anyOf[1] (Value): {@link
+     * PromotionSchedule}. Replaced as a whole: send every schedule field you want to keep.
+     * minProperties: 1. anyOf[2] (Value): null.
+     */
+    "schedule"?: ((PromotionSchedule) | (null));
+    /** Selects how the rule earns points. Value enum: "item". */
+    "type": "item" | (string & {});
+};
+/** The `item` variant of `LoyaltyEarningRuleCreateInput`. */
+export type LoyaltyItemEarningRuleCreateRequestInput = {
+    /**
+     * Matches orders by order.subtotal, order.merchandise_subtotal_before_discounts,
+     * order.merchandise_subtotal_after_line_item_discounts, customer.segment, or
+     * customer.is_merchant_verified. anyOf[1] (Value): {@link PromotionRuleGroupRequestInput}. A
+     * rule group is an object with exactly one nonempty all (AND) or any (OR) array of rules or
+     * nested groups. Arrays, empty groups, and a rules key are invalid. Omit the field for no
+     * rules, or send null where the field is clearable. Responses list rules before nested groups.
+     * Under any, a nested group containing only one rule reads back as that rule. Under all,
+     * nested groups keep their boundaries to preserve matched_items.subtotal scope. These
+     * deterministic normalizations stabilize after one round trip. matched_items.subtotal sums the
+     * line items matched by the line_item.* rules in the same all group, including its nested
+     * groups. anyOf[2] (Value): null.
+     */
+    "eligibility_rules"?: ((PromotionRuleGroupRequestInput) | (null));
+    /**
+     * Matches eligible items by line_item.product_id, line_item.variant_id, line_item.bundle_id,
+     * or line_item.categories. A rule group is an object with exactly one nonempty all (AND) or
+     * any (OR) array of rules or nested groups. Arrays, empty groups, and a rules key are invalid.
+     * Omit the field for no rules, or send null where the field is clearable. Responses list rules
+     * before nested groups. Under any, a nested group containing only one rule reads back as that
+     * rule. Under all, nested groups keep their boundaries to preserve matched_items.subtotal
+     * scope. These deterministic normalizations stabilize after one round trip.
+     * matched_items.subtotal sums the line items matched by the line_item.* rules in the same all
+     * group, including its nested groups.
+     */
+    "item_rules": PromotionRuleGroupRequestInput;
+    /**
+     * Name shown to buyers. Send null for an unnamed rule. Surrounding whitespace is trimmed
+     * before length validation. A supplied value cannot be blank; use null where clearing is
+     * supported. minLength: 1. maxLength: 255.
+     */
+    "name"?: string | null;
+    /**
+     * Number of points earned each time this rule awards points. Format: int64. minimum: 1.
+     * maximum: 1000000.
+     */
+    "points": number;
+    /**
+     * When the rule applies. Null when there is no schedule. anyOf[1] (Value): {@link
+     * LoyaltyEarningScheduleRequestInput}. Replaced as a whole: send every schedule field you want
+     * to keep. minProperties: 1. anyOf[2] (Value): null.
+     */
+    "schedule"?: ((LoyaltyEarningScheduleRequestInput) | (null));
+    /** Selects how the rule earns points. Value enum: "item". */
+    "type": "item";
+};
+export type LoyaltyItemEarningRulePreviousAttributes = {
+    /**
+     * Matches orders by order.subtotal, order.merchandise_subtotal_before_discounts,
+     * order.merchandise_subtotal_after_line_item_discounts, customer.segment, or
+     * customer.is_merchant_verified. Null when the rule has no additional conditions. anyOf[1]
+     * (Value): ({@link PromotionRuleGroupPreviousAttributes} or null). Matches orders by
+     * order.subtotal, order.merchandise_subtotal_before_discounts,
+     * order.merchandise_subtotal_after_line_item_discounts, customer.segment, or
+     * customer.is_merchant_verified. Null when the rule has no additional conditions.
+     * anyOf[1].anyOf[1] (Value): {@link PromotionRuleGroupPreviousAttributes}. A rule group is an
+     * object with exactly one nonempty all (AND) or any (OR) array of rules or nested groups.
+     * Arrays, empty groups, and a rules key are invalid. Omit the field for no rules, or send null
+     * where the field is clearable. Responses list rules before nested groups. Under any, a nested
+     * group containing only one rule reads back as that rule. Under all, nested groups keep their
+     * boundaries to preserve matched_items.subtotal scope. These deterministic normalizations
+     * stabilize after one round trip. matched_items.subtotal sums the line items matched by the
+     * line_item.* rules in the same all group, including its nested groups. anyOf[1].anyOf[2]
+     * (Value): null. anyOf[2] (Value): null.
+     */
+    "eligibility_rules"?: (((((PromotionRuleGroupPreviousAttributes) | (null) | (unknown)))) | (null) | (unknown));
+    /**
+     * Matches eligible items by line_item.product_id, line_item.variant_id, line_item.bundle_id,
+     * or line_item.categories. anyOf[1] (Value): {@link PromotionRuleGroupPreviousAttributes}. A
+     * rule group is an object with exactly one nonempty all (AND) or any (OR) array of rules or
+     * nested groups. Arrays, empty groups, and a rules key are invalid. Omit the field for no
+     * rules, or send null where the field is clearable. Responses list rules before nested groups.
+     * Under any, a nested group containing only one rule reads back as that rule. Under all,
+     * nested groups keep their boundaries to preserve matched_items.subtotal scope. These
+     * deterministic normalizations stabilize after one round trip. matched_items.subtotal sums the
+     * line items matched by the line_item.* rules in the same all group, including its nested
+     * groups. anyOf[2] (Value): null.
+     */
+    "item_rules"?: ((PromotionRuleGroupPreviousAttributes) | (null) | (unknown));
+    /**
+     * The owned rule ID. Omit on update to add a new rule. anyOf[1] (Value): string. The owned
+     * rule ID. Omit on update to add a new rule. minLength: 1. pattern:
+     * ^lyer_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyer_01KEZF7C00DE33BV27G0AAT1KS". anyOf[2]
+     * (Value): null.
+     */
+    "loyalty_earning_rule_id"?: ((string) | (null));
+    /**
+     * Name shown to buyers. Null when the rule has no name. anyOf[1] (Value): string. Name shown
+     * to buyers. Null when the rule has no name. minLength: 1. maxLength: 255. anyOf[2] (Value):
+     * null.
+     */
+    "name"?: ((string) | (null));
+    /**
+     * Number of points earned each time this rule awards points. anyOf[1] (Value): integer. Number
+     * of points earned each time this rule awards points. Format: int64. minimum: 1. maximum:
+     * 1000000. anyOf[2] (Value): null.
+     */
+    "points"?: ((number) | (null));
+    /**
+     * When the rule applies. Null when there is no schedule. anyOf[1] (Value): {@link
+     * PromotionSchedulePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "schedule"?: ((PromotionSchedulePreviousAttributes) | (null));
+    /**
+     * Selects how the rule earns points. Value enum: "item". anyOf[1] (Value): string. Selects how
+     * the rule earns points. Value enum: "item". anyOf[2] (Value): null.
+     */
+    "type"?: (("item" | (string & {})) | (null));
+};
+/** The `item` variant of `LoyaltyEarningRuleUpdateInput`. */
+export type LoyaltyItemEarningRuleUpdateRequest = {
+    /**
+     * Matches orders by order.subtotal, order.merchandise_subtotal_before_discounts,
+     * order.merchandise_subtotal_after_line_item_discounts, customer.segment, or
+     * customer.is_merchant_verified. anyOf[1] (Value): {@link PromotionRuleGroupRequest}. A rule
+     * group is an object with exactly one nonempty all (AND) or any (OR) array of rules or nested
+     * groups. Arrays, empty groups, and a rules key are invalid. Omit the field for no rules, or
+     * send null where the field is clearable. Responses list rules before nested groups. Under
+     * any, a nested group containing only one rule reads back as that rule. Under all, nested
+     * groups keep their boundaries to preserve matched_items.subtotal scope. These deterministic
+     * normalizations stabilize after one round trip. matched_items.subtotal sums the line items
+     * matched by the line_item.* rules in the same all group, including its nested groups.
+     * anyOf[2] (Value): null.
+     */
+    "eligibility_rules"?: ((PromotionRuleGroupRequest) | (null) | (unknown));
+    /**
+     * Matches eligible items by line_item.product_id, line_item.variant_id, line_item.bundle_id,
+     * or line_item.categories. A rule group is an object with exactly one nonempty all (AND) or
+     * any (OR) array of rules or nested groups. Arrays, empty groups, and a rules key are invalid.
+     * Omit the field for no rules, or send null where the field is clearable. Responses list rules
+     * before nested groups. Under any, a nested group containing only one rule reads back as that
+     * rule. Under all, nested groups keep their boundaries to preserve matched_items.subtotal
+     * scope. These deterministic normalizations stabilize after one round trip.
+     * matched_items.subtotal sums the line items matched by the line_item.* rules in the same all
+     * group, including its nested groups.
+     */
+    "item_rules": PromotionRuleGroupRequest;
+    /**
+     * The owned rule ID. Omit on update to add a new rule. minLength: 1. pattern:
+     * ^lyer_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyer_01KEZF7C00DE33BV27G0AAT1KS".
+     */
+    "loyalty_earning_rule_id"?: string;
+    /**
+     * Name shown to buyers. Send null for an unnamed rule. Surrounding whitespace is trimmed
+     * before length validation. A supplied value cannot be blank; use null where clearing is
+     * supported. minLength: 1. maxLength: 255.
+     */
+    "name"?: string | null;
+    /**
+     * Number of points earned each time this rule awards points. Format: int64. minimum: 1.
+     * maximum: 1000000.
+     */
+    "points": number;
+    /**
+     * When the rule applies. Null when there is no schedule. anyOf[1] (Value): {@link
+     * PromotionSchedule}. Replaced as a whole: send every schedule field you want to keep.
+     * minProperties: 1. anyOf[2] (Value): null.
+     */
+    "schedule"?: ((PromotionSchedule) | (null));
+    /** Selects how the rule earns points. Value enum: "item". */
+    "type": "item" | (string & {});
+};
+/** The `item` variant of `LoyaltyEarningRuleUpdateInput`. */
+export type LoyaltyItemEarningRuleUpdateRequestInput = {
+    /**
+     * Matches orders by order.subtotal, order.merchandise_subtotal_before_discounts,
+     * order.merchandise_subtotal_after_line_item_discounts, customer.segment, or
+     * customer.is_merchant_verified. anyOf[1] (Value): {@link PromotionRuleGroupRequestInput}. A
+     * rule group is an object with exactly one nonempty all (AND) or any (OR) array of rules or
+     * nested groups. Arrays, empty groups, and a rules key are invalid. Omit the field for no
+     * rules, or send null where the field is clearable. Responses list rules before nested groups.
+     * Under any, a nested group containing only one rule reads back as that rule. Under all,
+     * nested groups keep their boundaries to preserve matched_items.subtotal scope. These
+     * deterministic normalizations stabilize after one round trip. matched_items.subtotal sums the
+     * line items matched by the line_item.* rules in the same all group, including its nested
+     * groups. anyOf[2] (Value): null.
+     */
+    "eligibility_rules"?: ((PromotionRuleGroupRequestInput) | (null));
+    /**
+     * Matches eligible items by line_item.product_id, line_item.variant_id, line_item.bundle_id,
+     * or line_item.categories. A rule group is an object with exactly one nonempty all (AND) or
+     * any (OR) array of rules or nested groups. Arrays, empty groups, and a rules key are invalid.
+     * Omit the field for no rules, or send null where the field is clearable. Responses list rules
+     * before nested groups. Under any, a nested group containing only one rule reads back as that
+     * rule. Under all, nested groups keep their boundaries to preserve matched_items.subtotal
+     * scope. These deterministic normalizations stabilize after one round trip.
+     * matched_items.subtotal sums the line items matched by the line_item.* rules in the same all
+     * group, including its nested groups.
+     */
+    "item_rules": PromotionRuleGroupRequestInput;
+    /**
+     * The owned rule ID. Omit on update to add a new rule. minLength: 1. pattern:
+     * ^lyer_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyer_01KEZF7C00DE33BV27G0AAT1KS".
+     */
+    "loyalty_earning_rule_id"?: string;
+    /**
+     * Name shown to buyers. Send null for an unnamed rule. Surrounding whitespace is trimmed
+     * before length validation. A supplied value cannot be blank; use null where clearing is
+     * supported. minLength: 1. maxLength: 255.
+     */
+    "name"?: string | null;
+    /**
+     * Number of points earned each time this rule awards points. Format: int64. minimum: 1.
+     * maximum: 1000000.
+     */
+    "points": number;
+    /**
+     * When the rule applies. Null when there is no schedule. anyOf[1] (Value): {@link
+     * LoyaltyEarningScheduleRequestInput}. Replaced as a whole: send every schedule field you want
+     * to keep. minProperties: 1. anyOf[2] (Value): null.
+     */
+    "schedule"?: ((LoyaltyEarningScheduleRequestInput) | (null));
+    /** Selects how the rule earns points. Value enum: "item". */
+    "type": "item";
+};
+/** The `order` variant of `LoyaltyEarningRule`. */
+export type LoyaltyOrderEarningRule = {
+    /**
+     * Matches orders by order.subtotal, order.merchandise_subtotal_before_discounts,
+     * order.merchandise_subtotal_after_line_item_discounts, customer.segment, or
+     * customer.is_merchant_verified. Null when the rule has no additional conditions. anyOf[1]
+     * (Value): {@link PromotionRuleGroup}. A rule group is an object with exactly one nonempty all
+     * (AND) or any (OR) array of rules or nested groups. Arrays, empty groups, and a rules key are
+     * invalid. Omit the field for no rules, or send null where the field is clearable. Responses
+     * list rules before nested groups. Under any, a nested group containing only one rule reads
+     * back as that rule. Under all, nested groups keep their boundaries to preserve
+     * matched_items.subtotal scope. These deterministic normalizations stabilize after one round
+     * trip. matched_items.subtotal sums the line items matched by the line_item.* rules in the
+     * same all group, including its nested groups. anyOf[2] (Value): null.
+     */
+    "eligibility_rules": ((PromotionRuleGroup) | (null) | (unknown));
+    /**
+     * The owned rule ID. Omit on update to add a new rule. minLength: 1. pattern:
+     * ^lyer_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyer_01KEZF7C00DE33BV27G0AAT1KS".
+     */
+    "loyalty_earning_rule_id": string;
+    /** Name shown to buyers. Null when the rule has no name. minLength: 1. maxLength: 255. */
+    "name": string | null;
+    /**
+     * Number of points earned each time this rule awards points. Format: int64. minimum: 1.
+     * maximum: 1000000.
+     */
+    "points": number;
+    /**
+     * When the rule applies. Null when there is no schedule. anyOf[1] (Value): {@link
+     * PromotionSchedule}. The time window in which an earning rule applies. anyOf[2] (Value):
+     * null.
+     */
+    "schedule": ((PromotionSchedule) | (null));
+    /** Selects how the rule earns points. Value enum: "order". */
+    "type": "order" | (string & {});
+};
+/** The `order` variant of `LoyaltyEarningRuleCreateInput`. */
+export type LoyaltyOrderEarningRuleCreateRequest = {
+    /**
+     * Matches orders by order.subtotal, order.merchandise_subtotal_before_discounts,
+     * order.merchandise_subtotal_after_line_item_discounts, customer.segment, or
+     * customer.is_merchant_verified. anyOf[1] (Value): {@link PromotionRuleGroupRequest}. A rule
+     * group is an object with exactly one nonempty all (AND) or any (OR) array of rules or nested
+     * groups. Arrays, empty groups, and a rules key are invalid. Omit the field for no rules, or
+     * send null where the field is clearable. Responses list rules before nested groups. Under
+     * any, a nested group containing only one rule reads back as that rule. Under all, nested
+     * groups keep their boundaries to preserve matched_items.subtotal scope. These deterministic
+     * normalizations stabilize after one round trip. matched_items.subtotal sums the line items
+     * matched by the line_item.* rules in the same all group, including its nested groups.
+     * anyOf[2] (Value): null.
+     */
+    "eligibility_rules"?: ((PromotionRuleGroupRequest) | (null) | (unknown));
+    /**
+     * Name shown to buyers. Send null for an unnamed rule. Surrounding whitespace is trimmed
+     * before length validation. A supplied value cannot be blank; use null where clearing is
+     * supported. minLength: 1. maxLength: 255.
+     */
+    "name"?: string | null;
+    /**
+     * Number of points earned each time this rule awards points. Format: int64. minimum: 1.
+     * maximum: 1000000.
+     */
+    "points": number;
+    /**
+     * When the rule applies. Null when there is no schedule. anyOf[1] (Value): {@link
+     * PromotionSchedule}. Replaced as a whole: send every schedule field you want to keep.
+     * minProperties: 1. anyOf[2] (Value): null.
+     */
+    "schedule"?: ((PromotionSchedule) | (null));
+    /** Selects how the rule earns points. Value enum: "order". */
+    "type": "order" | (string & {});
+};
+/** The `order` variant of `LoyaltyEarningRuleCreateInput`. */
+export type LoyaltyOrderEarningRuleCreateRequestInput = {
+    /**
+     * Matches orders by order.subtotal, order.merchandise_subtotal_before_discounts,
+     * order.merchandise_subtotal_after_line_item_discounts, customer.segment, or
+     * customer.is_merchant_verified. anyOf[1] (Value): {@link PromotionRuleGroupRequestInput}. A
+     * rule group is an object with exactly one nonempty all (AND) or any (OR) array of rules or
+     * nested groups. Arrays, empty groups, and a rules key are invalid. Omit the field for no
+     * rules, or send null where the field is clearable. Responses list rules before nested groups.
+     * Under any, a nested group containing only one rule reads back as that rule. Under all,
+     * nested groups keep their boundaries to preserve matched_items.subtotal scope. These
+     * deterministic normalizations stabilize after one round trip. matched_items.subtotal sums the
+     * line items matched by the line_item.* rules in the same all group, including its nested
+     * groups. anyOf[2] (Value): null.
+     */
+    "eligibility_rules"?: ((PromotionRuleGroupRequestInput) | (null));
+    /**
+     * Name shown to buyers. Send null for an unnamed rule. Surrounding whitespace is trimmed
+     * before length validation. A supplied value cannot be blank; use null where clearing is
+     * supported. minLength: 1. maxLength: 255.
+     */
+    "name"?: string | null;
+    /**
+     * Number of points earned each time this rule awards points. Format: int64. minimum: 1.
+     * maximum: 1000000.
+     */
+    "points": number;
+    /**
+     * When the rule applies. Null when there is no schedule. anyOf[1] (Value): {@link
+     * LoyaltyEarningScheduleRequestInput}. Replaced as a whole: send every schedule field you want
+     * to keep. minProperties: 1. anyOf[2] (Value): null.
+     */
+    "schedule"?: ((LoyaltyEarningScheduleRequestInput) | (null));
+    /** Selects how the rule earns points. Value enum: "order". */
+    "type": "order";
+};
+export type LoyaltyOrderEarningRulePreviousAttributes = {
+    /**
+     * Matches orders by order.subtotal, order.merchandise_subtotal_before_discounts,
+     * order.merchandise_subtotal_after_line_item_discounts, customer.segment, or
+     * customer.is_merchant_verified. Null when the rule has no additional conditions. anyOf[1]
+     * (Value): ({@link PromotionRuleGroupPreviousAttributes} or null). Matches orders by
+     * order.subtotal, order.merchandise_subtotal_before_discounts,
+     * order.merchandise_subtotal_after_line_item_discounts, customer.segment, or
+     * customer.is_merchant_verified. Null when the rule has no additional conditions.
+     * anyOf[1].anyOf[1] (Value): {@link PromotionRuleGroupPreviousAttributes}. A rule group is an
+     * object with exactly one nonempty all (AND) or any (OR) array of rules or nested groups.
+     * Arrays, empty groups, and a rules key are invalid. Omit the field for no rules, or send null
+     * where the field is clearable. Responses list rules before nested groups. Under any, a nested
+     * group containing only one rule reads back as that rule. Under all, nested groups keep their
+     * boundaries to preserve matched_items.subtotal scope. These deterministic normalizations
+     * stabilize after one round trip. matched_items.subtotal sums the line items matched by the
+     * line_item.* rules in the same all group, including its nested groups. anyOf[1].anyOf[2]
+     * (Value): null. anyOf[2] (Value): null.
+     */
+    "eligibility_rules"?: (((((PromotionRuleGroupPreviousAttributes) | (null) | (unknown)))) | (null) | (unknown));
+    /**
+     * The owned rule ID. Omit on update to add a new rule. anyOf[1] (Value): string. The owned
+     * rule ID. Omit on update to add a new rule. minLength: 1. pattern:
+     * ^lyer_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyer_01KEZF7C00DE33BV27G0AAT1KS". anyOf[2]
+     * (Value): null.
+     */
+    "loyalty_earning_rule_id"?: ((string) | (null));
+    /**
+     * Name shown to buyers. Null when the rule has no name. anyOf[1] (Value): string. Name shown
+     * to buyers. Null when the rule has no name. minLength: 1. maxLength: 255. anyOf[2] (Value):
+     * null.
+     */
+    "name"?: ((string) | (null));
+    /**
+     * Number of points earned each time this rule awards points. anyOf[1] (Value): integer. Number
+     * of points earned each time this rule awards points. Format: int64. minimum: 1. maximum:
+     * 1000000. anyOf[2] (Value): null.
+     */
+    "points"?: ((number) | (null));
+    /**
+     * When the rule applies. Null when there is no schedule. anyOf[1] (Value): {@link
+     * PromotionSchedulePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "schedule"?: ((PromotionSchedulePreviousAttributes) | (null));
+    /**
+     * Selects how the rule earns points. Value enum: "order". anyOf[1] (Value): string. Selects
+     * how the rule earns points. Value enum: "order". anyOf[2] (Value): null.
+     */
+    "type"?: (("order" | (string & {})) | (null));
+};
+/** The `order` variant of `LoyaltyEarningRuleUpdateInput`. */
+export type LoyaltyOrderEarningRuleUpdateRequest = {
+    /**
+     * Matches orders by order.subtotal, order.merchandise_subtotal_before_discounts,
+     * order.merchandise_subtotal_after_line_item_discounts, customer.segment, or
+     * customer.is_merchant_verified. anyOf[1] (Value): {@link PromotionRuleGroupRequest}. A rule
+     * group is an object with exactly one nonempty all (AND) or any (OR) array of rules or nested
+     * groups. Arrays, empty groups, and a rules key are invalid. Omit the field for no rules, or
+     * send null where the field is clearable. Responses list rules before nested groups. Under
+     * any, a nested group containing only one rule reads back as that rule. Under all, nested
+     * groups keep their boundaries to preserve matched_items.subtotal scope. These deterministic
+     * normalizations stabilize after one round trip. matched_items.subtotal sums the line items
+     * matched by the line_item.* rules in the same all group, including its nested groups.
+     * anyOf[2] (Value): null.
+     */
+    "eligibility_rules"?: ((PromotionRuleGroupRequest) | (null) | (unknown));
+    /**
+     * The owned rule ID. Omit on update to add a new rule. minLength: 1. pattern:
+     * ^lyer_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyer_01KEZF7C00DE33BV27G0AAT1KS".
+     */
+    "loyalty_earning_rule_id"?: string;
+    /**
+     * Name shown to buyers. Send null for an unnamed rule. Surrounding whitespace is trimmed
+     * before length validation. A supplied value cannot be blank; use null where clearing is
+     * supported. minLength: 1. maxLength: 255.
+     */
+    "name"?: string | null;
+    /**
+     * Number of points earned each time this rule awards points. Format: int64. minimum: 1.
+     * maximum: 1000000.
+     */
+    "points": number;
+    /**
+     * When the rule applies. Null when there is no schedule. anyOf[1] (Value): {@link
+     * PromotionSchedule}. Replaced as a whole: send every schedule field you want to keep.
+     * minProperties: 1. anyOf[2] (Value): null.
+     */
+    "schedule"?: ((PromotionSchedule) | (null));
+    /** Selects how the rule earns points. Value enum: "order". */
+    "type": "order" | (string & {});
+};
 /** The `order` variant of `LoyaltyEarningRuleUpdateInput`. */
 export type LoyaltyOrderEarningRuleUpdateRequestInput = {
     /**
@@ -4259,775 +4726,3 @@ export type LoyaltyRewardPreviewResponse = {
      */
     "request_id": string;
 };
-export type LoyaltyRewardPreviewsCreateParams = (InputValue<LoyaltyRewardPreviewRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-/** Identifies the loyalty reward to apply. */
-export type LoyaltyRewardRefRequest = {
-    /**
-     * The reward to apply. minLength: 1. pattern: ^lyr_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
-     * "lyr_01KEZF7C00GZKT1QDMQAHRE08N".
-     */
-    "loyalty_reward_id": string;
-};
-/** Identifies the loyalty reward to apply. */
-export type LoyaltyRewardRefRequestInput = LoyaltyRewardRefRequest;
-/** A response containing `LoyaltyReward` data. */
-export type LoyaltyRewardResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. A discount available in
-     * a program's catalog at a fixed points cost.
-     */
-    "data": LoyaltyReward;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-export type LoyaltyRewardUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "created_at": string;
-            "description": string | null;
-            "discount": LoyaltyRewardDiscount;
-            "loyalty_program_id": string;
-            "loyalty_reward_id": string;
-            "metadata": MetadataMap;
-            "name": string;
-            "points_cost": number;
-            "status": "active" | "inactive" | "archived" | (string & {});
-            "type": "discount" | (string & {});
-            "updated_at": string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "created_at"?: ((string) | (null));
-            "description"?: ((string) | (null));
-            "discount"?: ((LoyaltyRewardDiscountPreviousAttributes) | (null));
-            "loyalty_program_id"?: ((string) | (null));
-            "loyalty_reward_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "name"?: ((string) | (null));
-            "points_cost"?: ((number) | (null));
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            "type"?: (("discount" | (string & {})) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "loyalty_reward.updated";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "created_at": string;
-            "description": string | null;
-            "discount": LoyaltyRewardDiscount;
-            "loyalty_program_id": string;
-            "loyalty_reward_id": string;
-            "metadata": MetadataMap;
-            "name": string;
-            "points_cost": number;
-            "status": "active" | "inactive" | "archived" | (string & {});
-            "type": "discount" | (string & {});
-            "updated_at": string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "created_at"?: ((string) | (null));
-            "description"?: ((string) | (null));
-            "discount"?: ((LoyaltyRewardDiscountPreviousAttributes) | (null));
-            "loyalty_program_id"?: ((string) | (null));
-            "loyalty_reward_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "name"?: ((string) | (null));
-            "points_cost"?: ((number) | (null));
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            "type"?: (("discount" | (string & {})) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "loyalty_reward.updated";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "loyalty_reward.updated";
-});
-/**
- * The `loyalty_reward.updated` webhook payload for the `installed_merchants` event source. Fields
- * shared by partner webhook payloads.
- */
-export type LoyaltyRewardUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
-     * additional fields. object.created_at (Required): string. When the resource was created.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". object.description (Required): string or
-     * null. Description shown to buyers. Null when no description is set. minLength: 1. maxLength:
-     * 500. object.discount (Required): {@link LoyaltyRewardDiscount}. The deal. An order keeps a
-     * copy when it applies this reward. The discount buyers receive when they redeem a reward.
-     * object.loyalty_program_id (Required): string. The program's Flint ID. pattern:
-     * ^lyp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyp_01KEZF7C0083JRQXG1X4BTTXX3".
-     * object.loyalty_reward_id (Required): string. The reward's Flint ID. pattern:
-     * ^lyr_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyr_01KEZF7C00GZKT1QDMQAHRE08N".
-     * object.metadata (Required): {@link MetadataMap}. Stored caller-owned key-value data. See
-     * `MetadataInput` for key, value, and size rules. Caller-owned key-value data stored on a
-     * resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
-     * follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits
-     * may not satisfy them. object.name (Required): string. Name shown in the catalog and on an
-     * order's discount line. minLength: 1. maxLength: 255. object.points_cost (Required): integer.
-     * Number of points required for this reward. Format: int64. minimum: 1. maximum: 10000000.
-     * object.status (Required): string. Whether the reward is active, paused, or archived. Value
-     * enum: "active", "inactive", "archived". object.type (Required): string. The reward's kind.
-     * Set on create. Value enum: "discount". object.updated_at (Required): string. When the
-     * resource last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version
-     * (Required): integer. Persisted version of this resource's owned state. Expanded resources
-     * and external observations can change independently. Format: uint64. minimum: 1.
-     * previous_attributes (Optional): object. Previous values of changed top-level fields in
-     * data.object, at this delivery's API version. Nested changes include the whole previous
-     * top-level value. A value is null when the field was absent before the change. Omitted when
-     * Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.created_at (Optional): string or null. When the resource was created.
-     * previous_attributes.created_at.anyOf[1] (Value): string. When the resource was created.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
-     * (Value): null. previous_attributes.description (Optional): string or null. Description shown
-     * to buyers. Null when no description is set. previous_attributes.description.anyOf[1]
-     * (Value): string. Description shown to buyers. Null when no description is set. minLength: 1.
-     * maxLength: 500. previous_attributes.description.anyOf[2] (Value): null.
-     * previous_attributes.discount (Optional): {@link LoyaltyRewardDiscountPreviousAttributes} or
-     * null. The deal. An order keeps a copy when it applies this reward.
-     * previous_attributes.discount.anyOf[1] (Value): {@link
-     * LoyaltyRewardDiscountPreviousAttributes}. previous_attributes.discount.anyOf[2] (Value):
-     * null. previous_attributes.loyalty_program_id (Optional): string or null. The program's Flint
-     * ID. previous_attributes.loyalty_program_id.anyOf[1] (Value): string. The program's Flint ID.
-     * pattern: ^lyp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyp_01KEZF7C0083JRQXG1X4BTTXX3".
-     * previous_attributes.loyalty_program_id.anyOf[2] (Value): null.
-     * previous_attributes.loyalty_reward_id (Optional): string or null. The reward's Flint ID.
-     * previous_attributes.loyalty_reward_id.anyOf[1] (Value): string. The reward's Flint ID.
-     * pattern: ^lyr_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyr_01KEZF7C00GZKT1QDMQAHRE08N".
-     * previous_attributes.loyalty_reward_id.anyOf[2] (Value): null. previous_attributes.metadata
-     * (Optional): {@link MetadataMap} or null. Stored caller-owned key-value data. See
-     * `MetadataInput` for key, value, and size rules. previous_attributes.metadata.anyOf[1]
-     * (Value): {@link MetadataMap}. previous_attributes.metadata.anyOf[2] (Value): null.
-     * previous_attributes.name (Optional): string or null. Name shown in the catalog and on an
-     * order's discount line. previous_attributes.name.anyOf[1] (Value): string. Name shown in the
-     * catalog and on an order's discount line. minLength: 1. maxLength: 255.
-     * previous_attributes.name.anyOf[2] (Value): null. previous_attributes.points_cost (Optional):
-     * integer or null. Number of points required for this reward.
-     * previous_attributes.points_cost.anyOf[1] (Value): integer. Number of points required for
-     * this reward. Format: int64. minimum: 1. maximum: 10000000.
-     * previous_attributes.points_cost.anyOf[2] (Value): null. previous_attributes.status
-     * (Optional): string or null. Whether the reward is active, paused, or archived. Value enum:
-     * "active", "inactive", "archived". previous_attributes.status.anyOf[1] (Value): string.
-     * Whether the reward is active, paused, or archived. Value enum: "active", "inactive",
-     * "archived". previous_attributes.status.anyOf[2] (Value): null. previous_attributes.type
-     * (Optional): string or null. The reward's kind. Set on create. Value enum: "discount".
-     * previous_attributes.type.anyOf[1] (Value): string. The reward's kind. Set on create. Value
-     * enum: "discount". previous_attributes.type.anyOf[2] (Value): null.
-     * previous_attributes.updated_at (Optional): string or null. When the resource last changed.
-     * previous_attributes.updated_at.anyOf[1] (Value): string. When the resource last changed.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2]
-     * (Value): null. previous_attributes.version (Optional): integer or null. Persisted version of
-     * this resource's owned state. Expanded resources and external observations can change
-     * independently. previous_attributes.version.anyOf[1] (Value): integer. Persisted version of
-     * this resource's owned state. Expanded resources and external observations can change
-     * independently. Format: uint64. minimum: 1. previous_attributes.version.anyOf[2] (Value):
-     * null.
-     */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * created_at (Required): string. When the resource was created. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". description (Required): string or null. Description
-         * shown to buyers. Null when no description is set. minLength: 1. maxLength: 500. discount
-         * (Required): {@link LoyaltyRewardDiscount}. The deal. An order keeps a copy when it
-         * applies this reward. The discount buyers receive when they redeem a reward.
-         * loyalty_program_id (Required): string. The program's Flint ID. pattern:
-         * ^lyp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyp_01KEZF7C0083JRQXG1X4BTTXX3".
-         * loyalty_reward_id (Required): string. The reward's Flint ID. pattern:
-         * ^lyr_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyr_01KEZF7C00GZKT1QDMQAHRE08N". metadata
-         * (Required): {@link MetadataMap}. Stored caller-owned key-value data. See `MetadataInput`
-         * for key, value, and size rules. Caller-owned key-value data stored on a resource. Keys
-         * starting with flint_ are reserved for Flint and are not returned. Writes follow the
-         * limits on MetadataInput and MetadataPatchInput; maps written before those limits may not
-         * satisfy them. name (Required): string. Name shown in the catalog and on an order's
-         * discount line. minLength: 1. maxLength: 255. points_cost (Required): integer. Number of
-         * points required for this reward. Format: int64. minimum: 1. maximum: 10000000. status
-         * (Required): string. Whether the reward is active, paused, or archived. Value enum:
-         * "active", "inactive", "archived". type (Required): string. The reward's kind. Set on
-         * create. Value enum: "discount". updated_at (Required): string. When the resource last
-         * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". version (Required):
-         * integer. Persisted version of this resource's owned state. Expanded resources and
-         * external observations can change independently. Format: uint64. minimum: 1.
-         */
-        "object": {
-            /**
-             * When the resource was created. Format: date-time. Example: "2026-08-02T16:00:00Z".
-             */
-            "created_at": string;
-            /**
-             * Description shown to buyers. Null when no description is set. minLength: 1.
-             * maxLength: 500.
-             */
-            "description": string | null;
-            /**
-             * The deal. An order keeps a copy when it applies this reward. The discount buyers
-             * receive when they redeem a reward.
-             */
-            "discount": LoyaltyRewardDiscount;
-            /**
-             * The program's Flint ID. pattern: ^lyp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
-             * "lyp_01KEZF7C0083JRQXG1X4BTTXX3".
-             */
-            "loyalty_program_id": string;
-            /**
-             * The reward's Flint ID. pattern: ^lyr_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
-             * "lyr_01KEZF7C00GZKT1QDMQAHRE08N".
-             */
-            "loyalty_reward_id": string;
-            /**
-             * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size
-             * rules. Caller-owned key-value data stored on a resource. Keys starting with flint_
-             * are reserved for Flint and are not returned. Writes follow the limits on
-             * MetadataInput and MetadataPatchInput; maps written before those limits may not
-             * satisfy them.
-             */
-            "metadata": MetadataMap;
-            /**
-             * Name shown in the catalog and on an order's discount line. minLength: 1. maxLength:
-             * 255.
-             */
-            "name": string;
-            /**
-             * Number of points required for this reward. Format: int64. minimum: 1. maximum:
-             * 10000000.
-             */
-            "points_cost": number;
-            /**
-             * Whether the reward is active, paused, or archived. Value enum: "active", "inactive",
-             * "archived".
-             */
-            "status": "active" | "inactive" | "archived" | (string & {});
-            /** The reward's kind. Set on create. Value enum: "discount". */
-            "type": "discount" | (string & {});
-            /**
-             * When the resource last changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
-             */
-            "updated_at": string;
-            /**
-             * Persisted version of this resource's owned state. Expanded resources and external
-             * observations can change independently. Format: uint64. minimum: 1.
-             */
-            "version": number;
-        };
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. created_at (Optional): string or null. When the
-         * resource was created. created_at.anyOf[1] (Value): string. When the resource was
-         * created. Format: date-time. Example: "2026-08-02T16:00:00Z". created_at.anyOf[2]
-         * (Value): null. description (Optional): string or null. Description shown to buyers. Null
-         * when no description is set. description.anyOf[1] (Value): string. Description shown to
-         * buyers. Null when no description is set. minLength: 1. maxLength: 500.
-         * description.anyOf[2] (Value): null. discount (Optional): {@link
-         * LoyaltyRewardDiscountPreviousAttributes} or null. The deal. An order keeps a copy when
-         * it applies this reward. discount.anyOf[1] (Value): {@link
-         * LoyaltyRewardDiscountPreviousAttributes}. discount.anyOf[2] (Value): null.
-         * loyalty_program_id (Optional): string or null. The program's Flint ID.
-         * loyalty_program_id.anyOf[1] (Value): string. The program's Flint ID. pattern:
-         * ^lyp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyp_01KEZF7C0083JRQXG1X4BTTXX3".
-         * loyalty_program_id.anyOf[2] (Value): null. loyalty_reward_id (Optional): string or null.
-         * The reward's Flint ID. loyalty_reward_id.anyOf[1] (Value): string. The reward's Flint
-         * ID. pattern: ^lyr_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
-         * "lyr_01KEZF7C00GZKT1QDMQAHRE08N". loyalty_reward_id.anyOf[2] (Value): null. metadata
-         * (Optional): {@link MetadataMap} or null. Stored caller-owned key-value data. See
-         * `MetadataInput` for key, value, and size rules. metadata.anyOf[1] (Value): {@link
-         * MetadataMap}. metadata.anyOf[2] (Value): null. name (Optional): string or null. Name
-         * shown in the catalog and on an order's discount line. name.anyOf[1] (Value): string.
-         * Name shown in the catalog and on an order's discount line. minLength: 1. maxLength: 255.
-         * name.anyOf[2] (Value): null. points_cost (Optional): integer or null. Number of points
-         * required for this reward. points_cost.anyOf[1] (Value): integer. Number of points
-         * required for this reward. Format: int64. minimum: 1. maximum: 10000000.
-         * points_cost.anyOf[2] (Value): null. status (Optional): string or null. Whether the
-         * reward is active, paused, or archived. Value enum: "active", "inactive", "archived".
-         * status.anyOf[1] (Value): string. Whether the reward is active, paused, or archived.
-         * Value enum: "active", "inactive", "archived". status.anyOf[2] (Value): null. type
-         * (Optional): string or null. The reward's kind. Set on create. Value enum: "discount".
-         * type.anyOf[1] (Value): string. The reward's kind. Set on create. Value enum: "discount".
-         * type.anyOf[2] (Value): null. updated_at (Optional): string or null. When the resource
-         * last changed. updated_at.anyOf[1] (Value): string. When the resource last changed.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null.
-         * version (Optional): integer or null. Persisted version of this resource's owned state.
-         * Expanded resources and external observations can change independently. version.anyOf[1]
-         * (Value): integer. Persisted version of this resource's owned state. Expanded resources
-         * and external observations can change independently. Format: uint64. minimum: 1.
-         * version.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * When the resource was created. anyOf[1] (Value): string. When the resource was
-             * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * Description shown to buyers. Null when no description is set. anyOf[1] (Value):
-             * string. Description shown to buyers. Null when no description is set. minLength: 1.
-             * maxLength: 500. anyOf[2] (Value): null.
-             */
-            "description"?: ((string) | (null));
-            /**
-             * The deal. An order keeps a copy when it applies this reward. anyOf[1] (Value):
-             * {@link LoyaltyRewardDiscountPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "discount"?: ((LoyaltyRewardDiscountPreviousAttributes) | (null));
-            /**
-             * The program's Flint ID. anyOf[1] (Value): string. The program's Flint ID. pattern:
-             * ^lyp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyp_01KEZF7C0083JRQXG1X4BTTXX3".
-             * anyOf[2] (Value): null.
-             */
-            "loyalty_program_id"?: ((string) | (null));
-            /**
-             * The reward's Flint ID. anyOf[1] (Value): string. The reward's Flint ID. pattern:
-             * ^lyr_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyr_01KEZF7C00GZKT1QDMQAHRE08N".
-             * anyOf[2] (Value): null.
-             */
-            "loyalty_reward_id"?: ((string) | (null));
-            /**
-             * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size
-             * rules. anyOf[1] (Value): {@link MetadataMap}. anyOf[2] (Value): null.
-             */
-            "metadata"?: ((MetadataMap) | (null));
-            /**
-             * Name shown in the catalog and on an order's discount line. anyOf[1] (Value): string.
-             * Name shown in the catalog and on an order's discount line. minLength: 1. maxLength:
-             * 255. anyOf[2] (Value): null.
-             */
-            "name"?: ((string) | (null));
-            /**
-             * Number of points required for this reward. anyOf[1] (Value): integer. Number of
-             * points required for this reward. Format: int64. minimum: 1. maximum: 10000000.
-             * anyOf[2] (Value): null.
-             */
-            "points_cost"?: ((number) | (null));
-            /**
-             * Whether the reward is active, paused, or archived. Value enum: "active", "inactive",
-             * "archived". anyOf[1] (Value): string. Whether the reward is active, paused, or
-             * archived. Value enum: "active", "inactive", "archived". anyOf[2] (Value): null.
-             */
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            /**
-             * The reward's kind. Set on create. Value enum: "discount". anyOf[1] (Value): string.
-             * The reward's kind. Set on create. Value enum: "discount". anyOf[2] (Value): null.
-             */
-            "type"?: (("discount" | (string & {})) | (null));
-            /**
-             * When the resource last changed. anyOf[1] (Value): string. When the resource last
-             * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Persisted version of this resource's owned state. Expanded resources and external
-             * observations can change independently. anyOf[1] (Value): integer. Persisted version
-             * of this resource's owned state. Expanded resources and external observations can
-             * change independently. Format: uint64. minimum: 1. anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-        });
-    };
-    /** Value enum: "installed_merchants". */
-    "event_source"?: "installed_merchants" | (string & {});
-    /** Value enum: "loyalty_reward.updated". */
-    "event_type"?: "loyalty_reward.updated";
-    /**
-     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
-     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
-     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
-     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
-     * "test", "live". partner_app_install_id (Required): string. The install connecting the
-     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
-     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
-     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-     */
-    "source"?: ({
-        /**
-         * The grant authorizing delivery from this merchant environment. Example:
-         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
-         */
-        "environment_grant_id": string;
-        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-        "merchant_id": string;
-        /**
-         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
-         * "test", "live".
-         */
-        "mode": "test" | "live" | (string & {});
-        /**
-         * The install connecting the merchant to the partner app. Example:
-         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
-         */
-        "partner_app_install_id": string;
-        /**
-         * The sandbox the event came from, present only in test mode. Example:
-         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-         */
-        "sandbox_id"?: string;
-    });
-});
-/**
- * The `loyalty_reward.updated` webhook payload for the `merchant` event source. Fields shared by
- * merchant webhook payloads.
- */
-export type LoyaltyRewardUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
-     * additional fields. object.created_at (Required): string. When the resource was created.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". object.description (Required): string or
-     * null. Description shown to buyers. Null when no description is set. minLength: 1. maxLength:
-     * 500. object.discount (Required): {@link LoyaltyRewardDiscount}. The deal. An order keeps a
-     * copy when it applies this reward. The discount buyers receive when they redeem a reward.
-     * object.loyalty_program_id (Required): string. The program's Flint ID. pattern:
-     * ^lyp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyp_01KEZF7C0083JRQXG1X4BTTXX3".
-     * object.loyalty_reward_id (Required): string. The reward's Flint ID. pattern:
-     * ^lyr_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyr_01KEZF7C00GZKT1QDMQAHRE08N".
-     * object.metadata (Required): {@link MetadataMap}. Stored caller-owned key-value data. See
-     * `MetadataInput` for key, value, and size rules. Caller-owned key-value data stored on a
-     * resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
-     * follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits
-     * may not satisfy them. object.name (Required): string. Name shown in the catalog and on an
-     * order's discount line. minLength: 1. maxLength: 255. object.points_cost (Required): integer.
-     * Number of points required for this reward. Format: int64. minimum: 1. maximum: 10000000.
-     * object.status (Required): string. Whether the reward is active, paused, or archived. Value
-     * enum: "active", "inactive", "archived". object.type (Required): string. The reward's kind.
-     * Set on create. Value enum: "discount". object.updated_at (Required): string. When the
-     * resource last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version
-     * (Required): integer. Persisted version of this resource's owned state. Expanded resources
-     * and external observations can change independently. Format: uint64. minimum: 1.
-     * previous_attributes (Optional): object. Previous values of changed top-level fields in
-     * data.object, at this delivery's API version. Nested changes include the whole previous
-     * top-level value. A value is null when the field was absent before the change. Omitted when
-     * Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.created_at (Optional): string or null. When the resource was created.
-     * previous_attributes.created_at.anyOf[1] (Value): string. When the resource was created.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
-     * (Value): null. previous_attributes.description (Optional): string or null. Description shown
-     * to buyers. Null when no description is set. previous_attributes.description.anyOf[1]
-     * (Value): string. Description shown to buyers. Null when no description is set. minLength: 1.
-     * maxLength: 500. previous_attributes.description.anyOf[2] (Value): null.
-     * previous_attributes.discount (Optional): {@link LoyaltyRewardDiscountPreviousAttributes} or
-     * null. The deal. An order keeps a copy when it applies this reward.
-     * previous_attributes.discount.anyOf[1] (Value): {@link
-     * LoyaltyRewardDiscountPreviousAttributes}. previous_attributes.discount.anyOf[2] (Value):
-     * null. previous_attributes.loyalty_program_id (Optional): string or null. The program's Flint
-     * ID. previous_attributes.loyalty_program_id.anyOf[1] (Value): string. The program's Flint ID.
-     * pattern: ^lyp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyp_01KEZF7C0083JRQXG1X4BTTXX3".
-     * previous_attributes.loyalty_program_id.anyOf[2] (Value): null.
-     * previous_attributes.loyalty_reward_id (Optional): string or null. The reward's Flint ID.
-     * previous_attributes.loyalty_reward_id.anyOf[1] (Value): string. The reward's Flint ID.
-     * pattern: ^lyr_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyr_01KEZF7C00GZKT1QDMQAHRE08N".
-     * previous_attributes.loyalty_reward_id.anyOf[2] (Value): null. previous_attributes.metadata
-     * (Optional): {@link MetadataMap} or null. Stored caller-owned key-value data. See
-     * `MetadataInput` for key, value, and size rules. previous_attributes.metadata.anyOf[1]
-     * (Value): {@link MetadataMap}. previous_attributes.metadata.anyOf[2] (Value): null.
-     * previous_attributes.name (Optional): string or null. Name shown in the catalog and on an
-     * order's discount line. previous_attributes.name.anyOf[1] (Value): string. Name shown in the
-     * catalog and on an order's discount line. minLength: 1. maxLength: 255.
-     * previous_attributes.name.anyOf[2] (Value): null. previous_attributes.points_cost (Optional):
-     * integer or null. Number of points required for this reward.
-     * previous_attributes.points_cost.anyOf[1] (Value): integer. Number of points required for
-     * this reward. Format: int64. minimum: 1. maximum: 10000000.
-     * previous_attributes.points_cost.anyOf[2] (Value): null. previous_attributes.status
-     * (Optional): string or null. Whether the reward is active, paused, or archived. Value enum:
-     * "active", "inactive", "archived". previous_attributes.status.anyOf[1] (Value): string.
-     * Whether the reward is active, paused, or archived. Value enum: "active", "inactive",
-     * "archived". previous_attributes.status.anyOf[2] (Value): null. previous_attributes.type
-     * (Optional): string or null. The reward's kind. Set on create. Value enum: "discount".
-     * previous_attributes.type.anyOf[1] (Value): string. The reward's kind. Set on create. Value
-     * enum: "discount". previous_attributes.type.anyOf[2] (Value): null.
-     * previous_attributes.updated_at (Optional): string or null. When the resource last changed.
-     * previous_attributes.updated_at.anyOf[1] (Value): string. When the resource last changed.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2]
-     * (Value): null. previous_attributes.version (Optional): integer or null. Persisted version of
-     * this resource's owned state. Expanded resources and external observations can change
-     * independently. previous_attributes.version.anyOf[1] (Value): integer. Persisted version of
-     * this resource's owned state. Expanded resources and external observations can change
-     * independently. Format: uint64. minimum: 1. previous_attributes.version.anyOf[2] (Value):
-     * null.
-     */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * created_at (Required): string. When the resource was created. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". description (Required): string or null. Description
-         * shown to buyers. Null when no description is set. minLength: 1. maxLength: 500. discount
-         * (Required): {@link LoyaltyRewardDiscount}. The deal. An order keeps a copy when it
-         * applies this reward. The discount buyers receive when they redeem a reward.
-         * loyalty_program_id (Required): string. The program's Flint ID. pattern:
-         * ^lyp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyp_01KEZF7C0083JRQXG1X4BTTXX3".
-         * loyalty_reward_id (Required): string. The reward's Flint ID. pattern:
-         * ^lyr_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyr_01KEZF7C00GZKT1QDMQAHRE08N". metadata
-         * (Required): {@link MetadataMap}. Stored caller-owned key-value data. See `MetadataInput`
-         * for key, value, and size rules. Caller-owned key-value data stored on a resource. Keys
-         * starting with flint_ are reserved for Flint and are not returned. Writes follow the
-         * limits on MetadataInput and MetadataPatchInput; maps written before those limits may not
-         * satisfy them. name (Required): string. Name shown in the catalog and on an order's
-         * discount line. minLength: 1. maxLength: 255. points_cost (Required): integer. Number of
-         * points required for this reward. Format: int64. minimum: 1. maximum: 10000000. status
-         * (Required): string. Whether the reward is active, paused, or archived. Value enum:
-         * "active", "inactive", "archived". type (Required): string. The reward's kind. Set on
-         * create. Value enum: "discount". updated_at (Required): string. When the resource last
-         * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". version (Required):
-         * integer. Persisted version of this resource's owned state. Expanded resources and
-         * external observations can change independently. Format: uint64. minimum: 1.
-         */
-        "object": {
-            /**
-             * When the resource was created. Format: date-time. Example: "2026-08-02T16:00:00Z".
-             */
-            "created_at": string;
-            /**
-             * Description shown to buyers. Null when no description is set. minLength: 1.
-             * maxLength: 500.
-             */
-            "description": string | null;
-            /**
-             * The deal. An order keeps a copy when it applies this reward. The discount buyers
-             * receive when they redeem a reward.
-             */
-            "discount": LoyaltyRewardDiscount;
-            /**
-             * The program's Flint ID. pattern: ^lyp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
-             * "lyp_01KEZF7C0083JRQXG1X4BTTXX3".
-             */
-            "loyalty_program_id": string;
-            /**
-             * The reward's Flint ID. pattern: ^lyr_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
-             * "lyr_01KEZF7C00GZKT1QDMQAHRE08N".
-             */
-            "loyalty_reward_id": string;
-            /**
-             * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size
-             * rules. Caller-owned key-value data stored on a resource. Keys starting with flint_
-             * are reserved for Flint and are not returned. Writes follow the limits on
-             * MetadataInput and MetadataPatchInput; maps written before those limits may not
-             * satisfy them.
-             */
-            "metadata": MetadataMap;
-            /**
-             * Name shown in the catalog and on an order's discount line. minLength: 1. maxLength:
-             * 255.
-             */
-            "name": string;
-            /**
-             * Number of points required for this reward. Format: int64. minimum: 1. maximum:
-             * 10000000.
-             */
-            "points_cost": number;
-            /**
-             * Whether the reward is active, paused, or archived. Value enum: "active", "inactive",
-             * "archived".
-             */
-            "status": "active" | "inactive" | "archived" | (string & {});
-            /** The reward's kind. Set on create. Value enum: "discount". */
-            "type": "discount" | (string & {});
-            /**
-             * When the resource last changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
-             */
-            "updated_at": string;
-            /**
-             * Persisted version of this resource's owned state. Expanded resources and external
-             * observations can change independently. Format: uint64. minimum: 1.
-             */
-            "version": number;
-        };
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. created_at (Optional): string or null. When the
-         * resource was created. created_at.anyOf[1] (Value): string. When the resource was
-         * created. Format: date-time. Example: "2026-08-02T16:00:00Z". created_at.anyOf[2]
-         * (Value): null. description (Optional): string or null. Description shown to buyers. Null
-         * when no description is set. description.anyOf[1] (Value): string. Description shown to
-         * buyers. Null when no description is set. minLength: 1. maxLength: 500.
-         * description.anyOf[2] (Value): null. discount (Optional): {@link
-         * LoyaltyRewardDiscountPreviousAttributes} or null. The deal. An order keeps a copy when
-         * it applies this reward. discount.anyOf[1] (Value): {@link
-         * LoyaltyRewardDiscountPreviousAttributes}. discount.anyOf[2] (Value): null.
-         * loyalty_program_id (Optional): string or null. The program's Flint ID.
-         * loyalty_program_id.anyOf[1] (Value): string. The program's Flint ID. pattern:
-         * ^lyp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyp_01KEZF7C0083JRQXG1X4BTTXX3".
-         * loyalty_program_id.anyOf[2] (Value): null. loyalty_reward_id (Optional): string or null.
-         * The reward's Flint ID. loyalty_reward_id.anyOf[1] (Value): string. The reward's Flint
-         * ID. pattern: ^lyr_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
-         * "lyr_01KEZF7C00GZKT1QDMQAHRE08N". loyalty_reward_id.anyOf[2] (Value): null. metadata
-         * (Optional): {@link MetadataMap} or null. Stored caller-owned key-value data. See
-         * `MetadataInput` for key, value, and size rules. metadata.anyOf[1] (Value): {@link
-         * MetadataMap}. metadata.anyOf[2] (Value): null. name (Optional): string or null. Name
-         * shown in the catalog and on an order's discount line. name.anyOf[1] (Value): string.
-         * Name shown in the catalog and on an order's discount line. minLength: 1. maxLength: 255.
-         * name.anyOf[2] (Value): null. points_cost (Optional): integer or null. Number of points
-         * required for this reward. points_cost.anyOf[1] (Value): integer. Number of points
-         * required for this reward. Format: int64. minimum: 1. maximum: 10000000.
-         * points_cost.anyOf[2] (Value): null. status (Optional): string or null. Whether the
-         * reward is active, paused, or archived. Value enum: "active", "inactive", "archived".
-         * status.anyOf[1] (Value): string. Whether the reward is active, paused, or archived.
-         * Value enum: "active", "inactive", "archived". status.anyOf[2] (Value): null. type
-         * (Optional): string or null. The reward's kind. Set on create. Value enum: "discount".
-         * type.anyOf[1] (Value): string. The reward's kind. Set on create. Value enum: "discount".
-         * type.anyOf[2] (Value): null. updated_at (Optional): string or null. When the resource
-         * last changed. updated_at.anyOf[1] (Value): string. When the resource last changed.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null.
-         * version (Optional): integer or null. Persisted version of this resource's owned state.
-         * Expanded resources and external observations can change independently. version.anyOf[1]
-         * (Value): integer. Persisted version of this resource's owned state. Expanded resources
-         * and external observations can change independently. Format: uint64. minimum: 1.
-         * version.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * When the resource was created. anyOf[1] (Value): string. When the resource was
-             * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * Description shown to buyers. Null when no description is set. anyOf[1] (Value):
-             * string. Description shown to buyers. Null when no description is set. minLength: 1.
-             * maxLength: 500. anyOf[2] (Value): null.
-             */
-            "description"?: ((string) | (null));
-            /**
-             * The deal. An order keeps a copy when it applies this reward. anyOf[1] (Value):
-             * {@link LoyaltyRewardDiscountPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "discount"?: ((LoyaltyRewardDiscountPreviousAttributes) | (null));
-            /**
-             * The program's Flint ID. anyOf[1] (Value): string. The program's Flint ID. pattern:
-             * ^lyp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyp_01KEZF7C0083JRQXG1X4BTTXX3".
-             * anyOf[2] (Value): null.
-             */
-            "loyalty_program_id"?: ((string) | (null));
-            /**
-             * The reward's Flint ID. anyOf[1] (Value): string. The reward's Flint ID. pattern:
-             * ^lyr_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyr_01KEZF7C00GZKT1QDMQAHRE08N".
-             * anyOf[2] (Value): null.
-             */
-            "loyalty_reward_id"?: ((string) | (null));
-            /**
-             * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size
-             * rules. anyOf[1] (Value): {@link MetadataMap}. anyOf[2] (Value): null.
-             */
-            "metadata"?: ((MetadataMap) | (null));
-            /**
-             * Name shown in the catalog and on an order's discount line. anyOf[1] (Value): string.
-             * Name shown in the catalog and on an order's discount line. minLength: 1. maxLength:
-             * 255. anyOf[2] (Value): null.
-             */
-            "name"?: ((string) | (null));
-            /**
-             * Number of points required for this reward. anyOf[1] (Value): integer. Number of
-             * points required for this reward. Format: int64. minimum: 1. maximum: 10000000.
-             * anyOf[2] (Value): null.
-             */
-            "points_cost"?: ((number) | (null));
-            /**
-             * Whether the reward is active, paused, or archived. Value enum: "active", "inactive",
-             * "archived". anyOf[1] (Value): string. Whether the reward is active, paused, or
-             * archived. Value enum: "active", "inactive", "archived". anyOf[2] (Value): null.
-             */
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            /**
-             * The reward's kind. Set on create. Value enum: "discount". anyOf[1] (Value): string.
-             * The reward's kind. Set on create. Value enum: "discount". anyOf[2] (Value): null.
-             */
-            "type"?: (("discount" | (string & {})) | (null));
-            /**
-             * When the resource last changed. anyOf[1] (Value): string. When the resource last
-             * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Persisted version of this resource's owned state. Expanded resources and external
-             * observations can change independently. anyOf[1] (Value): integer. Persisted version
-             * of this resource's owned state. Expanded resources and external observations can
-             * change independently. Format: uint64. minimum: 1. anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-        });
-    };
-    /** Value enum: "merchant". */
-    "event_source"?: "merchant" | (string & {});
-    /** Value enum: "loyalty_reward.updated". */
-    "event_type"?: "loyalty_reward.updated";
-});
-export type LoyaltyRewardsCreateParams = (InputValue<CreateLoyaltyRewardRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type LoyaltyRewardsDeleteParams = LoyaltyAccountsDeleteParams;
-export type LoyaltyRewardsGetParams = DisputesAcceptParams;

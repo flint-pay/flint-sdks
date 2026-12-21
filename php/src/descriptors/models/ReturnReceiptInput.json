@@ -1,1 +1,1 @@
-{"shared":"ReturnReceipt","dependencies":["MetadataMap","ReturnActor","ReturnDisposition","ReturnReceipt","ReturnReceiptLineItem","ReturnUnverifiedItem","SharedCodec2919","SharedCodec2920","SharedCodec2921","SharedCodec2922","SharedCodec2923","SharedCodec495"]}
+{"shared":"ReturnReceipt","dependencies":["MetadataMap","ReturnActor","ReturnDisposition","ReturnReceipt","ReturnReceiptLineItem","ReturnUnverifiedItem","SharedCodec2953","SharedCodec2954","SharedCodec2955","SharedCodec2956","SharedCodec2957","SharedCodec513"]}

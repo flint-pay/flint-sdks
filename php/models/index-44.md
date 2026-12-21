@@ -1,7 +1,17 @@
 [Model index](../MODELS.md)
 
-# GiftCardLoadSourceFlintPayment to PaymentCollectionStripe
+# GiftCardFundingLossResolution to TaxJurisdiction
 
+- [GiftCardFundingLossResolution](GiftCardFundingLossResolution.md)
+- [GiftCardFundingDispute](GiftCardFundingDispute.md)
+- [GiftCardPurchaseRefundValueHold](GiftCardPurchaseRefundValueHold.md)
+- [GiftCardPurchaseRefundRecoveryDestination](GiftCardPurchaseRefundRecoveryDestination.md)
+- [GiftCardPurchaseRefundRecovery](GiftCardPurchaseRefundRecovery.md)
+- [GiftCardPurchaseRefundValueAllocation](GiftCardPurchaseRefundValueAllocation.md)
+- [GiftCardPurchaseRefundAllocation](GiftCardPurchaseRefundAllocation.md)
+- [GiftCardPurchaseRestoration](GiftCardPurchaseRestoration.md)
+- [GiftCardRefundProvenance](GiftCardRefundProvenance.md)
+- [GiftCardLoadSourceExternalPayment](GiftCardLoadSourceExternalPayment.md)
 - [GiftCardLoadSourceFlintPayment](GiftCardLoadSourceFlintPayment.md)
 - [GiftCardLoadSourceFlintManualPayment](GiftCardLoadSourceFlintManualPayment.md)
 - [GiftCardLoadSourceImport](GiftCardLoadSourceImport.md)
@@ -42,6 +52,7 @@
 - [OrderPaymentAttempt](OrderPaymentAttempt.md)
 - [OrderAuthorizationAmounts](OrderAuthorizationAmounts.md)
 - [OrderGiftCardSelection](OrderGiftCardSelection.md)
+- [BillingContact](BillingContact.md)
 - [BuyerCancelRetentionOffer](BuyerCancelRetentionOffer.md)
 - [BuyerCancelActionOptions](BuyerCancelActionOptions.md)
 - [BuyerPauseActionOptions](BuyerPauseActionOptions.md)
@@ -91,15 +102,4 @@
 - [OrderLineSubscriptionOfferDiscount](OrderLineSubscriptionOfferDiscount.md)
 - [OrderLineSubscriptionOfferSummary](OrderLineSubscriptionOfferSummary.md)
 - [TaxJurisdiction](TaxJurisdiction.md)
-- [TaxComponentRequest](TaxComponentRequest.md)
-- [TaxCalculationRequest](TaxCalculationRequest.md)
-- [OrderCalculatedLineItemTax](OrderCalculatedLineItemTax.md)
-- [Dimensions](Dimensions.md)
-- [Weight](Weight.md)
-- [OrderLineItem](OrderLineItem.md)
-- [LoyaltyPointsName](LoyaltyPointsName.md)
-- [OrderLoyalty](OrderLoyalty.md)
-- [SelectableOrderPaymentIntent](SelectableOrderPaymentIntent.md)
-- [PaymentCollectionStripeElements](PaymentCollectionStripeElements.md)
-- [PaymentCollectionStripe](PaymentCollectionStripe.md)
 

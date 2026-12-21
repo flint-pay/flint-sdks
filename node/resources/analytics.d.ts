@@ -8,7 +8,7 @@ import type {
     AnalyticsOverviewResponse
 } from '../declarations/types-0.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { PaymentVolumeTimeseries, PaymentVolumeTimeseriesResponse } from '../declarations/types-59.js';
+import type { PaymentVolumeTimeseries, PaymentVolumeTimeseriesResponse } from '../declarations/types-60.js';
 import type { ProductSales, ProductSalesListResponse } from '../declarations/types-62.js';
 import type { RequestOptions } from '../declarations/types-67.js';
 import type { SubscriptionAnalytics, SubscriptionAnalyticsResponse } from '../declarations/types-75.js';
@@ -37,7 +37,7 @@ export type {
 } from '../declarations/types-0.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { RequestOptions } from '../declarations/types-67.js';
-export type { PaymentVolumeTimeseries, PaymentVolumeTimeseriesResponse, PaymentVolumeBucket } from '../declarations/types-59.js';
+export type { PaymentVolumeTimeseries, PaymentVolumeTimeseriesResponse, PaymentVolumeBucket } from '../declarations/types-60.js';
 export type { SubscriptionAnalytics, SubscriptionAnalyticsResponse } from '../declarations/types-75.js';
 export type { ProductSalesListResponse, ProductSales } from '../declarations/types-62.js';
 export type { ClientOptions } from '../declarations/types-8.js';

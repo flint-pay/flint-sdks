@@ -1,11 +1,11 @@
-import { d1419 as c0 } from '../descriptors/data/70.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
-import { d10689 as c1, d10690 as c2, d10691 as c3, d10692 as c4, d10693 as c5, d10694 as c6, d10695 as c7, d10696 as c8 } from '../descriptors/data/503.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
-import { d10697 as c9, d10698 as c10 } from '../descriptors/data/504.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
-import { d1419 as d1419 } from '../descriptors/data/70.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d1427 as c0 } from '../descriptors/data/70.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
+import { d10722 as c1, d10723 as c2, d10724 as c3, d10725 as c4, d10726 as c5, d10727 as c6, d10728 as c7, d10729 as c8 } from '../descriptors/data/504.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
+import { d10730 as c9, d10731 as c10 } from '../descriptors/data/505.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
+import { d1427 as d1427 } from '../descriptors/data/70.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d1419;
+const read = d1427;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["OAuthTokenRequest"]:c0(),["SharedCodec2088"]:c1(),["SharedCodec2089"]:c2(),["SharedCodec2090"]:c3(),["SharedCodec2091"]:c4(),["SharedCodec2092"]:c5(),["SharedCodec2093"]:c6(),["SharedCodec2094"]:c7(),["SharedCodec2095"]:c8(),["SharedCodec2096"]:c9(),["SharedCodec2097"]:c10()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["OAuthTokenRequest"]:c0(),["SharedCodec2105"]:c1(),["SharedCodec2106"]:c2(),["SharedCodec2107"]:c3(),["SharedCodec2108"]:c4(),["SharedCodec2109"]:c5(),["SharedCodec2110"]:c6(),["SharedCodec2111"]:c7(),["SharedCodec2112"]:c8(),["SharedCodec2113"]:c9(),["SharedCodec2114"]:c10()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makeOAuthTokenRequest(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

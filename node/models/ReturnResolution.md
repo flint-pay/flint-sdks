@@ -26,9 +26,10 @@ The refund, exchange, or other outcome of a return.
 | `created_by` | Required | [ReturnActor](../models/ReturnActor.md#returnactor) | Who created the resolution. Who performed a return action: a buyer, merchant, integration, or the system, with an optional ID. |
 | `credit_adjustment_money` | Required | [MoneyValue](../models/MoneyValue.md#moneyvalue) | Credits added by the resolution's adjustments. Monetary amount represented as integer minor units plus an ISO 4217 currency code. `credit_adjustment_money`: [field definitions](../models/BuyerReturnResolution.md#buyerreturnresolutioncredit_adjustment_money). |
 | `deduction_money` | Required | [MoneyValue](../models/MoneyValue.md#moneyvalue) | Deductions taken by the resolution's adjustments, such as a restocking fee. Monetary amount represented as integer minor units plus an ISO 4217 currency code. `deduction_money`: [field definitions](../models/BuyerReturnResolution.md#buyerreturnresolutiondeduction_money). |
+| `dispute_covered_money` | Optional | [MoneyValue](../models/MoneyValue.md#moneyvalue) or null | Refund entitlement already covered by a lost dispute or bank return. Null until execution. `dispute_covered_money`: [declared alternatives](../models/ReturnResolution.md#returnresolutiondispute_covered_money). |
 | `execution_blockers` | Required | Array of [ReturnResolutionExecutionBlocker](../models/ReturnResolutionExecutionBlocker.md#returnresolutionexecutionblocker) | What a confirmed resolution is still waiting for. Empty when nothing is. |
 | `external_reference_id` | Optional | string | Caller-owned identifier for this resource in an external system. maxLength: `255`. Example: `"warehouse-1842"`. |
-| `failure_code` | Optional | string | Reason code for a failed Return resolution, when available. refund_payment_balance_unavailable means the original payments cannot fund the resolution; check for disputes and previous refunds before adjusting the resolution. refund_payment_disputed means a dispute blocked the refund. Retry after the dispute closes in your favor. refund_line_value_unavailable means another refund already returned part of an order line, so retrying cannot succeed; cancel the resolution and resolve the line for fewer units or without a refund. replacement_fulfillment_canceled means the replacement Order's fulfillment was canceled, so it won't be sent. gift_card_refund_destination_required means the original gift card cannot accept the refund; retry with gift_card_refund_destination set to new_gift_card. store_credit_unavailable means the original payment cannot fund store credit; cancel the resolution and create a refund resolution. Values: [12 declared values](BuyerReturnResolution.md#buyerreturnresolution-failure_code-values). |
+| `failure_code` | Optional | string | Reason code for a failed Return resolution, when available. refund_payment_balance_unavailable means the original payments cannot fund the resolution; check for disputes and previous refunds before adjusting the resolution. refund_payment_disputed means a dispute blocked the refund. Retry after the dispute closes in your favor. refund_line_value_unavailable means another refund already returned part of an order line, so retrying cannot succeed; cancel the resolution and resolve the line for fewer units or without a refund. replacement_fulfillment_canceled means the replacement Order's fulfillment was canceled, so it won't be sent. gift_card_refund_destination_required means the original gift card cannot accept the refund; retry with gift_card_refund_destination set to new_gift_card. store_credit_unavailable means the original payment cannot fund store credit; cancel the resolution and create a refund resolution. Values: [13 declared values](BuyerReturnResolution.md#buyerreturnresolution-failure_code-values). |
 | `failure_message` | Optional | string | Explanation of a failed Return resolution, when available. |
 | `fulfilled_at` | Optional | string | When the resolution completed. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `gift_card_refund_destination` | Optional | string | Where the gift-card-paid portion is refunded. original credits the original gift card; new_gift_card issues new gift cards. Accepted for refund, exchange, and correction, except a correction of store_credit. Omit for store_credit, replacement, and no_monetary_action; sending it returns INVALID_REQUEST with a NOT_ALLOWED detail at gift_card_refund_destination and conflicting_fields naming resolution_type. Store credit and its corrections always issue new gift cards. PATCH can change it only while proposed. Retry persists the chosen destination before starting the new attempt. Default: `"original"`. Values: `"original"`, `"new_gift_card"`. |
@@ -69,6 +70,25 @@ Field definitions: [BuyerReturnResolution.credit_adjustment_money](../models/Buy
 ### ReturnResolution.deduction_money
 
 Field definitions: [BuyerReturnResolution.deduction_money](../models/BuyerReturnResolution.md#buyerreturnresolutiondeduction_money).
+
+### ReturnResolution.dispute_covered_money
+
+Refund entitlement already covered by a lost dispute or bank return. Null until execution.
+
+Field definitions: [shared fields](PromotionRuleValue.md#promotionrulevalue).
+
+### ReturnResolution.dispute_covered_money variant 1
+
+anyOf MoneyValue: Monetary amount represented as integer minor units plus an ISO 4217 currency code..
+
+- Required: `amount`, `currency`.
+
+### ReturnResolution.dispute_covered_money variant 2
+
+anyOf variant 2.
+
+- Undeclared: `amount`, `currency`.
+- Value shape: null. Refund entitlement already covered by a lost dispute or bank return. Null until execution. 
 
 ### ReturnResolution.metadata
 

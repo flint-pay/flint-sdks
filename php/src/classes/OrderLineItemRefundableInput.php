@@ -5,11 +5,12 @@ namespace Flint;
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $discount_money
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $gross_money
  * @property-read int $quantity
+ * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $subtotal_money
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $tax_money
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $total_money
  * Presence-aware input; omitted fields throw when accessed. */
 final class OrderLineItemRefundableInput extends Model {
-    /** @param array{'discount_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'gross_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'quantity': int, 'tax_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'total_money': MoneyValueInput|array<array-key, mixed>|\stdClass, ...}|object $values */
+    /** @param array{'discount_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'gross_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'quantity': int, 'subtotal_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'tax_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'total_money': MoneyValueInput|array<array-key, mixed>|\stdClass, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('OrderLineItemRefundableInput')); }
     /** Remaining discount component. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValueInput|array<array-key, mixed>|\stdClass
@@ -29,6 +30,12 @@ final class OrderLineItemRefundableInput extends Model {
      */
     public function getQuantity(): int { return $this->get('quantity'); }
     public function hasQuantity(): bool { return $this->has('quantity'); }
+    /** Remaining subtotal before discounts and tax. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * @return MoneyValueInput|array<array-key, mixed>|\stdClass
+     * @throws SdkError When subtotal_money is omitted; use hasSubtotalMoney() or valueOrDefault().
+     */
+    public function getSubtotalMoney(): mixed { return $this->get('subtotal_money'); }
+    public function hasSubtotalMoney(): bool { return $this->has('subtotal_money'); }
     /** Remaining tax component. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValueInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When tax_money is omitted; use hasTaxMoney() or valueOrDefault().

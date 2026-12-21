@@ -36,31 +36,11 @@ anyOf variant 2.
 
 ### BalanceTransactionFeeDetailPreviousAttributes.amount_money variant 1.amount
 
-### BalanceTransactionFeeDetailPreviousAttributes.amount_money variant 1.amount variant 1
-
-anyOf variant 1: Amount in the currency's minor unit, such as cents for USD..
-
-- Value shape: integer string. Amount in the currency's minor unit, such as cents for USD. Amount in the currency's minor unit, such as cents for USD. Use an integer string (decimal digits), not a floating-point number. Format: `int64`. minimum: `0`. 
-
-### BalanceTransactionFeeDetailPreviousAttributes.amount_money variant 1.amount variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Amount in the currency's minor unit, such as cents for USD. 
+Declared alternatives: [BalanceReservePreviousAttributes.reserved_money variant 1.amount](../models/BalanceReservePreviousAttributes.md#balancereservepreviousattributesreserved_money-variant-1amount).
 
 ### BalanceTransactionFeeDetailPreviousAttributes.amount_money variant 1.currency
 
-### BalanceTransactionFeeDetailPreviousAttributes.amount_money variant 1.currency variant 1
-
-anyOf variant 1: Three-letter uppercase ISO 4217 currency code for this amount, such as USD..
-
-- Value shape: string. Three-letter uppercase ISO 4217 currency code for this amount, such as USD. Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength: `3`. maxLength: `3`. pattern: `^[A-Z]{3}$`. 
-
-### BalanceTransactionFeeDetailPreviousAttributes.amount_money variant 1.currency variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Three-letter uppercase ISO 4217 currency code for this amount, such as USD. 
+Declared alternatives: [BalanceReservePolicyFixedPreviousAttributes.amount_money variant 1.currency](../models/BalanceReservePolicyFixedPreviousAttributes.md#balancereservepolicyfixedpreviousattributesamount_money-variant-1currency).
 
 ### BalanceTransactionFeeDetailPreviousAttributes.partner_app_id
 

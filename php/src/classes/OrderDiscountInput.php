@@ -19,7 +19,7 @@ namespace Flint;
  * @property-read string $status
  * Presence-aware input; omitted fields throw when accessed. */
 final class OrderDiscountInput extends Model {
-    /** @param array{'amount_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'applied_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'customer_facing_name'?: string, 'discount_class'?: string, 'loyalty_account_id': string|null, 'loyalty_points': int|null, 'loyalty_reward_id': string|null, 'order_charge_ids': list<string>, 'order_discount_id': string, 'order_id': string, 'order_line_item_ids': list<string>, 'promotion_code'?: string, 'promotion_id'?: string, 'source'?: string, 'status': string, ...}|object $values */
+    /** @param array{'amount_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'applied_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'customer_facing_name'?: string, 'discount_class'?: string, 'loyalty_account_id'?: string|null, 'loyalty_points'?: int|null, 'loyalty_reward_id'?: string|null, 'order_charge_ids': list<string>, 'order_discount_id': string, 'order_id': string, 'order_line_item_ids': list<string>, 'promotion_code'?: string, 'promotion_id'?: string, 'source'?: string, 'status': string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('OrderDiscountInput')); }
     /** Discount amount before limits apply, such as 20% of $100 resolving to $20. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValueInput|array<array-key, mixed>|\stdClass

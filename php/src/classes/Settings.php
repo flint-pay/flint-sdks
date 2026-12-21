@@ -3,7 +3,7 @@ declare(strict_types=1);
 namespace Flint;
 /**
  * @property-read ?BrandingSettings $branding
- * @property-read CheckoutSettings $checkout
+ * @property-read ?CheckoutSettings $checkout
  * @property-read string $created_at
  * @property-read ?CustomerAccountSettings $customer_account
  * @property-read ?CustomerEmailDeliverySettings $customer_email_delivery
@@ -26,7 +26,7 @@ namespace Flint;
  * @property-read int $version
  * Presence-aware response; omitted optional fields return null. */
 final class Settings extends Model {
-    /** @param array{'branding'?: mixed, 'checkout': mixed, 'created_at': string, 'customer_account'?: mixed, 'customer_email_delivery'?: mixed, 'fulfillment'?: mixed, 'inventory'?: mixed, 'invoices'?: mixed, 'legal'?: mixed, 'merchant_id': string, 'metadata'?: mixed, 'payment_limits'?: mixed, 'payments'?: mixed, 'promotions'?: mixed, 'receipts'?: mixed, 'settings_id': string, 'subscriptions'?: mixed, 'tax'?: mixed, 'tax_identity': mixed, 'tipping'?: mixed, 'updated_at': string, 'version': int, ...}|object $values */
+    /** @param array{'branding'?: mixed, 'checkout'?: mixed, 'created_at': string, 'customer_account'?: mixed, 'customer_email_delivery'?: mixed, 'fulfillment'?: mixed, 'inventory'?: mixed, 'invoices'?: mixed, 'legal'?: mixed, 'merchant_id': string, 'metadata'?: mixed, 'payment_limits'?: mixed, 'payments'?: mixed, 'promotions'?: mixed, 'receipts'?: mixed, 'settings_id': string, 'subscriptions'?: mixed, 'tax'?: mixed, 'tax_identity': mixed, 'tipping'?: mixed, 'updated_at': string, 'version': int, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('Settings')); }
     /** Colors, font, and corner radius of hosted checkout, receipts, and links. Omitted until you save a value in this section; effective settings fill in Flint's defaults. A merchant's branding settings: colors, corner radius, and font family. Checkout uses them as its default theme.
      * @return ?BrandingSettings
@@ -34,9 +34,9 @@ final class Settings extends Model {
     public function getBranding(): ?BrandingSettings { return $this->get('branding'); }
     public function hasBranding(): bool { return $this->has('branding'); }
     /** Defaults for hosted checkout, including the delivery method mode. Merchant defaults for checkout: delivery methods, expiration, payment options, required contact fields, promotion codes, recovery email, and saved payment details.
-     * @return CheckoutSettings
+     * @return ?CheckoutSettings
      */
-    public function getCheckout(): CheckoutSettings { return $this->get('checkout'); }
+    public function getCheckout(): ?CheckoutSettings { return $this->get('checkout'); }
     public function hasCheckout(): bool { return $this->has('checkout'); }
     /** RFC3339 timestamp. Format: date-time.
      * @return string

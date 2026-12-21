@@ -1,10 +1,10 @@
-import { d11293 as c0 } from '../descriptors/data/540.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
-import { d10525 as c1, d10526 as c2, d10527 as c3, d10528 as c4, d10529 as c5 } from '../descriptors/data/494.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
-import { d11293 as d11293 } from '../descriptors/data/540.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d11329 as c0 } from '../descriptors/data/542.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
+import { d10558 as c1, d10559 as c2, d10560 as c3, d10561 as c4, d10562 as c5 } from '../descriptors/data/495.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
+import { d11329 as d11329 } from '../descriptors/data/542.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d11293;
+const read = d11329;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["PromotionRecurrenceRequest"]:c0(),["SharedCodec2671"]:c1(),["SharedCodec2672"]:c2(),["SharedCodec2673"]:c3(),["SharedCodec2674"]:c4(),["SharedCodec2675"]:c5()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["PromotionRecurrenceRequest"]:c0(),["SharedCodec2702"]:c1(),["SharedCodec2703"]:c2(),["SharedCodec2704"]:c3(),["SharedCodec2705"]:c4(),["SharedCodec2706"]:c5()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makePromotionRecurrenceRequest(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

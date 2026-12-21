@@ -1,7 +1,17 @@
 [Model index](../MODELS.md)
 
-# ModifierSetArchivedMerchantEvent to OrderDraftLineItemInventoryDemandRequestInput
+# ModifierGroupUpdatedInstalledMerchantsEvent to OrderDeliveryDestinationRecipientRequest
 
+- [ModifierGroupUpdatedInstalledMerchantsEvent](ModifierGroupUpdatedInstalledMerchantsEvent.md)
+- [ModifierGroupUpdatedMerchantEvent](ModifierGroupUpdatedMerchantEvent.md)
+- [ModifierOverride](ModifierOverride.md)
+- [ModifierOverridePreviousAttributes](ModifierOverridePreviousAttributes.md)
+- [ModifierOverrideRequestInput](ModifierOverrideRequestInput.md)
+- [ModifierPreviousAttributes](ModifierPreviousAttributes.md)
+- [ModifierRequest](ModifierRequest.md)
+- [ModifierRequestInput](ModifierRequestInput.md)
+- [ModifierSet](ModifierSet.md)
+- [ModifierSetArchivedInstalledMerchantsEvent](ModifierSetArchivedInstalledMerchantsEvent.md)
 - [ModifierSetArchivedMerchantEvent](ModifierSetArchivedMerchantEvent.md)
 - [ModifierSetCreatedInstalledMerchantsEvent](ModifierSetCreatedInstalledMerchantsEvent.md)
 - [ModifierSetCreatedMerchantEvent](ModifierSetCreatedMerchantEvent.md)
@@ -92,14 +102,4 @@
 - [OrderDeliveryDestinationRecipient](OrderDeliveryDestinationRecipient.md)
 - [OrderDeliveryDestinationRecipientPreviousAttributes](OrderDeliveryDestinationRecipientPreviousAttributes.md)
 - [OrderDeliveryDestinationRecipientRequest](OrderDeliveryDestinationRecipientRequest.md)
-- [OrderDeliveryDestinationRecipientRequestInput](OrderDeliveryDestinationRecipientRequestInput.md)
-- [OrderDeliveryDestinationRequest](OrderDeliveryDestinationRequest.md)
-- [OrderDeliveryDestinationRequestInput](OrderDeliveryDestinationRequestInput.md)
-- [OrderDeliveryRequest](OrderDeliveryRequest.md)
-- [OrderDeliveryRequestInput](OrderDeliveryRequestInput.md)
-- [OrderDeliverySummary](OrderDeliverySummary.md)
-- [OrderDeliverySummaryPreviousAttributes](OrderDeliverySummaryPreviousAttributes.md)
-- [OrderDiscount](OrderDiscount.md)
-- [OrderDraftLineItemInventoryDemandRequest](OrderDraftLineItemInventoryDemandRequest.md)
-- [OrderDraftLineItemInventoryDemandRequestInput](OrderDraftLineItemInventoryDemandRequestInput.md)
 

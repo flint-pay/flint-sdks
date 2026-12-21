@@ -1,7 +1,19 @@
 [Model index](../MODELS.md)
 
-# InventoryRoutingSourcePreviousAttributesInput to InvoiceManualPaymentReversedInstalledMerchantsEventInput
+# InventoryReservationReleasedInstalledMerchantsEventInput to InvoiceLateFeeWaivedInstalledMerchantsEventInput
 
+- [InventoryReservationReleasedInstalledMerchantsEventInput](InventoryReservationReleasedInstalledMerchantsEventInput.md)
+- [InventoryReservationReleasedMerchantEventInput](InventoryReservationReleasedMerchantEventInput.md)
+- [InventoryReservationResponseInput](InventoryReservationResponseInput.md)
+- [InventoryReservationResultInput](InventoryReservationResultInput.md)
+- [InventoryReservationResultResponseInput](InventoryReservationResultResponseInput.md)
+- [InventoryReservationUpdatedInstalledMerchantsEventInput](InventoryReservationUpdatedInstalledMerchantsEventInput.md)
+- [InventoryReservationUpdatedMerchantEventInput](InventoryReservationUpdatedMerchantEventInput.md)
+- [InventoryRoutingDemandInput](InventoryRoutingDemandInput.md)
+- [InventoryRoutingSourceInput](InventoryRoutingSourceInput.md)
+- [InventoryRoutingSourceInputFixedLocationInput](InventoryRoutingSourceInputFixedLocationInput.md)
+- [InventoryRoutingSourceInputPolicyInput](InventoryRoutingSourceInputPolicyInput.md)
+- [InventoryRoutingSourceInputPolicyRevisionInput](InventoryRoutingSourceInputPolicyRevisionInput.md)
 - [InventoryRoutingSourcePreviousAttributesInput](InventoryRoutingSourcePreviousAttributesInput.md)
 - [InventoryRoutingSourceRequestInput](InventoryRoutingSourceRequestInput.md)
 - [InventorySettingsInput](InventorySettingsInput.md)
@@ -90,16 +102,4 @@
 - [InvoiceLateFeePreviousAttributesInput](InvoiceLateFeePreviousAttributesInput.md)
 - [InvoiceLateFeesListResponseInput](InvoiceLateFeesListResponseInput.md)
 - [InvoiceLateFeeWaivedInstalledMerchantsEventInput](InvoiceLateFeeWaivedInstalledMerchantsEventInput.md)
-- [InvoiceLateFeeWaivedMerchantEventInput](InvoiceLateFeeWaivedMerchantEventInput.md)
-- [InvoiceLineItemInput](InvoiceLineItemInput.md)
-- [InvoiceLineItemPreviousAttributesInput](InvoiceLineItemPreviousAttributesInput.md)
-- [InvoiceListResponseInput](InvoiceListResponseInput.md)
-- [InvoiceManualPaymentInput](InvoiceManualPaymentInput.md)
-- [InvoiceManualPaymentCreatedInstalledMerchantsEventInput](InvoiceManualPaymentCreatedInstalledMerchantsEventInput.md)
-- [InvoiceManualPaymentCreatedMerchantEventInput](InvoiceManualPaymentCreatedMerchantEventInput.md)
-- [InvoiceManualPaymentListResponseInput](InvoiceManualPaymentListResponseInput.md)
-- [InvoiceManualPaymentResponseInput](InvoiceManualPaymentResponseInput.md)
-- [InvoiceManualPaymentResultInput](InvoiceManualPaymentResultInput.md)
-- [InvoiceManualPaymentResultResponseInput](InvoiceManualPaymentResultResponseInput.md)
-- [InvoiceManualPaymentReversedInstalledMerchantsEventInput](InvoiceManualPaymentReversedInstalledMerchantsEventInput.md)
 

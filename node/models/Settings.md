@@ -11,7 +11,7 @@ The settings for one merchant environment.
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `branding` | Optional | [BrandingSettings](../models/BrandingSettings.md#brandingsettings) | Colors, font, and corner radius of hosted checkout, receipts, and links. Omitted until you save a value in this section; effective settings fill in Flint's defaults. A merchant's branding settings: colors, corner radius, and font family. Checkout uses them as its default theme. |
-| `checkout` | Required | [CheckoutSettings](../models/CheckoutSettings.md#checkoutsettings) | Defaults for hosted checkout, including the delivery method mode. Merchant defaults for checkout: delivery methods, expiration, payment options, required contact fields, promotion codes, recovery email, and saved payment details. |
+| `checkout` | Optional | [CheckoutSettings](../models/CheckoutSettings.md#checkoutsettings) | Defaults for hosted checkout, including the delivery method mode. Merchant defaults for checkout: delivery methods, expiration, payment options, required contact fields, promotion codes, recovery email, and saved payment details. `checkout`: [field definitions](../models/Settings.md#settingscheckout). |
 | `created_at` | Required | string | RFC3339 timestamp. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `customer_account` | Optional | [CustomerAccountSettings](../models/CustomerAccountSettings.md#customeraccountsettings) | The customer account where buyers manage their orders, subscriptions, returns, and invoices. Omitted until you save a value in this section; effective settings fill in Flint's defaults. Customer account settings: hosted mode, merchant account URL, presentation, route templates, and what buyers may do to their own subscriptions. `customer_account`: [field definitions](../models/Settings.md#settingscustomer_account). |
 | `customer_email_delivery` | Optional | [CustomerEmailDeliverySettings](../models/CustomerEmailDeliverySettings.md#customeremaildeliverysettings) | Whether Flint or you send each kind of buyer email. Omitted until you save a value in this section; effective settings fill in Flint's defaults. For each kind of customer email, whether Flint sends it or the merchant sends it. `customer_email_delivery`: [field definitions](../models/Settings.md#settingscustomer_email_delivery). |
@@ -32,6 +32,34 @@ The settings for one merchant environment.
 | `tipping` | Optional | [TippingSettings](../models/TippingSettings.md#tippingsettings) | How tips work at checkout. Omitted until you save a value in this section; effective settings fill in Flint's defaults. Tipping settings: percent and fixed tip options, the preselected tip, and whether custom tips are allowed. |
 | `updated_at` | Required | string | RFC3339 timestamp. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `version` | Required | integer | Current version of this resource's owned state. Send it as `expected_version` when changing the resource to reject a stale write. Format: `uint64`. minimum: `1`. |
+
+### Settings.checkout
+
+Defaults for hosted checkout, including the delivery method mode. Merchant defaults for checkout: delivery methods, expiration, payment options, required contact fields, promotion codes, recovery email, and saved payment details.
+
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `default_delivery_methods` | Optional | [CheckoutDefaultDeliveryMethods](../models/CheckoutDefaultDeliveryMethods.md#checkoutdefaultdeliverymethods) | Replaced as a whole: send every field you want to keep. Default delivery methods for checkout sessions, payment links, shops, and subscription plans and offers without their own list. Each new checkout pins its assigned methods. Merchant scope only. Replaced as a whole: send every field you want to keep. Omit the object on PATCH to leave it unchanged. `default_delivery_methods`: [declared alternatives](../models/CheckoutSettings.md#checkoutsettings-variant-1default_delivery_methods). |
+| `default_expires_in_seconds` | Optional | integer | Default lifetime in seconds for generic checkout sessions. Defaults to 86400. Invoice checkout sessions instead use the fixed deadline of the active invoice public-link generation. Format: `int64`. minimum: `60`. maximum: `86400`. |
+| `enabled_payment_options` | Optional | Array of string | Payment options checkout offers by default. Effective settings fill in card, apple_pay, and google_pay when unset; an explicit empty list stays empty. Adding ach_debit in merchant settings requests ACH Direct Debit for your payment account; Flint refuses it before the account is set up, for a payment account outside the US, and in location or device settings. Each option shows only when it is available for the payment account and order. Items: minLength: `1`. Items values: `"card"`, `"apple_pay"`, `"google_pay"`, `"affirm"`, `"ach_debit"`. |
+| `promotion_codes_enabled` | Optional | boolean | Merchant default for whether a checkout session's buyer can apply promotion codes, hosted or headless; when unset, hosted checkout offers code entry only while an active code promotion exists in this environment. Read can_apply_promotion_code on the session. Object-level promotion_config.codes_enabled can override it for a session or payment link. |
+| `recovery_email` | Optional | [CheckoutRecoveryEmailSettings](../models/CheckoutRecoveryEmailSettings.md#checkoutrecoveryemailsettings) | Patch object: fields you send are applied, fields you omit are unchanged. Checkout reminder email: one email to a buyer who entered an email address in hosted checkout and left without paying. Merchant scope only. Effective settings default it to off with a 3600 second delay. Checkout reminder email settings. On update, an omitted field keeps its value. `recovery_email`: [field definitions](../models/CheckoutSettings.md#checkoutsettings-variant-1recovery_email). |
+| `require_billing_address` | Optional | boolean | Whether hosted checkout requires the buyer's billing address before payment. Defaults to false; a payment option can still require billing details. A checkout session or payment link can override it with `buyer_fields`. |
+| `require_email` | Optional | boolean | Whether hosted checkout requires the buyer's email address before payment. Defaults to true for checkout sessions, payment links, and shops. Set `buyer_fields.require_email` on a session, link, or shop to override this setting. Subscription plan and event checkout always require email. |
+| `require_phone` | Optional | boolean | Whether hosted checkout requires the buyer's phone number before payment. Defaults to false. A checkout session or payment link can override it with `buyer_fields`. |
+| `saved_payment_details` | Optional | [CheckoutSavedPaymentDetailsSettings](../models/CheckoutSavedPaymentDetailsSettings.md#checkoutsavedpaymentdetailssettings) | Patch object: fields you send are applied, fields you omit are unchanged. Whether hosted checkout offers buyers the option to save the card they type for faster checkout at this merchant. Merchant scope only. Effective settings default it to on. Saved payment details settings for hosted checkout. On update, an omitted field keeps its value. `saved_payment_details`: [field definitions](../models/CheckoutSettings.md#checkoutsettings-variant-1saved_payment_details). |
+
+### Settings.checkout.default_delivery_methods
+
+Declared alternatives: [CheckoutSettings variant 1.default_delivery_methods](../models/CheckoutSettings.md#checkoutsettings-variant-1default_delivery_methods).
+
+### Settings.checkout.recovery_email
+
+Field definitions: [CheckoutSettings variant 1.recovery_email](../models/CheckoutSettings.md#checkoutsettings-variant-1recovery_email).
+
+### Settings.checkout.saved_payment_details
+
+Field definitions: [CheckoutSettings variant 1.saved_payment_details](../models/CheckoutSettings.md#checkoutsettings-variant-1saved_payment_details).
 
 ### Settings.customer_account
 

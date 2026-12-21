@@ -1,7 +1,17 @@
 [Model index](../MODELS.md)
 
-# CreateDeliveryOptionsPreviewRequest to CreateInvoiceIssueRequest
+# CreateDeliveryLocationSetRequest to CreateInventoryCountRequest
 
+- [CreateDeliveryLocationSetRequest](CreateDeliveryLocationSetRequest.md)
+- [CreateDeliveryLocationSetRequestInput](CreateDeliveryLocationSetRequestInput.md)
+- [CreateDeliveryMethodRequest](CreateDeliveryMethodRequest.md)
+- [CreateDeliveryMethodRequestInput](CreateDeliveryMethodRequestInput.md)
+- [CreateDeliveryMethodRequestLocalDelivery](CreateDeliveryMethodRequestLocalDelivery.md)
+- [CreateDeliveryMethodRequestLocalDeliveryInput](CreateDeliveryMethodRequestLocalDeliveryInput.md)
+- [CreateDeliveryMethodRequestPickup](CreateDeliveryMethodRequestPickup.md)
+- [CreateDeliveryMethodRequestPickupInput](CreateDeliveryMethodRequestPickupInput.md)
+- [CreateDeliveryMethodRequestShipment](CreateDeliveryMethodRequestShipment.md)
+- [CreateDeliveryMethodRequestShipmentInput](CreateDeliveryMethodRequestShipmentInput.md)
 - [CreateDeliveryOptionsPreviewRequest](CreateDeliveryOptionsPreviewRequest.md)
 - [CreateDeliveryOptionsPreviewRequestInput](CreateDeliveryOptionsPreviewRequestInput.md)
 - [CreateDeliveryPickupLocationsPreviewRequest](CreateDeliveryPickupLocationsPreviewRequest.md)
@@ -92,14 +102,4 @@
 - [CreateInventoryAllocationPolicyRequestInput](CreateInventoryAllocationPolicyRequestInput.md)
 - [CreateInventoryBackorderPolicyRequestInput](CreateInventoryBackorderPolicyRequestInput.md)
 - [CreateInventoryCountRequest](CreateInventoryCountRequest.md)
-- [CreateInventoryCountRequestInput](CreateInventoryCountRequestInput.md)
-- [CreateInventoryItemRequest](CreateInventoryItemRequest.md)
-- [CreateInventoryItemRequestInput](CreateInventoryItemRequestInput.md)
-- [CreateInventoryReceiptRequest](CreateInventoryReceiptRequest.md)
-- [CreateInventoryReceiptRequestInput](CreateInventoryReceiptRequestInput.md)
-- [CreateInventoryReservationRequest](CreateInventoryReservationRequest.md)
-- [CreateInventoryReservationRequestInput](CreateInventoryReservationRequestInput.md)
-- [CreateInventoryTransferRequest](CreateInventoryTransferRequest.md)
-- [CreateInventoryTransferRequestInput](CreateInventoryTransferRequestInput.md)
-- [CreateInvoiceIssueRequest](CreateInvoiceIssueRequest.md)
 

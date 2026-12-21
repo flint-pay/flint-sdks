@@ -1,5 +1,18 @@
 import type { InputValue, Model } from '../runtime.js';
 import type {
+    InventoryAllocationPolicyLocationInput,
+    InventoryBackorderPolicyRequestInput,
+    InventoryCountObservationRequestInput,
+    InventoryItemCreateRequestInput
+} from './types-34.js';
+import type {
+    InventoryOriginPolicyRequestInput,
+    InventoryProvenanceRequestInput,
+    InventoryReceiptLineRequestInput
+} from './types-35.js';
+import type {
+    InventoryReservationOwnerRequestInput,
+    InventoryRoutingDemandInput,
     InventoryRoutingSourceInputFixedLocationInput,
     InventoryRoutingSourceInputPolicyInput,
     InventoryRoutingSourceInputPolicyRevisionInput,
@@ -36,11 +49,11 @@ import type {
     InvoicePaymentTermCalculationDaysAfterMonthEndRequestInput,
     InvoicePaymentTermCalculationNetDaysRequestInput,
     InvoicePaymentTermCalculationOnReceiptRequestInput,
-    InvoicePaymentTermCalculationRequestInput,
-    InvoiceReminderPolicyInput,
-    InvoiceReminderRuleInput
+    InvoicePaymentTermCalculationRequestInput
 } from './types-39.js';
 import type {
+    InvoiceReminderPolicyInput,
+    InvoiceReminderRuleInput,
     InvoiceScheduleAmountSpecificationFixedRequestInput,
     InvoiceScheduleAmountSpecificationPercentageRequestInput,
     InvoiceScheduleAmountSpecificationRemainingBalanceRequestInput,
@@ -64,21 +77,18 @@ import type {
 import type {
     LicenseKeyVersionRequestInput,
     LineItemFulfillmentOriginRequestModelInput,
-    LineItemFulfillmentRequestModelInput,
-    LinkCustomerGuestPurchasesRequestInput
+    LineItemFulfillmentRequestModelInput
 } from './types-42.js';
-import type {
-    LocationCoordinateRequestInput,
-    LookupEmailPreferencesRequestInput,
-    LookupGiftCardRequestInput,
-    LookupLicenseKeyRequestInput,
-    LookupTicketRequestInput,
-    LoyaltyEarningRuleCreateRequestInput,
-    LoyaltyEarningRuleUpdateRequestInput,
-    LoyaltyEarningScheduleRequestInput,
-    LoyaltyEnrollmentEarningRuleCreateRequestInput,
-    LoyaltyEnrollmentEarningRuleUpdateRequestInput
-} from './types-43.js';
+import type { LinkCustomerGuestPurchasesRequestInput, LocationCoordinateRequestInput } from './types-43.js';
+export declare function makeInventoryAllocationPolicyLocation(value: InputValue<InventoryAllocationPolicyLocationInput>): Model<InventoryAllocationPolicyLocationInput>;
+export declare function makeInventoryBackorderPolicyRequest(value: InputValue<InventoryBackorderPolicyRequestInput>): Model<InventoryBackorderPolicyRequestInput>;
+export declare function makeInventoryCountObservationRequest(value: InputValue<InventoryCountObservationRequestInput>): Model<InventoryCountObservationRequestInput>;
+export declare function makeInventoryItemCreateRequest(value: InputValue<InventoryItemCreateRequestInput>): Model<InventoryItemCreateRequestInput>;
+export declare function makeInventoryOriginPolicyRequest(value: InputValue<InventoryOriginPolicyRequestInput>): Model<InventoryOriginPolicyRequestInput>;
+export declare function makeInventoryProvenanceRequest(value: InputValue<InventoryProvenanceRequestInput>): Model<InventoryProvenanceRequestInput>;
+export declare function makeInventoryReceiptLineRequest(value: InputValue<InventoryReceiptLineRequestInput>): Model<InventoryReceiptLineRequestInput>;
+export declare function makeInventoryReservationOwnerRequest(value: InputValue<InventoryReservationOwnerRequestInput>): Model<InventoryReservationOwnerRequestInput>;
+export declare function makeInventoryRoutingDemand(value: InputValue<InventoryRoutingDemandInput>): Model<InventoryRoutingDemandInput>;
 export declare function makeInventoryRoutingSourceInputFixedLocation(value: InputValue<InventoryRoutingSourceInputFixedLocationInput>): Model<InventoryRoutingSourceInputFixedLocationInput>;
 export declare function makeInventoryRoutingSourceInputPolicy(value: InputValue<InventoryRoutingSourceInputPolicyInput>): Model<InventoryRoutingSourceInputPolicyInput>;
 export declare function makeInventoryRoutingSourceInputPolicyRevision(value: InputValue<InventoryRoutingSourceInputPolicyRevisionInput>): Model<InventoryRoutingSourceInputPolicyRevisionInput>;
@@ -135,14 +145,3 @@ export declare function makeLineItemFulfillmentOriginRequestModel(value: InputVa
 export declare function makeLineItemFulfillmentRequestModel(value: InputValue<LineItemFulfillmentRequestModelInput>): Model<LineItemFulfillmentRequestModelInput>;
 export declare function makeLinkCustomerGuestPurchasesRequest(value: InputValue<LinkCustomerGuestPurchasesRequestInput>): Model<LinkCustomerGuestPurchasesRequestInput>;
 export declare function makeLocationCoordinateRequest(value: InputValue<LocationCoordinateRequestInput>): Model<LocationCoordinateRequestInput>;
-export declare function makeLookupEmailPreferencesRequest(value: InputValue<LookupEmailPreferencesRequestInput>): Model<LookupEmailPreferencesRequestInput>;
-export declare function makeLookupGiftCardRequest(value: InputValue<LookupGiftCardRequestInput>): Model<LookupGiftCardRequestInput>;
-export declare function makeLookupLicenseKeyRequest(value: InputValue<LookupLicenseKeyRequestInput>): Model<LookupLicenseKeyRequestInput>;
-export declare function makeLookupTicketRequest(value: InputValue<LookupTicketRequestInput>): Model<LookupTicketRequestInput>;
-export declare function makeLoyaltyEarningRuleCreateRequest(value: InputValue<Exclude<LoyaltyEarningRuleCreateRequestInput & object, readonly unknown[]>>): Model<Exclude<LoyaltyEarningRuleCreateRequestInput & object, readonly unknown[]>>;
-export declare function makeLoyaltyEarningRuleCreateRequest(value: InputValue<LoyaltyEarningRuleCreateRequestInput>): Model<LoyaltyEarningRuleCreateRequestInput>;
-export declare function makeLoyaltyEarningRuleUpdateRequest(value: InputValue<Exclude<LoyaltyEarningRuleUpdateRequestInput & object, readonly unknown[]>>): Model<Exclude<LoyaltyEarningRuleUpdateRequestInput & object, readonly unknown[]>>;
-export declare function makeLoyaltyEarningRuleUpdateRequest(value: InputValue<LoyaltyEarningRuleUpdateRequestInput>): Model<LoyaltyEarningRuleUpdateRequestInput>;
-export declare function makeLoyaltyEarningScheduleRequest(value: InputValue<LoyaltyEarningScheduleRequestInput>): Model<LoyaltyEarningScheduleRequestInput>;
-export declare function makeLoyaltyEnrollmentEarningRuleCreateRequest(value: InputValue<LoyaltyEnrollmentEarningRuleCreateRequestInput>): Model<LoyaltyEnrollmentEarningRuleCreateRequestInput>;
-export declare function makeLoyaltyEnrollmentEarningRuleUpdateRequest(value: InputValue<LoyaltyEnrollmentEarningRuleUpdateRequestInput>): Model<LoyaltyEnrollmentEarningRuleUpdateRequestInput>;

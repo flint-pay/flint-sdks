@@ -1,1 +1,1 @@
-{"shared":"CreateOrderTipPercent","dependencies":["CreateOrderTipPercent","MetadataRequest","MoneyValue","SharedCodec229","SharedCodec559"]}
+{"shared":"CreateOrderTipPercent","dependencies":["CreateOrderTipPercent","MetadataRequest","MoneyValue","SharedCodec47","SharedCodec577"]}

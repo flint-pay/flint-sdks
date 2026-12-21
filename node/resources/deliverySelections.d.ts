@@ -1,7 +1,8 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { DeliverySelection, DeliverySelectionListResponse } from '../declarations/types-25.js';
+import type { DeliverySelection } from '../declarations/types-25.js';
 import type {
+    DeliverySelectionListResponse,
     DeliverySelectionResponse,
     DeliverySelectionResult,
     DeliverySelectionResultResponse,
@@ -33,72 +34,70 @@ export type {
     DeliverySelectionsGetParams,
     DeliverySelectionResponse,
     DeliverySelectionsListParams,
+    DeliverySelectionListResponse,
     DeliverySelectionsReleaseParams,
+    DeliverySelectionInstructionsRequestInput,
     DeliverySelectionRecipientRequestInput,
     DeliveryWindowRequest,
-    DeliveryShipmentDetails
-} from '../declarations/types-26.js';
-export type { RequestOptions } from '../declarations/types-67.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
-export type {
-    DeliverySelection,
-    DeliverySelectionListResponse,
-    DeliverySelectionInstructionsRequestInput,
-    DeliveryRecipientRequirement,
+    DeliveryShipmentDetails,
     DeliverySelectionOrder,
-    DeliveryRecipientResource,
-    DeliverySelectionChoiceResource,
     DeliverySelectionInstructionsRequest,
     DeliverySelectionLifecycleEventResource,
     DeliverySelectionRecipientRequest
+} from '../declarations/types-26.js';
+export type { RequestOptions } from '../declarations/types-67.js';
+export type { _SdkWithoutIdempotency, Weight } from '../declarations/types-87.js';
+export type {
+    DeliverySelection,
+    DeliveryRecipientRequirement,
+    DeliveryRecipientResource,
+    DeliverySelectionChoiceResource
 } from '../declarations/types-25.js';
 export type {
     ClientOptions,
+    CheckoutSessionPlatformFee,
     CheckoutSubscriptionTerms,
     CheckoutSubscriptionPricePhase,
     CheckoutSubscriptionRecurringShipping,
+    CheckoutSessionTax,
     CheckoutTaxCalculation,
     CheckoutTheme,
     CheckoutTipConfig
 } from '../declarations/types-8.js';
 export type { CreateDeliverySelectionRequestInput, CreateDeliverySelectionChoiceRequestInput } from '../declarations/types-10.js';
 export type { AddressRequestInput, Address, AddressRequest } from '../declarations/types-0.js';
-export type {
-    AuthMode,
-    BuyerAction,
-    BuyerCancelActionOptions,
-    BuyerCancelRetentionOffer,
-    BundleComponent,
-    BundleComponentVariantSummary
-} from '../declarations/types-1.js';
+export type { AuthMode, BillingContact, BundleComponent, BundleComponentVariantSummary } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
 export type {
     CheckoutSession,
+    CheckoutMarketingOptIn,
+    CheckoutGiftCardChallenge,
     CheckoutMerchantSupport,
     CheckoutOnAccountTerms,
     CheckoutPaymentMethodSave,
     CheckoutPaymentConfig,
-    CheckoutSessionPlatformFee,
     CheckoutPrefill,
     CheckoutProblemResource,
     CheckoutPromotionConfig,
-    CheckoutRedirects,
-    CheckoutSessionTax
+    CheckoutRedirects
 } from '../declarations/types-7.js';
 export type {
     OrderPaymentAttempt,
     OrderPaymentAttemptPaymentMethodSave,
     OrderSettlementAmounts,
+    OrderLineItemRefundable,
+    OrderLineSubscriptionOfferSummary,
+    OrderLineSubscriptionOfferDiscount,
     OrderLoyalty,
     OrderReturnCreditSettlement,
+    OrderLineItemTax,
     OrderTax,
     OrderTaxAttention,
-    OrderTaxCallbackEvaluation,
-    OrderTaxExemption
+    OrderTaxCallbackEvaluation
 } from '../declarations/types-52.js';
 export type { MoneyValue, NextAction } from '../declarations/types-49.js';
-export type { PaymentAttemptGiftCardRedemption } from '../declarations/types-55.js';
 export type {
+    PaymentAttemptGiftCardRedemption,
     PaymentErrorSummary,
     PaymentAttemptPaymentIntent,
     PaymentClientAction,
@@ -118,7 +117,8 @@ export type {
     ExpandedPackageSummary,
     ExpandedShipmentSummary,
     ExpandedSubscriptionSummary,
-    ExpandedSubscriptionPlanSummary
+    ExpandedSubscriptionPlanSummary,
+    DisputesAcceptParams
 } from '../declarations/types-28.js';
 export type { ReadinessMerchantAccountSession, PurchasedGiftCard } from '../declarations/types-65.js';
 export type { ResourceReference, ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
@@ -127,8 +127,9 @@ export type {
     PendingPaymentActionSubject,
     PendingPaymentActionPaymentIntentSubject,
     PendingPaymentActionSetupPaymentSourceSubject,
+    PlatformFeeRule,
     PickupFulfillmentDetails
-} from '../declarations/types-60.js';
+} from '../declarations/types-61.js';
 export type {
     StripePaymentClientAction,
     StripeSetupIntentClientAction,
@@ -138,13 +139,12 @@ export type {
 export type {
     CheckoutBuyerContact,
     CheckoutBuyerFields,
-    CheckoutMarketingOptIn,
     CheckoutCustomTextConfig,
     CheckoutCustomerPrefill,
     CheckoutDerivedDeliveryResource,
-    CheckoutGiftCardChallenge,
     CategoryReference,
-    CheckoutBillingContact
+    CheckoutBillingContact,
+    CatalogPricing
 } from '../declarations/types-6.js';
 export type {
     CustomFieldAnswer,
@@ -159,48 +159,58 @@ export type {
     DeliveryQuoteExecutionLegResource,
     DeliveryQuoteLineItemResource
 } from '../declarations/types-24.js';
-export type { DeliveryAddressAdvisoryResource, DeliveryArrivalEstimate, DeferredPromotion } from '../declarations/types-19.js';
+export type {
+    DeliveryAddressAdvisoryResource,
+    DeliveryArrivalEstimate,
+    DeferredPromotion,
+    CustomerTaxExemptionCoverageStates,
+    CustomerTaxID
+} from '../declarations/types-19.js';
 export type {
     DeliveryCandidateOutcomeResource,
-    DeliveryInputRequirement,
-    DeliveryInputConstraint,
     DeliveryCandidateOutcomeResourceAvailable,
     DeliveryCandidateOutcomeResourceUnavailable,
     DeliveryCandidateOutcomeResourceInputRequired,
     DeliveryCandidateOutcomeResourceCannotCalculate,
     DeliveryCandidateOutcomeResourceRequiresCheckoutContext,
     DeliveryEligibilityMismatch,
-    DeliveryFulfillmentDetails,
     DeliveryChargeTaxCalculationRequest,
     DeliveryBuyerLocationResource,
     DeliveryBuyerLocationResourceAddress,
     DeliveryBuyerLocationResourceCoordinate
 } from '../declarations/types-20.js';
+export type {
+    DeliveryInputRequirement,
+    DeliveryInputConstraint,
+    DeliveryLocationSummaryResource,
+    DeliveryMerchantDiagnostic,
+    DeliveryInventoryReservationSummary,
+    DeliveryFulfillmentDetails
+} from '../declarations/types-21.js';
 export type { DeliveryOptionProjection, DeliveryPlan, DeliveryPickupDetails } from '../declarations/types-22.js';
-export type { BuyerInstructionsConfig, BuyerExpandedOrderSummary, BuyerExpandedPaymentIntentSummary } from '../declarations/types-2.js';
-export type { DeliveryLocationSummaryResource, DeliveryMerchantDiagnostic, DeliveryInventoryReservationSummary } from '../declarations/types-21.js';
-export type { LicenseKeyInventoryAvailability, LegalSettings } from '../declarations/types-41.js';
+export type { BuyerInstructionsConfig, BuyerPauseActionOptions, BuyerPayBalanceActionOptions } from '../declarations/types-3.js';
+export type { LicenseKeyInventoryAvailability, LineItemInventoryDemand } from '../declarations/types-42.js';
 export type { InventoryRoutingSource } from '../declarations/types-36.js';
 export type { PricingAmounts } from '../declarations/types-62.js';
 export type { InvoiceSettlementAmounts } from '../declarations/types-40.js';
 export type {
     SettlementAmounts,
-    SelectableOrderPaymentIntent,
-    SelectedProductOption,
     SetupCollection,
     SetupCollectionStripe,
-    ServiceFulfillmentDetails
-} from '../declarations/types-73.js';
-export type { Image, GiftCardPurchaseSnapshot } from '../declarations/types-32.js';
+    ServiceFulfillmentDetails,
+    ShipmentFulfillmentDetails
+} from '../declarations/types-74.js';
+export type { LegalSettings } from '../declarations/types-41.js';
+export type { Image } from '../declarations/types-33.js';
 export type { MetadataMap } from '../declarations/types-48.js';
+export type { SelectableOrderPaymentIntent, SelectedProductOption } from '../declarations/types-73.js';
 export type {
     PaymentSourceSummary,
     PaymentSourceAchDebitSummary,
     PaymentSourceCardSummary,
     PaymentSourceCardPresentDetails
 } from '../declarations/types-59.js';
-export type { PlatformFeeRule } from '../declarations/types-61.js';
-export type { BuyerRefund, BuyerPaymentRefund, BuyerPauseActionOptions, BuyerPayBalanceActionOptions } from '../declarations/types-3.js';
+export type { BuyerRefund, BuyerPaymentRefund, BuyerRetryPaymentActionOptions } from '../declarations/types-4.js';
 export type {
     RefundLineItemAllocation,
     RefundLineItemAdjustmentRefund,
@@ -211,6 +221,13 @@ export type {
     RefundTaxBreakdownRefund,
     RefundTenderAllocation
 } from '../declarations/types-66.js';
+export type {
+    BuyerExpandedOrderSummary,
+    BuyerExpandedPaymentIntentSummary,
+    BuyerAction,
+    BuyerCancelActionOptions,
+    BuyerCancelRetentionOffer
+} from '../declarations/types-2.js';
 export type {
     OrderGiftCardAllocation,
     OrderGiftCardSelection,
@@ -224,14 +241,9 @@ export type {
     OrderLineItemFulfillmentQuantities,
     OrderLineItemFulfillmentRequirements,
     OrderLineItemFulfillmentComponent,
-    OrderLineItemFulfillmentProfile,
-    OrderLineItemRefundable,
-    OrderLineSubscriptionOfferSummary,
-    OrderLineSubscriptionOfferDiscount,
-    OrderLineItemTax
+    OrderLineItemFulfillmentProfile
 } from '../declarations/types-51.js';
-export type { SubscriptionIntervalOption, SubscriptionGiftRecipient } from '../declarations/types-77.js';
-export type { SubscriptionEndAfterCycles } from '../declarations/types-76.js';
+export type { SubscriptionIntervalOption, SubscriptionEndAfterCycles, SubscriptionGiftRecipient } from '../declarations/types-77.js';
 export type {
     OrderAuthorizationAmounts,
     OrderCharge,
@@ -242,7 +254,6 @@ export type {
     OrderDiscount,
     OrderCalculatedLineItemTax
 } from '../declarations/types-50.js';
-export type { BuyerRetryPaymentActionOptions } from '../declarations/types-4.js';
 export type {
     Fulfillment,
     FulfillmentHold,
@@ -251,15 +262,18 @@ export type {
     FulfillmentOutcome,
     FulfillmentRecipient
 } from '../declarations/types-29.js';
-export type { DigitalFulfillmentDetails, Dimensions, DisputesAcceptParams } from '../declarations/types-27.js';
-export type { TextModifierRequest, TaxReverseCharge, TicketedEvent, Tip, TipPaymentIntentAllocation } from '../declarations/types-81.js';
-export type { ShipmentFulfillmentDetails } from '../declarations/types-74.js';
-export type { CatalogPricing } from '../declarations/types-5.js';
-export type { GiftCardProductConfiguration, GiftCardPurchaseRecipient } from '../declarations/types-31.js';
+export type { DigitalFulfillmentDetails, Dimensions } from '../declarations/types-27.js';
+export type { TextModifierRequest, TaxJurisdiction, TaxReverseCharge } from '../declarations/types-81.js';
+export type { GiftCardPurchaseSnapshot, GiftCardProductConfiguration, GiftCardPurchaseRecipient } from '../declarations/types-32.js';
 export type { GiftCardCustomAmountBounds } from '../declarations/types-30.js';
-export type { LineItemInventorySnapshot, LineItemInventoryDemand } from '../declarations/types-42.js';
-export type { TaxCalculationRequest, TaxComponentRequest, TaxJurisdiction } from '../declarations/types-80.js';
-export type { Weight } from '../declarations/types-86.js';
+export type { LineItemInventorySnapshot, LocationCoordinate } from '../declarations/types-43.js';
+export type {
+    TaxCalculationRequest,
+    TaxComponentRequest,
+    TaxBreakdown,
+    TaxBreakdownPercentage,
+    TaxBreakdownFlatAmount
+} from '../declarations/types-80.js';
 export type { LoyaltyPointsName } from '../declarations/types-44.js';
 export type {
     SubscriptionPlanLineItem,
@@ -268,24 +282,14 @@ export type {
     SubscriptionPlanLineItemBundle,
     SubscriptionPlanLineItemCustom
 } from '../declarations/types-78.js';
-export type {
-    CustomerTaxExemptionCoverage,
-    CustomerTaxExemptionCoverageAllStates,
-    CustomerTaxExemptionCoverageStates,
-    CustomerTaxID
-} from '../declarations/types-18.js';
-export type { OrderTaxLocation } from '../declarations/types-53.js';
-export type { TaxBreakdown, TaxBreakdownPercentage, TaxBreakdownFlatAmount } from '../declarations/types-79.js';
-export type { TipValueSettlementAllocation } from '../declarations/types-82.js';
-export type { LocationCoordinate } from '../declarations/types-43.js';
+export type { OrderTaxExemption, OrderTaxLocation } from '../declarations/types-53.js';
+export type { CustomerTaxExemptionCoverage, CustomerTaxExemptionCoverageAllStates } from '../declarations/types-18.js';
+export type { TicketedEvent, Tip, TipPaymentIntentAllocation, TipValueSettlementAllocation } from '../declarations/types-82.js';
 export { makeAddressRequest } from '../declarations/types-87.js';
 export { makeCheckoutMarketingOptIn } from '../declarations/types-88.js';
 export { makeCreateDeliverySelectionChoiceRequest, makeCreateDeliverySelectionRequest } from '../declarations/types-89.js';
-export {
-    makeDeliverySelectionInstructionsRequest,
-    makeDeliverySelectionRecipientRequest,
-    makeDeliveryWindowRequest
-} from '../declarations/types-93.js';
+export { makeDeliverySelectionInstructionsRequest, makeDeliverySelectionRecipientRequest } from '../declarations/types-93.js';
+export { makeDeliveryWindowRequest } from '../declarations/types-94.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
 export { makeTextModifierRequest } from '../declarations/types-101.js';
 export interface DeliverySelectionsResource {

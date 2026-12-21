@@ -1,7 +1,18 @@
 [Model index](../MODELS.md)
 
-# PaymentSplitReversal to DeliveryQuoteChoiceGroupResourceCandidateOutcomesValueAvailableAddressAdvisoriesItem
+# OrderEditLineRemoval to CheckoutMarketingOptIn
 
+- [OrderEditLineRemoval](OrderEditLineRemoval.md)
+- [OrderEdit](OrderEdit.md)
+- [CancelOrderEditResult](CancelOrderEditResult.md)
+- [CancelOrderPaymentAttemptResult](CancelOrderPaymentAttemptResult.md)
+- [PaymentAddOnFee](PaymentAddOnFee.md)
+- [FailedPaymentAttempt](FailedPaymentAttempt.md)
+- [PaymentFulfillmentHold](PaymentFulfillmentHold.md)
+- [PaymentIntentOvercapture](PaymentIntentOvercapture.md)
+- [PaymentIntentPlatformFee](PaymentIntentPlatformFee.md)
+- [PaymentProcessingFeeDetail](PaymentProcessingFeeDetail.md)
+- [PaymentRisk](PaymentRisk.md)
 - [PaymentSplitReversal](PaymentSplitReversal.md)
 - [PaymentSplit](PaymentSplit.md)
 - [PaymentIntent](PaymentIntent.md)
@@ -91,15 +102,4 @@
 - [Ticket](Ticket.md)
 - [TaxCalculationCallbackConnectionCheck](TaxCalculationCallbackConnectionCheck.md)
 - [CheckoutMarketingOptIn](CheckoutMarketingOptIn.md)
-- [CheckoutBuyerFields](CheckoutBuyerFields.md)
-- [CheckoutSessionCustomFieldAnswersItemText](CheckoutSessionCustomFieldAnswersItemText.md)
-- [CheckoutSessionCustomFieldAnswersItemTextarea](CheckoutSessionCustomFieldAnswersItemTextarea.md)
-- [CheckoutSessionCustomFieldAnswersItemDropdown](CheckoutSessionCustomFieldAnswersItemDropdown.md)
-- [CheckoutSessionCustomFieldAnswersItemCheckbox](CheckoutSessionCustomFieldAnswersItemCheckbox.md)
-- [CustomField](CustomField.md)
-- [CheckoutCustomTextConfig](CheckoutCustomTextConfig.md)
-- [CheckoutCustomerPrefill](CheckoutCustomerPrefill.md)
-- [DeliveryAddressAdvisoryResource](DeliveryAddressAdvisoryResource.md)
-- [DeliveryQuoteChoiceGroupResourceCandidateOutcomesValueAvailableAddressAdvisoriesItemSuggestedAddress](DeliveryQuoteChoiceGroupResourceCandidateOutcomesValueAvailableAddressAdvisoriesItemSuggestedAddress.md)
-- [DeliveryQuoteChoiceGroupResourceCandidateOutcomesValueAvailableAddressAdvisoriesItem](DeliveryQuoteChoiceGroupResourceCandidateOutcomesValueAvailableAddressAdvisoriesItem.md)
 

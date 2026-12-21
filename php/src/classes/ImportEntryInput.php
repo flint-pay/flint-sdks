@@ -15,7 +15,7 @@ namespace Flint;
  * @property-read string $status
  * Presence-aware input; omitted fields throw when accessed. */
 final class ImportEntryInput extends Model {
-    /** @param array{'error'?: ImportEntryErrorInput|array<array-key, mixed>|\stdClass, 'import_entry_id': string, 'import_id': string, 'key': string, 'outcome'?: string, 'position': int, 'processed_at'?: string|\DateTimeInterface, 'removal': array{'error'?: ImportEntryErrorInput|array<array-key, mixed>|\stdClass, 'reason'?: string, 'status': string, ...}|object|null, 'resource'?: ImportEntryResourceInput|array<array-key, mixed>|\stdClass, 'source_reference': string|null, 'status': string, ...}|object $values */
+    /** @param array{'error'?: ImportEntryErrorInput|array<array-key, mixed>|\stdClass, 'import_entry_id': string, 'import_id': string, 'key': string, 'outcome'?: string, 'position': int, 'processed_at'?: string|\DateTimeInterface, 'removal'?: array{'error'?: ImportEntryErrorInput|array<array-key, mixed>|\stdClass, 'reason'?: string, 'status': string, ...}|object|null, 'resource'?: ImportEntryResourceInput|array<array-key, mixed>|\stdClass, 'source_reference': string|null, 'status': string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ImportEntryInput')); }
     /** The error that prevented this entry from succeeding. The error for a failed import entry or a record kept during removal.
      * @return ImportEntryErrorInput|array<array-key, mixed>|\stdClass

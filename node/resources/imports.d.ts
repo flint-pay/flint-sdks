@@ -71,19 +71,22 @@ export type {
     CreateImportEntriesRequestInput,
     CreateGiftCardImportEntriesRequestInput
 } from '../declarations/types-11.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
+export type { _SdkWithoutIdempotency, WeightRequestInput, Weight } from '../declarations/types-87.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
 export type { MoneyValue, NextAction, MoneyValueInput } from '../declarations/types-49.js';
 export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { ReadinessMerchantAccountSession, QuantityPriceBreakRequestInput, QuotaDetails } from '../declarations/types-65.js';
-export type { CreateCustomerImportEntriesRequestInput, CreateCustomerRequestInput } from '../declarations/types-10.js';
+export type {
+    CreateCustomerImportEntriesRequestInput,
+    CreateCustomerRequestInput,
+    CreateCustomerAddressRequestInput
+} from '../declarations/types-10.js';
 export type { CustomerImportEntryRequestInput, CustomerOnAccountRequestInput } from '../declarations/types-18.js';
-export type { CreateCustomerAddressRequestInput } from '../declarations/types-9.js';
 export type { AddressRequestInput, Address, AddressRequest } from '../declarations/types-0.js';
 export type { MetadataRequestInput, MetadataMap } from '../declarations/types-48.js';
-export type { TaxIdentityRequestInput, TaxIdentityPatchInput } from '../declarations/types-80.js';
+export type { TaxIdentityRequestInput, TextModifierRequest, TaxIdentityPatchInput } from '../declarations/types-81.js';
 export type {
     DocumentTaxIDRequestInput,
     ErrorDetail,
@@ -93,6 +96,7 @@ export type {
     ExpandedPackageSummary,
     ExpandedShipmentSummary,
     ErrorRemediation,
+    DisputesAcceptParams,
     DocumentTaxID
 } from '../declarations/types-28.js';
 export type {
@@ -100,35 +104,30 @@ export type {
     CreateProductOptionRequestInput,
     CreateProductOptionValueRequestInput
 } from '../declarations/types-14.js';
+export type { ProductImportEntryRequestInput, PricingAmounts } from '../declarations/types-62.js';
+export type { GiftCardProductConfigurationRequestInput, GiftCardRestriction } from '../declarations/types-32.js';
 export type {
-    ProductImportEntryRequestInput,
-    ProductVariantSelectedOptionRequestInput,
-    PricingAmounts,
-    ProductVariantSelectedOptionRequest
-} from '../declarations/types-62.js';
+    GiftCardCustomAmountBoundsRequestInput,
+    GeneratedLicenseKeyConfigurationRequestInput,
+    GiftCardFundingSourceAdjustmentRequestInput
+} from '../declarations/types-30.js';
+export type { InventoryItemCreateRequestInput } from '../declarations/types-34.js';
+export type { LicenseKeyConfigurationRequestInput } from '../declarations/types-41.js';
+export type { PoolLicenseKeyConfigurationRequestInput, PickupFulfillmentDetails } from '../declarations/types-61.js';
+export type { ProductVariantSelectedOptionRequestInput, ProductVariantSelectedOptionRequest } from '../declarations/types-63.js';
+export type { DimensionsRequestInput, DigitalFulfillmentDetails, Dimensions } from '../declarations/types-27.js';
 export type {
-    GiftCardProductConfigurationRequestInput,
     GiftCardImportEntryRequestInput,
     GiftCardFundingSourceRequestInput,
+    GiftCardFundingSourceExternalPaymentRequestInput,
+    GiftCardFundingSourceFlintPaymentRequestInput,
+    GiftCardFundingSourceFlintManualPaymentRequestInput,
     GiftCardFundingSourceImportRequestInput,
     GiftCardFundingSourceGiftCardRefundRequestInput,
     GiftCardFundingSourceGiftCardPurchaseRefundRecoveryRequestInput,
     GiftCardFundingSourceStoreCreditRequestInput,
     GiftCardNotificationRecipientInput
 } from '../declarations/types-31.js';
-export type {
-    GiftCardCustomAmountBoundsRequestInput,
-    GeneratedLicenseKeyConfigurationRequestInput,
-    GiftCardFundingSourceExternalPaymentRequestInput,
-    GiftCardFundingSourceFlintPaymentRequestInput,
-    GiftCardFundingSourceFlintManualPaymentRequestInput,
-    GiftCardFundingSourceAdjustmentRequestInput
-} from '../declarations/types-30.js';
-export type { InventoryItemCreateRequestInput } from '../declarations/types-34.js';
-export type { LicenseKeyConfigurationRequestInput } from '../declarations/types-41.js';
-export type { PoolLicenseKeyConfigurationRequestInput } from '../declarations/types-61.js';
-export type { DimensionsRequestInput, DigitalFulfillmentDetails, Dimensions, DisputesAcceptParams } from '../declarations/types-27.js';
-export type { WeightRequestInput, Weight } from '../declarations/types-86.js';
 export type {
     Fulfillment,
     FulfillmentHold,
@@ -138,23 +137,13 @@ export type {
     FulfillmentRecipient
 } from '../declarations/types-29.js';
 export type { OrderLineItemModifier } from '../declarations/types-51.js';
-export type { TextModifierRequest } from '../declarations/types-81.js';
-export type { DeliveryFulfillmentDetails } from '../declarations/types-20.js';
+export type { DeliveryFulfillmentDetails } from '../declarations/types-21.js';
 export type { CheckoutBuyerContact } from '../declarations/types-6.js';
 export type { DeferredPromotion } from '../declarations/types-19.js';
 export type { OrderSettlementAmounts } from '../declarations/types-52.js';
-export type {
-    SettlementAmounts,
-    ServiceFulfillmentDetails,
-    Shipment,
-    ScopeRequirement,
-    SelectableErrorResource,
-    SelectableOrderPaymentIntent
-} from '../declarations/types-73.js';
-export type { PickupFulfillmentDetails } from '../declarations/types-60.js';
-export type { ShipmentFulfillmentDetails } from '../declarations/types-74.js';
+export type { SettlementAmounts, ServiceFulfillmentDetails, ShipmentFulfillmentDetails, Shipment } from '../declarations/types-74.js';
 export type { ReturnHandoffRequirementLineItem } from '../declarations/types-69.js';
-export type { Package } from '../declarations/types-53.js';
+export type { Package } from '../declarations/types-54.js';
 export type { CustomDomain, CustomDomainDNSRecord } from '../declarations/types-17.js';
 export type {
     DeliveryRevocation,
@@ -165,17 +154,15 @@ export type {
     DeliveryRevocationTargetDeliveryRateCallbackRevision,
     DeliveryRevocationTargetDeliveryMethodRevision
 } from '../declarations/types-25.js';
-export type { GiftCardRestriction } from '../declarations/types-32.js';
+export type { ScopeRequirement, SelectableErrorResource, SelectableOrderPaymentIntent } from '../declarations/types-73.js';
 export type { PaymentErrorSummary, PaymentCollection, PaymentCollectionStripe, PaymentCollectionStripeElements } from '../declarations/types-56.js';
 export { makeAddressRequest } from '../declarations/types-87.js';
 export {
     makeCreateCustomerAddressRequest,
     makeCreateCustomerImportEntriesRequest,
-    makeCreateCustomerRequest,
-    makeCreateGiftCardImportEntriesRequest,
-    makeCreateImportEntriesRequest
+    makeCreateCustomerRequest
 } from '../declarations/types-89.js';
-export { makeCreateImportRequest } from '../declarations/types-90.js';
+export { makeCreateGiftCardImportEntriesRequest, makeCreateImportEntriesRequest, makeCreateImportRequest } from '../declarations/types-90.js';
 export {
     makeCreateProductImportEntriesRequest,
     makeCreateProductOptionRequest,
@@ -209,17 +196,16 @@ export {
     makeImportProductInputOptioned,
     makeImportProductInputSimple,
     makeImportProductRequest,
-    makeImportProductVariantRequest,
-    makeInventoryItemCreateRequest
+    makeImportProductVariantRequest
 } from '../declarations/types-94.js';
-export { makeLicenseKeyConfigurationRequest } from '../declarations/types-95.js';
+export { makeInventoryItemCreateRequest, makeLicenseKeyConfigurationRequest } from '../declarations/types-95.js';
 export { makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
 export {
     makePoolLicenseKeyConfigurationRequest,
     makeProductImportEntryRequest,
-    makeProductVariantSelectedOptionRequest,
-    makeQuantityPriceBreakRequest
+    makeProductVariantSelectedOptionRequest
 } from '../declarations/types-98.js';
+export { makeQuantityPriceBreakRequest } from '../declarations/types-99.js';
 export { makeTaxIdentityPatch, makeTaxIdentityRequest, makeTextModifierRequest } from '../declarations/types-101.js';
 export { makeWeightRequest } from '../declarations/types-103.js';
 export interface ImportsResource {

@@ -1,15 +1,1201 @@
-import type { ResponseMeta } from './types-68.js';
-import type { MerchantWebhookEnvelope } from './types-48.js';
-import type { TaxCalculationCallbackConfiguration, TaxCalculationCallback } from './types-79.js';
 import type { InputValue } from '../runtime.js';
+import type { RenewSubscriptionRequestInput } from './types-67.js';
+import type { InvoicesMarkUncollectibleParams } from './types-41.js';
+import type { SkipSubscriptionCycleRequestInput } from './types-75.js';
+import type { UpdateSubscriptionLineItemRequestInput } from './types-84.js';
+import type {
+    UpdateSubscriptionRequestInput,
+    UpdateTaxCalculationCallbackRequestInput,
+    UpdateTaxRegistrationRequestInput
+} from './types-85.js';
+import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-49.js';
+import type {
+    TaxJurisdiction,
+    TaxJurisdictionPreviousAttributes,
+    TaxJurisdictionRequestModelInput,
+    TaxJurisdictionRequestInput,
+    TaxDisclosureStatement,
+    TaxDisclosureStatementPreviousAttributes
+} from './types-81.js';
+import type { MerchantWebhookEnvelope } from './types-48.js';
+import type { ResponseMeta } from './types-68.js';
 import type { CreateTaxCalculationCallbackRequestInput, CreateTaxRegistrationRequestInput } from './types-16.js';
-import type { UpdateTaxCalculationCallbackRequestInput } from './types-84.js';
-import type { MoneyValue, MoneyValueInput, MoneyValuePreviousAttributes } from './types-49.js';
-import type { Address, AddressPreviousAttributes, AddressRequest, AddressRequestInput } from './types-0.js';
-import type { ConnectTaxConnectionRequestInput } from './types-8.js';
+import type { Address, AddressPreviousAttributes } from './types-0.js';
+import type { ConnectTaxConnectionRequestInput } from './types-9.js';
 import type { DisconnectTaxConnectionRequestInput } from './types-27.js';
-import type { UpdateTaxRegistrationRequestInput } from './types-85.js';
-import type { DocumentTaxID, DocumentTaxIDRequestInput, DocumentTaxIDPreviousAttributes } from './types-28.js';
+export type SubscriptionsRenewParams = (InputValue<RenewSubscriptionRequestInput> | {
+    "expected_version"?: never;
+})
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type SubscriptionsResumeParams = InvoicesMarkUncollectibleParams;
+export type SubscriptionsSkipCycleParams = (InputValue<SkipSubscriptionCycleRequestInput>
+    | {
+    "expected_version"?: never;
+    "initiated_by"?: never;
+})
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type SubscriptionsUpdateLineItemParams = (InputValue<UpdateSubscriptionLineItemRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type SubscriptionsUpdateParams = (InputValue<UpdateSubscriptionRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+/**
+ * The tax calculated for one jurisdiction on an order, line item, or charge, with the taxable
+ * amount, rate or flat amount, and tax.
+ */
+export type TaxBreakdown = ({
+    /**
+     * How the tax is figured: a percentage of the taxable amount, or a fixed amount. Value enum:
+     * "percentage", "flat_amount".
+     */
+    "calculation_type": "percentage" | "flat_amount" | (string & {});
+    /**
+     * The fixed tax amount. Present on `flat_amount` rows. Monetary amount represented as integer
+     * minor units plus an ISO 4217 currency code.
+     */
+    "flat_money"?: MoneyValue;
+    /**
+     * ID of the delivery choice group whose delivery this row's tax covers. On a line item row,
+     * the row taxes the share of the line item that group delivers. On a charge row, it taxes that
+     * group's delivery charge. Set only on automatic tax rows outside the US, and only when
+     * delivery was chosen from a delivery quote. A delivery charge's row gets it only when the
+     * `delivery_charge_tax_basis` setting applied as the row was calculated, and a row frozen by
+     * payment or by issuing an invoice keeps the value it had. A delivery charge priced with
+     * `taxable_items_share` after its delivery choice is no longer available can carry the ID of
+     * the fulfillment that holds the charge instead. Omitted on external tax rows and on every
+     * other row. Example: "dcgrp_01KEZF7C00KYKJQ897HWM86AT8".
+     */
+    "fulfillment_choice_group_id"?: string;
+    /**
+     * The taxing authority this row's tax is owed to. A taxing jurisdiction with its level, such
+     * as state or city, name, state, and country.
+     */
+    "jurisdiction": TaxJurisdiction;
+    /**
+     * ID of the location whose address was the seller origin for this row's tax: the location the
+     * goods leave from, or the pickup location. Set only on automatic tax rows outside the US, for
+     * goods and charges that a fulfillment sends from one location. Separate shares of a line item
+     * can have different origin locations. Omitted when the tax was sourced from the merchant's
+     * legal origin, which covers services, goods with no fulfilling location yet, goods whose
+     * fulfillments can't be split by location, a charge whose fulfillments leave from more than
+     * one location, and every external tax row. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_id"?: string;
+    /**
+     * ID of the order charge this row taxes. Absent on rows for a line item or a flat order tax.
+     * Example: "och_01KEZF7C00XX8AKACP0GHKFWWT".
+     */
+    "order_charge_id"?: string;
+    /**
+     * ID of the order this tax row belongs to, including the parent of any order_line_item_id or
+     * order_charge_id reference. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id": string;
+    /**
+     * ID of the order line item this row taxes. Absent on rows for a charge or a flat order tax.
+     * Example: "li_01KEZF7C008YPRCK7VDKTGWR31".
+     */
+    "order_line_item_id"?: string;
+    /**
+     * Tax rate in percentage points, from 0 to 100 with up to four decimal places: `6.5` is 6.5%.
+     * Present on `percentage` rows. minimum: 0. maximum: 100. multipleOf: 0.0001.
+     */
+    "percent"?: number;
+    /**
+     * Whether the price this row taxes already includes the tax. Value enum: "additive",
+     * "inclusive".
+     */
+    "price_mode": "additive" | "inclusive" | (string & {});
+    /**
+     * ID of this tax row. A refund names it in `tax_breakdown_refunds` to reverse this row's tax.
+     * Example: "txb_01KEZF7C00SHMN8QWCA8PT1HSB".
+     */
+    "tax_breakdown_id": string;
+    /**
+     * The tax this row adds up to. Zero when the amount isn't taxable or the customer is
+     * tax-exempt. Monetary amount represented as integer minor units plus an ISO 4217 currency
+     * code.
+     */
+    "tax_money": MoneyValue;
+    /**
+     * The kind of tax this row collects. Value enum: "sales_tax", "use_tax",
+     * "retail_delivery_fee", "vat", "gst", "hst", "pst", "qst", "none".
+     */
+    "tax_type": "sales_tax"
+        | "use_tax"
+        | "retail_delivery_fee"
+        | "vat"
+        | "gst"
+        | "hst"
+        | "pst"
+        | "qst"
+        | "none"
+        | (string & {});
+    /**
+     * Why the row's tax is what it is. Value enum: "standard_rated", "not_taxable",
+     * "customer_exempt", "tax_disabled", "location_required", "calculation_incomplete",
+     * "reverse_charge", "not_collecting", "not_supported", "not_subject_to_tax".
+     */
+    "taxability_reason": "standard_rated"
+        | "not_taxable"
+        | "customer_exempt"
+        | "tax_disabled"
+        | "location_required"
+        | "calculation_incomplete"
+        | "reverse_charge"
+        | "not_collecting"
+        | "not_supported"
+        | "not_subject_to_tax"
+        | (string & {});
+    /**
+     * The amount this row's tax is based on. On an additive percentage row it is the price, on an
+     * inclusive row it is the price minus the tax in it, and on a flat row it is the order's
+     * taxable amount. Zero when the amount isn't taxable. Monetary amount represented as integer
+     * minor units plus an ISO 4217 currency code.
+     */
+    "taxable_money": MoneyValue;
+})
+    & ((Exclude<TaxBreakdownPercentage & object, readonly unknown[]>)
+    | (Exclude<TaxBreakdownFlatAmount & object, readonly unknown[]>)
+    | (Record<string, unknown>));
+/** The `flat_amount` variant of `TaxBreakdown`. */
+export type TaxBreakdownFlatAmount = ({
+    /**
+     * How the tax is figured: a percentage of the taxable amount, or a fixed amount. Value enum:
+     * "flat_amount".
+     */
+    "calculation_type": "flat_amount" | (string & {});
+    /**
+     * The fixed tax amount. Present on `flat_amount` rows. Monetary amount represented as integer
+     * minor units plus an ISO 4217 currency code.
+     */
+    "flat_money": MoneyValue;
+    /**
+     * ID of the delivery choice group whose delivery this row's tax covers. On a line item row,
+     * the row taxes the share of the line item that group delivers. On a charge row, it taxes that
+     * group's delivery charge. Set only on automatic tax rows outside the US, and only when
+     * delivery was chosen from a delivery quote. A delivery charge's row gets it only when the
+     * `delivery_charge_tax_basis` setting applied as the row was calculated, and a row frozen by
+     * payment or by issuing an invoice keeps the value it had. A delivery charge priced with
+     * `taxable_items_share` after its delivery choice is no longer available can carry the ID of
+     * the fulfillment that holds the charge instead. Omitted on external tax rows and on every
+     * other row. Example: "dcgrp_01KEZF7C00KYKJQ897HWM86AT8".
+     */
+    "fulfillment_choice_group_id"?: string;
+    /**
+     * The taxing authority this row's tax is owed to. A taxing jurisdiction with its level, such
+     * as state or city, name, state, and country.
+     */
+    "jurisdiction": TaxJurisdiction;
+    /**
+     * ID of the location whose address was the seller origin for this row's tax: the location the
+     * goods leave from, or the pickup location. Set only on automatic tax rows outside the US, for
+     * goods and charges that a fulfillment sends from one location. Separate shares of a line item
+     * can have different origin locations. Omitted when the tax was sourced from the merchant's
+     * legal origin, which covers services, goods with no fulfilling location yet, goods whose
+     * fulfillments can't be split by location, a charge whose fulfillments leave from more than
+     * one location, and every external tax row. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_id"?: string;
+    /**
+     * ID of the order charge this row taxes. Absent on rows for a line item or a flat order tax.
+     * Example: "och_01KEZF7C00XX8AKACP0GHKFWWT".
+     */
+    "order_charge_id"?: string;
+    /**
+     * ID of the order this tax row belongs to, including the parent of any order_line_item_id or
+     * order_charge_id reference. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id": string;
+    /**
+     * ID of the order line item this row taxes. Absent on rows for a charge or a flat order tax.
+     * Example: "li_01KEZF7C008YPRCK7VDKTGWR31".
+     */
+    "order_line_item_id"?: string;
+    /**
+     * Tax rate in percentage points, from 0 to 100 with up to four decimal places: `6.5` is 6.5%.
+     * Present on `percentage` rows. minimum: 0. maximum: 100. multipleOf: 0.0001.
+     */
+    "percent"?: number;
+    /**
+     * Whether the price this row taxes already includes the tax. Value enum: "additive",
+     * "inclusive".
+     */
+    "price_mode": "additive" | "inclusive" | (string & {});
+    /**
+     * ID of this tax row. A refund names it in `tax_breakdown_refunds` to reverse this row's tax.
+     * Example: "txb_01KEZF7C00SHMN8QWCA8PT1HSB".
+     */
+    "tax_breakdown_id": string;
+    /**
+     * The tax this row adds up to. Zero when the amount isn't taxable or the customer is
+     * tax-exempt. Monetary amount represented as integer minor units plus an ISO 4217 currency
+     * code.
+     */
+    "tax_money": MoneyValue;
+    /**
+     * The kind of tax this row collects. Value enum: "sales_tax", "use_tax",
+     * "retail_delivery_fee", "vat", "gst", "hst", "pst", "qst", "none".
+     */
+    "tax_type": "sales_tax"
+        | "use_tax"
+        | "retail_delivery_fee"
+        | "vat"
+        | "gst"
+        | "hst"
+        | "pst"
+        | "qst"
+        | "none"
+        | (string & {});
+    /**
+     * Why the row's tax is what it is. Value enum: "standard_rated", "not_taxable",
+     * "customer_exempt", "tax_disabled", "location_required", "calculation_incomplete",
+     * "reverse_charge", "not_collecting", "not_supported", "not_subject_to_tax".
+     */
+    "taxability_reason": "standard_rated"
+        | "not_taxable"
+        | "customer_exempt"
+        | "tax_disabled"
+        | "location_required"
+        | "calculation_incomplete"
+        | "reverse_charge"
+        | "not_collecting"
+        | "not_supported"
+        | "not_subject_to_tax"
+        | (string & {});
+    /**
+     * The amount this row's tax is based on. On an additive percentage row it is the price, on an
+     * inclusive row it is the price minus the tax in it, and on a flat row it is the order's
+     * taxable amount. Zero when the amount isn't taxable. Monetary amount represented as integer
+     * minor units plus an ISO 4217 currency code.
+     */
+    "taxable_money": MoneyValue;
+})
+    & (({
+    /**
+     * How the tax is figured: a percentage of the taxable amount, or a fixed amount. Value enum:
+     * "flat_amount".
+     */
+    "calculation_type"?: "flat_amount" | (string & {});
+    /**
+     * The fixed tax amount. Present on `flat_amount` rows. Monetary amount represented as integer
+     * minor units plus an ISO 4217 currency code.
+     */
+    "flat_money": MoneyValue;
+}));
+export type TaxBreakdownFlatAmountPreviousAttributes = ({
+    /**
+     * How the tax is figured: a percentage of the taxable amount, or a fixed amount. Value enum:
+     * "flat_amount". anyOf[1] (Value): string. How the tax is figured: a percentage of the taxable
+     * amount, or a fixed amount. Value enum: "flat_amount". anyOf[2] (Value): null.
+     */
+    "calculation_type"?: (("flat_amount" | (string & {})) | (null));
+    /**
+     * The fixed tax amount. Present on `flat_amount` rows. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "flat_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * ID of the delivery choice group whose delivery this row's tax covers. On a line item row,
+     * the row taxes the share of the line item that group delivers. On a charge row, it taxes that
+     * group's delivery charge. Set only on automatic tax rows outside the US, and only when
+     * delivery was chosen from a delivery quote. A delivery charge's row gets it only when the
+     * `delivery_charge_tax_basis` setting applied as the row was calculated, and a row frozen by
+     * payment or by issuing an invoice keeps the value it had. A delivery charge priced with
+     * `taxable_items_share` after its delivery choice is no longer available can carry the ID of
+     * the fulfillment that holds the charge instead. Omitted on external tax rows and on every
+     * other row. anyOf[1] (Value): string. ID of the delivery choice group whose delivery this
+     * row's tax covers. On a line item row, the row taxes the share of the line item that group
+     * delivers. On a charge row, it taxes that group's delivery charge. Set only on automatic tax
+     * rows outside the US, and only when delivery was chosen from a delivery quote. A delivery
+     * charge's row gets it only when the `delivery_charge_tax_basis` setting applied as the row
+     * was calculated, and a row frozen by payment or by issuing an invoice keeps the value it had.
+     * A delivery charge priced with `taxable_items_share` after its delivery choice is no longer
+     * available can carry the ID of the fulfillment that holds the charge instead. Omitted on
+     * external tax rows and on every other row. Example: "dcgrp_01KEZF7C00KYKJQ897HWM86AT8".
+     * anyOf[2] (Value): null.
+     */
+    "fulfillment_choice_group_id"?: ((string) | (null));
+    /**
+     * The taxing authority this row's tax is owed to. anyOf[1] (Value): {@link
+     * TaxJurisdictionPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "jurisdiction"?: ((TaxJurisdictionPreviousAttributes) | (null));
+    /**
+     * ID of the location whose address was the seller origin for this row's tax: the location the
+     * goods leave from, or the pickup location. Set only on automatic tax rows outside the US, for
+     * goods and charges that a fulfillment sends from one location. Separate shares of a line item
+     * can have different origin locations. Omitted when the tax was sourced from the merchant's
+     * legal origin, which covers services, goods with no fulfilling location yet, goods whose
+     * fulfillments can't be split by location, a charge whose fulfillments leave from more than
+     * one location, and every external tax row. anyOf[1] (Value): string. ID of the location whose
+     * address was the seller origin for this row's tax: the location the goods leave from, or the
+     * pickup location. Set only on automatic tax rows outside the US, for goods and charges that a
+     * fulfillment sends from one location. Separate shares of a line item can have different
+     * origin locations. Omitted when the tax was sourced from the merchant's legal origin, which
+     * covers services, goods with no fulfilling location yet, goods whose fulfillments can't be
+     * split by location, a charge whose fulfillments leave from more than one location, and every
+     * external tax row. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". anyOf[2] (Value): null.
+     */
+    "location_id"?: ((string) | (null));
+    /**
+     * ID of the order charge this row taxes. Absent on rows for a line item or a flat order tax.
+     * anyOf[1] (Value): string. ID of the order charge this row taxes. Absent on rows for a line
+     * item or a flat order tax. Example: "och_01KEZF7C00XX8AKACP0GHKFWWT". anyOf[2] (Value): null.
+     */
+    "order_charge_id"?: ((string) | (null));
+    /**
+     * ID of the order this tax row belongs to, including the parent of any order_line_item_id or
+     * order_charge_id reference. anyOf[1] (Value): string. ID of the order this tax row belongs
+     * to, including the parent of any order_line_item_id or order_charge_id reference. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
+     */
+    "order_id"?: ((string) | (null));
+    /**
+     * ID of the order line item this row taxes. Absent on rows for a charge or a flat order tax.
+     * anyOf[1] (Value): string. ID of the order line item this row taxes. Absent on rows for a
+     * charge or a flat order tax. Example: "li_01KEZF7C008YPRCK7VDKTGWR31". anyOf[2] (Value):
+     * null.
+     */
+    "order_line_item_id"?: ((string) | (null));
+    /**
+     * Tax rate in percentage points, from 0 to 100 with up to four decimal places: `6.5` is 6.5%.
+     * Present on `percentage` rows. anyOf[1] (Value): number. Tax rate in percentage points, from
+     * 0 to 100 with up to four decimal places: `6.5` is 6.5%. Present on `percentage` rows.
+     * minimum: 0. maximum: 100. multipleOf: 0.0001. anyOf[2] (Value): null.
+     */
+    "percent"?: ((number) | (null));
+    /**
+     * Whether the price this row taxes already includes the tax. Value enum: "additive",
+     * "inclusive". anyOf[1] (Value): string. Whether the price this row taxes already includes the
+     * tax. Value enum: "additive", "inclusive". anyOf[2] (Value): null.
+     */
+    "price_mode"?: (("additive" | "inclusive" | (string & {})) | (null));
+    /**
+     * ID of this tax row. A refund names it in `tax_breakdown_refunds` to reverse this row's tax.
+     * anyOf[1] (Value): string. ID of this tax row. A refund names it in `tax_breakdown_refunds`
+     * to reverse this row's tax. Example: "txb_01KEZF7C00SHMN8QWCA8PT1HSB". anyOf[2] (Value):
+     * null.
+     */
+    "tax_breakdown_id"?: ((string) | (null));
+    /**
+     * The tax this row adds up to. Zero when the amount isn't taxable or the customer is
+     * tax-exempt. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "tax_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * The kind of tax this row collects. Value enum: "sales_tax", "use_tax",
+     * "retail_delivery_fee", "vat", "gst", "hst", "pst", "qst", "none". anyOf[1] (Value): string.
+     * The kind of tax this row collects. Value enum: "sales_tax", "use_tax",
+     * "retail_delivery_fee", "vat", "gst", "hst", "pst", "qst", "none". anyOf[2] (Value): null.
+     */
+    "tax_type"?: (("sales_tax"
+        | "use_tax"
+        | "retail_delivery_fee"
+        | "vat"
+        | "gst"
+        | "hst"
+        | "pst"
+        | "qst"
+        | "none"
+        | (string & {}))
+        | (null));
+    /**
+     * Why the row's tax is what it is. Value enum: "standard_rated", "not_taxable",
+     * "customer_exempt", "tax_disabled", "location_required", "calculation_incomplete",
+     * "reverse_charge", "not_collecting", "not_supported", "not_subject_to_tax". anyOf[1] (Value):
+     * string. Why the row's tax is what it is. Value enum: "standard_rated", "not_taxable",
+     * "customer_exempt", "tax_disabled", "location_required", "calculation_incomplete",
+     * "reverse_charge", "not_collecting", "not_supported", "not_subject_to_tax". anyOf[2] (Value):
+     * null.
+     */
+    "taxability_reason"?: (("standard_rated"
+        | "not_taxable"
+        | "customer_exempt"
+        | "tax_disabled"
+        | "location_required"
+        | "calculation_incomplete"
+        | "reverse_charge"
+        | "not_collecting"
+        | "not_supported"
+        | "not_subject_to_tax"
+        | (string & {}))
+        | (null));
+    /**
+     * The amount this row's tax is based on. On an additive percentage row it is the price, on an
+     * inclusive row it is the price minus the tax in it, and on a flat row it is the order's
+     * taxable amount. Zero when the amount isn't taxable. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "taxable_money"?: ((MoneyValuePreviousAttributes) | (null));
+})
+    & ({
+    /**
+     * How the tax is figured: a percentage of the taxable amount, or a fixed amount. Value enum:
+     * "flat_amount". anyOf[1] (Value): string. How the tax is figured: a percentage of the taxable
+     * amount, or a fixed amount. Value enum: "flat_amount". anyOf[2] (Value): null.
+     */
+    "calculation_type"?: (("flat_amount" | (string & {})) | (null));
+});
+/** The `percentage` variant of `TaxBreakdown`. */
+export type TaxBreakdownPercentage = ({
+    /**
+     * How the tax is figured: a percentage of the taxable amount, or a fixed amount. Value enum:
+     * "percentage".
+     */
+    "calculation_type": "percentage" | (string & {});
+    /**
+     * The fixed tax amount. Present on `flat_amount` rows. Monetary amount represented as integer
+     * minor units plus an ISO 4217 currency code.
+     */
+    "flat_money"?: MoneyValue;
+    /**
+     * ID of the delivery choice group whose delivery this row's tax covers. On a line item row,
+     * the row taxes the share of the line item that group delivers. On a charge row, it taxes that
+     * group's delivery charge. Set only on automatic tax rows outside the US, and only when
+     * delivery was chosen from a delivery quote. A delivery charge's row gets it only when the
+     * `delivery_charge_tax_basis` setting applied as the row was calculated, and a row frozen by
+     * payment or by issuing an invoice keeps the value it had. A delivery charge priced with
+     * `taxable_items_share` after its delivery choice is no longer available can carry the ID of
+     * the fulfillment that holds the charge instead. Omitted on external tax rows and on every
+     * other row. Example: "dcgrp_01KEZF7C00KYKJQ897HWM86AT8".
+     */
+    "fulfillment_choice_group_id"?: string;
+    /**
+     * The taxing authority this row's tax is owed to. A taxing jurisdiction with its level, such
+     * as state or city, name, state, and country.
+     */
+    "jurisdiction": TaxJurisdiction;
+    /**
+     * ID of the location whose address was the seller origin for this row's tax: the location the
+     * goods leave from, or the pickup location. Set only on automatic tax rows outside the US, for
+     * goods and charges that a fulfillment sends from one location. Separate shares of a line item
+     * can have different origin locations. Omitted when the tax was sourced from the merchant's
+     * legal origin, which covers services, goods with no fulfilling location yet, goods whose
+     * fulfillments can't be split by location, a charge whose fulfillments leave from more than
+     * one location, and every external tax row. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_id"?: string;
+    /**
+     * ID of the order charge this row taxes. Absent on rows for a line item or a flat order tax.
+     * Example: "och_01KEZF7C00XX8AKACP0GHKFWWT".
+     */
+    "order_charge_id"?: string;
+    /**
+     * ID of the order this tax row belongs to, including the parent of any order_line_item_id or
+     * order_charge_id reference. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id": string;
+    /**
+     * ID of the order line item this row taxes. Absent on rows for a charge or a flat order tax.
+     * Example: "li_01KEZF7C008YPRCK7VDKTGWR31".
+     */
+    "order_line_item_id"?: string;
+    /**
+     * Tax rate in percentage points, from 0 to 100 with up to four decimal places: `6.5` is 6.5%.
+     * Present on `percentage` rows. minimum: 0. maximum: 100. multipleOf: 0.0001.
+     */
+    "percent": number;
+    /**
+     * Whether the price this row taxes already includes the tax. Value enum: "additive",
+     * "inclusive".
+     */
+    "price_mode": "additive" | "inclusive" | (string & {});
+    /**
+     * ID of this tax row. A refund names it in `tax_breakdown_refunds` to reverse this row's tax.
+     * Example: "txb_01KEZF7C00SHMN8QWCA8PT1HSB".
+     */
+    "tax_breakdown_id": string;
+    /**
+     * The tax this row adds up to. Zero when the amount isn't taxable or the customer is
+     * tax-exempt. Monetary amount represented as integer minor units plus an ISO 4217 currency
+     * code.
+     */
+    "tax_money": MoneyValue;
+    /**
+     * The kind of tax this row collects. Value enum: "sales_tax", "use_tax",
+     * "retail_delivery_fee", "vat", "gst", "hst", "pst", "qst", "none".
+     */
+    "tax_type": "sales_tax"
+        | "use_tax"
+        | "retail_delivery_fee"
+        | "vat"
+        | "gst"
+        | "hst"
+        | "pst"
+        | "qst"
+        | "none"
+        | (string & {});
+    /**
+     * Why the row's tax is what it is. Value enum: "standard_rated", "not_taxable",
+     * "customer_exempt", "tax_disabled", "location_required", "calculation_incomplete",
+     * "reverse_charge", "not_collecting", "not_supported", "not_subject_to_tax".
+     */
+    "taxability_reason": "standard_rated"
+        | "not_taxable"
+        | "customer_exempt"
+        | "tax_disabled"
+        | "location_required"
+        | "calculation_incomplete"
+        | "reverse_charge"
+        | "not_collecting"
+        | "not_supported"
+        | "not_subject_to_tax"
+        | (string & {});
+    /**
+     * The amount this row's tax is based on. On an additive percentage row it is the price, on an
+     * inclusive row it is the price minus the tax in it, and on a flat row it is the order's
+     * taxable amount. Zero when the amount isn't taxable. Monetary amount represented as integer
+     * minor units plus an ISO 4217 currency code.
+     */
+    "taxable_money": MoneyValue;
+})
+    & (({
+    /**
+     * How the tax is figured: a percentage of the taxable amount, or a fixed amount. Value enum:
+     * "percentage".
+     */
+    "calculation_type"?: "percentage" | (string & {});
+    /**
+     * Tax rate in percentage points, from 0 to 100 with up to four decimal places: `6.5` is 6.5%.
+     * Present on `percentage` rows. minimum: 0. maximum: 100. multipleOf: 0.0001.
+     */
+    "percent": number;
+}));
+export type TaxBreakdownPercentagePreviousAttributes = ({
+    /**
+     * How the tax is figured: a percentage of the taxable amount, or a fixed amount. Value enum:
+     * "percentage". anyOf[1] (Value): string. How the tax is figured: a percentage of the taxable
+     * amount, or a fixed amount. Value enum: "percentage". anyOf[2] (Value): null.
+     */
+    "calculation_type"?: (("percentage" | (string & {})) | (null));
+    /**
+     * The fixed tax amount. Present on `flat_amount` rows. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "flat_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * ID of the delivery choice group whose delivery this row's tax covers. On a line item row,
+     * the row taxes the share of the line item that group delivers. On a charge row, it taxes that
+     * group's delivery charge. Set only on automatic tax rows outside the US, and only when
+     * delivery was chosen from a delivery quote. A delivery charge's row gets it only when the
+     * `delivery_charge_tax_basis` setting applied as the row was calculated, and a row frozen by
+     * payment or by issuing an invoice keeps the value it had. A delivery charge priced with
+     * `taxable_items_share` after its delivery choice is no longer available can carry the ID of
+     * the fulfillment that holds the charge instead. Omitted on external tax rows and on every
+     * other row. anyOf[1] (Value): string. ID of the delivery choice group whose delivery this
+     * row's tax covers. On a line item row, the row taxes the share of the line item that group
+     * delivers. On a charge row, it taxes that group's delivery charge. Set only on automatic tax
+     * rows outside the US, and only when delivery was chosen from a delivery quote. A delivery
+     * charge's row gets it only when the `delivery_charge_tax_basis` setting applied as the row
+     * was calculated, and a row frozen by payment or by issuing an invoice keeps the value it had.
+     * A delivery charge priced with `taxable_items_share` after its delivery choice is no longer
+     * available can carry the ID of the fulfillment that holds the charge instead. Omitted on
+     * external tax rows and on every other row. Example: "dcgrp_01KEZF7C00KYKJQ897HWM86AT8".
+     * anyOf[2] (Value): null.
+     */
+    "fulfillment_choice_group_id"?: ((string) | (null));
+    /**
+     * The taxing authority this row's tax is owed to. anyOf[1] (Value): {@link
+     * TaxJurisdictionPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "jurisdiction"?: ((TaxJurisdictionPreviousAttributes) | (null));
+    /**
+     * ID of the location whose address was the seller origin for this row's tax: the location the
+     * goods leave from, or the pickup location. Set only on automatic tax rows outside the US, for
+     * goods and charges that a fulfillment sends from one location. Separate shares of a line item
+     * can have different origin locations. Omitted when the tax was sourced from the merchant's
+     * legal origin, which covers services, goods with no fulfilling location yet, goods whose
+     * fulfillments can't be split by location, a charge whose fulfillments leave from more than
+     * one location, and every external tax row. anyOf[1] (Value): string. ID of the location whose
+     * address was the seller origin for this row's tax: the location the goods leave from, or the
+     * pickup location. Set only on automatic tax rows outside the US, for goods and charges that a
+     * fulfillment sends from one location. Separate shares of a line item can have different
+     * origin locations. Omitted when the tax was sourced from the merchant's legal origin, which
+     * covers services, goods with no fulfilling location yet, goods whose fulfillments can't be
+     * split by location, a charge whose fulfillments leave from more than one location, and every
+     * external tax row. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". anyOf[2] (Value): null.
+     */
+    "location_id"?: ((string) | (null));
+    /**
+     * ID of the order charge this row taxes. Absent on rows for a line item or a flat order tax.
+     * anyOf[1] (Value): string. ID of the order charge this row taxes. Absent on rows for a line
+     * item or a flat order tax. Example: "och_01KEZF7C00XX8AKACP0GHKFWWT". anyOf[2] (Value): null.
+     */
+    "order_charge_id"?: ((string) | (null));
+    /**
+     * ID of the order this tax row belongs to, including the parent of any order_line_item_id or
+     * order_charge_id reference. anyOf[1] (Value): string. ID of the order this tax row belongs
+     * to, including the parent of any order_line_item_id or order_charge_id reference. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
+     */
+    "order_id"?: ((string) | (null));
+    /**
+     * ID of the order line item this row taxes. Absent on rows for a charge or a flat order tax.
+     * anyOf[1] (Value): string. ID of the order line item this row taxes. Absent on rows for a
+     * charge or a flat order tax. Example: "li_01KEZF7C008YPRCK7VDKTGWR31". anyOf[2] (Value):
+     * null.
+     */
+    "order_line_item_id"?: ((string) | (null));
+    /**
+     * Tax rate in percentage points, from 0 to 100 with up to four decimal places: `6.5` is 6.5%.
+     * Present on `percentage` rows. anyOf[1] (Value): number. Tax rate in percentage points, from
+     * 0 to 100 with up to four decimal places: `6.5` is 6.5%. Present on `percentage` rows.
+     * minimum: 0. maximum: 100. multipleOf: 0.0001. anyOf[2] (Value): null.
+     */
+    "percent"?: ((number) | (null));
+    /**
+     * Whether the price this row taxes already includes the tax. Value enum: "additive",
+     * "inclusive". anyOf[1] (Value): string. Whether the price this row taxes already includes the
+     * tax. Value enum: "additive", "inclusive". anyOf[2] (Value): null.
+     */
+    "price_mode"?: (("additive" | "inclusive" | (string & {})) | (null));
+    /**
+     * ID of this tax row. A refund names it in `tax_breakdown_refunds` to reverse this row's tax.
+     * anyOf[1] (Value): string. ID of this tax row. A refund names it in `tax_breakdown_refunds`
+     * to reverse this row's tax. Example: "txb_01KEZF7C00SHMN8QWCA8PT1HSB". anyOf[2] (Value):
+     * null.
+     */
+    "tax_breakdown_id"?: ((string) | (null));
+    /**
+     * The tax this row adds up to. Zero when the amount isn't taxable or the customer is
+     * tax-exempt. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "tax_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * The kind of tax this row collects. Value enum: "sales_tax", "use_tax",
+     * "retail_delivery_fee", "vat", "gst", "hst", "pst", "qst", "none". anyOf[1] (Value): string.
+     * The kind of tax this row collects. Value enum: "sales_tax", "use_tax",
+     * "retail_delivery_fee", "vat", "gst", "hst", "pst", "qst", "none". anyOf[2] (Value): null.
+     */
+    "tax_type"?: (("sales_tax"
+        | "use_tax"
+        | "retail_delivery_fee"
+        | "vat"
+        | "gst"
+        | "hst"
+        | "pst"
+        | "qst"
+        | "none"
+        | (string & {}))
+        | (null));
+    /**
+     * Why the row's tax is what it is. Value enum: "standard_rated", "not_taxable",
+     * "customer_exempt", "tax_disabled", "location_required", "calculation_incomplete",
+     * "reverse_charge", "not_collecting", "not_supported", "not_subject_to_tax". anyOf[1] (Value):
+     * string. Why the row's tax is what it is. Value enum: "standard_rated", "not_taxable",
+     * "customer_exempt", "tax_disabled", "location_required", "calculation_incomplete",
+     * "reverse_charge", "not_collecting", "not_supported", "not_subject_to_tax". anyOf[2] (Value):
+     * null.
+     */
+    "taxability_reason"?: (("standard_rated"
+        | "not_taxable"
+        | "customer_exempt"
+        | "tax_disabled"
+        | "location_required"
+        | "calculation_incomplete"
+        | "reverse_charge"
+        | "not_collecting"
+        | "not_supported"
+        | "not_subject_to_tax"
+        | (string & {}))
+        | (null));
+    /**
+     * The amount this row's tax is based on. On an additive percentage row it is the price, on an
+     * inclusive row it is the price minus the tax in it, and on a flat row it is the order's
+     * taxable amount. Zero when the amount isn't taxable. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "taxable_money"?: ((MoneyValuePreviousAttributes) | (null));
+})
+    & ({
+    /**
+     * How the tax is figured: a percentage of the taxable amount, or a fixed amount. Value enum:
+     * "percentage". anyOf[1] (Value): string. How the tax is figured: a percentage of the taxable
+     * amount, or a fixed amount. Value enum: "percentage". anyOf[2] (Value): null.
+     */
+    "calculation_type"?: (("percentage" | (string & {})) | (null));
+});
+export type TaxBreakdownPreviousAttributes = ({
+    /**
+     * How the tax is figured: a percentage of the taxable amount, or a fixed amount. Value enum:
+     * "percentage", "flat_amount". anyOf[1] (Value): string. How the tax is figured: a percentage
+     * of the taxable amount, or a fixed amount. Value enum: "percentage", "flat_amount". anyOf[2]
+     * (Value): null.
+     */
+    "calculation_type"?: (("percentage" | "flat_amount" | (string & {})) | (null));
+    /**
+     * The fixed tax amount. Present on `flat_amount` rows. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "flat_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * ID of the delivery choice group whose delivery this row's tax covers. On a line item row,
+     * the row taxes the share of the line item that group delivers. On a charge row, it taxes that
+     * group's delivery charge. Set only on automatic tax rows outside the US, and only when
+     * delivery was chosen from a delivery quote. A delivery charge's row gets it only when the
+     * `delivery_charge_tax_basis` setting applied as the row was calculated, and a row frozen by
+     * payment or by issuing an invoice keeps the value it had. A delivery charge priced with
+     * `taxable_items_share` after its delivery choice is no longer available can carry the ID of
+     * the fulfillment that holds the charge instead. Omitted on external tax rows and on every
+     * other row. anyOf[1] (Value): string. ID of the delivery choice group whose delivery this
+     * row's tax covers. On a line item row, the row taxes the share of the line item that group
+     * delivers. On a charge row, it taxes that group's delivery charge. Set only on automatic tax
+     * rows outside the US, and only when delivery was chosen from a delivery quote. A delivery
+     * charge's row gets it only when the `delivery_charge_tax_basis` setting applied as the row
+     * was calculated, and a row frozen by payment or by issuing an invoice keeps the value it had.
+     * A delivery charge priced with `taxable_items_share` after its delivery choice is no longer
+     * available can carry the ID of the fulfillment that holds the charge instead. Omitted on
+     * external tax rows and on every other row. Example: "dcgrp_01KEZF7C00KYKJQ897HWM86AT8".
+     * anyOf[2] (Value): null.
+     */
+    "fulfillment_choice_group_id"?: ((string) | (null));
+    /**
+     * The taxing authority this row's tax is owed to. anyOf[1] (Value): {@link
+     * TaxJurisdictionPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "jurisdiction"?: ((TaxJurisdictionPreviousAttributes) | (null));
+    /**
+     * ID of the location whose address was the seller origin for this row's tax: the location the
+     * goods leave from, or the pickup location. Set only on automatic tax rows outside the US, for
+     * goods and charges that a fulfillment sends from one location. Separate shares of a line item
+     * can have different origin locations. Omitted when the tax was sourced from the merchant's
+     * legal origin, which covers services, goods with no fulfilling location yet, goods whose
+     * fulfillments can't be split by location, a charge whose fulfillments leave from more than
+     * one location, and every external tax row. anyOf[1] (Value): string. ID of the location whose
+     * address was the seller origin for this row's tax: the location the goods leave from, or the
+     * pickup location. Set only on automatic tax rows outside the US, for goods and charges that a
+     * fulfillment sends from one location. Separate shares of a line item can have different
+     * origin locations. Omitted when the tax was sourced from the merchant's legal origin, which
+     * covers services, goods with no fulfilling location yet, goods whose fulfillments can't be
+     * split by location, a charge whose fulfillments leave from more than one location, and every
+     * external tax row. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". anyOf[2] (Value): null.
+     */
+    "location_id"?: ((string) | (null));
+    /**
+     * ID of the order charge this row taxes. Absent on rows for a line item or a flat order tax.
+     * anyOf[1] (Value): string. ID of the order charge this row taxes. Absent on rows for a line
+     * item or a flat order tax. Example: "och_01KEZF7C00XX8AKACP0GHKFWWT". anyOf[2] (Value): null.
+     */
+    "order_charge_id"?: ((string) | (null));
+    /**
+     * ID of the order this tax row belongs to, including the parent of any order_line_item_id or
+     * order_charge_id reference. anyOf[1] (Value): string. ID of the order this tax row belongs
+     * to, including the parent of any order_line_item_id or order_charge_id reference. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
+     */
+    "order_id"?: ((string) | (null));
+    /**
+     * ID of the order line item this row taxes. Absent on rows for a charge or a flat order tax.
+     * anyOf[1] (Value): string. ID of the order line item this row taxes. Absent on rows for a
+     * charge or a flat order tax. Example: "li_01KEZF7C008YPRCK7VDKTGWR31". anyOf[2] (Value):
+     * null.
+     */
+    "order_line_item_id"?: ((string) | (null));
+    /**
+     * Tax rate in percentage points, from 0 to 100 with up to four decimal places: `6.5` is 6.5%.
+     * Present on `percentage` rows. anyOf[1] (Value): number. Tax rate in percentage points, from
+     * 0 to 100 with up to four decimal places: `6.5` is 6.5%. Present on `percentage` rows.
+     * minimum: 0. maximum: 100. multipleOf: 0.0001. anyOf[2] (Value): null.
+     */
+    "percent"?: ((number) | (null));
+    /**
+     * Whether the price this row taxes already includes the tax. Value enum: "additive",
+     * "inclusive". anyOf[1] (Value): string. Whether the price this row taxes already includes the
+     * tax. Value enum: "additive", "inclusive". anyOf[2] (Value): null.
+     */
+    "price_mode"?: (("additive" | "inclusive" | (string & {})) | (null));
+    /**
+     * ID of this tax row. A refund names it in `tax_breakdown_refunds` to reverse this row's tax.
+     * anyOf[1] (Value): string. ID of this tax row. A refund names it in `tax_breakdown_refunds`
+     * to reverse this row's tax. Example: "txb_01KEZF7C00SHMN8QWCA8PT1HSB". anyOf[2] (Value):
+     * null.
+     */
+    "tax_breakdown_id"?: ((string) | (null));
+    /**
+     * The tax this row adds up to. Zero when the amount isn't taxable or the customer is
+     * tax-exempt. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "tax_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * The kind of tax this row collects. Value enum: "sales_tax", "use_tax",
+     * "retail_delivery_fee", "vat", "gst", "hst", "pst", "qst", "none". anyOf[1] (Value): string.
+     * The kind of tax this row collects. Value enum: "sales_tax", "use_tax",
+     * "retail_delivery_fee", "vat", "gst", "hst", "pst", "qst", "none". anyOf[2] (Value): null.
+     */
+    "tax_type"?: (("sales_tax"
+        | "use_tax"
+        | "retail_delivery_fee"
+        | "vat"
+        | "gst"
+        | "hst"
+        | "pst"
+        | "qst"
+        | "none"
+        | (string & {}))
+        | (null));
+    /**
+     * Why the row's tax is what it is. Value enum: "standard_rated", "not_taxable",
+     * "customer_exempt", "tax_disabled", "location_required", "calculation_incomplete",
+     * "reverse_charge", "not_collecting", "not_supported", "not_subject_to_tax". anyOf[1] (Value):
+     * string. Why the row's tax is what it is. Value enum: "standard_rated", "not_taxable",
+     * "customer_exempt", "tax_disabled", "location_required", "calculation_incomplete",
+     * "reverse_charge", "not_collecting", "not_supported", "not_subject_to_tax". anyOf[2] (Value):
+     * null.
+     */
+    "taxability_reason"?: (("standard_rated"
+        | "not_taxable"
+        | "customer_exempt"
+        | "tax_disabled"
+        | "location_required"
+        | "calculation_incomplete"
+        | "reverse_charge"
+        | "not_collecting"
+        | "not_supported"
+        | "not_subject_to_tax"
+        | (string & {}))
+        | (null));
+    /**
+     * The amount this row's tax is based on. On an additive percentage row it is the price, on an
+     * inclusive row it is the price minus the tax in it, and on a flat row it is the order's
+     * taxable amount. Zero when the amount isn't taxable. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "taxable_money"?: ((MoneyValuePreviousAttributes) | (null));
+})
+    & (((Exclude<TaxBreakdownPercentagePreviousAttributes & object, readonly unknown[]>)
+    | (Exclude<TaxBreakdownFlatAmountPreviousAttributes & object, readonly unknown[]>)
+    | (Record<string, unknown>)));
+/** An endpoint that supplies tax calculations. */
+export type TaxCalculationCallback = {
+    /**
+     * Consecutive failed requests to the endpoint for the current revision. A valid response
+     * resets it. minimum: 0.
+     */
+    "circuit_failure_count": number;
+    /**
+     * Whether Flint is calling the endpoint, for the current revision. - `closed`: Flint calls the
+     * endpoint. - `open`: Flint stopped calling the endpoint after 30 consecutive failed requests.
+     * - `half_open`: 30 seconds after opening, the next request is a probe: a valid response
+     * closes the circuit, and a failure opens it again. Value enum: "closed", "open", "half_open".
+     */
+    "circuit_state": "closed" | "open" | "half_open" | (string & {});
+    /**
+     * The endpoint URL and request limits. Settings for a tax calculation callback: the endpoint
+     * `url` Flint calls, request timeout, request and response size limits, and redirect policy.
+     */
+    "configuration": TaxCalculationCallbackConfiguration;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * ID of the callback's current revision, beginning with `tcbr_`. It changes whenever
+     * `configuration` or `signing_methods` changes, and each revision has its own circuit.
+     * Example: "tcbr_01KEZF7C00V2GHWCXVV2NCWX29".
+     */
+    "current_tax_calculation_callback_revision_id": string;
+    /**
+     * Caller-owned identifier for this resource in an external system. maxLength: 255. Example:
+     * "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * ID of the HMAC signing key that goes with `secret`. Returned only in the response that
+     * returns `secret`, so it is omitted on reads, lists, and updates, and for a JWT-only
+     * callback. Example: "cbkey_00112233445566778899aabb".
+     */
+    "key_id"?: string;
+    /** Your label for the callback. */
+    "name": string;
+    /** Initial HMAC shared secret, returned once when hmac is included in signing_methods. */
+    "secret"?: string;
+    /**
+     * How Flint signs requests to your endpoint: `jwt` for a bearer JWT you verify with Flint's
+     * public keys, `hmac` for a shared secret, or both. minItems: 1. uniqueItems: true. [] enum:
+     * "jwt", "hmac". [] (Value): string. How Flint signs requests to this endpoint. Value enum:
+     * "jwt", "hmac".
+     */
+    "signing_methods": Array<"jwt" | "hmac" | (string & {})>;
+    /**
+     * Whether the callback can be selected in `tax.calculation_callback_id`. - `inactive`: Not
+     * selectable in settings. New callbacks start here. Connection checks and test deliveries
+     * still run. - `active`: Can be selected in `tax.calculation_callback_id`. - `archived`:
+     * Retired with `DELETE`. Still readable by ID, but it can't be changed, activated, or tested
+     * again. Value enum: "inactive", "active", "archived".
+     */
+    "status": "inactive" | "active" | "archived" | (string & {});
+    /**
+     * Unique identifier for this tax calculation callback, prefixed `tcb_`. Example:
+     * "tcb_01KEZF7C00N7SER74Y2E6D1ZGT".
+     */
+    "tax_calculation_callback_id": string;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at": string;
+    /**
+     * Advances on every write. Send it as `expected_version` when you update `configuration` or
+     * `signing_methods`. Format: uint64. minimum: 0.
+     */
+    "version": number;
+};
+export type TaxCalculationCallbackActivatedEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "circuit_failure_count": number;
+            "circuit_state": "closed" | "open" | "half_open" | (string & {});
+            "configuration": TaxCalculationCallbackConfiguration;
+            "created_at": string;
+            "current_tax_calculation_callback_revision_id": string;
+            "external_reference_id"?: string;
+            "key_id"?: string;
+            "name": string;
+            "secret"?: string;
+            "signing_methods": Array<"jwt" | "hmac" | (string & {})>;
+            "status": "inactive" | "active" | "archived" | (string & {});
+            "tax_calculation_callback_id": string;
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "circuit_failure_count"?: ((number) | (null));
+            "circuit_state"?: (("closed" | "open" | "half_open" | (string & {})) | (null));
+            "configuration"?: ((TaxCalculationCallbackConfigurationPreviousAttributes) | (null));
+            "created_at"?: ((string) | (null));
+            "current_tax_calculation_callback_revision_id"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "key_id"?: ((string) | (null));
+            "name"?: ((string) | (null));
+            "secret"?: ((string) | (null));
+            "signing_methods"?: ((Array<"jwt" | "hmac" | (string & {})>) | (null));
+            "status"?: (("inactive" | "active" | "archived" | (string & {})) | (null));
+            "tax_calculation_callback_id"?: ((string) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: "merchant" | (string & {});
+    "event_type"?: "tax_calculation_callback.activated";
+})
+    & {
+    "event_type": "tax_calculation_callback.activated";
+});
+export type TaxCalculationCallbackArchivedEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "circuit_failure_count": number;
+            "circuit_state": "closed" | "open" | "half_open" | (string & {});
+            "configuration": TaxCalculationCallbackConfiguration;
+            "created_at": string;
+            "current_tax_calculation_callback_revision_id": string;
+            "external_reference_id"?: string;
+            "key_id"?: string;
+            "name": string;
+            "secret"?: string;
+            "signing_methods": Array<"jwt" | "hmac" | (string & {})>;
+            "status": "inactive" | "active" | "archived" | (string & {});
+            "tax_calculation_callback_id": string;
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "circuit_failure_count"?: ((number) | (null));
+            "circuit_state"?: (("closed" | "open" | "half_open" | (string & {})) | (null));
+            "configuration"?: ((TaxCalculationCallbackConfigurationPreviousAttributes) | (null));
+            "created_at"?: ((string) | (null));
+            "current_tax_calculation_callback_revision_id"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "key_id"?: ((string) | (null));
+            "name"?: ((string) | (null));
+            "secret"?: ((string) | (null));
+            "signing_methods"?: ((Array<"jwt" | "hmac" | (string & {})>) | (null));
+            "status"?: (("inactive" | "active" | "archived" | (string & {})) | (null));
+            "tax_calculation_callback_id"?: ((string) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: "merchant" | (string & {});
+    "event_type"?: "tax_calculation_callback.archived";
+})
+    & {
+    "event_type": "tax_calculation_callback.archived";
+});
+/**
+ * Settings for a tax calculation callback: the endpoint `url` Flint calls, request timeout,
+ * request and response size limits, and redirect policy.
+ */
+export type TaxCalculationCallbackConfiguration = {
+    /**
+     * Largest request body Flint sends to your endpoint, in bytes, from 1 to 1048576. Defaults to
+     * 262144. minimum: 1. maximum: 1048576. Default: 262144.
+     */
+    "maximum_request_bytes"?: number;
+    /**
+     * Largest response body Flint accepts from your endpoint, in bytes, from 1 to 1048576.
+     * Defaults to 262144. minimum: 1. maximum: 1048576. Default: 262144.
+     */
+    "maximum_response_bytes"?: number;
+    /**
+     * How Flint treats a redirect from your endpoint. Flint never follows redirects, so `reject`
+     * is the only value. Default: "reject". Value enum: "reject".
+     */
+    "redirect_policy"?: "reject" | (string & {});
+    /**
+     * How long Flint waits for each request to your endpoint, in seconds, from 0.1 to 10. Defaults
+     * to 3. minimum: 0.1. maximum: 10. Default: 3.
+     */
+    "request_timeout_seconds"?: number;
+    /**
+     * HTTPS endpoint that receives signed callback requests. Format: uri. minLength: 1. pattern:
+     * ^https://. Example: "https://example.com/receipt".
+     */
+    "url": string;
+};
+/**
+ * Changes to a tax calculation callback's configuration. Only the keys you send change; keys you
+ * leave out keep their current values. Null restores an optional key's default. Requires
+ * expected_version. minProperties: 1.
+ */
+export type TaxCalculationCallbackConfigurationPatchRequest = {
+    /**
+     * Largest request body Flint sends to your endpoint, in bytes, from 1 to 1048576. Defaults to
+     * 262144. Null restores 262144 bytes. minimum: 1. maximum: 1048576.
+     */
+    "maximum_request_bytes"?: number | null;
+    /**
+     * Largest response body Flint accepts from your endpoint, in bytes, from 1 to 1048576.
+     * Defaults to 262144. Null restores 262144 bytes. minimum: 1. maximum: 1048576.
+     */
+    "maximum_response_bytes"?: number | null;
+    /**
+     * How Flint treats a redirect from your endpoint. Flint never follows redirects, so `reject`
+     * is the only value. Value enum: "reject", null.
+     */
+    "redirect_policy"?: "reject" | null | (string & {}) | null;
+    /**
+     * How long Flint waits for each request to your endpoint, in seconds, from 0.1 to 10. Defaults
+     * to 3. Null restores 3 seconds. minimum: 0.1. maximum: 10.
+     */
+    "request_timeout_seconds"?: number | null;
+    /**
+     * HTTPS endpoint that receives signed callback requests. Null is invalid. Format: uri.
+     * minLength: 1. pattern: ^https://. Example: "https://example.com/receipt".
+     */
+    "url"?: string;
+};
+/**
+ * Changes to a tax calculation callback's configuration. Only the keys you send change; keys you
+ * leave out keep their current values. Null restores an optional key's default. Requires
+ * expected_version. minProperties: 1.
+ */
+export type TaxCalculationCallbackConfigurationPatchRequestInput = {
+    /**
+     * Largest request body Flint sends to your endpoint, in bytes, from 1 to 1048576. Defaults to
+     * 262144. Null restores 262144 bytes. minimum: 1. maximum: 1048576.
+     */
+    "maximum_request_bytes"?: number | null;
+    /**
+     * Largest response body Flint accepts from your endpoint, in bytes, from 1 to 1048576.
+     * Defaults to 262144. Null restores 262144 bytes. minimum: 1. maximum: 1048576.
+     */
+    "maximum_response_bytes"?: number | null;
+    /**
+     * How Flint treats a redirect from your endpoint. Flint never follows redirects, so `reject`
+     * is the only value. Value enum: "reject", null.
+     */
+    "redirect_policy"?: "reject" | null;
+    /**
+     * How long Flint waits for each request to your endpoint, in seconds, from 0.1 to 10. Defaults
+     * to 3. Null restores 3 seconds. minimum: 0.1. maximum: 10.
+     */
+    "request_timeout_seconds"?: number | null;
+    /**
+     * HTTPS endpoint that receives signed callback requests. Null is invalid. Format: uri.
+     * minLength: 1. pattern: ^https://. Example: "https://example.com/receipt".
+     */
+    "url"?: string;
+};
 export type TaxCalculationCallbackConfigurationPreviousAttributes = {
     /**
      * Largest request body Flint sends to your endpoint, in bytes, from 1 to 1048576. Defaults to
@@ -1165,474 +2351,4 @@ export type TaxCurrencyConversion = {
      * integer minor units plus an ISO 4217 currency code.
      */
     "taxable_money": MoneyValue;
-};
-export type TaxCurrencyConversionPreviousAttributes = {
-    /**
-     * ISO 4217 code of the currency the VAT is stated in: the euro or the member state's national
-     * currency in the EU, sterling in the UK. anyOf[1] (Value): string. ISO 4217 code of the
-     * currency the VAT is stated in: the euro or the member state's national currency in the EU,
-     * sterling in the UK. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-     * anyOf[2] (Value): null.
-     */
-    "currency"?: ((string) | (null));
-    /**
-     * Units of currency for one unit of the invoice currency, rounded half up to at most 10
-     * decimal places. tax_money and taxable_money are calculated from this value. anyOf[1]
-     * (Value): number. Units of currency for one unit of the invoice currency, rounded half up to
-     * at most 10 decimal places. tax_money and taxable_money are calculated from this value.
-     * exclusiveMinimum: 0. anyOf[2] (Value): null.
-     */
-    "exchange_rate"?: ((number) | (null));
-    /**
-     * The ECB reference day, or the first day of the month an HMRC rate covers. anyOf[1] (Value):
-     * string. The ECB reference day, or the first day of the month an HMRC rate covers. Format:
-     * date. Example: "2026-08-02". anyOf[2] (Value): null.
-     */
-    "rate_date"?: ((string) | (null));
-    /**
-     * Who published the rate. Ignore values you don't recognize. Value enum: "ecb", "hmrc".
-     * anyOf[1] (Value): string. Who published the rate. Ignore values you don't recognize. Value
-     * enum: "ecb", "hmrc". anyOf[2] (Value): null.
-     */
-    "rate_source"?: (("ecb" | "hmrc" | (string & {})) | (null));
-    /**
-     * The document's VAT for this currency: VAT summed in the invoice currency, times
-     * exchange_rate, rounded half up to the currency's minor units. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "tax_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * The amount the VAT was charged on, converted the same way. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "taxable_money"?: ((MoneyValuePreviousAttributes) | (null));
-};
-/** The calculation an order uses when its request leaves `tax.calculation` unset. */
-export type TaxDefaultCalculation = {
-    /**
-     * Where an external order's components come from: `provided` (the default) when you send them,
-     * or `callback` when Flint asks the selected tax calculation callback. Present only with mode
-     * `external`. Value enum: "provided", "callback".
-     */
-    "components_source"?: "provided" | "callback" | (string & {});
-    /**
-     * `automatic` calculates tax through the tax connection. `external` uses tax components from
-     * `components_source`. Value enum: "automatic", "external".
-     */
-    "mode": "automatic" | "external" | (string & {});
-};
-/** The calculation an order uses when its request leaves `tax.calculation` unset. */
-export type TaxDefaultCalculationRequestInput = {
-    /**
-     * Where an external order's components come from: `provided` (the default) when you send them,
-     * or `callback` when Flint asks the selected tax calculation callback. Present only with mode
-     * `external`. Value enum: "provided", "callback".
-     */
-    "components_source"?: "provided" | "callback";
-    /**
-     * `automatic` calculates tax through the tax connection. `external` uses tax components from
-     * `components_source`. Value enum: "automatic", "external".
-     */
-    "mode": "automatic" | "external";
-};
-/** One statement of the seller disclosure. */
-export type TaxDisclosureStatement = {
-    /** Text to show the seller verbatim. */
-    "text": string;
-};
-export type TaxDisclosureStatementPreviousAttributes = {
-    /**
-     * Text to show the seller verbatim. anyOf[1] (Value): string. Text to show the seller
-     * verbatim. anyOf[2] (Value): null.
-     */
-    "text"?: ((string) | (null));
-};
-/**
- * Merchant-provided legal identity displayed on invoices and credit notes. Flint does not verify
- * IDs. On a customer, automatic tax sends the tax ID for an EU, GB, AU or NZ destination to its
- * tax provider, which can apply a reverse charge; other IDs do not change tax treatment. Tax IDs
- * are an owned collection in display order; replacing the array requires the parent's
- * expected_version. Existing entries retain their document_tax_id; omit an entry to remove it, or
- * omit its ID to add one.
- */
-export type TaxIdentity = {
-    /**
-     * The merchant's legal name, printed on invoices and credit notes. `null` when no legal name
-     * is set. minLength: 1. maxLength: 255.
-     */
-    "legal_name": string | null;
-    /**
-     * The merchant's registered business address, printed on invoices and credit notes. `null`
-     * when no address is set. anyOf[1] (Value): {@link Address}. A postal address. Every address
-     * has country. Addresses Flint checked as complete (customer and saved addresses, merchant,
-     * location, invoice, order delivery destination, tax identity, fulfillment recipient and
-     * pickup addresses) always have line1 and city, and US ones always have state and postal_code.
-     * Delivery quote destinations, buyer locations and postal-code tax locations hold only what
-     * was provided, such as postal_code and country. anyOf[2] (Value): null.
-     */
-    "registered_address": ((Address) | (null));
-    /**
-     * Tax IDs printed on invoices and credit notes, in display order. Empty when none are set.
-     * maxItems: 20. [] (Value): {@link DocumentTaxID}. A tax identifier printed on documents, with
-     * its country, optional region, identifier type, and value. Flint does not verify the value.
-     */
-    "tax_ids": Array<DocumentTaxID>;
-};
-/**
- * Merchant-provided legal identity displayed on invoices and credit notes. Flint does not verify
- * IDs. On a customer, automatic tax sends the tax ID for an EU, GB, AU or NZ destination to its
- * tax provider, which can apply a reverse charge; other IDs do not change tax treatment. Tax IDs
- * are an owned collection in display order; replacing the array requires the parent's
- * expected_version. Existing entries retain their document_tax_id; omit an entry to remove it, or
- * omit its ID to add one.
- */
-export type TaxIdentityPatch = {
-    /**
-     * The merchant's legal name, printed on invoices and credit notes. minLength: 1. maxLength:
-     * 255.
-     */
-    "legal_name"?: string | null;
-    /**
-     * Replaced as a whole: send every field you want to keep. The merchant's registered business
-     * address, printed on invoices and credit notes. anyOf[1] (Value): {@link AddressRequest}. A
-     * complete postal address. State and postal_code are required for US addresses and optional
-     * for other countries. Send null or omit line2, state, and postal_code when the address has
-     * none. anyOf[2] (Value): null.
-     */
-    "registered_address"?: ((AddressRequest) | (null));
-    /**
-     * Tax IDs printed on invoices and credit notes, in display order. The list you send replaces
-     * the stored one: keep an entry by sending its `document_tax_id`, add one by omitting it, and
-     * remove one by leaving the entry out. Send `[]` to remove every tax ID. maxItems: 20. []
-     * (Value): {@link DocumentTaxID}. A tax identifier printed on documents, with its country,
-     * optional region, identifier type, and value. Flint does not verify the value.
-     */
-    "tax_ids"?: Array<DocumentTaxID>;
-};
-/**
- * Merchant-provided legal identity displayed on invoices and credit notes. Flint does not verify
- * IDs. On a customer, automatic tax sends the tax ID for an EU, GB, AU or NZ destination to its
- * tax provider, which can apply a reverse charge; other IDs do not change tax treatment. Tax IDs
- * are an owned collection in display order; replacing the array requires the parent's
- * expected_version. Existing entries retain their document_tax_id; omit an entry to remove it, or
- * omit its ID to add one.
- */
-export type TaxIdentityPatchInput = {
-    /**
-     * The merchant's legal name, printed on invoices and credit notes. minLength: 1. maxLength:
-     * 255.
-     */
-    "legal_name"?: string | null;
-    /**
-     * Replaced as a whole: send every field you want to keep. The merchant's registered business
-     * address, printed on invoices and credit notes. anyOf[1] (Value): {@link
-     * AddressRequestInput}. A complete postal address. State and postal_code are required for US
-     * addresses and optional for other countries. Send null or omit line2, state, and postal_code
-     * when the address has none. anyOf[2] (Value): null.
-     */
-    "registered_address"?: ((AddressRequestInput) | (null));
-    /**
-     * Tax IDs printed on invoices and credit notes, in display order. The list you send replaces
-     * the stored one: keep an entry by sending its `document_tax_id`, add one by omitting it, and
-     * remove one by leaving the entry out. Send `[]` to remove every tax ID. maxItems: 20. []
-     * (Value): {@link DocumentTaxIDRequestInput}. A tax identifier printed on documents, with its
-     * country, optional region, identifier type, and value. Flint does not verify the value.
-     */
-    "tax_ids"?: Array<DocumentTaxIDRequestInput>;
-};
-export type TaxIdentityPreviousAttributes = {
-    /**
-     * The merchant's legal name, printed on invoices and credit notes. `null` when no legal name
-     * is set. anyOf[1] (Value): string. The merchant's legal name, printed on invoices and credit
-     * notes. `null` when no legal name is set. minLength: 1. maxLength: 255. anyOf[2] (Value):
-     * null.
-     */
-    "legal_name"?: ((string) | (null));
-    /**
-     * The merchant's registered business address, printed on invoices and credit notes. `null`
-     * when no address is set. anyOf[1] (Value): {@link AddressPreviousAttributes}. anyOf[2]
-     * (Value): null.
-     */
-    "registered_address"?: ((AddressPreviousAttributes) | (null));
-    /**
-     * Tax IDs printed on invoices and credit notes, in display order. Empty when none are set.
-     * anyOf[1] (Value): Array of {@link DocumentTaxIDPreviousAttributes}. Tax IDs printed on
-     * invoices and credit notes, in display order. Empty when none are set. maxItems: 20.
-     * anyOf[1][] (Value): {@link DocumentTaxIDPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "tax_ids"?: ((Array<DocumentTaxIDPreviousAttributes>) | (null));
-};
-/**
- * Merchant-provided legal identity displayed on invoices and credit notes. Flint does not verify
- * IDs. On a customer, automatic tax sends the tax ID for an EU, GB, AU or NZ destination to its
- * tax provider, which can apply a reverse charge; other IDs do not change tax treatment. Tax IDs
- * are an owned collection in display order; replacing the array requires the parent's
- * expected_version. Existing entries retain their document_tax_id; omit an entry to remove it, or
- * omit its ID to add one.
- */
-export type TaxIdentityRequestInput = TaxIdentityPatchInput;
-/** A taxing jurisdiction with its level, such as state or city, name, state, and country. */
-export type TaxJurisdiction = {
-    /** Stable opaque Flint jurisdiction key used for equality and report grouping. minLength: 1. */
-    "code": string;
-    /** ISO 3166-1 alpha-2 country code. minLength: 2. maxLength: 2. pattern: ^[A-Z]{2}$. */
-    "country": string;
-    /**
-     * The level of government that imposes the tax. Value enum: "state", "county", "city",
-     * "district", "country", "province".
-     */
-    "level": "state" | "county" | "city" | "district" | "country" | "province" | (string & {});
-    /**
-     * Name of the jurisdiction, up to 200 characters. Surrounding whitespace is trimmed before
-     * length validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1.
-     */
-    "name": string;
-    /**
-     * Two-letter US state at every level. Elsewhere, the ISO 3166-2 suffix (1 to 3 uppercase
-     * letters or digits), required below country level and omitted at country level. minLength: 1.
-     */
-    "state"?: string;
-};
-export type TaxJurisdictionPreviousAttributes = {
-    /**
-     * Stable opaque Flint jurisdiction key used for equality and report grouping. anyOf[1]
-     * (Value): string. Stable opaque Flint jurisdiction key used for equality and report grouping.
-     * minLength: 1. anyOf[2] (Value): null.
-     */
-    "code"?: ((string) | (null));
-    /**
-     * ISO 3166-1 alpha-2 country code. anyOf[1] (Value): string. ISO 3166-1 alpha-2 country code.
-     * minLength: 2. maxLength: 2. pattern: ^[A-Z]{2}$. anyOf[2] (Value): null.
-     */
-    "country"?: ((string) | (null));
-    /**
-     * The level of government that imposes the tax. Value enum: "state", "county", "city",
-     * "district", "country", "province". anyOf[1] (Value): string. The level of government that
-     * imposes the tax. Value enum: "state", "county", "city", "district", "country", "province".
-     * anyOf[2] (Value): null.
-     */
-    "level"?: (("state" | "county" | "city" | "district" | "country" | "province" | (string & {})) | (null));
-    /**
-     * Name of the jurisdiction, up to 200 characters. Surrounding whitespace is trimmed before
-     * length validation. A supplied value cannot be blank; use null where clearing is supported.
-     * anyOf[1] (Value): string. Name of the jurisdiction, up to 200 characters. Surrounding
-     * whitespace is trimmed before length validation. A supplied value cannot be blank; use null
-     * where clearing is supported. minLength: 1. anyOf[2] (Value): null.
-     */
-    "name"?: ((string) | (null));
-    /**
-     * Two-letter US state at every level. Elsewhere, the ISO 3166-2 suffix (1 to 3 uppercase
-     * letters or digits), required below country level and omitted at country level. anyOf[1]
-     * (Value): string. Two-letter US state at every level. Elsewhere, the ISO 3166-2 suffix (1 to
-     * 3 uppercase letters or digits), required below country level and omitted at country level.
-     * minLength: 1. anyOf[2] (Value): null.
-     */
-    "state"?: ((string) | (null));
-};
-/** A taxing jurisdiction with its level, such as state or city, name, state, and country. */
-export type TaxJurisdictionRequestInput = {
-    /** Stable opaque Flint jurisdiction key used for equality and report grouping. minLength: 1. */
-    "code": string;
-    /** ISO 3166-1 alpha-2 country code. minLength: 2. maxLength: 2. pattern: ^[A-Z]{2}$. */
-    "country": string;
-    /**
-     * The level of government that imposes the tax. Value enum: "state", "county", "city",
-     * "district", "country", "province".
-     */
-    "level": "state" | "county" | "city" | "district" | "country" | "province";
-    /**
-     * Name of the jurisdiction, up to 200 characters. Surrounding whitespace is trimmed before
-     * length validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1.
-     */
-    "name": string;
-    /**
-     * Two-letter US state at every level. Elsewhere, the ISO 3166-2 suffix (1 to 3 uppercase
-     * letters or digits), required below country level and omitted at country level. minLength: 1.
-     */
-    "state"?: string;
-};
-/** A taxing jurisdiction with its level, such as state or city, name, state, and country. */
-export type TaxJurisdictionRequestModelInput = {
-    /** Stable opaque Flint jurisdiction key used for equality and report grouping. minLength: 1. */
-    "code": string;
-    /**
-     * ISO 3166-1 alpha-2 country code. minLength: 2. maxLength: 2. pattern: ^[A-Z]{2}$. Example:
-     * "US".
-     */
-    "country": string;
-    /**
-     * The level of government that imposes the tax. Value enum: "state", "county", "city",
-     * "district", "country", "province".
-     */
-    "level": "state" | "county" | "city" | "district" | "country" | "province";
-    /**
-     * Name of the jurisdiction, up to 200 characters. Surrounding whitespace is trimmed before
-     * length validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1.
-     */
-    "name": string;
-    /**
-     * Two-letter US state at every level. Elsewhere, the ISO 3166-2 suffix (1 to 3 uppercase
-     * letters or digits), required below country level and omitted at country level. minLength: 1.
-     */
-    "state"?: string;
-};
-/**
- * An independent registration for a country and optional subdivision, with a non-overlapping date
- * window. Scheduled and ended are derived from the UTC date at read time without advancing version
- * or sending a webhook. Removed is a final DELETE snapshot and is never listed.
- */
-export type TaxRegistration = {
-    /**
-     * Country of registration: US, CA, GB, AU or NZ, or EU for a non-Union OSS registration that
-     * covers all 27 member states. Uses ISO 3166-1 alpha-2 country codes. minLength: 2. maxLength:
-     * 2. pattern: ^[A-Z]{2}$. Example: "US". Value enum: "US", "CA", "EU", "GB", "AU", "NZ".
-     */
-    "country": "US" | "CA" | "EU" | "GB" | "AU" | "NZ" | (string & {});
-    /** When this registration was saved. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /**
-     * Last day the registration applies, inclusive. Flint checks it against each sale's local
-     * date. Status and validation use the UTC date. `null` when the registration has no end date.
-     * Format: date. Example: "2026-08-02".
-     */
-    "end_date": string | null;
-    /**
-     * Last four letters or digits of the registration number. The complete number is never
-     * returned.
-     */
-    "registration_number_last4": string;
-    /**
-     * First day the registration applies, inclusive. Flint checks it against each sale's local
-     * date. Status and validation use the UTC date. May be up to 365 days in the future. Format:
-     * date. Example: "2026-08-02".
-     */
-    "start_date": string;
-    /**
-     * US state code or DC, or CA province BC, MB, QC or SK. Null when the registration is a
-     * Canadian federal GST/HST registration or an EU, GB, AU or NZ registration. Date windows must
-     * not overlap for the same country and state. Uses the US postal abbreviation from ISO
-     * 3166-2:US (without the US- prefix). Value enum: "BC", "MB", "QC", "SK", "AL", "AK", "AZ",
-     * "AR", "CA", "CO", "CT", "DC", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA",
-     * "ME", "MD", "MA", "MI", "MN", "MS", "MO", "NE", "NV", "NJ", "NM", "NY", "NC", "ND", "OH",
-     * "OK", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY", null.
-     */
-    "state": "BC"
-        | "MB"
-        | "QC"
-        | "SK"
-        | "AL"
-        | "AK"
-        | "AZ"
-        | "AR"
-        | "CA"
-        | "CO"
-        | "CT"
-        | "DC"
-        | "FL"
-        | "GA"
-        | "HI"
-        | "ID"
-        | "IL"
-        | "IN"
-        | "IA"
-        | "KS"
-        | "KY"
-        | "LA"
-        | "ME"
-        | "MD"
-        | "MA"
-        | "MI"
-        | "MN"
-        | "MS"
-        | "MO"
-        | "NE"
-        | "NV"
-        | "NJ"
-        | "NM"
-        | "NY"
-        | "NC"
-        | "ND"
-        | "OH"
-        | "OK"
-        | "PA"
-        | "RI"
-        | "SC"
-        | "SD"
-        | "TN"
-        | "TX"
-        | "UT"
-        | "VT"
-        | "VA"
-        | "WA"
-        | "WV"
-        | "WI"
-        | "WY"
-        | null
-        | (string & {})
-        | null;
-    /**
-     * Pending until confirmed; then scheduled before start_date, active within the inclusive date
-     * window, and ended after end_date. Rejected when verification fails. Removed is returned only
-     * by DELETE in its final snapshot. Value enum: "pending", "scheduled", "active", "ended",
-     * "rejected", "removed".
-     */
-    "status": "pending" | "scheduled" | "active" | "ended" | "rejected" | "removed" | (string & {});
-    /** Flint tax registration ID. Example: "trg_01KEZF7C008JBM8XMQB3J1FK7J". */
-    "tax_registration_id": string;
-    /** When this registration last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "updated_at": string;
-    /**
-     * Current resource version. Send as expected_version to reject a write based on an older
-     * version. Format: uint64. minimum: 1.
-     */
-    "version": number;
-};
-/** A page of `TaxRegistration` objects. */
-export type TaxRegistrationListResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * TaxRegistration}. An independent registration for a country and optional subdivision, with a
-     * non-overlapping date window. Scheduled and ended are derived from the UTC date at read time
-     * without advancing version or sending a webhook. Removed is a final DELETE snapshot and is
-     * never listed.
-     */
-    "data": Array<TaxRegistration>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** A response containing `TaxRegistration` data. */
-export type TaxRegistrationResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. An independent
-     * registration for a country and optional subdivision, with a non-overlapping date window.
-     * Scheduled and ended are derived from the UTC date at read time without advancing version or
-     * sending a webhook. Removed is a final DELETE snapshot and is never listed.
-     */
-    "data": TaxRegistration;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
 };

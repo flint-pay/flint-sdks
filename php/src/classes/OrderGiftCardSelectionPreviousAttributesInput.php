@@ -7,9 +7,10 @@ namespace Flint;
  * @property-read bool|null $is_frozen
  * @property-read string|null $last4
  * @property-read bool|null $requires_authorization
+ * @property-read string|null $status
  * Presence-aware input; omitted fields throw when accessed. */
 final class OrderGiftCardSelectionPreviousAttributesInput extends Model {
-    /** @param array{'available_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'gift_card_id'?: string|null, 'is_frozen'?: bool|null, 'last4'?: string|null, 'requires_authorization'?: bool|null, ...}|object $values */
+    /** @param array{'available_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'gift_card_id'?: string|null, 'is_frozen'?: bool|null, 'last4'?: string|null, 'requires_authorization'?: bool|null, 'status'?: string|null, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('OrderGiftCardSelectionPreviousAttributesInput')); }
     /** The card's available balance. anyOf[1] (Value): {@see MoneyValuePreviousAttributesInput}. anyOf[2] (Value): null.
      * @return MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null
@@ -41,4 +42,10 @@ final class OrderGiftCardSelectionPreviousAttributesInput extends Model {
      */
     public function getRequiresAuthorization(): mixed { return $this->get('requires_authorization'); }
     public function hasRequiresAuthorization(): bool { return $this->has('requires_authorization'); }
+    /** Where the card is in its lifecycle. Only an `active` card can be spent. Value enum: "pending", "active", "frozen", "closed". anyOf[1] (Value): string. Where the card is in its lifecycle. Only an `active` card can be spent. Value enum: "pending", "active", "frozen", "closed". anyOf[2] (Value): null.
+     * @return string|null
+     * @throws SdkError When status is omitted; use hasStatus() or valueOrDefault().
+     */
+    public function getStatus(): mixed { return $this->get('status'); }
+    public function hasStatus(): bool { return $this->has('status'); }
 }

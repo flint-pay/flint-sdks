@@ -11,6 +11,7 @@ Request input.
 | `detected_at` | Optional | string or null | When Flint first detected this billing hold. `detected_at`: [declared alternatives](../models/SubscriptionBillingHoldPreviousAttributesInput.md#subscriptionbillingholdpreviousattributesinputdetected_at). |
 | `reason` | Optional | string or null | Why subscription billing cannot proceed. Treat unrecognized values as other. Values: [7 declared values](#subscriptionbillingholdpreviousattributesinput-reason-values). `reason`: [declared alternatives](../models/SubscriptionBillingHoldPreviousAttributesInput.md#subscriptionbillingholdpreviousattributesinputreason). |
 | `retry_at` | Optional | string or null | When Flint next plans to retry a temporary billing issue, when scheduled. This is not a card decline retry. `retry_at`: [declared alternatives](../models/SubscriptionBillingHoldPreviousAttributesInput.md#subscriptionbillingholdpreviousattributesinputretry_at). |
+| `started_at` | Optional | string or null | When Flint first detected this billing hold. `started_at`: [declared alternatives](../models/SubscriptionBillingHoldPreviousAttributesInput.md#subscriptionbillingholdpreviousattributesinputdetected_at). |
 
 #### SubscriptionBillingHoldPreviousAttributesInput reason values
 
@@ -63,4 +64,8 @@ anyOf variant 1: When Flint next plans to retry a temporary billing issue, when 
 anyOf variant 2.
 
 - Value shape: null. When Flint next plans to retry a temporary billing issue, when scheduled. This is not a card decline retry. 
+
+### SubscriptionBillingHoldPreviousAttributesInput.started_at
+
+Declared alternatives: [SubscriptionBillingHoldPreviousAttributesInput.detected_at](../models/SubscriptionBillingHoldPreviousAttributesInput.md#subscriptionbillingholdpreviousattributesinputdetected_at).
 

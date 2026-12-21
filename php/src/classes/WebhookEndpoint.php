@@ -35,12 +35,12 @@ final class WebhookEndpoint extends Model {
      */
     public function getApiVersionChangedAt(): ?string { return $this->get('api_version_changed_at'); }
     public function hasApiVersionChangedAt(): bool { return $this->has('api_version_changed_at'); }
-    /** Version this endpoint used before its last upgrade. Present while a rollback is available. To roll back, send it as api_version.
+    /** The explicit version this endpoint used before its last upgrade. Present for up to 30 days while that version is supported. To roll back, send it as api_version.
      * @return ?string
      */
     public function getApiVersionPrevious(): ?string { return $this->get('api_version_previous'); }
     public function hasApiVersionPrevious(): bool { return $this->has('api_version_previous'); }
-    /** When the rollback offer for api_version_previous ends. You can still set any supported version afterward. Format: date-time.
+    /** When the 30-day rollback offer for api_version_previous expires. You can still set any supported version afterward. Format: date-time.
      * @return ?string
      */
     public function getApiVersionRollbackExpiresAt(): ?string { return $this->get('api_version_rollback_expires_at'); }

@@ -1,7 +1,7 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { PaymentReview } from '../declarations/types-58.js';
 import type {
+    PaymentReview,
     PaymentReviewListResponse,
     PaymentReviewResponse,
     PaymentReviewsApproveParams,
@@ -27,6 +27,7 @@ export type {
 } from '../runtime.js';
 export type {
     PaymentReviewsApproveParams,
+    PaymentReview,
     PaymentReviewResponse,
     PaymentReviewsDeclineParams,
     PaymentReviewsGetParams,
@@ -41,21 +42,24 @@ export type {
     PaymentReviewRisk
 } from '../declarations/types-59.js';
 export type { RequestOptions } from '../declarations/types-67.js';
-export type { PaymentReview } from '../declarations/types-58.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
 export type { ResourceReference, ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
-export type { ExpandedCustomerSummary, ExpandedOrderSummary, ExpandedPaymentIntentSummary } from '../declarations/types-28.js';
+export type {
+    ExpandedCustomerSummary,
+    ExpandedOrderSummary,
+    ExpandedPaymentIntentSummary,
+    DisputesAcceptParams
+} from '../declarations/types-28.js';
 export type { CheckoutBuyerContact } from '../declarations/types-6.js';
 export type { DeferredPromotion, DeclinePaymentReviewRequestInput, DeclinePaymentReviewRequest } from '../declarations/types-19.js';
 export type { PricingAmounts } from '../declarations/types-62.js';
 export type { MoneyValue, NextAction } from '../declarations/types-49.js';
 export type { OrderSettlementAmounts } from '../declarations/types-52.js';
-export type { SettlementAmounts } from '../declarations/types-73.js';
+export type { SettlementAmounts } from '../declarations/types-74.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
-export type { DisputesAcceptParams } from '../declarations/types-27.js';
 export { makeDeclinePaymentReviewRequest } from '../declarations/types-92.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
 export interface PaymentReviewsResource {

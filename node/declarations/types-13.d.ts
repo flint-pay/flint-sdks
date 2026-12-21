@@ -1,7 +1,18 @@
-import type { LoyaltyRewardRefRequestInput } from './types-44.js';
-import type { ManualDiscountRequestInput, ManualDiscountRequest } from './types-45.js';
-import type { PromotionRefRequestInput, PromotionRefRequest } from './types-64.js';
-import type { MoneyValue, MoneyValueInput, Order } from './types-49.js';
+import type { CreateInlineModifierGroupRequestInput } from './types-11.js';
+import type {
+    CreateModifierSetGroupInputExistingInput,
+    CreateModifierSetGroupInputInlineInput,
+    CreateModifierSetGroupRequest
+} from './types-12.js';
+import type { ModifierOverrideRequestInput, MetadataMap, MetadataRequestInput } from './types-48.js';
+import type {
+    LoyaltyRewardRefRequest,
+    ManualDiscountRequest,
+    LoyaltyRewardRefRequestInput,
+    ManualDiscountRequestInput
+} from './types-45.js';
+import type { PromotionRefRequest, PromotionRefRequestInput } from './types-64.js';
+import type { MoneyValue, MoneyValueInput } from './types-49.js';
 import type {
     OrderEditRemovalRequest,
     OrderEditRemovalRequestInput,
@@ -10,9 +21,10 @@ import type {
     OrderHandover,
     OrderHandoverRequestInput
 } from './types-51.js';
-import type { RefundCharge, RefundDestinations, RefundChargeInput, RefundDestinationsInput } from './types-66.js';
+import type { RefundCharge, RefundDestinations, RefundChargeInput, RefundDestinationsInput, Refund } from './types-66.js';
 import type { ResponseMeta } from './types-68.js';
 import type {
+    Order,
     OrderEdit,
     OrderCalculatedLineItemTax,
     OrderDraftLineItemInventoryDemandRequest,
@@ -23,58 +35,49 @@ import type {
     OrderDeliveryDestinationRequestInput,
     OrderDeliveryRequestInput
 } from './types-50.js';
-import type { Refund } from './types-65.js';
 import type { Dimensions, DimensionsRequestInput } from './types-27.js';
-import type { GiftCardPurchaseRequest } from './types-32.js';
+import type { GiftCardPurchaseRequest, GiftCardPurchaseDetailsRequestInput } from './types-32.js';
 import type { ImageReferenceRequest, ImageReferenceRequestInput, ImageRequest, ImageRequestInput } from './types-33.js';
 import type { LineItemFulfillmentRequest, LineItemFulfillmentRequestModelInput } from './types-42.js';
-import type { MetadataMap, MetadataRequestInput } from './types-48.js';
 import type { SubscribedLineRequest, SubscribedLineRequestModelInput } from './types-75.js';
-import type { Weight, WeightRequestInput } from './types-86.js';
-import type { GiftCardPurchaseDetailsRequestInput } from './types-31.js';
-import type { CreateOrderDiscount, CreateOrderDiscountInput } from './types-12.js';
+import type { Weight, WeightRequestInput } from './types-87.js';
 import type { InventoryRoutingSourceRequest, InventoryRoutingSourceRequestInput } from './types-36.js';
 import type { OrderTaxRequest, OrderTaxRequestInput } from './types-53.js';
 import type { ReturnResolutionLineItemRequest, ReturnShipmentLineItemAllocationRequestInput } from './types-71.js';
 import type {
     CheckoutGiftCardChallenge,
-    CheckoutBuyerFields,
-    CheckoutCustomTextConfig,
-    CheckoutBuyerFieldsRequestInput
-} from './types-6.js';
-import type {
-    PartnerAppCredentialJWKSURLRequestInput,
-    PartnerAppCredentialPublicKeyRequest,
-    PartnerAppCredentialPublicKeyRequestInput,
-    PartnerAppCredentialWorkloadIdentityRequest,
-    PartnerAppCredentialWorkloadIdentityRequestInput,
-    PartnerAppPaymentSplits,
-    PartnerAppPermissionManifestEntry,
-    PartnerAppPaymentSplitsRequestInput,
-    PartnerAppPermissionManifestEntryRequestInput
-} from './types-54.js';
-import type { PartnerAppPlatformProfile, PartnerAppPlatformProfileRequestInput } from './types-55.js';
-import type {
-    PlatformFeeCap,
-    PlatformFeeCapRequestInput,
-    PlatformFeeRequest,
-    PlatformFeeRequestInput,
-    PlatformFeeRuleRequest,
-    PlatformFeeRuleRequestInput,
-    PriceListPriceRequest,
-    PriceListPriceRequestInput,
-    PriceList,
-    PriceListPriceAddition
-} from './types-61.js';
-import type { OrderPaymentSourceSelection, OrderPaymentSourceSelectionInput } from './types-52.js';
-import type { PaymentSplitRequest, PaymentSplitRequestInput } from './types-59.js';
-import type {
     CheckoutPaymentConfig,
     CheckoutPromotionConfig,
     CheckoutRedirects,
     CheckoutPromotionConfigRequestInput,
     CheckoutRedirectsRequestInput
 } from './types-7.js';
+import type {
+    PartnerAppCredentialJWKSURLRequestInput,
+    PartnerAppCredentialPublicKeyRequest,
+    PartnerAppCredentialPublicKeyRequestInput,
+    PartnerAppCredentialWorkloadIdentityRequest,
+    PartnerAppCredentialWorkloadIdentityRequestInput
+} from './types-54.js';
+import type {
+    PartnerAppPaymentSplits,
+    PartnerAppPermissionManifestEntry,
+    PartnerAppPlatformProfile,
+    PartnerAppPaymentSplitsRequestInput,
+    PartnerAppPermissionManifestEntryRequestInput,
+    PartnerAppPlatformProfileRequestInput
+} from './types-55.js';
+import type {
+    PlatformFeeCap,
+    PlatformFeeCapRequestInput,
+    PlatformFeeRequest,
+    PlatformFeeRequestInput,
+    PlatformFeeRuleRequest,
+    PlatformFeeRuleRequestInput
+} from './types-61.js';
+import type { OrderPaymentSourceSelection, OrderPaymentSourceSelectionInput } from './types-52.js';
+import type { PaymentSplitRequest, PaymentSplitRequestInput } from './types-59.js';
+import type { CheckoutBuyerFields, CheckoutCustomTextConfig, CheckoutBuyerFieldsRequestInput } from './types-6.js';
 import type {
     CheckoutTaxConfig,
     CheckoutTipConfig,
@@ -97,8 +100,239 @@ import type {
     PaymentLinkThemeConfigInput
 } from './types-58.js';
 import type { ThemeConfig } from './types-81.js';
-import type { AddressRequest, AddressRequestInput } from './types-0.js';
-import type { PricePreviewLineRequest } from './types-62.js';
+/**
+ * A modifier group to add to a modifier set, either an existing group by ID or one defined inline,
+ * chosen by `source`.
+ */
+export type CreateModifierSetGroupRequestInput = ({
+    /**
+     * Overrides the group's name for this set. Omit it to use the group's name. minLength: 1.
+     * maxLength: 255.
+     */
+    "display_name"?: string;
+    /**
+     * Overrides the group's max_selected for this set. Omit it to use the group's value. Accepted
+     * only for list groups; if neither value is set, there is no limit. Format: int32.
+     */
+    "max_selected"?: number;
+    /**
+     * Overrides the group's min_selected for this set. Omit it to use the group's value. Accepted
+     * only for list groups; set min_selected: 1 to require a selection. If neither value is set,
+     * the minimum is 0. Format: int32.
+     */
+    "min_selected"?: number;
+    /**
+     * Modifier group owned by this set when source is inline. Read this group through GET
+     * /v1/modifier-sets/{modifier_set_id}; /v1/modifier-groups doesn't return it. A modifier group
+     * defined inline when creating a modifier set, with its selection limits, modifiers or text
+     * rules, and display flags.
+     */
+    "modifier_group"?: CreateInlineModifierGroupRequestInput;
+    /**
+     * Identifier of the independent modifier group referenced when source is existing. minLength:
+     * 1. Example: "mg_01KEZF7C00XKJJATARG7KDBYM9".
+     */
+    "modifier_group_id"?: string;
+    /**
+     * Overrides for individual list modifiers in this set. A choice is offered only when its
+     * status is active and its override's available is not false. [] (Value): {@link
+     * ModifierOverrideRequestInput}. Settings for one modifier that apply only within a modifier
+     * set group, overriding the modifier group's own values.
+     */
+    "modifier_overrides"?: Array<ModifierOverrideRequestInput>;
+    /** Display position of this group within the set; lower values appear first. Format: int32. */
+    "position"?: number;
+    /**
+     * Overrides the group's text.required for this set. Omit it to use the group's value. Accepted
+     * only for text groups; for a list group, set min_selected: 1 to require a selection.
+     */
+    "required"?: boolean;
+    /** Overrides the group's show_on_fulfillment for this set. Omit it to use the group's value. */
+    "show_on_fulfillment"?: boolean;
+    /** Overrides the group's show_on_receipt for this set. Omit it to use the group's value. */
+    "show_on_receipt"?: boolean;
+    /**
+     * Use inline for a modifier group owned by this modifier set, or existing to reference an
+     * independent modifier group. Value enum: "existing", "inline".
+     */
+    "source": "existing" | "inline";
+})
+    & ((Exclude<CreateModifierSetGroupInputExistingInput & object, readonly unknown[]>)
+    | (Exclude<CreateModifierSetGroupInputInlineInput & object, readonly unknown[]>));
+/** The request body for: Create modifier set. */
+export type CreateModifierSetRequest = {
+    /**
+     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
+     * 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataMap;
+    /**
+     * Ordered group entries in this set, including references to reusable groups and groups owned
+     * by the set. [] (Value): {@link CreateModifierSetGroupRequest}. A modifier group to add to a
+     * modifier set, either an existing group by ID or one defined inline, chosen by `source`.
+     */
+    "modifier_groups"?: Array<CreateModifierSetGroupRequest>;
+    /**
+     * Name used to identify this modifier set. Surrounding whitespace is trimmed before length
+     * validation. A supplied value cannot be blank; use null where clearing is supported.
+     * minLength: 1. maxLength: 255.
+     */
+    "name": string;
+    /**
+     * Lifecycle status of the modifier set. Only active sets can be offered to buyers; archived
+     * sets remain readable and cannot be edited. Default: "active". Value enum: "active",
+     * "inactive".
+     */
+    "status"?: "active" | "inactive" | (string & {});
+};
+/** The request body for: Create modifier set. */
+export type CreateModifierSetRequestInput = {
+    /**
+     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
+     * 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataRequestInput;
+    /**
+     * Ordered group entries in this set, including references to reusable groups and groups owned
+     * by the set. [] (Value): {@link CreateModifierSetGroupRequestInput}. A modifier group to add
+     * to a modifier set, either an existing group by ID or one defined inline, chosen by `source`.
+     */
+    "modifier_groups"?: Array<CreateModifierSetGroupRequestInput>;
+    /**
+     * Name used to identify this modifier set. Surrounding whitespace is trimmed before length
+     * validation. A supplied value cannot be blank; use null where clearing is supported.
+     * minLength: 1. maxLength: 255.
+     */
+    "name": string;
+    /**
+     * Lifecycle status of the modifier set. Only active sets can be offered to buyers; archived
+     * sets remain readable and cannot be edited. Default: "active". Value enum: "active",
+     * "inactive".
+     */
+    "status"?: "active" | "inactive";
+};
+/** The request body for: Create a notification contact. */
+export type CreateNotificationContactRequest = {
+    /**
+     * Address to add. Flint stores it in lowercase and refuses surrounding whitespace. minLength:
+     * 1. maxLength: 254.
+     */
+    "email": string;
+    /**
+     * How often the address gets new-order emails once confirmed. Changes apply to new-order
+     * emails Flint has yet to send, including queued emails. This setting changes only new-order
+     * emails. Flint sends account alerts (paused payments or payouts, verification deadlines,
+     * disputes, and failed payouts), orders held for payment review, and the daily subscription
+     * shipment email to every confirmed contact whatever its value. Flint never emails test-mode
+     * orders. Default: "each_order". Value enum: "each_order", "daily_summary", "off".
+     */
+    "order_emails"?: "each_order" | "daily_summary" | "off" | (string & {});
+};
+/** The request body for: Create a notification contact. */
+export type CreateNotificationContactRequestInput = {
+    /**
+     * Address to add. Flint stores it in lowercase and refuses surrounding whitespace. minLength:
+     * 1. maxLength: 254.
+     */
+    "email": string;
+    /**
+     * How often the address gets new-order emails once confirmed. Changes apply to new-order
+     * emails Flint has yet to send, including queued emails. This setting changes only new-order
+     * emails. Flint sends account alerts (paused payments or payouts, verification deadlines,
+     * disputes, and failed payouts), orders held for payment review, and the daily subscription
+     * shipment email to every confirmed contact whatever its value. Flint never emails test-mode
+     * orders. Default: "each_order". Value enum: "each_order", "daily_summary", "off".
+     */
+    "order_emails"?: "each_order" | "daily_summary" | "off";
+};
+/**
+ * Where Flint's hosted onboarding page sends the person when they exit, finish, or open a used or
+ * expired link.
+ */
+export type CreateOnboardingAccessLinkRequest = {
+    /**
+     * An absolute https URL without credentials, up to 2,048 characters. Query strings and
+     * fragments are allowed. For a partner app install token, its origin must be the origin of the
+     * app's merchant_action_url or of one of its redirect URIs. Format: uri. minLength: 1.
+     * maxLength: 2048. Example: "https://example.com/receipt".
+     */
+    "return_url": string;
+};
+/**
+ * Where Flint's hosted onboarding page sends the person when they exit, finish, or open a used or
+ * expired link.
+ */
+export type CreateOnboardingAccessLinkRequestInput = CreateOnboardingAccessLinkRequest;
+/** A manual discount, promotion, or loyalty reward to apply when creating an order. */
+export type CreateOrderDiscount = ({
+    /** A loyalty reward to apply. Identifies the loyalty reward to apply. */
+    "loyalty_reward"?: LoyaltyRewardRefRequest;
+    /**
+     * A discount you set by hand, with a name and an amount. A discount you apply by hand to an
+     * order, with a name, an amount, and the order, line items, or charges it applies to.
+     */
+    "manual"?: ManualDiscountRequest;
+    /**
+     * The promotion to apply. Identifies the promotion to apply, by promotion code or by promotion
+     * ID.
+     */
+    "promotion"?: PromotionRefRequest;
+})
+    & ((Exclude<CreateOrderDiscountPromotion & object, readonly unknown[]>)
+    | (Exclude<CreateOrderDiscountManual & object, readonly unknown[]>)
+    | (Exclude<CreateOrderDiscountLoyaltyReward & object, readonly unknown[]>)
+    | (Record<string, unknown>));
+/** A manual discount, promotion, or loyalty reward to apply when creating an order. */
+export type CreateOrderDiscountInput = ({
+    /** A loyalty reward to apply. Identifies the loyalty reward to apply. */
+    "loyalty_reward"?: LoyaltyRewardRefRequestInput;
+    /**
+     * A discount you set by hand, with a name and an amount. A discount you apply by hand to an
+     * order, with a name, an amount, and the order, line items, or charges it applies to.
+     */
+    "manual"?: ManualDiscountRequestInput;
+    /**
+     * The promotion to apply. Identifies the promotion to apply, by promotion code or by promotion
+     * ID.
+     */
+    "promotion"?: PromotionRefRequestInput;
+})
+    & ((Exclude<CreateOrderDiscountPromotionInput & object, readonly unknown[]>)
+    | (Exclude<CreateOrderDiscountManualInput & object, readonly unknown[]>)
+    | (Exclude<CreateOrderDiscountLoyaltyRewardInput & object, readonly unknown[]>));
+/** The `Loyalty reward` variant of `CreateOrderDiscount`. */
+export type CreateOrderDiscountLoyaltyReward = ({
+    /** A loyalty reward to apply. Identifies the loyalty reward to apply. */
+    "loyalty_reward": LoyaltyRewardRefRequest;
+    /**
+     * A discount you set by hand, with a name and an amount. A discount you apply by hand to an
+     * order, with a name, an amount, and the order, line items, or charges it applies to.
+     */
+    "manual"?: ManualDiscountRequest;
+    /**
+     * The promotion to apply. Identifies the promotion to apply, by promotion code or by promotion
+     * ID.
+     */
+    "promotion"?: PromotionRefRequest;
+});
 /** The `Loyalty reward` variant of `CreateOrderDiscount`. */
 export type CreateOrderDiscountLoyaltyRewardInput = ({
     /** A loyalty reward to apply. Identifies the loyalty reward to apply. */
@@ -4633,302 +4867,4 @@ export type CreatePayoutRequest = {
     "payout_destination_id"?: string;
     /** Text shown on your bank statement for this deposit, 22 characters or fewer. minLength: 1. */
     "statement_descriptor"?: string;
-};
-/** The request body for: Create a payout. */
-export type CreatePayoutRequestInput = {
-    /**
-     * Amount to send, above zero. It can't exceed what one balance source has in
-     * available_by_source_type. Monetary amount represented as integer minor units plus an ISO
-     * 4217 currency code.
-     */
-    "amount_money": MoneyValueInput;
-    /**
-     * Balance source this payout draws from. Flint chooses the source when omitted. Value enum:
-     * "card", "bank_account".
-     */
-    "balance_source_type"?: "card" | "bank_account";
-    /** Your description of the payout, returned on the payout. minLength: 1. */
-    "description"?: string;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /** Only `standard`. Flint doesn't offer instant payouts. Value enum: "standard". */
-    "method"?: "standard";
-    /**
-     * Destination to pay. It must be active and in the payout's currency. Omit it to pay the
-     * currency's default destination. minLength: 1. Example: "pdest_01KEZF7C00M55HZDZXZP6YVE6B".
-     */
-    "payout_destination_id"?: string;
-    /** Text shown on your bank statement for this deposit, 22 characters or fewer. minLength: 1. */
-    "statement_descriptor"?: string;
-};
-/**
- * Pickup details you supply when creating a fulfillment: the pickup address, location, window,
- * instructions, and curbside details.
- */
-export type CreatePickupFulfillmentDetails = {
-    /**
-     * Address where the buyer collects the order. A complete postal address. State and postal_code
-     * are required for US addresses and optional for other countries. Send null or omit line2,
-     * state, and postal_code when the address has none.
-     */
-    "address"?: AddressRequest;
-    /** Instructions specific to curbside handoff. minLength: 1. maxLength: 2048. */
-    "curbside_instructions"?: string;
-    /**
-     * Buyer-reported arrival time for curbside or counter pickup. Format: date-time. minLength: 1.
-     * Example: "2026-08-02T16:00:00Z".
-     */
-    "customer_arrived_at"?: string;
-    /** Pickup instructions for the buyer, such as where to go on arrival. minLength: 1. */
-    "instructions"?: string;
-    /** Name of the store or place where the buyer collects the order. minLength: 1. */
-    "location_name"?: string;
-    /**
-     * Time by which the buyer should collect the order. Passing it does not change status or emit
-     * an event automatically; the merchant decides how to follow up. Format: date-time. minLength:
-     * 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "pickup_due_at"?: string;
-    /**
-     * Width of the promised pickup window, from 0 to 86400 seconds. Format: int64. minimum: 0.
-     * maximum: 86400.
-     */
-    "pickup_window_duration_seconds"?: number;
-    /**
-     * Expected preparation time for restaurant and made-to-order pickup, from 0 to 86400 seconds.
-     * Format: int64. minimum: 0. maximum: 86400.
-     */
-    "prep_time_duration_seconds"?: number;
-    /** RFC3339 timestamp. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z". */
-    "ready_at"?: string;
-    /** Uses an IANA time zone name. minLength: 1. */
-    "timezone"?: string;
-    /** Buyer vehicle description used for curbside handoff. minLength: 1. maxLength: 500. */
-    "vehicle_description"?: string;
-    /** RFC3339 timestamp. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z". */
-    "window_end_at"?: string;
-    /** RFC3339 timestamp. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z". */
-    "window_start_at"?: string;
-};
-/**
- * Pickup details you supply when creating a fulfillment: the pickup address, location, window,
- * instructions, and curbside details.
- */
-export type CreatePickupFulfillmentDetailsInput = {
-    /**
-     * Address where the buyer collects the order. A complete postal address. State and postal_code
-     * are required for US addresses and optional for other countries. Send null or omit line2,
-     * state, and postal_code when the address has none.
-     */
-    "address"?: AddressRequestInput;
-    /** Instructions specific to curbside handoff. minLength: 1. maxLength: 2048. */
-    "curbside_instructions"?: string;
-    /**
-     * Buyer-reported arrival time for curbside or counter pickup. Format: date-time. minLength: 1.
-     * Example: "2026-08-02T16:00:00Z".
-     */
-    "customer_arrived_at"?: string | globalThis.Date;
-    /** Pickup instructions for the buyer, such as where to go on arrival. minLength: 1. */
-    "instructions"?: string;
-    /** Name of the store or place where the buyer collects the order. minLength: 1. */
-    "location_name"?: string;
-    /**
-     * Time by which the buyer should collect the order. Passing it does not change status or emit
-     * an event automatically; the merchant decides how to follow up. Format: date-time. minLength:
-     * 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "pickup_due_at"?: string | globalThis.Date;
-    /**
-     * Width of the promised pickup window, from 0 to 86400 seconds. Format: int64. minimum: 0.
-     * maximum: 86400.
-     */
-    "pickup_window_duration_seconds"?: number;
-    /**
-     * Expected preparation time for restaurant and made-to-order pickup, from 0 to 86400 seconds.
-     * Format: int64. minimum: 0. maximum: 86400.
-     */
-    "prep_time_duration_seconds"?: number;
-    /** RFC3339 timestamp. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z". */
-    "ready_at"?: string | globalThis.Date;
-    /** Uses an IANA time zone name. minLength: 1. */
-    "timezone"?: string;
-    /** Buyer vehicle description used for curbside handoff. minLength: 1. maxLength: 500. */
-    "vehicle_description"?: string;
-    /** RFC3339 timestamp. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z". */
-    "window_end_at"?: string | globalThis.Date;
-    /** RFC3339 timestamp. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z". */
-    "window_start_at"?: string | globalThis.Date;
-};
-/** Add or update a batch of variant prices atomically. */
-export type CreatePriceListPricesRequest = {
-    /**
-     * Price list aggregate version last read. A mismatch rejects the entire batch. Format: uint64.
-     * minimum: 1.
-     */
-    "expected_price_list_version"?: number;
-    /**
-     * Behavior when the list already prices a variant. Default: "return_existing". Value enum:
-     * "return_existing", "update".
-     */
-    "on_variant_conflict"?: "return_existing" | "update" | (string & {});
-    /**
-     * Between 1 and 500 variant prices. A price list holds at most 10,000 prices. minItems: 1.
-     * maxItems: 500. [] (Value): {@link PriceListPriceRequest}. A variant price to add to a price
-     * list.
-     */
-    "prices": Array<PriceListPriceRequest>;
-};
-/** Add or update a batch of variant prices atomically. */
-export type CreatePriceListPricesRequestInput = {
-    /**
-     * Price list aggregate version last read. A mismatch rejects the entire batch. Format: uint64.
-     * minimum: 1.
-     */
-    "expected_price_list_version"?: number;
-    /**
-     * Behavior when the list already prices a variant. Default: "return_existing". Value enum:
-     * "return_existing", "update".
-     */
-    "on_variant_conflict"?: "return_existing" | "update";
-    /**
-     * Between 1 and 500 variant prices. A price list holds at most 10,000 prices. minItems: 1.
-     * maxItems: 500. [] (Value): {@link PriceListPriceRequestInput}. A variant price to add to a
-     * price list.
-     */
-    "prices": Array<PriceListPriceRequestInput>;
-};
-/** A response containing `CreatePriceListPricesResult` data. */
-export type CreatePriceListPricesResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. The price list and
-     * individual outcomes after a bulk price write.
-     */
-    "data": CreatePriceListPricesResult;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** The price list and individual outcomes after a bulk price write. */
-export type CreatePriceListPricesResult = {
-    /**
-     * One result for each requested variant price, in request order. [] (Value): {@link
-     * PriceListPriceAddition}. Outcome for one requested variant price.
-     */
-    "additions": Array<PriceListPriceAddition>;
-    /**
-     * The price list after the batch, including its new count and aggregate version. A
-     * merchant-only set of variant prices for individual customers or customer segments.
-     */
-    "price_list": PriceList;
-};
-/** Fields for a new price list. */
-export type CreatePriceListRequest = {
-    /**
-     * Currency of all list prices, as an uppercase ISO 4217 code. Must match the catalog currency;
-     * currently only USD is supported. Cannot be changed after creation. minLength: 3. maxLength:
-     * 3. pattern: ^[A-Z]{3}$. Example: "USD".
-     */
-    "currency": string;
-    /**
-     * Customer.segment labels to assign, at most 20. Each label can belong to only one unarchived
-     * list, including inactive lists. Omit or send [] for no segment assignments. maxItems: 20.
-     * uniqueItems: true. [] (Value): string. minLength: 1.
-     */
-    "customer_segments"?: Array<string>;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Caller-owned metadata to store on this price list. Caller-owned key-value data for a new or
-     * replaced map. Omit it for no metadata. Up to 50 key-value pairs. Keys are 1 to 256 Unicode
-     * code points, values are 1 to 4096 Unicode code points, and keys plus values total at most
-     * 32768 UTF-8 bytes. Values can't be empty strings, and keys starting with flint_ are reserved
-     * for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Name used to identify the price list. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 100.
-     */
-    "name": string;
-    /**
-     * Initial availability. Inactive lists remain assignable but do not provide prices. Default:
-     * "active". Value enum: "active", "inactive".
-     */
-    "status"?: "active" | "inactive" | (string & {});
-};
-/** Fields for a new price list. */
-export type CreatePriceListRequestInput = {
-    /**
-     * Currency of all list prices, as an uppercase ISO 4217 code. Must match the catalog currency;
-     * currently only USD is supported. Cannot be changed after creation. minLength: 3. maxLength:
-     * 3. pattern: ^[A-Z]{3}$. Example: "USD".
-     */
-    "currency": string;
-    /**
-     * Customer.segment labels to assign, at most 20. Each label can belong to only one unarchived
-     * list, including inactive lists. Omit or send [] for no segment assignments. maxItems: 20.
-     * uniqueItems: true. [] (Value): string. minLength: 1.
-     */
-    "customer_segments"?: Array<string>;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Caller-owned metadata to store on this price list. Caller-owned key-value data for a new or
-     * replaced map. Omit it for no metadata. Up to 50 key-value pairs. Keys are 1 to 256 Unicode
-     * code points, values are 1 to 4096 Unicode code points, and keys plus values total at most
-     * 32768 UTF-8 bytes. Values can't be empty strings, and keys starting with flint_ are reserved
-     * for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /**
-     * Name used to identify the price list. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 100.
-     */
-    "name": string;
-    /**
-     * Initial availability. Inactive lists remain assignable but do not provide prices. Default:
-     * "active". Value enum: "active", "inactive".
-     */
-    "status"?: "active" | "inactive";
-};
-/** Catalog lines to price for an optional customer. */
-export type CreatePricePreviewRequest = {
-    /**
-     * Customer whose prices to use. Omit to use the variants' default schedules. minLength: 1.
-     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id"?: string;
-    /**
-     * Catalog variant lines to price independently. Repeated variant IDs are allowed. minItems: 1.
-     * maxItems: 100. [] (Value): {@link PricePreviewLineRequest}. One variant and quantity to
-     * price.
-     */
-    "line_items": Array<PricePreviewLineRequest>;
 };

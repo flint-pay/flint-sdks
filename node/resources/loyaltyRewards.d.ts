@@ -1,14 +1,14 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
+import type { LoyaltyReward, LoyaltyRewardListResponse } from '../declarations/types-44.js';
 import type {
-    LoyaltyReward,
-    LoyaltyRewardListResponse,
     LoyaltyRewardResponse,
     LoyaltyRewardsCreateParams,
     LoyaltyRewardsDeleteParams,
-    LoyaltyRewardsGetParams
-} from '../declarations/types-44.js';
-import type { LoyaltyRewardsListParams, LoyaltyRewardsUpdateParams } from '../declarations/types-45.js';
+    LoyaltyRewardsGetParams,
+    LoyaltyRewardsListParams,
+    LoyaltyRewardsUpdateParams
+} from '../declarations/types-45.js';
 import type { RequestOptions } from '../declarations/types-67.js';
 import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
@@ -27,10 +27,15 @@ export type {
 } from '../runtime.js';
 export type {
     LoyaltyRewardsCreateParams,
-    LoyaltyReward,
     LoyaltyRewardResponse,
     LoyaltyRewardsDeleteParams,
     LoyaltyRewardsGetParams,
+    LoyaltyRewardsListParams,
+    LoyaltyRewardsUpdateParams
+} from '../declarations/types-45.js';
+export type { RequestOptions } from '../declarations/types-67.js';
+export type {
+    LoyaltyReward,
     LoyaltyRewardListResponse,
     LoyaltyRewardDiscountRequestInput,
     LoyaltyRewardApplicationMethodRequestInput,
@@ -43,9 +48,7 @@ export type {
     LoyaltyRewardAmountOffMethod,
     LoyaltyRewardBuyXGetYMethod
 } from '../declarations/types-44.js';
-export type { RequestOptions } from '../declarations/types-67.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
-export type { LoyaltyRewardsListParams, LoyaltyRewardsUpdateParams } from '../declarations/types-45.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreateLoyaltyRewardRequestInput } from '../declarations/types-12.js';
 export type {
@@ -64,7 +67,7 @@ export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declar
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type { UpdateLoyaltyRewardRequestInput } from '../declarations/types-83.js';
 export type { LoyaltyAccountsDeleteParams } from '../declarations/types-43.js';
-export type { DisputesAcceptParams } from '../declarations/types-27.js';
+export type { DisputesAcceptParams } from '../declarations/types-28.js';
 export { makeCreateLoyaltyRewardRequest } from '../declarations/types-90.js';
 export {
     makeLoyaltyRewardAmountOffMethodRequest,

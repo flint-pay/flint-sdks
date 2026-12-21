@@ -41,7 +41,7 @@ Field definitions: [shared fields](TaxCountryCoverageInput.md#taxcountrycoverage
 
 Business address used as the tax origin. Before live connect, Flint uses processor-verified onboarding details. If Stripe does not share the legal address, Flint can use a Stripe customer support address with a city, state, and postal code in the account's country. After live connect, it uses the tax account snapshot. In sandboxes, uses an explicit legal_address supplied at connect, otherwise verified live details or the merchant profile, and retains the attested snapshot for retries and reconnects. `null` when no address is available.
 
-Field definitions: [shared fields](OrderResponse.md#orderresponsedatacheckout_billing_contactaddress).
+Field definitions: [shared fields](OrderResponse.md#orderresponsedatabilling_contactaddress).
 
 ### TaxConnectionResponse.data.legal_address variant 1
 

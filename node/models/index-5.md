@@ -1,7 +1,18 @@
 [Model index](../MODELS.md)
 
-# CheckoutPaymentConfigPreviousAttributes to ConfirmCheckoutSessionCustomerVerificationRequestInput
+# CheckoutLegalConfigPreviousAttributes to CollectInvoiceResponse
 
+- [CheckoutLegalConfigPreviousAttributes](CheckoutLegalConfigPreviousAttributes.md)
+- [CheckoutLegalConfigRequestInput](CheckoutLegalConfigRequestInput.md)
+- [CheckoutLicenseKey](CheckoutLicenseKey.md)
+- [CheckoutMarketingOptIn](CheckoutMarketingOptIn.md)
+- [CheckoutMarketingOptInInput](CheckoutMarketingOptInInput.md)
+- [CheckoutMarketingOptInPatchRequest](CheckoutMarketingOptInPatchRequest.md)
+- [CheckoutMarketingOptInPatchRequestInput](CheckoutMarketingOptInPatchRequestInput.md)
+- [CheckoutMarketingOptInPreviousAttributes](CheckoutMarketingOptInPreviousAttributes.md)
+- [CheckoutMerchantSupport](CheckoutMerchantSupport.md)
+- [CheckoutOnAccountTerms](CheckoutOnAccountTerms.md)
+- [CheckoutPaymentConfig](CheckoutPaymentConfig.md)
 - [CheckoutPaymentConfigPreviousAttributes](CheckoutPaymentConfigPreviousAttributes.md)
 - [CheckoutPaymentConfigRequestInput](CheckoutPaymentConfigRequestInput.md)
 - [CheckoutPaymentMethodSave](CheckoutPaymentMethodSave.md)
@@ -54,7 +65,6 @@
 - [CheckoutSessionUpdatedMerchantEvent](CheckoutSessionUpdatedMerchantEvent.md)
 - [CheckoutSessionWithSecret](CheckoutSessionWithSecret.md)
 - [CheckoutSettings](CheckoutSettings.md)
-- [CheckoutSettingsRequest](CheckoutSettingsRequest.md)
 - [CheckoutSettingsRequestInput](CheckoutSettingsRequestInput.md)
 - [CheckoutSubscriptionPricePhase](CheckoutSubscriptionPricePhase.md)
 - [CheckoutSubscriptionPricePhasePreviousAttributes](CheckoutSubscriptionPricePhasePreviousAttributes.md)
@@ -92,14 +102,4 @@
 - [CollectInvoiceRequest](CollectInvoiceRequest.md)
 - [CollectInvoiceRequestInput](CollectInvoiceRequestInput.md)
 - [CollectInvoiceResponse](CollectInvoiceResponse.md)
-- [CollectInvoiceResult](CollectInvoiceResult.md)
-- [CommitInventoryReservationRequest](CommitInventoryReservationRequest.md)
-- [CommitInventoryReservationRequestInput](CommitInventoryReservationRequestInput.md)
-- [CompleteFulfillmentRequest](CompleteFulfillmentRequest.md)
-- [CompleteFulfillmentRequestInput](CompleteFulfillmentRequestInput.md)
-- [CompleteReturnRequest](CompleteReturnRequest.md)
-- [CompleteReturnRequestInput](CompleteReturnRequestInput.md)
-- [ConfigurationVersionRequestInput](ConfigurationVersionRequestInput.md)
-- [ConfirmCheckoutSessionCustomerVerificationRequest](ConfirmCheckoutSessionCustomerVerificationRequest.md)
-- [ConfirmCheckoutSessionCustomerVerificationRequestInput](ConfirmCheckoutSessionCustomerVerificationRequestInput.md)
 

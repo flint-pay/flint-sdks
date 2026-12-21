@@ -1,13 +1,13 @@
-import { d9115 as c0 } from '../descriptors/data/411.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
-import { d10095 as c1, d10103 as c2, d10104 as c3, d10105 as c4, d10106 as c5 } from '../descriptors/data/466.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
-import { d10107 as c6, d10108 as c7, d10109 as c8 } from '../descriptors/data/467.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
-import { d8939 as c9, d8940 as c10, d8941 as c11 } from '../descriptors/data/401.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
-import { d8942 as c12 } from '../descriptors/data/402.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
-import { d10095 as d10095 } from '../descriptors/data/466.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d9146 as c0 } from '../descriptors/data/412.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
+import { d10126 as c1, d10134 as c2, d10135 as c3, d10136 as c4, d10137 as c5 } from '../descriptors/data/467.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
+import { d10138 as c6, d10139 as c7, d10140 as c8 } from '../descriptors/data/468.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
+import { d8970 as c9, d8971 as c10, d8972 as c11 } from '../descriptors/data/402.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
+import { d8973 as c12 } from '../descriptors/data/403.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
+import { d10126 as d10126 } from '../descriptors/data/467.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d10095;
+const read = d10126;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["CustomerTaxExemptionCoverageRequest"]:c0(),["OrderTaxExemptionRequest"]:c1(),["SharedCodec2213"]:c2(),["SharedCodec2214"]:c3(),["SharedCodec2215"]:c4(),["SharedCodec2216"]:c5(),["SharedCodec2220"]:c6(),["SharedCodec2221"]:c7(),["SharedCodec2222"]:c8(),["SharedCodec786"]:c9(),["SharedCodec787"]:c10(),["SharedCodec788"]:c11(),["SharedCodec789"]:c12()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["CustomerTaxExemptionCoverageRequest"]:c0(),["OrderTaxExemptionRequest"]:c1(),["SharedCodec2247"]:c2(),["SharedCodec2248"]:c3(),["SharedCodec2249"]:c4(),["SharedCodec2250"]:c5(),["SharedCodec2254"]:c6(),["SharedCodec2255"]:c7(),["SharedCodec2256"]:c8(),["SharedCodec804"]:c9(),["SharedCodec805"]:c10(),["SharedCodec806"]:c11(),["SharedCodec807"]:c12()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makeOrderTaxExemptionRequest(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

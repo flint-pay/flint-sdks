@@ -13,8 +13,8 @@ Request input.
 | `allowed_scopes` | Required | Array of string | Every Flint scope the app can hold: the union of required_scopes across the manifest. An install grants only the scopes of the permissions the merchant approves. |
 | `api_version` | Required | string | Default API version for requests without a Flint-Version header. Shared across live and test environments. |
 | `api_version_changed_at` | Optional | string | RFC3339 timestamp. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
-| `api_version_previous` | Optional | string | Previous API version, present while a supported rollback is available. |
-| `api_version_rollback_expires_at` | Optional | string | When the 72-hour rollback offer expires. Explicit changes to any supported version remain available afterward. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
+| `api_version_previous` | Optional | string | The previous API version after an upgrade. Present for up to 30 days while that version is supported. |
+| `api_version_rollback_expires_at` | Optional | string | When the 30-day rollback offer expires. Explicit changes to any supported version remain available afterward. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `client_id` | Required | string | Public identifier the app sends as client_id in OAuth authorization and token requests. Doesn't change. Example: `"fpc_00112233445566778899aabbccddeeff"`. |
 | `client_secret_enabled` | Required | boolean | Whether the app can authenticate with a client secret. When false, it authenticates with a registered credential. |
 | `client_secret_last_used_at` | Required | string or null | When a client secret last authenticated the app, updated at most once an hour, so it can lag the latest use by up to an hour. `null` when no client secret use has been recorded, including for an app that authenticates only with credentials. It isn't cleared when you disable the secret. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |

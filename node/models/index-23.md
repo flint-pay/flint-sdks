@@ -1,7 +1,17 @@
 [Model index](../MODELS.md)
 
-# InvoiceScheduleEntryWriteInstallmentInput to LocationCoordinateRequestInput
+# InvoiceScheduleDueWriteInvoiceDueDateInput to ListReturnInspectionsResponse
 
+- [InvoiceScheduleDueWriteInvoiceDueDateInput](InvoiceScheduleDueWriteInvoiceDueDateInput.md)
+- [InvoiceScheduleEntry](InvoiceScheduleEntry.md)
+- [InvoiceScheduleEntryPreviousAttributes](InvoiceScheduleEntryPreviousAttributes.md)
+- [InvoiceScheduleEntryWrite](InvoiceScheduleEntryWrite.md)
+- [InvoiceScheduleEntryWriteInput](InvoiceScheduleEntryWriteInput.md)
+- [InvoiceScheduleEntryWriteBalance](InvoiceScheduleEntryWriteBalance.md)
+- [InvoiceScheduleEntryWriteBalanceInput](InvoiceScheduleEntryWriteBalanceInput.md)
+- [InvoiceScheduleEntryWriteDeposit](InvoiceScheduleEntryWriteDeposit.md)
+- [InvoiceScheduleEntryWriteDepositInput](InvoiceScheduleEntryWriteDepositInput.md)
+- [InvoiceScheduleEntryWriteInstallment](InvoiceScheduleEntryWriteInstallment.md)
 - [InvoiceScheduleEntryWriteInstallmentInput](InvoiceScheduleEntryWriteInstallmentInput.md)
 - [InvoiceSentInstalledMerchantsEvent](InvoiceSentInstalledMerchantsEvent.md)
 - [InvoiceSentMerchantEvent](InvoiceSentMerchantEvent.md)
@@ -92,14 +102,4 @@
 - [ListReturnActivitiesResponse](ListReturnActivitiesResponse.md)
 - [ListReturnDispositionsResponse](ListReturnDispositionsResponse.md)
 - [ListReturnInspectionsResponse](ListReturnInspectionsResponse.md)
-- [ListReturnLineItemsResponse](ListReturnLineItemsResponse.md)
-- [ListReturnPoliciesResponse](ListReturnPoliciesResponse.md)
-- [ListReturnPolicyRevisionsResponse](ListReturnPolicyRevisionsResponse.md)
-- [ListReturnReasonsResponse](ListReturnReasonsResponse.md)
-- [ListReturnReceiptsResponse](ListReturnReceiptsResponse.md)
-- [ListReturnResolutionsResponse](ListReturnResolutionsResponse.md)
-- [ListReturnsResponse](ListReturnsResponse.md)
-- [Location](Location.md)
-- [LocationCoordinate](LocationCoordinate.md)
-- [LocationCoordinateRequestInput](LocationCoordinateRequestInput.md)
 
