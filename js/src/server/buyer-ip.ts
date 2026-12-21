@@ -49,7 +49,7 @@ export function warnBuyerIpUnsetOnce(): void {
   );
 }
 
-/** Test seam: lets the warning fire again. */
+/** @internal Test seam that lets the warning fire again. */
 export function resetBuyerIpWarning(): void {
   warned = false;
 }

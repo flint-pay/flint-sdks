@@ -1,6 +1,6 @@
 {
   "name": "@flintpay/js",
-  "version": "0.1.0-beta.2",
+  "version": "0.1.0-beta.3",
   "description": "Open Flint Checkout from your own page and learn how it ended, and serve the route behind it from any fetch runtime.",
   "license": "MIT",
   "type": "module",
@@ -33,6 +33,7 @@
     "./package.json": "./package.json"
   },
   "files": [
+    "README.md",
     "dist"
   ],
   "scripts": {

@@ -3,12 +3,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ERROR_CODES, type CheckoutErrorCode, type RouteMountRequest, type RouteOpenRequest } from "../contract.js";
 import {
   CHECKOUT_ORIGIN,
+  FRAME_URL,
   FakeCheckout,
   FakeTab,
   MOUNT_URL,
   completeAnswer,
   endedAnswer,
   fakeRoute,
+  frameAnswer,
   mountAnswer,
   openAnswer,
   settle,
@@ -17,6 +19,7 @@ import {
 } from "../testing/fakes.js";
 import { LIBRARY_VERSION } from "../version.js";
 import { FOCUS_CHECK_INTERVAL_MS, UNREADY_TAB_GRACE_MS, env, openCheckout, resetRegistryForTests, resumeCheckout, type Checkout, type CheckoutEvents } from "./checkout.js";
+import { FRAME_READY_TIMEOUT_MS } from "./overlay.js";
 import { STORAGE_KEY, readRecords, resetStorageForTests } from "./storage.js";
 
 const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -568,6 +571,95 @@ describe("repeat presses and tab storage", () => {
     await settle();
     expect((route.requests[1] as RouteOpenRequest).checkout_session_id).toBe("cs_1");
     expect(real.getItem(STORAGE_KEY)).toBeNull();
+  });
+});
+
+describe("openCheckout with a late overlay route", () => {
+  const blocked = { event: "blocked", payload: { reason: "frame_blocked", display: "overlay" } };
+
+  async function lateOverlay(answer: typeof frameAnswer | typeof openAnswer) {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    route.reply((request) => request.action === "open"
+      ? new Promise((resolve) => setTimeout(() => resolve(answer()), FRAME_READY_TIMEOUT_MS + 1_000))
+      : mountAnswer());
+    const checkout = openCheckout({ endpoint: ENDPOINT, display: "overlay" });
+    const seen = record(checkout);
+    await vi.advanceTimersByTimeAsync(FRAME_READY_TIMEOUT_MS);
+    expect(seen).toEqual([blocked]);
+    const dialog = document.querySelector("[role=dialog]")!;
+    const button = [...dialog.querySelectorAll("button")].find((b) => b.textContent === "Continue in a new tab")!;
+    expect(document.activeElement).toBe(button);
+
+    await vi.advanceTimersByTimeAsync(1_000);
+    expect(seen).toEqual([blocked]);
+    expect(button.parentElement!.style.display).toBe("block");
+    expect(env.openTab_).not.toHaveBeenCalled();
+    expect(navigate).not.toHaveBeenCalled();
+    vi.useRealTimers();
+    return { checkout, seen, dialog, button, frame: dialog.querySelector("iframe")! };
+  }
+
+  it("reveals the late frame when it starts and completes in the overlay", async () => {
+    const { checkout, seen, button, frame } = await lateOverlay(frameAnswer);
+    expect(frame.src).toBe(`${FRAME_URL}?flint_protocol=1&flint_display=overlay`);
+    const frameWindow = frame.contentWindow!;
+    vi.spyOn(frameWindow, "postMessage").mockImplementation(() => {});
+    const c = fakeCheckout(frameWindow as unknown as FakeTab);
+    expect(await c.handshake()).toMatchObject({ display: "overlay", credential: expect.stringMatching(/^ckmt_v1\./) });
+    const session = { checkout_session_id: "cs_1" };
+    c.notify("ec.start", { checkout: session });
+    c.notify("ec.start", { checkout: session });
+    await settle();
+    expect(button.parentElement!.style.display).toBe("none");
+    expect(frame.parentElement!.style.visibility).toBe("");
+    expect(document.activeElement).toBe(frame);
+    const ready = { event: "ready", payload: { checkoutSessionId: "cs_1", display: "overlay" } };
+    expect(seen).toEqual([blocked, ready]);
+
+    c.notify("ec.complete", { checkout: { ...session, order_id: "ord_1", completion_outcome: "paid" } });
+    await settle();
+    expect(seen).toEqual([
+      blocked,
+      ready,
+      { event: "complete", payload: { checkoutSessionId: "cs_1", orderId: "ord_1", outcome: "paid" } },
+    ]);
+    checkout.close();
+  });
+
+  it("detaches the late frame if the buyer continues before it starts", async () => {
+    const { seen, dialog, button, frame } = await lateOverlay(frameAnswer);
+    expect(frame.src).toContain(FRAME_URL);
+    const frameWindow = frame.contentWindow!;
+    const postMessage = vi.spyOn(frameWindow, "postMessage").mockImplementation(() => {});
+    const c = fakeCheckout(frameWindow as unknown as FakeTab);
+    await c.handshake();
+
+    button.click();
+    expect(dialog.isConnected).toBe(false);
+    postMessage.mockClear();
+    windowMessage({ jsonrpc: "2.0", id: 3, method: "ec.ready", params: {} }, frameWindow);
+    c.notify("ec.start", { checkout: { checkout_session_id: "cs_1" } });
+    await settle();
+    expect(postMessage).not.toHaveBeenCalled();
+    expect(seen).toEqual([blocked]);
+    expect(route.requests.map((r) => r.action)).toEqual(["open", "mount"]);
+    expect(tab.location.href).toContain("flint_display=new_tab#mount_token=");
+
+    const hosted = fakeCheckout();
+    await hosted.handshake();
+    hosted.notify("ec.start", { checkout: { checkout_session_id: "cs_1" } });
+    await settle();
+    expect(seen).toEqual([blocked, { event: "ready", payload: { checkoutSessionId: "cs_1", display: "new_tab" } }]);
+  });
+
+  it("waits for the fallback click when the late route returns no frame", async () => {
+    const { seen, dialog, button, frame } = await lateOverlay(openAnswer);
+    expect(frame.getAttribute("src")).toBeNull();
+    button.click();
+    await settle();
+    expect(dialog.isConnected).toBe(false);
+    expect(tab.location.href).toContain("flint_display=new_tab#mount_token=");
+    expect(seen).toEqual([blocked]);
   });
 });
 

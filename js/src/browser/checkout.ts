@@ -67,7 +67,7 @@ export interface Checkout {
 /** Thrown synchronously for a secret key or malformed options. */
 export type FlintError = Error & { code: "secret_key_in_browser" | "invalid_options" };
 
-/** Seams for tests. Not exported from the package. */
+/** @internal Browser hooks used by tests. */
 export const env = {
   navigate_(url: string): void {
     location.assign(url);
@@ -88,8 +88,8 @@ export const env = {
   },
 };
 
-export { FRAME_READY_TIMEOUT_MS };
 /**
+ * @internal
  * Whether `auto` overlays a top-level page. Off until the frame route is enabled in
  * production (EMBEDDED_CHECKOUT_FRAME_ENABLED): without a `frame_url` the overlay
  * reaches a new tab only after the route answers, past the click, where browsers may
@@ -97,9 +97,10 @@ export { FRAME_READY_TIMEOUT_MS };
  * used only for an explicit `display: "overlay"`.
  */
 export const AUTO_PREFERS_OVERLAY = false;
+/** @internal */
 export const FOCUS_CHECK_INTERVAL_MS = 5000;
-export const TAB_WATCH_INTERVAL_MS = 500;
-/** How long a new tab may load before a repeat press, finding it still not ready, closes it and starts again. */
+const TAB_WATCH_INTERVAL_MS = 500;
+/** @internal How long a new tab may load before a repeat press, finding it still not ready, closes it and starts again. */
 export const UNREADY_TAB_GRACE_MS = 10_000;
 
 interface Instance extends Checkout {
@@ -372,6 +373,8 @@ function createCheckout(target: RouteTarget, key: string, body: Json | undefined
   function show(m: RouteMount): void {
     mountUrl = m.mount_url;
     if (presentation === "overlay") {
+      // Even after the fallback appears, load the frame. Its ec.start reveals it
+      // unless the buyer has already continued in another presentation.
       if (m.frame_url) return showFrame(m.frame_url, m.token);
       // The route answered after the shell's button showed (FRAME_READY_TIMEOUT_MS):
       // `blocked` went out then, and the buyer's click on that button goes on.
@@ -419,7 +422,7 @@ function createCheckout(target: RouteTarget, key: string, body: Json | undefined
    * The shell, opened at the press (or on the way back from a payment step). Its
    * FRAME_READY_TIMEOUT_MS run from then, not from the route's answer: the buyer has
    * been looking at it since, so a slow route and a refused frame together still get
-   * the button at FRAME_READY_TIMEOUT_MS. A frame that says `ec.ready` later hides it.
+   * the button at FRAME_READY_TIMEOUT_MS. A frame that says `ec.start` later hides it.
    */
   function openOverlay(): Shell {
     if (shell) return shell;
@@ -862,7 +865,7 @@ export function resumeCheckout(options: ResumeCheckoutOptions): Checkout | null 
   return instance;
 }
 
-/** Test hook: forget every instance. */
+/** @internal Test hook to forget every instance. */
 export function resetRegistryForTests(): void {
   for (const instance of registry.values()) instance.destroy();
   registry.clear();

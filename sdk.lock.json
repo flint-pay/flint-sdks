@@ -12,9 +12,9 @@
   },
   "js": {
     "repository": "https://github.com/flint-pay/flint",
-    "revision": "daaf00035525989914f5681491cd2fb9712bd292",
+    "revision": "0931c0d3df2d0ed4788cfe4e947498869205fe28",
     "path": "web/libs/flint-js",
-    "sha256": "71623387a0d46639050c31a4017b2fcf41ebb020617b8d70be47a28849324f0f",
+    "sha256": "01b1a58cc38ea9bcaea326619c6c5a39a6dc705024ec53b2899516379d7ad217",
     "onMain": true
   }
 }

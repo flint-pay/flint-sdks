@@ -14,7 +14,8 @@ import {
   windowMessage,
   type FakeRoute,
 } from "../testing/fakes.js";
-import { AUTO_PREFERS_OVERLAY, FRAME_READY_TIMEOUT_MS, env, openCheckout, resetRegistryForTests, resumeCheckout, type Checkout, type CheckoutEvents } from "./checkout.js";
+import { FRAME_READY_TIMEOUT_MS } from "./overlay.js";
+import { AUTO_PREFERS_OVERLAY, env, openCheckout, resetRegistryForTests, resumeCheckout, type Checkout, type CheckoutEvents } from "./checkout.js";
 import { openShell as openShellNow, type Shell } from "./overlay.js";
 import { putRecord, readRecords, resetStorageForTests } from "./storage.js";
 

@@ -96,7 +96,7 @@ export function fnv1a64(input: string): string {
 
 export const recordKey = (endpoint: string, body: unknown) => fnv1a64(`${endpoint}\n${canonicalJson(body)}`);
 
-/** Test hook: forget memory records and retry storage. */
+/** @internal Test hook: forget memory records and retry storage. */
 export function resetStorageForTests(): void {
   memory = [];
   broken = false;

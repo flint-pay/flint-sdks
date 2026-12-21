@@ -446,6 +446,24 @@ test("a create Flint refuses with 400 logs the call, the status, the field and t
   );
 });
 
+test("a firewall block logs the cause and the response identifier", async () => {
+  const cases = [
+    { error: { code: "FORBIDDEN", details: [{ reason: "request_blocked" }] }, header: "x-request-id", label: "request" },
+    { error: { code: "request_blocked" }, header: "x-trace-id", label: "trace" },
+  ];
+  for (const { error, header, label } of cases) {
+    const { fake, handler } = setup();
+    fake.override("POST", /^\/v1\/checkout-sessions$/, () =>
+      Response.json({ error }, { status: 403, headers: { [header]: "waf_123" } }),
+    );
+    const response = await handler(post(openPayload()));
+    equal(response.status, 500);
+    equal((await answer(response)).error.code, "internal_error");
+    equal(captured().errors.at(-1),
+      `@flintpay/js/server: Flint's firewall blocked creating the quick_pay checkout session (POST /v1/checkout-sessions) with 403 request_blocked (${label} waf_123). The route answered 500 internal_error.`);
+  }
+});
+
 test("a changed cart under the same checkout ID answers checkout_changed", async () => {
   let quantity = 1;
   const { fake, handler } = setup(() => ({ items: [{ variantId: "var_1", quantity }] }));

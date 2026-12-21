@@ -39,6 +39,8 @@ export class FlintApiError extends Error {
   /** `error.details[0].reason`, when the code has reasons. */
   readonly reason: string | undefined;
   readonly requestId: string | undefined;
+  /** @internal Trace ID supplied by the upstream response. */
+  declare traceId?: string;
   readonly retryAfter: string | undefined;
   /** The parsed `error` object as the API sent it. */
   readonly error: Record<string, unknown> | undefined;
@@ -77,7 +79,7 @@ export class FlintApiError extends Error {
     const details = error?.["details"];
     const first = Array.isArray(details) && isRecord(details[0]) ? details[0] : undefined;
     const str = (value: unknown) => (typeof value === "string" ? value : undefined);
-    return new FlintApiError({
+    const failure = new FlintApiError({
       status,
       code: str(error?.["code"]) ?? `HTTP_${status}`,
       message: str(error?.["message"]) ?? `Flint answered ${status}.`,
@@ -87,5 +89,8 @@ export class FlintApiError extends Error {
       retryAfter: headers.get("retry-after") ?? undefined,
       error,
     });
+    const traceId = str(error?.["trace_id"]) ?? headers.get("x-trace-id");
+    if (traceId) failure.traceId = traceId;
+    return failure;
   }
 }
