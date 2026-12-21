@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# ProductSalesListResponse to PromotionSchedulePreviousAttributes
+# ProductSales to PromotionSchedulePatchInput
 
+- [ProductSales](ProductSales.md)
 - [ProductSalesListResponse](ProductSalesListResponse.md)
 - [ProductUpdatedInstalledMerchantsEvent](ProductUpdatedInstalledMerchantsEvent.md)
 - [ProductUpdatedMerchantEvent](ProductUpdatedMerchantEvent.md)
@@ -101,5 +102,4 @@
 - [PromotionSchedule](PromotionSchedule.md)
 - [PromotionSchedulePatch](PromotionSchedulePatch.md)
 - [PromotionSchedulePatchInput](PromotionSchedulePatchInput.md)
-- [PromotionSchedulePreviousAttributes](PromotionSchedulePreviousAttributes.md)
 

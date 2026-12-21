@@ -130,7 +130,13 @@ The affected public resource without expansions, client authority fields, or fie
 
 How the buyer receives goods at a location in place of a delivery selection. Payment records a completed carry-out or creates an open pickup. Absent without a handover.
 
-Field definitions: [shared fields](DeliverySelectionOrder.md#deliveryselectionorderhandover).
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `location_id` | Required | string | Active location with a complete address where the buyer receives the goods. Inventory and automatic tax use this location. Example: `"loc_01KEZF7C00CMHRRYA3MV996JB2"`. |
+| `timezone` | Conditional | string | IANA timezone for displaying the pickup window. Defaults to the location timezone, then the merchant timezone, then UTC. minLength: `1`. maxLength: `255`. |
+| `type` | Conditional | string | Selects whether goods are handed over at payment or held for pickup. Values: `"carry_out"`, `"pickup"`. |
+| `window_end_at` | Conditional | string | End of the pickup window, as an RFC 3339 timestamp. Requires window_start_at and must be after it and at most 24 hours later. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
+| `window_start_at` | Conditional | string | Promised pickup time, as an RFC 3339 timestamp. Past times are accepted. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 
 ### OrderClosedInstalledMerchantsEvent.data.object.handover variant 1: `type` = `"carry_out"`
 

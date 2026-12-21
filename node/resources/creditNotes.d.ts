@@ -91,7 +91,7 @@ export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreateCreditNoteRequestInput, CreateCreditNoteAllocationRequestInput } from '../declarations/types-10.js';
 export type { MoneyValueInput, MoneyValue, NextAction } from '../declarations/types-49.js';
 export type { AuthMode, BundleComponent, BundleComponentVariantSummary } from '../declarations/types-1.js';
-export type { TaxIdentity, TaxJurisdiction, TextModifierRequest, TaxReverseCharge } from '../declarations/types-81.js';
+export type { TaxIdentity, TaxJurisdiction, TaxCurrencyConversion, TextModifierRequest, TaxReverseCharge } from '../declarations/types-81.js';
 export type { Address } from '../declarations/types-0.js';
 export type {
     DocumentTaxID,
@@ -117,7 +117,6 @@ export type {
     InvoiceTip
 } from '../declarations/types-40.js';
 export type { SettlementAmounts } from '../declarations/types-74.js';
-export type { TaxCurrencyConversion, TaxBreakdown, TaxBreakdownPercentage, TaxBreakdownFlatAmount } from '../declarations/types-80.js';
 export type { ResponseMeta, ResponseWarning, ResourceReference, ResourceVersionRequestInput } from '../declarations/types-68.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type {
@@ -159,6 +158,7 @@ export type { OrderCharge, OrderCalculatedChargeTax } from '../declarations/type
 export type { SelectedProductOption } from '../declarations/types-73.js';
 export type { Image } from '../declarations/types-33.js';
 export type { OrderLineItemModifier, OrderGiftCardAllocation } from '../declarations/types-51.js';
+export type { TaxBreakdown, TaxBreakdownPercentage, TaxBreakdownFlatAmount } from '../declarations/types-80.js';
 export type { OrderTaxExemption } from '../declarations/types-53.js';
 export type { CustomerTaxExemptionCoverage, CustomerTaxExemptionCoverageAllStates } from '../declarations/types-18.js';
 export type {
@@ -196,7 +196,8 @@ export {
 export { makeIssueCreditNoteRequest } from '../declarations/types-95.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
 export { makeResourceVersionRequest } from '../declarations/types-99.js';
-export { makeTextModifierRequest, makeUpdateCreditNoteRequest } from '../declarations/types-101.js';
+export { makeTextModifierRequest } from '../declarations/types-101.js';
+export { makeUpdateCreditNoteRequest } from '../declarations/types-102.js';
 export interface CreditNotesResource {
     /**
  * Creates a draft credit note against an invoice that has been issued and not voided. Include

@@ -47,6 +47,7 @@ export type {
     RiskRuleIssue,
     RiskPredicateNodeNot,
     RiskPredicateNodeMoneyComparison,
+    RiskPredicateNodeInList,
     RiskPredicateNodeIsMissing
 } from '../declarations/types-73.js';
 export type { RequestOptions } from '../declarations/types-67.js';
@@ -62,7 +63,6 @@ export type {
     RiskPredicateNodeAny,
     RiskPredicateNodeComparison,
     RiskPredicateNodeIn,
-    RiskPredicateNodeInList,
     RiskAttribute
 } from '../declarations/types-72.js';
 export type { ClientOptions } from '../declarations/types-8.js';

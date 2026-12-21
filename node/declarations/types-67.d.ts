@@ -1,8 +1,7 @@
-import type { MoneyValue, MoneyValueInput, MoneyValuePreviousAttributes } from './types-49.js';
+import type { MoneyValueInput, MoneyValue, MoneyValuePreviousAttributes } from './types-49.js';
 import type { OrderGiftCardAllocationPreviousAttributes } from './types-51.js';
 import type {
     RefundTenderAllocationInputGiftCardRedemption,
-    RefundTenderAllocationInputGiftCardRedemptionInput,
     RefundChargeAllocation,
     RefundChargeAllocationPreviousAttributes,
     RefundLineItemAllocation,
@@ -34,6 +33,74 @@ import type { PublicDownload, PublicDownloadPreviousAttributes } from './types-6
 import type { InventoryProvenanceRequest, InventoryProvenanceRequestInput } from './types-35.js';
 import type { AuthMode } from './types-1.js';
 import type { Credentials } from './types-16.js';
+/** The `gift_card_redemption` variant of `RefundTenderAllocationInput`. */
+export type RefundTenderAllocationInputGiftCardRedemptionInput = ({
+    /**
+     * Amount to refund to this tender. Above zero. For a gift card redemption it is in USD.
+     * Monetary amount represented as integer minor units plus an ISO 4217 currency code. amount
+     * (Required): integer string. Use an integer string (decimal digits), not a floating-point
+     * number. Format: int64. minimum: 1. Amount in the currency's minor unit, such as cents for
+     * USD. Use an integer string (decimal digits), not a floating-point number. Format: int64.
+     * minimum: 0. currency (Required): string. Three-letter uppercase ISO 4217 currency code for
+     * this amount, such as USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
+     */
+    "amount_money": ({
+        /**
+         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
+         * minimum: 1.
+         */
+        "amount"?: `${bigint}` | bigint;
+    })
+        & (Exclude<MoneyValueInput & object, readonly unknown[]>);
+    /**
+     * Where this allocation is refunded. original returns value to the tender that paid;
+     * new_gift_card issues new Flint gift cards. Payment intent store credit requires a succeeded
+     * USD card, Apple Pay, Google Pay, or Link payment that belongs to an order, with no open
+     * inquiry, open chargeback, or lost chargeback. Affirm, ACH debit, other payment options,
+     * non-USD payments, and payments without an order return INVALID_REQUEST with a NOT_ALLOWED
+     * detail. Inquiries and chargebacks use the dispute refusal for store credit. Gift card
+     * redemption destinations are unaffected by the payment restrictions. Default: "original".
+     * Value enum: "original", "new_gift_card".
+     */
+    "destination"?: "original" | "new_gift_card";
+    /**
+     * The captured redemption to refund. Required for tender_type gift_card_redemption. minLength:
+     * 1. pattern: ^gcr_[0-9A-HJKMNP-TV-Z]{26}$. Example: "gcr_01KEZF7C002YD2G2J734RRZTWT".
+     */
+    "gift_card_redemption_id": string;
+    /**
+     * The succeeded payment intent to refund. Required for tender_type payment_intent. minLength:
+     * 1. pattern: ^pi_[0-9A-HJKMNP-TV-Z]{26}$. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
+     */
+    "payment_intent_id"?: string;
+    /** Which kind of original tender to refund. Value enum: "gift_card_redemption". */
+    "tender_type": "gift_card_redemption";
+})
+    & (({
+    /**
+     * Amount to refund to this tender. Above zero. For a gift card redemption it is in USD.
+     * currency (Optional): any. Uses ISO 4217 currency codes. Value enum: "USD".
+     */
+    "amount_money"?: null
+        | boolean
+        | number
+        | string
+        | unknown[]
+        | ({
+        /** Uses ISO 4217 currency codes. Value enum: "USD". */
+        "currency"?: ("USD") & ("USD");
+    });
+    /** Which kind of original tender to refund. Value enum: "gift_card_redemption". */
+    "tender_type"?: ("gift_card_redemption") & ("gift_card_redemption");
+    /**
+     * The captured redemption to refund. Required for tender_type gift_card_redemption. minLength:
+     * 1. pattern: ^gcr_[0-9A-HJKMNP-TV-Z]{26}$. Example: "gcr_01KEZF7C002YD2G2J734RRZTWT".
+     */
+    "gift_card_redemption_id": string;
+})
+    & ({
+    "payment_intent_id"?: never;
+}));
 /** The `payment_intent` variant of `RefundTenderAllocationInput`. */
 export type RefundTenderAllocationInputPaymentIntent = ({
     /**
@@ -6254,5 +6321,3 @@ export type RequestOptions<M extends AuthMode = AuthMode> = Omit<RuntimeRequestO
         credentials?: Credentials[K];
     };
 }[M]);
-/** The request body for: Resend a license key. */
-export type ResendLicenseKeyRequestInput = {};

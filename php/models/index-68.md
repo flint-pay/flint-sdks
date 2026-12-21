@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# PartnerAppPlatformLimitedEventDataObject to TaxConnectionUpdatedEventDataPreviousAttributes
+# PartnerAppPlatformApprovedEventData to TaxConnectionDisclosurePreviousAttributes
 
+- [PartnerAppPlatformApprovedEventData](PartnerAppPlatformApprovedEventData.md)
+- [PartnerAppPlatformApprovedEventRequest](PartnerAppPlatformApprovedEventRequest.md)
 - [PartnerAppPlatformLimitedEventDataObject](PartnerAppPlatformLimitedEventDataObject.md)
 - [PartnerAppPlatformLimitedEventDataPreviousAttributes](PartnerAppPlatformLimitedEventDataPreviousAttributes.md)
 - [PartnerAppPlatformLimitedEventData](PartnerAppPlatformLimitedEventData.md)
@@ -100,6 +102,4 @@
 - [TaxCountryCoveragePreviousAttributes](TaxCountryCoveragePreviousAttributes.md)
 - [TaxDisclosureStatementPreviousAttributes](TaxDisclosureStatementPreviousAttributes.md)
 - [TaxConnectionDisclosurePreviousAttributes](TaxConnectionDisclosurePreviousAttributes.md)
-- [TaxConnectionSellerAttestationPreviousAttributes](TaxConnectionSellerAttestationPreviousAttributes.md)
-- [TaxConnectionUpdatedEventDataPreviousAttributes](TaxConnectionUpdatedEventDataPreviousAttributes.md)
 

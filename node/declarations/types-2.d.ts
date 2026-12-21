@@ -53,10 +53,10 @@ import type { CustomField, CreditNoteLineItem, CreditNoteTaxBreakdown } from './
 import type { LegalSettings } from './types-41.js';
 import type { LicenseKeyInventoryAvailability } from './types-42.js';
 import type { CreateReturnEligibilityPreviewRequest, CreateReturnEligibilityPreviewRequestInput } from './types-14.js';
-import type { ReturnLineItemRequest, ReturnLineItemRequestInput } from './types-69.js';
+import type { ReturnLineItemRequest } from './types-69.js';
+import type { ReturnLineItemRequestInput } from './types-70.js';
 import type { ReturnResolutionLineItemRequest, ReturnResolutionLineItemRequestInput } from './types-71.js';
-import type { TaxCurrencyConversion } from './types-80.js';
-import type { TaxIdentity } from './types-81.js';
+import type { TaxCurrencyConversion, TaxIdentity } from './types-81.js';
 import type { Address } from './types-0.js';
 import type { MarketingConsent } from './types-45.js';
 import type { ErrorResourceReference } from './types-28.js';

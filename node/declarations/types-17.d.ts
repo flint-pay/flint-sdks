@@ -7,8 +7,8 @@ import type {
 } from './types-28.js';
 import type { MerchantWebhookEnvelope, MetadataMap } from './types-48.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
-import type { TaxCurrencyConversion } from './types-80.js';
 import type {
+    TaxCurrencyConversion,
     TaxCurrencyConversionPreviousAttributes,
     TaxIdentity,
     TaxIdentityPreviousAttributes,

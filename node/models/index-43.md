@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# UpdateCustomerTaxExemptionRequestInput to UpdateProductVariantRequest
+# UpdateCustomerTaxExemptionRequest to UpdateProductRequestInput
 
+- [UpdateCustomerTaxExemptionRequest](UpdateCustomerTaxExemptionRequest.md)
 - [UpdateCustomerTaxExemptionRequestInput](UpdateCustomerTaxExemptionRequestInput.md)
 - [UpdateDeliveryFulfillmentDetails](UpdateDeliveryFulfillmentDetails.md)
 - [UpdateDeliveryFulfillmentDetailsInput](UpdateDeliveryFulfillmentDetailsInput.md)
@@ -101,5 +102,4 @@
 - [UpdateProductOptionValueRequestInput](UpdateProductOptionValueRequestInput.md)
 - [UpdateProductRequest](UpdateProductRequest.md)
 - [UpdateProductRequestInput](UpdateProductRequestInput.md)
-- [UpdateProductVariantRequest](UpdateProductVariantRequest.md)
 

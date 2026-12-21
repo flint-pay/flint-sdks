@@ -69,6 +69,29 @@ import type {
     PromotionRefRequest,
     PromotionRefRequestInput
 } from './types-64.js';
+/** A page of `SubscriptionPaymentRetry` objects. */
+export type SubscriptionPaymentRetryListResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * SubscriptionPaymentRetry}. An attempt to collect a subscription's overdue payment.
+     */
+    "data": Array<SubscriptionPaymentRetry>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
 /** A response containing `SubscriptionPaymentRetry` data. */
 export type SubscriptionPaymentRetryResponse = {
     /**
@@ -19833,32 +19856,4 @@ export type SubscriptionQuantityChangePreview = {
      * The subscription whose quantities were estimated. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
      */
     "subscription_id": string;
-};
-/**
- * The subscription and any immediate prorated billing outcome. A decline leaves the subscription
- * unchanged.
- */
-export type SubscriptionQuantityChangeResult = {
-    /**
-     * The resolved billing timing for this quantity change. Value enum: "prorated_now",
-     * "next_renewal", "period_end".
-     */
-    "billing_starts": "prorated_now" | "next_renewal" | "period_end" | (string & {});
-    /**
-     * The proration order, including a closed unpaid order on decline. Null when billing_starts is
-     * next_renewal or period_end, or the net charge is zero. anyOf[1] (Value): {@link Order}. A
-     * customer's purchase and its payment and fulfillment progress. anyOf[2] (Value): null.
-     */
-    "order": ((Order) | (null));
-    /**
-     * The payment attempt, including declines. Null when billing_starts is next_renewal or
-     * period_end, or the net charge is zero. anyOf[1] (Value): {@link OrderPaymentAttempt}. An
-     * attempt to pay an order. anyOf[2] (Value): null.
-     */
-    "order_payment_attempt": ((OrderPaymentAttempt) | (null));
-    /**
-     * The updated subscription, or the unchanged subscription when payment fails. A customer's
-     * recurring purchase.
-     */
-    "subscription": Subscription;
 };

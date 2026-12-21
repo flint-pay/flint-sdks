@@ -1,9 +1,9 @@
 import type { InputValue } from '../runtime.js';
-import type { RenewSubscriptionRequestInput } from './types-67.js';
+import type { RemoveSubscriptionPromotionsRequestInput, RenewSubscriptionRequestInput } from './types-67.js';
 import type { InvoicesMarkUncollectibleParams } from './types-41.js';
 import type { SkipSubscriptionCycleRequestInput } from './types-75.js';
-import type { UpdateSubscriptionLineItemRequestInput } from './types-84.js';
 import type {
+    UpdateSubscriptionLineItemRequestInput,
     UpdateSubscriptionRequestInput,
     UpdateTaxCalculationCallbackRequestInput,
     UpdateTaxRegistrationRequestInput
@@ -23,6 +23,27 @@ import type { CreateTaxCalculationCallbackRequestInput, CreateTaxRegistrationReq
 import type { Address, AddressPreviousAttributes } from './types-0.js';
 import type { ConnectTaxConnectionRequestInput } from './types-9.js';
 import type { DisconnectTaxConnectionRequestInput } from './types-27.js';
+export type SubscriptionsRemovePromotionsParams = (InputValue<RemoveSubscriptionPromotionsRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
 export type SubscriptionsRenewParams = (InputValue<RenewSubscriptionRequestInput> | {
     "expected_version"?: never;
 })
@@ -2318,37 +2339,4 @@ export type TaxCountryCoveragePreviousAttributes = {
      * anyOf[2] (Value): null.
      */
     "country"?: ((string) | (null));
-};
-/** VAT on an issued document converted into the currency of the country whose VAT is charged. */
-export type TaxCurrencyConversion = {
-    /**
-     * ISO 4217 code of the currency the VAT is stated in: the euro or the member state's national
-     * currency in the EU, sterling in the UK. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-     * Example: "USD".
-     */
-    "currency": string;
-    /**
-     * Units of currency for one unit of the invoice currency, rounded half up to at most 10
-     * decimal places. tax_money and taxable_money are calculated from this value.
-     * exclusiveMinimum: 0.
-     */
-    "exchange_rate": number;
-    /**
-     * The ECB reference day, or the first day of the month an HMRC rate covers. Format: date.
-     * Example: "2026-08-02".
-     */
-    "rate_date": string;
-    /** Who published the rate. Ignore values you don't recognize. Value enum: "ecb", "hmrc". */
-    "rate_source": "ecb" | "hmrc" | (string & {});
-    /**
-     * The document's VAT for this currency: VAT summed in the invoice currency, times
-     * exchange_rate, rounded half up to the currency's minor units. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code.
-     */
-    "tax_money": MoneyValue;
-    /**
-     * The amount the VAT was charged on, converted the same way. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code.
-     */
-    "taxable_money": MoneyValue;
 };

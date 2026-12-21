@@ -1,5 +1,5 @@
-import { d23 as c0 } from '../descriptors/data/1.js?sdk=ae46117fe5d76970734d715366a244d3292c8a0a103096e185fa01b7651d1440';
-import { d23 as d23 } from '../descriptors/data/1.js?sdk=ae46117fe5d76970734d715366a244d3292c8a0a103096e185fa01b7651d1440';
+import { d23 as c0 } from '../descriptors/data/1.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
+import { d23 as d23 } from '../descriptors/data/1.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
 const read = d23;
 let prepared;

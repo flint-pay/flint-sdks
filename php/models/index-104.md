@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# ReturnDispositionCreatedMerchantEventDataObject to ShipmentCreatedInstalledMerchantsEventSource
+# ReturnUpdatedInstalledMerchantsEventSource to ShipmentCreatedInstalledMerchantsEventDataObject
 
+- [ReturnUpdatedInstalledMerchantsEventSource](ReturnUpdatedInstalledMerchantsEventSource.md)
+- [ReturnUpdatedInstalledMerchantsEvent](ReturnUpdatedInstalledMerchantsEvent.md)
 - [ReturnDispositionCreatedMerchantEventDataObject](ReturnDispositionCreatedMerchantEventDataObject.md)
 - [ReturnDispositionCreatedMerchantEventData](ReturnDispositionCreatedMerchantEventData.md)
 - [ReturnDispositionCreatedMerchantEventRequest](ReturnDispositionCreatedMerchantEventRequest.md)
@@ -100,6 +102,4 @@
 - [ShipmentCreatedMerchantEventRequest](ShipmentCreatedMerchantEventRequest.md)
 - [ShipmentCreatedMerchantEvent](ShipmentCreatedMerchantEvent.md)
 - [ShipmentCreatedInstalledMerchantsEventDataObject](ShipmentCreatedInstalledMerchantsEventDataObject.md)
-- [ShipmentCreatedInstalledMerchantsEventData](ShipmentCreatedInstalledMerchantsEventData.md)
-- [ShipmentCreatedInstalledMerchantsEventSource](ShipmentCreatedInstalledMerchantsEventSource.md)
 

@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# InvoiceDiscount to DeliveryMethodConfigurationOriginFixedLocation
+# DocumentTaxID to DeliveryTransitTimeRule
 
+- [DocumentTaxID](DocumentTaxID.md)
+- [TaxIdentity](TaxIdentity.md)
 - [InvoiceDiscount](InvoiceDiscount.md)
 - [InvoiceLineItem](InvoiceLineItem.md)
 - [InvoiceTip](InvoiceTip.md)
@@ -100,6 +102,4 @@
 - [DeliveryScheduleWindowRule](DeliveryScheduleWindowRule.md)
 - [DeliveryBusinessDayRange](DeliveryBusinessDayRange.md)
 - [DeliveryTransitTimeRule](DeliveryTransitTimeRule.md)
-- [DeliveryEstimateRule](DeliveryEstimateRule.md)
-- [DeliveryMethodConfigurationOriginFixedLocation](DeliveryMethodConfigurationOriginFixedLocation.md)
 

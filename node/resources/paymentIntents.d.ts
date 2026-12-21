@@ -7,10 +7,10 @@ import type {
     PaymentIntentActivity,
     PaymentIntentActivityListResponse,
     PaymentIntentListResponse,
-    PaymentIntentRead,
-    PaymentIntentReadResponse
+    PaymentIntentRead
 } from '../declarations/types-56.js';
 import type {
+    PaymentIntentReadResponse,
     PaymentIntentResponse,
     PaymentIntentWithAction,
     PaymentIntentWithCollection,
@@ -53,6 +53,7 @@ export type {
     PaymentIntentWithCollection,
     PaymentIntentsCreateResponse,
     PaymentIntentsGetParams,
+    PaymentIntentReadResponse,
     PaymentIntentsListActivitiesParams,
     PaymentIntentsListParams,
     PaymentIntentsSendReceiptParams,
@@ -64,7 +65,6 @@ export type { BlockFailedAttemptSignalsResult, BlockFailedAttemptSignalsResponse
 export type {
     PaymentIntent,
     PaymentIntentRead,
-    PaymentIntentReadResponse,
     PaymentIntentActivityListResponse,
     PaymentIntentActivity,
     PaymentIntentListResponse,

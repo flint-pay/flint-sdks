@@ -1,5 +1,6 @@
 import type { InputValue, Model } from '../runtime.js';
 import type {
+    InventoryAllocationPolicyConfigurationRequestInput,
     InventoryAllocationPolicyLocationInput,
     InventoryBackorderPolicyRequestInput,
     InventoryCountObservationRequestInput,
@@ -79,7 +80,8 @@ import type {
     LineItemFulfillmentOriginRequestModelInput,
     LineItemFulfillmentRequestModelInput
 } from './types-42.js';
-import type { LinkCustomerGuestPurchasesRequestInput, LocationCoordinateRequestInput } from './types-43.js';
+import type { LinkCustomerGuestPurchasesRequestInput } from './types-43.js';
+export declare function makeInventoryAllocationPolicyConfigurationRequest(value: InputValue<InventoryAllocationPolicyConfigurationRequestInput>): Model<InventoryAllocationPolicyConfigurationRequestInput>;
 export declare function makeInventoryAllocationPolicyLocation(value: InputValue<InventoryAllocationPolicyLocationInput>): Model<InventoryAllocationPolicyLocationInput>;
 export declare function makeInventoryBackorderPolicyRequest(value: InputValue<InventoryBackorderPolicyRequestInput>): Model<InventoryBackorderPolicyRequestInput>;
 export declare function makeInventoryCountObservationRequest(value: InputValue<InventoryCountObservationRequestInput>): Model<InventoryCountObservationRequestInput>;
@@ -144,4 +146,3 @@ export declare function makeLicenseKeyVersionRequest(value: InputValue<LicenseKe
 export declare function makeLineItemFulfillmentOriginRequestModel(value: InputValue<LineItemFulfillmentOriginRequestModelInput>): Model<LineItemFulfillmentOriginRequestModelInput>;
 export declare function makeLineItemFulfillmentRequestModel(value: InputValue<LineItemFulfillmentRequestModelInput>): Model<LineItemFulfillmentRequestModelInput>;
 export declare function makeLinkCustomerGuestPurchasesRequest(value: InputValue<LinkCustomerGuestPurchasesRequestInput>): Model<LinkCustomerGuestPurchasesRequestInput>;
-export declare function makeLocationCoordinateRequest(value: InputValue<LocationCoordinateRequestInput>): Model<LocationCoordinateRequestInput>;

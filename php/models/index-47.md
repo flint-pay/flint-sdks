@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# CancelOrderEditResult to CheckoutSessionCustomFieldAnswersItemText
+# OrderEditLineRemoval to CheckoutMarketingOptIn
 
+- [OrderEditLineRemoval](OrderEditLineRemoval.md)
+- [OrderEdit](OrderEdit.md)
 - [CancelOrderEditResult](CancelOrderEditResult.md)
 - [CancelOrderPaymentAttemptResult](CancelOrderPaymentAttemptResult.md)
 - [PaymentAddOnFee](PaymentAddOnFee.md)
@@ -100,6 +102,4 @@
 - [Ticket](Ticket.md)
 - [TaxCalculationCallbackConnectionCheck](TaxCalculationCallbackConnectionCheck.md)
 - [CheckoutMarketingOptIn](CheckoutMarketingOptIn.md)
-- [CheckoutBuyerFields](CheckoutBuyerFields.md)
-- [CheckoutSessionCustomFieldAnswersItemText](CheckoutSessionCustomFieldAnswersItemText.md)
 

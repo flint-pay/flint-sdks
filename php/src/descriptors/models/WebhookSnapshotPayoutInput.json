@@ -1,1 +1,1 @@
-{"shared":"WebhookSnapshotPayout","dependencies":["MetadataMap","MoneyValue","PayoutTraceID","ResourceReference","ResourceType","SharedCodec178","SharedCodec2574","SharedCodec2575","SharedCodec2576","SharedCodec2577","SharedCodec2578","SharedCodec2579","WebhookSnapshotPayout"]}
+{"shared":"WebhookSnapshotPayout","dependencies":["MetadataMap","MoneyValue","PayoutTraceID","ResourceReference","ResourceType","SharedCodec178","SharedCodec2572","SharedCodec2573","SharedCodec2574","SharedCodec2575","SharedCodec2576","SharedCodec2577","WebhookSnapshotPayout"]}

@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# ModifierSetArchivedInstalledMerchantsEventData to OrderPaidMerchantEvent
+# ModifierSetArchivedInstalledMerchantsEventDataObject to OrderPaidMerchantEventData
 
+- [ModifierSetArchivedInstalledMerchantsEventDataObject](ModifierSetArchivedInstalledMerchantsEventDataObject.md)
+- [ModifierSetArchivedInstalledMerchantsEventDataPreviousAttributes](ModifierSetArchivedInstalledMerchantsEventDataPreviousAttributes.md)
 - [ModifierSetArchivedInstalledMerchantsEventData](ModifierSetArchivedInstalledMerchantsEventData.md)
 - [ModifierSetArchivedInstalledMerchantsEventSource](ModifierSetArchivedInstalledMerchantsEventSource.md)
 - [ModifierSetArchivedInstalledMerchantsEvent](ModifierSetArchivedInstalledMerchantsEvent.md)
@@ -100,6 +102,4 @@
 - [OrderPaidMerchantEventDataObject](OrderPaidMerchantEventDataObject.md)
 - [OrderPaidMerchantEventDataPreviousAttributes](OrderPaidMerchantEventDataPreviousAttributes.md)
 - [OrderPaidMerchantEventData](OrderPaidMerchantEventData.md)
-- [OrderPaidMerchantEventRequest](OrderPaidMerchantEventRequest.md)
-- [OrderPaidMerchantEvent](OrderPaidMerchantEvent.md)
 

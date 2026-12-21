@@ -169,7 +169,6 @@ export type {
     ReadinessMerchantAccountSession,
     ReadinessAction,
     ReadinessAxis,
-    ReadinessRecommendation,
     ReadinessActionPreviousAttributes,
     ReadinessMerchantAccountSessionPreviousAttributes,
     ReadinessAxisPreviousAttributes
@@ -181,6 +180,7 @@ export type { CapabilityReadiness, CapabilityReadinessPreviousAttributes } from 
 export type {
     ReadinessRequirements,
     ReadinessRequirementError,
+    ReadinessRecommendation,
     ReadinessRequirementsPreviousAttributes,
     ReadinessRequirementErrorPreviousAttributes,
     ReadinessRecommendationPreviousAttributes

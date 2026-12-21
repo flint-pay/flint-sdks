@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# InvoiceSentMerchantEventData to InvoiceVoidedInstalledMerchantsEventDataPreviousAttributes
+# InvoiceSentMerchantEventDataObject to InvoiceVoidedInstalledMerchantsEventDataObjectPaymentDuePaymentTerms
 
+- [InvoiceSentMerchantEventDataObject](InvoiceSentMerchantEventDataObject.md)
+- [InvoiceSentMerchantEventDataPreviousAttributes](InvoiceSentMerchantEventDataPreviousAttributes.md)
 - [InvoiceSentMerchantEventData](InvoiceSentMerchantEventData.md)
 - [InvoiceSentMerchantEventRequest](InvoiceSentMerchantEventRequest.md)
 - [InvoiceSentMerchantEvent](InvoiceSentMerchantEvent.md)
@@ -100,6 +102,4 @@
 - [InvoiceVoidedInstalledMerchantsEventDataObjectPaymentDueNone](InvoiceVoidedInstalledMerchantsEventDataObjectPaymentDueNone.md)
 - [InvoiceVoidedInstalledMerchantsEventDataObjectPaymentDueDate](InvoiceVoidedInstalledMerchantsEventDataObjectPaymentDueDate.md)
 - [InvoiceVoidedInstalledMerchantsEventDataObjectPaymentDuePaymentTerms](InvoiceVoidedInstalledMerchantsEventDataObjectPaymentDuePaymentTerms.md)
-- [InvoiceVoidedInstalledMerchantsEventDataObject](InvoiceVoidedInstalledMerchantsEventDataObject.md)
-- [InvoiceVoidedInstalledMerchantsEventDataPreviousAttributes](InvoiceVoidedInstalledMerchantsEventDataPreviousAttributes.md)
 

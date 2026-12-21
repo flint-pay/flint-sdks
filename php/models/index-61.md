@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# RiskList to LicenseKey
+# CreateReturnPreviewResponseDataResolution to WebhookEndpoint
 
+- [CreateReturnPreviewResponseDataResolution](CreateReturnPreviewResponseDataResolution.md)
+- [ReturnBalancePaymentLink](ReturnBalancePaymentLink.md)
 - [RiskList](RiskList.md)
 - [RiskListItem](RiskListItem.md)
 - [RiskListItemAddition](RiskListItemAddition.md)
@@ -100,6 +102,4 @@
 - [PaymentMethod](PaymentMethod.md)
 - [PayoutDestination](PayoutDestination.md)
 - [WebhookEndpoint](WebhookEndpoint.md)
-- [LicenseKeyRestriction](LicenseKeyRestriction.md)
-- [LicenseKey](LicenseKey.md)
 

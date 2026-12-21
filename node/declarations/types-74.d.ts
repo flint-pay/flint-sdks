@@ -47,6 +47,8 @@ import type {
 import type { ImageAttachment, ImageAttachmentPreviousAttributes, Image } from './types-33.js';
 import type { ProductPriceRange } from './types-62.js';
 import type { PaymentLinksGetPublicParams } from './types-58.js';
+/** The request body for: Send a notification contact confirmation. */
+export type SendNotificationContactConfirmationRequestInput = {};
 /** The request body for: Send an order receipt. */
 export type SendOrderReceiptRequest = {
     /**
@@ -7006,4 +7008,3 @@ export type ShopsDeleteParams = {
     "Flint-Sandbox-Id"?: InputValue<string>;
 };
 export type ShopsGetListingPublicParams = PaymentLinksGetPublicParams;
-export type ShopsGetParams = DisputesAcceptParams;

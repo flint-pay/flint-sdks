@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# BrandingSettings to MerchantBillingInvoice
+# LicenseKeyRestriction to MerchantBillingBalance
 
+- [LicenseKeyRestriction](LicenseKeyRestriction.md)
+- [LicenseKey](LicenseKey.md)
 - [BrandingSettings](BrandingSettings.md)
 - [CheckoutSettingsDefaultDeliveryMethodsAllActive](CheckoutSettingsDefaultDeliveryMethodsAllActive.md)
 - [CheckoutSettingsDefaultDeliveryMethodsListed](CheckoutSettingsDefaultDeliveryMethodsListed.md)
@@ -100,6 +102,4 @@
 - [MerchantReadiness](MerchantReadiness.md)
 - [Merchant](Merchant.md)
 - [MerchantBillingBalance](MerchantBillingBalance.md)
-- [MerchantBillingInvoiceLineItem](MerchantBillingInvoiceLineItem.md)
-- [MerchantBillingInvoice](MerchantBillingInvoice.md)
 

@@ -1,5 +1,6 @@
 import type { InputValue } from '../runtime.js';
 import type {
+    UpdateOrderChargeRequestInput,
     UpdateLineItemRequestInput,
     UpdateOrderRequestInput,
     UpdatePackageItemRequestInput,
@@ -21,6 +22,7 @@ import type { CreatePackageItemRequest, CreatePackageItemRequestInput, CreatePac
 import type { ReturnResolutionLineItemRequest, ReturnShipmentLineItemAllocationRequestInput } from './types-71.js';
 import type {
     PartnerWebhookEnvelope,
+    PartnerAppMerchantActionRouting,
     PartnerAppPaymentSplits,
     PartnerAppPermissionManifestEntry,
     PartnerAppPlatform,
@@ -44,6 +46,27 @@ import type {
 import type { VoidPackageRequestInput } from './types-85.js';
 import type { PlatformFeeCap } from './types-61.js';
 import type { WebhookPartnerAppInstall } from './types-86.js';
+export type OrdersUpdateChargeParams = (InputValue<UpdateOrderChargeRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
 export type OrdersUpdateLineItemParams = (InputValue<UpdateLineItemRequestInput>)
     & {
     /**
@@ -4817,21 +4840,4 @@ export type PartnerAppListResponse = {
      * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
      */
     "request_id": string;
-};
-/**
- * The destination merchant emails keep using while a move to another registrable domain is
- * pending.
- */
-export type PartnerAppMerchantActionRouting = {
-    /**
-     * When routing switches to the current merchant_action_url. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "expires_at": string;
-    /**
-     * The previous merchant action URL that Flint's merchant emails still use, and whose host code
-     * emails still show. While the app had no merchant action URL before the change, this is
-     * Flint's own page.
-     */
-    "url": string;
 };

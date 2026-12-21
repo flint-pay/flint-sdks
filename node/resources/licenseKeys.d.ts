@@ -56,7 +56,7 @@ export type {
     LicenseKeyRestriction,
     LicenseKeyVersionRequestInput
 } from '../declarations/types-42.js';
-export type { RequestOptions, ResendLicenseKeyRequestInput } from '../declarations/types-67.js';
+export type { RequestOptions } from '../declarations/types-67.js';
 export type { LicenseKey, LicenseKeyActivation } from '../declarations/types-41.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { CheckoutLicenseKey } from '../declarations/types-7.js';
@@ -72,7 +72,7 @@ export type { PricingAmounts } from '../declarations/types-62.js';
 export type { MoneyValue, NextAction } from '../declarations/types-49.js';
 export type { OrderSettlementAmounts } from '../declarations/types-52.js';
 export type { SettlementAmounts } from '../declarations/types-74.js';
-export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
+export type { ResponseMeta, ResponseWarning, ResourceReference, ResendLicenseKeyRequestInput } from '../declarations/types-68.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type { LookupLicenseKeyRequestInput, LookupLicenseKeyRequest } from '../declarations/types-43.js';
 export type { RevealLicenseKeyRequestInput } from '../declarations/types-72.js';

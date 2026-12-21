@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# SubscriptionDeliveryDestinationRequestInput to SubscriptionPlanLineItemInputVariant
+# SubscriptionDeliveryDestinationInputCustomerAddressInput to SubscriptionPlanLineItemInputCustomInput
 
+- [SubscriptionDeliveryDestinationInputCustomerAddressInput](SubscriptionDeliveryDestinationInputCustomerAddressInput.md)
 - [SubscriptionDeliveryDestinationRequestInput](SubscriptionDeliveryDestinationRequestInput.md)
 - [SubscriptionDeliveryHold](SubscriptionDeliveryHold.md)
 - [SubscriptionDeliveryHoldPreviousAttributes](SubscriptionDeliveryHoldPreviousAttributes.md)
@@ -101,5 +102,4 @@
 - [SubscriptionPlanLineItemInputBundleInput](SubscriptionPlanLineItemInputBundleInput.md)
 - [SubscriptionPlanLineItemInputCustom](SubscriptionPlanLineItemInputCustom.md)
 - [SubscriptionPlanLineItemInputCustomInput](SubscriptionPlanLineItemInputCustomInput.md)
-- [SubscriptionPlanLineItemInputVariant](SubscriptionPlanLineItemInputVariant.md)
 

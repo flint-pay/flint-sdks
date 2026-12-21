@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# ShopListingRequestInput to SubscriptionDeliveryPauseUpcomingInstalledMerchantsEventInput
+# ShopListingPatchRequestInput to SubscriptionDeliveryOptionInput
 
+- [ShopListingPatchRequestInput](ShopListingPatchRequestInput.md)
 - [ShopListingRequestInput](ShopListingRequestInput.md)
 - [ShopListResponseInput](ShopListResponseInput.md)
 - [ShopPaymentPatchRequestInput](ShopPaymentPatchRequestInput.md)
@@ -101,5 +102,4 @@
 - [SubscriptionDeliveryMigrationListResponseInput](SubscriptionDeliveryMigrationListResponseInput.md)
 - [SubscriptionDeliveryMigrationResponseInput](SubscriptionDeliveryMigrationResponseInput.md)
 - [SubscriptionDeliveryOptionInput](SubscriptionDeliveryOptionInput.md)
-- [SubscriptionDeliveryPauseUpcomingInstalledMerchantsEventInput](SubscriptionDeliveryPauseUpcomingInstalledMerchantsEventInput.md)
 

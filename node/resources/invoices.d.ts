@@ -260,6 +260,7 @@ export type {
     TaxIdentity,
     TextModifierRequest,
     TaxJurisdiction,
+    TaxCurrencyConversion,
     TaxReverseCharge
 } from '../declarations/types-81.js';
 export type { SubscribedLineRequestModelInput } from '../declarations/types-75.js';
@@ -288,13 +289,7 @@ export type {
     OrderSettlementAmounts
 } from '../declarations/types-52.js';
 export type { DeliveryChargeTaxCalculationRequestModelInput } from '../declarations/types-20.js';
-export type {
-    TaxComponentRequestModelInput,
-    TaxBreakdown,
-    TaxBreakdownPercentage,
-    TaxBreakdownFlatAmount,
-    TaxCurrencyConversion
-} from '../declarations/types-80.js';
+export type { TaxComponentRequestModelInput, TaxBreakdown, TaxBreakdownPercentage, TaxBreakdownFlatAmount } from '../declarations/types-80.js';
 export type {
     CustomerTaxExemptionCoverageRequestInput,
     CustomerTaxExemptionCoverageAllStatesRequestInput,
@@ -324,10 +319,10 @@ export {
     makeCreateInvoiceRequestOrder,
     makeCreateInvoiceRequestQuickPay,
     makeCreateOrderDiscountManual,
-    makeCreateOrderDiscountPromotion,
-    makeCreateOrderLineItemInputBundle
+    makeCreateOrderDiscountPromotion
 } from '../declarations/types-90.js';
 export {
+    makeCreateOrderLineItemInputBundle,
     makeCreateOrderLineItemInputCustom,
     makeCreateOrderLineItemInputVariant,
     makeCreateOrderLineItemRequest,
@@ -417,8 +412,13 @@ export {
     makePromotionRefRequest
 } from '../declarations/types-98.js';
 export { makeResourceVersionRequest } from '../declarations/types-99.js';
-export { makeReverseInvoiceManualPaymentRequest, makeSubscribedLineRequestModel } from '../declarations/types-100.js';
-export { makeTaxComponentRequestModel, makeTaxJurisdictionRequestModel, makeTextModifierRequest } from '../declarations/types-101.js';
+export { makeReverseInvoiceManualPaymentRequest } from '../declarations/types-100.js';
+export {
+    makeSubscribedLineRequestModel,
+    makeTaxComponentRequestModel,
+    makeTaxJurisdictionRequestModel,
+    makeTextModifierRequest
+} from '../declarations/types-101.js';
 export { makeUpdateInvoiceQuickPayRequest, makeUpdateInvoiceRequest } from '../declarations/types-102.js';
 export { makeWaiveInvoiceLateFeeRequest, makeWeightRequest } from '../declarations/types-103.js';
 export interface InvoicesResource {

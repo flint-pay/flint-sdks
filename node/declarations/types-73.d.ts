@@ -5,7 +5,6 @@ import type {
     RiskPredicateNodeAnyRequest,
     RiskPredicateNodeComparison,
     RiskPredicateNodeIn,
-    RiskPredicateNodeInList,
     RiskPredicateNodeAllRequestInput,
     RiskPredicateNodeAnyRequestInput,
     RiskPredicateNodeComparisonRequestInput
@@ -30,6 +29,21 @@ import type {
     PaymentCollectionPreviousAttributes,
     PaymentErrorSummaryPreviousAttributes
 } from './types-56.js';
+/** The `In list` variant of `RiskPredicateNode`. */
+export type RiskPredicateNodeInList = {
+    /**
+     * The payment attribute to test. Read the attribute registry for the names a rule can use.
+     * minLength: 1. maxLength: 280.
+     */
+    "attribute": string;
+    /**
+     * Alias of the risk list to look the attribute's value up in. minLength: 1. pattern:
+     * ^[a-z][a-z0-9_]{0,127}$.
+     */
+    "list_alias": string;
+    /** How the attribute is compared. Value enum: "in_list". */
+    "operator": "in_list" | (string & {});
+};
 /** The `In list` variant of `RiskPredicateNode`. */
 export type RiskPredicateNodeInListRequestInput = {
     /**
@@ -1508,5 +1522,3 @@ export type SellerTaxAttestationRequest = {
  * succeeds.
  */
 export type SellerTaxAttestationRequestInput = SellerTaxAttestationRequest;
-/** The request body for: Send a notification contact confirmation. */
-export type SendNotificationContactConfirmationRequestInput = {};

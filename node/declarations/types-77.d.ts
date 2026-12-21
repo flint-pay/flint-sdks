@@ -1,3 +1,6 @@
+import type { MerchantWebhookEnvelope, MetadataMap } from './types-48.js';
+import type { ReturnActor, ResponseMeta } from './types-68.js';
+import type { WebhookSubscription } from './types-87.js';
 import type { DeliveryRecipientResourcePreviousAttributes } from './types-25.js';
 import type { MoneyValuePreviousAttributes, MoneyValue } from './types-49.js';
 import type {
@@ -25,13 +28,10 @@ import type {
     ExpandedSubscriptionPlanSummaryPreviousAttributes,
     DisputesAcceptParams
 } from './types-28.js';
-import type { MerchantWebhookEnvelope, MetadataMap } from './types-48.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { PaymentErrorSummaryPreviousAttributes, PaymentErrorSummary } from './types-56.js';
 import type { PlatformFeeRulePreviousAttributes } from './types-61.js';
-import type { ReturnActor, ResponseMeta } from './types-68.js';
 import type { SubscriptionPromotionPreviousAttributes } from './types-78.js';
-import type { WebhookSubscription } from './types-87.js';
 import type { BundleComponent, BundleComponentPreviousAttributes } from './types-1.js';
 import type { CategoryReference, CategoryReferencePreviousAttributes } from './types-6.js';
 import type { Image, ImagePreviousAttributes } from './types-33.js';
@@ -40,6 +40,34 @@ import type { SelectedProductOption, SelectedProductOptionPreviousAttributes } f
 import type { InputValue } from '../runtime.js';
 import type { CreateSubscriptionOfferRequestInput } from './types-15.js';
 import type { UpdateSubscriptionOfferRequestInput } from './types-85.js';
+/**
+ * The `subscription.delivery_pause_upcoming` webhook payload for the `merchant` event source.
+ * Fields shared by merchant webhook payloads.
+ */
+export type SubscriptionDeliveryPauseUpcomingMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  actor (Optional): {@link ReturnActor}. Who caused this event, captured when the change
+     * commits. Omitted when the event predates actor attribution or attribution is unavailable.
+     * Who performed a return action: a buyer, merchant, integration, or the system, with an
+     * optional ID. object (Required): {@link WebhookSubscription}. The resource snapshot, without
+     * expansions. Webhooks omit no additional fields.
+     */
+    "data"?: {
+        /**
+         * Who caused this event, captured when the change commits. Omitted when the event predates
+         * actor attribution or attribution is unavailable. Who performed a return action: a buyer,
+         * merchant, integration, or the system, with an optional ID.
+         */
+        "actor"?: ReturnActor;
+        /** The resource snapshot, without expansions. Webhooks omit no additional fields. */
+        "object": WebhookSubscription;
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "subscription.delivery_pause_upcoming". */
+    "event_type"?: "subscription.delivery_pause_upcoming";
+});
 export type SubscriptionDeliveryPreviousAttributes = {
     /**
      * Address verification result stored for the destination. Omitted when none is stored.
@@ -18201,26 +18229,3 @@ export type SubscriptionPaymentRetryFailedMerchantEvent = (Exclude<MerchantWebho
     /** Value enum: "subscription_payment_retry.failed". */
     "event_type"?: "subscription_payment_retry.failed";
 });
-/** A page of `SubscriptionPaymentRetry` objects. */
-export type SubscriptionPaymentRetryListResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * SubscriptionPaymentRetry}. An attempt to collect a subscription's overdue payment.
-     */
-    "data": Array<SubscriptionPaymentRetry>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};

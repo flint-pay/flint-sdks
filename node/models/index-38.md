@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# RiskPredicateNodeAllRequest to ShopListingPatchRequestInput
+# RiskPredicateNodeAll to ShopListingPatchRequest
 
+- [RiskPredicateNodeAll](RiskPredicateNodeAll.md)
 - [RiskPredicateNodeAllRequest](RiskPredicateNodeAllRequest.md)
 - [RiskPredicateNodeAllRequestInput](RiskPredicateNodeAllRequestInput.md)
 - [RiskPredicateNodeAny](RiskPredicateNodeAny.md)
@@ -101,5 +102,4 @@
 - [ShopListingPatchInputProduct](ShopListingPatchInputProduct.md)
 - [ShopListingPatchInputProductInput](ShopListingPatchInputProductInput.md)
 - [ShopListingPatchRequest](ShopListingPatchRequest.md)
-- [ShopListingPatchRequestInput](ShopListingPatchRequestInput.md)
 

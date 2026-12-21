@@ -11,10 +11,10 @@ import type {
     ShopResponse,
     ShopsCreateParams,
     ShopsDeleteParams,
-    ShopsGetListingPublicParams,
-    ShopsGetParams
+    ShopsGetListingPublicParams
 } from '../declarations/types-74.js';
 import type {
+    ShopsGetParams,
     ShopsGetPublicParams,
     ShopsListListingsParams,
     ShopsListParams,
@@ -41,7 +41,6 @@ export type {
     Shop,
     ShopResponse,
     ShopsDeleteParams,
-    ShopsGetParams,
     ShopsGetListingPublicParams,
     ShopListingListResponse,
     ShopListing,
@@ -58,6 +57,18 @@ export type {
     ShopPaymentPatchRequestInput
 } from '../declarations/types-74.js';
 export type { RequestOptions } from '../declarations/types-67.js';
+export type {
+    ShopsGetParams,
+    ShopsGetPublicParams,
+    ShopsListListingsParams,
+    ShopsListParams,
+    ShopsResolveParams,
+    ShopsUpdateParams,
+    StripePaymentClientAction,
+    StripeSetupIntentClientAction,
+    StripeTerminalPaymentIntentClientAction,
+    SubscribedLine
+} from '../declarations/types-75.js';
 export type { _SdkWithoutIdempotency, Weight } from '../declarations/types-87.js';
 export type {
     PublicShopListing,
@@ -79,17 +90,6 @@ export type {
     PublicCatalogTextModifierRequestInput,
     PurchasedGiftCard
 } from '../declarations/types-65.js';
-export type {
-    ShopsGetPublicParams,
-    ShopsListListingsParams,
-    ShopsListParams,
-    ShopsResolveParams,
-    ShopsUpdateParams,
-    StripePaymentClientAction,
-    StripeSetupIntentClientAction,
-    StripeTerminalPaymentIntentClientAction,
-    SubscribedLine
-} from '../declarations/types-75.js';
 export type {
     ResolvedShopCheckout,
     ResolveShopResponse,

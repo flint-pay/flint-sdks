@@ -1,10 +1,10 @@
-import { d11957 as c0, d11958 as c1 } from '../descriptors/data/579.js?sdk=ae46117fe5d76970734d715366a244d3292c8a0a103096e185fa01b7651d1440';
-import { d11991 as c2 } from '../descriptors/data/582.js?sdk=ae46117fe5d76970734d715366a244d3292c8a0a103096e185fa01b7651d1440';
-import { d11991 as d11991 } from '../descriptors/data/582.js?sdk=ae46117fe5d76970734d715366a244d3292c8a0a103096e185fa01b7651d1440';
+import { d11955 as c0, d11956 as c1 } from '../descriptors/data/579.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
+import { d11989 as c2 } from '../descriptors/data/582.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
+import { d11989 as d11989 } from '../descriptors/data/582.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d11991;
+const read = d11989;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["SharedCodec3174"]:c0(),["SharedCodec3175"]:c1(),["SubscriptionBillingScheduleUpdateRequest"]:c2()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["SharedCodec3172"]:c0(),["SharedCodec3173"]:c1(),["SubscriptionBillingScheduleUpdateRequest"]:c2()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makeSubscriptionBillingScheduleUpdateRequest(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

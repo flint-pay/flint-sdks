@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# CreditNoteAllocationReversedMerchantEventData to DeliveryMethodActivatedMerchantEventRequest
+# CreditNoteAllocationReversedMerchantEventDataObject to DeliveryMethodActivatedMerchantEventDataPreviousAttributes
 
+- [CreditNoteAllocationReversedMerchantEventDataObject](CreditNoteAllocationReversedMerchantEventDataObject.md)
+- [CreditNoteAllocationReversedMerchantEventDataPreviousAttributes](CreditNoteAllocationReversedMerchantEventDataPreviousAttributes.md)
 - [CreditNoteAllocationReversedMerchantEventData](CreditNoteAllocationReversedMerchantEventData.md)
 - [CreditNoteAllocationReversedMerchantEventRequest](CreditNoteAllocationReversedMerchantEventRequest.md)
 - [CreditNoteAllocationReversedMerchantEvent](CreditNoteAllocationReversedMerchantEvent.md)
@@ -100,6 +102,4 @@
 - [DeliveryMethodConfigurationPreviousAttributes](DeliveryMethodConfigurationPreviousAttributes.md)
 - [SubscriptionCountsPreviousAttributes](SubscriptionCountsPreviousAttributes.md)
 - [DeliveryMethodActivatedMerchantEventDataPreviousAttributes](DeliveryMethodActivatedMerchantEventDataPreviousAttributes.md)
-- [DeliveryMethodActivatedMerchantEventData](DeliveryMethodActivatedMerchantEventData.md)
-- [DeliveryMethodActivatedMerchantEventRequest](DeliveryMethodActivatedMerchantEventRequest.md)
 

@@ -111,7 +111,8 @@ export type { ResourceReference, ResponseMeta, ResponseWarning } from '../declar
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type { FreezeGiftCardRequestInput } from '../declarations/types-29.js';
 export type { LookupGiftCardRequestInput, LookupGiftCardRequest } from '../declarations/types-43.js';
-export type { UnfreezeGiftCardRequestInput, UpdateGiftCardRequestInput, UpdateGiftCardRequest } from '../declarations/types-82.js';
+export type { UnfreezeGiftCardRequestInput, UpdateGiftCardRequest } from '../declarations/types-82.js';
+export type { UpdateGiftCardRequestInput } from '../declarations/types-83.js';
 export type { DisputesAcceptParams } from '../declarations/types-28.js';
 export { makeAdjustGiftCardBalanceRequest } from '../declarations/types-87.js';
 export { makeCashOutGiftCardRequest, makeCloseGiftCardRequest } from '../declarations/types-88.js';

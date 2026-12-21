@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# CategoryDeletedInstalledMerchantsEventDataObject to CheckoutSessionPaidInstalledMerchantsEventData
+# CategoryDeletedMerchantEventRequest to CheckoutSessionPaidInstalledMerchantsEventDataObject
 
+- [CategoryDeletedMerchantEventRequest](CategoryDeletedMerchantEventRequest.md)
+- [CategoryDeletedMerchantEvent](CategoryDeletedMerchantEvent.md)
 - [CategoryDeletedInstalledMerchantsEventDataObject](CategoryDeletedInstalledMerchantsEventDataObject.md)
 - [CategoryDeletedInstalledMerchantsEventData](CategoryDeletedInstalledMerchantsEventData.md)
 - [CategoryDeletedInstalledMerchantsEventSource](CategoryDeletedInstalledMerchantsEventSource.md)
@@ -100,6 +102,4 @@
 - [CheckoutSessionPaidInstalledMerchantsEventDataObjectCustomFieldAnswersItemDropdown](CheckoutSessionPaidInstalledMerchantsEventDataObjectCustomFieldAnswersItemDropdown.md)
 - [CheckoutSessionPaidInstalledMerchantsEventDataObjectCustomFieldAnswersItemCheckbox](CheckoutSessionPaidInstalledMerchantsEventDataObjectCustomFieldAnswersItemCheckbox.md)
 - [CheckoutSessionPaidInstalledMerchantsEventDataObject](CheckoutSessionPaidInstalledMerchantsEventDataObject.md)
-- [CheckoutSessionPaidInstalledMerchantsEventDataPreviousAttributes](CheckoutSessionPaidInstalledMerchantsEventDataPreviousAttributes.md)
-- [CheckoutSessionPaidInstalledMerchantsEventData](CheckoutSessionPaidInstalledMerchantsEventData.md)
 

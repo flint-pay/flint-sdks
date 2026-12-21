@@ -48,7 +48,7 @@ export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
 export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
-export type { SendNotificationContactConfirmationRequestInput } from '../declarations/types-73.js';
+export type { SendNotificationContactConfirmationRequestInput } from '../declarations/types-74.js';
 export type { UpdateNotificationContactRequestInput } from '../declarations/types-83.js';
 export type { DisputesAcceptParams } from '../declarations/types-28.js';
 export { makeCreateNotificationContactRequest } from '../declarations/types-90.js';

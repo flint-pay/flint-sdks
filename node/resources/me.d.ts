@@ -702,7 +702,6 @@ export type {
     ReturnFinancialSummary,
     ReturnHandoffRequirementLineItem,
     ReturnLineItemDecisionProposal,
-    ReturnLineItemRequestInput,
     ReturnEligibilitySelectionRequestInput,
     ReturnEligibilityLineItemRequestModelInput,
     ReturnEligibilitySelectionAllRemainingFulfilledRequestInput,
@@ -722,7 +721,12 @@ export type {
     SaveMeGiftCardRequestCodeInput,
     SaveMeGiftCardRequestRecipientAccessInput
 } from '../declarations/types-73.js';
-export type { ReturnPolicyAdjustmentProposal, ReturnLineItemValue, ReturnReasonSummary } from '../declarations/types-70.js';
+export type {
+    ReturnPolicyAdjustmentProposal,
+    ReturnLineItemValue,
+    ReturnLineItemRequestInput,
+    ReturnReasonSummary
+} from '../declarations/types-70.js';
 export type {
     Image,
     ImageAttachment,
@@ -738,7 +742,6 @@ export type {
     PurchasedGiftCard,
     ReadinessAction,
     ReadinessAxis,
-    ReadinessRecommendation,
     ReadinessActionPreviousAttributes,
     ReadinessMerchantAccountSessionPreviousAttributes,
     ReadinessAxisPreviousAttributes
@@ -790,7 +793,7 @@ export type {
     CapabilityReadiness,
     CapabilityReadinessPreviousAttributes
 } from '../declarations/types-6.js';
-export type { TextModifierRequest, TaxIdentity, TaxJurisdiction, TaxReverseCharge } from '../declarations/types-81.js';
+export type { TextModifierRequest, TaxIdentity, TaxJurisdiction, TaxCurrencyConversion, TaxReverseCharge } from '../declarations/types-81.js';
 export type {
     OrderLineItemTax,
     OrderPaymentAttemptPaymentMethodSave,
@@ -928,14 +931,6 @@ export type {
     ReturnResolutionLineItemRequest
 } from '../declarations/types-71.js';
 export type { PaymentMethodConsent } from '../declarations/types-58.js';
-export type {
-    TaxCurrencyConversion,
-    TaxBreakdown,
-    TaxBreakdownPercentage,
-    TaxBreakdownFlatAmount,
-    TaxCalculationRequest,
-    TaxComponentRequest
-} from '../declarations/types-80.js';
 export type { FulfillmentChargeLink, FulfillmentRecipient } from '../declarations/types-29.js';
 export type { ServiceFulfillmentDetails, ShipmentFulfillmentDetails, SettlementAmounts } from '../declarations/types-74.js';
 export type { InvoiceDocumentRow, InvoiceDiscount } from '../declarations/types-37.js';
@@ -974,6 +969,13 @@ export type {
     OrderLineItemFulfillmentComponent,
     OrderLineItemFulfillmentProfile
 } from '../declarations/types-51.js';
+export type {
+    TaxBreakdown,
+    TaxBreakdownPercentage,
+    TaxBreakdownFlatAmount,
+    TaxCalculationRequest,
+    TaxComponentRequest
+} from '../declarations/types-80.js';
 export type { GiftCardPurchaseSnapshot, GiftCardProductConfiguration, GiftCardPurchaseRecipient } from '../declarations/types-32.js';
 export type { GiftCardCustomAmountBounds } from '../declarations/types-30.js';
 export type { LineItemInventorySnapshot, LoyaltyEnrollmentEarningRule } from '../declarations/types-43.js';
@@ -1005,6 +1007,7 @@ export type {
     RefundTenderAllocation,
     ReadinessRequirements,
     ReadinessRequirementError,
+    ReadinessRecommendation,
     ReadinessRequirementsPreviousAttributes,
     ReadinessRequirementErrorPreviousAttributes,
     ReadinessRecommendationPreviousAttributes
@@ -1058,8 +1061,13 @@ export {
     makeCreateMeSubscriptionPreviewRequestQuantityChange
 } from '../declarations/types-90.js';
 export { makeCreateReturnEligibilityPreviewRequest } from '../declarations/types-91.js';
-export { makeDeliverySelectionRecipientRequest } from '../declarations/types-93.js';
-export { makeDeliveryWindowRequest, makeImageInputFile, makeImageInputSourceURL, makeImageRequest } from '../declarations/types-94.js';
+export {
+    makeDeliverySelectionRecipientRequest,
+    makeDeliveryWindowRequest,
+    makeImageInputFile,
+    makeImageInputSourceURL,
+    makeImageRequest
+} from '../declarations/types-94.js';
 export { makeLicenseKeyVersionRequest } from '../declarations/types-95.js';
 export {
     makeMarketingConsentWithdrawalRequest,

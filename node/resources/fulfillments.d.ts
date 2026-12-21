@@ -149,9 +149,9 @@ export {
     makeCreateFulfillmentRequestDigital,
     makeCreateFulfillmentRequestLocalDelivery,
     makeCreateFulfillmentRequestPickup,
-    makeCreateFulfillmentRequestService,
-    makeCreateFulfillmentRequestShipment
+    makeCreateFulfillmentRequestService
 } from '../declarations/types-89.js';
+export { makeCreateFulfillmentRequestShipment } from '../declarations/types-90.js';
 export { makeCreatePackageItemRequest, makeCreatePickupFulfillmentDetails } from '../declarations/types-91.js';
 export { makeCreateServiceFulfillmentDetails } from '../declarations/types-92.js';
 export {

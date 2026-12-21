@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# CustomerDeletionRequestFailedEvent to GiftCard
+# CustomerDeletionRequestCreatedEvent to GiftCardRestriction
 
+- [CustomerDeletionRequestCreatedEvent](CustomerDeletionRequestCreatedEvent.md)
 - [CustomerDeletionRequestFailedEvent](CustomerDeletionRequestFailedEvent.md)
 - [CustomerDeletionRequestProcessingEvent](CustomerDeletionRequestProcessingEvent.md)
 - [CustomerDeletionRequestRejectedEvent](CustomerDeletionRequestRejectedEvent.md)
@@ -101,5 +102,4 @@
 - [PartnerAppPlatformProfile](PartnerAppPlatformProfile.md)
 - [PartnerApp](PartnerApp.md)
 - [GiftCardRestriction](GiftCardRestriction.md)
-- [GiftCard](GiftCard.md)
 

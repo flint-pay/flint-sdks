@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# OrderEditCompletedInstalledMerchantsEventDataPreviousAttributes to PaymentIntentPaymentFailedInstalledMerchantsEventDataPreviousAttributes
+# OrderEditCompletedMerchantEvent to PaymentIntentPaymentFailedMerchantEvent
 
+- [OrderEditCompletedMerchantEvent](OrderEditCompletedMerchantEvent.md)
+- [OrderEditCompletedInstalledMerchantsEventDataObject](OrderEditCompletedInstalledMerchantsEventDataObject.md)
 - [OrderEditCompletedInstalledMerchantsEventDataPreviousAttributes](OrderEditCompletedInstalledMerchantsEventDataPreviousAttributes.md)
 - [OrderEditCompletedInstalledMerchantsEventData](OrderEditCompletedInstalledMerchantsEventData.md)
 - [OrderEditCompletedInstalledMerchantsEventSource](OrderEditCompletedInstalledMerchantsEventSource.md)
@@ -100,6 +102,4 @@
 - [PaymentIntentPaymentFailedMerchantEventData](PaymentIntentPaymentFailedMerchantEventData.md)
 - [PaymentIntentPaymentFailedMerchantEventRequest](PaymentIntentPaymentFailedMerchantEventRequest.md)
 - [PaymentIntentPaymentFailedMerchantEvent](PaymentIntentPaymentFailedMerchantEvent.md)
-- [PaymentIntentPaymentFailedInstalledMerchantsEventDataObject](PaymentIntentPaymentFailedInstalledMerchantsEventDataObject.md)
-- [PaymentIntentPaymentFailedInstalledMerchantsEventDataPreviousAttributes](PaymentIntentPaymentFailedInstalledMerchantsEventDataPreviousAttributes.md)
 

@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# PayoutCreatedInstalledMerchantsEventData to PriceListArchivedInstalledMerchantsEventData
+# PayoutCreatedMerchantEvent to PriceListArchivedInstalledMerchantsEventDataObject
 
+- [PayoutCreatedMerchantEvent](PayoutCreatedMerchantEvent.md)
+- [PayoutCreatedInstalledMerchantsEventDataObject](PayoutCreatedInstalledMerchantsEventDataObject.md)
 - [PayoutCreatedInstalledMerchantsEventData](PayoutCreatedInstalledMerchantsEventData.md)
 - [PayoutCreatedInstalledMerchantsEventSource](PayoutCreatedInstalledMerchantsEventSource.md)
 - [PayoutCreatedInstalledMerchantsEvent](PayoutCreatedInstalledMerchantsEvent.md)
@@ -100,6 +102,4 @@
 - [PriceListArchivedMerchantEventRequest](PriceListArchivedMerchantEventRequest.md)
 - [PriceListArchivedMerchantEvent](PriceListArchivedMerchantEvent.md)
 - [PriceListArchivedInstalledMerchantsEventDataObject](PriceListArchivedInstalledMerchantsEventDataObject.md)
-- [PriceListArchivedInstalledMerchantsEventDataPreviousAttributes](PriceListArchivedInstalledMerchantsEventDataPreviousAttributes.md)
-- [PriceListArchivedInstalledMerchantsEventData](PriceListArchivedInstalledMerchantsEventData.md)
 

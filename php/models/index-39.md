@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# DeliveryQuoteResponse to DecideReturnInspectionLineItemResponse
+# DeliveryProfileResponse to DecideReturnResponse
 
+- [DeliveryProfileResponse](DeliveryProfileResponse.md)
 - [DeliveryQuoteResponse](DeliveryQuoteResponse.md)
 - [DeliveryRateCallbackWithSecretResponse](DeliveryRateCallbackWithSecretResponse.md)
 - [DeliveryRateCallbackTestDeliveryResponse](DeliveryRateCallbackTestDeliveryResponse.md)
@@ -101,5 +102,4 @@
 - [WebhookTestEventResponse](WebhookTestEventResponse.md)
 - [WorkloadIdentityResponse](WorkloadIdentityResponse.md)
 - [DecideReturnResponse](DecideReturnResponse.md)
-- [DecideReturnInspectionLineItemResponse](DecideReturnInspectionLineItemResponse.md)
 

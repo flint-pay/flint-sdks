@@ -41,11 +41,7 @@ import type {
 import type { PromotionRefRequest, PromotionRefRequestInput } from './types-64.js';
 import type { PlatformFeeRuleRequest, PlatformFeeRuleRequestInput } from './types-61.js';
 import type { SubscriptionBillingScheduleRequest, SubscriptionBillingScheduleRequestInput } from './types-75.js';
-import type {
-    TaxCalculationCallbackConfiguration,
-    TaxCalculationCallbackConfigurationRequestInput,
-    TaxCurrencyConversion
-} from './types-80.js';
+import type { TaxCalculationCallbackConfiguration, TaxCalculationCallbackConfigurationRequestInput } from './types-80.js';
 import type { WebhookSigningMethod, WebhookSigningMethodInput } from './types-86.js';
 import type { WorkloadIdentityClaimConditionRequest, WorkloadIdentityClaimConditionRequestInput } from './types-87.js';
 import type { CredentialProvider } from '../runtime.js';
@@ -56,7 +52,12 @@ import type {
     CreditNoteTaxBreakdownPreviousAttributes
 } from './types-17.js';
 import type { ExpandedInvoiceSummary, ExpandedInvoiceSummaryPreviousAttributes } from './types-28.js';
-import type { TaxIdentity, TaxCurrencyConversionPreviousAttributes, TaxIdentityPreviousAttributes } from './types-81.js';
+import type {
+    TaxCurrencyConversion,
+    TaxIdentity,
+    TaxCurrencyConversionPreviousAttributes,
+    TaxIdentityPreviousAttributes
+} from './types-81.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { ResponseMeta } from './types-68.js';
 import type { Invoice } from './types-37.js';

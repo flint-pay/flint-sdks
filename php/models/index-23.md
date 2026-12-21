@@ -1,6 +1,6 @@
 [Model index](../MODELS.md)
 
-# OrderGiftCardSettlementInput to OrderTaxPreviousAttributesInput
+# OrderGiftCardSettlementInput to OrderTaxLocationRequestInput
 
 - [OrderGiftCardSettlementInput](OrderGiftCardSettlementInput.md)
 - [OrderGiftCardSettlementPreviousAttributesInput](OrderGiftCardSettlementPreviousAttributesInput.md)
@@ -12,6 +12,7 @@
 - [OrderHandoverPickupInput](OrderHandoverPickupInput.md)
 - [OrderHandoverPickupPreviousAttributesInput](OrderHandoverPickupPreviousAttributesInput.md)
 - [OrderHandoverPreviousAttributesInput](OrderHandoverPreviousAttributesInput.md)
+- [OrderHandoverReplyInput](OrderHandoverReplyInput.md)
 - [OrderHandoverRequestInput](OrderHandoverRequestInput.md)
 - [OrderInventoryExceptionCreatedInstalledMerchantsEventInput](OrderInventoryExceptionCreatedInstalledMerchantsEventInput.md)
 - [OrderInventoryExceptionCreatedMerchantEventInput](OrderInventoryExceptionCreatedMerchantEventInput.md)
@@ -101,5 +102,4 @@
 - [OrderTaxLocationPostalAddressRequestInput](OrderTaxLocationPostalAddressRequestInput.md)
 - [OrderTaxLocationPreviousAttributesInput](OrderTaxLocationPreviousAttributesInput.md)
 - [OrderTaxLocationRequestInput](OrderTaxLocationRequestInput.md)
-- [OrderTaxPreviousAttributesInput](OrderTaxPreviousAttributesInput.md)
 

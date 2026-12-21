@@ -1,24 +1,28 @@
-import type { Dimensions, DimensionsRequestInput, DimensionsPreviousAttributes } from './types-27.js';
+import type { DimensionsPreviousAttributes, Dimensions, DimensionsRequestInput } from './types-27.js';
 import type {
+    GiftCardProductConfigurationPreviousAttributes,
     GiftCardProductConfiguration,
-    GiftCardProductConfigurationRequestInput,
-    GiftCardProductConfigurationPreviousAttributes
+    GiftCardProductConfigurationRequestInput
 } from './types-32.js';
-import type { ImageRequest, ImageRequestInput, ImageAttachmentPreviousAttributes } from './types-33.js';
-import type { InventoryItemCreateRequest, InventoryItemCreateRequestInput } from './types-34.js';
+import type { ImageAttachmentPreviousAttributes, ImageRequest, ImageRequestInput } from './types-33.js';
 import type {
+    InventoryAvailabilityPreviousAttributes,
+    InventoryItemCreateRequest,
+    InventoryItemCreateRequestInput
+} from './types-34.js';
+import type {
+    LicenseKeyConfigurationPreviousAttributes,
     LicenseKeyConfigurationRequest,
-    LicenseKeyConfigurationRequestInput,
-    LicenseKeyConfigurationPreviousAttributes
+    LicenseKeyConfigurationRequestInput
 } from './types-41.js';
-import type { MetadataMap, MetadataRequestInput, MerchantWebhookEnvelope } from './types-48.js';
-import type { MoneyValue, MoneyValueInput, MoneyValuePreviousAttributes } from './types-49.js';
-import type { QuantityPriceBreak, QuantityPriceBreakRequestInput, QuantityPriceBreakPreviousAttributes } from './types-65.js';
-import type { Weight, WeightRequestInput, WeightPreviousAttributes } from './types-87.js';
+import type { MetadataMap, ModifierSetPreviousAttributes, MetadataRequestInput, MerchantWebhookEnvelope } from './types-48.js';
+import type { MoneyValuePreviousAttributes, MoneyValue, MoneyValueInput } from './types-49.js';
+import type { QuantityPriceBreakPreviousAttributes, QuantityPriceBreak, QuantityPriceBreakRequestInput } from './types-65.js';
+import type { SelectedProductOptionPreviousAttributes } from './types-73.js';
+import type { WeightPreviousAttributes, Weight, WeightRequestInput } from './types-87.js';
 import type { ProductVariant } from './types-62.js';
 import type { ResponseMeta } from './types-68.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
-import type { SelectedProductOptionPreviousAttributes } from './types-73.js';
 import type { WebhookProductVariant, WebhookPromotion, WebhookPromotionCode } from './types-86.js';
 import type { InputValue } from '../runtime.js';
 import type { CreateProductRequestInput, CreatePromotionCodeRequestInput } from './types-14.js';
@@ -40,10 +44,297 @@ import type {
     PromotionPercentOffMethodPreviousAttributes,
     PromotionPercentOffMethodRequest,
     PromotionPercentOffMethodRequestInput,
+    PromotionCombinesWithPreviousAttributes,
     PromotionExclusivityPreviousAttributes,
     PromotionSchedulePreviousAttributes
 } from './types-64.js';
 import type { CategoriesDeleteParams } from './types-6.js';
+export type ProductVariantPreviousAttributes = {
+    /**
+     * Barcode assigned to this sellable item. anyOf[1] (Value): string. Barcode assigned to this
+     * sellable item. anyOf[2] (Value): null.
+     */
+    "barcode"?: ((string) | (null));
+    /**
+     * Reference unit price for sale display, in the same currency and strictly greater than
+     * unit_price_money. Null when no compare-at price is set. Does not affect charges or quantity
+     * price breaks. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value):
+     * null.
+     */
+    "compare_at_price_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * When this resource was created, as an RFC3339 timestamp. anyOf[1] (Value): string. When this
+     * resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "created_at"?: ((string) | (null));
+    /**
+     * Reason the variant's delivery configuration needs attention. Value enum:
+     * "delivery_profile_missing", "delivery_profile_inactive". anyOf[1] (Value): string. Reason
+     * the variant's delivery configuration needs attention. Value enum:
+     * "delivery_profile_missing", "delivery_profile_inactive". anyOf[2] (Value): null.
+     */
+    "delivery_configuration_reason"?: (("delivery_profile_missing" | "delivery_profile_inactive" | (string & {})) | (null));
+    /**
+     * Whether the variant's delivery configuration is ready, needs attention, or does not apply.
+     * Value enum: "configured", "action_required", "not_applicable". anyOf[1] (Value): string.
+     * Whether the variant's delivery configuration is ready, needs attention, or does not apply.
+     * Value enum: "configured", "action_required", "not_applicable". anyOf[2] (Value): null.
+     */
+    "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
+    /**
+     * Identifier of the assigned delivery profile. Digital and service variants opt in to manual
+     * delivery with a required manual profile whose allowed_types is exactly [digital] or
+     * [service], matching the product type. Without a profile, delivery does not apply. anyOf[1]
+     * (Value): string. Identifier of the assigned delivery profile. Digital and service variants
+     * opt in to manual delivery with a required manual profile whose allowed_types is exactly
+     * [digital] or [service], matching the product type. Without a profile, delivery does not
+     * apply. Example: "dprof_01KEZF7C0020J13FQYNY9854R0". anyOf[2] (Value): null.
+     */
+    "delivery_profile_id"?: ((string) | (null));
+    /**
+     * Link buyers receive once their order is paid, for example to a file on Google Drive,
+     * Dropbox, or your own site. Flint shows it on the hosted confirmation page, in the receipt
+     * email, and on the buyer’s order page. Flint does not host or check the file. Flint copies
+     * the link when it creates each order line. Changes affect new lines only. Null when no link
+     * is set. anyOf[1] (Value): string. Link buyers receive once their order is paid, for example
+     * to a file on Google Drive, Dropbox, or your own site. Flint shows it on the hosted
+     * confirmation page, in the receipt email, and on the buyer’s order page. Flint does not host
+     * or check the file. Flint copies the link when it creates each order line. Changes affect new
+     * lines only. Null when no link is set. Format: uri. maxLength: 2048. Example:
+     * "https://downloads.example.com/guide.pdf". anyOf[2] (Value): null.
+     */
+    "digital_delivery_url"?: ((string) | (null));
+    /**
+     * Images shown for the variant: its own gallery when nonempty, otherwise the product's
+     * gallery. anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}. Images shown
+     * for the variant: its own gallery when nonempty, otherwise the product's gallery. anyOf[1][]
+     * (Value): {@link ImageAttachmentPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "effective_images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
+    /**
+     * Caller-owned identifier for this resource in an external system. anyOf[1] (Value): string.
+     * Caller-owned identifier for this resource in an external system. maxLength: 255. Example:
+     * "warehouse-1842". anyOf[2] (Value): null.
+     */
+    "external_reference_id"?: ((string) | (null));
+    /**
+     * Gift card issuance terms. face_value_money is the reference denomination; unit_price_money
+     * is its price. Custom amounts use that price-to-value ratio, rounded to the nearest cent with
+     * ties up. anyOf[1] (Value): {@link GiftCardProductConfigurationPreviousAttributes}. anyOf[2]
+     * (Value): null.
+     */
+    "gift_card_configuration"?: ((GiftCardProductConfigurationPreviousAttributes) | (null));
+    /**
+     * The variant's own images in display order. An empty gallery inherits the product's images.
+     * anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}. The variant's own
+     * images in display order. An empty gallery inherits the product's images. anyOf[1][] (Value):
+     * {@link ImageAttachmentPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
+    /**
+     * Whether one order line can buy this variant now. Imported license keys draw from the pool's
+     * available keys. Generated keys have no stock limit of their own. For tracked inventory,
+     * Flint uses `settings.inventory.default_routing_source` when set or the active Location in
+     * the current environment that has had inventory allocation enabled the longest. Returned by
+     * `GET /v1/products/{product_id}/variants/{variant_id}`, `GET
+     * /v1/products/{product_id}/variants`, and variants included by `expand=variants` on product
+     * reads. Write responses and webhooks omit it. The check holds no stock, so pay can still find
+     * the stock gone. Variants that share an inventory item or pool are each evaluated alone.
+     * Check `is_available_for_sale` for the variant's sale status. Availability has no effect on
+     * `version`. anyOf[1] (Value): {@link InventoryAvailabilityPreviousAttributes}. anyOf[2]
+     * (Value): null.
+     */
+    "inventory_availability"?: ((InventoryAvailabilityPreviousAttributes) | (null));
+    /**
+     * The inventory item this variant consumes. Present exactly when inventory_tracking is
+     * tracked. Several variants may share one inventory item. anyOf[1] (Value): string. The
+     * inventory item this variant consumes. Present exactly when inventory_tracking is tracked.
+     * Several variants may share one inventory item. Example: "invi_01KEZF7C00A6YEM25MTHW2MPZY".
+     * anyOf[2] (Value): null.
+     */
+    "inventory_item_id"?: ((string) | (null));
+    /**
+     * Whether sales of this variant consume an inventory item. Value enum: "not_tracked",
+     * "tracked". anyOf[1] (Value): string. Whether sales of this variant consume an inventory
+     * item. Value enum: "not_tracked", "tracked". anyOf[2] (Value): null.
+     */
+    "inventory_tracking"?: (("not_tracked" | "tracked" | (string & {})) | (null));
+    /**
+     * Whether the variant and its product are both active. Stock isn't considered;
+     * `inventory_availability` reports it on reads. anyOf[1] (Value): boolean. Whether the variant
+     * and its product are both active. Stock isn't considered; `inventory_availability` reports it
+     * on reads. anyOf[2] (Value): null.
+     */
+    "is_available_for_sale"?: ((boolean) | (null));
+    /**
+     * Whether effective_images comes from the product's gallery because this variant's gallery is
+     * empty. anyOf[1] (Value): boolean. Whether effective_images comes from the product's gallery
+     * because this variant's gallery is empty. anyOf[2] (Value): null.
+     */
+    "is_inheriting_product_images"?: ((boolean) | (null));
+    /**
+     * License key terms. Null when the variant has no license key setting. Replaced as a whole.
+     * Send every field you want to keep. Supported on physical, digital, and service products.
+     * Payment triggers issuance for one-time orders, independent of delivery. Subscription plans
+     * accept generated keys. A pool variant can also track an inventory item. Both sources must
+     * have stock for checkout. Send null to clear the setting. Omission preserves it on update.
+     * anyOf[1] (Value): ({@link LicenseKeyConfigurationPreviousAttributes} or null). License key
+     * terms. Null when the variant has no license key setting. Replaced as a whole. Send every
+     * field you want to keep. Supported on physical, digital, and service products. Payment
+     * triggers issuance for one-time orders, independent of delivery. Subscription plans accept
+     * generated keys. A pool variant can also track an inventory item. Both sources must have
+     * stock for checkout. Send null to clear the setting. Omission preserves it on update.
+     * anyOf[1].anyOf[1] (Value): {@link LicenseKeyConfigurationPreviousAttributes}.
+     * anyOf[1].anyOf[2] (Value): null. anyOf[2] (Value): null.
+     */
+    "license_key_configuration"?: (((((LicenseKeyConfigurationPreviousAttributes) | (null)))) | (null) | (unknown));
+    /**
+     * Stored Flint line-item tax category. New digital-product variants default to digital_goods
+     * when omitted. The stored value remains editable. Unset uses the merchant default. Value
+     * enum: "general", "physical_goods", "digital_goods", "software", "saas", "services",
+     * "professional_services", "food", "prepared_food", "clothing", "medical_goods", "admission".
+     * anyOf[1] (Value): string. Stored Flint line-item tax category. New digital-product variants
+     * default to digital_goods when omitted. The stored value remains editable. Unset uses the
+     * merchant default. Value enum: "general", "physical_goods", "digital_goods", "software",
+     * "saas", "services", "professional_services", "food", "prepared_food", "clothing",
+     * "medical_goods", "admission". anyOf[2] (Value): null.
+     */
+    "line_item_tax_category"?: (("general"
+        | "physical_goods"
+        | "digital_goods"
+        | "software"
+        | "saas"
+        | "services"
+        | "professional_services"
+        | "food"
+        | "prepared_food"
+        | "clothing"
+        | "medical_goods"
+        | "admission"
+        | (string & {}))
+        | (null));
+    /**
+     * Identifier of the merchant that owns this resource. anyOf[1] (Value): string. Identifier of
+     * the merchant that owns this resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2]
+     * (Value): null.
+     */
+    "merchant_id"?: ((string) | (null));
+    /**
+     * Caller-owned metadata stored on this resource. anyOf[1] (Value): {@link MetadataMap}.
+     * anyOf[2] (Value): null.
+     */
+    "metadata"?: ((MetadataMap) | (null));
+    /**
+     * Attached modifier set, included when expand=modifier_set is requested. Requires
+     * commerce.catalog.read in addition to the resource's read scope. Present only when `expand`
+     * includes `modifier_set`; `null` when expanded and there is no related modifier set. Also
+     * included when `expand` includes `variants.modifier_set`. anyOf[1] (Value): {@link
+     * ModifierSetPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "modifier_set"?: ((ModifierSetPreviousAttributes) | (null));
+    /**
+     * ID of the modifier set attached to the variant. `null` when no modifier set is attached.
+     * anyOf[1] (Value): string. ID of the modifier set attached to the variant. `null` when no
+     * modifier set is attached. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". anyOf[2] (Value): null.
+     */
+    "modifier_set_id"?: ((string) | (null));
+    /**
+     * Variant name that distinguishes it from the product's other variants. anyOf[1] (Value):
+     * string. Variant name that distinguishes it from the product's other variants. anyOf[2]
+     * (Value): null.
+     */
+    "name"?: ((string) | (null));
+    /**
+     * Display order among the product's variants, starting at zero. anyOf[1] (Value): integer.
+     * Display order among the product's variants, starting at zero. Format: int32. anyOf[2]
+     * (Value): null.
+     */
+    "position"?: ((number) | (null));
+    /**
+     * Identifier of the product this variant belongs to. anyOf[1] (Value): string. Identifier of
+     * the product this variant belongs to. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". anyOf[2]
+     * (Value): null.
+     */
+    "product_id"?: ((string) | (null));
+    /**
+     * Net unit prices in ascending minimum_quantity order. The largest minimum not above the line
+     * quantity applies; otherwise the base unit price applies. Empty when no breaks are
+     * configured. Gift card variants have no breaks. anyOf[1] (Value): Array of {@link
+     * QuantityPriceBreakPreviousAttributes}. Net unit prices in ascending minimum_quantity order.
+     * The largest minimum not above the line quantity applies; otherwise the base unit price
+     * applies. Empty when no breaks are configured. Gift card variants have no breaks. maxItems:
+     * 10. anyOf[1][] (Value): {@link QuantityPriceBreakPreviousAttributes}. anyOf[2] (Value):
+     * null.
+     */
+    "quantity_price_breaks"?: ((Array<QuantityPriceBreakPreviousAttributes>) | (null));
+    /**
+     * Calendar release date in YYYY-MM-DD format. Null when no release date is set. Lines created
+     * while this date is after today in the merchant timezone are pre-orders. Existing order lines
+     * keep their release date. anyOf[1] (Value): string. Calendar release date in YYYY-MM-DD
+     * format. Null when no release date is set. Lines created while this date is after today in
+     * the merchant timezone are pre-orders. Existing order lines keep their release date. Format:
+     * date. Example: "2026-08-02". anyOf[2] (Value): null.
+     */
+    "release_date"?: ((string) | (null));
+    /**
+     * Always present. Empty collections are returned as []. anyOf[1] (Value): Array of {@link
+     * SelectedProductOptionPreviousAttributes}. Always present. Empty collections are returned as
+     * []. anyOf[1][] (Value): {@link SelectedProductOptionPreviousAttributes}. anyOf[2] (Value):
+     * null.
+     */
+    "selected_options"?: ((Array<SelectedProductOptionPreviousAttributes>) | (null));
+    /**
+     * Stock keeping unit assigned to this sellable item. anyOf[1] (Value): string. Stock keeping
+     * unit assigned to this sellable item. anyOf[2] (Value): null.
+     */
+    "sku"?: ((string) | (null));
+    /**
+     * Variant lifecycle status. Archived variants remain readable and cannot be edited. Value
+     * enum: "active", "inactive", "archived". anyOf[1] (Value): string. Variant lifecycle status.
+     * Archived variants remain readable and cannot be edited. Value enum: "active", "inactive",
+     * "archived". anyOf[2] (Value): null.
+     */
+    "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+    /**
+     * Whether this item is subject to tax. anyOf[1] (Value): boolean. Whether this item is subject
+     * to tax. anyOf[2] (Value): null.
+     */
+    "taxable"?: ((boolean) | (null));
+    /**
+     * Per-unit measurement. Omitted when unknown. anyOf[1] (Value): {@link
+     * DimensionsPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "unit_dimensions"?: ((DimensionsPreviousAttributes) | (null));
+    /**
+     * Base unit price before quantity price breaks, in the currency's smallest unit. anyOf[1]
+     * (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Per-unit measurement. Omitted when unknown. anyOf[1] (Value): {@link
+     * WeightPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "unit_weight"?: ((WeightPreviousAttributes) | (null));
+    /**
+     * When this resource last changed, as an RFC3339 timestamp. anyOf[1] (Value): string. When
+     * this resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "updated_at"?: ((string) | (null));
+    /**
+     * Stable identifier of the product variant. anyOf[1] (Value): string. Stable identifier of the
+     * product variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". anyOf[2] (Value): null.
+     */
+    "variant_id"?: ((string) | (null));
+    /**
+     * Current resource version. Send it as expected_version to reject a write if the resource has
+     * changed. anyOf[1] (Value): integer. Current resource version. Send it as expected_version to
+     * reject a write if the resource has changed. Format: uint64. minimum: 0. anyOf[2] (Value):
+     * null.
+     */
+    "version"?: ((number) | (null));
+};
 /** The request body for: Create product variant. */
 export type ProductVariantRequest = ({
     /** Barcode assigned to this sellable item. minLength: 1. maxLength: 100. */
@@ -6545,23 +6836,3 @@ export type PromotionCombinesWithPatch = {
  * their current values. minProperties: 1.
  */
 export type PromotionCombinesWithPatchInput = PromotionCombinesWithPatch;
-export type PromotionCombinesWithPreviousAttributes = {
-    /**
-     * Allow line item promotions, subject to the evaluation order on Promotion. anyOf[1] (Value):
-     * boolean. Allow line item promotions, subject to the evaluation order on Promotion. anyOf[2]
-     * (Value): null.
-     */
-    "line_item"?: ((boolean) | (null));
-    /**
-     * Allow order promotions, subject to the evaluation order on Promotion. anyOf[1] (Value):
-     * boolean. Allow order promotions, subject to the evaluation order on Promotion. anyOf[2]
-     * (Value): null.
-     */
-    "order"?: ((boolean) | (null));
-    /**
-     * Allow service charge promotions, subject to the evaluation order on Promotion. anyOf[1]
-     * (Value): boolean. Allow service charge promotions, subject to the evaluation order on
-     * Promotion. anyOf[2] (Value): null.
-     */
-    "service_charge"?: ((boolean) | (null));
-};

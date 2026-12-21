@@ -1,3 +1,4 @@
+import type { UpdateSubscriptionLineItemRequest } from './types-84.js';
 import type {
     MetadataPatchRequest,
     MetadataPatchRequestInput,
@@ -71,9 +72,11 @@ import type {
 import type { LicenseKeyInventoryAvailability } from './types-42.js';
 import type { PaymentCollection } from './types-56.js';
 import type { InputValue } from '../runtime.js';
-import type { CreateWebhookDeliveryRequestInput, CreateWebhookEndpointRequestInput } from './types-16.js';
+import type { CreateWebhookDeliveryRequestInput } from './types-16.js';
 import type { CustomersListAddressesParams } from './types-19.js';
 import type { DeliveryProfileConfiguration } from './types-23.js';
+/** The request body for: Update subscription line item. minProperties: 1. */
+export type UpdateSubscriptionLineItemRequestInput = UpdateSubscriptionLineItemRequest;
 /** The request body for: Update subscription offer. minProperties: 1. */
 export type UpdateSubscriptionOfferRequest = {
     /**
@@ -4157,4 +4160,3 @@ export type WebhookEndpointWithSecretResponse = {
      */
     "request_id": string;
 };
-export type WebhookEndpointsCreateParams = (InputValue<CreateWebhookEndpointRequestInput>);

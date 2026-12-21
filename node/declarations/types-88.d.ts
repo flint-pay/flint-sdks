@@ -1,5 +1,6 @@
 import type { InputValue, Model } from '../runtime.js';
 import type {
+    CallerSuppliedDeliveryOutcomeRequestUnavailableInput,
     CancelFulfillmentRequestInput,
     CancelGiftCardNotificationRequestInput,
     CancelInventoryCountRequestInput,
@@ -70,9 +71,9 @@ import type {
     ConsumeInventoryReservationRequestInput,
     CreateAPIKeyRequestInput,
     CreateAPIKeyRequestFullInput,
-    CreateAPIKeyRequestReadOnlyInput,
-    CreateAPIKeyRequestRestrictedInput
+    CreateAPIKeyRequestReadOnlyInput
 } from './types-9.js';
+export declare function makeCallerSuppliedDeliveryOutcomeRequestUnavailable(value: InputValue<CallerSuppliedDeliveryOutcomeRequestUnavailableInput>): Model<CallerSuppliedDeliveryOutcomeRequestUnavailableInput>;
 export declare function makeCancelFulfillmentRequest(value: InputValue<CancelFulfillmentRequestInput>): Model<CancelFulfillmentRequestInput>;
 export declare function makeCancelGiftCardNotificationRequest(value: InputValue<CancelGiftCardNotificationRequestInput>): Model<CancelGiftCardNotificationRequestInput>;
 export declare function makeCancelInventoryCountRequest(value: InputValue<CancelInventoryCountRequestInput>): Model<CancelInventoryCountRequestInput>;
@@ -136,4 +137,3 @@ export declare function makeConsumeInventoryReservationRequest(value: InputValue
 export declare function makeCreateAPIKeyRequest(value: InputValue<CreateAPIKeyRequestInput>): Model<CreateAPIKeyRequestInput>;
 export declare function makeCreateAPIKeyRequestFull(value: InputValue<CreateAPIKeyRequestFullInput>): Model<CreateAPIKeyRequestFullInput>;
 export declare function makeCreateAPIKeyRequestReadOnly(value: InputValue<CreateAPIKeyRequestReadOnlyInput>): Model<CreateAPIKeyRequestReadOnlyInput>;
-export declare function makeCreateAPIKeyRequestRestricted(value: InputValue<CreateAPIKeyRequestRestrictedInput>): Model<CreateAPIKeyRequestRestrictedInput>;

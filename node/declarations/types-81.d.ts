@@ -1,4 +1,4 @@
-import type { MoneyValuePreviousAttributes } from './types-49.js';
+import type { MoneyValue, MoneyValuePreviousAttributes } from './types-49.js';
 import type {
     Address,
     AddressRequest,
@@ -19,6 +19,39 @@ import type { MerchantWebhookEnvelope } from './types-48.js';
 import type { InputValue } from '../runtime.js';
 import type { CreateTestClockRequestInput } from './types-16.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
+/** VAT on an issued document converted into the currency of the country whose VAT is charged. */
+export type TaxCurrencyConversion = {
+    /**
+     * ISO 4217 code of the currency the VAT is stated in: the euro or the member state's national
+     * currency in the EU, sterling in the UK. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
+     * Example: "USD".
+     */
+    "currency": string;
+    /**
+     * Units of currency for one unit of the invoice currency, rounded half up to at most 10
+     * decimal places. tax_money and taxable_money are calculated from this value.
+     * exclusiveMinimum: 0.
+     */
+    "exchange_rate": number;
+    /**
+     * The ECB reference day, or the first day of the month an HMRC rate covers. Format: date.
+     * Example: "2026-08-02".
+     */
+    "rate_date": string;
+    /** Who published the rate. Ignore values you don't recognize. Value enum: "ecb", "hmrc". */
+    "rate_source": "ecb" | "hmrc" | (string & {});
+    /**
+     * The document's VAT for this currency: VAT summed in the invoice currency, times
+     * exchange_rate, rounded half up to the currency's minor units. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code.
+     */
+    "tax_money": MoneyValue;
+    /**
+     * The amount the VAT was charged on, converted the same way. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code.
+     */
+    "taxable_money": MoneyValue;
+};
 export type TaxCurrencyConversionPreviousAttributes = {
     /**
      * ISO 4217 code of the currency the VAT is stated in: the euro or the member state's national
@@ -4063,119 +4096,3 @@ export type TicketVersionRequestInput = {
      */
     "expected_version"?: number;
 };
-export type TicketVoidedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "actor"?: ReturnActor;
-        "object": {
-            "admission_code"?: string;
-            "admission_code_last4": string;
-            "attendee_name": string | null;
-            "check_in_method": (("admission_code" | "manual" | (string & {})) | (null));
-            "checked_in_at": string | null;
-            "created_at": string;
-            "order"?: ExpandedOrderSummary;
-            "order_id": string;
-            "order_line_item_id": string;
-            "payment_link_id": string;
-            "payment_link_line_item_key"?: string;
-            "status": "issued" | "checked_in" | "voided" | (string & {});
-            "supported_actions": Array<"check_in" | "undo_check_in" | "void" | (string & {})>;
-            "ticket_id": string;
-            "ticket_number": string;
-            "tier_name"?: string;
-            "updated_at": string;
-            "version": number;
-            "voided_at": string | null;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "admission_code"?: ((string) | (null));
-            "admission_code_last4"?: ((string) | (null));
-            "attendee_name"?: ((string) | (null));
-            "check_in_method"?: (("admission_code" | "manual" | (string & {})) | (null));
-            "checked_in_at"?: ((string) | (null));
-            "created_at"?: ((string) | (null));
-            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
-            "order_id"?: ((string) | (null));
-            "order_line_item_id"?: ((string) | (null));
-            "payment_link_id"?: ((string) | (null));
-            "payment_link_line_item_key"?: ((string) | (null));
-            "status"?: (("issued" | "checked_in" | "voided" | (string & {})) | (null));
-            "supported_actions"?: ((Array<"check_in" | "undo_check_in" | "void" | (string & {})>) | (null));
-            "ticket_id"?: ((string) | (null));
-            "ticket_number"?: ((string) | (null));
-            "tier_name"?: ((string) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-            "voided_at"?: ((string) | (null));
-        });
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "ticket.voided";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "actor"?: ReturnActor;
-        "object": {
-            "admission_code"?: string;
-            "admission_code_last4": string;
-            "attendee_name": string | null;
-            "check_in_method": (("admission_code" | "manual" | (string & {})) | (null));
-            "checked_in_at": string | null;
-            "created_at": string;
-            "order"?: ExpandedOrderSummary;
-            "order_id": string;
-            "order_line_item_id": string;
-            "payment_link_id": string;
-            "payment_link_line_item_key"?: string;
-            "status": "issued" | "checked_in" | "voided" | (string & {});
-            "supported_actions": Array<"check_in" | "undo_check_in" | "void" | (string & {})>;
-            "ticket_id": string;
-            "ticket_number": string;
-            "tier_name"?: string;
-            "updated_at": string;
-            "version": number;
-            "voided_at": string | null;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "admission_code"?: ((string) | (null));
-            "admission_code_last4"?: ((string) | (null));
-            "attendee_name"?: ((string) | (null));
-            "check_in_method"?: (("admission_code" | "manual" | (string & {})) | (null));
-            "checked_in_at"?: ((string) | (null));
-            "created_at"?: ((string) | (null));
-            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
-            "order_id"?: ((string) | (null));
-            "order_line_item_id"?: ((string) | (null));
-            "payment_link_id"?: ((string) | (null));
-            "payment_link_line_item_key"?: ((string) | (null));
-            "status"?: (("issued" | "checked_in" | "voided" | (string & {})) | (null));
-            "supported_actions"?: ((Array<"check_in" | "undo_check_in" | "void" | (string & {})>) | (null));
-            "ticket_id"?: ((string) | (null));
-            "ticket_number"?: ((string) | (null));
-            "tier_name"?: ((string) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-            "voided_at"?: ((string) | (null));
-        });
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "ticket.voided";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "ticket.voided";
-});

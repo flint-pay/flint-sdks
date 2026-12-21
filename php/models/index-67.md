@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# TaxJurisdictionPreviousAttributes to PartnerAppPlatformApprovedEventRequest
+# OrderGiftCardSelectionPreviousAttributes to PartnerAppPlatformApprovedEventDataPreviousAttributes
 
+- [OrderGiftCardSelectionPreviousAttributes](OrderGiftCardSelectionPreviousAttributes.md)
+- [BillingContactPreviousAttributes](BillingContactPreviousAttributes.md)
 - [TaxJurisdictionPreviousAttributes](TaxJurisdictionPreviousAttributes.md)
 - [TaxComponentRequestPreviousAttributes](TaxComponentRequestPreviousAttributes.md)
 - [TaxCalculationRequestPreviousAttributes](TaxCalculationRequestPreviousAttributes.md)
@@ -100,6 +102,4 @@
 - [PartnerAppPlatformPreviousAttributes](PartnerAppPlatformPreviousAttributes.md)
 - [PartnerAppPlatformProfilePreviousAttributes](PartnerAppPlatformProfilePreviousAttributes.md)
 - [PartnerAppPlatformApprovedEventDataPreviousAttributes](PartnerAppPlatformApprovedEventDataPreviousAttributes.md)
-- [PartnerAppPlatformApprovedEventData](PartnerAppPlatformApprovedEventData.md)
-- [PartnerAppPlatformApprovedEventRequest](PartnerAppPlatformApprovedEventRequest.md)
 

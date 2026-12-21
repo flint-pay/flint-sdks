@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# WebhookEventListResponse to WorkloadIdentityResponse
+# WebhookEvent to WorkloadIdentityResponse
 
+- [WebhookEvent](WebhookEvent.md)
 - [WebhookEventListResponse](WebhookEventListResponse.md)
 - [WebhookEventResponse](WebhookEventResponse.md)
 - [WebhookEventSource](WebhookEventSource.md)

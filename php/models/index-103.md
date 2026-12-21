@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# WebhookSnapshotRefund to ReturnUpdatedInstalledMerchantsEvent
+# WebhookSnapshotReturnInspection to ReturnUpdatedInstalledMerchantsEventData
 
+- [WebhookSnapshotReturnInspection](WebhookSnapshotReturnInspection.md)
+- [WebhookSnapshotReturnReceipt](WebhookSnapshotReturnReceipt.md)
 - [WebhookSnapshotRefund](WebhookSnapshotRefund.md)
 - [WebhookSnapshotReturnResolution](WebhookSnapshotReturnResolution.md)
 - [ReturnCanceledMerchantEventDataObject](ReturnCanceledMerchantEventDataObject.md)
@@ -100,6 +102,4 @@
 - [ReturnUpdatedInstalledMerchantsEventDataObject](ReturnUpdatedInstalledMerchantsEventDataObject.md)
 - [ReturnUpdatedInstalledMerchantsEventDataPreviousAttributes](ReturnUpdatedInstalledMerchantsEventDataPreviousAttributes.md)
 - [ReturnUpdatedInstalledMerchantsEventData](ReturnUpdatedInstalledMerchantsEventData.md)
-- [ReturnUpdatedInstalledMerchantsEventSource](ReturnUpdatedInstalledMerchantsEventSource.md)
-- [ReturnUpdatedInstalledMerchantsEvent](ReturnUpdatedInstalledMerchantsEvent.md)
 

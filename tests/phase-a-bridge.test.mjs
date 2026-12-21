@@ -137,8 +137,8 @@ const calls = [false, true].flatMap((final) => resources.map((route) => {
   let path = route.path.replace(/\{[^}]+\}/g, () => params[index++]);
   if (route.operation === "list") {
     const key = final ? "failure_code" : "decline_code";
-    params.push({ [key]: "card_declined" });
-    path += `?${key}=card_declined`;
+    params.push({ [key]: "generic_decline" });
+    path += `?${key}=generic_decline`;
     reply = paymentList(final);
   } else {
     reply = example(route.path, method.toLowerCase(), status);
@@ -165,16 +165,25 @@ const attemptId = "opat_01ARZ3NDEKTSV4RRFFQ69G5FAV";
 
 for (const handoverType of [undefined, "carry_out", "pickup"]) {
   const reply = priorExample(payPath, "post", 200);
-  reply.data.order.handover = { location_id: "loc_01KEZF7C00CMHRRYA3MV996JB2",
+  const handover = { location_id: "loc_01KEZF7C00CMHRRYA3MV996JB2",
     ...(handoverType ? { type: handoverType } : {}),
+    ...(handoverType === "pickup" ? { timezone: "UTC", window_start_at: at, window_end_at: "2026-11-20T01:00:00Z" } : {}),
   };
+  reply.data.order.handover = handover;
   calls.push({
     path: payPath.replace("{order_id}", checkoutOrderId), namespace: "orders", operation: "pay",
     params: [checkoutOrderId, api.paths[payPath].post.requestBody.content["application/json"].examples.pay.value],
     present: ["order", "handover", handoverType ? "type" : "location_id"], status: 200,
-    method: "POST", key: `retained-pay-handover-${handoverType ?? "legacy"}`, reply,
+    method: "POST", key: `retained-pay-handover-${handoverType ?? "legacy"}`, reply, handover,
   });
 }
+
+const invalidHandover = example(orderPath, "get", 200);
+invalidHandover.data.handover = { type: "carry_out" };
+calls.push({
+  path: orderPath.replace("{order_id}", checkoutOrderId), namespace: "orders", operation: "get",
+  params: [checkoutOrderId], status: 200, method: "GET", reply: invalidHandover, invalid: true,
+});
 
 function checkoutOrderShape(body, final) {
   const order = body.data.order ?? body.data;
@@ -305,6 +314,7 @@ test("Node and PHP decode both REST generations and replay replies by the origin
         });
         assert.notEqual(readPath(decoded, call.present), undefined, call.present.join("."));
         if (call.absent) assert.equal(readPath(decoded, call.absent), undefined, call.absent.join("."));
+        if (call.handover) assert.deepEqual(decoded.order.handover, call.handover);
       }
     } finally {
       await client.close();
@@ -325,6 +335,16 @@ for ($i = 0; $i < ($call['key'] ? 2 : 1); $i++) {
     } catch (\Flint\Errors\UnexpectedResponseError $error) {
         if (empty($call['invalid']) || $error->code !== 'schema_mismatch') throw $error;
         continue;
+    }
+    if (!empty($call['handover'])) {
+        $expected = $call['handover'];
+        $handover = $value->getOrder()->getHandover();
+        if (!$handover instanceof \Flint\OrderHandoverReply || $handover->getLocationId() !== $expected['location_id'] ||
+            $handover->getType() !== ($expected['type'] ?? null) || $handover->getTimezone() !== ($expected['timezone'] ?? null) ||
+            $handover->getWindowStartAt() !== ($expected['window_start_at'] ?? null) ||
+            $handover->getWindowEndAt() !== ($expected['window_end_at'] ?? null)) {
+            throw new \RuntimeException('Unexpected typed handover in ' . $call['key']);
+        }
     }
     $data = json_decode(json_encode($value, JSON_THROW_ON_ERROR), true, 512, JSON_THROW_ON_ERROR);
     $read = function ($path) use ($data) {

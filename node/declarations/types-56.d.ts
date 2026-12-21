@@ -1,8 +1,8 @@
-import type { CheckoutBuyerContactRequestInput, CheckoutBuyerContactRequest } from './types-6.js';
-import type { DeliveryAddressRequestInput, DeliveryAddressRequest } from './types-19.js';
-import type { MoneyValueInput, MoneyValue, MoneyValuePreviousAttributes } from './types-49.js';
-import type { OrderGiftCardAllocationAcceptanceInput, OrderGiftCardAllocationAcceptance } from './types-51.js';
-import type { OrderPaymentIntentSelectionInput, OrderPaymentAttempt } from './types-52.js';
+import type { CheckoutBuyerContactRequest, CheckoutBuyerContactRequestInput } from './types-6.js';
+import type { DeliveryAddressRequest, DeliveryAddressRequestInput } from './types-19.js';
+import type { MoneyValue, MoneyValueInput, MoneyValuePreviousAttributes } from './types-49.js';
+import type { OrderGiftCardAllocationAcceptance, OrderGiftCardAllocationAcceptanceInput } from './types-51.js';
+import type { OrderPaymentIntentSelection, OrderPaymentIntentSelectionInput, OrderPaymentAttempt } from './types-52.js';
 import type {
     PaymentSourceCredential,
     PaymentSplitRequest,
@@ -39,6 +39,226 @@ import type { MetadataMap, MerchantWebhookEnvelope } from './types-48.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { WebhookPaymentIntent } from './types-86.js';
 import type { PaymentIntentWithCollection } from './types-57.js';
+/** The `confirm_payment_intents` variant of `PayOrderRequest`. */
+export type PayOrderRequestConfirmPaymentIntents = ({
+    /**
+     * The gift card allocation to apply to this payment. Send `order_version`, `gift_cards`,
+     * `gift_card_money`, and `processor_money` as they appear in the order's current
+     * `gift_card_estimate`. Accept the exact gift_card_estimate returned on the current order,
+     * including all selected cards and both totals. Requires an Idempotency-Key. Gift card
+     * payments collect the full amount due and may use one processor payment intent for the
+     * processor_money remainder. The amount and every computed order amount must not exceed
+     * 99999999 minor units ($999,999.99 USD). Flint rejects an input or calculation above this
+     * ceiling with INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower
+     * payment option limits can apply.
+     */
+    "accepted_gift_card_allocation"?: OrderGiftCardAllocationAcceptance;
+    /**
+     * Confirm payment intents you already created for the order. Value enum:
+     * "confirm_payment_intents".
+     */
+    "action": "confirm_payment_intents" | (string & {});
+    /**
+     * Buyer email and phone recorded on the order. A checkout session payment uses the session's
+     * saved contact for omitted fields. Email and phone cannot be null. Buyer contact to supply
+     * with payment or save during checkout. Send at least one field. Values are stored exactly as
+     * sent, so an email with surrounding spaces is rejected. Checkout session updates keep omitted
+     * fields and accept null to clear a field. Payment requests do not accept null. minProperties:
+     * 1. email (Optional): (string or null) and string. Email for the buyer, such as
+     * buyer@example.com. On checkout session updates, null clears the saved email. The local part
+     * before @ must be at most 64 octets (UTF-8 bytes). Format: email. minLength: 1. maxLength:
+     * 255. Example: "buyer@example.com". minLength: 1. phone (Optional): (string or null) and
+     * string. Phone for the buyer, in E.164 format, such as +14155551234. On checkout session
+     * updates, null clears the saved phone. minLength: 1. pattern: ^\+[1-9][0-9]{1,14}$.
+     * minLength: 1.
+     */
+    "buyer_contact"?: (Exclude<CheckoutBuyerContactRequest & object, readonly unknown[]>)
+        & ({
+        /** minLength: 1. */
+        "email"?: string;
+        /** minLength: 1. */
+        "phone"?: string;
+    });
+    /**
+     * How to complete the authentication step. Flint's API returns a Stripe client secret only for
+     * client_action_type stripe. A url action opens in a redirect, popup, or iframe; Stripe's
+     * authentication page receives what it needs to run the challenge, including the client secret
+     * for hosted 3DS2. If a payment is confirmed with a payment method Flint didn't approve, Flint
+     * doesn't count the charge, returns it to the buyer, and the payment intent ends canceled with
+     * cancellation_reason payment_returned. The Stripe secret can also confirm the payment with
+     * another card, so use it only with handleNextAction. Reader credentials do not support url;
+     * omit client_action_type or send stripe for reader payments. Defaults to url for a new
+     * confirmation; omission on a continuation keeps the existing type. Default: "url". Value
+     * enum: "url", "stripe".
+     */
+    "client_action_type"?: "url" | "stripe" | (string & {});
+    /**
+     * What happens when the selected payment intents don't cover the balance. Defaults to
+     * complete_order. Value enum: "complete_order", "partial_payment".
+     */
+    "completion_behavior"?: "complete_order" | "partial_payment" | (string & {});
+    /**
+     * The answers and choices the buyer reviewed. Send with the checkout session's own credential.
+     * If they differ from the saved checkout details, payment does not start and Flint returns
+     * VERSION_CONFLICT. company_name (Optional): string. The company name the buyer saw. Omit when
+     * it was blank or the field was not shown. minLength: 1. custom_field_values (Optional): Map
+     * of string. Answers by question key. Omit blank answers. Send true or false as a string for
+     * each checkbox, including unchecked ones. custom_field_values.* (Value): string. minLength:
+     * 1. marketing_opt_in (Optional): object. The wording shown and the choice the buyer made.
+     * Omit if the checkbox was not shown. marketing_opt_in.accepted (Required): boolean. Whether
+     * the buyer selected the marketing opt-in checkbox. marketing_opt_in.consent_text (Required):
+     * string. The exact consent wording shown to the buyer. minLength: 1.
+     */
+    "expected_checkout_buyer_inputs"?: {
+        /**
+         * The company name the buyer saw. Omit when it was blank or the field was not shown.
+         * minLength: 1.
+         */
+        "company_name"?: string;
+        /**
+         * Answers by question key. Omit blank answers. Send true or false as a string for each
+         * checkbox, including unchecked ones. * (Value): string. minLength: 1.
+         */
+        "custom_field_values"?: Record<string, string>;
+        /**
+         * The wording shown and the choice the buyer made. Omit if the checkbox was not shown.
+         * accepted (Required): boolean. Whether the buyer selected the marketing opt-in checkbox.
+         * consent_text (Required): string. The exact consent wording shown to the buyer.
+         * minLength: 1.
+         */
+        "marketing_opt_in"?: {
+            /** Whether the buyer selected the marketing opt-in checkbox. */
+            "accepted": boolean;
+            /** The exact consent wording shown to the buyer. minLength: 1. */
+            "consent_text": string;
+        };
+    };
+    /**
+     * The delivery address the buyer reviewed. Send an empty object for pickup. Requires
+     * expected_version. Payment does not start if the order is priced for a different address.
+     * address (Optional): {@link DeliveryAddressRequest}. Destination address the buyer reviewed.
+     * Omit for pickup. A partial address for delivery quotes, previews, and buyer locations.
+     * Country is required when any member is present.
+     */
+    "expected_delivery"?: {
+        /**
+         * Destination address the buyer reviewed. Omit for pickup. A partial address for delivery
+         * quotes, previews, and buyer locations. Country is required when any member is present.
+         */
+        "address"?: DeliveryAddressRequest;
+    };
+    /**
+     * The amount the buyer approved for this payment. For a new invoice checkout payment, send
+     * payment_collection.expected_outstanding_money from the order read. When gift cards cover the
+     * whole collection, use gift_card_estimate.gift_card_money. Required with checkout
+     * credentials, and with an API key or partner token when the order has an open checkout
+     * session. Optional otherwise. The amount and every computed order amount must not exceed
+     * 99999999 minor units ($999,999.99 USD). Flint rejects an input or calculation above this
+     * ceiling with INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower
+     * payment option limits can apply. Monetary amount represented as integer minor units plus an
+     * ISO 4217 currency code.
+     */
+    "expected_outstanding_money"?: MoneyValue;
+    /**
+     * Version from the order you reviewed. Required when you send expected_delivery. A mismatch
+     * returns VERSION_CONFLICT, even when the outstanding amount is unchanged. Starting a payment
+     * advances the order's version. After a declined or failed attempt, use the order returned in
+     * the pay response or read the order again before retrying. When accepted_gift_card_allocation
+     * is sent, its order_version must match this value. Format: int64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * The payment intents to confirm, each with the credential to use. Send at least one. With a
+     * reader credential, send only one payment intent. minItems: 1. [] (Value): {@link
+     * OrderPaymentIntentSelection}. Identifies a payment intent to confirm for an order, with an
+     * optional payment_source credential. Omit payment_source to use the attached source.
+     */
+    "payment_intents": (Array<OrderPaymentIntentSelection>);
+    /**
+     * Where Flint sends the buyer after a redirect or authentication step, adding only
+     * payment_intent_id for a payment, or payment_method_id for a setup. The completion message
+     * uses type flint.payment_action.completed and exactly that one subject key. Without it, the
+     * step ends on a Flint page that tells the parent or opener the step completed. Accepts an
+     * absolute HTTPS URL or an app return URL with a custom scheme other than http, javascript,
+     * data, file, blob, or about. Cannot contain credentials, a query, or a fragment. Query
+     * strings are deliberately excluded so credentials and provider state cannot cross Flint's
+     * payment relay. Put merchant identifiers in the URL path, such as
+     * https://shop.example/return/sub_123. Test mode also accepts HTTP loopback URLs. With a
+     * checkout credential on order pay, omit payment_return_url; checkout sessions use their own
+     * configured return URL. minLength: 1. maxLength: 2048.
+     */
+    "payment_return_url"?: string;
+    /**
+     * Saves the card this payment collects. The credential determines how it is saved. With an API
+     * key, partner token, or Dashboard session, saves the card for the order's customer with usage
+     * off_session, so you can charge it later without the buyer. Send true only when the buyer
+     * agreed to that on your page. Requires customer_id on the order and exactly one newly
+     * collected card, Apple Pay, or Google Pay credential:
+     * payment_source.stripe.confirmation_token created with setup_future_usage off_session, or
+     * payment_source.stripe.payment_method (credential_type stripe_payment_method). For
+     * confirm_payment_intents, send the credential in
+     * payment_intents[i].payment_source.stripe.confirmation_token or
+     * payment_intents[i].payment_source.stripe.payment_method. Other selected payments may use
+     * saved payment methods. API keys and partner tokens also need payments.payment_methods.write.
+     * Flint saves the card once the payment is approved, including an authorization awaiting
+     * capture, sends payment_method.activated, and sets payment_source.card.payment_method_id on
+     * the payment intent. If the bank asks the buyer to authenticate, that one authentication also
+     * covers the saved card. A resume keeps the choice the attempt started with. With the checkout
+     * session's own credential, records the buyer's choice to save the card they typed for faster
+     * checkout at this merchant. Send true only from the checkout session's own credential, when
+     * the session's can_save_payment_method is true, for one newly collected card sent as
+     * payment_source.stripe.confirmation_token, or
+     * payment_intents[i].payment_source.stripe.confirmation_token for a selected payment, created
+     * with setup_future_usage on_session. The card is saved with usage on_session once the payment
+     * succeeds, for the customer the checkout acts for: the customer the merchant created the
+     * session for, or the customer whose email the buyer confirmed in it. When
+     * save_payment_method_requires_verification is true, buyer_contact.email is required. The card
+     * is kept pending for the customer with that email, creating one if needed, and opens nothing
+     * until confirmed on the receipt within 24 hours. Without save_payment_method_phone,
+     * payment_method_save.email_confirmation_required is true and an emailed code confirms the
+     * save with purpose confirm_saved_payment_method and channel email. The code goes only to the
+     * email given with the payment. Subscription signup and setup still require email verification
+     * before collection when the email belongs to an existing customer. A checkout the buyer bound
+     * by a texted code saves the card with that number. A checkout whose buyer confirmed the
+     * customer's email can also send save_payment_method_phone, to save the card with a number the
+     * buyer confirms by text after paying. A checkout can send the buyer's choice with every
+     * payment button: Apple Pay, Google Pay, a bank account, or Affirm, in
+     * payment_source.stripe.confirmation_token created with no setup_future_usage, pays without
+     * the save, and the payment attempt's payment_method_save reports not_saved with reason
+     * payment_method_not_saveable. The session's save_payment_method_types lists what is saved.
+     * Send false or omit it when the buyer does not choose to save;
+     * payment_source.stripe.confirmation_token must then have no setup_future_usage, except for a
+     * subscription signup. Default: false.
+     */
+    "save_payment_method"?: boolean;
+    /** The wording the buyer agreed to when saving this card. Send only when save_payment_method is true, using an API key or partner token with payments.payment_methods.write, or a Dashboard session. Flint trims surrounding whitespace and stores the remaining text exactly. The trimmed wording must contain 1 to 1,000 characters and cannot contain a null character. Checkout supplies its own wording and cannot send this field. minLength: 1. pattern: ^[\t-\r    -
+    
+       ]*[^\x00\t-\r    -
+    
+       ]([^\x00]{0,998}[^\x00\t-\r    -
+    
+       ])?[\t-\r    -
+    
+       ]*$. */
+    "save_payment_method_consent_text"?: string;
+    /**
+     * A US or Canadian mobile phone number in E.164 format, such as +14155552671, that confirms a
+     * card saved while the checkout acts for no customer, or for the customer whose email the
+     * buyer confirmed in it. Send it with save_payment_method: true only from the checkout
+     * session's own credential, when the session's can_save_payment_method_with_phone is true. The
+     * card is kept for the customer the checkout acts for, or else the merchant's customer with
+     * the buyer's email, once the payment succeeds, or once it is approved when the merchant
+     * captures later, but works for nothing until the buyer confirms it within 24 hours, with a
+     * code texted to this number or, when the customer's email is the email of the payment,
+     * emailed there instead: request the code with POST
+     * /v1/checkout-sessions/{checkout_session_id}/customer-verifications and purpose
+     * confirm_saved_payment_method, and read payment_method_save on the checkout session. A card
+     * saved with the number makes it the customer's saved number, and the cards saved with the
+     * number it replaces are removed. A card not confirmed in time is not saved. minLength: 1.
+     * maxLength: 16. pattern: ^\+1[2-9][0-9]{2}[2-9][0-9]{6}$.
+     */
+    "save_payment_method_phone"?: string;
+});
 /** The `confirm_payment_intents` variant of `PayOrderRequest`. */
 export type PayOrderRequestConfirmPaymentIntentsInput = ({
     /**
@@ -19101,29 +19321,3 @@ export type PaymentIntentRead = (Exclude<PaymentIntentWithCollection & object, r
      */
     "dispute_outcomes"?: Array<PaymentDisputeOutcome>;
 });
-/** A response containing `PaymentIntentRead` data. */
-export type PaymentIntentReadResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. A payment intent read
-     * with collection guidance and dispute outcomes for eligible buyer credentials. One payment
-     * from a buyer, standalone or as a leg of an order. amount_money is the amount requested. Once
-     * the payment is authorized, authorized_money equals amount_money (on a payment intent
-     * canceled with cancellation_reason payment_returned, the authorization Flint released) and
-     * splits into captured_money (collected), capturable_money (still on hold), and released_money
-     * (returned without being charged), so authorized_money equals the sum of those three whenever
-     * the capture is at most the authorization. An overcapture (see request_overcapture) has
-     * capturable_money and released_money zero and captured_money above authorized_money.
-     * Reconcile revenue from captured_money.
-     */
-    "data": PaymentIntentRead;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};

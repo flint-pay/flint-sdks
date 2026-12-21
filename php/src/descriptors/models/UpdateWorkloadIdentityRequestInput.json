@@ -1,1 +1,1 @@
-{"shared":"UpdateWorkloadIdentityRequest","dependencies":["SharedCodec3522","SharedCodec3523","SharedCodec4","SharedCodec5","UpdateWorkloadIdentityRequest","WorkloadIdentityClaimConditionRequest"]}
+{"shared":"UpdateWorkloadIdentityRequest","dependencies":["SharedCodec3520","SharedCodec3521","SharedCodec4","SharedCodec5","UpdateWorkloadIdentityRequest","WorkloadIdentityClaimConditionRequest"]}

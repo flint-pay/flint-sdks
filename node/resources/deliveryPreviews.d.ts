@@ -141,8 +141,8 @@ export {
     makeCreateDeliveryPickupLocationsPreviewRequest,
     makeCreateDeliveryPreviewRequest
 } from '../declarations/types-89.js';
-export { makeCreateOrderLineItemInputBundle } from '../declarations/types-90.js';
 export {
+    makeCreateOrderLineItemInputBundle,
     makeCreateOrderLineItemInputCustom,
     makeCreateOrderLineItemInputVariant,
     makeCreateOrderLineItemRequest
@@ -181,8 +181,7 @@ export {
     makeOrderLineItemModifierInputTextRequest,
     makeOrderLineItemModifierRequestModel
 } from '../declarations/types-97.js';
-export { makeSubscribedLineRequestModel } from '../declarations/types-100.js';
-export { makeTextModifierRequest } from '../declarations/types-101.js';
+export { makeSubscribedLineRequestModel, makeTextModifierRequest } from '../declarations/types-101.js';
 export { makeWeightRequest } from '../declarations/types-103.js';
 export interface DeliveryPreviewsResource {
     /**

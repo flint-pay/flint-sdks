@@ -11,21 +11,14 @@ import type {
     OrderDeliveryDestinationPreviousAttributes,
     OrderDeliverySummaryPreviousAttributes,
     OrderDiscountPreviousAttributes,
-    OrderCalculatedLineItemTax,
-    OrderCalculatedLineItemTaxPreviousAttributes
+    OrderCalculatedLineItemTax
 } from './types-50.js';
 import type { ResponseMeta } from './types-68.js';
 import type { CreateOrderLineItemRequest, CreateOrderLineItemRequestInput } from './types-13.js';
 import type { RefundCharge, RefundDestinations, RefundChargeInput, RefundDestinationsInput } from './types-66.js';
 import type { InputValue } from '../runtime.js';
-import type { BillingContactPreviousAttributes, BundleComponent, BundleComponentPreviousAttributes } from './types-1.js';
-import type {
-    CheckoutBuyerContactPreviousAttributes,
-    CatalogPricing,
-    CategoryReference,
-    CatalogPricingPreviousAttributes,
-    CategoryReferencePreviousAttributes
-} from './types-6.js';
+import type { BillingContactPreviousAttributes, BundleComponent } from './types-1.js';
+import type { CheckoutBuyerContactPreviousAttributes, CatalogPricing, CategoryReference } from './types-6.js';
 import type { CustomFieldAnswerPreviousAttributes } from './types-17.js';
 import type { DeferredPromotionPreviousAttributes } from './types-19.js';
 import type {
@@ -37,24 +30,23 @@ import type {
 import type { FulfillmentPreviousAttributes } from './types-29.js';
 import type { InventoryRoutingSourcePreviousAttributes } from './types-36.js';
 import type {
+    OrderLineItemPreviousAttributes,
     OrderReturnCreditSettlementPreviousAttributes,
     OrderSettlementAmountsPreviousAttributes,
     OrderLineItemRefundable,
-    OrderLineSubscriptionOfferSummary,
-    OrderLineItemRefundablePreviousAttributes,
-    OrderLineSubscriptionOfferSummaryPreviousAttributes
+    OrderLineSubscriptionOfferSummary
 } from './types-52.js';
 import type { OrderTaxPreviousAttributes } from './types-53.js';
 import type { PricingAmountsPreviousAttributes } from './types-62.js';
 import type { TicketedEventPreviousAttributes, TipPreviousAttributes } from './types-82.js';
-import type { Dimensions, DimensionsPreviousAttributes } from './types-27.js';
-import type { GiftCardPurchaseSnapshot, GiftCardPurchaseSnapshotPreviousAttributes } from './types-32.js';
-import type { Image, ImagePreviousAttributes } from './types-33.js';
-import type { LineItemInventorySnapshot, LineItemInventorySnapshotPreviousAttributes } from './types-43.js';
-import type { PurchasedGiftCard, PurchasedGiftCardPreviousAttributes } from './types-65.js';
-import type { SelectedProductOption, SelectedProductOptionPreviousAttributes } from './types-73.js';
-import type { SubscribedLine, SubscribedLinePreviousAttributes } from './types-75.js';
-import type { Weight, WeightPreviousAttributes } from './types-87.js';
+import type { Dimensions } from './types-27.js';
+import type { GiftCardPurchaseSnapshot } from './types-32.js';
+import type { Image } from './types-33.js';
+import type { LineItemInventorySnapshot } from './types-43.js';
+import type { PurchasedGiftCard } from './types-65.js';
+import type { SelectedProductOption } from './types-73.js';
+import type { SubscribedLine } from './types-75.js';
+import type { Weight } from './types-87.js';
 import type { TextModifierRequest, TextModifierRequestInput, TextModifierRequestPreviousAttributes } from './types-81.js';
 export type OrderEditCreatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
     & ({
@@ -2241,6 +2233,34 @@ export type OrderHandoverPreviousAttributes = ({
     & (((Exclude<OrderHandoverCarryOutPreviousAttributes & object, readonly unknown[]>)
     | (Exclude<OrderHandoverPickupPreviousAttributes & object, readonly unknown[]>)
     | (Record<string, unknown>)));
+/** An order handover. Retained carry-out replies can omit the type. */
+export type OrderHandoverReply = {
+    /**
+     * Active location with a complete address where the buyer receives the goods. Inventory and
+     * automatic tax use this location. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_id": string;
+    /**
+     * IANA timezone for displaying the pickup window. Defaults to the location timezone, then the
+     * merchant timezone, then UTC. minLength: 1. maxLength: 255.
+     */
+    "timezone"?: string;
+    /**
+     * Selects whether goods are handed over at payment or held for pickup. Value enum:
+     * "carry_out", "pickup".
+     */
+    "type"?: "carry_out" | "pickup" | (string & {});
+    /**
+     * End of the pickup window, as an RFC 3339 timestamp. Requires window_start_at and must be
+     * after it and at most 24 hours later. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "window_end_at"?: string;
+    /**
+     * Promised pickup time, as an RFC 3339 timestamp. Past times are accepted. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z".
+     */
+    "window_start_at"?: string;
+};
 /** How the buyer receives goods at a location in place of a delivery selection. */
 export type OrderHandoverRequestInput = ({
     /**
@@ -10746,344 +10766,3 @@ export type OrderLineItemModifierRequestModelInput = ({
 })
     & ((Exclude<OrderLineItemModifierInputCatalogRequestInput & object, readonly unknown[]>)
     | (Exclude<OrderLineItemModifierInputTextRequestInput & object, readonly unknown[]>));
-export type OrderLineItemPreviousAttributes = ({
-    /**
-     * Tracked line units waiting for stock. Always 0 when none are backordered. Whole-number
-     * quantity; fractional quantities are not supported. anyOf[1] (Value): integer. Tracked line
-     * units waiting for stock. Always 0 when none are backordered. Whole-number quantity;
-     * fractional quantities are not supported. Format: int64. minimum: 0. anyOf[2] (Value): null.
-     */
-    "backordered_quantity"?: ((number) | (null));
-    /**
-     * Unit price multiplied by quantity, before modifiers, discounts, and tax. anyOf[1] (Value):
-     * {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "base_subtotal_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Components fixed when the bundle line was added. The line takes their shared taxability and
-     * tax category; all component variants must share both stored values. An unset category equals
-     * only another unset category. anyOf[1] (Value): Array of {@link
-     * BundleComponentPreviousAttributes}. Components fixed when the bundle line was added. The
-     * line takes their shared taxability and tax category; all component variants must share both
-     * stored values. An unset category equals only another unset category. anyOf[1][] (Value):
-     * {@link BundleComponentPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "bundle_components"?: ((Array<BundleComponentPreviousAttributes>) | (null));
-    /**
-     * ID of the bundle the line was sold from. anyOf[1] (Value): string. ID of the bundle the line
-     * was sold from. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". anyOf[2] (Value): null.
-     */
-    "bundle_id"?: ((string) | (null));
-    /**
-     * Price source and applied quantity break frozen for a catalog variant line. Omitted for older
-     * lines, custom lines, and bundles. anyOf[1] (Value): {@link
-     * CatalogPricingPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "catalog_pricing"?: ((CatalogPricingPreviousAttributes) | (null));
-    /**
-     * Catalog categories of the item. anyOf[1] (Value): Array of {@link
-     * CategoryReferencePreviousAttributes}. Catalog categories of the item. anyOf[1][] (Value):
-     * {@link CategoryReferencePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "categories"?: ((Array<CategoryReferencePreviousAttributes>) | (null));
-    /**
-     * Description of the item as sold. anyOf[1] (Value): string. Description of the item as sold.
-     * anyOf[2] (Value): null.
-     */
-    "description"?: ((string) | (null));
-    /**
-     * The variant's digital delivery link when this line was created. Merchant credentials always
-     * receive it. Checkout and Account order reads receive it once the order is paid in full. It
-     * is null before then, after the line or order is fully refunded, or if a lost dispute leaves
-     * the order underpaid. Buyer mutation replays return null. Null when the line was sold without
-     * a link. anyOf[1] (Value): string. The variant's digital delivery link when this line was
-     * created. Merchant credentials always receive it. Checkout and Account order reads receive it
-     * once the order is paid in full. It is null before then, after the line or order is fully
-     * refunded, or if a lost dispute leaves the order underpaid. Buyer mutation replays return
-     * null. Null when the line was sold without a link. Format: uri. maxLength: 2048. Example:
-     * "https://downloads.example.com/guide.pdf". anyOf[2] (Value): null.
-     */
-    "digital_delivery_url"?: ((string) | (null));
-    /**
-     * Discount value allocated to this line item. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "discount_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Expected calendar ship date in YYYY-MM-DD format, shown once a delivery or payment hold
-     * exists. Null when no hold exists yet, or when neither a future copied release_date nor the
-     * inventory item supplies an applicable date. A future copied release_date takes precedence
-     * even when physical stock covers every unit; otherwise the inventory item's expected ship
-     * date applies only to backordered units when it is today or later in the merchant's timezone.
-     * Past item dates are omitted and never frozen. The estimate may change before payment and
-     * freezes at settlement. Thereafter only a paid-line PATCH changes or clears it; allocation
-     * preserves it. Null or past dates add no delay. Earlier fulfillment is permitted. anyOf[1]
-     * (Value): string. Expected calendar ship date in YYYY-MM-DD format, shown once a delivery or
-     * payment hold exists. Null when no hold exists yet, or when neither a future copied
-     * release_date nor the inventory item supplies an applicable date. A future copied
-     * release_date takes precedence even when physical stock covers every unit; otherwise the
-     * inventory item's expected ship date applies only to backordered units when it is today or
-     * later in the merchant's timezone. Past item dates are omitted and never frozen. The estimate
-     * may change before payment and freezes at settlement. Thereafter only a paid-line PATCH
-     * changes or clears it; allocation preserves it. Null or past dates add no delay. Earlier
-     * fulfillment is permitted. Format: date. Example: "2026-08-02". anyOf[2] (Value): null.
-     */
-    "expected_ship_date"?: ((string) | (null));
-    /**
-     * Current quantities for each required fulfillment obligation: one entry for a single item or
-     * one per bundle component that requires fulfillment. Quantities use line units for single
-     * items and component units for bundles. required_quantity equals unassigned_quantity +
-     * assigned_quantity + fulfilled_quantity + canceled_quantity + failed_quantity +
-     * removed_quantity. Omitted when the line needs no fulfillment or the order's obligations
-     * cannot be computed, including older lines without recorded requirements. anyOf[1] (Value):
-     * Array of {@link OrderLineItemFulfillmentQuantitiesPreviousAttributes}. Current quantities
-     * for each required fulfillment obligation: one entry for a single item or one per bundle
-     * component that requires fulfillment. Quantities use line units for single items and
-     * component units for bundles. required_quantity equals unassigned_quantity +
-     * assigned_quantity + fulfilled_quantity + canceled_quantity + failed_quantity +
-     * removed_quantity. Omitted when the line needs no fulfillment or the order's obligations
-     * cannot be computed, including older lines without recorded requirements. anyOf[1][] (Value):
-     * {@link OrderLineItemFulfillmentQuantitiesPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "fulfillment_quantities"?: ((Array<OrderLineItemFulfillmentQuantitiesPreviousAttributes>) | (null));
-    /**
-     * Fulfillment requirements fixed when the line item was created. direct describes a single
-     * item; components describes each bundle component. Omitted for older line items without
-     * recorded requirements. anyOf[1] (Value): {@link
-     * OrderLineItemFulfillmentRequirementsPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "fulfillment_requirements"?: ((OrderLineItemFulfillmentRequirementsPreviousAttributes) | (null));
-    /**
-     * Gift card details for a gift card purchase line. anyOf[1] (Value): {@link
-     * GiftCardPurchaseSnapshotPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "gift_card_purchase"?: ((GiftCardPurchaseSnapshotPreviousAttributes) | (null));
-    /**
-     * Image of the item as sold. anyOf[1] (Value): {@link ImagePreviousAttributes}. anyOf[2]
-     * (Value): null.
-     */
-    "image"?: ((ImagePreviousAttributes) | (null));
-    /**
-     * Whether the line tracks inventory, and the inventory demands fixed when the line was added.
-     * `null` when no inventory snapshot was recorded for the line. anyOf[1] (Value): {@link
-     * LineItemInventorySnapshotPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "inventory_snapshot"?: ((LineItemInventorySnapshotPreviousAttributes) | (null));
-    /**
-     * Number of license keys promised by this line. The count is a whole number because fractional
-     * quantities are not supported. A variant that issues keys contributes one key per unit. For a
-     * bundle line, multiply the line quantity by each key-issuing component's quantity and add the
-     * results. Includes keys for a subscription started by this line. Renewal lines report 0.
-     * Refunds do not reduce this count. Keys arrive asynchronously after payment, so they may not
-     * exist yet when order.paid arrives. anyOf[1] (Value): integer. Number of license keys
-     * promised by this line. The count is a whole number because fractional quantities are not
-     * supported. A variant that issues keys contributes one key per unit. For a bundle line,
-     * multiply the line quantity by each key-issuing component's quantity and add the results.
-     * Includes keys for a subscription started by this line. Renewal lines report 0. Refunds do
-     * not reduce this count. Keys arrive asynchronously after payment, so they may not exist yet
-     * when order.paid arrives. Format: int64. minimum: 0. anyOf[2] (Value): null.
-     */
-    "license_key_quantity"?: ((number) | (null));
-    /**
-     * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
-     * anyOf[1] (Value): {@link MetadataMap}. anyOf[2] (Value): null.
-     */
-    "metadata"?: ((MetadataMap) | (null));
-    /**
-     * Sum of the line item's modifier totals. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "modifier_total_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Modifiers selected on the line, with their prices. anyOf[1] (Value): Array of {@link
-     * OrderLineItemModifierPreviousAttributes}. Modifiers selected on the line, with their prices.
-     * anyOf[1][] (Value): {@link OrderLineItemModifierPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "modifiers"?: ((Array<OrderLineItemModifierPreviousAttributes>) | (null));
-    /**
-     * Name of the item as sold. anyOf[1] (Value): string. Name of the item as sold. anyOf[2]
-     * (Value): null.
-     */
-    "name"?: ((string) | (null));
-    /**
-     * The edit that added this line. Null when the line was not added by an order edit. anyOf[1]
-     * (Value): string. The edit that added this line. Null when the line was not added by an order
-     * edit. Example: "oed_01KEZF7C00A6BQ4TBGWFDJ944A". anyOf[2] (Value): null.
-     */
-    "order_edit_id"?: ((string) | (null));
-    /**
-     * Order that owns this record or its referenced line item and charge. anyOf[1] (Value):
-     * string. Order that owns this record or its referenced line item and charge. Example:
-     * "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
-     */
-    "order_id"?: ((string) | (null));
-    /**
-     * Unique identifier for this order line item, prefixed `li_`. anyOf[1] (Value): string. Unique
-     * identifier for this order line item, prefixed `li_`. Example:
-     * "li_01KEZF7C008YPRCK7VDKTGWR31". anyOf[2] (Value): null.
-     */
-    "order_line_item_id"?: ((string) | (null));
-    /**
-     * The `key` of the payment link line item this line was created from. Match order lines to the
-     * link's line items with it instead of by name. Flint sets it when checkout starts and it
-     * never changes; metadata updates don't affect it. `null` when the line didn't come from a
-     * payment link line item: the order didn't come from a payment link, the line was added to the
-     * order later, or the line came from a subscription plan through a subscription signup link.
-     * anyOf[1] (Value): string. The `key` of the payment link line item this line was created
-     * from. Match order lines to the link's line items with it instead of by name. Flint sets it
-     * when checkout starts and it never changes; metadata updates don't affect it. `null` when the
-     * line didn't come from a payment link line item: the order didn't come from a payment link,
-     * the line was added to the order later, or the line came from a subscription plan through a
-     * subscription signup link. minLength: 1. maxLength: 100. anyOf[2] (Value): null.
-     */
-    "payment_link_line_item_key"?: ((string) | (null));
-    /**
-     * ID of the catalog product the item was sold from. Required whenever variant_id is present.
-     * Absent on bundle and custom lines, which have no parent product. anyOf[1] (Value): string.
-     * ID of the catalog product the item was sold from. Required whenever variant_id is present.
-     * Absent on bundle and custom lines, which have no parent product. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66". anyOf[2] (Value): null.
-     */
-    "product_id"?: ((string) | (null));
-    /**
-     * Product classification frozen on this line. Null when the line is unclassified. Custom lines
-     * accept physical, digital, service, or fee; catalog lines use the product's type when added.
-     * Unclassified non-goods lines keep ACH debit unavailable. Issued invoices retain their frozen
-     * classification; void and reissue to change it. Value enum: "physical", "service", "fee",
-     * "digital", "gift_card", null. anyOf[1] (Value): string. Product classification frozen on
-     * this line. Null when the line is unclassified. Custom lines accept physical, digital,
-     * service, or fee; catalog lines use the product's type when added. Unclassified non-goods
-     * lines keep ACH debit unavailable. Issued invoices retain their frozen classification; void
-     * and reissue to change it. Value enum: "physical", "service", "fee", "digital", "gift_card",
-     * null. anyOf[2] (Value): null.
-     */
-    "product_type"?: (("physical" | "service" | "fee" | "digital" | "gift_card" | null | (string & {})) | (null));
-    /**
-     * Masked card identities for fully funded units of this purchase line. Partial consideration
-     * does not issue a card. anyOf[1] (Value): Array of {@link
-     * PurchasedGiftCardPreviousAttributes}. Masked card identities for fully funded units of this
-     * purchase line. Partial consideration does not issue a card. anyOf[1][] (Value): {@link
-     * PurchasedGiftCardPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "purchased_gift_cards"?: ((Array<PurchasedGiftCardPreviousAttributes>) | (null));
-    /**
-     * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value): integer.
-     * Whole-number quantity; fractional quantities are not supported. Format: int64. anyOf[2]
-     * (Value): null.
-     */
-    "quantity"?: ((number) | (null));
-    /**
-     * Remaining quantity and components for an ID-only line refund target. Accounts for
-     * original-tender capacity, reversals, accepted refunds, and whole-value edit reservations,
-     * including credit transferred to added lines and pending or retryable failed edit refunds.
-     * All values are zero when exhausted. Refund eligibility is checked again on submission.
-     * anyOf[1] (Value): {@link OrderLineItemRefundablePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "refundable"?: ((OrderLineItemRefundablePreviousAttributes) | (null));
-    /**
-     * Amount of this line already refunded. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "refunded_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value): integer.
-     * Whole-number quantity; fractional quantities are not supported. Format: int64. anyOf[2]
-     * (Value): null.
-     */
-    "refunded_quantity"?: ((number) | (null));
-    /**
-     * Future release date copied when the line was created, in YYYY-MM-DD format. Null when the
-     * line is not a pre-order. Earlier fulfillment is permitted. anyOf[1] (Value): string. Future
-     * release date copied when the line was created, in YYYY-MM-DD format. Null when the line is
-     * not a pre-order. Earlier fulfillment is permitted. Format: date. Example: "2026-08-02".
-     * anyOf[2] (Value): null.
-     */
-    "release_date"?: ((string) | (null));
-    /**
-     * Whole-number quantity; fractional quantities are not supported. Whole line units removed by
-     * paid-order edits. For bundles, each removed line unit removes all of its component units.
-     * The original quantity and pricing remain the sale record; refunds are tracked separately.
-     * anyOf[1] (Value): integer. Whole-number quantity; fractional quantities are not supported.
-     * Whole line units removed by paid-order edits. For bundles, each removed line unit removes
-     * all of its component units. The original quantity and pricing remain the sale record;
-     * refunds are tracked separately. Format: int64. anyOf[2] (Value): null.
-     */
-    "removed_quantity"?: ((number) | (null));
-    /**
-     * Variant options selected for the item, such as size and color. anyOf[1] (Value): Array of
-     * {@link SelectedProductOptionPreviousAttributes}. Variant options selected for the item, such
-     * as size and color. anyOf[1][] (Value): {@link SelectedProductOptionPreviousAttributes}.
-     * anyOf[2] (Value): null.
-     */
-    "selected_options"?: ((Array<SelectedProductOptionPreviousAttributes>) | (null));
-    /**
-     * SKU of the item as sold. anyOf[1] (Value): string. SKU of the item as sold. anyOf[2]
-     * (Value): null.
-     */
-    "sku"?: ((string) | (null));
-    /**
-     * Recurring offer and cadence frozen for this line at signup. anyOf[1] (Value): {@link
-     * SubscribedLinePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "subscription"?: ((SubscribedLinePreviousAttributes) | (null));
-    /**
-     * Subscription created for this line after the order is paid. anyOf[1] (Value): string.
-     * Subscription created for this line after the order is paid. Example:
-     * "sub_01KEZF7C00BVRE8YDBXQB74BBM". anyOf[2] (Value): null.
-     */
-    "subscription_id"?: ((string) | (null));
-    /**
-     * Applicable active offer for a one-time line, or the offer terms frozen for a subscribed
-     * line. anyOf[1] (Value): {@link OrderLineSubscriptionOfferSummaryPreviousAttributes}.
-     * anyOf[2] (Value): null.
-     */
-    "subscription_offer"?: ((OrderLineSubscriptionOfferSummaryPreviousAttributes) | (null));
-    /**
-     * Base subtotal plus modifier total, before discounts and tax. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "subtotal_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * How tax was calculated for this line item. anyOf[1] (Value): {@link
-     * OrderCalculatedLineItemTaxPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "tax"?: ((OrderCalculatedLineItemTaxPreviousAttributes) | (null));
-    /**
-     * Tax calculated for this line item, including any tax already included in its price. anyOf[1]
-     * (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "tax_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Subtotal minus discounts, plus tax that is not already included in the price. anyOf[1]
-     * (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "total_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Whether the line was sold from a catalog variant, a bundle, or a custom item. Value enum:
-     * "variant", "bundle", "custom". anyOf[1] (Value): string. Whether the line was sold from a
-     * catalog variant, a bundle, or a custom item. Value enum: "variant", "bundle", "custom".
-     * anyOf[2] (Value): null.
-     */
-    "type"?: (("variant" | "bundle" | "custom" | (string & {})) | (null));
-    /**
-     * Dimensions of one unit fixed when the line was created. Omitted when unknown and for bundle
-     * lines. anyOf[1] (Value): {@link DimensionsPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "unit_dimensions"?: ((DimensionsPreviousAttributes) | (null));
-    /**
-     * Price of one unit before modifiers, discounts, and tax. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Weight of one unit fixed when the line was created. Omitted when unknown and for bundle
-     * lines. anyOf[1] (Value): {@link WeightPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "unit_weight"?: ((WeightPreviousAttributes) | (null));
-    /**
-     * ID of the catalog variant the item was sold from. anyOf[1] (Value): string. ID of the
-     * catalog variant the item was sold from. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". anyOf[2]
-     * (Value): null.
-     */
-    "variant_id"?: ((string) | (null));
-});

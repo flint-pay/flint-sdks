@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# LicenseKeyPoolUpdatedMerchantEventRequest to LoyaltyRewardArchivedMerchantEventRequest
+# LicenseKeyPoolUpdatedMerchantEventDataPreviousAttributes to LoyaltyRewardArchivedMerchantEventDataPreviousAttributes
 
+- [LicenseKeyPoolUpdatedMerchantEventDataPreviousAttributes](LicenseKeyPoolUpdatedMerchantEventDataPreviousAttributes.md)
+- [LicenseKeyPoolUpdatedMerchantEventData](LicenseKeyPoolUpdatedMerchantEventData.md)
 - [LicenseKeyPoolUpdatedMerchantEventRequest](LicenseKeyPoolUpdatedMerchantEventRequest.md)
 - [LicenseKeyPoolUpdatedMerchantEvent](LicenseKeyPoolUpdatedMerchantEvent.md)
 - [LicenseKeyPoolUpdatedInstalledMerchantsEventDataActor](LicenseKeyPoolUpdatedInstalledMerchantsEventDataActor.md)
@@ -100,6 +102,4 @@
 - [LoyaltyRewardArchivedMerchantEventDataObject](LoyaltyRewardArchivedMerchantEventDataObject.md)
 - [LoyaltyRewardDiscountPreviousAttributes](LoyaltyRewardDiscountPreviousAttributes.md)
 - [LoyaltyRewardArchivedMerchantEventDataPreviousAttributes](LoyaltyRewardArchivedMerchantEventDataPreviousAttributes.md)
-- [LoyaltyRewardArchivedMerchantEventData](LoyaltyRewardArchivedMerchantEventData.md)
-- [LoyaltyRewardArchivedMerchantEventRequest](LoyaltyRewardArchivedMerchantEventRequest.md)
 

@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# GiftCardLoadUpdatedMerchantEventData to InventoryLevelUpdatedMerchantEventDataObject
+# GiftCardRefundProvenancePreviousAttributes to InventoryLevelShortageDetectedInstalledMerchantsEventSource
 
+- [GiftCardRefundProvenancePreviousAttributes](GiftCardRefundProvenancePreviousAttributes.md)
+- [GiftCardLoadUpdatedMerchantEventDataPreviousAttributes](GiftCardLoadUpdatedMerchantEventDataPreviousAttributes.md)
 - [GiftCardLoadUpdatedMerchantEventData](GiftCardLoadUpdatedMerchantEventData.md)
 - [GiftCardLoadUpdatedMerchantEventRequest](GiftCardLoadUpdatedMerchantEventRequest.md)
 - [GiftCardLoadUpdatedMerchantEvent](GiftCardLoadUpdatedMerchantEvent.md)
@@ -100,6 +102,4 @@
 - [InventoryLevelShortageDetectedInstalledMerchantsEventDataPreviousAttributes](InventoryLevelShortageDetectedInstalledMerchantsEventDataPreviousAttributes.md)
 - [InventoryLevelShortageDetectedInstalledMerchantsEventData](InventoryLevelShortageDetectedInstalledMerchantsEventData.md)
 - [InventoryLevelShortageDetectedInstalledMerchantsEventSource](InventoryLevelShortageDetectedInstalledMerchantsEventSource.md)
-- [InventoryLevelShortageDetectedInstalledMerchantsEvent](InventoryLevelShortageDetectedInstalledMerchantsEvent.md)
-- [InventoryLevelUpdatedMerchantEventDataObject](InventoryLevelUpdatedMerchantEventDataObject.md)
 

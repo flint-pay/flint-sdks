@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# PromotionArchivedMerchantEventDataPreviousAttributes to PromotionCodeCreatedMerchantEventRequest
+# PromotionExclusivityPreviousAttributes to PromotionCodeCreatedMerchantEventDataObject
 
+- [PromotionExclusivityPreviousAttributes](PromotionExclusivityPreviousAttributes.md)
+- [PromotionSchedulePreviousAttributes](PromotionSchedulePreviousAttributes.md)
 - [PromotionArchivedMerchantEventDataPreviousAttributes](PromotionArchivedMerchantEventDataPreviousAttributes.md)
 - [PromotionArchivedMerchantEventData](PromotionArchivedMerchantEventData.md)
 - [PromotionArchivedMerchantEventRequest](PromotionArchivedMerchantEventRequest.md)
@@ -100,6 +102,4 @@
 - [PromotionCodeArchivedInstalledMerchantsEventSource](PromotionCodeArchivedInstalledMerchantsEventSource.md)
 - [PromotionCodeArchivedInstalledMerchantsEvent](PromotionCodeArchivedInstalledMerchantsEvent.md)
 - [PromotionCodeCreatedMerchantEventDataObject](PromotionCodeCreatedMerchantEventDataObject.md)
-- [PromotionCodeCreatedMerchantEventData](PromotionCodeCreatedMerchantEventData.md)
-- [PromotionCodeCreatedMerchantEventRequest](PromotionCodeCreatedMerchantEventRequest.md)
 

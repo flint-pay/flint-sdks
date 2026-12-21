@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# PromotionCodeCreatedMerchantEvent to WebhookSnapshotReturnReceipt
+# PromotionCodeCreatedMerchantEventData to WebhookSnapshotReturnDisposition
 
+- [PromotionCodeCreatedMerchantEventData](PromotionCodeCreatedMerchantEventData.md)
+- [PromotionCodeCreatedMerchantEventRequest](PromotionCodeCreatedMerchantEventRequest.md)
 - [PromotionCodeCreatedMerchantEvent](PromotionCodeCreatedMerchantEvent.md)
 - [PromotionCodeCreatedInstalledMerchantsEventDataObject](PromotionCodeCreatedInstalledMerchantsEventDataObject.md)
 - [PromotionCodeCreatedInstalledMerchantsEventData](PromotionCodeCreatedInstalledMerchantsEventData.md)
@@ -100,6 +102,4 @@
 - [ReturnCanceledMerchantEventDataActor](ReturnCanceledMerchantEventDataActor.md)
 - [WebhookSnapshotReturnLineItem](WebhookSnapshotReturnLineItem.md)
 - [WebhookSnapshotReturnDisposition](WebhookSnapshotReturnDisposition.md)
-- [WebhookSnapshotReturnInspection](WebhookSnapshotReturnInspection.md)
-- [WebhookSnapshotReturnReceipt](WebhookSnapshotReturnReceipt.md)
 

@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# ShopListingRequest to SubscriptionDeliveryDestinationInputCustomerAddressInput
+# ShopListingPatchRequestInput to SubscriptionDeliveryDestinationInputAddressInput
 
+- [ShopListingPatchRequestInput](ShopListingPatchRequestInput.md)
 - [ShopListingRequest](ShopListingRequest.md)
 - [ShopListingRequestInput](ShopListingRequestInput.md)
 - [ShopListResponse](ShopListResponse.md)
@@ -101,5 +102,4 @@
 - [SubscriptionDeliveryActionRequiredMerchantEvent](SubscriptionDeliveryActionRequiredMerchantEvent.md)
 - [SubscriptionDeliveryDestination](SubscriptionDeliveryDestination.md)
 - [SubscriptionDeliveryDestinationInputAddressInput](SubscriptionDeliveryDestinationInputAddressInput.md)
-- [SubscriptionDeliveryDestinationInputCustomerAddressInput](SubscriptionDeliveryDestinationInputCustomerAddressInput.md)
 

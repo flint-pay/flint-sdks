@@ -1,7 +1,8 @@
 import type { InputValue } from '../runtime.js';
 import type { LookupGiftCardRequestInput } from './types-43.js';
 import type { RotateGiftCardCodeRequestInput } from './types-73.js';
-import type { UnfreezeGiftCardRequestInput, UpdateGiftCardRequestInput } from './types-82.js';
+import type { UnfreezeGiftCardRequestInput } from './types-82.js';
+import type { UpdateGiftCardRequestInput } from './types-83.js';
 import type { ResponseMeta, ResourceReference } from './types-68.js';
 import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-49.js';
 import type {

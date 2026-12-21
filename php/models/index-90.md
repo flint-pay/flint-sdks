@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# InvoicePaymentAttemptSucceededInstalledMerchantsEvent to LicenseKeyPoolUpdatedMerchantEventData
+# InvoicePaymentAttemptSucceededInstalledMerchantsEventData to LicenseKeyPoolUpdatedMerchantEventDataObject
 
+- [InvoicePaymentAttemptSucceededInstalledMerchantsEventData](InvoicePaymentAttemptSucceededInstalledMerchantsEventData.md)
+- [InvoicePaymentAttemptSucceededInstalledMerchantsEventSource](InvoicePaymentAttemptSucceededInstalledMerchantsEventSource.md)
 - [InvoicePaymentAttemptSucceededInstalledMerchantsEvent](InvoicePaymentAttemptSucceededInstalledMerchantsEvent.md)
 - [LicenseKeyCreatedMerchantEventDataObject](LicenseKeyCreatedMerchantEventDataObject.md)
 - [LicenseKeyCreatedMerchantEventData](LicenseKeyCreatedMerchantEventData.md)
@@ -100,6 +102,4 @@
 - [LicenseKeyPoolOutOfStockInstalledMerchantsEvent](LicenseKeyPoolOutOfStockInstalledMerchantsEvent.md)
 - [LicenseKeyPoolUpdatedMerchantEventDataActor](LicenseKeyPoolUpdatedMerchantEventDataActor.md)
 - [LicenseKeyPoolUpdatedMerchantEventDataObject](LicenseKeyPoolUpdatedMerchantEventDataObject.md)
-- [LicenseKeyPoolUpdatedMerchantEventDataPreviousAttributes](LicenseKeyPoolUpdatedMerchantEventDataPreviousAttributes.md)
-- [LicenseKeyPoolUpdatedMerchantEventData](LicenseKeyPoolUpdatedMerchantEventData.md)
 

@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# DeliveryMethodActivatedMerchantEvent to DeliveryRateCallbackCreatedInstalledMerchantsEventDataObject
+# DeliveryMethodActivatedMerchantEventData to DeliveryRateCallbackCreatedMerchantEventRequest
 
+- [DeliveryMethodActivatedMerchantEventData](DeliveryMethodActivatedMerchantEventData.md)
+- [DeliveryMethodActivatedMerchantEventRequest](DeliveryMethodActivatedMerchantEventRequest.md)
 - [DeliveryMethodActivatedMerchantEvent](DeliveryMethodActivatedMerchantEvent.md)
 - [DeliveryMethodActivatedInstalledMerchantsEventDataObject](DeliveryMethodActivatedInstalledMerchantsEventDataObject.md)
 - [DeliveryMethodActivatedInstalledMerchantsEventDataPreviousAttributes](DeliveryMethodActivatedInstalledMerchantsEventDataPreviousAttributes.md)
@@ -100,6 +102,4 @@
 - [DeliveryRateCallbackCreatedMerchantEventDataObject](DeliveryRateCallbackCreatedMerchantEventDataObject.md)
 - [DeliveryRateCallbackCreatedMerchantEventData](DeliveryRateCallbackCreatedMerchantEventData.md)
 - [DeliveryRateCallbackCreatedMerchantEventRequest](DeliveryRateCallbackCreatedMerchantEventRequest.md)
-- [DeliveryRateCallbackCreatedMerchantEvent](DeliveryRateCallbackCreatedMerchantEvent.md)
-- [DeliveryRateCallbackCreatedInstalledMerchantsEventDataObject](DeliveryRateCallbackCreatedInstalledMerchantsEventDataObject.md)
 

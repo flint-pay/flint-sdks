@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# OrderCalculatedLineItemTax to SubscriptionInventoryWait
+# TaxComponentRequest to SubscriptionDeliveryHold
 
+- [TaxComponentRequest](TaxComponentRequest.md)
+- [TaxCalculationRequest](TaxCalculationRequest.md)
 - [OrderCalculatedLineItemTax](OrderCalculatedLineItemTax.md)
 - [Dimensions](Dimensions.md)
 - [Weight](Weight.md)
@@ -100,6 +102,4 @@
 - [SubscriptionDeliveryDestination](SubscriptionDeliveryDestination.md)
 - [SubscriptionDelivery](SubscriptionDelivery.md)
 - [SubscriptionDeliveryHold](SubscriptionDeliveryHold.md)
-- [SubscriptionGiftRecipient](SubscriptionGiftRecipient.md)
-- [SubscriptionInventoryWait](SubscriptionInventoryWait.md)
 

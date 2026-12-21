@@ -13,8 +13,9 @@ import type { DisputeResponseSessionStripeAccountSession } from './types-27.js';
 import type { MoneyValue, MoneyValuePreviousAttributes } from './types-49.js';
 import type { DisputesAcceptParams } from './types-28.js';
 import type { CapabilityReadiness, CapabilityReadinessPreviousAttributes } from './types-6.js';
-import type { ReadinessAxis, ReadinessRecommendation, ReadinessAxisPreviousAttributes } from './types-65.js';
+import type { ReadinessAxis, ReadinessAxisPreviousAttributes } from './types-65.js';
 import type {
+    ReadinessRecommendation,
     ReadinessRequirements,
     ReadinessRecommendationPreviousAttributes,
     ReadinessRequirementsPreviousAttributes

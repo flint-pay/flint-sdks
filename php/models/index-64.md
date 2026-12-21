@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# PublicShopListingSummary to ApiKeyRevokedEventRequest
+# PublicShopListing to ApiKeyRevokedEventDataPreviousAttributes
 
+- [PublicShopListing](PublicShopListing.md)
+- [PublicShopCategory](PublicShopCategory.md)
 - [PublicShopListingSummary](PublicShopListingSummary.md)
 - [PublicShop](PublicShop.md)
 - [PublicShopResult](PublicShopResult.md)
@@ -100,6 +102,4 @@
 - [ApiKeyRevokedEventDataObject](ApiKeyRevokedEventDataObject.md)
 - [ResourceReferencePreviousAttributes](ResourceReferencePreviousAttributes.md)
 - [ApiKeyRevokedEventDataPreviousAttributes](ApiKeyRevokedEventDataPreviousAttributes.md)
-- [ApiKeyRevokedEventData](ApiKeyRevokedEventData.md)
-- [ApiKeyRevokedEventRequest](ApiKeyRevokedEventRequest.md)
 

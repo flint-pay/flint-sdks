@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# PaymentMethodFailedMerchantEvent to PayoutSettings
+# PaymentMethodFailedInstalledMerchantsEvent to PayoutReversedMerchantEvent
 
+- [PaymentMethodFailedInstalledMerchantsEvent](PaymentMethodFailedInstalledMerchantsEvent.md)
 - [PaymentMethodFailedMerchantEvent](PaymentMethodFailedMerchantEvent.md)
 - [PaymentMethodListResponse](PaymentMethodListResponse.md)
 - [PaymentMethodResponse](PaymentMethodResponse.md)
@@ -101,5 +102,4 @@
 - [PayoutResponse](PayoutResponse.md)
 - [PayoutReversedInstalledMerchantsEvent](PayoutReversedInstalledMerchantsEvent.md)
 - [PayoutReversedMerchantEvent](PayoutReversedMerchantEvent.md)
-- [PayoutSettings](PayoutSettings.md)
 

@@ -221,7 +221,6 @@ export function applyPhaseABridge(api) {
   filters.push({
     ...declineCode,
     name: "failure_code",
-    schema: { ...failureCode },
     description: declineCode.description.replace("decline code", "failure code"),
     required: false,
   });
@@ -323,17 +322,19 @@ export function applyPhaseABridge(api) {
     properties.billing_contact = { ...properties.checkout_billing_contact, ...ref("BillingContact") };
   }
 
-  // Old idempotent order replies can predate the carry-out discriminator.
-  const legacyCarryOut = {
+  // Retained replies can predate the carry-out discriminator. Keep the
+  // shared fields typed and check the original tagged shape when present.
+  schemas.OrderHandoverReply = {
     type: "object",
     additionalProperties: false,
-    properties: { location_id: schemas.OrderHandover.properties.location_id },
+    description: "An order handover. Retained carry-out replies can omit the type.",
+    properties: schemas.OrderHandover.properties,
     required: ["location_id"],
-    not: { required: ["type"] },
+    if: { required: ["type"] },
+    then: ref("OrderHandover"),
   };
   for (const name of ["Order", "DeliverySelectionOrder"]) {
-    const { $ref, ...annotations } = schemas[name].properties.handover;
-    schemas[name].properties.handover = { ...annotations, anyOf: [{ $ref }, legacyCarryOut] };
+    schemas[name].properties.handover = { ...schemas[name].properties.handover, ...ref("OrderHandoverReply") };
   }
 
   for (const name of ["DeliveryQuote", "CheckoutDerivedDeliveryResource"]) {

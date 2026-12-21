@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# OrderPaidInstalledMerchantsEventDataObjectCustomFieldAnswersItemText to OrderEditCompletedInstalledMerchantsEventDataObject
+# OrderPaidMerchantEventRequest to OrderEditCompletedMerchantEventRequest
 
+- [OrderPaidMerchantEventRequest](OrderPaidMerchantEventRequest.md)
+- [OrderPaidMerchantEvent](OrderPaidMerchantEvent.md)
 - [OrderPaidInstalledMerchantsEventDataObjectCustomFieldAnswersItemText](OrderPaidInstalledMerchantsEventDataObjectCustomFieldAnswersItemText.md)
 - [OrderPaidInstalledMerchantsEventDataObjectCustomFieldAnswersItemTextarea](OrderPaidInstalledMerchantsEventDataObjectCustomFieldAnswersItemTextarea.md)
 - [OrderPaidInstalledMerchantsEventDataObjectCustomFieldAnswersItemDropdown](OrderPaidInstalledMerchantsEventDataObjectCustomFieldAnswersItemDropdown.md)
@@ -100,6 +102,4 @@
 - [OrderEditCompletedMerchantEventDataPreviousAttributes](OrderEditCompletedMerchantEventDataPreviousAttributes.md)
 - [OrderEditCompletedMerchantEventData](OrderEditCompletedMerchantEventData.md)
 - [OrderEditCompletedMerchantEventRequest](OrderEditCompletedMerchantEventRequest.md)
-- [OrderEditCompletedMerchantEvent](OrderEditCompletedMerchantEvent.md)
-- [OrderEditCompletedInstalledMerchantsEventDataObject](OrderEditCompletedInstalledMerchantsEventDataObject.md)
 

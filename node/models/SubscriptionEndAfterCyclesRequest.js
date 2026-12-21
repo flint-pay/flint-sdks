@@ -1,7 +1,7 @@
-import { d11905 as c0 } from '../descriptors/data/576.js?sdk=ae46117fe5d76970734d715366a244d3292c8a0a103096e185fa01b7651d1440';
-import { d11905 as d11905 } from '../descriptors/data/576.js?sdk=ae46117fe5d76970734d715366a244d3292c8a0a103096e185fa01b7651d1440';
+import { d11903 as c0 } from '../descriptors/data/576.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
+import { d11903 as d11903 } from '../descriptors/data/576.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d11905;
+const read = d11903;
 let prepared;
 function codec() { return prepared ??= preparedCodec(read(), {["SubscriptionEndAfterCyclesRequest"]:c0()}); }
 export { codec as _validate };

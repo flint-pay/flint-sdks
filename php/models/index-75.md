@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# DeliveryRateCallbackCreatedInstalledMerchantsEventData to DisputeCreatedInstalledMerchantsEvent
+# DeliveryRateCallbackCreatedMerchantEvent to DisputeCreatedInstalledMerchantsEventData
 
+- [DeliveryRateCallbackCreatedMerchantEvent](DeliveryRateCallbackCreatedMerchantEvent.md)
+- [DeliveryRateCallbackCreatedInstalledMerchantsEventDataObject](DeliveryRateCallbackCreatedInstalledMerchantsEventDataObject.md)
 - [DeliveryRateCallbackCreatedInstalledMerchantsEventData](DeliveryRateCallbackCreatedInstalledMerchantsEventData.md)
 - [DeliveryRateCallbackCreatedInstalledMerchantsEventSource](DeliveryRateCallbackCreatedInstalledMerchantsEventSource.md)
 - [DeliveryRateCallbackCreatedInstalledMerchantsEvent](DeliveryRateCallbackCreatedInstalledMerchantsEvent.md)
@@ -100,6 +102,4 @@
 - [DisputeCreatedMerchantEvent](DisputeCreatedMerchantEvent.md)
 - [DisputeCreatedInstalledMerchantsEventDataObject](DisputeCreatedInstalledMerchantsEventDataObject.md)
 - [DisputeCreatedInstalledMerchantsEventData](DisputeCreatedInstalledMerchantsEventData.md)
-- [DisputeCreatedInstalledMerchantsEventSource](DisputeCreatedInstalledMerchantsEventSource.md)
-- [DisputeCreatedInstalledMerchantsEvent](DisputeCreatedInstalledMerchantsEvent.md)
 

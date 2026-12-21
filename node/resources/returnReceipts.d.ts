@@ -31,13 +31,13 @@ export type {
     ReturnReceiptsCreateParams,
     ReturnReceiptsGetParams,
     ReturnReceiptsListParams,
-    ReturnReceiptsVerifyLineItemParams
+    ReturnReceiptsVerifyLineItemParams,
+    ReturnReceiptLineItemRequestInput
 } from '../declarations/types-71.js';
 export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { RequestOptions } from '../declarations/types-67.js';
 export type {
     ReturnReceipt,
-    ReturnReceiptLineItemRequestInput,
     ReturnReceiptLineItemInputMatchedInput,
     ReturnReceiptLineItemInputUnverifiedInput,
     ReturnReceiptLineItemInputExcessInput,

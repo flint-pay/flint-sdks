@@ -8,11 +8,11 @@ import type {
 import type { MerchantWebhookEnvelope, MetadataMap } from './types-48.js';
 import type { InventoryRoutingSource, InventoryRoutingSourcePreviousAttributes } from './types-36.js';
 import type { CheckoutLicenseKey } from './types-7.js';
-import type { ResponseMeta, ReturnActor } from './types-68.js';
+import type { ResponseMeta, ReturnActor, ResendLicenseKeyRequestInput } from './types-68.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { InputValue } from '../runtime.js';
 import type { CreateLicenseKeyPoolKeysRequestInput, CreateLicenseKeyPoolRequestInput } from './types-12.js';
-import type { RemoveLicenseKeyPoolKeysRequestInput, ResendLicenseKeyRequestInput } from './types-67.js';
+import type { RemoveLicenseKeyPoolKeysRequestInput } from './types-67.js';
 import type { UpdateLicenseKeyPoolRequestInput, UpdateLicenseKeyRequestInput } from './types-83.js';
 import type { LicenseKey, LicenseKeyActivation } from './types-41.js';
 import type { DisableLicenseKeyRequestInput } from './types-27.js';

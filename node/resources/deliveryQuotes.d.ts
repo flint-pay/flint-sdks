@@ -93,9 +93,9 @@ export {
     makeCallerSuppliedDeliveryMethodResultRequest,
     makeCallerSuppliedDeliveryOutcomeRequest,
     makeCallerSuppliedDeliveryOutcomeRequestAvailable,
-    makeCallerSuppliedDeliveryOutcomeRequestCannotCalculate,
-    makeCallerSuppliedDeliveryOutcomeRequestUnavailable
+    makeCallerSuppliedDeliveryOutcomeRequestCannotCalculate
 } from '../declarations/types-87.js';
+export { makeCallerSuppliedDeliveryOutcomeRequestUnavailable } from '../declarations/types-88.js';
 export { makeCreateCheckoutDeliveryQuoteRequest } from '../declarations/types-89.js';
 export {
     makeDeliveryAddressRequest,

@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# BuyerReturnResolutionAdjustment to PublicShopCategory
+# MerchantBillingInvoiceLineItem to RiskAttributeRegistry
 
+- [MerchantBillingInvoiceLineItem](MerchantBillingInvoiceLineItem.md)
+- [MerchantBillingInvoice](MerchantBillingInvoice.md)
 - [BuyerReturnResolutionAdjustment](BuyerReturnResolutionAdjustment.md)
 - [BuyerReturnResolutionExecutionBlocker](BuyerReturnResolutionExecutionBlocker.md)
 - [BuyerReturnResolution](BuyerReturnResolution.md)
@@ -100,6 +102,4 @@
 - [ResourceTimeline](ResourceTimeline.md)
 - [RiskAttribute](RiskAttribute.md)
 - [RiskAttributeRegistry](RiskAttributeRegistry.md)
-- [PublicShopListing](PublicShopListing.md)
-- [PublicShopCategory](PublicShopCategory.md)
 

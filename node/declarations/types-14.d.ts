@@ -1,8 +1,8 @@
 import type { MetadataRequestInput, MetadataMap } from './types-48.js';
 import type { MoneyValueInput, MoneyValue } from './types-49.js';
 import type { AddressRequest, AddressRequestInput } from './types-0.js';
-import type { PriceListPriceRequest, PriceList, PriceListPriceAddition } from './types-61.js';
 import type {
+    PriceListPriceRequest,
     PriceListPriceRequestInput,
     PricePreviewLineRequest,
     PricePreviewLineRequestInput,
@@ -10,6 +10,7 @@ import type {
     ProductImportEntryRequestInput
 } from './types-62.js';
 import type { ResponseMeta } from './types-68.js';
+import type { PriceList, PriceListPriceAddition } from './types-61.js';
 import type { ImageRequest, ImageRequestInput } from './types-33.js';
 import type {
     ProductVariantRequest,

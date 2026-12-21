@@ -115,7 +115,6 @@ export type {
     ReturnDisposition,
     ReturnInspection,
     ReturnInspectionLineItem,
-    ReturnLineItemRequestInput,
     ReturnLineDecisionInput,
     ReturnLineItemEligibility,
     ReturnLineItemDecisionProposal
@@ -136,6 +135,7 @@ export type {
     ReturnPolicyAdjustmentProposal,
     ReturnReceipt,
     ReturnReceiptLineItem,
+    ReturnLineItemRequestInput,
     ReturnReason,
     ReturnLineItemValue,
     ReturnProcessDecisionInput,
@@ -231,10 +231,10 @@ export {
     makeReturnLineDecision,
     makeReturnLineItemRequest,
     makeReturnProcessDecision,
-    makeReturnProcessDispositionRequest,
-    makeReturnProcessInspectionRequest
+    makeReturnProcessDispositionRequest
 } from '../declarations/types-99.js';
 export {
+    makeReturnProcessInspectionRequest,
     makeReturnProcessReceiptRequest,
     makeReturnProcessResolutionRequest,
     makeReturnReplacementLineItemInputBundle,

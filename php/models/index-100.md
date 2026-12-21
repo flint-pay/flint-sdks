@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# PriceListArchivedInstalledMerchantsEventSource to PromotionSchedulePreviousAttributes
+# PriceListArchivedInstalledMerchantsEventDataPreviousAttributes to PromotionCombinesWithPreviousAttributes
 
+- [PriceListArchivedInstalledMerchantsEventDataPreviousAttributes](PriceListArchivedInstalledMerchantsEventDataPreviousAttributes.md)
+- [PriceListArchivedInstalledMerchantsEventData](PriceListArchivedInstalledMerchantsEventData.md)
 - [PriceListArchivedInstalledMerchantsEventSource](PriceListArchivedInstalledMerchantsEventSource.md)
 - [PriceListArchivedInstalledMerchantsEvent](PriceListArchivedInstalledMerchantsEvent.md)
 - [PriceListCreatedMerchantEventDataObject](PriceListCreatedMerchantEventDataObject.md)
@@ -100,6 +102,4 @@
 - [PromotionArchivedMerchantEventDataObject](PromotionArchivedMerchantEventDataObject.md)
 - [PromotionCodesSummaryPreviousAttributes](PromotionCodesSummaryPreviousAttributes.md)
 - [PromotionCombinesWithPreviousAttributes](PromotionCombinesWithPreviousAttributes.md)
-- [PromotionExclusivityPreviousAttributes](PromotionExclusivityPreviousAttributes.md)
-- [PromotionSchedulePreviousAttributes](PromotionSchedulePreviousAttributes.md)
 

@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# UpdatePromotionRequestInput to WebhookSnapshotInventoryTransferInput
+# UpdatePromotionCodeRequestInput to WebhookSnapshotInventoryReservationInput
 
+- [UpdatePromotionCodeRequestInput](UpdatePromotionCodeRequestInput.md)
 - [UpdatePromotionRequestInput](UpdatePromotionRequestInput.md)
 - [UpdateReaderRequestInput](UpdateReaderRequestInput.md)
 - [UpdateRefundRequestInput](UpdateRefundRequestInput.md)
@@ -101,5 +102,4 @@
 - [WebhookSnapshotInventoryCountInput](WebhookSnapshotInventoryCountInput.md)
 - [WebhookSnapshotInventoryReceiptInput](WebhookSnapshotInventoryReceiptInput.md)
 - [WebhookSnapshotInventoryReservationInput](WebhookSnapshotInventoryReservationInput.md)
-- [WebhookSnapshotInventoryTransferInput](WebhookSnapshotInventoryTransferInput.md)
 

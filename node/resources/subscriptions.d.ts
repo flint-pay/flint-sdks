@@ -7,16 +7,16 @@ import type {
     SubscriptionLineItem,
     SubscriptionLineItemsListResponse,
     SubscriptionListResponse,
-    SubscriptionPaymentRetry,
-    SubscriptionPaymentRetryListResponse
+    SubscriptionPaymentRetry
 } from '../declarations/types-77.js';
 import type {
+    SubscriptionPaymentRetryListResponse,
     SubscriptionPaymentRetryResponse,
     SubscriptionPlanChangeResult,
-    SubscriptionPlanChangeResultResponse,
-    SubscriptionQuantityChangeResult
+    SubscriptionPlanChangeResultResponse
 } from '../declarations/types-78.js';
 import type {
+    SubscriptionQuantityChangeResult,
     SubscriptionQuantityChangeResultResponse,
     SubscriptionRenewalResult,
     SubscriptionRenewalResultResponse,
@@ -35,10 +35,10 @@ import type {
     SubscriptionsListLineItemsParams,
     SubscriptionsListParams,
     SubscriptionsListPaymentRetriesParams,
-    SubscriptionsPauseParams,
-    SubscriptionsRemovePromotionsParams
+    SubscriptionsPauseParams
 } from '../declarations/types-79.js';
 import type {
+    SubscriptionsRemovePromotionsParams,
     SubscriptionsRenewParams,
     SubscriptionsResumeParams,
     SubscriptionsSkipCycleParams,
@@ -66,6 +66,7 @@ export type {
     SubscriptionsCancelParams,
     SubscriptionsChangePlanParams,
     SubscriptionsChangeQuantityParams,
+    SubscriptionQuantityChangeResult,
     SubscriptionQuantityChangeResultResponse,
     SubscriptionsCreateParams,
     SubscriptionsCreateAccessLinkParams,
@@ -78,7 +79,6 @@ export type {
     SubscriptionsListPaymentRetriesParams,
     SubscriptionsListParams,
     SubscriptionsPauseParams,
-    SubscriptionsRemovePromotionsParams,
     SubscriptionRenewalResult,
     SubscriptionRenewalResultResponse,
     SubscriptionScheduledPlanChange,
@@ -109,15 +109,14 @@ export type {
     SubscriptionBillingScheduleRequestInput,
     SubscriptionBillingScheduleInputFlintInput,
     SubscriptionBillingScheduleInputExternalInput,
-    SkipSubscriptionCycleRequestInput,
-    SubscriptionBillingScheduleUpdateInputExternalInput
+    SkipSubscriptionCycleRequestInput
 } from '../declarations/types-75.js';
 export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency, Weight } from '../declarations/types-87.js';
 export type {
     SubscriptionPlanChangeResult,
     SubscriptionPlanChangeResultResponse,
-    SubscriptionQuantityChangeResult,
     SubscriptionPaymentRetryResponse,
+    SubscriptionPaymentRetryListResponse,
     SubscriptionPromotion,
     SubscriptionPlanLineItem,
     SubscriptionPlanSwapVariant,
@@ -136,7 +135,6 @@ export type {
     SubscriptionPaymentRetry,
     SubscriptionLineItemsListResponse,
     SubscriptionLineItem,
-    SubscriptionPaymentRetryListResponse,
     SubscriptionListResponse,
     SubscriptionIntervalOption,
     SubscriptionEndAfter,
@@ -156,6 +154,7 @@ export type {
     SubscriptionOfferLineItemRequest
 } from '../declarations/types-77.js';
 export type {
+    SubscriptionsRemovePromotionsParams,
     SubscriptionsRenewParams,
     SubscriptionsResumeParams,
     SubscriptionsSkipCycleParams,
@@ -199,7 +198,8 @@ export type {
     SubscriptionDeliveryDestinationInputCustomerAddressInput,
     SubscriptionDeliveryDestinationInputAddressInput,
     SubscriptionBillingScheduleUpdateRequestInput,
-    SubscriptionBillingScheduleUpdateInputFlintInput
+    SubscriptionBillingScheduleUpdateInputFlintInput,
+    SubscriptionBillingScheduleUpdateInputExternalInput
 } from '../declarations/types-76.js';
 export type {
     ExpandedCustomerSummary,
@@ -256,9 +256,7 @@ export type {
     OrderGiftCardEstimate,
     OrderGiftCardAllocation,
     OrderGiftCardSettlement,
-    OrderHandover,
-    OrderHandoverCarryOut,
-    OrderHandoverPickup,
+    OrderHandoverReply,
     OrderLineItem,
     OrderLineItemFulfillmentQuantities,
     OrderLineItemFulfillmentRequirements,
@@ -352,10 +350,10 @@ export type {
     CreateSubscriptionLineItemRequestBundleInput
 } from '../declarations/types-15.js';
 export type { PauseSubscriptionRequestInput, PauseSubscriptionRequest } from '../declarations/types-55.js';
-export type { UpdateSubscriptionRequestInput } from '../declarations/types-85.js';
-export type { UpdateSubscriptionLineItemRequestInput, UpdateSubscriptionLineItemRequest } from '../declarations/types-84.js';
+export type { UpdateSubscriptionRequestInput, UpdateSubscriptionLineItemRequestInput } from '../declarations/types-85.js';
 export type { InvoicesMarkUncollectibleParams } from '../declarations/types-41.js';
 export type { ConfirmReturnResolutionRequestInput } from '../declarations/types-9.js';
+export type { UpdateSubscriptionLineItemRequest } from '../declarations/types-84.js';
 export { makeAddressRequest, makeApplySubscriptionPromotionRequest } from '../declarations/types-87.js';
 export {
     makeCancelSubscriptionRequest,
@@ -371,7 +369,7 @@ export {
     makeCreateSubscriptionLineItemRequestVariant,
     makeCreateSubscriptionRequest
 } from '../declarations/types-92.js';
-export { makeDeliverySelectionRecipientRequest } from '../declarations/types-93.js';
+export { makeDeliverySelectionRecipientRequest } from '../declarations/types-94.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
 export { makePauseSubscriptionRequest } from '../declarations/types-97.js';
 export {

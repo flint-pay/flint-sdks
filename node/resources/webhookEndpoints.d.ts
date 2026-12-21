@@ -7,10 +7,10 @@ import type {
     WebhookEndpointListResponse,
     WebhookEndpointResponse,
     WebhookEndpointWithSecret,
-    WebhookEndpointWithSecretResponse,
-    WebhookEndpointsCreateParams
+    WebhookEndpointWithSecretResponse
 } from '../declarations/types-85.js';
 import type {
+    WebhookEndpointsCreateParams,
     WebhookEndpointsCreateTestEventParams,
     WebhookEndpointsDeleteParams,
     WebhookEndpointsGetParams,
@@ -36,15 +36,6 @@ export type {
 } from '../runtime.js';
 export type {
     WebhookEndpointsCreateParams,
-    WebhookEndpointWithSecret,
-    WebhookEndpointWithSecretResponse,
-    WebhookEndpoint,
-    WebhookEndpointResponse,
-    WebhookEndpointListResponse,
-    UpdateWebhookEndpointRequestInput
-} from '../declarations/types-85.js';
-export type { RequestOptions } from '../declarations/types-67.js';
-export type {
     WebhookEndpointsCreateTestEventParams,
     WebhookEndpointsDeleteParams,
     WebhookEndpointsGetParams,
@@ -54,6 +45,15 @@ export type {
     WebhookEndpointsUpdateParams,
     WebhookSigningMethodInput
 } from '../declarations/types-86.js';
+export type { RequestOptions } from '../declarations/types-67.js';
+export type {
+    WebhookEndpointWithSecret,
+    WebhookEndpointWithSecretResponse,
+    WebhookEndpoint,
+    WebhookEndpointResponse,
+    WebhookEndpointListResponse,
+    UpdateWebhookEndpointRequestInput
+} from '../declarations/types-85.js';
 export type { WebhookTestEvent, WebhookTestEventResponse, _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type {
     SignedWebhookEndpointDelivery,

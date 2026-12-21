@@ -161,12 +161,9 @@ export {
     makeReturnResolutionAdjustmentRequest,
     makeReturnResolutionLineItemRequest
 } from '../declarations/types-100.js';
+export { makeUpdateReturnReplacementLineItemInputBundle, makeUpdateReturnReplacementLineItemInputCustom } from '../declarations/types-102.js';
 export {
-    makeUpdateReturnReplacementLineItemInputBundle,
-    makeUpdateReturnReplacementLineItemInputCustom,
-    makeUpdateReturnReplacementLineItemInputVariant
-} from '../declarations/types-102.js';
-export {
+    makeUpdateReturnReplacementLineItemInputVariant,
     makeUpdateReturnReplacementLineItemRequest,
     makeUpdateReturnResolutionAdjustmentRequest,
     makeUpdateReturnResolutionLineItemRequest,

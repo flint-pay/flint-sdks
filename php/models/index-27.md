@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# PayoutSucceededInstalledMerchantsEventInput to ProductVariantResponseInput
+# PayoutSettingsUpdatedMerchantEventInput to ProductVariantRequestInput
 
+- [PayoutSettingsUpdatedMerchantEventInput](PayoutSettingsUpdatedMerchantEventInput.md)
 - [PayoutSucceededInstalledMerchantsEventInput](PayoutSucceededInstalledMerchantsEventInput.md)
 - [PayoutSucceededMerchantEventInput](PayoutSucceededMerchantEventInput.md)
 - [PayoutTraceIDInput](PayoutTraceIDInput.md)
@@ -101,5 +102,4 @@
 - [ProductVariantMatchInput](ProductVariantMatchInput.md)
 - [ProductVariantPreviousAttributesInput](ProductVariantPreviousAttributesInput.md)
 - [ProductVariantRequestInput](ProductVariantRequestInput.md)
-- [ProductVariantResponseInput](ProductVariantResponseInput.md)
 

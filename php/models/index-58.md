@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# BuyerSubscriptionPreviewResponseDataDeliveryOptions to RefundWithGiftCardCodesAmountMoney
+# BuyerSubscriptionPaymentRetry to ReaderConnectionSessionClientSession
 
+- [BuyerSubscriptionPaymentRetry](BuyerSubscriptionPaymentRetry.md)
+- [SubscriptionDeliveryOption](SubscriptionDeliveryOption.md)
 - [BuyerSubscriptionPreviewResponseDataDeliveryOptions](BuyerSubscriptionPreviewResponseDataDeliveryOptions.md)
 - [SubscriptionRenewalEstimateDiscount](SubscriptionRenewalEstimateDiscount.md)
 - [SubscriptionRenewalEstimateLineItem](SubscriptionRenewalEstimateLineItem.md)
@@ -100,6 +102,4 @@
 - [Reader](Reader.md)
 - [ReaderConnectionSessionStripe](ReaderConnectionSessionStripe.md)
 - [ReaderConnectionSessionClientSession](ReaderConnectionSessionClientSession.md)
-- [ReaderConnectionSession](ReaderConnectionSession.md)
-- [RefundWithGiftCardCodesAmountMoney](RefundWithGiftCardCodesAmountMoney.md)
 

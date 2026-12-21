@@ -59,9 +59,9 @@ export {
     makeConfigurationVersionRequest,
     makeCreateAPIKeyRequest,
     makeCreateAPIKeyRequestFull,
-    makeCreateAPIKeyRequestReadOnly,
-    makeCreateAPIKeyRequestRestricted
+    makeCreateAPIKeyRequestReadOnly
 } from '../declarations/types-88.js';
+export { makeCreateAPIKeyRequestRestricted } from '../declarations/types-89.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
 export { makeUpdateAPIKeyRequest } from '../declarations/types-101.js';
 export interface ApiKeysResource {

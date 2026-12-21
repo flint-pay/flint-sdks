@@ -10,11 +10,10 @@ import type {
     GetReturnResolutionResponse,
     GetReturnResponse
 } from './types-30.js';
-import type { ReturnReceiptLineItemRequest, ReturnReceiptLineItemRequestInput } from './types-70.js';
+import type { ReturnReceiptLineItemRequest, ReturnLineItemRequestInput } from './types-70.js';
 import type { ReturnSourceSystemRequest, ReturnSourceSystemRequestInput } from './types-72.js';
-import type { MetadataMap, MetadataRequestInput } from './types-48.js';
-import type { ReturnLineItemRequest, ReturnLineItemRequestInput } from './types-69.js';
 import type {
+    ReturnReceiptLineItemRequestInput,
     ReturnReplacementLineItemRequest,
     ReturnResolutionAdjustmentRequest,
     ReturnResolutionLineItemRequest,
@@ -23,6 +22,8 @@ import type {
     ReturnResolutionLineItemRequestInput,
     ReturnShipmentLineItemAllocationRequestInput
 } from './types-71.js';
+import type { MetadataMap, MetadataRequestInput } from './types-48.js';
+import type { ReturnLineItemRequest } from './types-69.js';
 import type { RiskPredicateNodeRequest, RiskPredicateNodeRequestInput } from './types-73.js';
 import type { PackageCreateRequest, PackageCreateRequestInput } from './types-54.js';
 import type {

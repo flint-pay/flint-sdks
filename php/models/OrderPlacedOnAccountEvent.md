@@ -324,7 +324,7 @@ Field definitions: [OrderResponse.data.available_store_credit[]](../models/Order
 
 How the buyer receives goods at a location in place of a delivery selection. Payment records a completed carry-out or creates an open pickup. Absent without a handover.
 
-Field definitions: [shared fields](DeliverySelectionOrderInput.md#deliveryselectionorderinputhandover).
+Field definitions: [shared fields](OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataobjecthandover).
 
 ### OrderPlacedOnAccountEvent.data fields 1.object.handover variant 1: `type` = `"carry_out"`
 

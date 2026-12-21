@@ -234,9 +234,7 @@ export type {
     OrderLineItemModifier,
     OrderGiftCardEstimate,
     OrderGiftCardSettlement,
-    OrderHandover,
-    OrderHandoverCarryOut,
-    OrderHandoverPickup,
+    OrderHandoverReply,
     OrderLineItem,
     OrderLineItemFulfillmentQuantities,
     OrderLineItemFulfillmentRequirements,
@@ -288,8 +286,8 @@ export type { TicketedEvent, Tip, TipPaymentIntentAllocation, TipValueSettlement
 export { makeAddressRequest } from '../declarations/types-87.js';
 export { makeCheckoutMarketingOptIn } from '../declarations/types-88.js';
 export { makeCreateDeliverySelectionChoiceRequest, makeCreateDeliverySelectionRequest } from '../declarations/types-89.js';
-export { makeDeliverySelectionInstructionsRequest, makeDeliverySelectionRecipientRequest } from '../declarations/types-93.js';
-export { makeDeliveryWindowRequest } from '../declarations/types-94.js';
+export { makeDeliverySelectionInstructionsRequest } from '../declarations/types-93.js';
+export { makeDeliverySelectionRecipientRequest, makeDeliveryWindowRequest } from '../declarations/types-94.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
 export { makeTextModifierRequest } from '../declarations/types-101.js';
 export interface DeliverySelectionsResource {

@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# CheckoutSubscriptionPricePhasePreviousAttributes to BillingContactPreviousAttributes
+# SubscriptionGiftRecipientPreviousAttributes to OrderAuthorizationAmountsPreviousAttributes
 
+- [SubscriptionGiftRecipientPreviousAttributes](SubscriptionGiftRecipientPreviousAttributes.md)
+- [CheckoutSubscriptionTermsPreviousAttributesLineItemsItem](CheckoutSubscriptionTermsPreviousAttributesLineItemsItem.md)
 - [CheckoutSubscriptionPricePhasePreviousAttributes](CheckoutSubscriptionPricePhasePreviousAttributes.md)
 - [CheckoutSubscriptionRecurringShippingPreviousAttributes](CheckoutSubscriptionRecurringShippingPreviousAttributes.md)
 - [CheckoutSubscriptionTermsPreviousAttributes](CheckoutSubscriptionTermsPreviousAttributes.md)
@@ -100,6 +102,4 @@
 - [WebhookSnapshotFulfillment](WebhookSnapshotFulfillment.md)
 - [OrderPlacedOnAccountEventDataObject](OrderPlacedOnAccountEventDataObject.md)
 - [OrderAuthorizationAmountsPreviousAttributes](OrderAuthorizationAmountsPreviousAttributes.md)
-- [OrderGiftCardSelectionPreviousAttributes](OrderGiftCardSelectionPreviousAttributes.md)
-- [BillingContactPreviousAttributes](BillingContactPreviousAttributes.md)
 

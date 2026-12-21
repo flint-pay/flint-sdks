@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# PaymentIntentPaymentFailedMerchantEvent to PaymentMethodFailedInstalledMerchantsEvent
+# PaymentIntentPaymentFailedInstalledMerchantsEvent to PaymentMethodDomainResponse
 
+- [PaymentIntentPaymentFailedInstalledMerchantsEvent](PaymentIntentPaymentFailedInstalledMerchantsEvent.md)
 - [PaymentIntentPaymentFailedMerchantEvent](PaymentIntentPaymentFailedMerchantEvent.md)
 - [PaymentIntentPlatformFee](PaymentIntentPlatformFee.md)
 - [PaymentIntentPlatformFeePreviousAttributes](PaymentIntentPlatformFeePreviousAttributes.md)
@@ -101,5 +102,4 @@
 - [PaymentMethodDomainListResponse](PaymentMethodDomainListResponse.md)
 - [PaymentMethodDomainPaymentOptionStatus](PaymentMethodDomainPaymentOptionStatus.md)
 - [PaymentMethodDomainResponse](PaymentMethodDomainResponse.md)
-- [PaymentMethodFailedInstalledMerchantsEvent](PaymentMethodFailedInstalledMerchantsEvent.md)
 

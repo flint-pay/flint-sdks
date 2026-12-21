@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# ShipmentCreatedInstalledMerchantsEvent to SubscriptionCreatedMerchantEventData
+# ShipmentCreatedInstalledMerchantsEventData to SubscriptionCreatedMerchantEventDataActor
 
+- [ShipmentCreatedInstalledMerchantsEventData](ShipmentCreatedInstalledMerchantsEventData.md)
+- [ShipmentCreatedInstalledMerchantsEventSource](ShipmentCreatedInstalledMerchantsEventSource.md)
 - [ShipmentCreatedInstalledMerchantsEvent](ShipmentCreatedInstalledMerchantsEvent.md)
 - [ShipmentUpdatedMerchantEventDataObject](ShipmentUpdatedMerchantEventDataObject.md)
 - [ShipmentUpdatedMerchantEventDataPreviousAttributes](ShipmentUpdatedMerchantEventDataPreviousAttributes.md)
@@ -100,6 +102,4 @@
 - [SubscriptionCancellationScheduledInstalledMerchantsEventSource](SubscriptionCancellationScheduledInstalledMerchantsEventSource.md)
 - [SubscriptionCancellationScheduledInstalledMerchantsEvent](SubscriptionCancellationScheduledInstalledMerchantsEvent.md)
 - [SubscriptionCreatedMerchantEventDataActor](SubscriptionCreatedMerchantEventDataActor.md)
-- [SubscriptionCreatedMerchantEventDataObject](SubscriptionCreatedMerchantEventDataObject.md)
-- [SubscriptionCreatedMerchantEventData](SubscriptionCreatedMerchantEventData.md)
 
