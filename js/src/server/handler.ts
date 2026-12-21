@@ -687,7 +687,12 @@ export function createCheckoutHandler(config: ApiConfig, options: CheckoutHandle
         throw new FlintRouteError(400, "invalid_request", "The request body is not JSON.");
       }
       if (!isRecord(payload) || payload["contract"] !== 1) {
-        throw new FlintRouteError(400, "invalid_request", "This route speaks contract 1.");
+        throw new FlintRouteError(
+          400,
+          "invalid_request",
+          "This checkout route expects requests from openCheckout in @flintpay/js (contract 1). " +
+            "See https://developers.withflintpay.com/docs/guides/embedded-checkout.",
+        );
       }
       let pageUrl: string | undefined;
       if (payload["page_url"] !== undefined) {

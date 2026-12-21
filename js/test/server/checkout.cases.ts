@@ -659,6 +659,18 @@ test("Flint's failures map to the route's codes", async () => {
   }
 });
 
+test("a POST without the checkout contract points to the embedded checkout guide", async () => {
+  const { fake, handler } = setup();
+  const response = await handler(post({}));
+  equal(response.status, 400);
+  const { error } = await answer(response);
+  equal(error.code, "invalid_request");
+  equal(error.message,
+    "This checkout route expects requests from openCheckout in @flintpay/js (contract 1). " +
+    "See https://developers.withflintpay.com/docs/guides/embedded-checkout.");
+  equal(fake.calls.length, 0);
+});
+
 test("malformed route requests answer invalid_request", async () => {
   const { fake, handler } = setup();
   const bad: Array<[unknown, Record<string, string>?]> = [
