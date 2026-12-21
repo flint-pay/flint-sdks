@@ -619,10 +619,14 @@ export function createCheckoutHandler(config: ApiConfig, options: CheckoutHandle
         runtime.logError("@flintpay/js/server: the merchant cannot take payments yet.", error);
         return new FlintRouteError(409, "merchant_not_ready", "This store cannot take payments yet.");
       }
-      runtime.logError(
-        `@flintpay/js/server: Flint refused ${failedCalls.get(error) ?? "a request"} with ${error.status} ${error.code}${error.param ? ` at ${error.param}` : ""}: ${error.message}${error.requestId ? ` (request ${error.requestId})` : ""}. The route answered 500 internal_error: the cause is in this route's resolve or the kit, not the buyer's request.`,
-        error,
-      );
+      const call = failedCalls.get(error) ?? "a request";
+      const requestId = error.requestId ? ` (request ${error.requestId})` : "";
+      const firewallBlock = error.status === 403 && (error.reason === "request_blocked" || error.code === "request_blocked");
+      const firewallId = requestId || (error.traceId ? ` (trace ${error.traceId})` : "");
+      const message = firewallBlock
+        ? `Flint's firewall blocked ${call} with 403 request_blocked${firewallId}. The route answered 500 internal_error.`
+        : `Flint refused ${call} with ${error.status} ${error.code}${error.param ? ` at ${error.param}` : ""}: ${error.message}${requestId}. The route answered 500 internal_error: the cause is in this route's resolve or the kit, not the buyer's request.`;
+      runtime.logError(`@flintpay/js/server: ${message}`, error);
       return new FlintRouteError(500, "internal_error", "The checkout route failed; its server log has the cause.");
     }
     if (error instanceof ConfigurationError) runtime.logError(error.message);

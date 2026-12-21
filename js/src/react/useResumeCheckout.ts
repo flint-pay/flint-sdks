@@ -56,7 +56,7 @@ export function useResumeCheckout(options: UseResumeCheckoutOptions): Checkout |
   return checkout;
 }
 
-/** Test hook. */
+/** @internal Test hook. */
 export function resetResumedForTests(): void {
   resumed.clear();
 }
