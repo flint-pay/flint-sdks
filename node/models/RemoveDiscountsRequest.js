@@ -1,7 +1,7 @@
-import { d1907 as c0 } from '../descriptors/data/95.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
-import { d1907 as d1907 } from '../descriptors/data/95.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
+import { d1908 as c0 } from '../descriptors/data/95.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
+import { d1908 as d1908 } from '../descriptors/data/95.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d1907;
+const read = d1908;
 let prepared;
 function codec() { return prepared ??= preparedCodec(read(), {["RemoveDiscountsRequest"]:c0()}); }
 export { codec as _validate };

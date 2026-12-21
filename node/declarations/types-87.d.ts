@@ -21,8 +21,6 @@ import type {
     SubscriptionUpcomingDeliveryHold
 } from './types-79.js';
 import type { ResponseMeta, ResourceReference } from './types-68.js';
-import type { WebhookDeliveryAction, UpdateWorkloadIdentityRequestInput } from './types-85.js';
-import type { WebhookStreamTestEvent } from './types-86.js';
 import type {
     WebhookVerificationOptions as _SdkWebhookVerificationOptions,
     InputValue,
@@ -30,6 +28,7 @@ import type {
     Model
 } from '../runtime.js';
 import type { CreateWorkloadIdentityRequestInput } from './types-16.js';
+import type { UpdateWorkloadIdentityRequestInput } from './types-85.js';
 import type {
     AcceptFulfillmentRequestInput,
     AcceptPartnerAppPlatformTermsRequestInput,
@@ -78,8 +77,7 @@ import type {
     CallerSuppliedDeliveryMethodResultRequestInput,
     CallerSuppliedDeliveryOutcomeRequestInput,
     CallerSuppliedDeliveryOutcomeRequestAvailableInput,
-    CallerSuppliedDeliveryOutcomeRequestCannotCalculateInput,
-    CallerSuppliedDeliveryOutcomeRequestUnavailableInput
+    CallerSuppliedDeliveryOutcomeRequestCannotCalculateInput
 } from './types-5.js';
 /**
  * Sent on the webhook event stream in place of an event that was withheld, such as when the caller
@@ -1279,17 +1277,104 @@ export type WebhookSubscription = {
      */
     "version": number;
 };
+export type WebhookTestEvent = {
+    /**
+     * Sequence number of this attempt within the delivery, including automatic and manual
+     * attempts. Format: int32.
+     */
+    "attempt_number"?: number;
+    /**
+     * Outcome of the individual attempt made by this action. Value enum: "pending", "delivered",
+     * "failed".
+     */
+    "attempt_status"?: "pending" | "delivered" | "failed" | (string & {});
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "completed_at"?: string;
+    /** This event is available through the webhook event stream. Value enum: "listener_stream". */
+    "delivery_method"?: "listener_stream" | (string & {});
+    /**
+     * Current state of the delivery after this action. Value enum: "pending", "delivered",
+     * "failed", "suppressed".
+     */
+    "delivery_status"?: "pending" | "delivered" | "failed" | "suppressed" | (string & {});
+    /**
+     * What caused Flint to make this delivery attempt. Value enum: "automatic_delivery",
+     * "automatic_retry", "manual_resend", "manual_delivery", "test_event".
+     */
+    "delivery_trigger"?: "automatic_delivery"
+        | "automatic_retry"
+        | "manual_resend"
+        | "manual_delivery"
+        | "test_event"
+        | (string & {});
+    /** Duration of this delivery attempt in milliseconds. Format: int64. */
+    "duration_milliseconds"?: number;
+    /**
+     * The kind of failure for this attempt. Present only when this attempt's `attempt_status` is
+     * `failed`. Value enum: "webhook_timeout", "webhook_dns", "webhook_tls", "webhook_connection",
+     * "webhook_blocked_target", "webhook_request", "webhook_redirect", "webhook_http_4xx",
+     * "webhook_http_5xx", "webhook_payload_render", "webhook_delivery".
+     */
+    "error_category"?: "webhook_timeout"
+        | "webhook_dns"
+        | "webhook_tls"
+        | "webhook_connection"
+        | "webhook_blocked_target"
+        | "webhook_request"
+        | "webhook_redirect"
+        | "webhook_http_4xx"
+        | "webhook_http_5xx"
+        | "webhook_payload_render"
+        | "webhook_delivery"
+        | (string & {});
+    /**
+     * A concise explanation of the failure for this attempt. Present only when this attempt's
+     * `attempt_status` is `failed`.
+     */
+    "error_summary"?: string;
+    /** The note supplied when this action was requested. */
+    "reason_message"?: string;
+    /** The next step to resolve the failed delivery attempt. */
+    "recommended_action"?: string;
+    /** Receiver response body excerpt. Omitted unless the caller can read the event's resource. */
+    "response_body_excerpt"?: string;
+    /** Receiver response content type. Omitted unless the caller can read the event's resource. */
+    "response_content_type"?: string;
+    /**
+     * Receiver response headers, keyed by lowercase header name. Repeated values are joined with
+     * ", ". Sensitive values read [REDACTED]. Absent when no response was received, after the
+     * 14-day response-detail retention, or unless the caller can read the event's resource. *
+     * (Value): string.
+     */
+    "response_headers"?: Record<string, string>;
+    /**
+     * Whether sending this delivery again without changing your endpoint is likely to succeed.
+     * While the delivery is pending, Flint retries automatically either way.
+     */
+    "retryable"?: boolean;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "started_at"?: string;
+    /**
+     * HTTP status returned by the receiver. Omitted when no HTTP response was received. Format:
+     * int32.
+     */
+    "status_code"?: number;
+    /**
+     * ID of this individual attempt to send the event. Example: "watt_01KEZF7C00RG6XMCAFJB8HH55R".
+     */
+    "webhook_delivery_attempt_id"?: string;
+    /**
+     * ID of the endpoint delivery this attempt belongs to. Example:
+     * "wdel_01KEZF7C001DWSNDCDZHCTBN0A".
+     */
+    "webhook_delivery_id"?: string;
+    /** ID of the event sent by this attempt. Example: "whev_01KEZF7C00362MS3HV970TRZGS". */
+    "webhook_event_id": string;
+};
 /** The response for: Create webhook test event. */
 export type WebhookTestEventResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. oneOf[1] (Value): {@link
-     * WebhookDeliveryAction}. The result of a webhook delivery action, such as a resend: the
-     * delivery, attempt, status, and any error details. oneOf[2] (Value): {@link
-     * WebhookStreamTestEvent}. A synthetic event published to the webhook event stream for flint
-     * listen. Publication confirms the event was recorded, without confirming receipt by a running
-     * listener.
-     */
-    "data": ((WebhookDeliveryAction) | (WebhookStreamTestEvent) | (Record<string, unknown>));
+    /** Resource, collection, or operation result returned by this request. */
+    "data": WebhookTestEvent;
     /**
      * Additional information about this response. Metadata returned with a response: the
      * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
@@ -1664,4 +1749,3 @@ export declare function makeCallerSuppliedDeliveryMethodResultRequest(value: Inp
 export declare function makeCallerSuppliedDeliveryOutcomeRequest(value: InputValue<CallerSuppliedDeliveryOutcomeRequestInput>): Model<CallerSuppliedDeliveryOutcomeRequestInput>;
 export declare function makeCallerSuppliedDeliveryOutcomeRequestAvailable(value: InputValue<CallerSuppliedDeliveryOutcomeRequestAvailableInput>): Model<CallerSuppliedDeliveryOutcomeRequestAvailableInput>;
 export declare function makeCallerSuppliedDeliveryOutcomeRequestCannotCalculate(value: InputValue<CallerSuppliedDeliveryOutcomeRequestCannotCalculateInput>): Model<CallerSuppliedDeliveryOutcomeRequestCannotCalculateInput>;
-export declare function makeCallerSuppliedDeliveryOutcomeRequestUnavailable(value: InputValue<CallerSuppliedDeliveryOutcomeRequestUnavailableInput>): Model<CallerSuppliedDeliveryOutcomeRequestUnavailableInput>;

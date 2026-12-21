@@ -1,11 +1,7 @@
 [Model index](../MODELS.md)
 
-# OrderPlacedOnAccountEventDataObjectCustomFieldAnswersItemCheckbox to PartnerAppPlatformReservePreviousAttributes
+# OrderGiftCardSelectionPreviousAttributes to PartnerAppPlatformApprovedEventDataPreviousAttributes
 
-- [OrderPlacedOnAccountEventDataObjectCustomFieldAnswersItemCheckbox](OrderPlacedOnAccountEventDataObjectCustomFieldAnswersItemCheckbox.md)
-- [WebhookSnapshotFulfillment](WebhookSnapshotFulfillment.md)
-- [OrderPlacedOnAccountEventDataObject](OrderPlacedOnAccountEventDataObject.md)
-- [OrderAuthorizationAmountsPreviousAttributes](OrderAuthorizationAmountsPreviousAttributes.md)
 - [OrderGiftCardSelectionPreviousAttributes](OrderGiftCardSelectionPreviousAttributes.md)
 - [BillingContactPreviousAttributes](BillingContactPreviousAttributes.md)
 - [TaxJurisdictionPreviousAttributes](TaxJurisdictionPreviousAttributes.md)
@@ -102,4 +98,8 @@
 - [PartnerAppPlatformUsagePreviousAttributes](PartnerAppPlatformUsagePreviousAttributes.md)
 - [PartnerAppPlatformLimitsPreviousAttributes](PartnerAppPlatformLimitsPreviousAttributes.md)
 - [PartnerAppPlatformReservePreviousAttributes](PartnerAppPlatformReservePreviousAttributes.md)
+- [PartnerAppPlatformTermsAcceptancePreviousAttributes](PartnerAppPlatformTermsAcceptancePreviousAttributes.md)
+- [PartnerAppPlatformPreviousAttributes](PartnerAppPlatformPreviousAttributes.md)
+- [PartnerAppPlatformProfilePreviousAttributes](PartnerAppPlatformProfilePreviousAttributes.md)
+- [PartnerAppPlatformApprovedEventDataPreviousAttributes](PartnerAppPlatformApprovedEventDataPreviousAttributes.md)
 

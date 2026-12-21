@@ -22,11 +22,11 @@ import type {
 } from './types-20.js';
 import type {
     OrderTaxAttentionPreviousAttributes,
-    OrderTaxCallbackEvaluationPreviousAttributes,
     OrderTaxCalculationRequest,
     OrderTaxCalculationRequestInput,
     OrderLineItemTaxAssignment,
     OrderLineItemTaxAssignmentInput,
+    OrderLineItemPreviousAttributes,
     OrderReturnCreditSettlementPreviousAttributes,
     OrderSettlementAmountsPreviousAttributes
 } from './types-52.js';
@@ -57,8 +57,7 @@ import type {
     OrderGiftCardEstimatePreviousAttributes,
     OrderGiftCardSelectionPreviousAttributes,
     OrderGiftCardSettlementPreviousAttributes,
-    OrderHandoverPreviousAttributes,
-    OrderLineItemPreviousAttributes
+    OrderHandoverPreviousAttributes
 } from './types-51.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { PricingAmountsPreviousAttributes } from './types-62.js';
@@ -73,7 +72,27 @@ import type { PayOrderRequestInput } from './types-56.js';
 import type { RemoveDiscountsRequestInput, RepriceDiscountsRequestInput } from './types-67.js';
 import type { ResolveOrderInventoryExceptionRequestInput, RetryOrderEditRefundRequestInput } from './types-68.js';
 import type { SendOrderReceiptRequestInput } from './types-74.js';
-import type { UpdateOrderChargeRequestInput } from './types-83.js';
+export type OrderTaxCallbackEvaluationPreviousAttributes = {
+    /**
+     * When Flint saved your callback's answer for the order's current inputs. A change that
+     * recalculates tax with identical inputs after the 15-minute cache updates it; a payment that
+     * confirms an unchanged answer doesn't. Payment calls your callback again when it is more than
+     * 24 hours old. anyOf[1] (Value): string. When Flint saved your callback's answer for the
+     * order's current inputs. A change that recalculates tax with identical inputs after the
+     * 15-minute cache updates it; a payment that confirms an unchanged answer doesn't. Payment
+     * calls your callback again when it is more than 24 hours old. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "evaluated_at"?: ((string) | (null));
+    /**
+     * The evaluation ID (`tce_...`) Flint sent your callback as `tax_calculation_evaluation_id`
+     * and `webhook-id`. Identical inputs keep the same ID. anyOf[1] (Value): string. The
+     * evaluation ID (`tce_...`) Flint sent your callback as `tax_calculation_evaluation_id` and
+     * `webhook-id`. Identical inputs keep the same ID. Example: "tce_01KEZF7C00Z61NNPEAF0CNSXP4".
+     * anyOf[2] (Value): null.
+     */
+    "tax_calculation_evaluation_id"?: ((string) | (null));
+};
 /**
  * One externally supplied order tax component, with its jurisdiction and either a flat amount or a
  * percentage.
@@ -5942,27 +5961,6 @@ export type OrdersRetryEditRefundParams = (InputValue<RetryOrderEditRefundReques
 export type OrdersSendReceiptParams = (InputValue<SendOrderReceiptRequestInput> | {
     "email"?: never;
 })
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type OrdersUpdateChargeParams = (InputValue<UpdateOrderChargeRequestInput>)
     & {
     /**
      * Merchant this request acts for. Required with an app-level partner app token; optional with

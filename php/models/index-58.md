@@ -1,9 +1,7 @@
 [Model index](../MODELS.md)
 
-# BuyerReturnPreviewResponseDataResolutionResolution to Reader
+# BuyerSubscriptionPaymentRetry to ReaderConnectionSessionClientSession
 
-- [BuyerReturnPreviewResponseDataResolutionResolution](BuyerReturnPreviewResponseDataResolutionResolution.md)
-- [BuyerReturnPreviewResponseDataResolution](BuyerReturnPreviewResponseDataResolution.md)
 - [BuyerSubscriptionPaymentRetry](BuyerSubscriptionPaymentRetry.md)
 - [SubscriptionDeliveryOption](SubscriptionDeliveryOption.md)
 - [BuyerSubscriptionPreviewResponseDataDeliveryOptions](BuyerSubscriptionPreviewResponseDataDeliveryOptions.md)
@@ -102,4 +100,6 @@
 - [Promotion](Promotion.md)
 - [ReaderConnectivity](ReaderConnectivity.md)
 - [Reader](Reader.md)
+- [ReaderConnectionSessionStripe](ReaderConnectionSessionStripe.md)
+- [ReaderConnectionSessionClientSession](ReaderConnectionSessionClientSession.md)
 

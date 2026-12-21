@@ -1,5 +1,5 @@
 import type { InputValue, EventStream } from '../runtime.js';
-import type { CreateWebhookTestEventRequestInput } from './types-16.js';
+import type { CreateWebhookEndpointRequestInput, CreateWebhookTestEventRequestInput } from './types-16.js';
 import type {
     DisputesAcceptParams,
     ExpandedOrderSummary,
@@ -120,8 +120,7 @@ import type {
     RefundChargeAllocation
 } from './types-66.js';
 import type { RefundTenderAllocationPreviousAttributes, RefundUnissuedGiftCardRecovery } from './types-67.js';
-import type { TaxCurrencyConversion } from './types-80.js';
-import type { TaxIdentity } from './types-81.js';
+import type { TaxCurrencyConversion, TaxIdentity } from './types-81.js';
 import type { CustomerOnAccount, CustomerPurchases, CustomerReceivables } from './types-18.js';
 import type { MarketingConsent } from './types-45.js';
 import type { InventoryCountLine, InventoryCountObservationProvenance } from './types-34.js';
@@ -135,6 +134,7 @@ import type {
 } from './types-69.js';
 import type { ReturnPolicyEvaluation, ReturnLineItemValue, ReturnReason, ReturnReceiptLineItem } from './types-70.js';
 import type { ReturnSourceSystem } from './types-72.js';
+export type WebhookEndpointsCreateParams = (InputValue<CreateWebhookEndpointRequestInput>);
 export type WebhookEndpointsCreateTestEventParams = (InputValue<CreateWebhookTestEventRequestInput>);
 export type WebhookEndpointsDeleteParams = {
     /**
@@ -11165,13 +11165,3 @@ export type WebhookStreamReady = {
      */
     "cursor"?: string;
 };
-/**
- * A synthetic event published to the webhook event stream for flint listen. Publication confirms
- * the event was recorded, without confirming receipt by a running listener.
- */
-export type WebhookStreamTestEvent = ({
-    /** This event is available through the webhook event stream. Value enum: "listener_stream". */
-    "delivery_method"?: "listener_stream" | (string & {});
-    /** ID of the synthetic webhook event. Example: "whev_01KEZF7C00362MS3HV970TRZGS". */
-    "webhook_event_id": string;
-});

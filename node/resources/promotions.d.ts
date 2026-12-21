@@ -109,9 +109,9 @@ export {
     makePromotionRuleGroupRequest,
     makePromotionRuleRequest,
     makePromotionRuleValueRequest,
-    makePromotionSchedulePatch,
-    makePromotionScheduleRequest
+    makePromotionSchedulePatch
 } from '../declarations/types-98.js';
+export { makePromotionScheduleRequest } from '../declarations/types-99.js';
 export { makeUpdatePromotionRequest } from '../declarations/types-102.js';
 export interface PromotionsResource {
     /**

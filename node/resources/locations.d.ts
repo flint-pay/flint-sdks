@@ -54,8 +54,7 @@ export type { InventoryAllocationPoliciesDeleteParams } from '../declarations/ty
 export type { DisputesAcceptParams } from '../declarations/types-28.js';
 export { makeAddressRequest } from '../declarations/types-87.js';
 export { makeCreateLocationRequest } from '../declarations/types-90.js';
-export { makeLocationCoordinateRequest } from '../declarations/types-95.js';
-export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
+export { makeLocationCoordinateRequest, makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
 export { makeUpdateLocationRequest } from '../declarations/types-102.js';
 export interface LocationsResource {
     /**

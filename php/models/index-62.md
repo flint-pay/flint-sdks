@@ -1,10 +1,7 @@
 [Model index](../MODELS.md)
 
-# PaymentMethod to ReadinessRecommendation
+# LicenseKeyRestriction to MerchantBillingBalance
 
-- [PaymentMethod](PaymentMethod.md)
-- [PayoutDestination](PayoutDestination.md)
-- [WebhookEndpoint](WebhookEndpoint.md)
 - [LicenseKeyRestriction](LicenseKeyRestriction.md)
 - [LicenseKey](LicenseKey.md)
 - [BrandingSettings](BrandingSettings.md)
@@ -102,4 +99,7 @@
 - [CapabilityReadiness](CapabilityReadiness.md)
 - [ReadinessAxis](ReadinessAxis.md)
 - [ReadinessRecommendation](ReadinessRecommendation.md)
+- [MerchantReadiness](MerchantReadiness.md)
+- [Merchant](Merchant.md)
+- [MerchantBillingBalance](MerchantBillingBalance.md)
 

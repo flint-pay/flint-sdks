@@ -1,5 +1,6 @@
 import type { InputValue, Model } from '../runtime.js';
 import type {
+    PromotionScheduleRequestInput,
     PromotionSettingsRequestInput,
     PublicCatalogModifierInputCatalogInput,
     PublicCatalogModifierInputTextInput
@@ -22,10 +23,10 @@ import type {
     RefundLineItemInput,
     RefundLineItemAdjustmentInInput,
     RefundLineItemAdjustmentRefundInInput,
-    RefundTaxBreakdownRefundInInput,
-    RefundTenderAllocationInputGiftCardRedemptionInput
+    RefundTaxBreakdownRefundInInput
 } from './types-66.js';
 import type {
+    RefundTenderAllocationInputGiftCardRedemptionInput,
     RefundTenderAllocationInputPaymentIntentInput,
     RefundTenderAllocationRequestInput,
     ReleaseFulfillmentHoldRequestInput,
@@ -39,10 +40,10 @@ import type {
     RenewSubscriptionRequestInput,
     ReopenReturnRequestInput,
     ReportInventoryTransferLossRequestInput,
-    RepriceDiscountsRequestInput,
-    ResendLicenseKeyRequestInput
+    RepriceDiscountsRequestInput
 } from './types-67.js';
 import type {
+    ResendLicenseKeyRequestInput,
     ResendWebhookDeliveryRequestInput,
     ResetDemoSessionRequestInput,
     ResolveCustomerDeletionRequestInput,
@@ -63,10 +64,10 @@ import type {
     ReturnEligibilitySelectionRequestInput,
     ReturnInspectionLineItemRequestInput,
     ReturnInventoryTransferToOriginRequestInput,
-    ReturnLineDecisionInput,
-    ReturnLineItemRequestInput
+    ReturnLineDecisionInput
 } from './types-69.js';
 import type {
+    ReturnLineItemRequestInput,
     ReturnPolicyRevisionInputIneligibleInput,
     ReturnPolicyRevisionInputReturnableInput,
     ReturnPolicyRevisionRequestInput,
@@ -74,9 +75,9 @@ import type {
     ReturnPolicyScopeIncludeRequestInput,
     ReturnPolicyScopeRequestInput,
     ReturnProcessDecisionInput,
-    ReturnProcessDispositionRequestInput,
-    ReturnProcessInspectionRequestInput
+    ReturnProcessDispositionRequestInput
 } from './types-70.js';
+export declare function makePromotionScheduleRequest(value: InputValue<PromotionScheduleRequestInput>): Model<PromotionScheduleRequestInput>;
 export declare function makePromotionSettingsRequest(value: InputValue<PromotionSettingsRequestInput>): Model<PromotionSettingsRequestInput>;
 export declare function makePublicCatalogModifierInputCatalog(value: InputValue<PublicCatalogModifierInputCatalogInput>): Model<PublicCatalogModifierInputCatalogInput>;
 export declare function makePublicCatalogModifierInputText(value: InputValue<PublicCatalogModifierInputTextInput>): Model<PublicCatalogModifierInputTextInput>;
@@ -141,4 +142,3 @@ export declare function makeReturnPolicyScopeIncludeRequest(value: InputValue<Re
 export declare function makeReturnPolicyScopeRequest(value: InputValue<ReturnPolicyScopeRequestInput>): Model<ReturnPolicyScopeRequestInput>;
 export declare function makeReturnProcessDecision(value: InputValue<ReturnProcessDecisionInput>): Model<ReturnProcessDecisionInput>;
 export declare function makeReturnProcessDispositionRequest(value: InputValue<ReturnProcessDispositionRequestInput>): Model<ReturnProcessDispositionRequestInput>;
-export declare function makeReturnProcessInspectionRequest(value: InputValue<ReturnProcessInspectionRequestInput>): Model<ReturnProcessInspectionRequestInput>;

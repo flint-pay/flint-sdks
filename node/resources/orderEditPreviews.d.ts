@@ -61,8 +61,8 @@ export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
 export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
-export { makeCreateOrderLineItemInputBundle } from '../declarations/types-90.js';
 export {
+    makeCreateOrderLineItemInputBundle,
     makeCreateOrderLineItemInputCustom,
     makeCreateOrderLineItemInputVariant,
     makeCreateOrderLineItemRequest
@@ -88,8 +88,7 @@ export {
     makeOrderLineItemModifierRequestModel
 } from '../declarations/types-97.js';
 export { makeRefundCharge, makeRefundDestinations } from '../declarations/types-99.js';
-export { makeSubscribedLineRequestModel } from '../declarations/types-100.js';
-export { makeTextModifierRequest } from '../declarations/types-101.js';
+export { makeSubscribedLineRequestModel, makeTextModifierRequest } from '../declarations/types-101.js';
 export { makeWeightRequest } from '../declarations/types-103.js';
 export interface OrderEditPreviewsResource {
     /**

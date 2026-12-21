@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# UpdateProductVariantRequestInput to WebhookEvent
+# UpdateProductVariantRequest to WebhookEndpointWithSecretResponse
 
+- [UpdateProductVariantRequest](UpdateProductVariantRequest.md)
 - [UpdateProductVariantRequestInput](UpdateProductVariantRequestInput.md)
 - [UpdatePromotionCodeRequest](UpdatePromotionCodeRequest.md)
 - [UpdatePromotionCodeRequestInput](UpdatePromotionCodeRequestInput.md)
@@ -101,5 +102,4 @@
 - [WebhookEndpointResponse](WebhookEndpointResponse.md)
 - [WebhookEndpointWithSecret](WebhookEndpointWithSecret.md)
 - [WebhookEndpointWithSecretResponse](WebhookEndpointWithSecretResponse.md)
-- [WebhookEvent](WebhookEvent.md)
 

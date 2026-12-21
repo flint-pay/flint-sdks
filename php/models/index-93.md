@@ -1,11 +1,7 @@
 [Model index](../MODELS.md)
 
-# ModifierSetArchivedMerchantEventDataPreviousAttributes to OrderPaidMerchantEventDataObjectCustomFieldAnswersItemDropdown
+# ModifierSetArchivedInstalledMerchantsEventDataObject to OrderPaidMerchantEventData
 
-- [ModifierSetArchivedMerchantEventDataPreviousAttributes](ModifierSetArchivedMerchantEventDataPreviousAttributes.md)
-- [ModifierSetArchivedMerchantEventData](ModifierSetArchivedMerchantEventData.md)
-- [ModifierSetArchivedMerchantEventRequest](ModifierSetArchivedMerchantEventRequest.md)
-- [ModifierSetArchivedMerchantEvent](ModifierSetArchivedMerchantEvent.md)
 - [ModifierSetArchivedInstalledMerchantsEventDataObject](ModifierSetArchivedInstalledMerchantsEventDataObject.md)
 - [ModifierSetArchivedInstalledMerchantsEventDataPreviousAttributes](ModifierSetArchivedInstalledMerchantsEventDataPreviousAttributes.md)
 - [ModifierSetArchivedInstalledMerchantsEventData](ModifierSetArchivedInstalledMerchantsEventData.md)
@@ -102,4 +98,8 @@
 - [OrderPaidMerchantEventDataObjectCustomFieldAnswersItemText](OrderPaidMerchantEventDataObjectCustomFieldAnswersItemText.md)
 - [OrderPaidMerchantEventDataObjectCustomFieldAnswersItemTextarea](OrderPaidMerchantEventDataObjectCustomFieldAnswersItemTextarea.md)
 - [OrderPaidMerchantEventDataObjectCustomFieldAnswersItemDropdown](OrderPaidMerchantEventDataObjectCustomFieldAnswersItemDropdown.md)
+- [OrderPaidMerchantEventDataObjectCustomFieldAnswersItemCheckbox](OrderPaidMerchantEventDataObjectCustomFieldAnswersItemCheckbox.md)
+- [OrderPaidMerchantEventDataObject](OrderPaidMerchantEventDataObject.md)
+- [OrderPaidMerchantEventDataPreviousAttributes](OrderPaidMerchantEventDataPreviousAttributes.md)
+- [OrderPaidMerchantEventData](OrderPaidMerchantEventData.md)
 

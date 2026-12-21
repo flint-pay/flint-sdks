@@ -6,6 +6,7 @@ import type {
     WorkloadIdentityOptions
 } from '../runtime.js';
 import type {
+    UpdateReturnReplacementLineItemInputVariantInput,
     UpdateReturnReplacementLineItemRequestInput,
     UpdateReturnRequestInput,
     UpdateReturnResolutionAdjustmentRequestInput,
@@ -16,10 +17,10 @@ import type {
     UpdateServiceFulfillmentDetailsInput,
     UpdateSettingsRequestInput,
     UpdateShipmentRequestInput,
-    UpdateShopRequestInput,
-    UpdateSubscriptionLineItemRequestInput
+    UpdateShopRequestInput
 } from './types-84.js';
 import type {
+    UpdateSubscriptionLineItemRequestInput,
     UpdateSubscriptionOfferRequestInput,
     UpdateSubscriptionPlanLineItemInputBundleInput,
     UpdateSubscriptionPlanLineItemInputCustomInput,
@@ -43,6 +44,7 @@ import type {
 } from './types-85.js';
 import type { WebhookSigningMethodInput } from './types-86.js';
 import type { WeightRequestInput, WorkloadIdentityClaimConditionRequestInput, WebhookVerificationOptions } from './types-87.js';
+export declare function makeUpdateReturnReplacementLineItemInputVariant(value: InputValue<UpdateReturnReplacementLineItemInputVariantInput>): Model<UpdateReturnReplacementLineItemInputVariantInput>;
 export declare function makeUpdateReturnReplacementLineItemRequest(value: InputValue<UpdateReturnReplacementLineItemRequestInput>): Model<UpdateReturnReplacementLineItemRequestInput>;
 export declare function makeUpdateReturnRequest(value: InputValue<UpdateReturnRequestInput>): Model<UpdateReturnRequestInput>;
 export declare function makeUpdateReturnResolutionAdjustmentRequest(value: InputValue<UpdateReturnResolutionAdjustmentRequestInput>): Model<UpdateReturnResolutionAdjustmentRequestInput>;

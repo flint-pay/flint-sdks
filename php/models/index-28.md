@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# ProductVariantSelectedOptionRequestInput to PublicShopResponseInput
+# ProductVariantResponseInput to PublicShopListingSummaryInput
 
+- [ProductVariantResponseInput](ProductVariantResponseInput.md)
 - [ProductVariantSelectedOptionRequestInput](ProductVariantSelectedOptionRequestInput.md)
 - [ProductVariantUpdatedInstalledMerchantsEventInput](ProductVariantUpdatedInstalledMerchantsEventInput.md)
 - [ProductVariantUpdatedMerchantEventInput](ProductVariantUpdatedMerchantEventInput.md)
@@ -101,5 +102,4 @@
 - [PublicShopListingInput](PublicShopListingInput.md)
 - [PublicShopListingResponseInput](PublicShopListingResponseInput.md)
 - [PublicShopListingSummaryInput](PublicShopListingSummaryInput.md)
-- [PublicShopResponseInput](PublicShopResponseInput.md)
 

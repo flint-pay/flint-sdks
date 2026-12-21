@@ -1,4 +1,13 @@
 import type { InputValue } from '../runtime.js';
+import type {
+    DisputesAcceptParams,
+    ExpandedCustomerSummary,
+    ExpandedPaymentMethodSummary,
+    ExpandedSubscriptionPlanSummary,
+    ExpandedCustomerSummaryPreviousAttributes,
+    ExpandedPaymentMethodSummaryPreviousAttributes,
+    ExpandedSubscriptionPlanSummaryPreviousAttributes
+} from './types-28.js';
 import type { CustomersListAddressesParams } from './types-19.js';
 import type { ResolveShopRequestInput, ResponseMeta, ReturnActor } from './types-68.js';
 import type { UpdateShopRequestInput } from './types-84.js';
@@ -8,14 +17,6 @@ import type { MetadataMap, MetadataRequestInput, MerchantWebhookEnvelope } from 
 import type { Weight, WeightRequestInput, WebhookSubscription } from './types-87.js';
 import type { ConfigurationVersionRequestInput } from './types-8.js';
 import type { AcceptFulfillmentRequestInput } from './types-0.js';
-import type {
-    ExpandedCustomerSummary,
-    ExpandedPaymentMethodSummary,
-    ExpandedSubscriptionPlanSummary,
-    ExpandedCustomerSummaryPreviousAttributes,
-    ExpandedPaymentMethodSummaryPreviousAttributes,
-    ExpandedSubscriptionPlanSummaryPreviousAttributes
-} from './types-28.js';
 import type { PaymentErrorSummary, PaymentErrorSummaryPreviousAttributes } from './types-56.js';
 import type { PlatformFeeRule, PlatformFeeRulePreviousAttributes } from './types-61.js';
 import type {
@@ -54,6 +55,7 @@ import type {
     SubscriptionWindowMetrics
 } from './types-79.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
+export type ShopsGetParams = DisputesAcceptParams;
 export type ShopsGetPublicParams = {};
 export type ShopsListListingsParams = CustomersListAddressesParams;
 export type ShopsListParams = {
@@ -5896,14 +5898,4 @@ export type SubscriptionBillingScheduleUpdateInputExternal = {
     "next_billing_at"?: string | null;
     /** Who supplies billing dates after this update. Value enum: "external". */
     "owner": "external" | (string & {});
-};
-/** The `external` variant of `SubscriptionBillingScheduleUpdateInput`. */
-export type SubscriptionBillingScheduleUpdateInputExternalInput = {
-    /**
-     * Future date at which Flint attempts the next charge. Omit to preserve the date or send null
-     * to clear it. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "next_billing_at"?: string | globalThis.Date | null;
-    /** Who supplies billing dates after this update. Value enum: "external". */
-    "owner": "external";
 };

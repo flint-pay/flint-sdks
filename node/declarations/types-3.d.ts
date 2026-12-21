@@ -19,8 +19,8 @@ import type {
     OrderCalculatedChargeTax,
     OrderCalculatedLineItemTax
 } from './types-50.js';
-import type { TaxBreakdown, TaxCurrencyConversion } from './types-80.js';
-import type { TaxIdentity, TaxReverseCharge, TextModifierRequest } from './types-81.js';
+import type { TaxBreakdown } from './types-80.js';
+import type { TaxCurrencyConversion, TaxIdentity, TaxReverseCharge, TextModifierRequest } from './types-81.js';
 import type { LoyaltyEnrollmentEarningRule, LineItemInventorySnapshot } from './types-43.js';
 import type { PromotionRuleGroup, PromotionSchedule } from './types-64.js';
 import type { LoyaltyPointsName, LoyaltyRewardDiscount } from './types-44.js';

@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# TaxConnection to UpdateCustomerTaxExemptionRequest
+# TaxComponentRequestRequestInput to UpdateCustomerRequestInput
 
+- [TaxComponentRequestRequestInput](TaxComponentRequestRequestInput.md)
 - [TaxConnection](TaxConnection.md)
 - [TaxConnectionDisclosure](TaxConnectionDisclosure.md)
 - [TaxConnectionDisclosurePreviousAttributes](TaxConnectionDisclosurePreviousAttributes.md)
@@ -101,5 +102,4 @@
 - [UpdateCustomerEmailPreferencesRequestInput](UpdateCustomerEmailPreferencesRequestInput.md)
 - [UpdateCustomerRequest](UpdateCustomerRequest.md)
 - [UpdateCustomerRequestInput](UpdateCustomerRequestInput.md)
-- [UpdateCustomerTaxExemptionRequest](UpdateCustomerTaxExemptionRequest.md)
 

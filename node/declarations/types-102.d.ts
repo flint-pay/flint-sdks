@@ -1,5 +1,6 @@
 import type { InputValue, Model } from '../runtime.js';
 import type {
+    UpdateCreditNoteRequestInput,
     UpdateCustomerAddressRequestInput,
     UpdateCustomerEmailPreferencesRequestInput,
     UpdateCustomerRequestInput,
@@ -12,10 +13,10 @@ import type {
     UpdateDeliveryZoneRequestInput,
     UpdateDeviceRequestInput,
     UpdateDigitalFulfillmentDetailsInput,
-    UpdateFulfillmentRequestInput,
-    UpdateGiftCardRequestInput
+    UpdateFulfillmentRequestInput
 } from './types-82.js';
 import type {
+    UpdateGiftCardRequestInput,
     UpdateInventoryAllocationPolicyRequestInput,
     UpdateInventoryCountRequestInput,
     UpdateInventoryItemRequestInput,
@@ -46,10 +47,10 @@ import type {
     UpdatePartnerAppRequestInput,
     UpdatePaymentIntentRequestInput,
     UpdatePaymentLinkRequestInput,
-    UpdatePaymentMethodDomainRequestInput,
-    UpdatePayoutDestinationRequestInput
+    UpdatePaymentMethodDomainRequestInput
 } from './types-83.js';
 import type {
+    UpdatePayoutDestinationRequestInput,
     UpdatePayoutSettingsRequestInput,
     UpdatePickupFulfillmentDetailsInput,
     UpdatePriceListPriceRequestInput,
@@ -66,9 +67,9 @@ import type {
     UpdateReturnPolicyRequestInput,
     UpdateReturnReasonRequestInput,
     UpdateReturnReplacementLineItemInputBundleInput,
-    UpdateReturnReplacementLineItemInputCustomInput,
-    UpdateReturnReplacementLineItemInputVariantInput
+    UpdateReturnReplacementLineItemInputCustomInput
 } from './types-84.js';
+export declare function makeUpdateCreditNoteRequest(value: InputValue<UpdateCreditNoteRequestInput>): Model<UpdateCreditNoteRequestInput>;
 export declare function makeUpdateCustomerAddressRequest(value: InputValue<UpdateCustomerAddressRequestInput>): Model<UpdateCustomerAddressRequestInput>;
 export declare function makeUpdateCustomerEmailPreferencesRequest(value: InputValue<UpdateCustomerEmailPreferencesRequestInput>): Model<UpdateCustomerEmailPreferencesRequestInput>;
 export declare function makeUpdateCustomerRequest(value: InputValue<UpdateCustomerRequestInput>): Model<UpdateCustomerRequestInput>;
@@ -132,4 +133,3 @@ export declare function makeUpdateReturnPolicyRequest(value: InputValue<UpdateRe
 export declare function makeUpdateReturnReasonRequest(value: InputValue<UpdateReturnReasonRequestInput>): Model<UpdateReturnReasonRequestInput>;
 export declare function makeUpdateReturnReplacementLineItemInputBundle(value: InputValue<UpdateReturnReplacementLineItemInputBundleInput>): Model<UpdateReturnReplacementLineItemInputBundleInput>;
 export declare function makeUpdateReturnReplacementLineItemInputCustom(value: InputValue<UpdateReturnReplacementLineItemInputCustomInput>): Model<UpdateReturnReplacementLineItemInputCustomInput>;
-export declare function makeUpdateReturnReplacementLineItemInputVariant(value: InputValue<UpdateReturnReplacementLineItemInputVariantInput>): Model<UpdateReturnReplacementLineItemInputVariantInput>;

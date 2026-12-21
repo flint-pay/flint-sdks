@@ -1,11 +1,7 @@
 [Model index](../MODELS.md)
 
-# FulfillmentCompletedMerchantEventData to GiftCardPurchaseRefundRecoveryDestinationPreviousAttributes
+# FulfillmentCompletedInstalledMerchantsEventDataPreviousAttributes to GiftCardPurchaseRestorationPreviousAttributes
 
-- [FulfillmentCompletedMerchantEventData](FulfillmentCompletedMerchantEventData.md)
-- [FulfillmentCompletedMerchantEventRequest](FulfillmentCompletedMerchantEventRequest.md)
-- [FulfillmentCompletedMerchantEvent](FulfillmentCompletedMerchantEvent.md)
-- [FulfillmentCompletedInstalledMerchantsEventDataObject](FulfillmentCompletedInstalledMerchantsEventDataObject.md)
 - [FulfillmentCompletedInstalledMerchantsEventDataPreviousAttributes](FulfillmentCompletedInstalledMerchantsEventDataPreviousAttributes.md)
 - [FulfillmentCompletedInstalledMerchantsEventData](FulfillmentCompletedInstalledMerchantsEventData.md)
 - [FulfillmentCompletedInstalledMerchantsEventSource](FulfillmentCompletedInstalledMerchantsEventSource.md)
@@ -102,4 +98,8 @@
 - [GiftCardFundingDisputePreviousAttributes](GiftCardFundingDisputePreviousAttributes.md)
 - [GiftCardPurchaseRefundValueHoldPreviousAttributes](GiftCardPurchaseRefundValueHoldPreviousAttributes.md)
 - [GiftCardPurchaseRefundRecoveryDestinationPreviousAttributes](GiftCardPurchaseRefundRecoveryDestinationPreviousAttributes.md)
+- [GiftCardPurchaseRefundRecoveryPreviousAttributes](GiftCardPurchaseRefundRecoveryPreviousAttributes.md)
+- [GiftCardPurchaseRefundValueAllocationPreviousAttributes](GiftCardPurchaseRefundValueAllocationPreviousAttributes.md)
+- [GiftCardPurchaseRefundAllocationPreviousAttributes](GiftCardPurchaseRefundAllocationPreviousAttributes.md)
+- [GiftCardPurchaseRestorationPreviousAttributes](GiftCardPurchaseRestorationPreviousAttributes.md)
 

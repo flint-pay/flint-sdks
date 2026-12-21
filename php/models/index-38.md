@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# WebhookSnapshotInvoiceManualPaymentInput to DeliveryProfileResponse
+# WebhookSnapshotInventoryTransferInput to DeliveryPreviewResponse
 
+- [WebhookSnapshotInventoryTransferInput](WebhookSnapshotInventoryTransferInput.md)
 - [WebhookSnapshotInvoiceManualPaymentInput](WebhookSnapshotInvoiceManualPaymentInput.md)
 - [WebhookSnapshotInvoicePaymentAttemptInput](WebhookSnapshotInvoicePaymentAttemptInput.md)
 - [WebhookSnapshotLicenseKeyInput](WebhookSnapshotLicenseKeyInput.md)
@@ -19,9 +20,9 @@
 - [WebhookStreamDisconnectInput](WebhookStreamDisconnectInput.md)
 - [WebhookStreamGapInput](WebhookStreamGapInput.md)
 - [WebhookStreamReadyInput](WebhookStreamReadyInput.md)
-- [WebhookStreamTestEventInput](WebhookStreamTestEventInput.md)
 - [WebhookStreamWithheldInput](WebhookStreamWithheldInput.md)
 - [WebhookSubscriptionInput](WebhookSubscriptionInput.md)
+- [WebhookTestEventInput](WebhookTestEventInput.md)
 - [WebhookTestEventResponseInput](WebhookTestEventResponseInput.md)
 - [WeightInput](WeightInput.md)
 - [WeightPreviousAttributesInput](WeightPreviousAttributesInput.md)
@@ -101,5 +102,4 @@
 - [DeliveryLocationSetResponse](DeliveryLocationSetResponse.md)
 - [DeliveryMethodResponse](DeliveryMethodResponse.md)
 - [DeliveryPreviewResponse](DeliveryPreviewResponse.md)
-- [DeliveryProfileResponse](DeliveryProfileResponse.md)
 

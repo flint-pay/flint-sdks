@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# RefundLineItemAdjustmentRefundInInput to ResourceTimelineResponse
+# RefundLineItemAdjustmentRefundIn to ResourceTimelinePoolAttestationEntry
 
+- [RefundLineItemAdjustmentRefundIn](RefundLineItemAdjustmentRefundIn.md)
 - [RefundLineItemAdjustmentRefundInInput](RefundLineItemAdjustmentRefundInInput.md)
 - [RefundLineItemAdjustmentRefundPreviousAttributes](RefundLineItemAdjustmentRefundPreviousAttributes.md)
 - [RefundLineItemAllocation](RefundLineItemAllocation.md)
@@ -101,5 +102,4 @@
 - [ResourceTimelineImageMutationEntry](ResourceTimelineImageMutationEntry.md)
 - [ResourceTimelineLicenseKeyRestrictionChangeEntry](ResourceTimelineLicenseKeyRestrictionChangeEntry.md)
 - [ResourceTimelinePoolAttestationEntry](ResourceTimelinePoolAttestationEntry.md)
-- [ResourceTimelineResponse](ResourceTimelineResponse.md)
 

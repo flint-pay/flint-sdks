@@ -1,5 +1,6 @@
 import type { InputValue, Model } from '../runtime.js';
 import type {
+    CreateFulfillmentRequestShipmentInput,
     CreateGiftCardFundingDispositionRequestInput,
     CreateGiftCardImportEntriesRequestInput,
     CreateGiftCardLoadRequestInput,
@@ -66,9 +67,9 @@ import type {
     CreateOrderDiscountLoyaltyRewardInput,
     CreateOrderDiscountManualInput,
     CreateOrderDiscountPromotionInput,
-    CreateOrderEditRequestInput,
-    CreateOrderLineItemInputBundleInput
+    CreateOrderEditRequestInput
 } from './types-13.js';
+export declare function makeCreateFulfillmentRequestShipment(value: InputValue<CreateFulfillmentRequestShipmentInput>): Model<CreateFulfillmentRequestShipmentInput>;
 export declare function makeCreateGiftCardFundingDispositionRequest(value: InputValue<CreateGiftCardFundingDispositionRequestInput>): Model<CreateGiftCardFundingDispositionRequestInput>;
 export declare function makeCreateGiftCardImportEntriesRequest(value: InputValue<CreateGiftCardImportEntriesRequestInput>): Model<CreateGiftCardImportEntriesRequestInput>;
 export declare function makeCreateGiftCardLoadRequest(value: InputValue<CreateGiftCardLoadRequestInput>): Model<CreateGiftCardLoadRequestInput>;
@@ -135,4 +136,3 @@ export declare function makeCreateOrderDiscountLoyaltyReward(value: InputValue<C
 export declare function makeCreateOrderDiscountManual(value: InputValue<CreateOrderDiscountManualInput>): Model<CreateOrderDiscountManualInput>;
 export declare function makeCreateOrderDiscountPromotion(value: InputValue<CreateOrderDiscountPromotionInput>): Model<CreateOrderDiscountPromotionInput>;
 export declare function makeCreateOrderEditRequest(value: InputValue<CreateOrderEditRequestInput>): Model<CreateOrderEditRequestInput>;
-export declare function makeCreateOrderLineItemInputBundle(value: InputValue<CreateOrderLineItemInputBundleInput>): Model<CreateOrderLineItemInputBundleInput>;

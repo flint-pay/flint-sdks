@@ -2,8 +2,7 @@ import type {
     PromotionCombinesWithPatch,
     Promotion,
     PromotionApplicationMethodPreviousAttributes,
-    PromotionCodesSummaryPreviousAttributes,
-    PromotionCombinesWithPreviousAttributes
+    PromotionCodesSummaryPreviousAttributes
 } from './types-63.js';
 import type { MerchantWebhookEnvelope, MetadataMap } from './types-48.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
@@ -17,6 +16,26 @@ import type { DisputesAcceptParams } from './types-28.js';
 import type { UpdatePromotionRequestInput } from './types-84.js';
 import type { TextModifierRequest } from './types-81.js';
 import type { PublicCatalogTextModifierRequestInput } from './types-65.js';
+export type PromotionCombinesWithPreviousAttributes = {
+    /**
+     * Allow line item promotions, subject to the evaluation order on Promotion. anyOf[1] (Value):
+     * boolean. Allow line item promotions, subject to the evaluation order on Promotion. anyOf[2]
+     * (Value): null.
+     */
+    "line_item"?: ((boolean) | (null));
+    /**
+     * Allow order promotions, subject to the evaluation order on Promotion. anyOf[1] (Value):
+     * boolean. Allow order promotions, subject to the evaluation order on Promotion. anyOf[2]
+     * (Value): null.
+     */
+    "order"?: ((boolean) | (null));
+    /**
+     * Allow service charge promotions, subject to the evaluation order on Promotion. anyOf[1]
+     * (Value): boolean. Allow service charge promotions, subject to the evaluation order on
+     * Promotion. anyOf[2] (Value): null.
+     */
+    "service_charge"?: ((boolean) | (null));
+};
 /**
  * Which promotion discount classes this promotion can combine with. Omitted classes default to
  * true.
@@ -2617,23 +2636,3 @@ export type PublicCatalogModifierInputTextInput = ({
 }) & ({
     "quantity"?: never;
 })));
-/** A buyer's modifier choice for one line of a checkout started without an API key. */
-export type PublicCatalogModifierRequest = ({
-    /**
-     * ID of the modifier option the buyer chose. Required for `type: catalog`; omit for `type:
-     * text`. minLength: 1. Example: "mod_01KEZF7C00SAWDZBQJX5H0XW1S".
-     */
-    "modifier_id"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "quantity"?: number;
-    /**
-     * The text the buyer entered for a text modifier group. Required for `type: text`; omit for
-     * `type: catalog`. The text a buyer entered for a text modifier group.
-     */
-    "text"?: TextModifierRequest;
-    /** Selects a catalog modifier or a text modifier. Value enum: "catalog", "text". */
-    "type": "catalog" | "text" | (string & {});
-})
-    & ((Exclude<PublicCatalogModifierInputCatalog & object, readonly unknown[]>)
-    | (Exclude<PublicCatalogModifierInputText & object, readonly unknown[]>)
-    | (Record<string, unknown>));

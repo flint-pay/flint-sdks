@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# ReturnInspectionCreatedMerchantEventInput to ReturnUnverifiedItemInput
+# ReturnInspectionCreatedInstalledMerchantsEventInput to ReturnSourceSystemRequestInput
 
+- [ReturnInspectionCreatedInstalledMerchantsEventInput](ReturnInspectionCreatedInstalledMerchantsEventInput.md)
 - [ReturnInspectionCreatedMerchantEventInput](ReturnInspectionCreatedMerchantEventInput.md)
 - [ReturnInspectionLineItemInput](ReturnInspectionLineItemInput.md)
 - [ReturnInspectionLineItemPreviousAttributesInput](ReturnInspectionLineItemPreviousAttributesInput.md)
@@ -101,5 +102,4 @@
 - [ReturnSourceSystemInput](ReturnSourceSystemInput.md)
 - [ReturnSourceSystemPreviousAttributesInput](ReturnSourceSystemPreviousAttributesInput.md)
 - [ReturnSourceSystemRequestInput](ReturnSourceSystemRequestInput.md)
-- [ReturnUnverifiedItemInput](ReturnUnverifiedItemInput.md)
 

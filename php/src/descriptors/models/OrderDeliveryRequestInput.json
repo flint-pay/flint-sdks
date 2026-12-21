@@ -1,1 +1,1 @@
-{"shared":"OrderDeliveryRequest","dependencies":["AddressRequest","DeliverySelectionRecipientRequest","MoneyValue","OrderDeliveryRequest","SharedCodec2","SharedCodec3","SharedCodec3189","SharedCodec3190","SubscriptionDeliveryDestinationRequest"]}
+{"shared":"OrderDeliveryRequest","dependencies":["AddressRequest","DeliverySelectionRecipientRequest","MoneyValue","OrderDeliveryRequest","SharedCodec2","SharedCodec3","SharedCodec3191","SharedCodec3192","SubscriptionDeliveryDestinationRequest"]}

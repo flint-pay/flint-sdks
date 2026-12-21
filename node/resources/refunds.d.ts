@@ -34,6 +34,7 @@ export type {
     RefundsUpdateParams,
     RefundTenderAllocationRequestInput,
     RefundTenderAllocationInputPaymentIntentInput,
+    RefundTenderAllocationInputGiftCardRedemptionInput,
     RefundUnissuedGiftCardRecovery
 } from '../declarations/types-67.js';
 export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-87.js';
@@ -57,7 +58,6 @@ export type {
     RefundAdjustmentReasonRequestInput,
     RefundAdjustmentAuditInput,
     RefundTaxBreakdownRefundInInput,
-    RefundTenderAllocationInputGiftCardRedemptionInput,
     RefundChargeAllocation,
     RefundGiftCardCode,
     RefundLineItemAllocation,

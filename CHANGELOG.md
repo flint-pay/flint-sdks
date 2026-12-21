@@ -12,6 +12,16 @@ idempotent writes and webhook deliveries on existing endpoint versions.
 - Existing request spellings remain available. Send the current spellings
   before the corresponding API changes ship. Once the service accepts the
   replacements, callers can migrate to them while still using this SDK.
+- Retained order replies can still include a carry-out location without a
+  handover type. A selected gift card's status can be null when the customer
+  who applied it no longer owns it. Webhook test results include an event ID
+  and may include delivery attempt details.
+- REST order and delivery-selection handovers use `OrderHandoverReply`.
+  In Node, `location_id` is a string and `type` is optional. The concrete
+  `OrderHandoverCarryOut` and `OrderHandoverPickup` types remain exported.
+  In PHP, use `getType()` in place of `instanceof OrderHandoverCarryOut`
+  or `instanceof OrderHandoverPickup`. The other getters remain available,
+  and `getType()` returns `null` for a retained location-only reply.
 - The generated snapshot types for `FulfillmentLineItem`, `OrderDiscount`,
   `OrderLineItem`, `PaymentLink`, `PaymentLinkSalesSummary`, and `ProductVariant`
   now reuse those resource model names wherever the wire shapes coincide.

@@ -42,7 +42,7 @@ final class OrderGiftCardSelectionPreviousAttributesInput extends Model {
      */
     public function getRequiresAuthorization(): mixed { return $this->get('requires_authorization'); }
     public function hasRequiresAuthorization(): bool { return $this->has('requires_authorization'); }
-    /** Where the card is in its lifecycle. Only an `active` card can be spent. Value enum: "pending", "active", "frozen", "closed". anyOf[1] (Value): string. Where the card is in its lifecycle. Only an `active` card can be spent. Value enum: "pending", "active", "frozen", "closed". anyOf[2] (Value): null.
+    /** Lifecycle status. Null when the customer who applied the card no longer owns it. Value enum: "pending", "active", "frozen", "closed", null. anyOf[1] (Value): string. Lifecycle status. Null when the customer who applied the card no longer owns it. Value enum: "pending", "active", "frozen", "closed", null. anyOf[2] (Value): null.
      * @return string|null
      * @throws SdkError When status is omitted; use hasStatus() or valueOrDefault().
      */

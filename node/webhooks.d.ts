@@ -382,6 +382,6 @@ export type {
     TestClockReadyEvent,
     TicketCheckedInEvent,
     TicketCreatedEvent,
-    TicketUpdatedEvent,
-    TicketVoidedEvent
+    TicketUpdatedEvent
 } from './declarations/types-81.js';
+export type { TicketVoidedEvent } from './declarations/types-82.js';

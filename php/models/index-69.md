@@ -1,11 +1,7 @@
 [Model index](../MODELS.md)
 
-# TaxConnectionUpdatedEventDataObject to CategoryCreatedInstalledMerchantsEventData
+# TaxConnectionSellerAttestationPreviousAttributes to CategoryDeletedMerchantEventData
 
-- [TaxConnectionUpdatedEventDataObject](TaxConnectionUpdatedEventDataObject.md)
-- [TaxCountryCoveragePreviousAttributes](TaxCountryCoveragePreviousAttributes.md)
-- [TaxDisclosureStatementPreviousAttributes](TaxDisclosureStatementPreviousAttributes.md)
-- [TaxConnectionDisclosurePreviousAttributes](TaxConnectionDisclosurePreviousAttributes.md)
 - [TaxConnectionSellerAttestationPreviousAttributes](TaxConnectionSellerAttestationPreviousAttributes.md)
 - [TaxConnectionUpdatedEventDataPreviousAttributes](TaxConnectionUpdatedEventDataPreviousAttributes.md)
 - [TaxConnectionUpdatedEventData](TaxConnectionUpdatedEventData.md)
@@ -102,4 +98,8 @@
 - [CategoryCreatedMerchantEvent](CategoryCreatedMerchantEvent.md)
 - [CategoryCreatedInstalledMerchantsEventDataObject](CategoryCreatedInstalledMerchantsEventDataObject.md)
 - [CategoryCreatedInstalledMerchantsEventData](CategoryCreatedInstalledMerchantsEventData.md)
+- [CategoryCreatedInstalledMerchantsEventSource](CategoryCreatedInstalledMerchantsEventSource.md)
+- [CategoryCreatedInstalledMerchantsEvent](CategoryCreatedInstalledMerchantsEvent.md)
+- [CategoryDeletedMerchantEventDataObject](CategoryDeletedMerchantEventDataObject.md)
+- [CategoryDeletedMerchantEventData](CategoryDeletedMerchantEventData.md)
 

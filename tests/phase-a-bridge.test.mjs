@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { execFile, execFileSync } from "node:child_process";
 import { createHmac } from "node:crypto";
-import { readFileSync, mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { readFileSync, readdirSync, mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -22,6 +22,19 @@ const example = (route, method, status, name = "default", contract = api) => {
   const content = contract.paths[route][method].responses[status].content["application/json"];
   return structuredClone(content.example ?? content.examples[name].value);
 };
+const heldBranches = JSON.parse(readFileSync(join(source, "tests/fixtures/phase-a-held-responses.json"), "utf8"));
+const heldCases = heldBranches.flatMap(({ pr, cases }) => cases.map((fixture) => ({ ...fixture, pr })));
+
+function applyFixtureEdits(value, edits) {
+  const result = structuredClone(value);
+  for (const { path, ...edit } of edits) {
+    const parent = path.slice(0, -1).reduce((current, key) => current[key], result);
+    const key = path.at(-1);
+    if (Object.hasOwn(edit, "value")) parent[key] = edit.value;
+    else delete parent[key];
+  }
+  return result;
+}
 
 function changeOrder(order, final) {
   for (const line of order.line_items) {
@@ -35,7 +48,7 @@ function changeOrder(order, final) {
   order.gift_cards = [{
     gift_card_id: "gc_01KEZF7C00RT1618WYBM1Y94CG", available_money: money,
     last4: "1234", requires_authorization: false,
-    ...(final ? { status: "active" } : { is_frozen: false }),
+    ...(final ? { status: null } : { is_frozen: false }),
   }];
   if (final) {
     delete order.buyer_actions;
@@ -124,8 +137,8 @@ const calls = [false, true].flatMap((final) => resources.map((route) => {
   let path = route.path.replace(/\{[^}]+\}/g, () => params[index++]);
   if (route.operation === "list") {
     const key = final ? "failure_code" : "decline_code";
-    params.push({ [key]: "card_declined" });
-    path += `?${key}=card_declined`;
+    params.push({ [key]: "generic_decline" });
+    path += `?${key}=generic_decline`;
     reply = paymentList(final);
   } else {
     reply = example(route.path, method.toLowerCase(), status);
@@ -149,6 +162,28 @@ const cancelPath = "/v1/orders/{order_id}/payment-attempts/{order_payment_attemp
 const orderPath = "/v1/orders/{order_id}";
 const checkoutOrderId = "ord_01KEZF7C00JBKMARG3P06Z224B";
 const attemptId = "opat_01ARZ3NDEKTSV4RRFFQ69G5FAV";
+
+for (const handoverType of [undefined, "carry_out", "pickup"]) {
+  const reply = priorExample(payPath, "post", 200);
+  const handover = { location_id: "loc_01KEZF7C00CMHRRYA3MV996JB2",
+    ...(handoverType ? { type: handoverType } : {}),
+    ...(handoverType === "pickup" ? { timezone: "UTC", window_start_at: at, window_end_at: "2026-11-20T01:00:00Z" } : {}),
+  };
+  reply.data.order.handover = handover;
+  calls.push({
+    path: payPath.replace("{order_id}", checkoutOrderId), namespace: "orders", operation: "pay",
+    params: [checkoutOrderId, api.paths[payPath].post.requestBody.content["application/json"].examples.pay.value],
+    present: ["order", "handover", handoverType ? "type" : "location_id"], status: 200,
+    method: "POST", key: `retained-pay-handover-${handoverType ?? "legacy"}`, reply, handover,
+  });
+}
+
+const invalidHandover = example(orderPath, "get", 200);
+invalidHandover.data.handover = { type: "carry_out" };
+calls.push({
+  path: orderPath.replace("{order_id}", checkoutOrderId), namespace: "orders", operation: "get",
+  params: [checkoutOrderId], status: 200, method: "GET", reply: invalidHandover, invalid: true,
+});
 
 function checkoutOrderShape(body, final) {
   const order = body.data.order ?? body.data;
@@ -279,6 +314,7 @@ test("Node and PHP decode both REST generations and replay replies by the origin
         });
         assert.notEqual(readPath(decoded, call.present), undefined, call.present.join("."));
         if (call.absent) assert.equal(readPath(decoded, call.absent), undefined, call.absent.join("."));
+        if (call.handover) assert.deepEqual({ ...decoded.order.handover }, call.handover);
       }
     } finally {
       await client.close();
@@ -299,6 +335,16 @@ for ($i = 0; $i < ($call['key'] ? 2 : 1); $i++) {
     } catch (\Flint\Errors\UnexpectedResponseError $error) {
         if (empty($call['invalid']) || $error->code !== 'schema_mismatch') throw $error;
         continue;
+    }
+    if (!empty($call['handover'])) {
+        $expected = $call['handover'];
+        $handover = $value->getOrder()->getHandover();
+        if (!$handover instanceof \Flint\OrderHandoverReply || $handover->getLocationId() !== $expected['location_id'] ||
+            $handover->getType() !== ($expected['type'] ?? null) || $handover->getTimezone() !== ($expected['timezone'] ?? null) ||
+            $handover->getWindowStartAt() !== ($expected['window_start_at'] ?? null) ||
+            $handover->getWindowEndAt() !== ($expected['window_end_at'] ?? null)) {
+            throw new \RuntimeException('Unexpected typed handover in ' . $call['key']);
+        }
     }
     $data = json_decode(json_encode($value, JSON_THROW_ON_ERROR), true, 512, JSON_THROW_ON_ERROR);
     $read = function ($path) use ($data) {
@@ -322,6 +368,58 @@ $client->close();
   }
   assert.deepEqual(failures, []);
   assert.equal(served.filter(({ replayed }) => replayed).length, calls.filter(({ key }) => key).length * 2);
+});
+
+test("both response codecs accept examples from the held Flint server PRs", async (t) => {
+  const operations = new Map();
+  for (const [path, methods] of Object.entries(api.paths)) {
+    for (const [method, operation] of Object.entries(methods)) {
+      if (operation.operationId) operations.set(operation.operationId, { path, method });
+    }
+  }
+  const pairs = heldCases.filter(({ operation }) => operation).flatMap((fixture) => {
+    const { path, method } = operations.get(fixture.operation);
+    const original = example(path, method, fixture.status, fixture.example);
+    return [original, applyFixtureEdits(original, fixture.edits)].map((reply, index) => ({
+      label: `#${fixture.pr} ${fixture.operation}/${fixture.example}/${index === 0 ? "current" : "final"}`,
+      operation: fixture.operation, status: fixture.status, reply,
+    }));
+  });
+  const { resource } = await import(pathToFileURL(join(root, "node/descriptors/root.js")));
+  const { executeCodec } = await import(pathToFileURL(join(root, "node/runtime.js")));
+  const plans = new Map();
+  for (const file of readdirSync(join(root, "node/descriptors/resources"))) {
+    if (!file.endsWith(".js")) continue;
+    const plan = resource(file.slice(0, -3));
+    for (const op of plan.operations) plans.set(op.id, { op, definitions: plan.definitions });
+  }
+  for (const { operation, status, reply, label } of pairs) {
+    const { op, definitions } = plans.get(operation);
+    assert.doesNotThrow(() => executeCodec(reply, op.responses[status].codec, {
+      mode: "response", path: "response", definitions,
+    }), label);
+  }
+  const dir = mkdtempSync(join(tmpdir(), "flint-held-responses-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const file = join(dir, "pairs.json");
+  writeFileSync(file, JSON.stringify(pairs));
+  const php = String.raw`
+require 'php/src/autoload.php';
+$pairs = json_decode(file_get_contents($argv[1]), false, 512, JSON_THROW_ON_ERROR);
+$source = new \Flint\Internal\DescriptorSource('php/src/descriptors', true);
+foreach ($pairs as $case) {
+    try {
+        $plan = $source->operation($case->operation)['responses'][$case->status];
+        \Flint\Codec::execute($case->reply, $plan['codec'], [
+            'mode' => 'response', 'path' => 'response', 'definitions' => $source->definitions(),
+        ]);
+    } catch (\Throwable $error) {
+        throw new \RuntimeException($case->label . ': ' . $error->getMessage(), previous: $error);
+    }
+}
+`;
+  await exec("php", ["-r", php, file], { cwd: root, timeout: 30000 });
+  t.diagnostic(`${pairs.length} REST responses per SDK`);
 });
 
 const changeEvent = {
@@ -427,6 +525,13 @@ const deliveries = Object.entries(api.webhooks).flatMap(([type, webhook]) => {
     ];
   });
 });
+
+for (const fixture of heldCases.filter(({ event }) => event)) {
+  const value = api.webhooks[fixture.event].post.requestBody.content["application/json"].examples[fixture.example].value;
+  const label = `#${fixture.pr} ${fixture.event}/${fixture.example}`;
+  deliveries.push(signed(value, label + "/current", 1_800_000_000));
+  deliveries.push(signed(applyFixtureEdits(value, fixture.edits), label + "/final", 1_800_000_000));
+}
 
 test("both verifiers recognize signed old, new, and retained webhook snapshots", async (t) => {
   for (const name of Object.keys(changeEvent)) assert.ok(deliveries.some(({ label }) => label.startsWith(name + ".")));

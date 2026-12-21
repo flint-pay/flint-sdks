@@ -4,13 +4,13 @@ namespace Flint;
 /**
  * @property-read string $location_id
  * @property-read ?string $timezone
- * @property-read string $type
+ * @property-read ?string $type
  * @property-read ?string $window_end_at
  * @property-read ?string $window_start_at
  * Presence-aware response; omitted optional fields return null. */
-final class OrderReadHandoverCarryOut extends Model {
-    /** @param array{'location_id': string, 'timezone'?: string, 'type': string, 'window_end_at'?: string, 'window_start_at'?: string, ...}|object $values */
-    public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('OrderReadHandoverCarryOut')); }
+final class OrderHandoverReply extends Model {
+    /** @param array{'location_id': string, 'timezone'?: string, 'type'?: string, 'window_end_at'?: string, 'window_start_at'?: string, ...}|object $values */
+    public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('OrderHandoverReply')); }
     /** Active location with a complete address where the buyer receives the goods. Inventory and automatic tax use this location.
      * @return string
      */
@@ -21,10 +21,10 @@ final class OrderReadHandoverCarryOut extends Model {
      */
     public function getTimezone(): ?string { return $this->get('timezone'); }
     public function hasTimezone(): bool { return $this->has('timezone'); }
-    /** Selects whether goods are handed over at payment or held for pickup. Value enum: "carry_out".
-     * @return string
+    /** Selects whether goods are handed over at payment or held for pickup. Value enum: "carry_out", "pickup".
+     * @return ?string
      */
-    public function getType(): string { return $this->get('type'); }
+    public function getType(): ?string { return $this->get('type'); }
     public function hasType(): bool { return $this->has('type'); }
     /** End of the pickup window, as an RFC 3339 timestamp. Requires window_start_at and must be after it and at most 24 hours later. Format: date-time.
      * @return ?string

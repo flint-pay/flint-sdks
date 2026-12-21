@@ -182,10 +182,10 @@ export {
     makeDeliveryCallbackPricingStrategyRequest,
     makeDeliveryCallerSuppliedPricingStrategyRequest,
     makeDeliveryCountryConditionRequest,
-    makeDeliveryCustomerBooleanCondition,
-    makeDeliveryCustomerSegmentCondition
+    makeDeliveryCustomerBooleanCondition
 } from '../declarations/types-92.js';
 export {
+    makeDeliveryCustomerSegmentCondition,
     makeDeliveryDistanceRequest,
     makeDeliveryDistanceUnitPriceRequest,
     makeDeliveryEligibilityExpressionRequest,

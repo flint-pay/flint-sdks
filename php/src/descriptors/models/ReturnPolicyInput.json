@@ -1,1 +1,1 @@
-{"shared":"ReturnPolicy","dependencies":["MetadataMap","MoneyValue","ReturnPolicy","ReturnPolicyScope","ReturnRestockingFeePolicy","ReturnShippingPolicy","ReturnWindow","SharedCodec3007","SharedCodec3008","SharedCodec3025","SharedCodec3026","SharedCodec3027","SharedCodec3028"]}
+{"shared":"ReturnPolicy","dependencies":["MetadataMap","MoneyValue","ReturnPolicy","ReturnPolicyScope","ReturnRestockingFeePolicy","ReturnShippingPolicy","ReturnWindow","SharedCodec3009","SharedCodec3010","SharedCodec3027","SharedCodec3028","SharedCodec3029","SharedCodec3030"]}

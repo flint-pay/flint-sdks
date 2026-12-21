@@ -43,7 +43,7 @@ export type { MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } fro
 export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { NextAction, MoneyValue, MoneyMovementListMeta, MoneyMovementHistoryMeta } from '../declarations/types-49.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
-export type { UpdatePayoutDestinationRequestInput } from '../declarations/types-83.js';
+export type { UpdatePayoutDestinationRequestInput } from '../declarations/types-84.js';
 export type { DisputesAcceptParams } from '../declarations/types-28.js';
 export { makeMetadataPatchRequest, makeMoneyValue } from '../declarations/types-96.js';
 export { makeUpdatePayoutDestinationRequest } from '../declarations/types-102.js';

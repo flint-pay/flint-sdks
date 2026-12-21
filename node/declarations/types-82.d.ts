@@ -1,7 +1,7 @@
 import type { ExpandedOrderSummary, ExpandedOrderSummaryPreviousAttributes } from './types-28.js';
+import type { MerchantWebhookEnvelope, MetadataMap, MetadataPatchRequest, MetadataPatchRequestInput } from './types-48.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { ReturnActor, ResponseMeta } from './types-68.js';
-import type { MerchantWebhookEnvelope, MetadataMap, MetadataPatchRequest, MetadataPatchRequestInput } from './types-48.js';
 import type { Ticket, TicketVersionRequestInput, TaxIdentityPatch, TaxIdentityPatchInput } from './types-81.js';
 import type { InputValue } from '../runtime.js';
 import type { CheckInTicketRequestInput } from './types-6.js';
@@ -36,6 +36,122 @@ import type {
     UpdatePickupFulfillmentDetailsInput,
     UpdateServiceFulfillmentDetailsInput
 } from './types-84.js';
+export type TicketVoidedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "actor"?: ReturnActor;
+        "object": {
+            "admission_code"?: string;
+            "admission_code_last4": string;
+            "attendee_name": string | null;
+            "check_in_method": (("admission_code" | "manual" | (string & {})) | (null));
+            "checked_in_at": string | null;
+            "created_at": string;
+            "order"?: ExpandedOrderSummary;
+            "order_id": string;
+            "order_line_item_id": string;
+            "payment_link_id": string;
+            "payment_link_line_item_key"?: string;
+            "status": "issued" | "checked_in" | "voided" | (string & {});
+            "supported_actions": Array<"check_in" | "undo_check_in" | "void" | (string & {})>;
+            "ticket_id": string;
+            "ticket_number": string;
+            "tier_name"?: string;
+            "updated_at": string;
+            "version": number;
+            "voided_at": string | null;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "admission_code"?: ((string) | (null));
+            "admission_code_last4"?: ((string) | (null));
+            "attendee_name"?: ((string) | (null));
+            "check_in_method"?: (("admission_code" | "manual" | (string & {})) | (null));
+            "checked_in_at"?: ((string) | (null));
+            "created_at"?: ((string) | (null));
+            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
+            "order_id"?: ((string) | (null));
+            "order_line_item_id"?: ((string) | (null));
+            "payment_link_id"?: ((string) | (null));
+            "payment_link_line_item_key"?: ((string) | (null));
+            "status"?: (("issued" | "checked_in" | "voided" | (string & {})) | (null));
+            "supported_actions"?: ((Array<"check_in" | "undo_check_in" | "void" | (string & {})>) | (null));
+            "ticket_id"?: ((string) | (null));
+            "ticket_number"?: ((string) | (null));
+            "tier_name"?: ((string) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+            "voided_at"?: ((string) | (null));
+        });
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "ticket.voided";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "actor"?: ReturnActor;
+        "object": {
+            "admission_code"?: string;
+            "admission_code_last4": string;
+            "attendee_name": string | null;
+            "check_in_method": (("admission_code" | "manual" | (string & {})) | (null));
+            "checked_in_at": string | null;
+            "created_at": string;
+            "order"?: ExpandedOrderSummary;
+            "order_id": string;
+            "order_line_item_id": string;
+            "payment_link_id": string;
+            "payment_link_line_item_key"?: string;
+            "status": "issued" | "checked_in" | "voided" | (string & {});
+            "supported_actions": Array<"check_in" | "undo_check_in" | "void" | (string & {})>;
+            "ticket_id": string;
+            "ticket_number": string;
+            "tier_name"?: string;
+            "updated_at": string;
+            "version": number;
+            "voided_at": string | null;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "admission_code"?: ((string) | (null));
+            "admission_code_last4"?: ((string) | (null));
+            "attendee_name"?: ((string) | (null));
+            "check_in_method"?: (("admission_code" | "manual" | (string & {})) | (null));
+            "checked_in_at"?: ((string) | (null));
+            "created_at"?: ((string) | (null));
+            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
+            "order_id"?: ((string) | (null));
+            "order_line_item_id"?: ((string) | (null));
+            "payment_link_id"?: ((string) | (null));
+            "payment_link_line_item_key"?: ((string) | (null));
+            "status"?: (("issued" | "checked_in" | "voided" | (string & {})) | (null));
+            "supported_actions"?: ((Array<"check_in" | "undo_check_in" | "void" | (string & {})>) | (null));
+            "ticket_id"?: ((string) | (null));
+            "ticket_number"?: ((string) | (null));
+            "tier_name"?: ((string) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+            "voided_at"?: ((string) | (null));
+        });
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "ticket.voided";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "ticket.voided";
+});
 /**
  * The `ticket.voided` webhook payload for the `installed_merchants` event source. Fields shared by
  * partner webhook payloads.
@@ -5302,5 +5418,3 @@ export type UpdateGiftCardRequest = {
      */
     "external_reference_id"?: string | null;
 };
-/** The request body for: Update a gift card. minProperties: 1. */
-export type UpdateGiftCardRequestInput = UpdateGiftCardRequest;

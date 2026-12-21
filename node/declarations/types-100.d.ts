@@ -1,13 +1,14 @@
 import type { InputValue, Model } from '../runtime.js';
 import type {
+    ReturnProcessInspectionRequestInput,
     ReturnProcessReceiptRequestInput,
     ReturnProcessResolutionRequestInput,
     ReturnReceiptLineItemInputExcessInput,
     ReturnReceiptLineItemInputMatchedInput,
-    ReturnReceiptLineItemInputUnverifiedInput,
-    ReturnReceiptLineItemRequestInput
+    ReturnReceiptLineItemInputUnverifiedInput
 } from './types-70.js';
 import type {
+    ReturnReceiptLineItemRequestInput,
     ReturnReplacementLineItemInputBundleInput,
     ReturnReplacementLineItemInputCustomInput,
     ReturnReplacementLineItemInputVariantInput,
@@ -45,10 +46,10 @@ import type {
     SaveMePaymentMethodRequestInput,
     SavePaymentMethodRequestInput,
     ScheduleFulfillmentRequestInput,
-    SellerTaxAttestationRequestInput,
-    SendNotificationContactConfirmationRequestInput
+    SellerTaxAttestationRequestInput
 } from './types-73.js';
 import type {
+    SendNotificationContactConfirmationRequestInput,
     SendOrderReceiptRequestInput,
     SendPaymentIntentReceiptRequestInput,
     ShopListingInputBundleInput,
@@ -72,9 +73,9 @@ import type {
     SkipMeSubscriptionCycleRequestInput,
     SkipSubscriptionCycleRequestInput,
     SplitReversalRequestInput,
-    StartFulfillmentRequestInput,
-    SubscribedLineRequestModelInput
+    StartFulfillmentRequestInput
 } from './types-75.js';
+export declare function makeReturnProcessInspectionRequest(value: InputValue<ReturnProcessInspectionRequestInput>): Model<ReturnProcessInspectionRequestInput>;
 export declare function makeReturnProcessReceiptRequest(value: InputValue<ReturnProcessReceiptRequestInput>): Model<ReturnProcessReceiptRequestInput>;
 export declare function makeReturnProcessResolutionRequest(value: InputValue<ReturnProcessResolutionRequestInput>): Model<ReturnProcessResolutionRequestInput>;
 export declare function makeReturnReceiptLineItemInputExcess(value: InputValue<ReturnReceiptLineItemInputExcessInput>): Model<ReturnReceiptLineItemInputExcessInput>;
@@ -139,4 +140,3 @@ export declare function makeSkipMeSubscriptionCycleRequest(value: InputValue<Ski
 export declare function makeSkipSubscriptionCycleRequest(value: InputValue<SkipSubscriptionCycleRequestInput>): Model<SkipSubscriptionCycleRequestInput>;
 export declare function makeSplitReversalRequest(value: InputValue<SplitReversalRequestInput>): Model<SplitReversalRequestInput>;
 export declare function makeStartFulfillmentRequest(value: InputValue<StartFulfillmentRequestInput>): Model<StartFulfillmentRequestInput>;
-export declare function makeSubscribedLineRequestModel(value: InputValue<SubscribedLineRequestModelInput>): Model<SubscribedLineRequestModelInput>;

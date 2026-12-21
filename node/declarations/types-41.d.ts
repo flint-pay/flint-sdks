@@ -440,9 +440,9 @@ import type {
     TestClockReadyEvent,
     TicketCheckedInEvent,
     TicketCreatedEvent,
-    TicketUpdatedEvent,
-    TicketVoidedEvent
+    TicketUpdatedEvent
 } from './types-81.js';
+import type { TicketVoidedEvent } from './types-82.js';
 /**
  * The `invoice.updated` webhook payload for the `merchant` event source. Fields shared by merchant
  * webhook payloads.

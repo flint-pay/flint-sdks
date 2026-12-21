@@ -52,10 +52,9 @@ import type {
     OrdersRepriceDiscountsParams,
     OrdersResolveInventoryExceptionParams,
     OrdersRetryEditRefundParams,
-    OrdersSendReceiptParams,
-    OrdersUpdateChargeParams
+    OrdersSendReceiptParams
 } from '../declarations/types-53.js';
-import type { OrdersUpdateLineItemParams, OrdersUpdateParams } from '../declarations/types-54.js';
+import type { OrdersUpdateChargeParams, OrdersUpdateLineItemParams, OrdersUpdateParams } from '../declarations/types-54.js';
 import type { PayOrderResponse, PayOrderResult } from '../declarations/types-56.js';
 import type { RequestOptions } from '../declarations/types-67.js';
 import type { RetryOrderEditRefundResponse, RetryOrderEditRefundResult } from '../declarations/types-68.js';
@@ -105,7 +104,6 @@ export type {
     OrdersResolveInventoryExceptionParams,
     OrdersRetryEditRefundParams,
     OrdersSendReceiptParams,
-    OrdersUpdateChargeParams,
     OrderTaxExemption,
     OrderTaxLocation,
     OrderTaxRequestInput,
@@ -256,9 +254,7 @@ export type {
     OrderGiftCardEstimate,
     OrderGiftCardAllocation,
     OrderGiftCardSettlement,
-    OrderHandover,
-    OrderHandoverCarryOut,
-    OrderHandoverPickup,
+    OrderHandoverReply,
     OrderHandoverRequestInput,
     OrderHandoverInputCarryOutInput,
     OrderHandoverInputPickupInput,
@@ -284,7 +280,7 @@ export type {
     ResolveOrderInventoryExceptionRequestInput,
     RetryOrderEditRefundRequestInput
 } from '../declarations/types-68.js';
-export type { OrdersUpdateParams, OrdersUpdateLineItemParams } from '../declarations/types-54.js';
+export type { OrdersUpdateParams, OrdersUpdateChargeParams, OrdersUpdateLineItemParams } from '../declarations/types-54.js';
 export type { ClientOptions, CloseOrderRequestInput } from '../declarations/types-8.js';
 export type { LoyaltyRewardRefRequestInput, ManualDiscountRequestInput, LoyaltyRewardRefRequest } from '../declarations/types-45.js';
 export type { MoneyValueInput, MoneyValue, NextAction } from '../declarations/types-49.js';
@@ -488,10 +484,10 @@ export {
     makeCreateOrderDiscountLoyaltyReward,
     makeCreateOrderDiscountManual,
     makeCreateOrderDiscountPromotion,
-    makeCreateOrderEditRequest,
-    makeCreateOrderLineItemInputBundle
+    makeCreateOrderEditRequest
 } from '../declarations/types-90.js';
 export {
+    makeCreateOrderLineItemInputBundle,
     makeCreateOrderLineItemInputCustom,
     makeCreateOrderLineItemInputVariant,
     makeCreateOrderLineItemRequest,
@@ -507,8 +503,8 @@ export {
     makeDeliveryAddressRequest,
     makeDeliveryChargeTaxCalculationRequestModel
 } from '../declarations/types-92.js';
-export { makeDeliverySelectionRecipientRequest } from '../declarations/types-93.js';
 export {
+    makeDeliverySelectionRecipientRequest,
     makeDimensionsRequest,
     makeGiftCardPurchaseDetailsRequest,
     makeGiftCardPurchaseRecipientPatchRequest,
@@ -599,8 +595,9 @@ export {
     makeResolveOrderInventoryExceptionRequest,
     makeRetryOrderEditRefundRequest
 } from '../declarations/types-99.js';
-export { makeSendOrderReceiptRequest, makeSubscribedLineRequestModel } from '../declarations/types-100.js';
+export { makeSendOrderReceiptRequest } from '../declarations/types-100.js';
 export {
+    makeSubscribedLineRequestModel,
     makeSubscriptionDeliveryDestinationInputAddress,
     makeSubscriptionDeliveryDestinationInputCustomerAddress,
     makeSubscriptionDeliveryDestinationRequest,

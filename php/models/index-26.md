@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# PaymentMethodArchivedMerchantEventInput to PayoutSettingsUpdatedMerchantEventInput
+# PaymentMethodArchivedInstalledMerchantsEventInput to PayoutSettingsUpdatedInstalledMerchantsEventInput
 
+- [PaymentMethodArchivedInstalledMerchantsEventInput](PaymentMethodArchivedInstalledMerchantsEventInput.md)
 - [PaymentMethodArchivedMerchantEventInput](PaymentMethodArchivedMerchantEventInput.md)
 - [PaymentMethodConsentInput](PaymentMethodConsentInput.md)
 - [PaymentMethodConsentPreviousAttributesInput](PaymentMethodConsentPreviousAttributesInput.md)
@@ -101,5 +102,4 @@
 - [PayoutSettingsAutomaticIntervalChangeInput](PayoutSettingsAutomaticIntervalChangeInput.md)
 - [PayoutSettingsResponseInput](PayoutSettingsResponseInput.md)
 - [PayoutSettingsUpdatedInstalledMerchantsEventInput](PayoutSettingsUpdatedInstalledMerchantsEventInput.md)
-- [PayoutSettingsUpdatedMerchantEventInput](PayoutSettingsUpdatedMerchantEventInput.md)
 

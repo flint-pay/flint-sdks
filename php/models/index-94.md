@@ -1,11 +1,7 @@
 [Model index](../MODELS.md)
 
-# OrderPaidMerchantEventDataObjectCustomFieldAnswersItemCheckbox to OrderEditCanceledInstalledMerchantsEvent
+# OrderPaidMerchantEventRequest to OrderEditCompletedMerchantEventRequest
 
-- [OrderPaidMerchantEventDataObjectCustomFieldAnswersItemCheckbox](OrderPaidMerchantEventDataObjectCustomFieldAnswersItemCheckbox.md)
-- [OrderPaidMerchantEventDataObject](OrderPaidMerchantEventDataObject.md)
-- [OrderPaidMerchantEventDataPreviousAttributes](OrderPaidMerchantEventDataPreviousAttributes.md)
-- [OrderPaidMerchantEventData](OrderPaidMerchantEventData.md)
 - [OrderPaidMerchantEventRequest](OrderPaidMerchantEventRequest.md)
 - [OrderPaidMerchantEvent](OrderPaidMerchantEvent.md)
 - [OrderPaidInstalledMerchantsEventDataObjectCustomFieldAnswersItemText](OrderPaidInstalledMerchantsEventDataObjectCustomFieldAnswersItemText.md)
@@ -102,4 +98,8 @@
 - [OrderEditCanceledInstalledMerchantsEventData](OrderEditCanceledInstalledMerchantsEventData.md)
 - [OrderEditCanceledInstalledMerchantsEventSource](OrderEditCanceledInstalledMerchantsEventSource.md)
 - [OrderEditCanceledInstalledMerchantsEvent](OrderEditCanceledInstalledMerchantsEvent.md)
+- [OrderEditCompletedMerchantEventDataObject](OrderEditCompletedMerchantEventDataObject.md)
+- [OrderEditCompletedMerchantEventDataPreviousAttributes](OrderEditCompletedMerchantEventDataPreviousAttributes.md)
+- [OrderEditCompletedMerchantEventData](OrderEditCompletedMerchantEventData.md)
+- [OrderEditCompletedMerchantEventRequest](OrderEditCompletedMerchantEventRequest.md)
 

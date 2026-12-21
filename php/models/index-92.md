@@ -1,11 +1,7 @@
 [Model index](../MODELS.md)
 
-# LoyaltyProgramUpdatedInstalledMerchantsEvent to ModifierSetGroupPreviousAttributes
+# LoyaltyRewardArchivedMerchantEventData to ModifierSetArchivedMerchantEvent
 
-- [LoyaltyProgramUpdatedInstalledMerchantsEvent](LoyaltyProgramUpdatedInstalledMerchantsEvent.md)
-- [LoyaltyRewardArchivedMerchantEventDataObject](LoyaltyRewardArchivedMerchantEventDataObject.md)
-- [LoyaltyRewardDiscountPreviousAttributes](LoyaltyRewardDiscountPreviousAttributes.md)
-- [LoyaltyRewardArchivedMerchantEventDataPreviousAttributes](LoyaltyRewardArchivedMerchantEventDataPreviousAttributes.md)
 - [LoyaltyRewardArchivedMerchantEventData](LoyaltyRewardArchivedMerchantEventData.md)
 - [LoyaltyRewardArchivedMerchantEventRequest](LoyaltyRewardArchivedMerchantEventRequest.md)
 - [LoyaltyRewardArchivedMerchantEvent](LoyaltyRewardArchivedMerchantEvent.md)
@@ -102,4 +98,8 @@
 - [ModifierGroupPreviousAttributes](ModifierGroupPreviousAttributes.md)
 - [ModifierOverridePreviousAttributes](ModifierOverridePreviousAttributes.md)
 - [ModifierSetGroupPreviousAttributes](ModifierSetGroupPreviousAttributes.md)
+- [ModifierSetArchivedMerchantEventDataPreviousAttributes](ModifierSetArchivedMerchantEventDataPreviousAttributes.md)
+- [ModifierSetArchivedMerchantEventData](ModifierSetArchivedMerchantEventData.md)
+- [ModifierSetArchivedMerchantEventRequest](ModifierSetArchivedMerchantEventRequest.md)
+- [ModifierSetArchivedMerchantEvent](ModifierSetArchivedMerchantEvent.md)
 

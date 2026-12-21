@@ -1,11 +1,7 @@
 [Model index](../MODELS.md)
 
-# SubscriptionUpdatedMerchantEventData to TicketVoidedInstalledMerchantsEvent
+# SubscriptionUpdatedInstalledMerchantsEventDataObject to TicketVoidedInstalledMerchantsEvent
 
-- [SubscriptionUpdatedMerchantEventData](SubscriptionUpdatedMerchantEventData.md)
-- [SubscriptionUpdatedMerchantEventRequest](SubscriptionUpdatedMerchantEventRequest.md)
-- [SubscriptionUpdatedMerchantEvent](SubscriptionUpdatedMerchantEvent.md)
-- [SubscriptionUpdatedInstalledMerchantsEventDataActor](SubscriptionUpdatedInstalledMerchantsEventDataActor.md)
 - [SubscriptionUpdatedInstalledMerchantsEventDataObject](SubscriptionUpdatedInstalledMerchantsEventDataObject.md)
 - [SubscriptionUpdatedInstalledMerchantsEventDataPreviousAttributes](SubscriptionUpdatedInstalledMerchantsEventDataPreviousAttributes.md)
 - [SubscriptionUpdatedInstalledMerchantsEventData](SubscriptionUpdatedInstalledMerchantsEventData.md)

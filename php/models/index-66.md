@@ -1,11 +1,7 @@
 [Model index](../MODELS.md)
 
-# SetupCollectionStripePreviousAttributes to OrderPlacedOnAccountEventDataObjectCustomFieldAnswersItemDropdown
+# SubscriptionGiftRecipientPreviousAttributes to OrderAuthorizationAmountsPreviousAttributes
 
-- [SetupCollectionStripePreviousAttributes](SetupCollectionStripePreviousAttributes.md)
-- [SetupCollectionPreviousAttributes](SetupCollectionPreviousAttributes.md)
-- [SubscriptionIntervalOptionPreviousAttributes](SubscriptionIntervalOptionPreviousAttributes.md)
-- [SubscriptionEndAfterCyclesPreviousAttributes](SubscriptionEndAfterCyclesPreviousAttributes.md)
 - [SubscriptionGiftRecipientPreviousAttributes](SubscriptionGiftRecipientPreviousAttributes.md)
 - [CheckoutSubscriptionTermsPreviousAttributesLineItemsItem](CheckoutSubscriptionTermsPreviousAttributesLineItemsItem.md)
 - [CheckoutSubscriptionPricePhasePreviousAttributes](CheckoutSubscriptionPricePhasePreviousAttributes.md)
@@ -102,4 +98,8 @@
 - [OrderPlacedOnAccountEventDataObjectCustomFieldAnswersItemText](OrderPlacedOnAccountEventDataObjectCustomFieldAnswersItemText.md)
 - [OrderPlacedOnAccountEventDataObjectCustomFieldAnswersItemTextarea](OrderPlacedOnAccountEventDataObjectCustomFieldAnswersItemTextarea.md)
 - [OrderPlacedOnAccountEventDataObjectCustomFieldAnswersItemDropdown](OrderPlacedOnAccountEventDataObjectCustomFieldAnswersItemDropdown.md)
+- [OrderPlacedOnAccountEventDataObjectCustomFieldAnswersItemCheckbox](OrderPlacedOnAccountEventDataObjectCustomFieldAnswersItemCheckbox.md)
+- [WebhookSnapshotFulfillment](WebhookSnapshotFulfillment.md)
+- [OrderPlacedOnAccountEventDataObject](OrderPlacedOnAccountEventDataObject.md)
+- [OrderAuthorizationAmountsPreviousAttributes](OrderAuthorizationAmountsPreviousAttributes.md)
 

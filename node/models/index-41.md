@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# SubscriptionPlanLineItemInputVariantInput to TaxComponentRequestRequestInput
+# SubscriptionPlanLineItemInputVariant to TaxComponentRequestPreviousAttributes
 
+- [SubscriptionPlanLineItemInputVariant](SubscriptionPlanLineItemInputVariant.md)
 - [SubscriptionPlanLineItemInputVariantInput](SubscriptionPlanLineItemInputVariantInput.md)
 - [SubscriptionPlanLineItemPreviousAttributes](SubscriptionPlanLineItemPreviousAttributes.md)
 - [SubscriptionPlanLineItemRequest](SubscriptionPlanLineItemRequest.md)
@@ -101,5 +102,4 @@
 - [TaxComponentRequest](TaxComponentRequest.md)
 - [TaxComponentRequestModelInput](TaxComponentRequestModelInput.md)
 - [TaxComponentRequestPreviousAttributes](TaxComponentRequestPreviousAttributes.md)
-- [TaxComponentRequestRequestInput](TaxComponentRequestRequestInput.md)
 

@@ -14,7 +14,7 @@ import type {
     ReadinessMerchantAccountSessionPreviousAttributes,
     ReadinessAction
 } from './types-65.js';
-import type { SendNotificationContactConfirmationRequestInput } from './types-73.js';
+import type { SendNotificationContactConfirmationRequestInput } from './types-74.js';
 import type { CLIDeviceRequestInput, CLIContextsRequestInput, CLIReauthorizeRequestInput } from './types-5.js';
 export type ModifierSetUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
     & ({

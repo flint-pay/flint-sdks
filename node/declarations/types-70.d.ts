@@ -11,7 +11,6 @@ import type { OrderLineItemModifier, OrderLineItemModifierPreviousAttributes } f
 import type { SelectedProductOption, SelectedProductOptionPreviousAttributes } from './types-73.js';
 import type {
     ReturnRestockingFeePolicy,
-    ReturnShippingPolicy,
     ReturnRestockingFeePolicyRequestInput,
     ReturnReplacementLineItemRequest,
     ReturnResolutionAdjustmentRequest,
@@ -21,6 +20,7 @@ import type {
     ReturnResource
 } from './types-71.js';
 import type {
+    ReturnShippingPolicy,
     ReturnWindow,
     ReturnShippingPolicyRequestInput,
     ReturnWindowRequestInput,
@@ -36,6 +36,45 @@ import type { ReturnDisposition, ReturnInspection } from './types-69.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { WebhookSnapshotReturnDisposition } from './types-86.js';
 import type { ReturnActor, ReturnActorPreviousAttributes } from './types-68.js';
+/**
+ * An order line item to return, with the quantity, return reason, and optionally a note and the
+ * resolution the buyer wants.
+ */
+export type ReturnLineItemRequestInput = {
+    /**
+     * Note about this line. Some return reasons require one. Surrounding whitespace is trimmed
+     * before length validation. A supplied value cannot be blank; use null where clearing is
+     * supported. minLength: 1.
+     */
+    "buyer_note"?: string;
+    /**
+     * ID of the fulfillment the units were delivered in. minLength: 1. Example:
+     * "ful_01KEZF7C00F24WVSTTWR1FQX5T".
+     */
+    "fulfillment_id"?: string;
+    /**
+     * ID of the order line item being returned. minLength: 1. Example:
+     * "li_01KEZF7C008YPRCK7VDKTGWR31".
+     */
+    "order_line_item_id": string;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "requested_quantity": number;
+    /**
+     * Outcome requested for this line. Eligibility checks it against the policy's allowed
+     * resolution types. Value enum: "refund", "exchange", "replacement", "no_monetary_action",
+     * "store_credit".
+     */
+    "requested_resolution_type"?: "refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit";
+    /** ID of one variant of the same product. Set only for an exchange request. minLength: 1. */
+    "requested_variant"?: string;
+    /** ID of one variant of the same product. Set only for an exchange request. minLength: 1. */
+    "requested_variant_id"?: string;
+    /**
+     * ID of the return reason for this line. The reason must be active. minLength: 1. Example:
+     * "rrsn_01KEZF7C00SEE2T4EYP1NXAH3E".
+     */
+    "return_reason_id": string;
+};
 /** The value of a return line: unit price, subtotal, discount, tax, and total. */
 export type ReturnLineItemValue = {
     /**
@@ -4237,29 +4276,3 @@ export type ReturnReceiptLineItemRequest = ({
     | (Exclude<ReturnReceiptLineItemInputUnverified & object, readonly unknown[]>)
     | (Exclude<ReturnReceiptLineItemInputExcess & object, readonly unknown[]>)
     | (Record<string, unknown>));
-/**
- * One line of received merchandise: a matched return line, excess quantity, or an unverified item.
- */
-export type ReturnReceiptLineItemRequestInput = ({
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "quantity": number;
-    /**
-     * The expected Return line. Required for matched and excess merchandise. minLength: 1.
-     * Example: "retli_01KEZF7C00R813VR7ECXS062QG".
-     */
-    "return_line_item_id"?: string;
-    /**
-     * Whether this observation matches a Return line, is unverified merchandise, or is known
-     * excess merchandise. Value enum: "matched", "unverified", "excess".
-     */
-    "type": "matched" | "unverified" | "excess";
-    /**
-     * A buyer or catalog identity observation that has not been matched to a Return line.
-     * Merchandise received in a return that does not match an expected return line, described by
-     * name, SKU, and description.
-     */
-    "unverified_item"?: ReturnUnverifiedItemInput;
-})
-    & ((Exclude<ReturnReceiptLineItemInputMatchedInput & object, readonly unknown[]>)
-    | (Exclude<ReturnReceiptLineItemInputUnverifiedInput & object, readonly unknown[]>)
-    | (Exclude<ReturnReceiptLineItemInputExcessInput & object, readonly unknown[]>));

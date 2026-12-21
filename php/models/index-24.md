@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# OrderTaxRequestInput to PaymentCollectionInput
+# OrderTaxPreviousAttributesInput to PaymentClientActionURLPreviousAttributesInput
 
+- [OrderTaxPreviousAttributesInput](OrderTaxPreviousAttributesInput.md)
 - [OrderTaxRequestInput](OrderTaxRequestInput.md)
 - [OrderTaxUpdateRequestInput](OrderTaxUpdateRequestInput.md)
 - [OrderUpdatedInstalledMerchantsEventInput](OrderUpdatedInstalledMerchantsEventInput.md)
@@ -101,5 +102,4 @@
 - [PaymentClientActionStripePreviousAttributesInput](PaymentClientActionStripePreviousAttributesInput.md)
 - [PaymentClientActionURLInput](PaymentClientActionURLInput.md)
 - [PaymentClientActionURLPreviousAttributesInput](PaymentClientActionURLPreviousAttributesInput.md)
-- [PaymentCollectionInput](PaymentCollectionInput.md)
 

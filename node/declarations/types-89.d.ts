@@ -1,5 +1,6 @@
 import type { InputValue, Model } from '../runtime.js';
 import type {
+    CreateAPIKeyRequestRestrictedInput,
     CreateBundleComponentRequestInput,
     CreateBundleRequestInput,
     CreateCategoryRequestInput,
@@ -66,9 +67,9 @@ import type {
     CreateFulfillmentRequestDigitalInput,
     CreateFulfillmentRequestLocalDeliveryInput,
     CreateFulfillmentRequestPickupInput,
-    CreateFulfillmentRequestServiceInput,
-    CreateFulfillmentRequestShipmentInput
+    CreateFulfillmentRequestServiceInput
 } from './types-11.js';
+export declare function makeCreateAPIKeyRequestRestricted(value: InputValue<CreateAPIKeyRequestRestrictedInput>): Model<CreateAPIKeyRequestRestrictedInput>;
 export declare function makeCreateBundleComponentRequest(value: InputValue<CreateBundleComponentRequestInput>): Model<CreateBundleComponentRequestInput>;
 export declare function makeCreateBundleRequest(value: InputValue<CreateBundleRequestInput>): Model<CreateBundleRequestInput>;
 export declare function makeCreateCategoryRequest(value: InputValue<CreateCategoryRequestInput>): Model<CreateCategoryRequestInput>;
@@ -134,4 +135,3 @@ export declare function makeCreateFulfillmentRequestDigital(value: InputValue<Cr
 export declare function makeCreateFulfillmentRequestLocalDelivery(value: InputValue<CreateFulfillmentRequestLocalDeliveryInput>): Model<CreateFulfillmentRequestLocalDeliveryInput>;
 export declare function makeCreateFulfillmentRequestPickup(value: InputValue<CreateFulfillmentRequestPickupInput>): Model<CreateFulfillmentRequestPickupInput>;
 export declare function makeCreateFulfillmentRequestService(value: InputValue<CreateFulfillmentRequestServiceInput>): Model<CreateFulfillmentRequestServiceInput>;
-export declare function makeCreateFulfillmentRequestShipment(value: InputValue<CreateFulfillmentRequestShipmentInput>): Model<CreateFulfillmentRequestShipmentInput>;

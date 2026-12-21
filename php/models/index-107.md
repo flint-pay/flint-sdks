@@ -1,11 +1,7 @@
 [Model index](../MODELS.md)
 
-# SubscriptionPausedInstalledMerchantsEventDataObject to SubscriptionUpdatedMerchantEventDataPreviousAttributes
+# SubscriptionPausedInstalledMerchantsEvent to SubscriptionUpdatedInstalledMerchantsEventDataActor
 
-- [SubscriptionPausedInstalledMerchantsEventDataObject](SubscriptionPausedInstalledMerchantsEventDataObject.md)
-- [SubscriptionPausedInstalledMerchantsEventDataPreviousAttributes](SubscriptionPausedInstalledMerchantsEventDataPreviousAttributes.md)
-- [SubscriptionPausedInstalledMerchantsEventData](SubscriptionPausedInstalledMerchantsEventData.md)
-- [SubscriptionPausedInstalledMerchantsEventSource](SubscriptionPausedInstalledMerchantsEventSource.md)
 - [SubscriptionPausedInstalledMerchantsEvent](SubscriptionPausedInstalledMerchantsEvent.md)
 - [SubscriptionPaymentSucceededMerchantEventDataActor](SubscriptionPaymentSucceededMerchantEventDataActor.md)
 - [SubscriptionPaymentSucceededMerchantEventDataObject](SubscriptionPaymentSucceededMerchantEventDataObject.md)
@@ -102,4 +98,8 @@
 - [SubscriptionUpdatedMerchantEventDataActor](SubscriptionUpdatedMerchantEventDataActor.md)
 - [SubscriptionUpdatedMerchantEventDataObject](SubscriptionUpdatedMerchantEventDataObject.md)
 - [SubscriptionUpdatedMerchantEventDataPreviousAttributes](SubscriptionUpdatedMerchantEventDataPreviousAttributes.md)
+- [SubscriptionUpdatedMerchantEventData](SubscriptionUpdatedMerchantEventData.md)
+- [SubscriptionUpdatedMerchantEventRequest](SubscriptionUpdatedMerchantEventRequest.md)
+- [SubscriptionUpdatedMerchantEvent](SubscriptionUpdatedMerchantEvent.md)
+- [SubscriptionUpdatedInstalledMerchantsEventDataActor](SubscriptionUpdatedInstalledMerchantsEventDataActor.md)
 

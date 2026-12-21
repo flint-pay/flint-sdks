@@ -1,4 +1,15 @@
 import type {
+    ReturnReceiptLineItemInputExcessInput,
+    ReturnReceiptLineItemInputMatchedInput,
+    ReturnReceiptLineItemInputUnverifiedInput,
+    ReturnReceiptLineItemPreviousAttributes,
+    ReturnReceiptLineItem,
+    ReturnPolicyEvaluation,
+    ReturnPolicyEvaluationPreviousAttributes,
+    ReturnReceipt
+} from './types-70.js';
+import type { ReturnUnverifiedItemInput, ReturnSourceSystemPreviousAttributes, ReturnSourceSystem } from './types-72.js';
+import type {
     ReturnDispositionPreviousAttributes,
     ReturnFinancialSummary,
     ReturnFinancialSummaryPreviousAttributes,
@@ -10,14 +21,6 @@ import type {
     ReturnInspection,
     ReturnLineItem
 } from './types-69.js';
-import type {
-    ReturnReceiptLineItemPreviousAttributes,
-    ReturnReceiptLineItem,
-    ReturnPolicyEvaluation,
-    ReturnPolicyEvaluationPreviousAttributes,
-    ReturnReceipt
-} from './types-70.js';
-import type { ReturnSourceSystemPreviousAttributes, ReturnSourceSystem } from './types-72.js';
 import type { MerchantWebhookEnvelope, MetadataMap } from './types-48.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
 import type {
@@ -61,6 +64,32 @@ import type { ConfirmReturnResolutionRequestInput } from './types-9.js';
 import type { ImportsCancelParams } from './types-33.js';
 import type { ReleaseReturnResolutionRequestInput } from './types-67.js';
 import type { UpdateReturnResolutionRequestInput } from './types-84.js';
+/**
+ * One line of received merchandise: a matched return line, excess quantity, or an unverified item.
+ */
+export type ReturnReceiptLineItemRequestInput = ({
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "quantity": number;
+    /**
+     * The expected Return line. Required for matched and excess merchandise. minLength: 1.
+     * Example: "retli_01KEZF7C00R813VR7ECXS062QG".
+     */
+    "return_line_item_id"?: string;
+    /**
+     * Whether this observation matches a Return line, is unverified merchandise, or is known
+     * excess merchandise. Value enum: "matched", "unverified", "excess".
+     */
+    "type": "matched" | "unverified" | "excess";
+    /**
+     * A buyer or catalog identity observation that has not been matched to a Return line.
+     * Merchandise received in a return that does not match an expected return line, described by
+     * name, SKU, and description.
+     */
+    "unverified_item"?: ReturnUnverifiedItemInput;
+})
+    & ((Exclude<ReturnReceiptLineItemInputMatchedInput & object, readonly unknown[]>)
+    | (Exclude<ReturnReceiptLineItemInputUnverifiedInput & object, readonly unknown[]>)
+    | (Exclude<ReturnReceiptLineItemInputExcessInput & object, readonly unknown[]>));
 export type ReturnReceiptPreviousAttributes = {
     /**
      * Why this observation replaces an earlier one. Send with `supersedes_return_receipt_id` or
@@ -11061,12 +11090,4 @@ export type ReturnShipmentLineItemAllocationRequestInput = {
      * "retli_01KEZF7C00R813VR7ECXS062QG".
      */
     "return_line_item_id": string;
-};
-/** Who pays for return shipping in a return policy: the merchant or the buyer. */
-export type ReturnShippingPolicy = {
-    /**
-     * Who pays for shipping the goods back. This states your policy and charges nothing. Value
-     * enum: "merchant", "buyer".
-     */
-    "payer": "merchant" | "buyer" | (string & {});
 };

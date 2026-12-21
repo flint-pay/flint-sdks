@@ -1,6 +1,6 @@
 [Model index](../MODELS.md)
 
-# OrderDeliveryDestinationRecipientRequestInput to OrderPartiallyRefundedInstalledMerchantsEvent
+# OrderDeliveryDestinationRecipientRequestInput to OrderPartiallyPaidMerchantEvent
 
 - [OrderDeliveryDestinationRecipientRequestInput](OrderDeliveryDestinationRecipientRequestInput.md)
 - [OrderDeliveryDestinationRequest](OrderDeliveryDestinationRequest.md)
@@ -60,6 +60,7 @@
 - [OrderHandoverPickup](OrderHandoverPickup.md)
 - [OrderHandoverPickupPreviousAttributes](OrderHandoverPickupPreviousAttributes.md)
 - [OrderHandoverPreviousAttributes](OrderHandoverPreviousAttributes.md)
+- [OrderHandoverReply](OrderHandoverReply.md)
 - [OrderHandoverRequestInput](OrderHandoverRequestInput.md)
 - [OrderInventoryExceptionCreatedInstalledMerchantsEvent](OrderInventoryExceptionCreatedInstalledMerchantsEvent.md)
 - [OrderInventoryExceptionCreatedMerchantEvent](OrderInventoryExceptionCreatedMerchantEvent.md)
@@ -101,5 +102,4 @@
 - [OrderPaidMerchantEvent](OrderPaidMerchantEvent.md)
 - [OrderPartiallyPaidInstalledMerchantsEvent](OrderPartiallyPaidInstalledMerchantsEvent.md)
 - [OrderPartiallyPaidMerchantEvent](OrderPartiallyPaidMerchantEvent.md)
-- [OrderPartiallyRefundedInstalledMerchantsEvent](OrderPartiallyRefundedInstalledMerchantsEvent.md)
 

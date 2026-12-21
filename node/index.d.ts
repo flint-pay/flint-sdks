@@ -52,12 +52,12 @@ export {
     makeCallerSuppliedDeliveryOutcomeRequest,
     makeCallerSuppliedDeliveryOutcomeRequestAvailable,
     makeCallerSuppliedDeliveryOutcomeRequestCannotCalculate,
-    makeCallerSuppliedDeliveryOutcomeRequestUnavailable,
     makeCLIContextsRequest,
     makeCLIDeviceRequest,
     makeCLIReauthorizeRequest,
     WebhookStreamWithheld,
     WebhookSubscription,
+    WebhookTestEvent,
     WebhookTestEventResponse,
     Weight,
     WeightPreviousAttributes,
@@ -77,6 +77,7 @@ export {
 } from './declarations/types-87.js';
 export {
     workloadIdentityCredentials,
+    makeUpdateReturnReplacementLineItemInputVariant,
     makeUpdateReturnReplacementLineItemRequest,
     makeUpdateReturnRequest,
     makeUpdateReturnResolutionAdjustmentRequest,
@@ -494,9 +495,9 @@ export type {
     TestClockReadyEvent,
     TicketCheckedInEvent,
     TicketCreatedEvent,
-    TicketUpdatedEvent,
-    TicketVoidedEvent
+    TicketUpdatedEvent
 } from './declarations/types-81.js';
+export type { TicketVoidedEvent } from './declarations/types-82.js';
 export type { VerifiedWebhook } from './declarations/types-85.js';
 export {
     ClientOptions,
@@ -688,6 +689,7 @@ export {
 } from './declarations/types-1.js';
 export {
     RequestOptions,
+    RefundTenderAllocationInputGiftCardRedemptionInput,
     RefundTenderAllocationInputPaymentIntent,
     RefundTenderAllocationInputPaymentIntentInput,
     RefundTenderAllocationPreviousAttributes,
@@ -734,7 +736,6 @@ export {
     ReportSucceeded,
     ReportSucceededPreviousAttributes,
     RepriceDiscountsRequestInput,
-    ResendLicenseKeyRequestInput,
     RefundsCreateParams,
     ReportsCreateParams,
     RefundsGetParams,
@@ -1076,6 +1077,7 @@ export {
     CancelReturnResolutionResponse
 } from './declarations/types-5.js';
 export {
+    makeCallerSuppliedDeliveryOutcomeRequestUnavailable,
     makeCancelFulfillmentRequest,
     makeCancelGiftCardNotificationRequest,
     makeCancelInventoryCountRequest,
@@ -1138,8 +1140,7 @@ export {
     makeConsumeInventoryReservationRequest,
     makeCreateAPIKeyRequest,
     makeCreateAPIKeyRequestFull,
-    makeCreateAPIKeyRequestReadOnly,
-    makeCreateAPIKeyRequestRestricted
+    makeCreateAPIKeyRequestReadOnly
 } from './declarations/types-88.js';
 export {
     CapabilityReadiness,
@@ -1330,6 +1331,7 @@ export {
     ConfirmReturnResolutionResponse
 } from './declarations/types-9.js';
 export {
+    makeCreateAPIKeyRequestRestricted,
     makeCreateBundleComponentRequest,
     makeCreateBundleRequest,
     makeCreateCategoryRequest,
@@ -1392,8 +1394,7 @@ export {
     makeCreateFulfillmentRequestDigital,
     makeCreateFulfillmentRequestLocalDelivery,
     makeCreateFulfillmentRequestPickup,
-    makeCreateFulfillmentRequestService,
-    makeCreateFulfillmentRequestShipment
+    makeCreateFulfillmentRequestService
 } from './declarations/types-89.js';
 export {
     CreateCreditNoteAllocationRequestInput,
@@ -1528,6 +1529,7 @@ export {
     CreateInventoryReceiptRequestInput
 } from './declarations/types-11.js';
 export {
+    makeCreateFulfillmentRequestShipment,
     makeCreateGiftCardFundingDispositionRequest,
     makeCreateGiftCardImportEntriesRequest,
     makeCreateGiftCardLoadRequest,
@@ -1590,8 +1592,7 @@ export {
     makeCreateOrderDiscountLoyaltyReward,
     makeCreateOrderDiscountManual,
     makeCreateOrderDiscountPromotion,
-    makeCreateOrderEditRequest,
-    makeCreateOrderLineItemInputBundle
+    makeCreateOrderEditRequest
 } from './declarations/types-90.js';
 export {
     CreateInventoryReservationRequest,
@@ -1726,6 +1727,7 @@ export {
     CreatePayoutRequest
 } from './declarations/types-13.js';
 export {
+    makeCreateOrderLineItemInputBundle,
     makeCreateOrderLineItemInputCustom,
     makeCreateOrderLineItemInputVariant,
     makeCreateOrderLineItemRequest,
@@ -1788,8 +1790,7 @@ export {
     makeCreateRiskPreviewRequest,
     makeCreateRiskPreviewRequestInline,
     makeCreateRiskPreviewRequestStoredRule,
-    makeCreateRiskRuleRequest,
-    makeCreateSandboxRequest
+    makeCreateRiskRuleRequest
 } from './declarations/types-91.js';
 export {
     CreatePayoutRequestInput,
@@ -1924,6 +1925,7 @@ export {
     CreateReturnResolutionResponse
 } from './declarations/types-15.js';
 export {
+    makeCreateSandboxRequest,
     makeCreateServiceFulfillmentDetails,
     makeCreateShipmentRequest,
     makeCreateShipmentRequestOutbound,
@@ -1986,8 +1988,7 @@ export {
     makeDeliveryChargeTaxCalculationRequestModel,
     makeDeliveryCoordinateRequest,
     makeDeliveryCountryConditionRequest,
-    makeDeliveryCustomerBooleanCondition,
-    makeDeliveryCustomerSegmentCondition
+    makeDeliveryCustomerBooleanCondition
 } from './declarations/types-92.js';
 export {
     CreditNoteIssueAllocationRequestInput,
@@ -2240,6 +2241,7 @@ export {
     DeliveryExternalPricingStrategy
 } from './declarations/types-20.js';
 export {
+    makeDeliveryCustomerSegmentCondition,
     makeDeliveryDistanceRequest,
     makeDeliveryDistanceUnitPriceRequest,
     makeDeliveryEligibilityExpressionRequest,
@@ -2302,8 +2304,7 @@ export {
     makeDeliveryRateTablePricingStrategyRequest,
     makeDeliveryRecipientRequirementRequest,
     makeDeliveryScheduleWindowRuleRequest,
-    makeDeliverySelectionInstructionsRequest,
-    makeDeliverySelectionRecipientRequest
+    makeDeliverySelectionInstructionsRequest
 } from './declarations/types-93.js';
 export {
     DeliveryExternalPricingStrategyPreviousAttributes,
@@ -2681,6 +2682,7 @@ export {
     DeliverySelectionsReleaseParams
 } from './declarations/types-26.js';
 export {
+    makeDeliverySelectionRecipientRequest,
     makeDeliveryStateConditionRequest,
     makeDeliveryTieredPricingStrategyInputQuantityOrMoney,
     makeDeliveryTieredPricingStrategyInputWeight,
@@ -2743,8 +2745,7 @@ export {
     makeInlineModifierGroupRequest,
     makeInventoryAdjustmentConditionChangeLineRequest,
     makeInventoryAdjustmentQuantityLineRequest,
-    makeInventoryAdjustmentSetLineRequest,
-    makeInventoryAllocationPolicyConfigurationRequest
+    makeInventoryAdjustmentSetLineRequest
 } from './declarations/types-94.js';
 export {
     DeliveryZoneUpdatedInstalledMerchantsEvent,
@@ -3240,6 +3241,7 @@ export {
     InventoryCountsUpdateParams
 } from './declarations/types-34.js';
 export {
+    makeInventoryAllocationPolicyConfigurationRequest,
     makeInventoryAllocationPolicyLocation,
     makeInventoryBackorderPolicyRequest,
     makeInventoryCountObservationRequest,
@@ -3302,8 +3304,7 @@ export {
     makeLicenseKeyVersionRequest,
     makeLineItemFulfillmentOriginRequestModel,
     makeLineItemFulfillmentRequestModel,
-    makeLinkCustomerGuestPurchasesRequest,
-    makeLocationCoordinateRequest
+    makeLinkCustomerGuestPurchasesRequest
 } from './declarations/types-95.js';
 export {
     InventoryLevel,
@@ -3837,6 +3838,7 @@ export {
     LoyaltyAccountsUpdateParams
 } from './declarations/types-43.js';
 export {
+    makeLocationCoordinateRequest,
     makeLookupEmailPreferencesRequest,
     makeLookupGiftCardRequest,
     makeLookupLicenseKeyRequest,
@@ -3899,8 +3901,7 @@ export {
     makeOAuthTokenRequestTokenExchange,
     makeOnboardingAdvanceRequest,
     makeOnboardingProfileRequest,
-    makeOnboardingStartRequest,
-    makeOnboardingVerifyEmailRequest
+    makeOnboardingStartRequest
 } from './declarations/types-96.js';
 export {
     LoyaltyItemEarningRuleCreateRequest,
@@ -4277,6 +4278,7 @@ export {
     OnboardingVerifyEmailParams
 } from './declarations/types-50.js';
 export {
+    makeOnboardingVerifyEmailRequest,
     makeOrderCalculatedChargeTaxRequest,
     makeOrderCalculatedLineItemTaxRequest,
     makeOrderChargeInputAmount,
@@ -4335,7 +4337,6 @@ export {
     makePauseSubscriptionRequest,
     makePaymentLimitSettingsPatch,
     makePaymentLinkCustomFieldPatchRequest,
-    makePaymentLinkCustomFieldRequest,
     makePayOrderRequest,
     makePayOrderRequestConfirmPaymentIntents,
     makePayOrderRequestPay,
@@ -4379,6 +4380,7 @@ export {
     OrderHandoverPickup,
     OrderHandoverPickupPreviousAttributes,
     OrderHandoverPreviousAttributes,
+    OrderHandoverReply,
     OrderHandoverRequestInput,
     OrderInventoryExceptionCreatedInstalledMerchantsEvent,
     OrderInventoryExceptionCreatedMerchantEvent,
@@ -4401,10 +4403,10 @@ export {
     OrderLineItemModifierPreviousAttributes,
     OrderLineItemModifierRequest,
     OrderLineItemModifierRequestModelInput,
-    OrderLineItemPreviousAttributes,
     OrderEditPreviewsCreateParams
 } from './declarations/types-51.js';
 export {
+    OrderLineItemPreviousAttributes,
     OrderLineItemRefundable,
     OrderLineItemRefundablePreviousAttributes,
     OrderLineItemsListResponse,
@@ -4462,10 +4464,10 @@ export {
     OrderTaxCalculationInputExternalInput,
     OrderTaxCalculationRequest,
     OrderTaxCalculationRequestInput,
-    OrderTaxCallbackEvaluation,
-    OrderTaxCallbackEvaluationPreviousAttributes
+    OrderTaxCallbackEvaluation
 } from './declarations/types-52.js';
 export {
+    OrderTaxCallbackEvaluationPreviousAttributes,
     OrderTaxComponentRequest,
     OrderTaxComponentRequestInput,
     OrderTaxExemption,
@@ -4527,8 +4529,7 @@ export {
     OrdersRepriceDiscountsParams,
     OrdersResolveInventoryExceptionParams,
     OrdersRetryEditRefundParams,
-    OrdersSendReceiptParams,
-    OrdersUpdateChargeParams
+    OrdersSendReceiptParams
 } from './declarations/types-53.js';
 export {
     Package,
@@ -4566,7 +4567,6 @@ export {
     PartnerAppInstallWithEndedAccess,
     PartnerAppInstallWithEndedAccessResponse,
     PartnerAppListResponse,
-    PartnerAppMerchantActionRouting,
     PackagesCreateParams,
     PackagesCreateItemParams,
     PackagesDeleteItemParams,
@@ -4585,12 +4585,14 @@ export {
     PackagesMarkShippedParams,
     PartnerAppInstallsRevokeParams,
     OrdersUpdateParams,
+    OrdersUpdateChargeParams,
     OrdersUpdateLineItemParams,
     PackagesUpdateParams,
     PackagesUpdateItemParams,
     PackagesVoidParams
 } from './declarations/types-54.js';
 export {
+    PartnerAppMerchantActionRouting,
     PartnerAppMerchantActionRoutingPreviousAttributes,
     PartnerAppMerchantReadiness,
     PartnerAppMerchantReadinessAxis,
@@ -4635,7 +4637,6 @@ export {
     PauseSubscriptionRequest,
     PauseSubscriptionRequestInput,
     PayOrderRequest,
-    PayOrderRequestConfirmPaymentIntents,
     PartnerAppsAcceptPlatformTermsParams,
     PartnerAppsCreateParams,
     PartnerAppsCreateCredentialParams,
@@ -4699,8 +4700,8 @@ export {
     PaymentIntentProcessingInstalledMerchantsEvent,
     PaymentIntentProcessingMerchantEvent,
     PaymentIntentRead,
-    PaymentIntentReadResponse,
     PayOrderRequestInput,
+    PayOrderRequestConfirmPaymentIntents,
     PayOrderRequestConfirmPaymentIntentsInput,
     PayOrderRequestPay,
     PayOrderRequestPayInput,
@@ -4712,6 +4713,7 @@ export {
     PayOrderResult
 } from './declarations/types-56.js';
 export {
+    PaymentIntentReadResponse,
     PaymentIntentRequiresActionInstalledMerchantsEvent,
     PaymentIntentRequiresActionMerchantEvent,
     PaymentIntentRequiresCaptureInstalledMerchantsEvent,
@@ -4759,7 +4761,6 @@ export {
     PaymentLinkLineItemInputCustomFixed,
     PaymentLinkLineItemInputCustomFixedInput,
     PaymentLinkLineItemInputCustomVariable,
-    PaymentLinkLineItemInputCustomVariableInput,
     PaymentIntentsBlockAttemptSignalsParams,
     PaymentIntentsCancelParams,
     PaymentIntentsCaptureParams,
@@ -4773,6 +4774,7 @@ export {
     PaymentIntentsUpdateParams
 } from './declarations/types-57.js';
 export {
+    makePaymentLinkCustomFieldRequest,
     makePaymentLinkCustomTextConfig,
     makePaymentLinkCustomTextPatchRequest,
     makePaymentLinkEventConfigPatchRequest,
@@ -4835,10 +4837,10 @@ export {
     makePromotionRuleGroupRequest,
     makePromotionRuleRequest,
     makePromotionRuleValueRequest,
-    makePromotionSchedulePatch,
-    makePromotionScheduleRequest
+    makePromotionSchedulePatch
 } from './declarations/types-98.js';
 export {
+    PaymentLinkLineItemInputCustomVariableInput,
     PaymentLinkLineItemInputVariant,
     PaymentLinkLineItemInputVariantInput,
     PaymentLinkLineItemPatchInputBundle,
@@ -4887,7 +4889,6 @@ export {
     PaymentMethodFailedMerchantEvent,
     PaymentMethodListResponse,
     PaymentMethodResponse,
-    PaymentMethodUpdatedInstalledMerchantsEvent,
     PaymentLinksCreateParams,
     PaymentMethodDomainsCreateParams,
     PaymentLinksGetParams,
@@ -4900,6 +4901,7 @@ export {
     PaymentMethodDomainsUpdateParams
 } from './declarations/types-58.js';
 export {
+    PaymentMethodUpdatedInstalledMerchantsEvent,
     PaymentMethodUpdatedMerchantEvent,
     PaymentMethodWithSetup,
     PaymentProcessingFeeDetail,
@@ -4948,7 +4950,6 @@ export {
     PaymentSplitPreviousAttributes,
     PaymentSplitRequest,
     PaymentSplitRequestInput,
-    PaymentSplitResponse,
     PaymentReviewsApproveParams,
     PaymentMethodsCreateParams,
     PaymentReviewsDeclineParams,
@@ -4962,6 +4963,7 @@ export {
 export {
     PaymentsAccount,
     PaymentsAccountPreviousAttributes,
+    PaymentSplitResponse,
     PaymentSplitReversal,
     PaymentSplitReversalPreviousAttributes,
     PaymentVolumeBucket,
@@ -5004,7 +5006,6 @@ export {
     PayoutsCreateParams,
     PayoutDestinationsDeleteParams,
     PaymentSplitsGetParams,
-    PayoutsGetParams,
     PayoutDestinationsGetParams,
     PayoutSettingsGetParams,
     PaymentSplitsListParams,
@@ -5059,7 +5060,7 @@ export {
     PriceListPrice,
     PriceListPriceAddition,
     PriceListPriceListResponse,
-    PriceListPriceRequest,
+    PayoutsGetParams,
     PlatformFeesGetParams,
     PlatformFeeBalanceTransactionsGetParams,
     PlatformFeePayoutsGetParams,
@@ -5070,6 +5071,7 @@ export {
     PlatformFeesListParams
 } from './declarations/types-61.js';
 export {
+    PriceListPriceRequest,
     PriceListPriceRequestInput,
     PriceListPriceResponse,
     PriceListResourceResponse,
@@ -5116,7 +5118,6 @@ export {
     ProductVariantCreatedMerchantEvent,
     ProductVariantListResponse,
     ProductVariantMatch,
-    ProductVariantPreviousAttributes,
     PriceListsCreateParams,
     PriceListsCreatePricesParams,
     PricePreviewsCreateParams,
@@ -5130,6 +5131,7 @@ export {
     PriceListsUpdatePriceParams
 } from './declarations/types-62.js';
 export {
+    ProductVariantPreviousAttributes,
     ProductVariantRequest,
     ProductVariantRequestInput,
     ProductVariantResponse,
@@ -5171,7 +5173,6 @@ export {
     PromotionCombinesWith,
     PromotionCombinesWithPatch,
     PromotionCombinesWithPatchInput,
-    PromotionCombinesWithPreviousAttributes,
     ProductsCreateParams,
     ProductsCreateVariantParams,
     PromotionCodesCreateParams,
@@ -5191,6 +5192,7 @@ export {
     PromotionCodesUpdateParams
 } from './declarations/types-63.js';
 export {
+    PromotionCombinesWithPreviousAttributes,
     PromotionCombinesWithRequestInput,
     PromotionCreatedInstalledMerchantsEvent,
     PromotionCreatedMerchantEvent,
@@ -5247,7 +5249,6 @@ export {
     PublicCatalogModifierInputCatalogInput,
     PublicCatalogModifierInputText,
     PublicCatalogModifierInputTextInput,
-    PublicCatalogModifierRequest,
     PromotionsCreateParams,
     PromotionsDeleteParams,
     PromotionsGetParams,
@@ -5255,6 +5256,7 @@ export {
     PromotionsUpdateParams
 } from './declarations/types-64.js';
 export {
+    makePromotionScheduleRequest,
     makePromotionSettingsRequest,
     makePublicCatalogModifierInputCatalog,
     makePublicCatalogModifierInputText,
@@ -5317,10 +5319,10 @@ export {
     makeReturnPolicyScopeIncludeRequest,
     makeReturnPolicyScopeRequest,
     makeReturnProcessDecision,
-    makeReturnProcessDispositionRequest,
-    makeReturnProcessInspectionRequest
+    makeReturnProcessDispositionRequest
 } from './declarations/types-99.js';
 export {
+    PublicCatalogModifierRequest,
     PublicCatalogModifierRequestInput,
     PublicCatalogOption,
     PublicCatalogOptionValue,
@@ -5373,7 +5375,6 @@ export {
     ReadinessAxisPreviousAttributes,
     ReadinessMerchantAccountSession,
     ReadinessMerchantAccountSessionPreviousAttributes,
-    ReadinessRecommendation,
     ReadersCreateParams,
     ReadersCreateConnectionSessionParams,
     PublishReturnPolicyRevisionResponse,
@@ -5384,6 +5385,7 @@ export {
     ReadersUpdateParams
 } from './declarations/types-65.js';
 export {
+    ReadinessRecommendation,
     ReadinessRecommendationPreviousAttributes,
     ReadinessRequirementError,
     ReadinessRequirementErrorPreviousAttributes,
@@ -5442,10 +5444,10 @@ export {
     RefundTaxBreakdownRefundPreviousAttributes,
     RefundTenderAllocation,
     RefundTenderAllocationInputGiftCardRedemption,
-    RefundTenderAllocationInputGiftCardRedemptionInput,
     RefundPreviewsCreateParams
 } from './declarations/types-66.js';
 export {
+    ResendLicenseKeyRequestInput,
     ResendWebhookDeliveryRequest,
     ResendWebhookDeliveryRequestInput,
     ResetDemoSessionRequest,
@@ -5502,12 +5504,12 @@ export {
     ReturnCompletionBlockerPreviousAttributes,
     ReturnCreatedInstalledMerchantsEvent,
     ReturnCreatedMerchantEvent,
-    ReturnDecisionRecordedInstalledMerchantsEvent,
     ResourceTimelinesGetParams,
     RetryReturnDispositionResponse,
     RetryReturnResolutionResponse
 } from './declarations/types-68.js';
 export {
+    ReturnDecisionRecordedInstalledMerchantsEvent,
     ReturnDecisionRecordedMerchantEvent,
     ReturnDisposition,
     ReturnDispositionCreatedInstalledMerchantsEvent,
@@ -5557,7 +5559,6 @@ export {
     ReturnLineItemEligibilityPreviousAttributes,
     ReturnLineItemPreviousAttributes,
     ReturnLineItemRequest,
-    ReturnLineItemRequestInput,
     ReturnDispositionsCancelParams,
     ReturnDispositionsCreateParams,
     ReturnInspectionsCreateParams,
@@ -5569,6 +5570,7 @@ export {
     ReturnDispositionsRetryParams
 } from './declarations/types-69.js';
 export {
+    ReturnLineItemRequestInput,
     ReturnLineItemValue,
     ReturnLineItemValuePreviousAttributes,
     ReturnPolicy,
@@ -5617,7 +5619,6 @@ export {
     ReturnReceiptLineItemInputUnverifiedInput,
     ReturnReceiptLineItemPreviousAttributes,
     ReturnReceiptLineItemRequest,
-    ReturnReceiptLineItemRequestInput,
     ReturnPoliciesCreateParams,
     ReturnPoliciesCreateRevisionParams,
     ReturnPreviewsCreateParams,
@@ -5634,6 +5635,7 @@ export {
     ReturnReasonsUpdateParams
 } from './declarations/types-70.js';
 export {
+    makeReturnProcessInspectionRequest,
     makeReturnProcessReceiptRequest,
     makeReturnProcessResolutionRequest,
     makeReturnReceiptLineItemInputExcess,
@@ -5696,10 +5698,10 @@ export {
     makeSkipMeSubscriptionCycleRequest,
     makeSkipSubscriptionCycleRequest,
     makeSplitReversalRequest,
-    makeStartFulfillmentRequest,
-    makeSubscribedLineRequestModel
+    makeStartFulfillmentRequest
 } from './declarations/types-100.js';
 export {
+    ReturnReceiptLineItemRequestInput,
     ReturnReceiptPreviousAttributes,
     ReturnReceiptSupersededInstalledMerchantsEvent,
     ReturnReceiptSupersededMerchantEvent,
@@ -5745,7 +5747,6 @@ export {
     ReturnRestockingFeePolicy,
     ReturnRestockingFeePolicyRequestInput,
     ReturnShipmentLineItemAllocationRequestInput,
-    ReturnShippingPolicy,
     ReturnResolutionsCancelParams,
     ReturnResolutionsConfirmParams,
     ReturnReceiptsCreateParams,
@@ -5761,6 +5762,7 @@ export {
     ReturnReceiptsVerifyLineItemParams
 } from './declarations/types-71.js';
 export {
+    ReturnShippingPolicy,
     ReturnShippingPolicyRequestInput,
     ReturnSourceSystem,
     ReturnSourceSystemPreviousAttributes,
@@ -5796,7 +5798,6 @@ export {
     RiskPredicateNodeComparison,
     RiskPredicateNodeComparisonRequestInput,
     RiskPredicateNodeIn,
-    RiskPredicateNodeInList,
     ReturnsCancelParams,
     ReturnsCancelLineItemParams,
     ReturnsCompleteParams,
@@ -5826,6 +5827,7 @@ export {
     ReturnsWaiveLineItemInspectionParams
 } from './declarations/types-72.js';
 export {
+    RiskPredicateNodeInList,
     RiskPredicateNodeInListRequestInput,
     RiskPredicateNodeInRequestInput,
     RiskPredicateNodeIsMissing,
@@ -5877,7 +5879,6 @@ export {
     SelectedProductOptionPreviousAttributes,
     SellerTaxAttestationRequest,
     SellerTaxAttestationRequestInput,
-    SendNotificationContactConfirmationRequestInput,
     RiskPreviewsCreateParams,
     RiskRulesCreateParams,
     SandboxesCreateParams,
@@ -5892,6 +5893,7 @@ export {
     RiskRulesUpdateParams
 } from './declarations/types-73.js';
 export {
+    SendNotificationContactConfirmationRequestInput,
     SendOrderReceiptRequest,
     SendOrderReceiptRequestInput,
     SendPaymentIntentReceiptRequestInput,
@@ -5945,7 +5947,6 @@ export {
     SettingsGetEffectiveParams,
     SettingsGetParams,
     ShipmentsGetParams,
-    ShopsGetParams,
     ShopsGetListingPublicParams,
     ShipmentsListParams,
     SettingsUpdateParams,
@@ -6010,7 +6011,7 @@ export {
     SubscriptionBillingScheduleRequest,
     SubscriptionBillingScheduleRequestInput,
     SubscriptionBillingScheduleUpdateInputExternal,
-    SubscriptionBillingScheduleUpdateInputExternalInput,
+    ShopsGetParams,
     ShopsGetPublicParams,
     ShopsListListingsParams,
     ShopsListParams,
@@ -6018,6 +6019,7 @@ export {
     ShopsUpdateParams
 } from './declarations/types-75.js';
 export {
+    makeSubscribedLineRequestModel,
     makeSubscriptionBillingScheduleInputExternal,
     makeSubscriptionBillingScheduleInputFlint,
     makeSubscriptionBillingScheduleRequest,
@@ -6080,10 +6082,10 @@ export {
     makeUpdateBundleComponentRequest,
     makeUpdateBundleRequest,
     makeUpdateCategoryRequest,
-    makeUpdateCheckoutSessionRequest,
-    makeUpdateCreditNoteRequest
+    makeUpdateCheckoutSessionRequest
 } from './declarations/types-101.js';
 export {
+    SubscriptionBillingScheduleUpdateInputExternalInput,
     SubscriptionBillingScheduleUpdateInputFlint,
     SubscriptionBillingScheduleUpdateInputFlintInput,
     SubscriptionBillingScheduleUpdateRequest,
@@ -6136,13 +6138,13 @@ export {
     SubscriptionDeliveryMigrationResponse,
     SubscriptionDeliveryOption,
     SubscriptionDeliveryPauseUpcomingInstalledMerchantsEvent,
-    SubscriptionDeliveryPauseUpcomingMerchantEvent,
     SubscriptionDeliveryMigrationsCreateParams,
     SubscriptionDeliveryMigrationsGetParams,
     SubscriptionDeliveryMigrationsListFailuresParams,
     SubscriptionDeliveryMigrationsListParams
 } from './declarations/types-76.js';
 export {
+    SubscriptionDeliveryPauseUpcomingMerchantEvent,
     SubscriptionDeliveryPreviousAttributes,
     SubscriptionDeliveryRequest,
     SubscriptionDeliveryRequestInput,
@@ -6194,7 +6196,6 @@ export {
     SubscriptionPaymentRetryCreatedMerchantEvent,
     SubscriptionPaymentRetryFailedInstalledMerchantsEvent,
     SubscriptionPaymentRetryFailedMerchantEvent,
-    SubscriptionPaymentRetryListResponse,
     SubscriptionOffersCreateParams,
     SubscriptionOffersDeleteParams,
     SubscriptionOffersGetParams,
@@ -6202,6 +6203,7 @@ export {
     SubscriptionOffersUpdateParams
 } from './declarations/types-77.js';
 export {
+    SubscriptionPaymentRetryListResponse,
     SubscriptionPaymentRetryResponse,
     SubscriptionPaymentRetrySucceededInstalledMerchantsEvent,
     SubscriptionPaymentRetrySucceededMerchantEvent,
@@ -6254,7 +6256,6 @@ export {
     SubscriptionQuantityChangeLineItemRequest,
     SubscriptionQuantityChangeLineItemRequestInput,
     SubscriptionQuantityChangePreview,
-    SubscriptionQuantityChangeResult,
     SubscriptionPlansCreateParams,
     SubscriptionPreviewsCreateParams,
     SubscriptionPlansDeleteParams,
@@ -6263,6 +6264,7 @@ export {
     SubscriptionPlansUpdateParams
 } from './declarations/types-78.js';
 export {
+    SubscriptionQuantityChangeResult,
     SubscriptionQuantityChangeResultResponse,
     SubscriptionReactivatedInstalledMerchantsEvent,
     SubscriptionReactivatedMerchantEvent,
@@ -6320,8 +6322,7 @@ export {
     SubscriptionsListLineItemsParams,
     SubscriptionsListPaymentRetriesParams,
     SubscriptionsListParams,
-    SubscriptionsPauseParams,
-    SubscriptionsRemovePromotionsParams
+    SubscriptionsPauseParams
 } from './declarations/types-79.js';
 export {
     TaxBreakdown,
@@ -6360,7 +6361,6 @@ export {
     TaxConnectionSellerAttestationPreviousAttributes,
     TaxCountryCoverage,
     TaxCountryCoveragePreviousAttributes,
-    TaxCurrencyConversion,
     TaxCalculationCallbacksCheckConnectionParams,
     TaxConnectionConnectParams,
     TaxCalculationCallbacksCreateParams,
@@ -6374,6 +6374,7 @@ export {
     TaxConnectionGetRegistrationParams,
     TaxCalculationCallbacksListParams,
     TaxConnectionListRegistrationsParams,
+    SubscriptionsRemovePromotionsParams,
     SubscriptionsRenewParams,
     SubscriptionsResumeParams,
     TaxCalculationCallbacksRotateSecretParams,
@@ -6384,6 +6385,7 @@ export {
     TaxConnectionUpdateRegistrationParams
 } from './declarations/types-80.js';
 export {
+    TaxCurrencyConversion,
     TaxCurrencyConversionPreviousAttributes,
     TaxDefaultCalculation,
     TaxDefaultCalculationRequestInput,
@@ -6496,7 +6498,6 @@ export {
     UpdateFulfillmentRequest,
     UpdateFulfillmentRequestInput,
     UpdateGiftCardRequest,
-    UpdateGiftCardRequestInput,
     TicketsCheckInParams,
     TicketsGetParams,
     TicketsListParams,
@@ -6507,6 +6508,7 @@ export {
     TicketsVoidParams
 } from './declarations/types-82.js';
 export {
+    makeUpdateCreditNoteRequest,
     makeUpdateCustomerAddressRequest,
     makeUpdateCustomerEmailPreferencesRequest,
     makeUpdateCustomerRequest,
@@ -6569,10 +6571,10 @@ export {
     makeUpdateReturnPolicyRequest,
     makeUpdateReturnReasonRequest,
     makeUpdateReturnReplacementLineItemInputBundle,
-    makeUpdateReturnReplacementLineItemInputCustom,
-    makeUpdateReturnReplacementLineItemInputVariant
+    makeUpdateReturnReplacementLineItemInputCustom
 } from './declarations/types-102.js';
 export {
+    UpdateGiftCardRequestInput,
     UpdateInventoryAllocationPolicyRequest,
     UpdateInventoryAllocationPolicyRequestInput,
     UpdateInventoryCountRequest,
@@ -6635,10 +6637,10 @@ export {
     UpdatePaymentLinkRequestInput,
     UpdatePaymentMethodDomainRequest,
     UpdatePaymentMethodDomainRequestInput,
-    UpdatePayoutDestinationRequest,
-    UpdatePayoutDestinationRequestInput
+    UpdatePayoutDestinationRequest
 } from './declarations/types-83.js';
 export {
+    UpdatePayoutDestinationRequestInput,
     UpdatePayoutSettingsRequest,
     UpdatePayoutSettingsRequestInput,
     UpdatePickupFulfillmentDetails,
@@ -6697,7 +6699,6 @@ export {
     UpdateShopRequest,
     UpdateShopRequestInput,
     UpdateSubscriptionLineItemRequest,
-    UpdateSubscriptionLineItemRequestInput,
     UpdateReturnResponse,
     UpdateReturnLineItemResponse,
     UpdateReturnPolicyResponse,
@@ -6705,6 +6706,7 @@ export {
     UpdateReturnResolutionResponse
 } from './declarations/types-84.js';
 export {
+    UpdateSubscriptionLineItemRequestInput,
     UpdateSubscriptionOfferRequest,
     UpdateSubscriptionOfferRequestInput,
     UpdateSubscriptionPlanLineItemInputBundle,
@@ -6761,7 +6763,6 @@ export {
     WebhookEndpointWithSecret,
     WebhookEndpointWithSecretResponse,
     WebhookDeliveriesCreateParams,
-    WebhookEndpointsCreateParams,
     WebhookDeliveriesGetParams,
     WebhookDeliveriesListParams,
     WebhookDeliveriesListAttemptsParams,
@@ -6821,7 +6822,7 @@ export {
     WebhookStreamDisconnect,
     WebhookStreamGap,
     WebhookStreamReady,
-    WebhookStreamTestEvent,
+    WebhookEndpointsCreateParams,
     WebhookEndpointsCreateTestEventParams,
     WebhookEndpointsDeleteParams,
     WebhookEndpointsGetParams,

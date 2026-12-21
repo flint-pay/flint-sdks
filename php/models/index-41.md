@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# DeliveryMethodListResponse to PayoutDestinationListResponse
+# DeliveryLocationSetListResponse to PaymentSplitListResponse
 
+- [DeliveryLocationSetListResponse](DeliveryLocationSetListResponse.md)
 - [DeliveryMethodListResponse](DeliveryMethodListResponse.md)
 - [DeliveryProfileListResponse](DeliveryProfileListResponse.md)
 - [DeliveryQuoteListResponse](DeliveryQuoteListResponse.md)
@@ -101,5 +102,4 @@
 - [PaymentMethodListResponse](PaymentMethodListResponse.md)
 - [PaymentReviewListResponse](PaymentReviewListResponse.md)
 - [PaymentSplitListResponse](PaymentSplitListResponse.md)
-- [PayoutDestinationListResponse](PayoutDestinationListResponse.md)
 

@@ -1,6 +1,5 @@
 import type {
     SubscriptionBillingScheduleUpdateInputExternal,
-    SubscriptionBillingScheduleUpdateInputExternalInput,
     SubscriptionBillingHoldPreviousAttributes,
     SubscriptionBillingScheduleRequest,
     SubscriptionBillingScheduleRequestInput,
@@ -58,6 +57,16 @@ import type { DeliveryRecipientResource } from './types-25.js';
 import type { Address, AddressRequestInput } from './types-0.js';
 import type { InputValue } from '../runtime.js';
 import type { CreateSubscriptionDeliveryMigrationRequestInput } from './types-15.js';
+/** The `external` variant of `SubscriptionBillingScheduleUpdateInput`. */
+export type SubscriptionBillingScheduleUpdateInputExternalInput = {
+    /**
+     * Future date at which Flint attempts the next charge. Omit to preserve the date or send null
+     * to clear it. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     */
+    "next_billing_at"?: string | globalThis.Date | null;
+    /** Who supplies billing dates after this update. Value enum: "external". */
+    "owner": "external";
+};
 /** The `flint` variant of `SubscriptionBillingScheduleUpdateInput`. */
 export type SubscriptionBillingScheduleUpdateInputFlint = {
     /**
@@ -18062,32 +18071,4 @@ export type SubscriptionDeliveryPauseUpcomingInstalledMerchantsEvent = (Exclude<
          */
         "sandbox_id"?: string;
     });
-});
-/**
- * The `subscription.delivery_pause_upcoming` webhook payload for the `merchant` event source.
- * Fields shared by merchant webhook payloads.
- */
-export type SubscriptionDeliveryPauseUpcomingMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  actor (Optional): {@link ReturnActor}. Who caused this event, captured when the change
-     * commits. Omitted when the event predates actor attribution or attribution is unavailable.
-     * Who performed a return action: a buyer, merchant, integration, or the system, with an
-     * optional ID. object (Required): {@link WebhookSubscription}. The resource snapshot, without
-     * expansions. Webhooks omit no additional fields.
-     */
-    "data"?: {
-        /**
-         * Who caused this event, captured when the change commits. Omitted when the event predates
-         * actor attribution or attribution is unavailable. Who performed a return action: a buyer,
-         * merchant, integration, or the system, with an optional ID.
-         */
-        "actor"?: ReturnActor;
-        /** The resource snapshot, without expansions. Webhooks omit no additional fields. */
-        "object": WebhookSubscription;
-    };
-    /** Value enum: "merchant". */
-    "event_source"?: "merchant" | (string & {});
-    /** Value enum: "subscription.delivery_pause_upcoming". */
-    "event_type"?: "subscription.delivery_pause_upcoming";
 });

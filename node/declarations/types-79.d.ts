@@ -1,10 +1,7 @@
+import type { Order } from './types-50.js';
+import type { OrderPaymentAttempt } from './types-52.js';
+import type { Subscription, SubscriptionBillingHoldPreviousAttributes } from './types-75.js';
 import type { ResponseMeta, ReturnActor } from './types-68.js';
-import type {
-    SubscriptionQuantityChangeResult,
-    SubscriptionPromotionPreviousAttributes,
-    SubscriptionPlanTermsRequest,
-    SubscriptionPlanTermsRequestInput
-} from './types-78.js';
 import type {
     ExpandedCustomerSummaryPreviousAttributes,
     ExpandedPaymentMethodSummaryPreviousAttributes,
@@ -16,7 +13,6 @@ import type { MoneyValuePreviousAttributes, MoneyValue } from './types-49.js';
 import type { PartnerWebhookEnvelope, PauseSubscriptionRequestInput } from './types-55.js';
 import type { PaymentErrorSummaryPreviousAttributes } from './types-56.js';
 import type { PlatformFeeRulePreviousAttributes } from './types-61.js';
-import type { SubscriptionBillingHoldPreviousAttributes, Subscription } from './types-75.js';
 import type {
     SubscriptionCancellationDetailsPreviousAttributes,
     SubscriptionDeliveryHoldPreviousAttributes,
@@ -34,9 +30,12 @@ import type {
     SubscriptionOfferTermsRequest,
     SubscriptionOfferTermsRequestInput
 } from './types-77.js';
+import type {
+    SubscriptionPromotionPreviousAttributes,
+    SubscriptionPlanTermsRequest,
+    SubscriptionPlanTermsRequestInput
+} from './types-78.js';
 import type { WebhookSubscription } from './types-87.js';
-import type { Order } from './types-50.js';
-import type { OrderPaymentAttempt } from './types-52.js';
 import type { Address, AddressRequest, AddressRequestInput, AddressPreviousAttributes } from './types-0.js';
 import type { CheckoutTaxCalculation, CheckoutTaxCalculationPreviousAttributes } from './types-8.js';
 import type { InputValue } from '../runtime.js';
@@ -48,7 +47,34 @@ import type { CreateSubscriptionRequestInput } from './types-16.js';
 import type { ImportsCancelParams } from './types-33.js';
 import type { CustomersListAddressesParams } from './types-19.js';
 import type { CreditNotesListAllocationsParams } from './types-17.js';
-import type { RemoveSubscriptionPromotionsRequestInput } from './types-67.js';
+/**
+ * The subscription and any immediate prorated billing outcome. A decline leaves the subscription
+ * unchanged.
+ */
+export type SubscriptionQuantityChangeResult = {
+    /**
+     * The resolved billing timing for this quantity change. Value enum: "prorated_now",
+     * "next_renewal", "period_end".
+     */
+    "billing_starts": "prorated_now" | "next_renewal" | "period_end" | (string & {});
+    /**
+     * The proration order, including a closed unpaid order on decline. Null when billing_starts is
+     * next_renewal or period_end, or the net charge is zero. anyOf[1] (Value): {@link Order}. A
+     * customer's purchase and its payment and fulfillment progress. anyOf[2] (Value): null.
+     */
+    "order": ((Order) | (null));
+    /**
+     * The payment attempt, including declines. Null when billing_starts is next_renewal or
+     * period_end, or the net charge is zero. anyOf[1] (Value): {@link OrderPaymentAttempt}. An
+     * attempt to pay an order. anyOf[2] (Value): null.
+     */
+    "order_payment_attempt": ((OrderPaymentAttempt) | (null));
+    /**
+     * The updated subscription, or the unchanged subscription when payment fails. A customer's
+     * recurring purchase.
+     */
+    "subscription": Subscription;
+};
 /** A response containing `SubscriptionQuantityChangeResult` data. */
 export type SubscriptionQuantityChangeResultResponse = {
     /**
@@ -13225,27 +13251,6 @@ export type SubscriptionsPauseParams = (InputValue<PauseSubscriptionRequestInput
     "expected_version"?: never;
     "pause_duration_cycles"?: never;
 })
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type SubscriptionsRemovePromotionsParams = (InputValue<RemoveSubscriptionPromotionsRequestInput>)
     & {
     /**
      * Merchant this request acts for. Required with an app-level partner app token; optional with

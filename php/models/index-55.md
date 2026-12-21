@@ -1,6 +1,6 @@
 [Model index](../MODELS.md)
 
-# DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleGiftCardPurchaseRecipient to DisputeResponseSessionClientSession
+# DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleGiftCardPurchaseRecipient to FulfillmentEvent
 
 - [DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleGiftCardPurchaseRecipient](DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleGiftCardPurchaseRecipient.md)
 - [DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleGiftCardPurchase](DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleGiftCardPurchase.md)
@@ -86,8 +86,6 @@
 - [DeliverySelectionOrderCustomFieldAnswersItemTextarea](DeliverySelectionOrderCustomFieldAnswersItemTextarea.md)
 - [DeliverySelectionOrderCustomFieldAnswersItemDropdown](DeliverySelectionOrderCustomFieldAnswersItemDropdown.md)
 - [DeliverySelectionOrderCustomFieldAnswersItemCheckbox](DeliverySelectionOrderCustomFieldAnswersItemCheckbox.md)
-- [DeliverySelectionOrderHandoverCarryOut](DeliverySelectionOrderHandoverCarryOut.md)
-- [DeliverySelectionOrderHandoverPickup](DeliverySelectionOrderHandoverPickup.md)
 - [DeliverySelectionOrder](DeliverySelectionOrder.md)
 - [DeliverySelectionResult](DeliverySelectionResult.md)
 - [DeliveryZone](DeliveryZone.md)
@@ -102,4 +100,6 @@
 - [DisputeResponseSessionStripeComponent](DisputeResponseSessionStripeComponent.md)
 - [DisputeResponseSessionStripe](DisputeResponseSessionStripe.md)
 - [DisputeResponseSessionClientSession](DisputeResponseSessionClientSession.md)
+- [DisputeResponseSession](DisputeResponseSession.md)
+- [FulfillmentEvent](FulfillmentEvent.md)
 

@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# ResourceTimelineWebhookDeliveryAttemptEntry to ReturnPolicyScopeRequestInput
+# ResourceTimelineResponse to ReturnPolicyScopeIncludeRequestInput
 
+- [ResourceTimelineResponse](ResourceTimelineResponse.md)
 - [ResourceTimelineWebhookDeliveryAttemptEntry](ResourceTimelineWebhookDeliveryAttemptEntry.md)
 - [ResourceTimelineWebhookEventEntry](ResourceTimelineWebhookEventEntry.md)
 - [ResourceType](ResourceType.md)
@@ -101,5 +102,4 @@
 - [ReturnPolicyScopeAllRequestInput](ReturnPolicyScopeAllRequestInput.md)
 - [ReturnPolicyScopeInclude](ReturnPolicyScopeInclude.md)
 - [ReturnPolicyScopeIncludeRequestInput](ReturnPolicyScopeIncludeRequestInput.md)
-- [ReturnPolicyScopeRequestInput](ReturnPolicyScopeRequestInput.md)
 

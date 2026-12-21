@@ -69,9 +69,9 @@ export type { ListReturnPoliciesResponse, ListReturnPolicyRevisionsResponse } fr
 export type { UpdateReturnPolicyResponse, UpdateReturnPolicyRequestInput } from '../declarations/types-84.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-48.js';
-export type { ReturnRestockingFeePolicyRequestInput, ReturnRestockingFeePolicy, ReturnShippingPolicy } from '../declarations/types-71.js';
+export type { ReturnRestockingFeePolicyRequestInput, ReturnRestockingFeePolicy } from '../declarations/types-71.js';
 export type { MoneyValueInput, NextAction, MoneyValue } from '../declarations/types-49.js';
-export type { ReturnShippingPolicyRequestInput, ReturnWindowRequestInput, ReturnWindow } from '../declarations/types-72.js';
+export type { ReturnShippingPolicyRequestInput, ReturnWindowRequestInput, ReturnShippingPolicy, ReturnWindow } from '../declarations/types-72.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
 export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';

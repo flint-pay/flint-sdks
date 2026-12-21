@@ -40,6 +40,7 @@ export type {
     PaymentLinksUpdateParams,
     PaymentLinkLineItemRequestInput,
     PaymentLinkLineItemInputVariantInput,
+    PaymentLinkLineItemInputCustomVariableInput,
     PaymentLinkPaymentConfigInput,
     PaymentLinkThemeConfigInput,
     PaymentLinkLineItemVariant,
@@ -66,7 +67,6 @@ export type {
     PaymentLinkLegalConfigInput,
     PaymentLinkLineItemInputBundleInput,
     PaymentLinkLineItemInputCustomFixedInput,
-    PaymentLinkLineItemInputCustomVariableInput,
     PaymentLinkCustomField,
     PaymentLinkEventConfig,
     PaymentLinkLineItem,
@@ -370,12 +370,9 @@ export {
     makeInventoryRoutingSourceRequest
 } from '../declarations/types-95.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
+export { makeOrderLineItemTaxRequest, makePaymentLinkCustomFieldPatchRequest } from '../declarations/types-97.js';
 export {
-    makeOrderLineItemTaxRequest,
-    makePaymentLinkCustomFieldPatchRequest,
-    makePaymentLinkCustomFieldRequest
-} from '../declarations/types-97.js';
-export {
+    makePaymentLinkCustomFieldRequest,
     makePaymentLinkCustomTextConfig,
     makePaymentLinkCustomTextPatchRequest,
     makePaymentLinkEventConfigPatchRequest,

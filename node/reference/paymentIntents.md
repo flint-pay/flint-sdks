@@ -578,7 +578,7 @@ Signature: `list(params?: PaymentIntentsListParams, options?: _SdkWithoutIdempot
 | `Flint-Merchant-Id` | Optional | string | Merchant this request acts for. Required with an app-level partner app token; optional with a merchant-bound one, which it must match. Other credentials may send it only with their own merchant. pattern: `^mer_[0-9A-HJKMNP-TV-Z]{26}$`. |
 | `Flint-Mode` | Optional | string | Mode of the request context, live or test. Optional; it must match the credential's mode. Values: `"test"`, `"live"`. |
 | `Flint-Sandbox-Id` | Optional | string | Sandbox of the request context in test mode. Optional; with a partner app token it must name the sandbox the merchant granted the app, and a live token can't send it. Send it in test mode so a grant moved to another sandbox can't silently change where you write. pattern: `^test_[0-9A-HJKMNP-TV-Z]{26}$`. |
-| `failure_code` | Optional | string | Decline reason for a failed payment, from the same vocabulary as the payment's last_payment_error.code. Unrecognized provider reasons are payment_failed. Values: [30 declared values](../models/ErrorDetail.md#errordetail-failure_code-values). |
+| `failure_code` | Optional | string | Exact failed-attempt failure code. Evidence filters match the same failed attempt. Merchant credentials only. maxLength: `100`. |
 
 #### paymentIntents.list input dispute_status [] values
 

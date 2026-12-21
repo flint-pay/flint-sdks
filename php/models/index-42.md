@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# PayoutListResponse to CustomerDeletionRequestCreatedEvent
+# PayoutDestinationListResponse to CustomerDeletionRequestCompletedEvent
 
+- [PayoutDestinationListResponse](PayoutDestinationListResponse.md)
 - [PayoutListResponse](PayoutListResponse.md)
 - [PlatformFeeBalanceListResponse](PlatformFeeBalanceListResponse.md)
 - [PlatformFeeBalanceTransactionListResponse](PlatformFeeBalanceTransactionListResponse.md)
@@ -101,5 +102,4 @@
 - [CustomDomainArchivedEvent](CustomDomainArchivedEvent.md)
 - [CustomDomainUpdatedEvent](CustomDomainUpdatedEvent.md)
 - [CustomerDeletionRequestCompletedEvent](CustomerDeletionRequestCompletedEvent.md)
-- [CustomerDeletionRequestCreatedEvent](CustomerDeletionRequestCreatedEvent.md)
 

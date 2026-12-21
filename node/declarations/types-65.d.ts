@@ -1,4 +1,10 @@
-import type { PublicCatalogModifierInputCatalogInput, PublicCatalogModifierInputTextInput } from './types-64.js';
+import type {
+    PublicCatalogModifierInputCatalog,
+    PublicCatalogModifierInputText,
+    PublicCatalogModifierInputCatalogInput,
+    PublicCatalogModifierInputTextInput
+} from './types-64.js';
+import type { TextModifierRequest, ThemeConfig, TextModifierConfigRequest } from './types-81.js';
 import type { CatalogSalePrice, CheckoutCustomTextConfig } from './types-6.js';
 import type { Image } from './types-33.js';
 import type { InventoryAvailability } from './types-34.js';
@@ -7,7 +13,6 @@ import type { SelectedProductOption } from './types-73.js';
 import type { CheckoutPaymentConfig, CheckoutMerchantSupport } from './types-7.js';
 import type { LegalSettings } from './types-41.js';
 import type { PaymentLinkCustomField, PaymentLinkEventConfig, PaymentLinkLineItem } from './types-57.js';
-import type { ThemeConfig, TextModifierConfigRequest } from './types-81.js';
 import type { ResponseMeta } from './types-68.js';
 import type { CheckoutTheme } from './types-8.js';
 import type { PaymentLinkSubscriptionPreview } from './types-58.js';
@@ -23,6 +28,26 @@ import type { DisputesAcceptParams } from './types-28.js';
 import type { CreateReaderRequestInput } from './types-14.js';
 import type { SimulateReaderRequestInput } from './types-75.js';
 import type { UpdateReaderRequestInput } from './types-84.js';
+/** A buyer's modifier choice for one line of a checkout started without an API key. */
+export type PublicCatalogModifierRequest = ({
+    /**
+     * ID of the modifier option the buyer chose. Required for `type: catalog`; omit for `type:
+     * text`. minLength: 1. Example: "mod_01KEZF7C00SAWDZBQJX5H0XW1S".
+     */
+    "modifier_id"?: string;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "quantity"?: number;
+    /**
+     * The text the buyer entered for a text modifier group. Required for `type: text`; omit for
+     * `type: catalog`. The text a buyer entered for a text modifier group.
+     */
+    "text"?: TextModifierRequest;
+    /** Selects a catalog modifier or a text modifier. Value enum: "catalog", "text". */
+    "type": "catalog" | "text" | (string & {});
+})
+    & ((Exclude<PublicCatalogModifierInputCatalog & object, readonly unknown[]>)
+    | (Exclude<PublicCatalogModifierInputText & object, readonly unknown[]>)
+    | (Record<string, unknown>));
 /** A buyer's modifier choice for one line of a checkout started without an API key. */
 export type PublicCatalogModifierRequestInput = ({
     /**
@@ -3268,72 +3293,4 @@ export type ReadinessMerchantAccountSessionPreviousAttributes = {
         | "statement_descriptor"
         | (string & {})>)
         | (null));
-};
-/** An optional payment processor recommendation and the actions available to complete it. */
-export type ReadinessRecommendation = {
-    /**
-     * Actions to complete this recommendation. Empty when no action is available. On
-     * merchant-owned accounts, the merchant uses the provider dashboard. On Flint-owned accounts,
-     * follow the action to create a merchant account session or complete verification in the Flint
-     * Dashboard. A session for `additional_account_information` collects current and future
-     * requirements without targeting specific fields. [] (Value): {@link ReadinessAction}. A step
-     * to advance readiness or complete a recommendation, with the party who takes it (`owner`) and
-     * any required fields.
-     */
-    "next_actions": Array<ReadinessAction>;
-    /**
-     * Flint requirement code. `identity_verification` means the person responsible for the account
-     * can verify their identity with the payment processor. New codes can appear. Treat an unknown
-     * code as `additional_account_information`. Value enum: "additional_account_information",
-     * "business_address", "business_description", "business_directors", "business_executives",
-     * "business_name", "business_owners", "business_phone", "business_support_email",
-     * "business_support_phone", "business_support_url", "business_tax_id",
-     * "business_verification_document", "business_website", "identity_verification",
-     * "merchant_category_code", "owner_address", "owner_additional_identity_document",
-     * "owner_date_of_birth", "owner_first_name", "owner_identity_document", "owner_last_name",
-     * "owner_tax_id_last_four", "payout_destination", "payout_destination_ownership_document",
-     * "representative_address", "representative_additional_identity_document",
-     * "representative_date_of_birth", "representative_email", "representative_first_name",
-     * "representative_identity_document", "representative_last_name", "representative_phone",
-     * "representative_tax_id", "representative_tax_id_last_four", "terms_acceptance",
-     * "statement_descriptor".
-     */
-    "requirement": "additional_account_information"
-        | "business_address"
-        | "business_description"
-        | "business_directors"
-        | "business_executives"
-        | "business_name"
-        | "business_owners"
-        | "business_phone"
-        | "business_support_email"
-        | "business_support_phone"
-        | "business_support_url"
-        | "business_tax_id"
-        | "business_verification_document"
-        | "business_website"
-        | "identity_verification"
-        | "merchant_category_code"
-        | "owner_address"
-        | "owner_additional_identity_document"
-        | "owner_date_of_birth"
-        | "owner_first_name"
-        | "owner_identity_document"
-        | "owner_last_name"
-        | "owner_tax_id_last_four"
-        | "payout_destination"
-        | "payout_destination_ownership_document"
-        | "representative_address"
-        | "representative_additional_identity_document"
-        | "representative_date_of_birth"
-        | "representative_email"
-        | "representative_first_name"
-        | "representative_identity_document"
-        | "representative_last_name"
-        | "representative_phone"
-        | "representative_tax_id"
-        | "representative_tax_id_last_four"
-        | "terms_acceptance"
-        | "statement_descriptor"
-        | (string & {});
 };

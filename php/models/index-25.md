@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# PaymentCollectionPreviousAttributesInput to PaymentMethodArchivedInstalledMerchantsEventInput
+# PaymentCollectionInput to PaymentMethodActivatedMerchantEventInput
 
+- [PaymentCollectionInput](PaymentCollectionInput.md)
 - [PaymentCollectionPreviousAttributesInput](PaymentCollectionPreviousAttributesInput.md)
 - [PaymentCollectionStripeInput](PaymentCollectionStripeInput.md)
 - [PaymentCollectionStripeElementsInput](PaymentCollectionStripeElementsInput.md)
@@ -101,5 +102,4 @@
 - [PaymentMethodInput](PaymentMethodInput.md)
 - [PaymentMethodActivatedInstalledMerchantsEventInput](PaymentMethodActivatedInstalledMerchantsEventInput.md)
 - [PaymentMethodActivatedMerchantEventInput](PaymentMethodActivatedMerchantEventInput.md)
-- [PaymentMethodArchivedInstalledMerchantsEventInput](PaymentMethodArchivedInstalledMerchantsEventInput.md)
 

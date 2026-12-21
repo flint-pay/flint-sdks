@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# ReturnProcessDecision to RiskPredicateNodeAll
+# ReturnPolicyScopeRequestInput to RiskPredicateNode
 
+- [ReturnPolicyScopeRequestInput](ReturnPolicyScopeRequestInput.md)
 - [ReturnProcessDecision](ReturnProcessDecision.md)
 - [ReturnProcessDecisionInput](ReturnProcessDecisionInput.md)
 - [ReturnProcessDispositionRequest](ReturnProcessDispositionRequest.md)
@@ -101,5 +102,4 @@
 - [RiskListListResponse](RiskListListResponse.md)
 - [RiskListResourceResponse](RiskListResourceResponse.md)
 - [RiskPredicateNode](RiskPredicateNode.md)
-- [RiskPredicateNodeAll](RiskPredicateNodeAll.md)
 

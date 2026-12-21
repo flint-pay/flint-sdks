@@ -1,3 +1,4 @@
+import type { UpdateGiftCardRequest } from './types-82.js';
 import type {
     InventoryAllocationConfigurationValue,
     InventoryAllocationPolicyConfigurationRequestInput,
@@ -117,6 +118,8 @@ import type {
     PaymentLinkRedirectsPatchRequestInput,
     PaymentLinkThemePatchRequestInput
 } from './types-58.js';
+/** The request body for: Update a gift card. minProperties: 1. */
+export type UpdateGiftCardRequestInput = UpdateGiftCardRequest;
 /** The request body for: Update inventory allocation policy. minProperties: 1. */
 export type UpdateInventoryAllocationPolicyRequest = ({
     /**
@@ -4444,29 +4447,4 @@ export type UpdatePayoutDestinationRequest = {
      * (Value): null.
      */
     "metadata"?: ((MetadataPatchRequest) | (null));
-};
-/** The request body for: Update payout destination metadata. minProperties: 1. */
-export type UpdatePayoutDestinationRequestInput = {
-    /**
-     * Version last read from the resource returned in `data` (the primary resource for a result
-     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
-     * the operation and fields being changed. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequestInput}. Changes to a caller-owned metadata
-     * map. Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes
-     * the key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequestInput) | (null));
 };

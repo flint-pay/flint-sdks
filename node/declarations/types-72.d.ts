@@ -47,12 +47,21 @@ import type { ReopenReturnRequestInput } from './types-67.js';
 import type { UpdateReturnLineItemRequestInput, UpdateReturnRequestInput, UpdateRiskListRequestInput } from './types-84.js';
 import type { WaiveReturnLineInspectionRequestInput } from './types-85.js';
 import type {
+    RiskPredicateNodeInList,
     RiskPredicateNodeIsMissing,
     RiskPredicateNodeMoneyComparison,
     RiskPredicateNodeNot,
     RiskPredicateNodeRequest,
     RiskPredicateNodeRequestInput
 } from './types-73.js';
+/** Who pays for return shipping in a return policy: the merchant or the buyer. */
+export type ReturnShippingPolicy = {
+    /**
+     * Who pays for shipping the goods back. This states your policy and charges nothing. Value
+     * enum: "merchant", "buyer".
+     */
+    "payer": "merchant" | "buyer" | (string & {});
+};
 /** Who pays for return shipping in a return policy: the merchant or the buyer. */
 export type ReturnShippingPolicyRequestInput = {
     /**
@@ -4677,19 +4686,4 @@ export type RiskPredicateNodeIn = {
      * string. minLength: 1. [].oneOf[2] (Value): integer. [].oneOf[3] (Value): boolean.
      */
     "values": Array<((string) | (number) | (boolean) | (unknown))>;
-};
-/** The `In list` variant of `RiskPredicateNode`. */
-export type RiskPredicateNodeInList = {
-    /**
-     * The payment attribute to test. Read the attribute registry for the names a rule can use.
-     * minLength: 1. maxLength: 280.
-     */
-    "attribute": string;
-    /**
-     * Alias of the risk list to look the attribute's value up in. minLength: 1. pattern:
-     * ^[a-z][a-z0-9_]{0,127}$.
-     */
-    "list_alias": string;
-    /** How the attribute is compared. Value enum: "in_list". */
-    "operator": "in_list" | (string & {});
 };

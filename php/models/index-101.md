@@ -1,11 +1,7 @@
 [Model index](../MODELS.md)
 
-# PromotionArchivedMerchantEventDataObjectApplicationMethodBuyXGetY to PromotionCodeArchivedInstalledMerchantsEventDataPreviousAttributes
+# PromotionExclusivityPreviousAttributes to PromotionCodeCreatedMerchantEventDataObject
 
-- [PromotionArchivedMerchantEventDataObjectApplicationMethodBuyXGetY](PromotionArchivedMerchantEventDataObjectApplicationMethodBuyXGetY.md)
-- [PromotionArchivedMerchantEventDataObject](PromotionArchivedMerchantEventDataObject.md)
-- [PromotionCodesSummaryPreviousAttributes](PromotionCodesSummaryPreviousAttributes.md)
-- [PromotionCombinesWithPreviousAttributes](PromotionCombinesWithPreviousAttributes.md)
 - [PromotionExclusivityPreviousAttributes](PromotionExclusivityPreviousAttributes.md)
 - [PromotionSchedulePreviousAttributes](PromotionSchedulePreviousAttributes.md)
 - [PromotionArchivedMerchantEventDataPreviousAttributes](PromotionArchivedMerchantEventDataPreviousAttributes.md)
@@ -102,4 +98,8 @@
 - [PromotionCodeArchivedMerchantEvent](PromotionCodeArchivedMerchantEvent.md)
 - [PromotionCodeArchivedInstalledMerchantsEventDataObject](PromotionCodeArchivedInstalledMerchantsEventDataObject.md)
 - [PromotionCodeArchivedInstalledMerchantsEventDataPreviousAttributes](PromotionCodeArchivedInstalledMerchantsEventDataPreviousAttributes.md)
+- [PromotionCodeArchivedInstalledMerchantsEventData](PromotionCodeArchivedInstalledMerchantsEventData.md)
+- [PromotionCodeArchivedInstalledMerchantsEventSource](PromotionCodeArchivedInstalledMerchantsEventSource.md)
+- [PromotionCodeArchivedInstalledMerchantsEvent](PromotionCodeArchivedInstalledMerchantsEvent.md)
+- [PromotionCodeCreatedMerchantEventDataObject](PromotionCodeCreatedMerchantEventDataObject.md)
 

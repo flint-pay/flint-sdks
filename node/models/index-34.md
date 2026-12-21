@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# PromotionScheduleRequestInput to RefundLineItemAdjustmentRefundIn
+# PromotionSchedulePreviousAttributes to RefundLineItemAdjustmentRefund
 
+- [PromotionSchedulePreviousAttributes](PromotionSchedulePreviousAttributes.md)
 - [PromotionScheduleRequestInput](PromotionScheduleRequestInput.md)
 - [PromotionSettings](PromotionSettings.md)
 - [PromotionSettingsRequestInput](PromotionSettingsRequestInput.md)
@@ -101,5 +102,4 @@
 - [RefundLineItemAdjustmentInInput](RefundLineItemAdjustmentInInput.md)
 - [RefundLineItemAdjustmentPreviousAttributes](RefundLineItemAdjustmentPreviousAttributes.md)
 - [RefundLineItemAdjustmentRefund](RefundLineItemAdjustmentRefund.md)
-- [RefundLineItemAdjustmentRefundIn](RefundLineItemAdjustmentRefundIn.md)
 

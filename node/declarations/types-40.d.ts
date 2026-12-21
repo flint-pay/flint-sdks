@@ -25,8 +25,9 @@ import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from '
 import type { SettlementAmounts, SettlementAmountsPreviousAttributes } from './types-74.js';
 import type { OrderCharge, OrderChargePreviousAttributes } from './types-50.js';
 import type { OrderTaxExemption, OrderTaxExemptionPreviousAttributes } from './types-53.js';
-import type { TaxBreakdown, TaxCurrencyConversion, TaxBreakdownPreviousAttributes } from './types-80.js';
+import type { TaxBreakdown, TaxBreakdownPreviousAttributes } from './types-80.js';
 import type {
+    TaxCurrencyConversion,
     TaxIdentity,
     TaxReverseCharge,
     TaxCurrencyConversionPreviousAttributes,

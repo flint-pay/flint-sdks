@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# DeliveryRateCallbackResponse to DeliveryLocationSetListResponse
+# DecideReturnInspectionLineItemResponse to CustomerVerificationListResponse
 
+- [DecideReturnInspectionLineItemResponse](DecideReturnInspectionLineItemResponse.md)
 - [DeliveryRateCallbackResponse](DeliveryRateCallbackResponse.md)
 - [BuyerPaymentMethodResponse](BuyerPaymentMethodResponse.md)
 - [PaymentMethodResponse](PaymentMethodResponse.md)
@@ -101,5 +102,4 @@
 - [CustomerListResponse](CustomerListResponse.md)
 - [CustomerTaxExemptionListResponse](CustomerTaxExemptionListResponse.md)
 - [CustomerVerificationListResponse](CustomerVerificationListResponse.md)
-- [DeliveryLocationSetListResponse](DeliveryLocationSetListResponse.md)
 

@@ -48,7 +48,7 @@ import type {
     OrderGiftCardEstimate,
     OrderGiftCardSelection,
     OrderGiftCardSettlement,
-    OrderHandover,
+    OrderHandoverReply,
     OrderLineItem
 } from './types-51.js';
 import type { OrderLoyalty, OrderPaymentAttempt, OrderReturnCreditSettlement, OrderSettlementAmounts, OrderTax } from './types-52.js';
@@ -2191,10 +2191,10 @@ export type DeliverySelectionOrder = {
     "governing_delivery_selection_id": string | null;
     /**
      * How the buyer receives goods at a location in place of a delivery selection. Payment records
-     * a completed carry-out or creates an open pickup. Absent without a handover. How the buyer
-     * receives goods at a location in place of a delivery selection.
+     * a completed carry-out or creates an open pickup. Absent without a handover. An order
+     * handover. Retained carry-out replies can omit the type.
      */
-    "handover"?: OrderHandover;
+    "handover"?: OrderHandoverReply;
     /**
      * Whether any quantity is still waiting for handoff. True when fulfillment_status is
      * not_fulfilled or partially_fulfilled and the order has unassigned quantity or a shipment,

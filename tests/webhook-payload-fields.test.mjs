@@ -66,6 +66,10 @@ test("TypeScript webhook snapshots and previous attributes exclude GET-only fiel
         "OrderPartiallyRefundedEvent",
         "OrderRefundedEvent",
         "CustomerUpdatedEvent",
+        "DeliverySelectionOrder",
+        "Order",
+        "OrderHandoverCarryOut",
+        "OrderHandoverPickup",
       ]),
     ];
     const checks = cases.map(
@@ -98,6 +102,22 @@ const wrongAmount${index}: number = priorOrder${index}.data.previous_attributes?
   .join("\n")}
 declare const priorCustomer: CustomerUpdatedEvent;
 const priorLegalName: string | null | undefined = priorCustomer.data.previous_attributes?.tax_identity?.legal_name;
+declare const order: Order;
+declare const selectedOrder: DeliverySelectionOrder;
+const selectedOrderLocation: string | undefined = selectedOrder.handover?.location_id;
+const h = order.handover;
+if (h) {
+  const location: string = h.location_id;
+  if (h.type === "pickup") {
+    const start: string | undefined = h.window_start_at;
+    const end: string | undefined = h.window_end_at;
+    const timezone: string | undefined = h.timezone;
+    const pickup: OrderHandoverPickup = { ...h, type: h.type };
+  }
+  if (h.type === "carry_out") {
+    const carryOut: OrderHandoverCarryOut = { ...h, type: h.type };
+  }
+}
 declare const intent: NonNullable<NonNullable<PaymentIntentCanceledEvent["data"]>["object"]>;
 const status: string = intent.status;
 `,

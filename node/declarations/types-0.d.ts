@@ -1,7 +1,8 @@
 import type { ResourceReference, ResponseMeta, ResourceReferencePreviousAttributes } from './types-68.js';
 import type { CreateOrderLineItemRequest, CreateOrderLineItemRequestInput } from './types-13.js';
 import type { OrderChargeRequest, OrderChargeRequestInput } from './types-50.js';
-import type { ReturnLineItemRequest, ReturnLineItemRequestInput } from './types-69.js';
+import type { ReturnLineItemRequest } from './types-69.js';
+import type { ReturnLineItemRequestInput } from './types-70.js';
 import type { GetReturnResponse, GiftCard } from './types-30.js';
 import type { RiskListItemAddition } from './types-72.js';
 import type { MoneyValue } from './types-49.js';
