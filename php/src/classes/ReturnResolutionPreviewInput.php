@@ -18,10 +18,10 @@ namespace Flint;
  * @property-read string $resolution_type
  * @property-read string $return_id
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $returned_total_money
- * @property-read list<ReturnRefundTenderEstimateInput|array<array-key, mixed>|\stdClass> $tender_estimates
+ * @property-read list<RefundTenderEstimateInput|array<array-key, mixed>|\stdClass> $tender_estimates
  * Presence-aware input; omitted fields throw when accessed. */
 final class ReturnResolutionPreviewInput extends Model {
-    /** @param array{'adjustments': list<ReturnResolutionAdjustmentInput|array<array-key, mixed>|\stdClass>, 'based_on_return_version': int, 'buyer_payment_amount_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'buyer_refund_amount_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'calculated_at': string|\DateTimeInterface, 'corrects_return_resolution_id'?: string, 'credit_adjustment_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'deduction_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'dispute_covered_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'line_items': list<ReturnResolutionLineItemInput|array<array-key, mixed>|\stdClass>, 'refund_shortfall_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'replacement_line_items': list<ReturnReplacementLineItemInput|array<array-key, mixed>|\stdClass>, 'replacement_total_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'resolution_type': string, 'return_id': string, 'returned_total_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'tender_estimates': list<ReturnRefundTenderEstimateInput|array<array-key, mixed>|\stdClass>, ...}|object $values */
+    /** @param array{'adjustments': list<ReturnResolutionAdjustmentInput|array<array-key, mixed>|\stdClass>, 'based_on_return_version': int, 'buyer_payment_amount_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'buyer_refund_amount_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'calculated_at': string|\DateTimeInterface, 'corrects_return_resolution_id'?: string, 'credit_adjustment_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'deduction_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'dispute_covered_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'line_items': list<ReturnResolutionLineItemInput|array<array-key, mixed>|\stdClass>, 'refund_shortfall_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'replacement_line_items': list<ReturnReplacementLineItemInput|array<array-key, mixed>|\stdClass>, 'replacement_total_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'resolution_type': string, 'return_id': string, 'returned_total_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'tender_estimates': list<RefundTenderEstimateInput|array<array-key, mixed>|\stdClass>, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ReturnResolutionPreviewInput')); }
     /** Fees and credits to apply to the resolution, at most 50. [] (Value): {@see ReturnResolutionAdjustmentInput}. A fee or credit applied to a return resolution, such as a restocking fee, with the assessed and applied amounts and any waiver.
      * @return list<ReturnResolutionAdjustmentInput|array<array-key, mixed>|\stdClass>
@@ -83,7 +83,7 @@ final class ReturnResolutionPreviewInput extends Model {
      */
     public function getLineItems(): array { return $this->get('line_items'); }
     public function hasLineItems(): bool { return $this->has('line_items'); }
-    /** Buyer refund value that the original payments cannot fund and dispute_covered_money does not settle. Zero when fully payable or covered. buyer_refund_amount_money equals the tender_estimates total plus dispute_covered_money plus refund_shortfall_money. Create and confirm refuse a shortfall with 409 LIMIT_EXCEEDED and maximum_money, or 409 ACTION_NOT_ALLOWED with reason payment_disputed while a dispute holds the funds. Merchant only. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+    /** Buyer refund value that the original payments cannot fund and dispute_covered_money does not settle. Zero when fully payable or covered. buyer_refund_amount_money equals the tender_estimates total plus dispute_covered_money plus refund_shortfall_money. Create and confirm can refuse a shortfall with 409 LIMIT_EXCEEDED and maximum_money. They can also return 409 ACTION_NOT_ALLOWED with reason payment_disputed while a dispute holds the funds, or reason refund_unavailable when prior refunds exhaust the original payment balance for an original-payment refund. The refund_unavailable refusal omits maximum_money. Merchant only. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValueInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When refund_shortfall_money is omitted; use hasRefundShortfallMoney() or valueOrDefault().
      */
@@ -119,8 +119,8 @@ final class ReturnResolutionPreviewInput extends Model {
      */
     public function getReturnedTotalMoney(): mixed { return $this->get('returned_total_money'); }
     public function hasReturnedTotalMoney(): bool { return $this->has('returned_total_money'); }
-    /** Estimated amounts by original tender and refund destination. For a replacement return, order_id identifies the order that collected each tender. Empty when no amount is payable. [] (Value): {@see ReturnRefundTenderEstimateInput}. One original tender and its estimated share of a return refund.
-     * @return list<ReturnRefundTenderEstimateInput|array<array-key, mixed>|\stdClass>
+    /** Estimated amounts by original tender and refund destination. For a replacement return, the order that collected a payment share is the payment intent's order_id. For a gift card share, read each refund's order_id after the resolution runs. Empty when no amount is payable. [] (Value): {@see RefundTenderEstimateInput}. One original tender and its estimated share of a refund.
+     * @return list<RefundTenderEstimateInput|array<array-key, mixed>|\stdClass>
      * @throws SdkError When tender_estimates is omitted; use hasTenderEstimates() or valueOrDefault().
      */
     public function getTenderEstimates(): array { return $this->get('tender_estimates'); }

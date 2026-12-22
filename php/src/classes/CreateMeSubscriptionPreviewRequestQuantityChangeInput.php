@@ -11,7 +11,7 @@ namespace Flint;
 final class CreateMeSubscriptionPreviewRequestQuantityChangeInput extends Model {
     /** @param array{'billing_starts': string, 'expected_version'?: int, 'line_items': list<SubscriptionQuantityChangeLineItemRequestInput|array<array-key, mixed>|\stdClass>, 'mode': string, 'subscription_id': string}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CreateMeSubscriptionPreviewRequestQuantityChangeInput')); }
-    /** When the quantity change is billed. Previews price only prorated_now; period_end changes are billed at the next renewal. Value enum: "prorated_now", "next_renewal", "period_end".
+    /** When the quantity change is billed. Previews price only prorated_now; period_end changes are billed at the next renewal. Value enum: "prorated_now".
      * @return string
      * @throws SdkError When billing_starts is omitted; use hasBillingStarts() or valueOrDefault().
      */

@@ -1,7 +1,6 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { File } from '../declarations/types-28.js';
-import type { FileResponse, FilesCompleteParams, FilesCreateParams, FilesGetParams } from '../declarations/types-29.js';
+import type { File, FileResponse, FilesCompleteParams, FilesCreateParams, FilesGetParams } from '../declarations/types-28.js';
 import type { RequestOptions } from '../declarations/types-67.js';
 import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
@@ -18,9 +17,16 @@ export type {
     WorkloadIdentityOptions,
     WorkloadIdentitySource
 } from '../runtime.js';
-export type { FilesCompleteParams, FileResponse, FilesCreateParams, FilesGetParams, FileUpload } from '../declarations/types-29.js';
+export type {
+    FilesCompleteParams,
+    File,
+    FileResponse,
+    FilesCreateParams,
+    FilesGetParams,
+    FileUpload,
+    DisputesAcceptParams
+} from '../declarations/types-28.js';
 export type { RequestOptions } from '../declarations/types-67.js';
-export type { File, DisputesAcceptParams } from '../declarations/types-28.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
@@ -28,7 +34,7 @@ export type { Credentials } from '../declarations/types-16.js';
 export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { NextAction, MoneyValue } from '../declarations/types-49.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
-export type { CreateFileRequestInput } from '../declarations/types-11.js';
+export type { CreateFileRequestInput } from '../declarations/types-10.js';
 export type { ImportsCancelParams } from '../declarations/types-33.js';
 export { makeCreateFileRequest } from '../declarations/types-89.js';
 export { makeMoneyValue } from '../declarations/types-96.js';

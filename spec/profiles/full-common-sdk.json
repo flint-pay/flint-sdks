@@ -9132,16 +9132,6 @@
         "deadlineMs": 300000
       }
     },
-    "blockPaymentIntentAttemptSignals": {
-      "pagination": false,
-      "idempotency": {
-        "auto": true,
-        "autoKeyPrefix": "flint-sdk-"
-      },
-      "retry": {
-        "maxAttempts": 3
-      }
-    },
     "listShops": {
       "idempotency": false,
       "retry": {

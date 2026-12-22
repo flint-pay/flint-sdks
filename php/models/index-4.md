@@ -1,9 +1,7 @@
 [Model index](../MODELS.md)
 
-# CancelReturnDispositionRequestInput to CheckoutSessionExpiredInstalledMerchantsEventInput
+# CancelReturnLineItemRequestInput to CheckoutSessionLaunchInput
 
-- [CancelReturnDispositionRequestInput](CancelReturnDispositionRequestInput.md)
-- [CancelReturnDispositionResponseInput](CancelReturnDispositionResponseInput.md)
 - [CancelReturnLineItemRequestInput](CancelReturnLineItemRequestInput.md)
 - [CancelReturnLineItemResponseInput](CancelReturnLineItemResponseInput.md)
 - [CancelReturnRequestInput](CancelReturnRequestInput.md)
@@ -39,8 +37,6 @@
 - [ChangeSubscriptionPlanRequestInput](ChangeSubscriptionPlanRequestInput.md)
 - [ChangeSubscriptionQuantityRequestInput](ChangeSubscriptionQuantityRequestInput.md)
 - [CheckInTicketRequestInput](CheckInTicketRequestInput.md)
-- [CheckoutBillingContactInput](CheckoutBillingContactInput.md)
-- [CheckoutBillingContactPreviousAttributesInput](CheckoutBillingContactPreviousAttributesInput.md)
 - [CheckoutBuyerContactInput](CheckoutBuyerContactInput.md)
 - [CheckoutBuyerContactPreviousAttributesInput](CheckoutBuyerContactPreviousAttributesInput.md)
 - [CheckoutBuyerContactRequestInput](CheckoutBuyerContactRequestInput.md)
@@ -102,4 +98,8 @@
 - [CheckoutSessionCustomerVerificationListResponseInput](CheckoutSessionCustomerVerificationListResponseInput.md)
 - [CheckoutSessionCustomerVerificationResponseInput](CheckoutSessionCustomerVerificationResponseInput.md)
 - [CheckoutSessionExpiredInstalledMerchantsEventInput](CheckoutSessionExpiredInstalledMerchantsEventInput.md)
+- [CheckoutSessionExpiredMerchantEventInput](CheckoutSessionExpiredMerchantEventInput.md)
+- [CheckoutSessionInvalidatedInstalledMerchantsEventInput](CheckoutSessionInvalidatedInstalledMerchantsEventInput.md)
+- [CheckoutSessionInvalidatedMerchantEventInput](CheckoutSessionInvalidatedMerchantEventInput.md)
+- [CheckoutSessionLaunchInput](CheckoutSessionLaunchInput.md)
 

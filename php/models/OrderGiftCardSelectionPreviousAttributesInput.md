@@ -10,10 +10,28 @@ Request input.
 | --- | --- | --- | --- |
 | `available_money` | Optional | [MoneyValuePreviousAttributesInput](../models/MoneyValuePreviousAttributesInput.md#moneyvaluepreviousattributesinput) or null | The card's available balance. |
 | `gift_card_id` | Optional | string or null | ID of the gift card selected for the order. `gift_card_id`: [declared alternatives](../models/OrderGiftCardSelectionPreviousAttributesInput.md#ordergiftcardselectionpreviousattributesinputgift_card_id). |
-| `is_frozen` | Optional | boolean or null | Whether the card is frozen, by the merchant or by a dispute on a payment that funded it. A frozen card offers no value for a new payment, so available_money is zero. A reservation made before the freeze can still capture. Can be true when the selected card also needs its current code. `is_frozen`: [declared alternatives](../models/OrderGiftCardSelectionPreviousAttributesInput.md#ordergiftcardselectionpreviousattributesinputis_frozen). |
+| `is_frozen` | Optional | boolean or null | Retained gift card selection recorded before lifecycle status was available. False leaves the card's lifecycle status unknown. `is_frozen`: [declared alternatives](../models/OrderGiftCardSelectionPreviousAttributesInput.md#ordergiftcardselectionpreviousattributesinputis_frozen). |
 | `last4` | Optional | string or null | Last four characters of the code selected on the order. After replacement, these stay the same until the current code is applied again. `last4`: [declared alternatives](../models/OrderGiftCardSelectionPreviousAttributesInput.md#ordergiftcardselectionpreviousattributesinputlast4). |
 | `requires_authorization` | Optional | boolean or null | Whether the card's current code must be applied again before the order can use it. `requires_authorization`: [declared alternatives](../models/OrderGiftCardSelectionPreviousAttributesInput.md#ordergiftcardselectionpreviousattributesinputrequires_authorization). |
-| `status` | Optional | string or null | Lifecycle status. Null when the customer who applied the card no longer owns it. Values: `"pending"`, `"active"`, `"frozen"`, `"closed"`, `null`. `status`: [declared alternatives](../models/OrderGiftCardSelectionPreviousAttributesInput.md#ordergiftcardselectionpreviousattributesinputstatus). |
+| `status` | Optional | string or null | Where the card is in its lifecycle. Only an `active` card offers value: a `frozen` card, frozen by the merchant or by a dispute on a payment that funded it, and a `closed` card have an available_money of zero, though a frozen card's value stays on it. A reservation made before a freeze can still capture. Can be `frozen` when the selected card also needs its current code. `null` when the card no longer belongs to the customer who applied it. Apply the card's current code again. Values: `"pending"`, `"active"`, `"frozen"`, `"closed"`, `null`. `status`: [declared alternatives](../models/OrderGiftCardSelectionPreviousAttributesInput.md#ordergiftcardselectionpreviousattributesinputstatus). |
+
+### OrderGiftCardSelectionPreviousAttributesInput variant 1
+
+anyOf Recorded status.
+
+No additional constraints.
+
+### OrderGiftCardSelectionPreviousAttributesInput variant 2
+
+anyOf Historical frozen flag.
+
+No additional constraints.
+
+### OrderGiftCardSelectionPreviousAttributesInput variant 3
+
+anyOf Historical selection without status.
+
+No additional constraints.
 
 ### OrderGiftCardSelectionPreviousAttributesInput.gift_card_id
 
@@ -33,15 +51,15 @@ anyOf variant 2.
 
 ### OrderGiftCardSelectionPreviousAttributesInput.is_frozen variant 1
 
-anyOf variant 1: Whether the card is frozen, by the merchant or by a dispute on a payment that funded it. A frozen card offers no value for a new payment, so available_money is zero. A reservation made before the freeze can still capture. Can be true when the selected card also needs its current code..
+anyOf variant 1: Retained gift card selection recorded before lifecycle status was available. False leaves the card's lifecycle status unknown..
 
-- Value shape: boolean. Whether the card is frozen, by the merchant or by a dispute on a payment that funded it. A frozen card offers no value for a new payment, so available_money is zero. A reservation made before the freeze can still capture. Can be true when the selected card also needs its current code. Whether the card is frozen, by the merchant or by a dispute on a payment that funded it. A frozen card offers no value for a new payment, so available_money is zero. A reservation made before the freeze can still capture. Can be true when the selected card also needs its current code. Example: `false`. 
+- Value shape: boolean. Retained gift card selection recorded before lifecycle status was available. False leaves the card's lifecycle status unknown. 
 
 ### OrderGiftCardSelectionPreviousAttributesInput.is_frozen variant 2
 
 anyOf variant 2.
 
-- Value shape: null. Whether the card is frozen, by the merchant or by a dispute on a payment that funded it. A frozen card offers no value for a new payment, so available_money is zero. A reservation made before the freeze can still capture. Can be true when the selected card also needs its current code. 
+- Value shape: null. Retained gift card selection recorded before lifecycle status was available. False leaves the card's lifecycle status unknown. 
 
 ### OrderGiftCardSelectionPreviousAttributesInput.last4
 
@@ -75,13 +93,13 @@ anyOf variant 2.
 
 ### OrderGiftCardSelectionPreviousAttributesInput.status variant 1
 
-anyOf variant 1: Lifecycle status. Null when the customer who applied the card no longer owns it..
+anyOf variant 1: Where the card is in its lifecycle. Only an `active` card offers value: a `frozen` card, frozen by the merchant or by a dispute on a payment that funded it, and a `closed` card have an available_money of zero, though a frozen card's value stays on it. A reservation made before a freeze can still capture. Can be `frozen` when the selected card also needs its current code. `null` when the card no longer belongs to the customer who applied it. Apply the card's current code again..
 
-- Value shape: string. Lifecycle status. Null when the customer who applied the card no longer owns it. Values: `"pending"`, `"active"`, `"frozen"`, `"closed"`, `null`.
+- Value shape: string. Where the card is in its lifecycle. Only an `active` card offers value: a `frozen` card, frozen by the merchant or by a dispute on a payment that funded it, and a `closed` card have an available_money of zero, though a frozen card's value stays on it. A reservation made before a freeze can still capture. Can be `frozen` when the selected card also needs its current code. `null` when the card no longer belongs to the customer who applied it. Apply the card's current code again. Where the card is in its lifecycle. Only an `active` card offers value: a `frozen` card, frozen by the merchant or by a dispute on a payment that funded it, and a `closed` card have an available_money of zero, though a frozen card's value stays on it. A reservation made before a freeze can still capture. Can be `frozen` when the selected card also needs its current code. `null` when the card no longer belongs to the customer who applied it. Apply the card's current code again. Example: `"active"`. Values: `"pending"`, `"active"`, `"frozen"`, `"closed"`, `null`.
 
 ### OrderGiftCardSelectionPreviousAttributesInput.status variant 2
 
 anyOf variant 2.
 
-- Value shape: null. Lifecycle status. Null when the customer who applied the card no longer owns it. 
+- Value shape: null. Where the card is in its lifecycle. Only an `active` card offers value: a `frozen` card, frozen by the merchant or by a dispute on a payment that funded it, and a `closed` card have an available_money of zero, though a frozen card's value stays on it. A reservation made before a freeze can still capture. Can be `frozen` when the selected card also needs its current code. `null` when the card no longer belongs to the customer who applied it. Apply the card's current code again. 
 

@@ -1,15 +1,7 @@
 [Model index](../MODELS.md)
 
-# PartnerAppCredentialWorkloadIdentity to PaymentIntentOvercapturePreviousAttributes
+# PartnerAppInstallRevokedEvent to PaymentIntentReadResponse
 
-- [PartnerAppCredentialWorkloadIdentity](PartnerAppCredentialWorkloadIdentity.md)
-- [PartnerAppCredentialWorkloadIdentityRequest](PartnerAppCredentialWorkloadIdentityRequest.md)
-- [PartnerAppCredentialWorkloadIdentityRequestInput](PartnerAppCredentialWorkloadIdentityRequestInput.md)
-- [PartnerAppInstall](PartnerAppInstall.md)
-- [PartnerAppInstallCreatedEvent](PartnerAppInstallCreatedEvent.md)
-- [PartnerAppInstallListResponse](PartnerAppInstallListResponse.md)
-- [PartnerAppInstallPermissionsUpdatedEvent](PartnerAppInstallPermissionsUpdatedEvent.md)
-- [PartnerAppInstallResponse](PartnerAppInstallResponse.md)
 - [PartnerAppInstallRevokedEvent](PartnerAppInstallRevokedEvent.md)
 - [PartnerAppInstallUpdatedEvent](PartnerAppInstallUpdatedEvent.md)
 - [PartnerAppInstallWithEndedAccess](PartnerAppInstallWithEndedAccess.md)
@@ -102,4 +94,12 @@
 - [PaymentIntentListResponse](PaymentIntentListResponse.md)
 - [PaymentIntentOvercapture](PaymentIntentOvercapture.md)
 - [PaymentIntentOvercapturePreviousAttributes](PaymentIntentOvercapturePreviousAttributes.md)
+- [PaymentIntentPaymentFailedInstalledMerchantsEvent](PaymentIntentPaymentFailedInstalledMerchantsEvent.md)
+- [PaymentIntentPaymentFailedMerchantEvent](PaymentIntentPaymentFailedMerchantEvent.md)
+- [PaymentIntentPlatformFee](PaymentIntentPlatformFee.md)
+- [PaymentIntentPlatformFeePreviousAttributes](PaymentIntentPlatformFeePreviousAttributes.md)
+- [PaymentIntentProcessingInstalledMerchantsEvent](PaymentIntentProcessingInstalledMerchantsEvent.md)
+- [PaymentIntentProcessingMerchantEvent](PaymentIntentProcessingMerchantEvent.md)
+- [PaymentIntentRead](PaymentIntentRead.md)
+- [PaymentIntentReadResponse](PaymentIntentReadResponse.md)
 

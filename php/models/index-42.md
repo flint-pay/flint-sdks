@@ -1,18 +1,7 @@
 [Model index](../MODELS.md)
 
-# PayoutDestinationListResponse to CustomerDeletionRequestCompletedEvent
+# ProductVariantListResponse to GiftCardImportAllowanceUsedUpEvent
 
-- [PayoutDestinationListResponse](PayoutDestinationListResponse.md)
-- [PayoutListResponse](PayoutListResponse.md)
-- [PlatformFeeBalanceListResponse](PlatformFeeBalanceListResponse.md)
-- [PlatformFeeBalanceTransactionListResponse](PlatformFeeBalanceTransactionListResponse.md)
-- [PlatformFeePayoutListResponse](PlatformFeePayoutListResponse.md)
-- [PlatformFeeListResponse](PlatformFeeListResponse.md)
-- [PriceListPriceListResponse](PriceListPriceListResponse.md)
-- [PriceListListResponse](PriceListListResponse.md)
-- [ProductOptionListResponse](ProductOptionListResponse.md)
-- [ProductListResponse](ProductListResponse.md)
-- [ProductSalesListResponse](ProductSalesListResponse.md)
 - [ProductVariantListResponse](ProductVariantListResponse.md)
 - [PromotionCodeListResponse](PromotionCodeListResponse.md)
 - [PromotionListResponse](PromotionListResponse.md)
@@ -102,4 +91,15 @@
 - [CustomDomainArchivedEvent](CustomDomainArchivedEvent.md)
 - [CustomDomainUpdatedEvent](CustomDomainUpdatedEvent.md)
 - [CustomerDeletionRequestCompletedEvent](CustomerDeletionRequestCompletedEvent.md)
+- [CustomerDeletionRequestCreatedEvent](CustomerDeletionRequestCreatedEvent.md)
+- [CustomerDeletionRequestFailedEvent](CustomerDeletionRequestFailedEvent.md)
+- [CustomerDeletionRequestProcessingEvent](CustomerDeletionRequestProcessingEvent.md)
+- [CustomerDeletionRequestRejectedEvent](CustomerDeletionRequestRejectedEvent.md)
+- [EnvironmentGrantCreatedEvent](EnvironmentGrantCreatedEvent.md)
+- [EnvironmentGrantRevokedEvent](EnvironmentGrantRevokedEvent.md)
+- [EnvironmentGrantUpdatedEvent](EnvironmentGrantUpdatedEvent.md)
+- [GiftCardImportAllowanceCanceledEvent](GiftCardImportAllowanceCanceledEvent.md)
+- [GiftCardImportAllowanceCreatedEvent](GiftCardImportAllowanceCreatedEvent.md)
+- [GiftCardImportAllowanceExpiredEvent](GiftCardImportAllowanceExpiredEvent.md)
+- [GiftCardImportAllowanceUsedUpEvent](GiftCardImportAllowanceUsedUpEvent.md)
 

@@ -30,7 +30,6 @@ namespace Flint;
  * @property-read mixed $end_after
  * @property-read string|null $expires_at
  * @property-read SubscriptionGiftRecipient|null $gift_recipient
- * @property-read ?bool $has_replacement_renewal_card
  * @property-read ?BuyerSubscriptionInventoryWait $inventory_wait
  * @property-read ?bool $is_awaiting_billing_schedule
  * @property-read ?BuyerSubscriptionLastPaymentError $last_payment_error
@@ -65,7 +64,6 @@ namespace Flint;
  * @property-read BuyerExpandedSubscriptionPlanSummary|null $subscription_plan
  * @property-read ?string $subscription_plan_id
  * @property-read string $terms_type
- * @property-read ?string $test_clock_frozen_at
  * @property-read ?string $test_clock_time_at
  * @property-read ?string $trial_end_at
  * @property-read ?SubscriptionUpcomingDeliveryHold $upcoming_delivery_hold
@@ -73,7 +71,7 @@ namespace Flint;
  * @property-read int $version
  * Presence-aware response; omitted optional fields return null. */
 final class BuyerSubscription extends Model {
-    /** @param array{'billing_anchor_day'?: int, 'billing_hold'?: object{'reason': string}|null, 'billing_interval': string, 'billing_interval_count': int, 'billing_interval_options'?: list<mixed>, 'billing_schedule_owner': string, 'buyer_actions': list<mixed>, 'cancel_at_period_end': bool, 'canceled_at'?: string, 'cancellation_details'?: mixed, 'cancellation_reason'?: string, 'checkout_session_id'?: string|null, 'completed_cycles': int, 'contract_end_at'?: string, 'contract_start_at'?: string, 'created_at': string, 'current_period_end_at'?: string, 'current_period_start_at'?: string, 'customer_id': string, 'deliveries_per_period': int, 'delivery'?: mixed, 'delivery_hold'?: mixed, 'delivery_interval': string|null, 'delivery_interval_count': int|null, 'early_termination_fee_money'?: mixed, 'end_after': mixed, 'expires_at': string|null, 'gift_recipient': mixed, 'has_replacement_renewal_card'?: bool, 'inventory_wait'?: mixed, 'is_awaiting_billing_schedule'?: bool, 'last_payment_error'?: object{'code': string, 'failed_at': string, 'message': string}, 'line_items': list<mixed>, 'merchant_id': string, 'missed_billing_at'?: string, 'next_billing_at'?: string, 'next_delivery_at': string|null, 'next_retry_at': string|null, 'open_renewal_order_id'?: string, 'outstanding_money'?: mixed, 'pause_reason'?: string, 'paused_at'?: string, 'paused_delivery_hold': mixed, 'payment_method_due_at': string|null, 'payment_method_id': string|null, 'plan_change_options': list<mixed>, 'promotions': list<mixed>, 'prorate_first_period': bool, 'recurring_subtotal_money': mixed, 'remaining_cycles': int|null, 'remaining_prepaid_deliveries': int, 'resume_requested_at': string|null, 'scheduled_cancel_at': string|null, 'scheduled_plan_change': mixed, 'scheduled_promotions': list<mixed>, 'scheduled_resume_at': string|null, 'service_location'?: mixed, 'starts_at'?: string, 'status': string, 'subscription_id': string, 'subscription_plan'?: mixed, 'subscription_plan_id'?: string, 'terms_type': string, 'test_clock_frozen_at'?: string, 'test_clock_time_at'?: string, 'trial_end_at'?: string, 'upcoming_delivery_hold'?: mixed, 'updated_at': string, 'version': int, ...}|object $values */
+    /** @param array{'billing_anchor_day'?: int, 'billing_hold'?: object{'reason': string}|null, 'billing_interval': string, 'billing_interval_count': int, 'billing_interval_options'?: list<mixed>, 'billing_schedule_owner': string, 'buyer_actions': list<mixed>, 'cancel_at_period_end': bool, 'canceled_at'?: string, 'cancellation_details'?: mixed, 'cancellation_reason'?: string, 'checkout_session_id'?: string|null, 'completed_cycles': int, 'contract_end_at'?: string, 'contract_start_at'?: string, 'created_at': string, 'current_period_end_at'?: string, 'current_period_start_at'?: string, 'customer_id': string, 'deliveries_per_period': int, 'delivery'?: mixed, 'delivery_hold'?: mixed, 'delivery_interval': string|null, 'delivery_interval_count': int|null, 'early_termination_fee_money'?: mixed, 'end_after': mixed, 'expires_at': string|null, 'gift_recipient': mixed, 'inventory_wait'?: mixed, 'is_awaiting_billing_schedule'?: bool, 'last_payment_error'?: object{'code': string, 'failed_at': string, 'message': string}, 'line_items': list<mixed>, 'merchant_id': string, 'missed_billing_at'?: string, 'next_billing_at'?: string, 'next_delivery_at': string|null, 'next_retry_at': string|null, 'open_renewal_order_id'?: string, 'outstanding_money'?: mixed, 'pause_reason'?: string, 'paused_at'?: string, 'paused_delivery_hold': mixed, 'payment_method_due_at': string|null, 'payment_method_id': string|null, 'plan_change_options': list<mixed>, 'promotions': list<mixed>, 'prorate_first_period': bool, 'recurring_subtotal_money': mixed, 'remaining_cycles': int|null, 'remaining_prepaid_deliveries': int, 'resume_requested_at': string|null, 'scheduled_cancel_at': string|null, 'scheduled_plan_change': mixed, 'scheduled_promotions': list<mixed>, 'scheduled_resume_at': string|null, 'service_location'?: mixed, 'starts_at'?: string, 'status': string, 'subscription_id': string, 'subscription_plan'?: mixed, 'subscription_plan_id'?: string, 'terms_type': string, 'test_clock_time_at'?: string, 'trial_end_at'?: string, 'upcoming_delivery_hold'?: mixed, 'updated_at': string, 'version': int, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('BuyerSubscription')); }
     /** UTC day of the month used for monthly and yearly billing. Applies only to Flint-owned schedules. Format: int32. minimum: 1. maximum: 31.
      * @return ?int
@@ -215,11 +213,6 @@ final class BuyerSubscription extends Model {
      */
     public function getGiftRecipient(): SubscriptionGiftRecipient|null { return $this->get('gift_recipient'); }
     public function hasGiftRecipient(): bool { return $this->has('gift_recipient'); }
-    /** Present and true when a positive renewal balance remains and the latest failed payment used a different saved card from the one currently bound.
-     * @return ?bool
-     */
-    public function getHasReplacementRenewalCard(): ?bool { return $this->get('has_replacement_renewal_card'); }
-    public function hasHasReplacementRenewalCard(): bool { return $this->has('has_replacement_renewal_card'); }
     /** The next renewal is waiting for an item to come back in stock. The buyer isn't charged until it ships. Nothing is wrong with the card. Shows when a subscription renewal started waiting for inventory.
      * @return ?BuyerSubscriptionInventoryWait
      */
@@ -260,7 +253,7 @@ final class BuyerSubscription extends Model {
      */
     public function getNextDeliveryAt(): string|null { return $this->get('next_delivery_at'); }
     public function hasNextDeliveryAt(): bool { return $this->has('next_delivery_at'); }
-    /** Recorded automatic payment retry time. Null when no retry time is available. Format: date-time.
+    /** When Flint next retries billing automatically: a failed payment's retry, a first payment's retry, a short retry after a temporary issue, or a retry after a Flint review or restriction (see billing_hold). Null when no automatic retry is scheduled. Format: date-time.
      * @return string|null
      */
     public function getNextRetryAt(): string|null { return $this->get('next_retry_at'); }
@@ -390,11 +383,6 @@ final class BuyerSubscription extends Model {
      */
     public function getTermsType(): string { return $this->get('terms_type'); }
     public function hasTermsType(): bool { return $this->has('terms_type'); }
-    /** The subscription's effective current time when read. Present only for a subscription bound to a sandbox test clock. Format: date-time.
-     * @return ?string
-     */
-    public function getTestClockFrozenAt(): ?string { return $this->get('test_clock_frozen_at'); }
-    public function hasTestClockFrozenAt(): bool { return $this->has('test_clock_frozen_at'); }
     /** The subscription's effective current time when read. Present only for a subscription bound to a sandbox test clock. Format: date-time.
      * @return ?string
      */

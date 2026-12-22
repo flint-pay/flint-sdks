@@ -1,206 +1,29 @@
 import type {
-    PromotionCombinesWithPatch,
+    PromotionExclusivityRequest,
     Promotion,
     PromotionApplicationMethodPreviousAttributes,
-    PromotionCodesSummaryPreviousAttributes
+    PromotionCodesSummaryPreviousAttributes,
+    PromotionCombinesWithPreviousAttributes,
+    PromotionExclusivityPreviousAttributes
 } from './types-63.js';
+import type { ResponseMeta } from './types-68.js';
+import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-49.js';
 import type { MerchantWebhookEnvelope, MetadataMap } from './types-48.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { WebhookPromotion } from './types-86.js';
-import type { ResponseMeta } from './types-68.js';
-import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-49.js';
 import type { InputValue } from '../runtime.js';
 import type { CreatePromotionRequestInput } from './types-14.js';
-import type { CategoriesDeleteParams } from './types-6.js';
+import type { CategoriesDeleteParams, CatalogSalePrice, CheckoutCustomTextConfig } from './types-6.js';
 import type { DisputesAcceptParams } from './types-28.js';
 import type { UpdatePromotionRequestInput } from './types-84.js';
-import type { TextModifierRequest } from './types-81.js';
-import type { PublicCatalogTextModifierRequestInput } from './types-65.js';
-export type PromotionCombinesWithPreviousAttributes = {
-    /**
-     * Allow line item promotions, subject to the evaluation order on Promotion. anyOf[1] (Value):
-     * boolean. Allow line item promotions, subject to the evaluation order on Promotion. anyOf[2]
-     * (Value): null.
-     */
-    "line_item"?: ((boolean) | (null));
-    /**
-     * Allow order promotions, subject to the evaluation order on Promotion. anyOf[1] (Value):
-     * boolean. Allow order promotions, subject to the evaluation order on Promotion. anyOf[2]
-     * (Value): null.
-     */
-    "order"?: ((boolean) | (null));
-    /**
-     * Allow service charge promotions, subject to the evaluation order on Promotion. anyOf[1]
-     * (Value): boolean. Allow service charge promotions, subject to the evaluation order on
-     * Promotion. anyOf[2] (Value): null.
-     */
-    "service_charge"?: ((boolean) | (null));
-};
-/**
- * Which promotion discount classes this promotion can combine with. Omitted classes default to
- * true.
- */
-export type PromotionCombinesWithRequestInput = PromotionCombinesWithPatch;
-export type PromotionCreatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": WebhookPromotion;
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "promotion.created";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": WebhookPromotion;
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "promotion.created";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "promotion.created";
-});
-/**
- * The `promotion.created` webhook payload for the `installed_merchants` event source. Fields
- * shared by partner webhook payloads.
- */
-export type PromotionCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): {@link WebhookPromotion}. The resource snapshot, without expansions.
-     * Webhooks omit these fields: `codes`.
-     */
-    "data"?: {
-        /** The resource snapshot, without expansions. Webhooks omit these fields: `codes`. */
-        "object": WebhookPromotion;
-    };
-    /** Value enum: "installed_merchants". */
-    "event_source"?: "installed_merchants" | (string & {});
-    /** Value enum: "promotion.created". */
-    "event_type"?: "promotion.created";
-    /**
-     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
-     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
-     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
-     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
-     * "test", "live". partner_app_install_id (Required): string. The install connecting the
-     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
-     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
-     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-     */
-    "source"?: ({
-        /**
-         * The grant authorizing delivery from this merchant environment. Example:
-         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
-         */
-        "environment_grant_id": string;
-        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-        "merchant_id": string;
-        /**
-         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
-         * "test", "live".
-         */
-        "mode": "test" | "live" | (string & {});
-        /**
-         * The install connecting the merchant to the partner app. Example:
-         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
-         */
-        "partner_app_install_id": string;
-        /**
-         * The sandbox the event came from, present only in test mode. Example:
-         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-         */
-        "sandbox_id"?: string;
-    });
-});
-/**
- * The `promotion.created` webhook payload for the `merchant` event source. Fields shared by
- * merchant webhook payloads.
- */
-export type PromotionCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): {@link WebhookPromotion}. The resource snapshot, without expansions.
-     * Webhooks omit these fields: `codes`.
-     */
-    "data"?: {
-        /** The resource snapshot, without expansions. Webhooks omit these fields: `codes`. */
-        "object": WebhookPromotion;
-    };
-    /** Value enum: "merchant". */
-    "event_source"?: "merchant" | (string & {});
-    /** Value enum: "promotion.created". */
-    "event_type"?: "promotion.created";
-});
-/** Only one promotion in an exclusivity group continues. See Promotion for the evaluation order. */
-export type PromotionExclusivity = {
-    /**
-     * Exact, case-sensitive group name, 1 to 100 characters after trimming. minLength: 1.
-     * maxLength: 100.
-     */
-    "group": string;
-    /**
-     * Higher priority wins. Equal priorities favor the larger standalone discount, then the
-     * earlier created_at, then the lower promotion_id. Format: int32. Default: 0.
-     */
-    "priority": number;
-};
-/**
- * Send only fields to change. Omitted fields keep their stored values. Send priority 0 to reset
- * it. An empty object is invalid. minProperties: 1.
- */
-export type PromotionExclusivityPatch = {
-    /**
-     * Exact, case-sensitive group name, 1 to 100 characters after trimming. minLength: 1.
-     * maxLength: 100.
-     */
-    "group"?: string;
-    /**
-     * Higher priority wins. Equal priorities favor the larger standalone discount, then the
-     * earlier created_at, then the lower promotion_id. Format: int32. Default: 0.
-     */
-    "priority"?: number;
-};
-/**
- * Send only fields to change. Omitted fields keep their stored values. Send priority 0 to reset
- * it. An empty object is invalid. minProperties: 1.
- */
-export type PromotionExclusivityPatchInput = PromotionExclusivityPatch;
-export type PromotionExclusivityPreviousAttributes = {
-    /**
-     * Exact, case-sensitive group name, 1 to 100 characters after trimming. anyOf[1] (Value):
-     * string. Exact, case-sensitive group name, 1 to 100 characters after trimming. minLength: 1.
-     * maxLength: 100. anyOf[2] (Value): null.
-     */
-    "group"?: ((string) | (null));
-    /**
-     * Higher priority wins. Equal priorities favor the larger standalone discount, then the
-     * earlier created_at, then the lower promotion_id. anyOf[1] (Value): integer. Higher priority
-     * wins. Equal priorities favor the larger standalone discount, then the earlier created_at,
-     * then the lower promotion_id. Format: int32. Default: 0. anyOf[2] (Value): null.
-     */
-    "priority"?: ((number) | (null));
-};
-/** Only one promotion in an exclusivity group continues. See Promotion for the evaluation order. */
-export type PromotionExclusivityRequest = {
-    /**
-     * Exact, case-sensitive group name, 1 to 100 characters after trimming. minLength: 1.
-     * maxLength: 100.
-     */
-    "group": string;
-    /**
-     * Higher priority wins. Equal priorities favor the larger standalone discount, then the
-     * earlier created_at, then the lower promotion_id. Format: int32. Default: 0.
-     */
-    "priority"?: number;
-};
+import type { TextModifierRequest, ThemeConfig } from './types-81.js';
+import type { Image } from './types-33.js';
+import type { InventoryAvailability } from './types-34.js';
+import type { PublicResolvedModifierGroup, QuantityPriceBreak, PublicPaymentLinkResult } from './types-65.js';
+import type { SelectedProductOption } from './types-73.js';
+import type { CheckoutPaymentConfig } from './types-7.js';
+import type { LegalSettings } from './types-41.js';
+import type { PaymentLinkCustomField, PaymentLinkEventConfig, PaymentLinkLineItem } from './types-57.js';
 /** Only one promotion in an exclusivity group continues. See Promotion for the evaluation order. */
 export type PromotionExclusivityRequestInput = PromotionExclusivityRequest;
 /** A page of `Promotion` objects. */
@@ -2636,3 +2459,317 @@ export type PublicCatalogModifierInputTextInput = ({
 }) & ({
     "quantity"?: never;
 })));
+/** A buyer's modifier choice for one line of a checkout started without an API key. */
+export type PublicCatalogModifierRequest = ({
+    /**
+     * ID of the modifier option the buyer chose. Required for `type: catalog`; omit for `type:
+     * text`. minLength: 1. Example: "mod_01KEZF7C00SAWDZBQJX5H0XW1S".
+     */
+    "modifier_id"?: string;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "quantity"?: number;
+    /**
+     * The text the buyer entered for a text modifier group. Required for `type: text`; omit for
+     * `type: catalog`. The text a buyer entered for a text modifier group.
+     */
+    "text"?: TextModifierRequest;
+    /** Selects a catalog modifier or a text modifier. Value enum: "catalog", "text". */
+    "type": "catalog" | "text" | (string & {});
+})
+    & ((Exclude<PublicCatalogModifierInputCatalog & object, readonly unknown[]>)
+    | (Exclude<PublicCatalogModifierInputText & object, readonly unknown[]>)
+    | (Record<string, unknown>));
+/** A buyer's modifier choice for one line of a checkout started without an API key. */
+export type PublicCatalogModifierRequestInput = ({
+    /**
+     * ID of the modifier option the buyer chose. Required for `type: catalog`; omit for `type:
+     * text`. minLength: 1. Example: "mod_01KEZF7C00SAWDZBQJX5H0XW1S".
+     */
+    "modifier_id"?: string;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "quantity"?: number;
+    /**
+     * The text the buyer entered for a text modifier group. Required for `type: text`; omit for
+     * `type: catalog`. The text a buyer entered for a text modifier group.
+     */
+    "text"?: PublicCatalogTextModifierRequestInput;
+    /** Selects a catalog modifier or a text modifier. Value enum: "catalog", "text". */
+    "type": "catalog" | "text";
+})
+    & ((Exclude<PublicCatalogModifierInputCatalogInput & object, readonly unknown[]>)
+    | (Exclude<PublicCatalogModifierInputTextInput & object, readonly unknown[]>));
+/** An active product option, with the values its available variants use. */
+export type PublicCatalogOption = {
+    /** Product option name, such as Size or Color. */
+    "name": string;
+    /** ID of the product option. Example: "opt_01KEZF7C008R5Q9BG9B4B4KQH8". */
+    "option_id": string;
+    /**
+     * Values used by at least one available variant, in product option value position order. []
+     * (Value): {@link PublicCatalogOptionValue}. A product option value used by an available
+     * variant.
+     */
+    "values": Array<PublicCatalogOptionValue>;
+};
+/** A product option value used by an available variant. */
+export type PublicCatalogOptionValue = {
+    /** ID of the product option value. Example: "optv_01KEZF7C0078SVZ1T7PVRXQK7F". */
+    "option_value_id": string;
+    /** Product option value shown to the buyer, such as M or Blue. */
+    "value": string;
+};
+/** The text a buyer entered for a text modifier group. */
+export type PublicCatalogTextModifierRequestInput = {
+    /**
+     * ID of the text modifier group the buyer answered. minLength: 1. Example:
+     * "mg_01KEZF7C00XKJJATARG7KDBYM9".
+     */
+    "modifier_group_id": string;
+    /** The text the buyer entered. minLength: 1. */
+    "value": string;
+};
+/**
+ * A variant that can be sold now, with its current price, options, image, modifiers, and advisory
+ * stock state.
+ */
+export type PublicCatalogVariant = {
+    /**
+     * Modifier groups available for this variant's effective modifier set. Omitted when the
+     * variant has none. [] (Value): {@link PublicResolvedModifierGroup}. A modifier group as
+     * resolved for a payment link line item, with its selection limits, display flags, and options
+     * or text settings.
+     */
+    "available_modifiers"?: Array<PublicResolvedModifierGroup>;
+    /**
+     * Current catalog reference unit price for sale display. Null when no variant compare-at price
+     * is set. Does not affect the amount charged. anyOf[1] (Value): {@link MoneyValue}. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code. anyOf[2] (Value):
+     * null.
+     */
+    "compare_at_price_money": ((MoneyValue) | (null));
+    /**
+     * Effective primary variant image, inherited from the product when the variant has none.
+     * Omitted when neither has an image. An image with its URL, size, and alt text.
+     */
+    "image"?: Image;
+    /**
+     * Current stock in purchase units for this variant. Use `is_sold_out` to check the line's
+     * minimum quantity. Routed inventory and license key stock for one order line, computed at
+     * read time. Reads hold no stock.
+     */
+    "inventory_availability"?: InventoryAvailability;
+    /**
+     * True when tracked inventory or the license key pool cannot supply the starting quantity.
+     * Uses the minimum quantity when the buyer can adjust the quantity. For a tracked variant that
+     * needs a delivery quote, the configured inventory routing source must supply that quantity
+     * for at least one offered delivery method. For a variant that needs no quote, stock alone
+     * decides. Shipping can use remaining backorder capacity. Pickup requires physical stock.
+     * Availability is advisory. Reads and checkout resolution do not hold stock.
+     */
+    "is_sold_out": boolean;
+    /** Order line name for this variant: the product name plus the variant label. */
+    "name": string;
+    /**
+     * Identifier of the product the offered variant belongs to. Example:
+     * "prod_01KEZF7C00BVSHCNWVH528HB66".
+     */
+    "product_id": string;
+    /**
+     * Default quantity breaks for this variant. Use the largest `minimum_quantity` at or below the
+     * quantity on the order line. An empty array uses the base price. [] (Value): {@link
+     * QuantityPriceBreak}. A net unit price that applies when one catalog line reaches
+     * minimum_quantity.
+     */
+    "quantity_price_breaks": Array<QuantityPriceBreak>;
+    /**
+     * Pre-tax price previews for current automatic promotions that apply to this line on its own,
+     * before modifiers and other cart adjustments. Omitted when there is no preview. Checkout
+     * evaluates eligibility and totals for the full order. [] (Value): {@link CatalogSalePrice}.
+     * Pre-tax price previews for current automatic promotions that apply to this line on its own,
+     * before modifiers and other cart adjustments. Omitted when there is no preview. Checkout
+     * evaluates eligibility and totals for the full order.
+     */
+    "sale_prices"?: Array<CatalogSalePrice>;
+    /**
+     * The variant's product option values, in product option position order. Empty when the
+     * product has no options. [] (Value): {@link SelectedProductOption}. An option and value
+     * chosen for a product variant, such as size Large.
+     */
+    "selected_options": Array<SelectedProductOption>;
+    /**
+     * Current catalog base unit price. Monetary amount represented as integer minor units plus an
+     * ISO 4217 currency code.
+     */
+    "unit_price_money": MoneyValue;
+    /** ID of the offered product variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". */
+    "variant_id": string;
+};
+/** A temporary link for downloading a generated report. */
+export type PublicDownload = {
+    /**
+     * When the download stops working: 24 hours after the report succeeded. The report keeps
+     * status succeeded and this download object afterward; create a new report to get the file
+     * again. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "expires_at": string;
+    /**
+     * Identifier of this download, the last segment of url. pattern: ^rdl_[0-9A-HJKMNP-TV-Z]{26}$.
+     * Example: "rdl_01KEZF7C003GGGDW1N5QT46JDZ".
+     */
+    "report_download_id": string;
+    /**
+     * Flint API URL for the file, not the file itself. Call it with the same API key; Flint
+     * answers 307 with a redirect to a private file URL that works for a few minutes. Request url
+     * again each time you need the file.
+     */
+    "url": string;
+};
+export type PublicDownloadPreviousAttributes = {
+    /**
+     * When the download stops working: 24 hours after the report succeeded. The report keeps
+     * status succeeded and this download object afterward; create a new report to get the file
+     * again. anyOf[1] (Value): string. When the download stops working: 24 hours after the report
+     * succeeded. The report keeps status succeeded and this download object afterward; create a
+     * new report to get the file again. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * anyOf[2] (Value): null.
+     */
+    "expires_at"?: ((string) | (null));
+    /**
+     * Identifier of this download, the last segment of url. anyOf[1] (Value): string. Identifier
+     * of this download, the last segment of url. pattern: ^rdl_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "rdl_01KEZF7C003GGGDW1N5QT46JDZ". anyOf[2] (Value): null.
+     */
+    "report_download_id"?: ((string) | (null));
+    /**
+     * Flint API URL for the file, not the file itself. Call it with the same API key; Flint
+     * answers 307 with a redirect to a private file URL that works for a few minutes. Request url
+     * again each time you need the file. anyOf[1] (Value): string. Flint API URL for the file, not
+     * the file itself. Call it with the same API key; Flint answers 307 with a redirect to a
+     * private file URL that works for a few minutes. Request url again each time you need the
+     * file. anyOf[2] (Value): null.
+     */
+    "url"?: ((string) | (null));
+};
+/**
+ * The buyer-facing view of a payment link, with its line items, custom fields, legal and payment
+ * settings, and status.
+ */
+export type PublicPaymentLink = {
+    /** Number of paid checkout sessions started from this link. Format: int32. */
+    "completed_count": number;
+    /**
+     * Questions buyers answer before paying. Answers are recorded on the order and checkout
+     * session in `custom_field_answers`. [] (Value): {@link PaymentLinkCustomField}. A custom
+     * field on a payment link that collects an answer from the buyer.
+     */
+    "custom_fields"?: Array<PaymentLinkCustomField>;
+    /**
+     * Custom text for checkouts started from this link. Custom text shown in checkout: an order
+     * summary message and a shipping address label.
+     */
+    "custom_text"?: CheckoutCustomTextConfig;
+    /** Text about what the link sells, returned to buyers when they open it. */
+    "description"?: string;
+    /**
+     * Largest amount a buyer can give on a donation link. Must be greater than zero and greater
+     * than or equal to donation_min_amount_money. Omit on create for no maximum. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "donation_max_amount_money"?: MoneyValue;
+    /**
+     * Smallest amount a buyer can give on a donation link. Monetary amount represented as integer
+     * minor units plus an ISO 4217 currency code.
+     */
+    "donation_min_amount_money"?: MoneyValue;
+    /**
+     * Amounts a donation link offers as one-tap choices. Use the same currency for all suggested
+     * amounts and both bounds. [] (Value): {@link MoneyValue}. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code.
+     */
+    "donation_suggested_amount_money_options"?: Array<MoneyValue>;
+    /**
+     * Event details for an `event` link: when and where it takes place and how many tickets it
+     * sells. Event settings on an event payment link, such as its date, venue, ticket limit, and
+     * ticket emails.
+     */
+    "event_config"?: PaymentLinkEventConfig;
+    /** Image shown to buyers with the link. An image with its URL, size, and alt text. */
+    "image"?: Image;
+    /** Message to show the buyer when the link is inactive. */
+    "inactive_message"?: string;
+    /**
+     * The terms and policy links checkouts started from this link show the buyer. Legal settings
+     * for a checkout: whether buyers must accept terms, and links to the terms, refund policy,
+     * shipping policy, and contract.
+     */
+    "legal"?: LegalSettings;
+    /**
+     * What the link sells. [] (Value): {@link PaymentLinkLineItem}. A line item on a payment link.
+     */
+    "line_items"?: Array<PaymentLinkLineItem>;
+    /**
+     * Most payments the link accepts, counted by `completed_count`. Absent means no limit. Once
+     * the limit is reached, resolving the link fails with a request error. It can't be set below
+     * `completed_count`. Format: int32.
+     */
+    "max_completions"?: number;
+    /** Name of the payment link. */
+    "name": string;
+    /** ID of the payment link. Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM". */
+    "payment_link_id": string;
+    /** What kind of link this is. Value enum: "standard", "donation", "event". */
+    "payment_link_type"?: "standard" | "donation" | "event" | (string & {});
+    /**
+     * Payment options for checkouts started from this link. Payment settings for a checkout: the
+     * enabled payment options and a note shown with payment.
+     */
+    "payments"?: CheckoutPaymentConfig;
+    /**
+     * RFC3339 timestamp after which the link stops starting checkouts and resolve fails with
+     * `ACTION_NOT_ALLOWED` and reason `not_offered`. Unset means sales do not end on their own,
+     * except that an event link without sales_end_at stops selling at event_config.event_at. A
+     * checkout opened before the end can still start payment for up to 15 minutes after it.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "sales_end_at"?: string;
+    /**
+     * RFC3339 timestamp when buyers can first start a checkout from this link. Stored to
+     * nanosecond precision. Before it, resolve fails with ACTION_NOT_ALLOWED and reason
+     * sales_not_started. Must be earlier than the link’s sales end, including the event start when
+     * no explicit end is set. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "sales_start_at"?: string;
+    /** Whether the link can start new checkouts. Value enum: "active", "inactive". */
+    "status": "active" | "inactive" | (string & {});
+    /** ID of the subscription plan the link sells. Example: "plan_01KEZF7C004CY5ZR33XST2AASV". */
+    "subscription_plan_id"?: string;
+    /**
+     * The title and colors for checkouts started from this link, over your branding settings.
+     * Colors and title applied to a payment link's checkout page.
+     */
+    "theme"?: ThemeConfig;
+    /**
+     * Current version of this resource's owned state. Send it as `expected_version` when changing
+     * the resource to reject a stale write. Format: int64.
+     */
+    "version": number;
+};
+/** A response containing `PublicPaymentLinkResult` data. */
+export type PublicPaymentLinkResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. The result of resolving
+     * a public payment link: the link, merchant branding, availability, resolved line items, and a
+     * resolution context for starting checkout.
+     */
+    "data": PublicPaymentLinkResult;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};

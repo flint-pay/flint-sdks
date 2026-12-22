@@ -37,7 +37,7 @@ final class FulfillmentHoldInput extends Model {
      */
     public function getInitiatedBy(): string { return $this->get('initiated_by'); }
     public function hasInitiatedBy(): bool { return $this->has('initiated_by'); }
-    /** Status before this hold. Never on_hold or terminal. The release_hold action restores this status. Value enum: "pending", "accepted", "in_progress", "ready", "scheduled", "preparing", "picked", "packed", "dispatched".
+    /** Status before this hold. Never on_hold or terminal. Releasing this status hold restores the previous status. Release a separate refund hold afterward if needed. Value enum: "pending", "accepted", "in_progress", "ready", "scheduled", "preparing", "picked", "packed", "dispatched".
      * @return string
      * @throws SdkError When previous_status is omitted; use hasPreviousStatus() or valueOrDefault().
      */

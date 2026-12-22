@@ -1,11 +1,11 @@
-import { d10040 as c0 } from '../descriptors/data/463.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
-import { d9024 as c1, d9025 as c2, d9027 as c3, d9029 as c4 } from '../descriptors/data/406.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
-import { d10055 as c5, d10056 as c6, d10057 as c7, d10058 as c8, d10059 as c9, d10060 as c10, d10061 as c11 } from '../descriptors/data/464.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
-import { d10040 as d10040 } from '../descriptors/data/463.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
+import { d10019 as c0 } from '../descriptors/data/462.js?sdk=6bd22e863c97dc007cdfffc88e81d1f1d904059d5c3528fc7f5d382223c84843';
+import { d9008 as c1, d9009 as c2, d9011 as c3, d9013 as c4 } from '../descriptors/data/405.js?sdk=6bd22e863c97dc007cdfffc88e81d1f1d904059d5c3528fc7f5d382223c84843';
+import { d10034 as c5, d10035 as c6, d10036 as c7, d10037 as c8, d10038 as c9, d10039 as c10, d10040 as c11 } from '../descriptors/data/463.js?sdk=6bd22e863c97dc007cdfffc88e81d1f1d904059d5c3528fc7f5d382223c84843';
+import { d10019 as d10019 } from '../descriptors/data/462.js?sdk=6bd22e863c97dc007cdfffc88e81d1f1d904059d5c3528fc7f5d382223c84843';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d10040;
+const read = d10019;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["InvoicePaymentDueRequest"]:c0(),["SharedCodec1772"]:c1(),["SharedCodec1773"]:c2(),["SharedCodec1775"]:c3(),["SharedCodec1777"]:c4(),["SharedCodec1780"]:c5(),["SharedCodec1781"]:c6(),["SharedCodec1788"]:c7(),["SharedCodec1789"]:c8(),["SharedCodec1790"]:c9(),["SharedCodec1791"]:c10(),["SharedCodec1792"]:c11()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["InvoicePaymentDueRequest"]:c0(),["SharedCodec1769"]:c1(),["SharedCodec1770"]:c2(),["SharedCodec1772"]:c3(),["SharedCodec1774"]:c4(),["SharedCodec1777"]:c5(),["SharedCodec1778"]:c6(),["SharedCodec1785"]:c7(),["SharedCodec1786"]:c8(),["SharedCodec1787"]:c9(),["SharedCodec1788"]:c10(),["SharedCodec1789"]:c11()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makeInvoicePaymentDueRequest(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

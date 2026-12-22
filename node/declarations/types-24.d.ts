@@ -1,5 +1,10 @@
 import type {
     DeliveryProfileOriginPolicyInputFixedLocation,
+    DeliveryProfileOriginPolicyInputInventoryRouting,
+    DeliveryProfileOriginPolicyInputMethodOrigin,
+    DeliveryProfileOriginPolicyInputFixedLocationInput,
+    DeliveryProfileOriginPolicyInputInventoryRoutingInput,
+    DeliveryProfileOriginPolicyInputMethodOriginInput,
     DeliveryProfile,
     DeliveryProfileConfigurationPreviousAttributes
 } from './types-23.js';
@@ -37,87 +42,6 @@ import type { DeliveryAddressAdvisoryResource, DeliveryAddressAdvisoryResourcePr
 import type { MoneyValue } from './types-49.js';
 import type { CreateCheckoutDeliveryQuoteRequestInput } from './types-9.js';
 import type { DisputesAcceptParams } from './types-28.js';
-/** The `fixed_location` variant of `DeliveryProfileOriginPolicyInput`. */
-export type DeliveryProfileOriginPolicyInputFixedLocationInput = ({
-    /**
-     * ID of the Location items leave from. Required for `fixed_location` and not allowed
-     * otherwise. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id": string;
-    /** Where items under the profile leave from. Value enum: "fixed_location". */
-    "type": "fixed_location";
-})
-    & ({
-    /** Where items under the profile leave from. Value enum: "fixed_location". */
-    "type": "fixed_location";
-    /**
-     * ID of the Location items leave from. Required for `fixed_location` and not allowed
-     * otherwise. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id": string;
-});
-/** The `inventory_routing` variant of `DeliveryProfileOriginPolicyInput`. */
-export type DeliveryProfileOriginPolicyInputInventoryRouting = ({
-    /**
-     * ID of the Location items leave from. Required for `fixed_location` and not allowed
-     * otherwise. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id"?: string;
-    /** Where items under the profile leave from. Value enum: "inventory_routing". */
-    "type": "inventory_routing" | (string & {});
-})
-    & (({
-    /** Where items under the profile leave from. Value enum: "inventory_routing". */
-    "type": unknown;
-}));
-/** The `inventory_routing` variant of `DeliveryProfileOriginPolicyInput`. */
-export type DeliveryProfileOriginPolicyInputInventoryRoutingInput = ({
-    /**
-     * ID of the Location items leave from. Required for `fixed_location` and not allowed
-     * otherwise. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id"?: string;
-    /** Where items under the profile leave from. Value enum: "inventory_routing". */
-    "type": "inventory_routing";
-})
-    & (({
-    /** Where items under the profile leave from. Value enum: "inventory_routing". */
-    "type": "inventory_routing";
-})
-    & (({
-    "location_id"?: never;
-})));
-/** The `method_origin` variant of `DeliveryProfileOriginPolicyInput`. */
-export type DeliveryProfileOriginPolicyInputMethodOrigin = ({
-    /**
-     * ID of the Location items leave from. Required for `fixed_location` and not allowed
-     * otherwise. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id"?: string;
-    /** Where items under the profile leave from. Value enum: "method_origin". */
-    "type": "method_origin" | (string & {});
-})
-    & (({
-    /** Where items under the profile leave from. Value enum: "method_origin". */
-    "type": unknown;
-}));
-/** The `method_origin` variant of `DeliveryProfileOriginPolicyInput`. */
-export type DeliveryProfileOriginPolicyInputMethodOriginInput = ({
-    /**
-     * ID of the Location items leave from. Required for `fixed_location` and not allowed
-     * otherwise. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id"?: string;
-    /** Where items under the profile leave from. Value enum: "method_origin". */
-    "type": "method_origin";
-})
-    & (({
-    /** Where items under the profile leave from. Value enum: "method_origin". */
-    "type": "method_origin";
-})
-    & (({
-    "location_id"?: never;
-})));
 export type DeliveryProfileOriginPolicyPreviousAttributes = {
     /**
      * ID of the Location items leave from. Required for `fixed_location` and not allowed
@@ -849,11 +773,11 @@ export type DeliveryQuote = {
      * Buyer-safe reasons a choice group has no available option. Groups with an available option
      * contribute no reasons. Merchant configuration details are never included. [] enum:
      * "address_required", "address_incomplete", "address_needs_review", "country_not_served",
-     * "outside_delivery_area", "no_pickup_location_nearby", "unavailable_for_these_items",
-     * "temporarily_unavailable", "out_of_stock". [] (Value): string. Value enum:
+     * "outside_delivery_area", "no_pickup_location_nearby", "out_of_stock",
+     * "unavailable_for_these_items", "temporarily_unavailable". [] (Value): string. Value enum:
      * "address_required", "address_incomplete", "address_needs_review", "country_not_served",
-     * "outside_delivery_area", "no_pickup_location_nearby", "unavailable_for_these_items",
-     * "temporarily_unavailable", "out_of_stock".
+     * "outside_delivery_area", "no_pickup_location_nearby", "out_of_stock",
+     * "unavailable_for_these_items", "temporarily_unavailable".
      */
     "buyer_reasons": Array<"address_required"
         | "address_incomplete"
@@ -861,9 +785,9 @@ export type DeliveryQuote = {
         | "country_not_served"
         | "outside_delivery_area"
         | "no_pickup_location_nearby"
+        | "out_of_stock"
         | "unavailable_for_these_items"
         | "temporarily_unavailable"
-        | "out_of_stock"
         | (string & {})>;
     /**
      * Always present with an API key or dashboard credential. Example:
@@ -928,10 +852,6 @@ export type DeliveryQuote = {
      * (Value): string. Example: "invr_01KEZF7C0041ENRR0C2NF3AP12".
      */
     "inventory_reservation_ids"?: Array<string>;
-    /**
-     * True when a required delivery group has no option and a candidate lacks the requested stock.
-     */
-    "inventory_unavailable"?: boolean;
     /**
      * Always present with an API key or dashboard credential. [] (Value): {@link
      * DeliveryMerchantDiagnostic}. A merchant-only diagnostic explaining why a delivery method
@@ -1016,26 +936,6 @@ export type DeliveryQuoteChoiceGroupResource = {
      * "needs_input", "unavailable".
      */
     "availability_status": "ready" | "needs_input" | "unavailable" | (string & {});
-    /**
-     * Buyer-safe reasons a choice group has no available option. Groups with an available option
-     * contribute no reasons. Merchant configuration details are never included. [] enum:
-     * "address_required", "address_incomplete", "address_needs_review", "country_not_served",
-     * "outside_delivery_area", "no_pickup_location_nearby", "unavailable_for_these_items",
-     * "temporarily_unavailable", "out_of_stock". [] (Value): string. Value enum:
-     * "address_required", "address_incomplete", "address_needs_review", "country_not_served",
-     * "outside_delivery_area", "no_pickup_location_nearby", "unavailable_for_these_items",
-     * "temporarily_unavailable", "out_of_stock".
-     */
-    "buyer_reasons"?: Array<"address_required"
-        | "address_incomplete"
-        | "address_needs_review"
-        | "country_not_served"
-        | "outside_delivery_area"
-        | "no_pickup_location_nearby"
-        | "unavailable_for_these_items"
-        | "temporarily_unavailable"
-        | "out_of_stock"
-        | (string & {})>;
     /**
      * Evaluation result for each candidate delivery method, keyed by its method ID. * (Value):
      * {@link DeliveryCandidateOutcomeResource}. The result of evaluating one delivery method for a
@@ -1237,32 +1137,6 @@ export type DeliveryQuoteChoiceGroupResourcePreviousAttributes = {
      * (Value): null.
      */
     "availability_status"?: (("ready" | "needs_input" | "unavailable" | (string & {})) | (null));
-    /**
-     * Buyer-safe reasons a choice group has no available option. Groups with an available option
-     * contribute no reasons. Merchant configuration details are never included. [] enum:
-     * "address_required", "address_incomplete", "address_needs_review", "country_not_served",
-     * "outside_delivery_area", "no_pickup_location_nearby", "unavailable_for_these_items",
-     * "temporarily_unavailable", "out_of_stock". anyOf[1] (Value): Array of string. Buyer-safe
-     * reasons a choice group has no available option. Groups with an available option contribute
-     * no reasons. Merchant configuration details are never included. [] enum: "address_required",
-     * "address_incomplete", "address_needs_review", "country_not_served", "outside_delivery_area",
-     * "no_pickup_location_nearby", "unavailable_for_these_items", "temporarily_unavailable",
-     * "out_of_stock". anyOf[1][] (Value): string. Value enum: "address_required",
-     * "address_incomplete", "address_needs_review", "country_not_served", "outside_delivery_area",
-     * "no_pickup_location_nearby", "unavailable_for_these_items", "temporarily_unavailable",
-     * "out_of_stock". anyOf[2] (Value): null.
-     */
-    "buyer_reasons"?: ((Array<"address_required"
-        | "address_incomplete"
-        | "address_needs_review"
-        | "country_not_served"
-        | "outside_delivery_area"
-        | "no_pickup_location_nearby"
-        | "unavailable_for_these_items"
-        | "temporarily_unavailable"
-        | "out_of_stock"
-        | (string & {})>)
-        | (null));
     /**
      * Evaluation result for each candidate delivery method, keyed by its method ID. anyOf[1]
      * (Value): Map of {@link DeliveryCandidateOutcomeResourcePreviousAttributes}. anyOf[1].*
@@ -5316,3 +5190,817 @@ export type DeliveryRateCallbackUpdatedEvent = ((((Exclude<MerchantWebhookEnvelo
     & {
     "event_type": "delivery_rate_callback.updated";
 });
+/**
+ * The `delivery_rate_callback.updated` webhook payload for the `installed_merchants` event source.
+ * Fields shared by partner webhook payloads.
+ */
+export type DeliveryRateCallbackUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.circuit_failure_count (Required): integer. Consecutive callback
+     * failures since the last successful response. minimum: 0. object.circuit_state (Required):
+     * string. Whether Flint is currently calling the callback, based on recent failures. Value
+     * enum: "closed", "open", "half_open". object.configuration (Required): {@link
+     * DeliveryRateCallbackConfiguration}. Current settings of the rate callback. Settings for a
+     * delivery rate callback: the endpoint `url` Flint calls, request timeout, request and
+     * response size limits, redirect policy, and whether previews can use it. object.created_at
+     * (Required): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * object.current_delivery_rate_callback_revision_id (Required): string. ID of the current
+     * revision. New quotes use it. Example: "dcbr_01KEZF7C003QAPFXXMCHC59T5J".
+     * object.delivery_rate_callback_id (Required): string. Unique identifier for this delivery
+     * rate callback, prefixed `dcb_`. Example: "dcb_01KEZF7C00Q4GZ7YPQ60GC4HV1".
+     * object.delivery_revocation_id (Required): string or null. The revocation fencing this
+     * resource's own current revision. `null` when the current revision isn't revoked. It doesn't
+     * cover dependencies: a method can be unusable while this is `null` because its rate callback
+     * revision, signing key, or a Location's address is revoked. A revocation doesn't change
+     * `status`; publish a new revision to clear it. Example: "drev_01KEZF7C007Q141XJ28YAAC87B".
+     * object.external_reference_id (Optional): string. Caller-owned identifier for this resource
+     * in an external system. maxLength: 255. Example: "warehouse-1842". object.name (Required):
+     * string. Merchant-facing name of the rate callback. object.signing_methods (Required): Array
+     * of string. Signing methods enabled for callback HTTP requests. jwt sends Authorization:
+     * Bearer with a Flint-signed token whose aud is this delivery_rate_callback_id; hmac sends
+     * webhook-signature and signing key IDs. minItems: 1. uniqueItems: true. Example: ["jwt"]. []
+     * enum: "jwt", "hmac". object.signing_methods[] (Value): string. How Flint signs requests to
+     * this endpoint. Value enum: "jwt", "hmac". object.status (Required): string. Whether the rate
+     * callback is in use. Value enum: "active", "inactive", "archived". object.updated_at
+     * (Required): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * object.version (Required): integer. Current version of this resource's owned state. Send it
+     * as `expected_version` when changing the resource to reject a stale write. Format: uint64.
+     * minimum: 1. previous_attributes (Optional): object. Previous values of changed top-level
+     * fields in data.object, at this delivery's API version. Nested changes include the whole
+     * previous top-level value. A value is null when the field was absent before the change.
+     * Omitted when Flint did not record the previous state, including synthetic test events.
+     * previous_attributes.circuit_failure_count (Optional): integer or null. Consecutive callback
+     * failures since the last successful response.
+     * previous_attributes.circuit_failure_count.anyOf[1] (Value): integer. Consecutive callback
+     * failures since the last successful response. minimum: 0.
+     * previous_attributes.circuit_failure_count.anyOf[2] (Value): null.
+     * previous_attributes.circuit_state (Optional): string or null. Whether Flint is currently
+     * calling the callback, based on recent failures. Value enum: "closed", "open", "half_open".
+     * previous_attributes.circuit_state.anyOf[1] (Value): string. Whether Flint is currently
+     * calling the callback, based on recent failures. Value enum: "closed", "open", "half_open".
+     * previous_attributes.circuit_state.anyOf[2] (Value): null. previous_attributes.configuration
+     * (Optional): {@link DeliveryRateCallbackConfigurationPreviousAttributes} or null. Current
+     * settings of the rate callback. previous_attributes.configuration.anyOf[1] (Value): {@link
+     * DeliveryRateCallbackConfigurationPreviousAttributes}.
+     * previous_attributes.configuration.anyOf[2] (Value): null. previous_attributes.created_at
+     * (Optional): string or null. RFC3339 timestamp. previous_attributes.created_at.anyOf[1]
+     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.created_at.anyOf[2] (Value): null.
+     * previous_attributes.current_delivery_rate_callback_revision_id (Optional): string or null.
+     * ID of the current revision. New quotes use it.
+     * previous_attributes.current_delivery_rate_callback_revision_id.anyOf[1] (Value): string. ID
+     * of the current revision. New quotes use it. Example: "dcbr_01KEZF7C003QAPFXXMCHC59T5J".
+     * previous_attributes.current_delivery_rate_callback_revision_id.anyOf[2] (Value): null.
+     * previous_attributes.delivery_rate_callback_id (Optional): string or null. Unique identifier
+     * for this delivery rate callback, prefixed `dcb_`.
+     * previous_attributes.delivery_rate_callback_id.anyOf[1] (Value): string. Unique identifier
+     * for this delivery rate callback, prefixed `dcb_`. Example: "dcb_01KEZF7C00Q4GZ7YPQ60GC4HV1".
+     * previous_attributes.delivery_rate_callback_id.anyOf[2] (Value): null.
+     * previous_attributes.delivery_revocation_id (Optional): string or null. The revocation
+     * fencing this resource's own current revision. `null` when the current revision isn't
+     * revoked. It doesn't cover dependencies: a method can be unusable while this is `null`
+     * because its rate callback revision, signing key, or a Location's address is revoked. A
+     * revocation doesn't change `status`; publish a new revision to clear it.
+     * previous_attributes.delivery_revocation_id.anyOf[1] (Value): string. The revocation fencing
+     * this resource's own current revision. `null` when the current revision isn't revoked. It
+     * doesn't cover dependencies: a method can be unusable while this is `null` because its rate
+     * callback revision, signing key, or a Location's address is revoked. A revocation doesn't
+     * change `status`; publish a new revision to clear it. Example:
+     * "drev_01KEZF7C007Q141XJ28YAAC87B". previous_attributes.delivery_revocation_id.anyOf[2]
+     * (Value): null. previous_attributes.external_reference_id (Optional): string or null.
+     * Caller-owned identifier for this resource in an external system.
+     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
+     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
+     * previous_attributes.external_reference_id.anyOf[2] (Value): null. previous_attributes.name
+     * (Optional): string or null. Merchant-facing name of the rate callback.
+     * previous_attributes.name.anyOf[1] (Value): string. Merchant-facing name of the rate
+     * callback. previous_attributes.name.anyOf[2] (Value): null.
+     * previous_attributes.signing_methods (Optional): Array of string or null. Signing methods
+     * enabled for callback HTTP requests. jwt sends Authorization: Bearer with a Flint-signed
+     * token whose aud is this delivery_rate_callback_id; hmac sends webhook-signature and signing
+     * key IDs. [] enum: "jwt", "hmac". previous_attributes.signing_methods.anyOf[1] (Value): Array
+     * of string. Signing methods enabled for callback HTTP requests. jwt sends Authorization:
+     * Bearer with a Flint-signed token whose aud is this delivery_rate_callback_id; hmac sends
+     * webhook-signature and signing key IDs. minItems: 1. uniqueItems: true. Example: ["jwt"]. []
+     * enum: "jwt", "hmac". previous_attributes.signing_methods.anyOf[1][] (Value): string. How
+     * Flint signs requests to this endpoint. Value enum: "jwt", "hmac".
+     * previous_attributes.signing_methods.anyOf[2] (Value): null. previous_attributes.status
+     * (Optional): string or null. Whether the rate callback is in use. Value enum: "active",
+     * "inactive", "archived". previous_attributes.status.anyOf[1] (Value): string. Whether the
+     * rate callback is in use. Value enum: "active", "inactive", "archived".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.updated_at
+     * (Optional): string or null. RFC3339 timestamp. previous_attributes.updated_at.anyOf[1]
+     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.version
+     * (Optional): integer or null. Current version of this resource's owned state. Send it as
+     * `expected_version` when changing the resource to reject a stale write.
+     * previous_attributes.version.anyOf[1] (Value): integer. Current version of this resource's
+     * owned state. Send it as `expected_version` when changing the resource to reject a stale
+     * write. Format: uint64. minimum: 1. previous_attributes.version.anyOf[2] (Value): null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * circuit_failure_count (Required): integer. Consecutive callback failures since the last
+         * successful response. minimum: 0. circuit_state (Required): string. Whether Flint is
+         * currently calling the callback, based on recent failures. Value enum: "closed", "open",
+         * "half_open". configuration (Required): {@link DeliveryRateCallbackConfiguration}.
+         * Current settings of the rate callback. Settings for a delivery rate callback: the
+         * endpoint `url` Flint calls, request timeout, request and response size limits, redirect
+         * policy, and whether previews can use it. created_at (Required): string. RFC3339
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * current_delivery_rate_callback_revision_id (Required): string. ID of the current
+         * revision. New quotes use it. Example: "dcbr_01KEZF7C003QAPFXXMCHC59T5J".
+         * delivery_rate_callback_id (Required): string. Unique identifier for this delivery rate
+         * callback, prefixed `dcb_`. Example: "dcb_01KEZF7C00Q4GZ7YPQ60GC4HV1".
+         * delivery_revocation_id (Required): string or null. The revocation fencing this
+         * resource's own current revision. `null` when the current revision isn't revoked. It
+         * doesn't cover dependencies: a method can be unusable while this is `null` because its
+         * rate callback revision, signing key, or a Location's address is revoked. A revocation
+         * doesn't change `status`; publish a new revision to clear it. Example:
+         * "drev_01KEZF7C007Q141XJ28YAAC87B". external_reference_id (Optional): string.
+         * Caller-owned identifier for this resource in an external system. maxLength: 255.
+         * Example: "warehouse-1842". name (Required): string. Merchant-facing name of the rate
+         * callback. signing_methods (Required): Array of string. Signing methods enabled for
+         * callback HTTP requests. jwt sends Authorization: Bearer with a Flint-signed token whose
+         * aud is this delivery_rate_callback_id; hmac sends webhook-signature and signing key IDs.
+         * minItems: 1. uniqueItems: true. Example: ["jwt"]. [] enum: "jwt", "hmac".
+         * signing_methods[] (Value): string. How Flint signs requests to this endpoint. Value
+         * enum: "jwt", "hmac". status (Required): string. Whether the rate callback is in use.
+         * Value enum: "active", "inactive", "archived". updated_at (Required): string. RFC3339
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". version (Required):
+         * integer. Current version of this resource's owned state. Send it as `expected_version`
+         * when changing the resource to reject a stale write. Format: uint64. minimum: 1.
+         */
+        "object": {
+            /** Consecutive callback failures since the last successful response. minimum: 0. */
+            "circuit_failure_count": number;
+            /**
+             * Whether Flint is currently calling the callback, based on recent failures. Value
+             * enum: "closed", "open", "half_open".
+             */
+            "circuit_state": "closed" | "open" | "half_open" | (string & {});
+            /**
+             * Current settings of the rate callback. Settings for a delivery rate callback: the
+             * endpoint `url` Flint calls, request timeout, request and response size limits,
+             * redirect policy, and whether previews can use it.
+             */
+            "configuration": DeliveryRateCallbackConfiguration;
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "created_at": string;
+            /**
+             * ID of the current revision. New quotes use it. Example:
+             * "dcbr_01KEZF7C003QAPFXXMCHC59T5J".
+             */
+            "current_delivery_rate_callback_revision_id": string;
+            /**
+             * Unique identifier for this delivery rate callback, prefixed `dcb_`. Example:
+             * "dcb_01KEZF7C00Q4GZ7YPQ60GC4HV1".
+             */
+            "delivery_rate_callback_id": string;
+            /**
+             * The revocation fencing this resource's own current revision. `null` when the current
+             * revision isn't revoked. It doesn't cover dependencies: a method can be unusable
+             * while this is `null` because its rate callback revision, signing key, or a
+             * Location's address is revoked. A revocation doesn't change `status`; publish a new
+             * revision to clear it. Example: "drev_01KEZF7C007Q141XJ28YAAC87B".
+             */
+            "delivery_revocation_id": string | null;
+            /**
+             * Caller-owned identifier for this resource in an external system. maxLength: 255.
+             * Example: "warehouse-1842".
+             */
+            "external_reference_id"?: string;
+            /** Merchant-facing name of the rate callback. */
+            "name": string;
+            /**
+             * Signing methods enabled for callback HTTP requests. jwt sends Authorization: Bearer
+             * with a Flint-signed token whose aud is this delivery_rate_callback_id; hmac sends
+             * webhook-signature and signing key IDs. minItems: 1. uniqueItems: true. Example:
+             * ["jwt"]. [] enum: "jwt", "hmac". [] (Value): string. How Flint signs requests to
+             * this endpoint. Value enum: "jwt", "hmac".
+             */
+            "signing_methods": Array<"jwt" | "hmac" | (string & {})>;
+            /**
+             * Whether the rate callback is in use. Value enum: "active", "inactive", "archived".
+             */
+            "status": "active" | "inactive" | "archived" | (string & {});
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "updated_at": string;
+            /**
+             * Current version of this resource's owned state. Send it as `expected_version` when
+             * changing the resource to reject a stale write. Format: uint64. minimum: 1.
+             */
+            "version": number;
+        };
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. circuit_failure_count (Optional): integer or
+         * null. Consecutive callback failures since the last successful response.
+         * circuit_failure_count.anyOf[1] (Value): integer. Consecutive callback failures since the
+         * last successful response. minimum: 0. circuit_failure_count.anyOf[2] (Value): null.
+         * circuit_state (Optional): string or null. Whether Flint is currently calling the
+         * callback, based on recent failures. Value enum: "closed", "open", "half_open".
+         * circuit_state.anyOf[1] (Value): string. Whether Flint is currently calling the callback,
+         * based on recent failures. Value enum: "closed", "open", "half_open".
+         * circuit_state.anyOf[2] (Value): null. configuration (Optional): {@link
+         * DeliveryRateCallbackConfigurationPreviousAttributes} or null. Current settings of the
+         * rate callback. configuration.anyOf[1] (Value): {@link
+         * DeliveryRateCallbackConfigurationPreviousAttributes}. configuration.anyOf[2] (Value):
+         * null. created_at (Optional): string or null. RFC3339 timestamp. created_at.anyOf[1]
+         * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * created_at.anyOf[2] (Value): null. current_delivery_rate_callback_revision_id
+         * (Optional): string or null. ID of the current revision. New quotes use it.
+         * current_delivery_rate_callback_revision_id.anyOf[1] (Value): string. ID of the current
+         * revision. New quotes use it. Example: "dcbr_01KEZF7C003QAPFXXMCHC59T5J".
+         * current_delivery_rate_callback_revision_id.anyOf[2] (Value): null.
+         * delivery_rate_callback_id (Optional): string or null. Unique identifier for this
+         * delivery rate callback, prefixed `dcb_`. delivery_rate_callback_id.anyOf[1] (Value):
+         * string. Unique identifier for this delivery rate callback, prefixed `dcb_`. Example:
+         * "dcb_01KEZF7C00Q4GZ7YPQ60GC4HV1". delivery_rate_callback_id.anyOf[2] (Value): null.
+         * delivery_revocation_id (Optional): string or null. The revocation fencing this
+         * resource's own current revision. `null` when the current revision isn't revoked. It
+         * doesn't cover dependencies: a method can be unusable while this is `null` because its
+         * rate callback revision, signing key, or a Location's address is revoked. A revocation
+         * doesn't change `status`; publish a new revision to clear it.
+         * delivery_revocation_id.anyOf[1] (Value): string. The revocation fencing this resource's
+         * own current revision. `null` when the current revision isn't revoked. It doesn't cover
+         * dependencies: a method can be unusable while this is `null` because its rate callback
+         * revision, signing key, or a Location's address is revoked. A revocation doesn't change
+         * `status`; publish a new revision to clear it. Example:
+         * "drev_01KEZF7C007Q141XJ28YAAC87B". delivery_revocation_id.anyOf[2] (Value): null.
+         * external_reference_id (Optional): string or null. Caller-owned identifier for this
+         * resource in an external system. external_reference_id.anyOf[1] (Value): string.
+         * Caller-owned identifier for this resource in an external system. maxLength: 255.
+         * Example: "warehouse-1842". external_reference_id.anyOf[2] (Value): null. name
+         * (Optional): string or null. Merchant-facing name of the rate callback. name.anyOf[1]
+         * (Value): string. Merchant-facing name of the rate callback. name.anyOf[2] (Value): null.
+         * signing_methods (Optional): Array of string or null. Signing methods enabled for
+         * callback HTTP requests. jwt sends Authorization: Bearer with a Flint-signed token whose
+         * aud is this delivery_rate_callback_id; hmac sends webhook-signature and signing key IDs.
+         * [] enum: "jwt", "hmac". signing_methods.anyOf[1] (Value): Array of string. Signing
+         * methods enabled for callback HTTP requests. jwt sends Authorization: Bearer with a
+         * Flint-signed token whose aud is this delivery_rate_callback_id; hmac sends
+         * webhook-signature and signing key IDs. minItems: 1. uniqueItems: true. Example: ["jwt"].
+         * [] enum: "jwt", "hmac". signing_methods.anyOf[1][] (Value): string. How Flint signs
+         * requests to this endpoint. Value enum: "jwt", "hmac". signing_methods.anyOf[2] (Value):
+         * null. status (Optional): string or null. Whether the rate callback is in use. Value
+         * enum: "active", "inactive", "archived". status.anyOf[1] (Value): string. Whether the
+         * rate callback is in use. Value enum: "active", "inactive", "archived". status.anyOf[2]
+         * (Value): null. updated_at (Optional): string or null. RFC3339 timestamp.
+         * updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version (Optional): integer
+         * or null. Current version of this resource's owned state. Send it as `expected_version`
+         * when changing the resource to reject a stale write. version.anyOf[1] (Value): integer.
+         * Current version of this resource's owned state. Send it as `expected_version` when
+         * changing the resource to reject a stale write. Format: uint64. minimum: 1.
+         * version.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * Consecutive callback failures since the last successful response. anyOf[1] (Value):
+             * integer. Consecutive callback failures since the last successful response. minimum:
+             * 0. anyOf[2] (Value): null.
+             */
+            "circuit_failure_count"?: ((number) | (null));
+            /**
+             * Whether Flint is currently calling the callback, based on recent failures. Value
+             * enum: "closed", "open", "half_open". anyOf[1] (Value): string. Whether Flint is
+             * currently calling the callback, based on recent failures. Value enum: "closed",
+             * "open", "half_open". anyOf[2] (Value): null.
+             */
+            "circuit_state"?: (("closed" | "open" | "half_open" | (string & {})) | (null));
+            /**
+             * Current settings of the rate callback. anyOf[1] (Value): {@link
+             * DeliveryRateCallbackConfigurationPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "configuration"?: ((DeliveryRateCallbackConfigurationPreviousAttributes) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * ID of the current revision. New quotes use it. anyOf[1] (Value): string. ID of the
+             * current revision. New quotes use it. Example: "dcbr_01KEZF7C003QAPFXXMCHC59T5J".
+             * anyOf[2] (Value): null.
+             */
+            "current_delivery_rate_callback_revision_id"?: ((string) | (null));
+            /**
+             * Unique identifier for this delivery rate callback, prefixed `dcb_`. anyOf[1]
+             * (Value): string. Unique identifier for this delivery rate callback, prefixed `dcb_`.
+             * Example: "dcb_01KEZF7C00Q4GZ7YPQ60GC4HV1". anyOf[2] (Value): null.
+             */
+            "delivery_rate_callback_id"?: ((string) | (null));
+            /**
+             * The revocation fencing this resource's own current revision. `null` when the current
+             * revision isn't revoked. It doesn't cover dependencies: a method can be unusable
+             * while this is `null` because its rate callback revision, signing key, or a
+             * Location's address is revoked. A revocation doesn't change `status`; publish a new
+             * revision to clear it. anyOf[1] (Value): string. The revocation fencing this
+             * resource's own current revision. `null` when the current revision isn't revoked. It
+             * doesn't cover dependencies: a method can be unusable while this is `null` because
+             * its rate callback revision, signing key, or a Location's address is revoked. A
+             * revocation doesn't change `status`; publish a new revision to clear it. Example:
+             * "drev_01KEZF7C007Q141XJ28YAAC87B". anyOf[2] (Value): null.
+             */
+            "delivery_revocation_id"?: ((string) | (null));
+            /**
+             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
+             * string. Caller-owned identifier for this resource in an external system. maxLength:
+             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
+             */
+            "external_reference_id"?: ((string) | (null));
+            /**
+             * Merchant-facing name of the rate callback. anyOf[1] (Value): string. Merchant-facing
+             * name of the rate callback. anyOf[2] (Value): null.
+             */
+            "name"?: ((string) | (null));
+            /**
+             * Signing methods enabled for callback HTTP requests. jwt sends Authorization: Bearer
+             * with a Flint-signed token whose aud is this delivery_rate_callback_id; hmac sends
+             * webhook-signature and signing key IDs. [] enum: "jwt", "hmac". anyOf[1] (Value):
+             * Array of string. Signing methods enabled for callback HTTP requests. jwt sends
+             * Authorization: Bearer with a Flint-signed token whose aud is this
+             * delivery_rate_callback_id; hmac sends webhook-signature and signing key IDs.
+             * minItems: 1. uniqueItems: true. Example: ["jwt"]. [] enum: "jwt", "hmac". anyOf[1][]
+             * (Value): string. How Flint signs requests to this endpoint. Value enum: "jwt",
+             * "hmac". anyOf[2] (Value): null.
+             */
+            "signing_methods"?: ((Array<"jwt" | "hmac" | (string & {})>) | (null));
+            /**
+             * Whether the rate callback is in use. Value enum: "active", "inactive", "archived".
+             * anyOf[1] (Value): string. Whether the rate callback is in use. Value enum: "active",
+             * "inactive", "archived". anyOf[2] (Value): null.
+             */
+            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * Current version of this resource's owned state. Send it as `expected_version` when
+             * changing the resource to reject a stale write. anyOf[1] (Value): integer. Current
+             * version of this resource's owned state. Send it as `expected_version` when changing
+             * the resource to reject a stale write. Format: uint64. minimum: 1. anyOf[2] (Value):
+             * null.
+             */
+            "version"?: ((number) | (null));
+        });
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "delivery_rate_callback.updated". */
+    "event_type"?: "delivery_rate_callback.updated";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});
+/**
+ * The `delivery_rate_callback.updated` webhook payload for the `merchant` event source. Fields
+ * shared by merchant webhook payloads.
+ */
+export type DeliveryRateCallbackUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.circuit_failure_count (Required): integer. Consecutive callback
+     * failures since the last successful response. minimum: 0. object.circuit_state (Required):
+     * string. Whether Flint is currently calling the callback, based on recent failures. Value
+     * enum: "closed", "open", "half_open". object.configuration (Required): {@link
+     * DeliveryRateCallbackConfiguration}. Current settings of the rate callback. Settings for a
+     * delivery rate callback: the endpoint `url` Flint calls, request timeout, request and
+     * response size limits, redirect policy, and whether previews can use it. object.created_at
+     * (Required): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * object.current_delivery_rate_callback_revision_id (Required): string. ID of the current
+     * revision. New quotes use it. Example: "dcbr_01KEZF7C003QAPFXXMCHC59T5J".
+     * object.delivery_rate_callback_id (Required): string. Unique identifier for this delivery
+     * rate callback, prefixed `dcb_`. Example: "dcb_01KEZF7C00Q4GZ7YPQ60GC4HV1".
+     * object.delivery_revocation_id (Required): string or null. The revocation fencing this
+     * resource's own current revision. `null` when the current revision isn't revoked. It doesn't
+     * cover dependencies: a method can be unusable while this is `null` because its rate callback
+     * revision, signing key, or a Location's address is revoked. A revocation doesn't change
+     * `status`; publish a new revision to clear it. Example: "drev_01KEZF7C007Q141XJ28YAAC87B".
+     * object.external_reference_id (Optional): string. Caller-owned identifier for this resource
+     * in an external system. maxLength: 255. Example: "warehouse-1842". object.name (Required):
+     * string. Merchant-facing name of the rate callback. object.signing_methods (Required): Array
+     * of string. Signing methods enabled for callback HTTP requests. jwt sends Authorization:
+     * Bearer with a Flint-signed token whose aud is this delivery_rate_callback_id; hmac sends
+     * webhook-signature and signing key IDs. minItems: 1. uniqueItems: true. Example: ["jwt"]. []
+     * enum: "jwt", "hmac". object.signing_methods[] (Value): string. How Flint signs requests to
+     * this endpoint. Value enum: "jwt", "hmac". object.status (Required): string. Whether the rate
+     * callback is in use. Value enum: "active", "inactive", "archived". object.updated_at
+     * (Required): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * object.version (Required): integer. Current version of this resource's owned state. Send it
+     * as `expected_version` when changing the resource to reject a stale write. Format: uint64.
+     * minimum: 1. previous_attributes (Optional): object. Previous values of changed top-level
+     * fields in data.object, at this delivery's API version. Nested changes include the whole
+     * previous top-level value. A value is null when the field was absent before the change.
+     * Omitted when Flint did not record the previous state, including synthetic test events.
+     * previous_attributes.circuit_failure_count (Optional): integer or null. Consecutive callback
+     * failures since the last successful response.
+     * previous_attributes.circuit_failure_count.anyOf[1] (Value): integer. Consecutive callback
+     * failures since the last successful response. minimum: 0.
+     * previous_attributes.circuit_failure_count.anyOf[2] (Value): null.
+     * previous_attributes.circuit_state (Optional): string or null. Whether Flint is currently
+     * calling the callback, based on recent failures. Value enum: "closed", "open", "half_open".
+     * previous_attributes.circuit_state.anyOf[1] (Value): string. Whether Flint is currently
+     * calling the callback, based on recent failures. Value enum: "closed", "open", "half_open".
+     * previous_attributes.circuit_state.anyOf[2] (Value): null. previous_attributes.configuration
+     * (Optional): {@link DeliveryRateCallbackConfigurationPreviousAttributes} or null. Current
+     * settings of the rate callback. previous_attributes.configuration.anyOf[1] (Value): {@link
+     * DeliveryRateCallbackConfigurationPreviousAttributes}.
+     * previous_attributes.configuration.anyOf[2] (Value): null. previous_attributes.created_at
+     * (Optional): string or null. RFC3339 timestamp. previous_attributes.created_at.anyOf[1]
+     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.created_at.anyOf[2] (Value): null.
+     * previous_attributes.current_delivery_rate_callback_revision_id (Optional): string or null.
+     * ID of the current revision. New quotes use it.
+     * previous_attributes.current_delivery_rate_callback_revision_id.anyOf[1] (Value): string. ID
+     * of the current revision. New quotes use it. Example: "dcbr_01KEZF7C003QAPFXXMCHC59T5J".
+     * previous_attributes.current_delivery_rate_callback_revision_id.anyOf[2] (Value): null.
+     * previous_attributes.delivery_rate_callback_id (Optional): string or null. Unique identifier
+     * for this delivery rate callback, prefixed `dcb_`.
+     * previous_attributes.delivery_rate_callback_id.anyOf[1] (Value): string. Unique identifier
+     * for this delivery rate callback, prefixed `dcb_`. Example: "dcb_01KEZF7C00Q4GZ7YPQ60GC4HV1".
+     * previous_attributes.delivery_rate_callback_id.anyOf[2] (Value): null.
+     * previous_attributes.delivery_revocation_id (Optional): string or null. The revocation
+     * fencing this resource's own current revision. `null` when the current revision isn't
+     * revoked. It doesn't cover dependencies: a method can be unusable while this is `null`
+     * because its rate callback revision, signing key, or a Location's address is revoked. A
+     * revocation doesn't change `status`; publish a new revision to clear it.
+     * previous_attributes.delivery_revocation_id.anyOf[1] (Value): string. The revocation fencing
+     * this resource's own current revision. `null` when the current revision isn't revoked. It
+     * doesn't cover dependencies: a method can be unusable while this is `null` because its rate
+     * callback revision, signing key, or a Location's address is revoked. A revocation doesn't
+     * change `status`; publish a new revision to clear it. Example:
+     * "drev_01KEZF7C007Q141XJ28YAAC87B". previous_attributes.delivery_revocation_id.anyOf[2]
+     * (Value): null. previous_attributes.external_reference_id (Optional): string or null.
+     * Caller-owned identifier for this resource in an external system.
+     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
+     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
+     * previous_attributes.external_reference_id.anyOf[2] (Value): null. previous_attributes.name
+     * (Optional): string or null. Merchant-facing name of the rate callback.
+     * previous_attributes.name.anyOf[1] (Value): string. Merchant-facing name of the rate
+     * callback. previous_attributes.name.anyOf[2] (Value): null.
+     * previous_attributes.signing_methods (Optional): Array of string or null. Signing methods
+     * enabled for callback HTTP requests. jwt sends Authorization: Bearer with a Flint-signed
+     * token whose aud is this delivery_rate_callback_id; hmac sends webhook-signature and signing
+     * key IDs. [] enum: "jwt", "hmac". previous_attributes.signing_methods.anyOf[1] (Value): Array
+     * of string. Signing methods enabled for callback HTTP requests. jwt sends Authorization:
+     * Bearer with a Flint-signed token whose aud is this delivery_rate_callback_id; hmac sends
+     * webhook-signature and signing key IDs. minItems: 1. uniqueItems: true. Example: ["jwt"]. []
+     * enum: "jwt", "hmac". previous_attributes.signing_methods.anyOf[1][] (Value): string. How
+     * Flint signs requests to this endpoint. Value enum: "jwt", "hmac".
+     * previous_attributes.signing_methods.anyOf[2] (Value): null. previous_attributes.status
+     * (Optional): string or null. Whether the rate callback is in use. Value enum: "active",
+     * "inactive", "archived". previous_attributes.status.anyOf[1] (Value): string. Whether the
+     * rate callback is in use. Value enum: "active", "inactive", "archived".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.updated_at
+     * (Optional): string or null. RFC3339 timestamp. previous_attributes.updated_at.anyOf[1]
+     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.version
+     * (Optional): integer or null. Current version of this resource's owned state. Send it as
+     * `expected_version` when changing the resource to reject a stale write.
+     * previous_attributes.version.anyOf[1] (Value): integer. Current version of this resource's
+     * owned state. Send it as `expected_version` when changing the resource to reject a stale
+     * write. Format: uint64. minimum: 1. previous_attributes.version.anyOf[2] (Value): null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * circuit_failure_count (Required): integer. Consecutive callback failures since the last
+         * successful response. minimum: 0. circuit_state (Required): string. Whether Flint is
+         * currently calling the callback, based on recent failures. Value enum: "closed", "open",
+         * "half_open". configuration (Required): {@link DeliveryRateCallbackConfiguration}.
+         * Current settings of the rate callback. Settings for a delivery rate callback: the
+         * endpoint `url` Flint calls, request timeout, request and response size limits, redirect
+         * policy, and whether previews can use it. created_at (Required): string. RFC3339
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * current_delivery_rate_callback_revision_id (Required): string. ID of the current
+         * revision. New quotes use it. Example: "dcbr_01KEZF7C003QAPFXXMCHC59T5J".
+         * delivery_rate_callback_id (Required): string. Unique identifier for this delivery rate
+         * callback, prefixed `dcb_`. Example: "dcb_01KEZF7C00Q4GZ7YPQ60GC4HV1".
+         * delivery_revocation_id (Required): string or null. The revocation fencing this
+         * resource's own current revision. `null` when the current revision isn't revoked. It
+         * doesn't cover dependencies: a method can be unusable while this is `null` because its
+         * rate callback revision, signing key, or a Location's address is revoked. A revocation
+         * doesn't change `status`; publish a new revision to clear it. Example:
+         * "drev_01KEZF7C007Q141XJ28YAAC87B". external_reference_id (Optional): string.
+         * Caller-owned identifier for this resource in an external system. maxLength: 255.
+         * Example: "warehouse-1842". name (Required): string. Merchant-facing name of the rate
+         * callback. signing_methods (Required): Array of string. Signing methods enabled for
+         * callback HTTP requests. jwt sends Authorization: Bearer with a Flint-signed token whose
+         * aud is this delivery_rate_callback_id; hmac sends webhook-signature and signing key IDs.
+         * minItems: 1. uniqueItems: true. Example: ["jwt"]. [] enum: "jwt", "hmac".
+         * signing_methods[] (Value): string. How Flint signs requests to this endpoint. Value
+         * enum: "jwt", "hmac". status (Required): string. Whether the rate callback is in use.
+         * Value enum: "active", "inactive", "archived". updated_at (Required): string. RFC3339
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". version (Required):
+         * integer. Current version of this resource's owned state. Send it as `expected_version`
+         * when changing the resource to reject a stale write. Format: uint64. minimum: 1.
+         */
+        "object": {
+            /** Consecutive callback failures since the last successful response. minimum: 0. */
+            "circuit_failure_count": number;
+            /**
+             * Whether Flint is currently calling the callback, based on recent failures. Value
+             * enum: "closed", "open", "half_open".
+             */
+            "circuit_state": "closed" | "open" | "half_open" | (string & {});
+            /**
+             * Current settings of the rate callback. Settings for a delivery rate callback: the
+             * endpoint `url` Flint calls, request timeout, request and response size limits,
+             * redirect policy, and whether previews can use it.
+             */
+            "configuration": DeliveryRateCallbackConfiguration;
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "created_at": string;
+            /**
+             * ID of the current revision. New quotes use it. Example:
+             * "dcbr_01KEZF7C003QAPFXXMCHC59T5J".
+             */
+            "current_delivery_rate_callback_revision_id": string;
+            /**
+             * Unique identifier for this delivery rate callback, prefixed `dcb_`. Example:
+             * "dcb_01KEZF7C00Q4GZ7YPQ60GC4HV1".
+             */
+            "delivery_rate_callback_id": string;
+            /**
+             * The revocation fencing this resource's own current revision. `null` when the current
+             * revision isn't revoked. It doesn't cover dependencies: a method can be unusable
+             * while this is `null` because its rate callback revision, signing key, or a
+             * Location's address is revoked. A revocation doesn't change `status`; publish a new
+             * revision to clear it. Example: "drev_01KEZF7C007Q141XJ28YAAC87B".
+             */
+            "delivery_revocation_id": string | null;
+            /**
+             * Caller-owned identifier for this resource in an external system. maxLength: 255.
+             * Example: "warehouse-1842".
+             */
+            "external_reference_id"?: string;
+            /** Merchant-facing name of the rate callback. */
+            "name": string;
+            /**
+             * Signing methods enabled for callback HTTP requests. jwt sends Authorization: Bearer
+             * with a Flint-signed token whose aud is this delivery_rate_callback_id; hmac sends
+             * webhook-signature and signing key IDs. minItems: 1. uniqueItems: true. Example:
+             * ["jwt"]. [] enum: "jwt", "hmac". [] (Value): string. How Flint signs requests to
+             * this endpoint. Value enum: "jwt", "hmac".
+             */
+            "signing_methods": Array<"jwt" | "hmac" | (string & {})>;
+            /**
+             * Whether the rate callback is in use. Value enum: "active", "inactive", "archived".
+             */
+            "status": "active" | "inactive" | "archived" | (string & {});
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "updated_at": string;
+            /**
+             * Current version of this resource's owned state. Send it as `expected_version` when
+             * changing the resource to reject a stale write. Format: uint64. minimum: 1.
+             */
+            "version": number;
+        };
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. circuit_failure_count (Optional): integer or
+         * null. Consecutive callback failures since the last successful response.
+         * circuit_failure_count.anyOf[1] (Value): integer. Consecutive callback failures since the
+         * last successful response. minimum: 0. circuit_failure_count.anyOf[2] (Value): null.
+         * circuit_state (Optional): string or null. Whether Flint is currently calling the
+         * callback, based on recent failures. Value enum: "closed", "open", "half_open".
+         * circuit_state.anyOf[1] (Value): string. Whether Flint is currently calling the callback,
+         * based on recent failures. Value enum: "closed", "open", "half_open".
+         * circuit_state.anyOf[2] (Value): null. configuration (Optional): {@link
+         * DeliveryRateCallbackConfigurationPreviousAttributes} or null. Current settings of the
+         * rate callback. configuration.anyOf[1] (Value): {@link
+         * DeliveryRateCallbackConfigurationPreviousAttributes}. configuration.anyOf[2] (Value):
+         * null. created_at (Optional): string or null. RFC3339 timestamp. created_at.anyOf[1]
+         * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * created_at.anyOf[2] (Value): null. current_delivery_rate_callback_revision_id
+         * (Optional): string or null. ID of the current revision. New quotes use it.
+         * current_delivery_rate_callback_revision_id.anyOf[1] (Value): string. ID of the current
+         * revision. New quotes use it. Example: "dcbr_01KEZF7C003QAPFXXMCHC59T5J".
+         * current_delivery_rate_callback_revision_id.anyOf[2] (Value): null.
+         * delivery_rate_callback_id (Optional): string or null. Unique identifier for this
+         * delivery rate callback, prefixed `dcb_`. delivery_rate_callback_id.anyOf[1] (Value):
+         * string. Unique identifier for this delivery rate callback, prefixed `dcb_`. Example:
+         * "dcb_01KEZF7C00Q4GZ7YPQ60GC4HV1". delivery_rate_callback_id.anyOf[2] (Value): null.
+         * delivery_revocation_id (Optional): string or null. The revocation fencing this
+         * resource's own current revision. `null` when the current revision isn't revoked. It
+         * doesn't cover dependencies: a method can be unusable while this is `null` because its
+         * rate callback revision, signing key, or a Location's address is revoked. A revocation
+         * doesn't change `status`; publish a new revision to clear it.
+         * delivery_revocation_id.anyOf[1] (Value): string. The revocation fencing this resource's
+         * own current revision. `null` when the current revision isn't revoked. It doesn't cover
+         * dependencies: a method can be unusable while this is `null` because its rate callback
+         * revision, signing key, or a Location's address is revoked. A revocation doesn't change
+         * `status`; publish a new revision to clear it. Example:
+         * "drev_01KEZF7C007Q141XJ28YAAC87B". delivery_revocation_id.anyOf[2] (Value): null.
+         * external_reference_id (Optional): string or null. Caller-owned identifier for this
+         * resource in an external system. external_reference_id.anyOf[1] (Value): string.
+         * Caller-owned identifier for this resource in an external system. maxLength: 255.
+         * Example: "warehouse-1842". external_reference_id.anyOf[2] (Value): null. name
+         * (Optional): string or null. Merchant-facing name of the rate callback. name.anyOf[1]
+         * (Value): string. Merchant-facing name of the rate callback. name.anyOf[2] (Value): null.
+         * signing_methods (Optional): Array of string or null. Signing methods enabled for
+         * callback HTTP requests. jwt sends Authorization: Bearer with a Flint-signed token whose
+         * aud is this delivery_rate_callback_id; hmac sends webhook-signature and signing key IDs.
+         * [] enum: "jwt", "hmac". signing_methods.anyOf[1] (Value): Array of string. Signing
+         * methods enabled for callback HTTP requests. jwt sends Authorization: Bearer with a
+         * Flint-signed token whose aud is this delivery_rate_callback_id; hmac sends
+         * webhook-signature and signing key IDs. minItems: 1. uniqueItems: true. Example: ["jwt"].
+         * [] enum: "jwt", "hmac". signing_methods.anyOf[1][] (Value): string. How Flint signs
+         * requests to this endpoint. Value enum: "jwt", "hmac". signing_methods.anyOf[2] (Value):
+         * null. status (Optional): string or null. Whether the rate callback is in use. Value
+         * enum: "active", "inactive", "archived". status.anyOf[1] (Value): string. Whether the
+         * rate callback is in use. Value enum: "active", "inactive", "archived". status.anyOf[2]
+         * (Value): null. updated_at (Optional): string or null. RFC3339 timestamp.
+         * updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version (Optional): integer
+         * or null. Current version of this resource's owned state. Send it as `expected_version`
+         * when changing the resource to reject a stale write. version.anyOf[1] (Value): integer.
+         * Current version of this resource's owned state. Send it as `expected_version` when
+         * changing the resource to reject a stale write. Format: uint64. minimum: 1.
+         * version.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * Consecutive callback failures since the last successful response. anyOf[1] (Value):
+             * integer. Consecutive callback failures since the last successful response. minimum:
+             * 0. anyOf[2] (Value): null.
+             */
+            "circuit_failure_count"?: ((number) | (null));
+            /**
+             * Whether Flint is currently calling the callback, based on recent failures. Value
+             * enum: "closed", "open", "half_open". anyOf[1] (Value): string. Whether Flint is
+             * currently calling the callback, based on recent failures. Value enum: "closed",
+             * "open", "half_open". anyOf[2] (Value): null.
+             */
+            "circuit_state"?: (("closed" | "open" | "half_open" | (string & {})) | (null));
+            /**
+             * Current settings of the rate callback. anyOf[1] (Value): {@link
+             * DeliveryRateCallbackConfigurationPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "configuration"?: ((DeliveryRateCallbackConfigurationPreviousAttributes) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * ID of the current revision. New quotes use it. anyOf[1] (Value): string. ID of the
+             * current revision. New quotes use it. Example: "dcbr_01KEZF7C003QAPFXXMCHC59T5J".
+             * anyOf[2] (Value): null.
+             */
+            "current_delivery_rate_callback_revision_id"?: ((string) | (null));
+            /**
+             * Unique identifier for this delivery rate callback, prefixed `dcb_`. anyOf[1]
+             * (Value): string. Unique identifier for this delivery rate callback, prefixed `dcb_`.
+             * Example: "dcb_01KEZF7C00Q4GZ7YPQ60GC4HV1". anyOf[2] (Value): null.
+             */
+            "delivery_rate_callback_id"?: ((string) | (null));
+            /**
+             * The revocation fencing this resource's own current revision. `null` when the current
+             * revision isn't revoked. It doesn't cover dependencies: a method can be unusable
+             * while this is `null` because its rate callback revision, signing key, or a
+             * Location's address is revoked. A revocation doesn't change `status`; publish a new
+             * revision to clear it. anyOf[1] (Value): string. The revocation fencing this
+             * resource's own current revision. `null` when the current revision isn't revoked. It
+             * doesn't cover dependencies: a method can be unusable while this is `null` because
+             * its rate callback revision, signing key, or a Location's address is revoked. A
+             * revocation doesn't change `status`; publish a new revision to clear it. Example:
+             * "drev_01KEZF7C007Q141XJ28YAAC87B". anyOf[2] (Value): null.
+             */
+            "delivery_revocation_id"?: ((string) | (null));
+            /**
+             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
+             * string. Caller-owned identifier for this resource in an external system. maxLength:
+             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
+             */
+            "external_reference_id"?: ((string) | (null));
+            /**
+             * Merchant-facing name of the rate callback. anyOf[1] (Value): string. Merchant-facing
+             * name of the rate callback. anyOf[2] (Value): null.
+             */
+            "name"?: ((string) | (null));
+            /**
+             * Signing methods enabled for callback HTTP requests. jwt sends Authorization: Bearer
+             * with a Flint-signed token whose aud is this delivery_rate_callback_id; hmac sends
+             * webhook-signature and signing key IDs. [] enum: "jwt", "hmac". anyOf[1] (Value):
+             * Array of string. Signing methods enabled for callback HTTP requests. jwt sends
+             * Authorization: Bearer with a Flint-signed token whose aud is this
+             * delivery_rate_callback_id; hmac sends webhook-signature and signing key IDs.
+             * minItems: 1. uniqueItems: true. Example: ["jwt"]. [] enum: "jwt", "hmac". anyOf[1][]
+             * (Value): string. How Flint signs requests to this endpoint. Value enum: "jwt",
+             * "hmac". anyOf[2] (Value): null.
+             */
+            "signing_methods"?: ((Array<"jwt" | "hmac" | (string & {})>) | (null));
+            /**
+             * Whether the rate callback is in use. Value enum: "active", "inactive", "archived".
+             * anyOf[1] (Value): string. Whether the rate callback is in use. Value enum: "active",
+             * "inactive", "archived". anyOf[2] (Value): null.
+             */
+            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * Current version of this resource's owned state. Send it as `expected_version` when
+             * changing the resource to reject a stale write. anyOf[1] (Value): integer. Current
+             * version of this resource's owned state. Send it as `expected_version` when changing
+             * the resource to reject a stale write. Format: uint64. minimum: 1. anyOf[2] (Value):
+             * null.
+             */
+            "version"?: ((number) | (null));
+        });
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "delivery_rate_callback.updated". */
+    "event_type"?: "delivery_rate_callback.updated";
+});
+/**
+ * A delivery rate callback with its one-time HMAC shared secret, returned on create with hmac, by
+ * the PATCH that first adds hmac, and by rotate-secret. An endpoint that supplies delivery rates.
+ */
+export type DeliveryRateCallbackWithSecret = (Exclude<DeliveryRateCallback & object, readonly unknown[]>)
+    & ({
+    /**
+     * ID of the HMAC signing key for secret, sent in the Flint-Signing-Key-Ids request header.
+     * Present exactly when secret is present. Example: "cbkey_00112233445566778899aabb".
+     */
+    "delivery_rate_callback_signing_key_id"?: string;
+    /**
+     * One-time HMAC shared secret. Present on create when signing_methods includes hmac, on the
+     * PATCH that first adds hmac, and on rotate-secret; omitted on an idempotent replay after the
+     * secret retention period and on every other response. Flint never returns it again.
+     */
+    "secret"?: string;
+});
+/** A response containing `DeliveryRateCallbackWithSecret` data. */
+export type DeliveryRateCallbackWithSecretResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. A delivery rate callback
+     * with its one-time HMAC shared secret, returned on create with hmac, by the PATCH that first
+     * adds hmac, and by rotate-secret. An endpoint that supplies delivery rates.
+     */
+    "data": DeliveryRateCallbackWithSecret;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+export type DeliveryRateCallbacksCheckConnectionParams = DisputesAcceptParams;

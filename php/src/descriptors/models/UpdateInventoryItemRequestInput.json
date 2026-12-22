@@ -1,1 +1,1 @@
-{"shared":"UpdateInventoryItemRequest","dependencies":["InventoryBackorderPolicyRequest","SharedCodec3361","SharedCodec3364","UpdateInventoryItemRequest"]}
+{"shared":"UpdateInventoryItemRequest","dependencies":["InventoryBackorderPolicyRequest","SharedCodec3358","SharedCodec3361","UpdateInventoryItemRequest"]}

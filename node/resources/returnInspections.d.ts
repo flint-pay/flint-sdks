@@ -3,7 +3,7 @@ import type { ClientOptions } from '../declarations/types-8.js';
 import type { CreateReturnInspectionResponse } from '../declarations/types-14.js';
 import type { DecideReturnInspectionLineItemResponse } from '../declarations/types-19.js';
 import type { GetReturnInspectionResponse } from '../declarations/types-30.js';
-import type { ListReturnInspectionsResponse } from '../declarations/types-43.js';
+import type { ListReturnInspectionsResponse } from '../declarations/types-42.js';
 import type { RequestOptions } from '../declarations/types-67.js';
 import type {
     ReturnInspection,
@@ -34,7 +34,6 @@ export type {
     ReturnInspectionsGetParams,
     ReturnInspectionsListParams,
     ReturnInspectionLineItemRequestInput,
-    ReturnDisposition,
     ReturnInspectionLineItem
 } from '../declarations/types-69.js';
 export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-87.js';
@@ -42,12 +41,12 @@ export type { RequestOptions } from '../declarations/types-67.js';
 export type { CreateReturnInspectionResponse, CreateReturnInspectionRequestInput } from '../declarations/types-14.js';
 export type { DecideReturnInspectionLineItemResponse, DecideReturnInspectionLineItemRequestInput } from '../declarations/types-19.js';
 export type { GetReturnInspectionResponse } from '../declarations/types-30.js';
-export type { ListReturnInspectionsResponse } from '../declarations/types-43.js';
+export type { ListReturnInspectionsResponse } from '../declarations/types-42.js';
 export type { ClientOptions } from '../declarations/types-8.js';
-export type { ReturnSourceSystemRequestInput, ReturnSourceSystem } from '../declarations/types-72.js';
+export type { ReturnSourceSystemRequestInput, ReturnSourceSystem } from '../declarations/types-71.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
-export type { ReturnActor, ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
+export type { ReturnDisposition, ReturnActor, ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { MetadataMap } from '../declarations/types-48.js';
 export type { NextAction, MoneyValue } from '../declarations/types-49.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';

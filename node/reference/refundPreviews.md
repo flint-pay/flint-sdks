@@ -4,7 +4,7 @@
 
 ### refundPreviews.create
 
-Estimates how much an order refund would return to the original payment and gift cards, and how much each selected line contributes. Send an order_id and refund_type amount or targets, with the matching fields. This estimate holds no refundable balance.
+Estimates how much an order refund would return to each original payment intent and gift card, and how much each selected line contributes. Send an order_id and refund_type amount or targets, with the matching fields. This estimate holds no refundable balance.
 
 `POST /v1/refund-previews`
 

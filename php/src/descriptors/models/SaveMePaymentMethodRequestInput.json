@@ -1,1 +1,1 @@
-{"shared":"SaveMePaymentMethodRequest","dependencies":["PaymentSourceCredentialStripePaymentMethod","SaveMePaymentMethodRequest"]}
+{"shared":"SaveMePaymentMethodRequest","dependencies":["PaymentSourceCredentialStripePaymentMethod","SaveMePaymentMethodRequest","SharedCodec3099"]}

@@ -51,7 +51,7 @@ export type { ResourceReference, ResponseMeta, ResponseWarning } from '../declar
 export type { NextAction, MoneyValue } from '../declarations/types-49.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type { PartnerAppsListParams } from '../declarations/types-55.js';
-export { makeCreateSandboxRequest } from '../declarations/types-92.js';
+export { makeCreateSandboxRequest } from '../declarations/types-91.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
 export interface SandboxesResource {
     /**

@@ -1,6 +1,10 @@
-import type { InputValue } from '../runtime.js';
+import type { MoneyValue, MoneyValueInput, MoneyValuePreviousAttributes } from './types-49.js';
+import type { Dimensions, DimensionsRequestInput } from './types-27.js';
+import type { MetadataMap, MetadataRequestInput, MerchantWebhookEnvelope } from './types-48.js';
+import type { Weight, WeightRequestInput, WebhookSubscription } from './types-86.js';
+import type { ConfigurationVersionRequestInput } from './types-8.js';
+import type { AcceptFulfillmentRequestInput } from './types-0.js';
 import type {
-    DisputesAcceptParams,
     ExpandedCustomerSummary,
     ExpandedPaymentMethodSummary,
     ExpandedSubscriptionPlanSummary,
@@ -8,32 +12,23 @@ import type {
     ExpandedPaymentMethodSummaryPreviousAttributes,
     ExpandedSubscriptionPlanSummaryPreviousAttributes
 } from './types-28.js';
-import type { CustomersListAddressesParams } from './types-19.js';
-import type { ResolveShopRequestInput, ResponseMeta, ReturnActor } from './types-68.js';
-import type { UpdateShopRequestInput } from './types-84.js';
-import type { MoneyValue, MoneyValueInput, MoneyValuePreviousAttributes } from './types-49.js';
-import type { Dimensions, DimensionsRequestInput } from './types-27.js';
-import type { MetadataMap, MetadataRequestInput, MerchantWebhookEnvelope } from './types-48.js';
-import type { Weight, WeightRequestInput, WebhookSubscription } from './types-87.js';
-import type { ConfigurationVersionRequestInput } from './types-8.js';
-import type { AcceptFulfillmentRequestInput } from './types-0.js';
 import type { PaymentErrorSummary, PaymentErrorSummaryPreviousAttributes } from './types-56.js';
 import type { PlatformFeeRule, PlatformFeeRulePreviousAttributes } from './types-61.js';
 import type {
     SubscriptionCancellationDetails,
     SubscriptionDelivery,
     SubscriptionDeliveryHold,
+    SubscriptionEndAfter,
     SubscriptionCancellationDetailsPreviousAttributes,
-    SubscriptionDeliveryHoldPreviousAttributes
+    SubscriptionDeliveryHoldPreviousAttributes,
+    SubscriptionDeliveryPreviousAttributes
 } from './types-76.js';
 import type {
-    SubscriptionEndAfter,
     SubscriptionGiftRecipient,
     SubscriptionIntervalOption,
     SubscriptionInventoryWait,
     SubscriptionLineItem,
     SubscriptionPausedDeliveryHold,
-    SubscriptionDeliveryPreviousAttributes,
     SubscriptionEndAfterPreviousAttributes,
     SubscriptionGiftRecipientPreviousAttributes,
     SubscriptionIntervalOptionPreviousAttributes,
@@ -55,194 +50,7 @@ import type {
     SubscriptionWindowMetrics
 } from './types-79.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
-export type ShopsGetParams = DisputesAcceptParams;
-export type ShopsGetPublicParams = {};
-export type ShopsListListingsParams = CustomersListAddressesParams;
-export type ShopsListParams = {
-    /**
-     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
-     * 100. Default: 20.
-     */
-    "page_size"?: InputValue<number>;
-    /**
-     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
-     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
-     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
-     * invalid, expired, or mismatched token returns a validation error.
-     */
-    "page_token"?: InputValue<string>;
-    /**
-     * Filter by status. Omitted, the list leaves out archived rows; name archived to include them.
-     * Values are trimmed and deduplicated in first-seen order; empty or unknown entries are
-     * rejected. Values within this filter are ORed; separate filters are ANDed. [] enum: "active",
-     * "inactive", "archived". Value enum: "active", "inactive", "archived". anyOf[1] (Value):
-     * Array of string. minItems: 1. [] enum: "active", "inactive", "archived". anyOf[1][] (Value):
-     * string. Value enum: "active", "inactive", "archived". anyOf[2] (Value): string. Value enum:
-     * "active", "inactive", "archived".
-     */
-    "status"?: InputValue<("active" | "inactive" | "archived") | readonly ("active" | "inactive" | "archived")[]>;
-    /**
-     * Match the external reference ID exactly. minLength: 1. maxLength: 255. Example:
-     * "warehouse-1842".
-     */
-    "external_reference_id"?: InputValue<string>;
-    /**
-     * Search across shop ID, name, description, and external reference ID. Text fields match any
-     * part of the value, and %, _ and \ are ordinary characters, not wildcards. IDs match from the
-     * start and need the type prefix, such as shop_01.
-     */
-    "query"?: InputValue<string>;
-    /** Inclusive lower bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "created_after"?: InputValue<string | globalThis.Date>;
-    /** Exclusive upper bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "created_before"?: InputValue<string | globalThis.Date>;
-    /** Inclusive lower bound on updated_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "updated_after"?: InputValue<string | globalThis.Date>;
-    /** Exclusive upper bound on updated_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "updated_before"?: InputValue<string | globalThis.Date>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type ShopsResolveParams = (InputValue<ResolveShopRequestInput>)
-    & {
-    /**
-     * Include the buyer checkout read fields and `checkout_order` when a new hosted session is
-     * created. The fields match a read with the issued checkout credential. Replays return the
-     * launch fields.
-     */
-    "include_checkout"?: InputValue<boolean>;
-};
-export type ShopsUpdateParams = (InputValue<UpdateShopRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-/** The request body for: Sign a sandbox webhook delivery. */
-export type SignWebhookEndpointDeliveryRequest = {
-    /**
-     * Retained merchant event in the endpoint's sandbox. The endpoint must subscribe to its event
-     * type. minLength: 1. Example: "whev_01KEZF7C00362MS3HV970TRZGS".
-     */
-    "webhook_event_id": string;
-};
-/** The request body for: Sign a sandbox webhook delivery. */
-export type SignWebhookEndpointDeliveryRequestInput = SignWebhookEndpointDeliveryRequest;
-/** Signed monetary amount represented as integer minor units plus an ISO 4217 currency code. */
-export type SignedMoneyRequestInput = {
-    /**
-     * Signed amount in the currency's minor unit, such as cents for USD. Use an integer string
-     * (decimal digits), not a floating-point number. Format: int64.
-     */
-    "amount": `${bigint}` | bigint;
-    /**
-     * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength: 3.
-     * maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-     */
-    "currency": string;
-};
-/**
- * A transient signed delivery for the caller's sandbox endpoint. Forward body bytes and headers
- * unchanged; this is not a persisted delivery or HTTP dispatch.
- */
-export type SignedWebhookEndpointDelivery = {
-    /** Exact UTF-8 JSON delivery bytes. Do not parse and reserialize before forwarding. */
-    "body": string;
-    /**
-     * JWT expiry, 300 seconds after signing. Existing receiver clock skew rules apply. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "expires_at": string;
-    /**
-     * Application headers from the real sender, including Authorization and any configured HMAC
-     * signature. Never log these credentials. * (Value): string.
-     */
-    "headers": Record<string, string>;
-    /**
-     * The authorized sandbox endpoint and JWT audience. Example:
-     * "whep_01KEZF7C006FXYTAJRZCGCBJTN".
-     */
-    "webhook_endpoint_id": string;
-    /**
-     * The event ID, also sent as webhook-id for receiver deduplication. Example:
-     * "whev_01KEZF7C00362MS3HV970TRZGS".
-     */
-    "webhook_event_id": string;
-};
-/** A response containing `SignedWebhookEndpointDelivery` data. */
-export type SignedWebhookEndpointDeliveryResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. A transient signed
-     * delivery for the caller's sandbox endpoint. Forward body bytes and headers unchanged; this
-     * is not a persisted delivery or HTTP dispatch.
-     */
-    "data": SignedWebhookEndpointDelivery;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** The request body for: Simulate a dispute outcome. */
-export type SimulateDisputeRequest = {
-    /**
-     * The ruling to simulate. `won` and `lost` decide a chargeback; `inquiry_closed` and
-     * `escalated` decide an inquiry. Value enum: "won", "lost", "inquiry_closed", "escalated".
-     */
-    "outcome": "won" | "lost" | "inquiry_closed" | "escalated" | (string & {});
-};
-/** The request body for: Simulate a dispute outcome. */
-export type SimulateDisputeRequestInput = {
-    /**
-     * The ruling to simulate. `won` and `lost` decide a chargeback; `inquiry_closed` and
-     * `escalated` decide an inquiry. Value enum: "won", "lost", "inquiry_closed", "escalated".
-     */
-    "outcome": "won" | "lost" | "inquiry_closed" | "escalated";
-};
-/** The request body for: Simulate a payment account disconnect or reconnect. */
-export type SimulateMerchantRequest = {
-    /**
-     * The payment account state to simulate in this sandbox. Value enum:
-     * "payment_account_disconnected", "payment_account_reconnected".
-     */
-    "outcome": "payment_account_disconnected" | "payment_account_reconnected" | (string & {});
-};
+import type { ReturnActor, ResponseMeta } from './types-68.js';
 /** The request body for: Simulate a payment account disconnect or reconnect. */
 export type SimulateMerchantRequestInput = {
     /**
@@ -984,12 +792,6 @@ export type StripePaymentClientAction = ({
      */
     "account_id": string | null;
     /**
-     * The collecting merchant's Stripe account for a payment on Flint's Stripe account. It
-     * identifies the settlement account, not the Stripe.js account. Do not pass it as
-     * stripeAccount or to handleNextAction.
-     */
-    "on_behalf_of"?: string;
-    /**
      * PaymentIntent authority for an order payment authentication action. The client action for a
      * Stripe payment intent: the client secret to pass to Stripe.js `handleNextAction`.
      */
@@ -1021,15 +823,6 @@ export type StripePaymentClientActionPreviousAttributes = ({
      * The Terminal SDK ignores this field. Example: "acct_1234567890". anyOf[2] (Value): null.
      */
     "account_id"?: ((string) | (null));
-    /**
-     * The collecting merchant's Stripe account for a payment on Flint's Stripe account. It
-     * identifies the settlement account, not the Stripe.js account. Do not pass it as
-     * stripeAccount or to handleNextAction. anyOf[1] (Value): string. The collecting merchant's
-     * Stripe account for a payment on Flint's Stripe account. It identifies the settlement
-     * account, not the Stripe.js account. Do not pass it as stripeAccount or to handleNextAction.
-     * anyOf[2] (Value): null.
-     */
-    "on_behalf_of"?: ((string) | (null));
     /**
      * PaymentIntent authority for an order payment authentication action. anyOf[1] (Value): {@link
      * StripeSetupIntentClientActionPreviousAttributes}. anyOf[2] (Value): null.
@@ -1218,12 +1011,14 @@ export type Subscription = {
      */
     "billing_anchor_day"?: number;
     /**
-     * Why billing is delayed, with the first detection time. Flint retries automatically without
-     * starting payment recovery. Cleared when billing succeeds, the schedule is replaced, the
-     * subscription is paused or canceled, or a card decline starts payment recovery.
-     * Customer-session responses use a separate billing_hold shape with a buyer-safe reason. Why
-     * subscription billing is delayed, with the time Flint first detected it. A billing hold does
-     * not mean the card was declined.
+     * Why billing is delayed, and since when. Not a card decline: payment recovery hasn't started.
+     * When Flint retries on its own, next_retry_at holds the time. A short automatic retry after a
+     * temporary issue is not a billing hold: the subscription keeps its status, with next_retry_at
+     * set. Cleared when billing succeeds, the schedule is replaced, the subscription is paused or
+     * canceled, or a card decline starts payment recovery. Customer-session responses use a
+     * separate billing_hold shape with a buyer-safe reason. Why subscription billing is delayed,
+     * and since when. A billing hold does not mean the card was declined. When Flint will retry on
+     * its own, the time is in the subscription's next_retry_at.
      */
     "billing_hold"?: SubscriptionBillingHold;
     /**
@@ -1412,11 +1207,6 @@ export type Subscription = {
      */
     "gift_recipient": ((SubscriptionGiftRecipient) | (null));
     /**
-     * Present and true when a positive renewal balance remains and the latest failed payment used
-     * a different saved card from the one currently bound.
-     */
-    "has_replacement_renewal_card"?: boolean;
-    /**
      * The Idempotency-Key of the request that created this resource. `null` when that request sent
      * no key, Flint created the resource, the reader isn't the caller that created it (another app
      * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
@@ -1482,8 +1272,10 @@ export type Subscription = {
      */
     "next_delivery_at": string | null;
     /**
-     * Recorded automatic payment retry time. Null when no retry time is available. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z".
+     * When Flint next retries billing automatically: a failed payment's retry, a first payment's
+     * retry, a short retry after a temporary issue, or a retry after a Flint review or restriction
+     * (see billing_hold). Null when no automatic retry is scheduled. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
      */
     "next_retry_at": string | null;
     /**
@@ -1766,7 +1558,6 @@ export type SubscriptionActivatedEvent = ((((Exclude<MerchantWebhookEnvelope & o
             "expires_at"?: ((string) | (null));
             "external_reference_id"?: ((string) | (null));
             "gift_recipient"?: ((SubscriptionGiftRecipientPreviousAttributes) | (null));
-            "has_replacement_renewal_card"?: ((boolean) | (null));
             "idempotency_key"?: ((string) | (null));
             "inventory_wait"?: ((SubscriptionInventoryWaitPreviousAttributes) | (null));
             "is_awaiting_billing_schedule"?: ((boolean) | (null));
@@ -1881,7 +1672,6 @@ export type SubscriptionActivatedEvent = ((((Exclude<MerchantWebhookEnvelope & o
             "expires_at"?: ((string) | (null));
             "external_reference_id"?: ((string) | (null));
             "gift_recipient"?: ((SubscriptionGiftRecipientPreviousAttributes) | (null));
-            "has_replacement_renewal_card"?: ((boolean) | (null));
             "idempotency_key"?: ((string) | (null));
             "inventory_wait"?: ((SubscriptionInventoryWaitPreviousAttributes) | (null));
             "is_awaiting_billing_schedule"?: ((boolean) | (null));
@@ -1979,8 +1769,10 @@ export type SubscriptionActivatedInstalledMerchantsEvent = (Exclude<PartnerWebho
      * day of the month used for monthly and yearly billing. Applies only to Flint-owned schedules.
      * Format: int32. minimum: 1. maximum: 31. previous_attributes.billing_anchor_day.anyOf[2]
      * (Value): null. previous_attributes.billing_hold (Optional): {@link
-     * SubscriptionBillingHoldPreviousAttributes} or null. Why billing is delayed, with the first
-     * detection time. Flint retries automatically without starting payment recovery. Cleared when
+     * SubscriptionBillingHoldPreviousAttributes} or null. Why billing is delayed, and since when.
+     * Not a card decline: payment recovery hasn't started. When Flint retries on its own,
+     * next_retry_at holds the time. A short automatic retry after a temporary issue is not a
+     * billing hold: the subscription keeps its status, with next_retry_at set. Cleared when
      * billing succeeds, the schedule is replaced, the subscription is paused or canceled, or a
      * card decline starts payment recovery. Customer-session responses use a separate billing_hold
      * shape with a buyer-safe reason. previous_attributes.billing_hold.anyOf[1] (Value): {@link
@@ -2196,12 +1988,6 @@ export type SubscriptionActivatedInstalledMerchantsEvent = (Exclude<PartnerWebho
      * ends and when the purchaser's data is erased. Null when the subscription isn't a gift.
      * previous_attributes.gift_recipient.anyOf[1] (Value): {@link
      * SubscriptionGiftRecipientPreviousAttributes}. previous_attributes.gift_recipient.anyOf[2]
-     * (Value): null. previous_attributes.has_replacement_renewal_card (Optional): boolean or null.
-     * Present and true when a positive renewal balance remains and the latest failed payment used
-     * a different saved card from the one currently bound.
-     * previous_attributes.has_replacement_renewal_card.anyOf[1] (Value): boolean. Present and true
-     * when a positive renewal balance remains and the latest failed payment used a different saved
-     * card from the one currently bound. previous_attributes.has_replacement_renewal_card.anyOf[2]
      * (Value): null. previous_attributes.idempotency_key (Optional): string or null. The
      * Idempotency-Key of the request that created this resource. `null` when that request sent no
      * key, Flint created the resource, the reader isn't the caller that created it (another app
@@ -2281,11 +2067,15 @@ export type SubscriptionActivatedInstalledMerchantsEvent = (Exclude<PartnerWebho
      * delivery order is due, shifted by a timed pause. Null when the subscription has an
      * indefinite pause, no delivery is scheduled, or the subscription is canceled. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.next_delivery_at.anyOf[2]
-     * (Value): null. previous_attributes.next_retry_at (Optional): string or null. Recorded
-     * automatic payment retry time. Null when no retry time is available.
-     * previous_attributes.next_retry_at.anyOf[1] (Value): string. Recorded automatic payment retry
-     * time. Null when no retry time is available. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.next_retry_at.anyOf[2] (Value): null.
+     * (Value): null. previous_attributes.next_retry_at (Optional): string or null. When Flint next
+     * retries billing automatically: a failed payment's retry, a first payment's retry, a short
+     * retry after a temporary issue, or a retry after a Flint review or restriction (see
+     * billing_hold). Null when no automatic retry is scheduled.
+     * previous_attributes.next_retry_at.anyOf[1] (Value): string. When Flint next retries billing
+     * automatically: a failed payment's retry, a first payment's retry, a short retry after a
+     * temporary issue, or a retry after a Flint review or restriction (see billing_hold). Null
+     * when no automatic retry is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.next_retry_at.anyOf[2] (Value): null.
      * previous_attributes.open_renewal_order_id (Optional): string or null. ID of the latest paid
      * subscription order whose shipment has not been dispatched, including a signup order created
      * by subscription billing. The order keeps its committed delivery destination after preference
@@ -2562,8 +2352,10 @@ export type SubscriptionActivatedInstalledMerchantsEvent = (Exclude<PartnerWebho
          * monthly and yearly billing. Applies only to Flint-owned schedules. Format: int32.
          * minimum: 1. maximum: 31. billing_anchor_day.anyOf[2] (Value): null. billing_hold
          * (Optional): {@link SubscriptionBillingHoldPreviousAttributes} or null. Why billing is
-         * delayed, with the first detection time. Flint retries automatically without starting
-         * payment recovery. Cleared when billing succeeds, the schedule is replaced, the
+         * delayed, and since when. Not a card decline: payment recovery hasn't started. When Flint
+         * retries on its own, next_retry_at holds the time. A short automatic retry after a
+         * temporary issue is not a billing hold: the subscription keeps its status, with
+         * next_retry_at set. Cleared when billing succeeds, the schedule is replaced, the
          * subscription is paused or canceled, or a card decline starts payment recovery.
          * Customer-session responses use a separate billing_hold shape with a buyer-safe reason.
          * billing_hold.anyOf[1] (Value): {@link SubscriptionBillingHoldPreviousAttributes}.
@@ -2757,28 +2549,23 @@ export type SubscriptionActivatedInstalledMerchantsEvent = (Exclude<PartnerWebho
          * subscription ends and when the purchaser's data is erased. Null when the subscription
          * isn't a gift. gift_recipient.anyOf[1] (Value): {@link
          * SubscriptionGiftRecipientPreviousAttributes}. gift_recipient.anyOf[2] (Value): null.
-         * has_replacement_renewal_card (Optional): boolean or null. Present and true when a
-         * positive renewal balance remains and the latest failed payment used a different saved
-         * card from the one currently bound. has_replacement_renewal_card.anyOf[1] (Value):
-         * boolean. Present and true when a positive renewal balance remains and the latest failed
-         * payment used a different saved card from the one currently bound.
-         * has_replacement_renewal_card.anyOf[2] (Value): null. idempotency_key (Optional): string
-         * or null. The Idempotency-Key of the request that created this resource. `null` when that
-         * request sent no key, Flint created the resource, the reader isn't the caller that
-         * created it (another app install, a buyer, or the merchant reading an app's or buyer's
-         * record), or the caller that created an older record is unknown. Filter its list with
-         * `idempotency_key` to find it. Recorded payloads, including replayed responses and
-         * webhook events, can return `null`. To find a key that a replay returns as `null`, read
-         * the resource. Buyer sessions on routes shared with merchants get `null`. `/v1/me`
-         * responses do not include this field. idempotency_key.anyOf[1] (Value): string. The
-         * Idempotency-Key of the request that created this resource. `null` when that request sent
-         * no key, Flint created the resource, the reader isn't the caller that created it (another
-         * app install, a buyer, or the merchant reading an app's or buyer's record), or the caller
-         * that created an older record is unknown. Filter its list with `idempotency_key` to find
-         * it. Recorded payloads, including replayed responses and webhook events, can return
-         * `null`. To find a key that a replay returns as `null`, read the resource. Buyer sessions
-         * on routes shared with merchants get `null`. `/v1/me` responses do not include this
-         * field. idempotency_key.anyOf[2] (Value): null. inventory_wait (Optional): {@link
+         * idempotency_key (Optional): string or null. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
+         * merchants get `null`. `/v1/me` responses do not include this field.
+         * idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
+         * merchants get `null`. `/v1/me` responses do not include this field.
+         * idempotency_key.anyOf[2] (Value): null. inventory_wait (Optional): {@link
          * SubscriptionInventoryWaitPreviousAttributes} or null. Renewal or prepaid delivery
          * waiting for stock. Buyers receive only started_at. inventory_wait.anyOf[1] (Value):
          * {@link SubscriptionInventoryWaitPreviousAttributes}. inventory_wait.anyOf[2] (Value):
@@ -2833,19 +2620,22 @@ export type SubscriptionActivatedInstalledMerchantsEvent = (Exclude<PartnerWebho
          * When the next prepaid delivery order is due, shifted by a timed pause. Null when the
          * subscription has an indefinite pause, no delivery is scheduled, or the subscription is
          * canceled. Format: date-time. Example: "2026-08-02T16:00:00Z". next_delivery_at.anyOf[2]
-         * (Value): null. next_retry_at (Optional): string or null. Recorded automatic payment
-         * retry time. Null when no retry time is available. next_retry_at.anyOf[1] (Value):
-         * string. Recorded automatic payment retry time. Null when no retry time is available.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". next_retry_at.anyOf[2] (Value):
-         * null. open_renewal_order_id (Optional): string or null. ID of the latest paid
-         * subscription order whose shipment has not been dispatched, including a signup order
-         * created by subscription billing. The order keeps its committed delivery destination
-         * after preference changes and cancellation. Absent when no such order exists.
-         * open_renewal_order_id.anyOf[1] (Value): string. ID of the latest paid subscription order
-         * whose shipment has not been dispatched, including a signup order created by subscription
-         * billing. The order keeps its committed delivery destination after preference changes and
-         * cancellation. Absent when no such order exists. Example:
-         * "ord_01KEZF7C0054GQKJ142A8X367A". open_renewal_order_id.anyOf[2] (Value): null.
+         * (Value): null. next_retry_at (Optional): string or null. When Flint next retries billing
+         * automatically: a failed payment's retry, a first payment's retry, a short retry after a
+         * temporary issue, or a retry after a Flint review or restriction (see billing_hold). Null
+         * when no automatic retry is scheduled. next_retry_at.anyOf[1] (Value): string. When Flint
+         * next retries billing automatically: a failed payment's retry, a first payment's retry, a
+         * short retry after a temporary issue, or a retry after a Flint review or restriction (see
+         * billing_hold). Null when no automatic retry is scheduled. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". next_retry_at.anyOf[2] (Value): null. open_renewal_order_id
+         * (Optional): string or null. ID of the latest paid subscription order whose shipment has
+         * not been dispatched, including a signup order created by subscription billing. The order
+         * keeps its committed delivery destination after preference changes and cancellation.
+         * Absent when no such order exists. open_renewal_order_id.anyOf[1] (Value): string. ID of
+         * the latest paid subscription order whose shipment has not been dispatched, including a
+         * signup order created by subscription billing. The order keeps its committed delivery
+         * destination after preference changes and cancellation. Absent when no such order exists.
+         * Example: "ord_01KEZF7C0054GQKJ142A8X367A". open_renewal_order_id.anyOf[2] (Value): null.
          * outstanding_money (Optional): {@link MoneyValuePreviousAttributes} or null. Unpaid
          * balance of the failed renewal order, including tax, shipping and discounts, after
          * payments and credits. Present only while status is past_due and a positive balance
@@ -3079,11 +2869,13 @@ export type SubscriptionActivatedInstalledMerchantsEvent = (Exclude<PartnerWebho
              */
             "billing_anchor_day"?: ((number) | (null));
             /**
-             * Why billing is delayed, with the first detection time. Flint retries automatically
-             * without starting payment recovery. Cleared when billing succeeds, the schedule is
-             * replaced, the subscription is paused or canceled, or a card decline starts payment
-             * recovery. Customer-session responses use a separate billing_hold shape with a
-             * buyer-safe reason. anyOf[1] (Value): {@link
+             * Why billing is delayed, and since when. Not a card decline: payment recovery hasn't
+             * started. When Flint retries on its own, next_retry_at holds the time. A short
+             * automatic retry after a temporary issue is not a billing hold: the subscription
+             * keeps its status, with next_retry_at set. Cleared when billing succeeds, the
+             * schedule is replaced, the subscription is paused or canceled, or a card decline
+             * starts payment recovery. Customer-session responses use a separate billing_hold
+             * shape with a buyer-safe reason. anyOf[1] (Value): {@link
              * SubscriptionBillingHoldPreviousAttributes}. anyOf[2] (Value): null.
              */
             "billing_hold"?: ((SubscriptionBillingHoldPreviousAttributes) | (null));
@@ -3355,14 +3147,6 @@ export type SubscriptionActivatedInstalledMerchantsEvent = (Exclude<PartnerWebho
              */
             "gift_recipient"?: ((SubscriptionGiftRecipientPreviousAttributes) | (null));
             /**
-             * Present and true when a positive renewal balance remains and the latest failed
-             * payment used a different saved card from the one currently bound. anyOf[1] (Value):
-             * boolean. Present and true when a positive renewal balance remains and the latest
-             * failed payment used a different saved card from the one currently bound. anyOf[2]
-             * (Value): null.
-             */
-            "has_replacement_renewal_card"?: ((boolean) | (null));
-            /**
              * The Idempotency-Key of the request that created this resource. `null` when that
              * request sent no key, Flint created the resource, the reader isn't the caller that
              * created it (another app install, a buyer, or the merchant reading an app's or
@@ -3460,10 +3244,14 @@ export type SubscriptionActivatedInstalledMerchantsEvent = (Exclude<PartnerWebho
              */
             "next_delivery_at"?: ((string) | (null));
             /**
-             * Recorded automatic payment retry time. Null when no retry time is available.
-             * anyOf[1] (Value): string. Recorded automatic payment retry time. Null when no retry
-             * time is available. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2]
-             * (Value): null.
+             * When Flint next retries billing automatically: a failed payment's retry, a first
+             * payment's retry, a short retry after a temporary issue, or a retry after a Flint
+             * review or restriction (see billing_hold). Null when no automatic retry is scheduled.
+             * anyOf[1] (Value): string. When Flint next retries billing automatically: a failed
+             * payment's retry, a first payment's retry, a short retry after a temporary issue, or
+             * a retry after a Flint review or restriction (see billing_hold). Null when no
+             * automatic retry is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             * anyOf[2] (Value): null.
              */
             "next_retry_at"?: ((string) | (null));
             /**
@@ -3853,8 +3641,10 @@ export type SubscriptionActivatedMerchantEvent = (Exclude<MerchantWebhookEnvelop
      * day of the month used for monthly and yearly billing. Applies only to Flint-owned schedules.
      * Format: int32. minimum: 1. maximum: 31. previous_attributes.billing_anchor_day.anyOf[2]
      * (Value): null. previous_attributes.billing_hold (Optional): {@link
-     * SubscriptionBillingHoldPreviousAttributes} or null. Why billing is delayed, with the first
-     * detection time. Flint retries automatically without starting payment recovery. Cleared when
+     * SubscriptionBillingHoldPreviousAttributes} or null. Why billing is delayed, and since when.
+     * Not a card decline: payment recovery hasn't started. When Flint retries on its own,
+     * next_retry_at holds the time. A short automatic retry after a temporary issue is not a
+     * billing hold: the subscription keeps its status, with next_retry_at set. Cleared when
      * billing succeeds, the schedule is replaced, the subscription is paused or canceled, or a
      * card decline starts payment recovery. Customer-session responses use a separate billing_hold
      * shape with a buyer-safe reason. previous_attributes.billing_hold.anyOf[1] (Value): {@link
@@ -4070,12 +3860,6 @@ export type SubscriptionActivatedMerchantEvent = (Exclude<MerchantWebhookEnvelop
      * ends and when the purchaser's data is erased. Null when the subscription isn't a gift.
      * previous_attributes.gift_recipient.anyOf[1] (Value): {@link
      * SubscriptionGiftRecipientPreviousAttributes}. previous_attributes.gift_recipient.anyOf[2]
-     * (Value): null. previous_attributes.has_replacement_renewal_card (Optional): boolean or null.
-     * Present and true when a positive renewal balance remains and the latest failed payment used
-     * a different saved card from the one currently bound.
-     * previous_attributes.has_replacement_renewal_card.anyOf[1] (Value): boolean. Present and true
-     * when a positive renewal balance remains and the latest failed payment used a different saved
-     * card from the one currently bound. previous_attributes.has_replacement_renewal_card.anyOf[2]
      * (Value): null. previous_attributes.idempotency_key (Optional): string or null. The
      * Idempotency-Key of the request that created this resource. `null` when that request sent no
      * key, Flint created the resource, the reader isn't the caller that created it (another app
@@ -4155,11 +3939,15 @@ export type SubscriptionActivatedMerchantEvent = (Exclude<MerchantWebhookEnvelop
      * delivery order is due, shifted by a timed pause. Null when the subscription has an
      * indefinite pause, no delivery is scheduled, or the subscription is canceled. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.next_delivery_at.anyOf[2]
-     * (Value): null. previous_attributes.next_retry_at (Optional): string or null. Recorded
-     * automatic payment retry time. Null when no retry time is available.
-     * previous_attributes.next_retry_at.anyOf[1] (Value): string. Recorded automatic payment retry
-     * time. Null when no retry time is available. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.next_retry_at.anyOf[2] (Value): null.
+     * (Value): null. previous_attributes.next_retry_at (Optional): string or null. When Flint next
+     * retries billing automatically: a failed payment's retry, a first payment's retry, a short
+     * retry after a temporary issue, or a retry after a Flint review or restriction (see
+     * billing_hold). Null when no automatic retry is scheduled.
+     * previous_attributes.next_retry_at.anyOf[1] (Value): string. When Flint next retries billing
+     * automatically: a failed payment's retry, a first payment's retry, a short retry after a
+     * temporary issue, or a retry after a Flint review or restriction (see billing_hold). Null
+     * when no automatic retry is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.next_retry_at.anyOf[2] (Value): null.
      * previous_attributes.open_renewal_order_id (Optional): string or null. ID of the latest paid
      * subscription order whose shipment has not been dispatched, including a signup order created
      * by subscription billing. The order keeps its committed delivery destination after preference
@@ -4436,8 +4224,10 @@ export type SubscriptionActivatedMerchantEvent = (Exclude<MerchantWebhookEnvelop
          * monthly and yearly billing. Applies only to Flint-owned schedules. Format: int32.
          * minimum: 1. maximum: 31. billing_anchor_day.anyOf[2] (Value): null. billing_hold
          * (Optional): {@link SubscriptionBillingHoldPreviousAttributes} or null. Why billing is
-         * delayed, with the first detection time. Flint retries automatically without starting
-         * payment recovery. Cleared when billing succeeds, the schedule is replaced, the
+         * delayed, and since when. Not a card decline: payment recovery hasn't started. When Flint
+         * retries on its own, next_retry_at holds the time. A short automatic retry after a
+         * temporary issue is not a billing hold: the subscription keeps its status, with
+         * next_retry_at set. Cleared when billing succeeds, the schedule is replaced, the
          * subscription is paused or canceled, or a card decline starts payment recovery.
          * Customer-session responses use a separate billing_hold shape with a buyer-safe reason.
          * billing_hold.anyOf[1] (Value): {@link SubscriptionBillingHoldPreviousAttributes}.
@@ -4631,28 +4421,23 @@ export type SubscriptionActivatedMerchantEvent = (Exclude<MerchantWebhookEnvelop
          * subscription ends and when the purchaser's data is erased. Null when the subscription
          * isn't a gift. gift_recipient.anyOf[1] (Value): {@link
          * SubscriptionGiftRecipientPreviousAttributes}. gift_recipient.anyOf[2] (Value): null.
-         * has_replacement_renewal_card (Optional): boolean or null. Present and true when a
-         * positive renewal balance remains and the latest failed payment used a different saved
-         * card from the one currently bound. has_replacement_renewal_card.anyOf[1] (Value):
-         * boolean. Present and true when a positive renewal balance remains and the latest failed
-         * payment used a different saved card from the one currently bound.
-         * has_replacement_renewal_card.anyOf[2] (Value): null. idempotency_key (Optional): string
-         * or null. The Idempotency-Key of the request that created this resource. `null` when that
-         * request sent no key, Flint created the resource, the reader isn't the caller that
-         * created it (another app install, a buyer, or the merchant reading an app's or buyer's
-         * record), or the caller that created an older record is unknown. Filter its list with
-         * `idempotency_key` to find it. Recorded payloads, including replayed responses and
-         * webhook events, can return `null`. To find a key that a replay returns as `null`, read
-         * the resource. Buyer sessions on routes shared with merchants get `null`. `/v1/me`
-         * responses do not include this field. idempotency_key.anyOf[1] (Value): string. The
-         * Idempotency-Key of the request that created this resource. `null` when that request sent
-         * no key, Flint created the resource, the reader isn't the caller that created it (another
-         * app install, a buyer, or the merchant reading an app's or buyer's record), or the caller
-         * that created an older record is unknown. Filter its list with `idempotency_key` to find
-         * it. Recorded payloads, including replayed responses and webhook events, can return
-         * `null`. To find a key that a replay returns as `null`, read the resource. Buyer sessions
-         * on routes shared with merchants get `null`. `/v1/me` responses do not include this
-         * field. idempotency_key.anyOf[2] (Value): null. inventory_wait (Optional): {@link
+         * idempotency_key (Optional): string or null. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
+         * merchants get `null`. `/v1/me` responses do not include this field.
+         * idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
+         * merchants get `null`. `/v1/me` responses do not include this field.
+         * idempotency_key.anyOf[2] (Value): null. inventory_wait (Optional): {@link
          * SubscriptionInventoryWaitPreviousAttributes} or null. Renewal or prepaid delivery
          * waiting for stock. Buyers receive only started_at. inventory_wait.anyOf[1] (Value):
          * {@link SubscriptionInventoryWaitPreviousAttributes}. inventory_wait.anyOf[2] (Value):
@@ -4707,19 +4492,22 @@ export type SubscriptionActivatedMerchantEvent = (Exclude<MerchantWebhookEnvelop
          * When the next prepaid delivery order is due, shifted by a timed pause. Null when the
          * subscription has an indefinite pause, no delivery is scheduled, or the subscription is
          * canceled. Format: date-time. Example: "2026-08-02T16:00:00Z". next_delivery_at.anyOf[2]
-         * (Value): null. next_retry_at (Optional): string or null. Recorded automatic payment
-         * retry time. Null when no retry time is available. next_retry_at.anyOf[1] (Value):
-         * string. Recorded automatic payment retry time. Null when no retry time is available.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". next_retry_at.anyOf[2] (Value):
-         * null. open_renewal_order_id (Optional): string or null. ID of the latest paid
-         * subscription order whose shipment has not been dispatched, including a signup order
-         * created by subscription billing. The order keeps its committed delivery destination
-         * after preference changes and cancellation. Absent when no such order exists.
-         * open_renewal_order_id.anyOf[1] (Value): string. ID of the latest paid subscription order
-         * whose shipment has not been dispatched, including a signup order created by subscription
-         * billing. The order keeps its committed delivery destination after preference changes and
-         * cancellation. Absent when no such order exists. Example:
-         * "ord_01KEZF7C0054GQKJ142A8X367A". open_renewal_order_id.anyOf[2] (Value): null.
+         * (Value): null. next_retry_at (Optional): string or null. When Flint next retries billing
+         * automatically: a failed payment's retry, a first payment's retry, a short retry after a
+         * temporary issue, or a retry after a Flint review or restriction (see billing_hold). Null
+         * when no automatic retry is scheduled. next_retry_at.anyOf[1] (Value): string. When Flint
+         * next retries billing automatically: a failed payment's retry, a first payment's retry, a
+         * short retry after a temporary issue, or a retry after a Flint review or restriction (see
+         * billing_hold). Null when no automatic retry is scheduled. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". next_retry_at.anyOf[2] (Value): null. open_renewal_order_id
+         * (Optional): string or null. ID of the latest paid subscription order whose shipment has
+         * not been dispatched, including a signup order created by subscription billing. The order
+         * keeps its committed delivery destination after preference changes and cancellation.
+         * Absent when no such order exists. open_renewal_order_id.anyOf[1] (Value): string. ID of
+         * the latest paid subscription order whose shipment has not been dispatched, including a
+         * signup order created by subscription billing. The order keeps its committed delivery
+         * destination after preference changes and cancellation. Absent when no such order exists.
+         * Example: "ord_01KEZF7C0054GQKJ142A8X367A". open_renewal_order_id.anyOf[2] (Value): null.
          * outstanding_money (Optional): {@link MoneyValuePreviousAttributes} or null. Unpaid
          * balance of the failed renewal order, including tax, shipping and discounts, after
          * payments and credits. Present only while status is past_due and a positive balance
@@ -4953,11 +4741,13 @@ export type SubscriptionActivatedMerchantEvent = (Exclude<MerchantWebhookEnvelop
              */
             "billing_anchor_day"?: ((number) | (null));
             /**
-             * Why billing is delayed, with the first detection time. Flint retries automatically
-             * without starting payment recovery. Cleared when billing succeeds, the schedule is
-             * replaced, the subscription is paused or canceled, or a card decline starts payment
-             * recovery. Customer-session responses use a separate billing_hold shape with a
-             * buyer-safe reason. anyOf[1] (Value): {@link
+             * Why billing is delayed, and since when. Not a card decline: payment recovery hasn't
+             * started. When Flint retries on its own, next_retry_at holds the time. A short
+             * automatic retry after a temporary issue is not a billing hold: the subscription
+             * keeps its status, with next_retry_at set. Cleared when billing succeeds, the
+             * schedule is replaced, the subscription is paused or canceled, or a card decline
+             * starts payment recovery. Customer-session responses use a separate billing_hold
+             * shape with a buyer-safe reason. anyOf[1] (Value): {@link
              * SubscriptionBillingHoldPreviousAttributes}. anyOf[2] (Value): null.
              */
             "billing_hold"?: ((SubscriptionBillingHoldPreviousAttributes) | (null));
@@ -5229,14 +5019,6 @@ export type SubscriptionActivatedMerchantEvent = (Exclude<MerchantWebhookEnvelop
              */
             "gift_recipient"?: ((SubscriptionGiftRecipientPreviousAttributes) | (null));
             /**
-             * Present and true when a positive renewal balance remains and the latest failed
-             * payment used a different saved card from the one currently bound. anyOf[1] (Value):
-             * boolean. Present and true when a positive renewal balance remains and the latest
-             * failed payment used a different saved card from the one currently bound. anyOf[2]
-             * (Value): null.
-             */
-            "has_replacement_renewal_card"?: ((boolean) | (null));
-            /**
              * The Idempotency-Key of the request that created this resource. `null` when that
              * request sent no key, Flint created the resource, the reader isn't the caller that
              * created it (another app install, a buyer, or the merchant reading an app's or
@@ -5334,10 +5116,14 @@ export type SubscriptionActivatedMerchantEvent = (Exclude<MerchantWebhookEnvelop
              */
             "next_delivery_at"?: ((string) | (null));
             /**
-             * Recorded automatic payment retry time. Null when no retry time is available.
-             * anyOf[1] (Value): string. Recorded automatic payment retry time. Null when no retry
-             * time is available. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2]
-             * (Value): null.
+             * When Flint next retries billing automatically: a failed payment's retry, a first
+             * payment's retry, a short retry after a temporary issue, or a retry after a Flint
+             * review or restriction (see billing_hold). Null when no automatic retry is scheduled.
+             * anyOf[1] (Value): string. When Flint next retries billing automatically: a failed
+             * payment's retry, a first payment's retry, a short retry after a temporary issue, or
+             * a retry after a Flint review or restriction (see billing_hold). Null when no
+             * automatic retry is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             * anyOf[2] (Value): null.
              */
             "next_retry_at"?: ((string) | (null));
             /**
@@ -5764,57 +5550,35 @@ export type SubscriptionAnalyticsResponse = {
     "request_id": string;
 };
 /**
- * Why subscription billing is delayed, with the time Flint first detected it. A billing hold does
- * not mean the card was declined.
+ * Why subscription billing is delayed, and since when. A billing hold does not mean the card was
+ * declined. When Flint will retry on its own, the time is in the subscription's next_retry_at.
  */
 export type SubscriptionBillingHold = {
     /**
-     * When Flint first detected this billing hold. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "detected_at"?: string;
-    /**
      * Why subscription billing cannot proceed. Treat unrecognized values as other. Value enum:
-     * "configuration", "retrying", "platform_review", "flint_restriction",
-     * "payment_account_disconnected", "automatic_tax_destination_unsupported", "other".
+     * "configuration", "platform_review", "flint_restriction", "payment_account_disconnected",
+     * "automatic_tax_destination_unsupported", "other".
      */
     "reason": "configuration"
-        | "retrying"
         | "platform_review"
         | "flint_restriction"
         | "payment_account_disconnected"
         | "automatic_tax_destination_unsupported"
         | "other"
         | (string & {});
-    /**
-     * When Flint next plans to retry a temporary billing issue, when scheduled. This is not a card
-     * decline retry. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "retry_at"?: string;
-    /**
-     * When Flint first detected this billing hold. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "started_at"?: string;
+    /** When this billing hold started. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "started_at": string;
 };
 export type SubscriptionBillingHoldPreviousAttributes = {
     /**
-     * When Flint first detected this billing hold. anyOf[1] (Value): string. When Flint first
-     * detected this billing hold. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2]
-     * (Value): null.
-     */
-    "detected_at"?: ((string) | (null));
-    /**
      * Why subscription billing cannot proceed. Treat unrecognized values as other. Value enum:
-     * "configuration", "retrying", "platform_review", "flint_restriction",
-     * "payment_account_disconnected", "automatic_tax_destination_unsupported", "other". anyOf[1]
-     * (Value): string. Why subscription billing cannot proceed. Treat unrecognized values as
-     * other. Value enum: "configuration", "retrying", "platform_review", "flint_restriction",
-     * "payment_account_disconnected", "automatic_tax_destination_unsupported", "other". anyOf[2]
-     * (Value): null.
+     * "configuration", "platform_review", "flint_restriction", "payment_account_disconnected",
+     * "automatic_tax_destination_unsupported", "other". anyOf[1] (Value): string. Why subscription
+     * billing cannot proceed. Treat unrecognized values as other. Value enum: "configuration",
+     * "platform_review", "flint_restriction", "payment_account_disconnected",
+     * "automatic_tax_destination_unsupported", "other". anyOf[2] (Value): null.
      */
     "reason"?: (("configuration"
-        | "retrying"
         | "platform_review"
         | "flint_restriction"
         | "payment_account_disconnected"
@@ -5823,16 +5587,8 @@ export type SubscriptionBillingHoldPreviousAttributes = {
         | (string & {}))
         | (null));
     /**
-     * When Flint next plans to retry a temporary billing issue, when scheduled. This is not a card
-     * decline retry. anyOf[1] (Value): string. When Flint next plans to retry a temporary billing
-     * issue, when scheduled. This is not a card decline retry. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "retry_at"?: ((string) | (null));
-    /**
-     * When Flint first detected this billing hold. anyOf[1] (Value): string. When Flint first
-     * detected this billing hold. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2]
-     * (Value): null.
+     * When this billing hold started. anyOf[1] (Value): string. When this billing hold started.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
      */
     "started_at"?: ((string) | (null));
 };
@@ -5899,3 +5655,375 @@ export type SubscriptionBillingScheduleUpdateInputExternal = {
     /** Who supplies billing dates after this update. Value enum: "external". */
     "owner": "external" | (string & {});
 };
+/** The `external` variant of `SubscriptionBillingScheduleUpdateInput`. */
+export type SubscriptionBillingScheduleUpdateInputExternalInput = {
+    /**
+     * Future date at which Flint attempts the next charge. Omit to preserve the date or send null
+     * to clear it. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     */
+    "next_billing_at"?: string | globalThis.Date | null;
+    /** Who supplies billing dates after this update. Value enum: "external". */
+    "owner": "external";
+};
+/** The `flint` variant of `SubscriptionBillingScheduleUpdateInput`. */
+export type SubscriptionBillingScheduleUpdateInputFlint = {
+    /**
+     * UTC day of the month used for monthly and yearly billing. Overrides the day inferred from a
+     * moved next_billing_at. Format: int32. minimum: 1. maximum: 31.
+     */
+    "billing_anchor_day"?: number;
+    /**
+     * Future date at which Flint attempts the next charge. Format: date-time. minLength: 1.
+     * Example: "2026-08-02T16:00:00Z".
+     */
+    "next_billing_at": string;
+    /** Who supplies billing dates after this update. Value enum: "flint". */
+    "owner": "flint" | (string & {});
+};
+/** The `flint` variant of `SubscriptionBillingScheduleUpdateInput`. */
+export type SubscriptionBillingScheduleUpdateInputFlintInput = {
+    /**
+     * UTC day of the month used for monthly and yearly billing. Overrides the day inferred from a
+     * moved next_billing_at. Format: int32. minimum: 1. maximum: 31.
+     */
+    "billing_anchor_day"?: number;
+    /**
+     * Future date at which Flint attempts the next charge. Format: date-time. minLength: 1.
+     * Example: "2026-08-02T16:00:00Z".
+     */
+    "next_billing_at": string | globalThis.Date;
+    /** Who supplies billing dates after this update. Value enum: "flint". */
+    "owner": "flint";
+};
+/** A closed owner-specific billing schedule update. */
+export type SubscriptionBillingScheduleUpdateRequest = ((SubscriptionBillingScheduleUpdateInputFlint)
+    | (SubscriptionBillingScheduleUpdateInputExternal)
+    | (Record<string, unknown>));
+/** A closed owner-specific billing schedule update. */
+export type SubscriptionBillingScheduleUpdateRequestInput = ((SubscriptionBillingScheduleUpdateInputFlintInput)
+    | (SubscriptionBillingScheduleUpdateInputExternalInput));
+/** The `immediate` variant of `SubscriptionBillingStartInput`. */
+export type SubscriptionBillingStartInputImmediate = {
+    /** Starts billing now, with the plan trial when configured. Value enum: "immediate". */
+    "type": "immediate" | (string & {});
+};
+/** The `immediate` variant of `SubscriptionBillingStartInput`. */
+export type SubscriptionBillingStartInputImmediateInput = {
+    /** Starts billing now, with the plan trial when configured. Value enum: "immediate". */
+    "type": "immediate";
+};
+/** The `imported` variant of `SubscriptionBillingStartInput`. */
+export type SubscriptionBillingStartInputImported = {
+    /**
+     * Billing cycles already charged on the previous billing system, including the current
+     * imported period. Defaults to 1 and must be at least 1. The subscription starts with this
+     * completed_cycles count; its next renewal has subscription_cycle one higher. minimum: 1.
+     * Default: 1.
+     */
+    "completed_cycles"?: number;
+    /**
+     * When the paid period ends on the previous system. Must be in the future. Send this when you
+     * know the next charge time. Otherwise, Flint adds one billing interval to period_started_at,
+     * using the store time zone for monthly and yearly intervals. Format: date-time. minLength: 1.
+     * Example: "2026-08-02T16:00:00Z".
+     */
+    "period_end_at"?: string;
+    /**
+     * Start of the already-running billing period being imported. Format: date-time. minLength: 1.
+     * Example: "2026-08-02T16:00:00Z".
+     */
+    "period_started_at": string;
+    /** Continues a billing period already paid for on another system. Value enum: "imported". */
+    "type": "imported" | (string & {});
+};
+/** The `imported` variant of `SubscriptionBillingStartInput`. */
+export type SubscriptionBillingStartInputImportedInput = {
+    /**
+     * Billing cycles already charged on the previous billing system, including the current
+     * imported period. Defaults to 1 and must be at least 1. The subscription starts with this
+     * completed_cycles count; its next renewal has subscription_cycle one higher. minimum: 1.
+     * Default: 1.
+     */
+    "completed_cycles"?: number;
+    /**
+     * When the paid period ends on the previous system. Must be in the future. Send this when you
+     * know the next charge time. Otherwise, Flint adds one billing interval to period_started_at,
+     * using the store time zone for monthly and yearly intervals. Format: date-time. minLength: 1.
+     * Example: "2026-08-02T16:00:00Z".
+     */
+    "period_end_at"?: string | globalThis.Date;
+    /**
+     * Start of the already-running billing period being imported. Format: date-time. minLength: 1.
+     * Example: "2026-08-02T16:00:00Z".
+     */
+    "period_started_at": string | globalThis.Date;
+    /** Continues a billing period already paid for on another system. Value enum: "imported". */
+    "type": "imported";
+};
+/** The `scheduled` variant of `SubscriptionBillingStartInput`. */
+export type SubscriptionBillingStartInputScheduled = {
+    /**
+     * Future instant when the first billing period starts. Format: date-time. minLength: 1.
+     * Example: "2026-08-02T16:00:00Z".
+     */
+    "starts_at": string;
+    /** Starts the first billing period at starts_at. Value enum: "scheduled". */
+    "type": "scheduled" | (string & {});
+};
+/** The `scheduled` variant of `SubscriptionBillingStartInput`. */
+export type SubscriptionBillingStartInputScheduledInput = {
+    /**
+     * Future instant when the first billing period starts. Format: date-time. minLength: 1.
+     * Example: "2026-08-02T16:00:00Z".
+     */
+    "starts_at": string | globalThis.Date;
+    /** Starts the first billing period at starts_at. Value enum: "scheduled". */
+    "type": "scheduled";
+};
+/** How billing begins. Send exactly one closed tagged-union branch. */
+export type SubscriptionBillingStartRequest = ((SubscriptionBillingStartInputImmediate)
+    | (SubscriptionBillingStartInputScheduled)
+    | (SubscriptionBillingStartInputImported)
+    | (Record<string, unknown>));
+/** How billing begins. Send exactly one closed tagged-union branch. */
+export type SubscriptionBillingStartRequestInput = ((SubscriptionBillingStartInputImmediateInput)
+    | (SubscriptionBillingStartInputScheduledInput)
+    | (SubscriptionBillingStartInputImportedInput));
+export type SubscriptionCanceledEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "actor"?: ReturnActor;
+        "object": WebhookSubscription;
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "billing_anchor_day"?: ((number) | (null));
+            "billing_hold"?: ((SubscriptionBillingHoldPreviousAttributes) | (null));
+            "billing_interval"?: (("daily" | "weekly" | "monthly" | "yearly" | (string & {})) | (null));
+            "billing_interval_count"?: ((number) | (null));
+            "billing_interval_options"?: ((Array<SubscriptionIntervalOptionPreviousAttributes>) | (null));
+            "billing_schedule_owner"?: (("flint" | "external" | (string & {})) | (null));
+            "billing_schedule_waiting_started_at"?: ((string) | (null));
+            "cancel_at_period_end"?: ((boolean) | (null));
+            "canceled_at"?: ((string) | (null));
+            "cancellation_details"?: ((SubscriptionCancellationDetailsPreviousAttributes) | (null));
+            "cancellation_reason"?: (("buyer"
+                | "merchant"
+                | "integration"
+                | "payment_failed"
+                | "other"
+                | "end_after_reached"
+                | "signup_order_refunded"
+                | (string & {}))
+                | (null));
+            "checkout_session_id"?: ((string) | (null));
+            "client_reference"?: ((string) | (null));
+            "completed_cycles"?: ((number) | (null));
+            "contract_end_at"?: ((string) | (null));
+            "contract_start_at"?: ((string) | (null));
+            "created_at"?: ((string) | (null));
+            "current_period_end_at"?: ((string) | (null));
+            "current_period_start_at"?: ((string) | (null));
+            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
+            "customer_id"?: ((string) | (null));
+            "deliveries_per_period"?: ((number) | (null));
+            "delivery"?: ((SubscriptionDeliveryPreviousAttributes) | (null));
+            "delivery_hold"?: ((SubscriptionDeliveryHoldPreviousAttributes) | (null));
+            "delivery_interval"?: (("daily" | "weekly" | "monthly" | "yearly" | null | (string & {})) | (null));
+            "delivery_interval_count"?: ((number) | (null));
+            "early_termination_fee_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "end_after"?: (((((SubscriptionEndAfterPreviousAttributes) | (null) | (unknown)))) | (null) | (unknown));
+            "expires_at"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "gift_recipient"?: ((SubscriptionGiftRecipientPreviousAttributes) | (null));
+            "idempotency_key"?: ((string) | (null));
+            "inventory_wait"?: ((SubscriptionInventoryWaitPreviousAttributes) | (null));
+            "is_awaiting_billing_schedule"?: ((boolean) | (null));
+            "last_payment_error"?: ((PaymentErrorSummaryPreviousAttributes) | (null));
+            "line_items"?: ((Array<SubscriptionLineItemPreviousAttributes>) | (null));
+            "merchant_id"?: ((string) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "missed_billing_at"?: ((string) | (null));
+            "next_billing_at"?: ((string) | (null));
+            "next_delivery_at"?: ((string) | (null));
+            "next_retry_at"?: ((string) | (null));
+            "open_renewal_order_id"?: ((string) | (null));
+            "outstanding_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "pause_reason"?: (("buyer" | "delivery_action_required" | "merchant" | "payment_failed" | (string & {})) | (null));
+            "paused_at"?: ((string) | (null));
+            "paused_delivery_hold"?: ((SubscriptionPausedDeliveryHoldPreviousAttributes) | (null));
+            "payment_link_id"?: ((string) | (null));
+            "payment_method"?: ((ExpandedPaymentMethodSummaryPreviousAttributes) | (null));
+            "payment_method_due_at"?: ((string) | (null));
+            "payment_method_id"?: ((string) | (null));
+            "platform_fee_rule"?: ((PlatformFeeRulePreviousAttributes) | (null));
+            "promotions"?: ((Array<SubscriptionPromotionPreviousAttributes>) | (null));
+            "prorate_first_period"?: ((boolean) | (null));
+            "recurring_subtotal_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "remaining_cycles"?: ((number) | (null));
+            "remaining_prepaid_deliveries"?: ((number) | (null));
+            "resume_requested_at"?: ((string) | (null));
+            "scheduled_cancel_at"?: ((string) | (null));
+            "scheduled_plan_change"?: ((SubscriptionScheduledPlanChangePreviousAttributes) | (null));
+            "scheduled_promotions"?: ((Array<SubscriptionPromotionPreviousAttributes>) | (null));
+            "scheduled_resume_at"?: ((string) | (null));
+            "service_location"?: ((SubscriptionServiceLocationPreviousAttributes) | (null));
+            "starts_at"?: ((string) | (null));
+            "status"?: (("trialing"
+                | "active"
+                | "paused"
+                | "past_due"
+                | "canceled"
+                | "incomplete"
+                | "scheduled"
+                | (string & {}))
+                | (null));
+            "subscription_id"?: ((string) | (null));
+            "subscription_plan"?: ((ExpandedSubscriptionPlanSummaryPreviousAttributes) | (null));
+            "subscription_plan_id"?: ((string) | (null));
+            "supported_actions"?: ((Array<"cancel"
+                | "pause"
+                | "resume"
+                | "skip_cycle"
+                | "renew"
+                | "change_plan"
+                | "change_quantity"
+                | (string & {})>)
+                | (null));
+            "tax"?: ((SubscriptionTaxPreviousAttributes) | (null));
+            "terms_type"?: (("subscription_plan" | "subscription_offer" | (string & {})) | (null));
+            "test_clock_id"?: ((string) | (null));
+            "trial_end_at"?: ((string) | (null));
+            "upcoming_delivery_hold"?: ((SubscriptionUpcomingDeliveryHoldPreviousAttributes) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "subscription.canceled";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "actor"?: ReturnActor;
+        "object": WebhookSubscription;
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "billing_anchor_day"?: ((number) | (null));
+            "billing_hold"?: ((SubscriptionBillingHoldPreviousAttributes) | (null));
+            "billing_interval"?: (("daily" | "weekly" | "monthly" | "yearly" | (string & {})) | (null));
+            "billing_interval_count"?: ((number) | (null));
+            "billing_interval_options"?: ((Array<SubscriptionIntervalOptionPreviousAttributes>) | (null));
+            "billing_schedule_owner"?: (("flint" | "external" | (string & {})) | (null));
+            "billing_schedule_waiting_started_at"?: ((string) | (null));
+            "cancel_at_period_end"?: ((boolean) | (null));
+            "canceled_at"?: ((string) | (null));
+            "cancellation_details"?: ((SubscriptionCancellationDetailsPreviousAttributes) | (null));
+            "cancellation_reason"?: (("buyer"
+                | "merchant"
+                | "integration"
+                | "payment_failed"
+                | "other"
+                | "end_after_reached"
+                | "signup_order_refunded"
+                | (string & {}))
+                | (null));
+            "checkout_session_id"?: ((string) | (null));
+            "client_reference"?: ((string) | (null));
+            "completed_cycles"?: ((number) | (null));
+            "contract_end_at"?: ((string) | (null));
+            "contract_start_at"?: ((string) | (null));
+            "created_at"?: ((string) | (null));
+            "current_period_end_at"?: ((string) | (null));
+            "current_period_start_at"?: ((string) | (null));
+            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
+            "customer_id"?: ((string) | (null));
+            "deliveries_per_period"?: ((number) | (null));
+            "delivery"?: ((SubscriptionDeliveryPreviousAttributes) | (null));
+            "delivery_hold"?: ((SubscriptionDeliveryHoldPreviousAttributes) | (null));
+            "delivery_interval"?: (("daily" | "weekly" | "monthly" | "yearly" | null | (string & {})) | (null));
+            "delivery_interval_count"?: ((number) | (null));
+            "early_termination_fee_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "end_after"?: (((((SubscriptionEndAfterPreviousAttributes) | (null) | (unknown)))) | (null) | (unknown));
+            "expires_at"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "gift_recipient"?: ((SubscriptionGiftRecipientPreviousAttributes) | (null));
+            "idempotency_key"?: ((string) | (null));
+            "inventory_wait"?: ((SubscriptionInventoryWaitPreviousAttributes) | (null));
+            "is_awaiting_billing_schedule"?: ((boolean) | (null));
+            "last_payment_error"?: ((PaymentErrorSummaryPreviousAttributes) | (null));
+            "line_items"?: ((Array<SubscriptionLineItemPreviousAttributes>) | (null));
+            "merchant_id"?: ((string) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "missed_billing_at"?: ((string) | (null));
+            "next_billing_at"?: ((string) | (null));
+            "next_delivery_at"?: ((string) | (null));
+            "next_retry_at"?: ((string) | (null));
+            "open_renewal_order_id"?: ((string) | (null));
+            "outstanding_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "pause_reason"?: (("buyer" | "delivery_action_required" | "merchant" | "payment_failed" | (string & {})) | (null));
+            "paused_at"?: ((string) | (null));
+            "paused_delivery_hold"?: ((SubscriptionPausedDeliveryHoldPreviousAttributes) | (null));
+            "payment_link_id"?: ((string) | (null));
+            "payment_method"?: ((ExpandedPaymentMethodSummaryPreviousAttributes) | (null));
+            "payment_method_due_at"?: ((string) | (null));
+            "payment_method_id"?: ((string) | (null));
+            "platform_fee_rule"?: ((PlatformFeeRulePreviousAttributes) | (null));
+            "promotions"?: ((Array<SubscriptionPromotionPreviousAttributes>) | (null));
+            "prorate_first_period"?: ((boolean) | (null));
+            "recurring_subtotal_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "remaining_cycles"?: ((number) | (null));
+            "remaining_prepaid_deliveries"?: ((number) | (null));
+            "resume_requested_at"?: ((string) | (null));
+            "scheduled_cancel_at"?: ((string) | (null));
+            "scheduled_plan_change"?: ((SubscriptionScheduledPlanChangePreviousAttributes) | (null));
+            "scheduled_promotions"?: ((Array<SubscriptionPromotionPreviousAttributes>) | (null));
+            "scheduled_resume_at"?: ((string) | (null));
+            "service_location"?: ((SubscriptionServiceLocationPreviousAttributes) | (null));
+            "starts_at"?: ((string) | (null));
+            "status"?: (("trialing"
+                | "active"
+                | "paused"
+                | "past_due"
+                | "canceled"
+                | "incomplete"
+                | "scheduled"
+                | (string & {}))
+                | (null));
+            "subscription_id"?: ((string) | (null));
+            "subscription_plan"?: ((ExpandedSubscriptionPlanSummaryPreviousAttributes) | (null));
+            "subscription_plan_id"?: ((string) | (null));
+            "supported_actions"?: ((Array<"cancel"
+                | "pause"
+                | "resume"
+                | "skip_cycle"
+                | "renew"
+                | "change_plan"
+                | "change_quantity"
+                | (string & {})>)
+                | (null));
+            "tax"?: ((SubscriptionTaxPreviousAttributes) | (null));
+            "terms_type"?: (("subscription_plan" | "subscription_offer" | (string & {})) | (null));
+            "test_clock_id"?: ((string) | (null));
+            "trial_end_at"?: ((string) | (null));
+            "upcoming_delivery_hold"?: ((SubscriptionUpcomingDeliveryHoldPreviousAttributes) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "subscription.canceled";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "subscription.canceled";
+});

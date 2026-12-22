@@ -1,12 +1,7 @@
 [Model index](../MODELS.md)
 
-# DeliveryEligibilityExpressionRequestInput to DeliveryPostalCodeValuePreviousAttributes
+# DeliveryEstimateRuleRequestInput to DeliveryPricingRate
 
-- [DeliveryEligibilityExpressionRequestInput](DeliveryEligibilityExpressionRequestInput.md)
-- [DeliveryEligibilityMismatch](DeliveryEligibilityMismatch.md)
-- [DeliveryEligibilityMismatchPreviousAttributes](DeliveryEligibilityMismatchPreviousAttributes.md)
-- [DeliveryEstimateRule](DeliveryEstimateRule.md)
-- [DeliveryEstimateRulePreviousAttributes](DeliveryEstimateRulePreviousAttributes.md)
 - [DeliveryEstimateRuleRequestInput](DeliveryEstimateRuleRequestInput.md)
 - [DeliveryExternalPricingStrategy](DeliveryExternalPricingStrategy.md)
 - [DeliveryExternalPricingStrategyPreviousAttributes](DeliveryExternalPricingStrategyPreviousAttributes.md)
@@ -102,4 +97,9 @@
 - [DeliveryPostalCodeConditionRequestInput](DeliveryPostalCodeConditionRequestInput.md)
 - [DeliveryPostalCodeValue](DeliveryPostalCodeValue.md)
 - [DeliveryPostalCodeValuePreviousAttributes](DeliveryPostalCodeValuePreviousAttributes.md)
+- [DeliveryPostalCodeValueRequestInput](DeliveryPostalCodeValueRequestInput.md)
+- [DeliveryPreview](DeliveryPreview.md)
+- [DeliveryPreviewChoiceGroupResource](DeliveryPreviewChoiceGroupResource.md)
+- [DeliveryPreviewResponse](DeliveryPreviewResponse.md)
+- [DeliveryPricingRate](DeliveryPricingRate.md)
 

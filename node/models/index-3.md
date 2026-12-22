@@ -1,9 +1,7 @@
 [Model index](../MODELS.md)
 
-# BuyerOrderLineItemModifier to BuyerSubscriptionResponse
+# BuyerOrderPaymentAttempt to BuyerSubscriptionServiceLocation
 
-- [BuyerOrderLineItemModifier](BuyerOrderLineItemModifier.md)
-- [BuyerOrderListResponse](BuyerOrderListResponse.md)
 - [BuyerOrderPaymentAttempt](BuyerOrderPaymentAttempt.md)
 - [BuyerOrderResponse](BuyerOrderResponse.md)
 - [BuyerOrderTax](BuyerOrderTax.md)
@@ -102,4 +100,6 @@
 - [BuyerSubscriptionRenewalResult](BuyerSubscriptionRenewalResult.md)
 - [BuyerSubscriptionRenewalResultResponse](BuyerSubscriptionRenewalResultResponse.md)
 - [BuyerSubscriptionResponse](BuyerSubscriptionResponse.md)
+- [BuyerSubscriptionScheduledPlanChange](BuyerSubscriptionScheduledPlanChange.md)
+- [BuyerSubscriptionServiceLocation](BuyerSubscriptionServiceLocation.md)
 

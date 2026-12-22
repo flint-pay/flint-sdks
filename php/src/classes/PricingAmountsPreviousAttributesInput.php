@@ -6,7 +6,6 @@ namespace Flint;
  * @property-read MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null $charge_money
  * @property-read MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null $discount_money
  * @property-read MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null $inclusive_tax_money
- * @property-read MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null $invoice_late_fee_money
  * @property-read MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null $late_fee_money
  * @property-read MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null $requested_tip_money
  * @property-read MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null $subtotal_money
@@ -14,7 +13,7 @@ namespace Flint;
  * @property-read MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null $total_money
  * Presence-aware input; omitted fields throw when accessed. */
 final class PricingAmountsPreviousAttributesInput extends Model {
-    /** @param array{'additive_tax_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'charge_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'discount_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'inclusive_tax_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'invoice_late_fee_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'late_fee_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'requested_tip_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'subtotal_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'tax_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'total_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, ...}|object $values */
+    /** @param array{'additive_tax_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'charge_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'discount_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'inclusive_tax_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'late_fee_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'requested_tip_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'subtotal_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'tax_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'total_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PricingAmountsPreviousAttributesInput')); }
     /** Tax added on top of prices, included in total_money. anyOf[1] (Value): {@see MoneyValuePreviousAttributesInput}. anyOf[2] (Value): null.
      * @return MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null
@@ -40,13 +39,7 @@ final class PricingAmountsPreviousAttributesInput extends Model {
      */
     public function getInclusiveTaxMoney(): mixed { return $this->get('inclusive_tax_money'); }
     public function hasInclusiveTaxMoney(): bool { return $this->has('inclusive_tax_money'); }
-    /** Invoice late fees after waivers. Included in total_money on order reads, lists, PayOrder responses, and order webhook snapshots. Omitted when there is no fee. anyOf[1] (Value): {@see MoneyValuePreviousAttributesInput}. anyOf[2] (Value): null.
-     * @return MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null
-     * @throws SdkError When invoice_late_fee_money is omitted; use hasInvoiceLateFeeMoney() or valueOrDefault().
-     */
-    public function getInvoiceLateFeeMoney(): mixed { return $this->get('invoice_late_fee_money'); }
-    public function hasInvoiceLateFeeMoney(): bool { return $this->has('invoice_late_fee_money'); }
-    /** Invoice late fees after waivers. Included in total_money on order reads, lists, PayOrder responses, and order webhook snapshots. Omitted when there is no fee. anyOf[1] (Value): {@see MoneyValuePreviousAttributesInput}. anyOf[2] (Value): null.
+    /** Invoice late fees after waivers. Included in total_money on order reads, lists, PayOrder responses, and order webhook snapshots. Omitted when there is no fee. Invoices omit it: their late fees are settlement_amounts.late_fee_money, excluded from the invoice's total_money. anyOf[1] (Value): {@see MoneyValuePreviousAttributesInput}. anyOf[2] (Value): null.
      * @return MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null
      * @throws SdkError When late_fee_money is omitted; use hasLateFeeMoney() or valueOrDefault().
      */
@@ -70,7 +63,7 @@ final class PricingAmountsPreviousAttributesInput extends Model {
      */
     public function getTaxMoney(): mixed { return $this->get('tax_money'); }
     public function hasTaxMoney(): bool { return $this->has('tax_money'); }
-    /** subtotal_money - discount_money + charge_money + additive_tax_money + requested_tip_money, floored at zero, plus any invoice_late_fee_money. anyOf[1] (Value): {@see MoneyValuePreviousAttributesInput}. anyOf[2] (Value): null.
+    /** subtotal_money - discount_money + charge_money + additive_tax_money + requested_tip_money, floored at zero, plus any late_fee_money. anyOf[1] (Value): {@see MoneyValuePreviousAttributesInput}. anyOf[2] (Value): null.
      * @return MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null
      * @throws SdkError When total_money is omitted; use hasTotalMoney() or valueOrDefault().
      */

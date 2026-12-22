@@ -4,7 +4,7 @@
 
 ### shipments.create
 
-Creates an outbound shipment for fulfillment_id or a return shipment for return_id. For outbound shipments, include 1 to 20 packages to create the parcels atomically and return their IDs. Set each package's status to shipped to report handoff in the same call. Return shipments cannot include packages. Creating a shipped outbound package for an unsent fulfillment that holds refunded units returns 409 ACTION_NOT_ALLOWED with reason holds_refunded_units, even if the package covers only part of the fulfillment. If no parcel has shipped yet and all active shipments can be voided, void any active shipments with POST /v1/shipments/{shipment_id}/void. Then cancel the fulfillment if nothing is still owed, or fail it with release_quantity: true and create a new fulfillment for the units still owed. If a parcel has already shipped or an active shipment cannot be voided, you can stop an unsent package that lists void in supported_actions with POST /v1/packages/{package_id}/void. To continue the handoff with refunded units, send allow_refunded_units: true.
+Creates an outbound shipment for fulfillment_id or a return shipment for return_id. For outbound shipments, include 1 to 20 packages to create the parcels atomically and return their IDs. Set each package's status to shipped to report handoff in the same call. Return shipments cannot include packages. Creating a shipped outbound package for an unsent fulfillment that holds refunded units returns 409 ACTION_NOT_ALLOWED with reason holds_refunded_units, even if the package covers only part of the fulfillment. If no parcel has shipped yet and all active shipments can be voided, void any active shipments with POST /v1/shipments/{shipment_id}/void. Then cancel the fulfillment if nothing is still owed, or fail it with release_quantity: true and create a new fulfillment for the units still owed. If a parcel has already shipped or an active shipment cannot be voided, you can stop an unsent package that lists void in supported_actions with POST /v1/packages/{package_id}/void. To hand over the refunded units, call POST /v1/fulfillments/{fulfillment_id}/release-hold with the fulfillment's current version as expected_version, then retry the handoff. While the fulfillment is on_hold, that call releases only the status hold; call it again to approve the refunded units.
 
 `POST /v1/shipments`
 
@@ -25,9 +25,8 @@ Body model: [CreateShipmentRequestInput](../models/CreateShipmentRequestInput.md
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `allow_refunded_units` | Optional | boolean | Set to true to hand over units the buyer no longer paid for. Defaults to false. |
 | `direction` | Required | string | Whether the shipment sends items to the buyer or returns items to the merchant. Values: `"outbound"`, `"return"`. |
-| `expected_fulfillment_version` | Optional | integer | Optional version of the owning fulfillment. If the version changed, Flint refuses the request before creating any records. Format: `uint64`. minimum: `1`. |
+| `expected_fulfillment_version` | Optional | integer | Optional version of the fulfillment that owns an outbound shipment. If the version changed, Flint refuses the request before creating any records. Not accepted when direction is return. Format: `uint64`. minimum: `1`. |
 | `external_reference_id` | Optional | string | Caller-owned identifier for this resource in an external system. Requires external_system. External references are not unique. Use Idempotency-Key for retries. minLength: `1`. maxLength: `255`. |
 | `external_system` | Optional | string | Name of the external system that external_reference_id belongs to. External references are not unique. Use Idempotency-Key for retries. minLength: `1`. |
 | `fulfillment_id` | Optional | string | Shipment fulfillment that owns an outbound shipment. Required when direction is outbound; forbidden when direction is return. minLength: `1`. |

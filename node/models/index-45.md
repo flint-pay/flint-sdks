@@ -1,20 +1,7 @@
 [Model index](../MODELS.md)
 
-# WebhookEvent to WorkloadIdentityResponse
+# WebhookPayoutSettings to WorkloadIdentityResponse
 
-- [WebhookEvent](WebhookEvent.md)
-- [WebhookEventListResponse](WebhookEventListResponse.md)
-- [WebhookEventResponse](WebhookEventResponse.md)
-- [WebhookEventSource](WebhookEventSource.md)
-- [WebhookEventType](WebhookEventType.md)
-- [WebhookEventTypeListResponse](WebhookEventTypeListResponse.md)
-- [WebhookFulfillment](WebhookFulfillment.md)
-- [WebhookInvoice](WebhookInvoice.md)
-- [WebhookMerchant](WebhookMerchant.md)
-- [WebhookOrder](WebhookOrder.md)
-- [WebhookOrderEdit](WebhookOrderEdit.md)
-- [WebhookPartnerAppInstall](WebhookPartnerAppInstall.md)
-- [WebhookPaymentIntent](WebhookPaymentIntent.md)
 - [WebhookPayoutSettings](WebhookPayoutSettings.md)
 - [WebhookPreviousAttributes](WebhookPreviousAttributes.md)
 - [WebhookProduct](WebhookProduct.md)
@@ -32,6 +19,7 @@
 - [WebhookSnapshotDispute](WebhookSnapshotDispute.md)
 - [WebhookSnapshotFraudWarning](WebhookSnapshotFraudWarning.md)
 - [WebhookSnapshotFulfillment](WebhookSnapshotFulfillment.md)
+- [WebhookSnapshotFulfillmentLineItem](WebhookSnapshotFulfillmentLineItem.md)
 - [WebhookSnapshotGiftCard](WebhookSnapshotGiftCard.md)
 - [WebhookSnapshotInventoryCount](WebhookSnapshotInventoryCount.md)
 - [WebhookSnapshotInventoryReceipt](WebhookSnapshotInventoryReceipt.md)

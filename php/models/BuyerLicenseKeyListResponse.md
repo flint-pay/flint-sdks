@@ -22,7 +22,7 @@ A license key issued to the current buyer.
 | `activation_limit` | Required | integer or null | Maximum active installations. Null when activations are unlimited. Format: `int32`. |
 | `active_activation_count` | Required | integer | Number of currently active installations. Format: `int32`. |
 | `bundle_component_id` | Required | string or null | ID of the component in the order line's bundle_components that this key was issued for. Null when the key belongs to a non-bundle order line or a subscription line. Example: `"bunc_01KEZF7C00CQASEZGAPEANTGD1"`. |
-| `buyer_actions` | Required | Array of [BuyerAction](../models/BuyerAction.md#buyeraction) | Whether the buyer can resend the license key email. The resend request checks cooldown and deliverability. `buyer_actions[]`: [field definitions](../models/OrderResponse.md#orderresponsedatabuyer_actions). |
+| `buyer_actions` | Required | Array of [BuyerAction](../models/BuyerAction.md#buyeraction) | Whether the buyer can resend the license key email. The resend request checks cooldown and deliverability. `buyer_actions[]`: [field definitions](../models/BuyerReturnResponse.md#buyerreturnresponsedatabuyer_actions). |
 | `created_at` | Required | string | When the license key was issued. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `customer_id` | Required | string or null | The current customer of the owning order or subscription. Null when the order has no linked customer. Example: `"cus_01KEZF7C006X9JK6NZNA2SM9XD"`. |
 | `expires_at` | Required | string or null | When the key expires. Null when no expiry is set. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
@@ -43,7 +43,7 @@ A license key issued to the current buyer.
 
 ### BuyerLicenseKeyListResponse.data[].buyer_actions[]
 
-Field definitions: [OrderResponse.data.buyer_actions[]](../models/OrderResponse.md#orderresponsedatabuyer_actions).
+Field definitions: [BuyerReturnResponse.data.buyer_actions[]](../models/BuyerReturnResponse.md#buyerreturnresponsedatabuyer_actions).
 
 ### BuyerLicenseKeyListResponse.meta
 

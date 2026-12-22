@@ -48,7 +48,7 @@ final class BalanceTransaction extends Model {
      */
     public function getDescription(): ?string { return $this->get('description'); }
     public function hasDescription(): bool { return $this->has('description'); }
-    /** Fee sources on a payment charged a platform fee or a processor fee billed directly to the connected account. Amounts are zero or positive and sum to the magnitude of fee_money. These are the original charges; later refunds do not reduce them. Absent on other movements. [] (Value): {@see BalanceTransactionFeeDetail}. One fee source on a payment's balance transaction, with its original charged amount and the platform fee and partner app identifiers when applicable.
+    /** Fee sources on a payment charged a platform fee or a processor fee billed directly to the connected account. Amounts are zero or positive and sum to the magnitude of fee_money. These are the original charges; later refunds do not reduce them. Absent on other movements. [] (Value): {@see BalanceTransactionFeeDetail}. One fee source on a payment's balance transaction, with its original charged amount and, for a platform fee, the platform fee's identifier.
      * @return ?list<BalanceTransactionFeeDetail>
      */
     public function getFeeDetails(): ?array { return $this->get('fee_details'); }

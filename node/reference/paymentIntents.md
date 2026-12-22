@@ -2,71 +2,6 @@
 
 # paymentIntents
 
-### paymentIntents.blockAttemptSignals
-
-Adds the retained card fingerprint, email, and IP address from a failed or blocked attempt to the default block lists in one transaction. The result names the list item types present after the call. Existing entries are kept. Flint skips missing or unlistable signals and omits IP addresses for virtual-terminal payments. Future payments are checked when the default block rule is active.
-
-`POST /v1/payment-intents/{payment_intent_id}/attempts/{payment_attempt_id}/block-signals`
-
-Signature:
-
-```typescript
-blockAttemptSignals(payment_intent_id: InputValue<string>,
- payment_attempt_id: InputValue<string>,
- params?: PaymentIntentsBlockAttemptSignalsParams,
- options?: RequestOptions<"merchant">)
-```
-
-#### Request fields
-
-| Field | Presence | Type | Description |
-| --- | --- | --- | --- |
-| `payment_intent_id` | Required | string | Flint payment intent ID. Must be a valid ID with prefix pi_. Malformed IDs return 400 INVALID_REQUEST with detail INVALID_VALUE; well-formed IDs that do not exist return 404 RESOURCE_NOT_FOUND. |
-| `payment_attempt_id` | Required | string | Flint attempt ID from the payment intent's failed attempts. Must be a valid ID with prefix pia_. Malformed IDs return 400 INVALID_REQUEST with detail INVALID_VALUE; well-formed IDs that do not exist return 404 RESOURCE_NOT_FOUND. |
-| `Flint-Merchant-Id` | Optional | string | Merchant this request acts for. Required with an app-level partner app token; optional with a merchant-bound one, which it must match. Other credentials may send it only with their own merchant. pattern: `^mer_[0-9A-HJKMNP-TV-Z]{26}$`. |
-| `Flint-Mode` | Optional | string | Mode of the request context, live or test. Optional; it must match the credential's mode. Values: `"test"`, `"live"`. |
-| `Flint-Sandbox-Id` | Optional | string | Sandbox of the request context in test mode. Optional; with a partner app token it must name the sandbox the merchant granted the app, and a live token can't send it. Send it in test mode so a grant moved to another sandbox can't silently change where you write. pattern: `^test_[0-9A-HJKMNP-TV-Z]{26}$`. |
-
-#### Response
-
-Returned payload: [BlockFailedAttemptSignalsResult](../models/BlockFailedAttemptSignalsResult.md#blockfailedattemptsignalsresult).
-
-#### Errors
-
-| Status | Error class |
-| --- | --- |
-| 400 | InvalidRequestError |
-| 401 | AuthenticationError |
-| 403 | PermissionError |
-| 404 | NotFoundError |
-| 409 | ConflictError |
-| 429 | RateLimitError |
-| 500 | ServerError |
-| 503 | ServerError |
-
-Other failures: [runtime error reference](../RUNTIME.md#error-reference).
-
-#### Request behavior
-
-Attempt limit: 3; retry statuses: 429, 500, 502, 503, 504; transport retries: enabled. See [retries and idempotency](../RUNTIME.md#retries-and-idempotency).
-
-Complete body and metadata: lastResponse. See [response modes](../RUNTIME.md#responses-and-errors).
-
-Idempotent: key automatic, [At least 24 hours. A retry with the same key and request within that window returns the original result instead of repeating it; afterwards the key may run as a new request retention](../RUNTIME.md#idempotency).
-
-Authentication modes: `merchant`. [Credential setup](../RUNTIME.md#authentication).
-
-#### Example
-
-```typescript
-// Persist this key with the action before sending; reuse it for every resubmission.
-const idempotencyKey = crypto.randomUUID();
-
-const result = await client.paymentIntents.blockAttemptSignals("pi_01KEZF7C00G8H9D509YEV22P7R", "pia_01KEZF7C00CGGHWWR7KPCGNJRM", {}, { idempotencyKey: idempotencyKey });
-```
-
-[Complete runnable example](../examples/paymentIntents-blockAttemptSignals.mjs)
-
 ### paymentIntents.cancel
 
 Cancels a standalone or order-owned payment intent. Read supported_actions for the actions its stored state accepts. Canceling a hold moves all of capturable_money to released_money, and nothing is charged. A processing payment intent fails with `ACTION_NOT_ALLOWED` and reason `in_progress`; refund a succeeded one instead. Flint derives the owning order payment attempt. A leg held by an active order payment attempt may be refused. Omitting cancellation_reason returns payment_canceled as the public reason. A fresh request for a canceled or expired payment returns ACTION_NOT_ALLOWED with reason already_applied; a same-key retry replays or recovers its original result. After a subscription is canceled, a merchant credential can cancel an unconfirmed first-period intent that remains open. A checkout credential can cancel only its own order leg, with requested_by_customer or abandoned when a reason is supplied.
@@ -394,7 +329,7 @@ Returned payload: ({  }) & (Exclude&lt;[PaymentIntentWithCollection](../models/P
 | `status` | Required | string | Lifecycle status. requires_payment_method covers both a new payment intent and one whose last attempt failed, so read last_payment_error with it. succeeded, canceled, and expired are final. Refunds and disputes never change status. Values: `"requires_payment_method"`, `"requires_confirmation"`, `"requires_action"`, `"processing"`, `"requires_capture"`, `"canceled"`, `"succeeded"`, `"expired"`. |
 | `subscription_id` | Optional | string | The subscription whose billing charged this payment: its first charge, a renewal, a retry or a setup fee. Not set for the checkout payment that created a subscription. |
 | `support_reference` | Required | string | Opaque payment reference to share with merchant support. Do not parse its format. |
-| `supported_actions` | Required | Array of string | Verbs this payment intent accepts now, each a POST to /v1/payment-intents/{payment_intent_id}/{action}. The list includes stored order facts and can change without a payment intent version change. Order legs list confirm when a single leg can pay the order or an open attempt can continue it. Several unpaid legs, selected gift cards, or automatic tax with a leg below the balance require pay_order instead. Invoice payments list only cancel. An unused first-period subscription payment lists cancel once the subscription is canceled. Order edit payments list confirm while awaiting payment details or action. A listed action can still be refused due to an open risk review, an order payment attempt, a closed order, or the merchant account. A managed_by_owner refusal names the owner and its command in remediation.next_actions. The merchant list is credential-independent. Checkout credentials receive that list filtered to confirm and cancel on their own session's intents, never capture. Customer sessions omit this field. New actions may be added. Items values: `"confirm"`, `"capture"`, `"cancel"`. |
+| `supported_actions` | Required | Array of string | Verbs this payment intent accepts now, each a POST to /v1/payment-intents/{payment_intent_id}/{action}. The list includes stored order facts and can change without a payment intent version change. During a merchant review that pauses captures, live responses omit capture. Order legs list confirm when a single leg can pay the order or an open attempt can continue it. Several unpaid legs, selected gift cards, or automatic tax with a leg below the balance require pay_order instead. Invoice payments list only cancel. An unused first-period subscription payment lists cancel once the subscription is canceled. Order edit payments list confirm while awaiting payment details or action. A listed action can still be refused due to an open risk review, an order payment attempt, a closed order, or the merchant account. A managed_by_owner refusal names the owner and its command in remediation.next_actions. The merchant list is credential-independent. Checkout credentials receive that list filtered to confirm and cancel on their own session's intents, never capture. Customer sessions omit this field. New actions may be added. Items values: `"confirm"`, `"capture"`, `"cancel"`. |
 | `tip_money` | Optional | [MoneyValue](../models/MoneyValue.md#moneyvalue) or null | Portion of amount_money that is a tip. Uses amount_money's currency and is at most amount_money. `null` when no tip is set, and for an order payment until its payment attempt has moved past requires_payment_method and requires_confirmation. An order payment without a tip can return an amount of 0 instead. |
 | `transaction_purpose` | Optional | string | Why a bank debit is taken. Set only when payment_options includes ach_debit, and fixed once the payment intent exists. Values: `"goods"`, `"services"`, `"other"`. |
 | `updated_at` | Optional | string | RFC3339 timestamp. Format: `date-time`. |
@@ -549,7 +484,7 @@ Signature: `list(params?: PaymentIntentsListParams, options?: _SdkWithoutIdempot
 | `has_failed_attempts` | Optional | boolean | Match any historical failed attempt, including successful retries. Combine with status=requires_payment_method for payments still awaiting another method. Merchant credentials only. |
 | `payment_link_id` | Optional | string | Match payments from a checkout session created by this payment link. Merchant credentials only. pattern: `^pl_[0-9A-HJKMNP-TV-Z]{26}$`. |
 | `shop_id` | Optional | string | Match payments for this shop. Merchant credentials only. pattern: `^shop_[0-9A-HJKMNP-TV-Z]{26}$`. |
-| `decline_code` | Optional | string | Exact failed-attempt decline code. Evidence filters match the same failed attempt. Merchant credentials only. maxLength: `100`. |
+| `failure_code` | Optional | string | One exact failed_attempts[].failure_code value, such as incorrect_cvc. Evidence filters match the same failed attempt. Merchant credentials only. maxLength: `100`. |
 | `card_fingerprint` | Optional | string | Exact merchant/environment risk-list card fingerprint on a failed attempt. Merchant credentials only. maxLength: `255`. |
 | `buyer_ip_address` | Optional | string | Exact canonical IP on a failed attempt. Merchant credentials only. |
 | `card_last4` | Optional | string | Exact match on payment_source.card.last4 or a failed attempt snapshot. Send exactly four digits. Payments without a card never match. Combined with card_brand or any other filter, all filters must match. pattern: `^[0-9]{4}$`. |
@@ -578,7 +513,6 @@ Signature: `list(params?: PaymentIntentsListParams, options?: _SdkWithoutIdempot
 | `Flint-Merchant-Id` | Optional | string | Merchant this request acts for. Required with an app-level partner app token; optional with a merchant-bound one, which it must match. Other credentials may send it only with their own merchant. pattern: `^mer_[0-9A-HJKMNP-TV-Z]{26}$`. |
 | `Flint-Mode` | Optional | string | Mode of the request context, live or test. Optional; it must match the credential's mode. Values: `"test"`, `"live"`. |
 | `Flint-Sandbox-Id` | Optional | string | Sandbox of the request context in test mode. Optional; with a partner app token it must name the sandbox the merchant granted the app, and a live token can't send it. Send it in test mode so a grant moved to another sandbox can't silently change where you write. pattern: `^test_[0-9A-HJKMNP-TV-Z]{26}$`. |
-| `failure_code` | Optional | string | Exact failed-attempt failure code. Evidence filters match the same failed attempt. Merchant credentials only. maxLength: `100`. |
 
 #### paymentIntents.list input dispute_status [] values
 

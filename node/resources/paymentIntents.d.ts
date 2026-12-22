@@ -1,20 +1,17 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
-import type { BlockFailedAttemptSignalsResponse, BlockFailedAttemptSignalsResult } from '../declarations/types-1.js';
-import type { ClientOptions } from '../declarations/types-8.js';
-import type { ConfirmPaymentIntentResponse } from '../declarations/types-9.js';
+import type { ClientOptions, ConfirmPaymentIntentResponse } from '../declarations/types-8.js';
 import type {
     PaymentIntent,
     PaymentIntentActivity,
     PaymentIntentActivityListResponse,
     PaymentIntentListResponse,
-    PaymentIntentRead
+    PaymentIntentRead,
+    PaymentIntentReadResponse,
+    PaymentIntentResponse
 } from '../declarations/types-56.js';
 import type {
-    PaymentIntentReadResponse,
-    PaymentIntentResponse,
     PaymentIntentWithAction,
     PaymentIntentWithCollection,
-    PaymentIntentsBlockAttemptSignalsParams,
     PaymentIntentsCancelParams,
     PaymentIntentsCaptureParams,
     PaymentIntentsConfirmParams,
@@ -43,9 +40,7 @@ export type {
     WorkloadIdentitySource
 } from '../runtime.js';
 export type {
-    PaymentIntentsBlockAttemptSignalsParams,
     PaymentIntentsCancelParams,
-    PaymentIntentResponse,
     PaymentIntentsCaptureParams,
     PaymentIntentsConfirmParams,
     PaymentIntentWithAction,
@@ -53,7 +48,6 @@ export type {
     PaymentIntentWithCollection,
     PaymentIntentsCreateResponse,
     PaymentIntentsGetParams,
-    PaymentIntentReadResponse,
     PaymentIntentsListActivitiesParams,
     PaymentIntentsListParams,
     PaymentIntentsSendReceiptParams,
@@ -61,10 +55,11 @@ export type {
     PaymentIntentWithCollectionResponse
 } from '../declarations/types-57.js';
 export type { RequestOptions } from '../declarations/types-67.js';
-export type { BlockFailedAttemptSignalsResult, BlockFailedAttemptSignalsResponse, AuthMode } from '../declarations/types-1.js';
 export type {
     PaymentIntent,
+    PaymentIntentResponse,
     PaymentIntentRead,
+    PaymentIntentReadResponse,
     PaymentIntentActivityListResponse,
     PaymentIntentActivity,
     PaymentIntentListResponse,
@@ -82,30 +77,27 @@ export type {
     PaymentDisputeOutcome,
     PaymentActivityActor
 } from '../declarations/types-56.js';
-export type { ConfirmPaymentIntentResponse, ConfirmPaymentIntentRequestInput } from '../declarations/types-9.js';
+export type { ConfirmPaymentIntentResponse, ClientOptions, ConfirmPaymentIntentRequestInput } from '../declarations/types-8.js';
 export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-87.js';
-export type { ClientOptions } from '../declarations/types-8.js';
-export type { Credentials } from '../declarations/types-16.js';
-export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
-export type { NextAction, MoneyValue, MoneyValueInput } from '../declarations/types-49.js';
-export type { ReadinessMerchantAccountSession, ReaderPaymentSourceTipInput, ReaderPaymentSourceTip } from '../declarations/types-65.js';
 export type { CancelPaymentIntentRequestInput } from '../declarations/types-5.js';
+export type { AuthMode } from '../declarations/types-1.js';
+export type { Credentials } from '../declarations/types-16.js';
+export type { MoneyValue, NextAction, MoneyValueInput } from '../declarations/types-49.js';
 export type {
     ExpandedCustomerSummary,
     FailedPaymentAttempt,
     ExpandedInvoiceSummary,
     ErrorRemediation,
-    ExpandedOrderSummary,
-    DisputesAcceptParams
+    ExpandedOrderSummary
 } from '../declarations/types-28.js';
 export type {
     PaymentSourceCardSummary,
     PaymentSourceCardPresentDetails,
     PaymentSourceSummary,
     PaymentSourceAchDebitSummary,
-    PaymentProcessingFeeDetail,
     PaymentRisk,
     PaymentSplit,
+    PaymentSplitReversal,
     PaymentSourceCredentialInput,
     PaymentSourceCredentialPaymentMethodInput,
     PaymentSourceCredentialStripeConfirmationTokenInput,
@@ -115,7 +107,9 @@ export type {
 } from '../declarations/types-59.js';
 export type { PricingAmounts } from '../declarations/types-62.js';
 export type { InvoiceSettlementAmounts } from '../declarations/types-40.js';
-export type { SettlementAmounts, SendPaymentIntentReceiptRequestInput } from '../declarations/types-74.js';
+export type { SettlementAmounts, SelectableOrderPaymentIntent, SendPaymentIntentReceiptRequestInput } from '../declarations/types-73.js';
+export type { ReadinessMerchantAccountSession, ReaderPaymentSourceTipInput, ReaderPaymentSourceTip } from '../declarations/types-65.js';
+export type { ResourceReference, ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
 export type { MetadataMap, MetadataRequestInput, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-48.js';
 export type { CheckoutBuyerContact, CapturePaymentIntentRequestInput, CapturePaymentSplitRequestInput } from '../declarations/types-6.js';
 export type { DeferredPromotion } from '../declarations/types-19.js';
@@ -125,29 +119,23 @@ export type {
     OrderPaymentSourceCardSelectionInput,
     OrderPaymentSourceCardSelection
 } from '../declarations/types-52.js';
-export type { PaymentSplitReversal } from '../declarations/types-60.js';
+export type { PaymentProcessingFeeDetail } from '../declarations/types-58.js';
+export type { PlatformFeeRequestInput } from '../declarations/types-61.js';
 export type {
-    PlatformFeeRequestInput,
-    PlatformFeeMoneyInput,
     PendingPaymentAction,
     PendingPaymentActionSubject,
     PendingPaymentActionPaymentIntentSubject,
     PendingPaymentActionSetupPaymentSourceSubject
-} from '../declarations/types-61.js';
+} from '../declarations/types-60.js';
 export type {
     StripePaymentClientAction,
     StripeSetupIntentClientAction,
     StripeTerminalPaymentIntentClientAction
 } from '../declarations/types-75.js';
 export type { CreatePaymentIntentRequestInput } from '../declarations/types-13.js';
-export type { SelectableOrderPaymentIntent } from '../declarations/types-73.js';
 export type { UpdatePaymentIntentRequestInput } from '../declarations/types-83.js';
-export {
-    makeCancelPaymentIntentRequest,
-    makeCapturePaymentIntentRequest,
-    makeCapturePaymentSplitRequest,
-    makeConfirmPaymentIntentRequest
-} from '../declarations/types-88.js';
+export { makeCancelPaymentIntentRequest } from '../declarations/types-87.js';
+export { makeCapturePaymentIntentRequest, makeCapturePaymentSplitRequest, makeConfirmPaymentIntentRequest } from '../declarations/types-88.js';
 export { makeCreatePaymentIntentRequest } from '../declarations/types-91.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
 export { makeOrderPaymentSourceCardSelection, makeOrderPaymentSourceSelection } from '../declarations/types-97.js';
@@ -158,36 +146,12 @@ export {
     makePaymentSourceCredentialStripeConfirmationToken,
     makePaymentSourceCredentialStripePaymentMethod,
     makePaymentSplitRequest,
-    makePlatformFeeMoney,
-    makePlatformFeeRequest
+    makePlatformFeeRequest,
+    makeReaderPaymentSourceTip
 } from '../declarations/types-98.js';
-export { makeReaderPaymentSourceTip } from '../declarations/types-99.js';
 export { makeSendPaymentIntentReceiptRequest } from '../declarations/types-100.js';
 export { makeUpdatePaymentIntentRequest } from '../declarations/types-102.js';
 export interface PaymentIntentsResource {
-    /**
- * Adds the retained card fingerprint, email, and IP address from a failed or blocked attempt to
- * the default block lists in one transaction. The result names the list item types present after
- * the call. Existing entries are kept. Flint skips missing or unlistable signals and omits IP
- * addresses for virtual-terminal payments. Future payments are checked when the default block rule
- * is active.
- *
- * `POST /v1/payment-intents/{payment_intent_id}/attempts/{payment_attempt_id}/block-signals`
- * @param payment_intent_id Flint payment intent ID. Must be a valid ID with prefix pi_. Malformed
- * IDs return 400 INVALID_REQUEST with detail INVALID_VALUE; well-formed IDs that do not exist
- * return 404 RESOURCE_NOT_FOUND.
- * @param payment_attempt_id Flint attempt ID from the payment intent's failed attempts. Must be a
- * valid ID with prefix pia_. Malformed IDs return 400 INVALID_REQUEST with detail INVALID_VALUE;
- * well-formed IDs that do not exist return 404 RESOURCE_NOT_FOUND.
- * @see https://developers.withflintpay.com/docs/api/risk-controls#blockPaymentIntentAttemptSignals
- * @throws {SdkError} When the request fails; inspect `kind`, `code` and `outcome`.
- * @example
- * // Persist this key with the action before sending; reuse it for every resubmission.
- * const idempotencyKey = crypto.randomUUID();
- * client.paymentIntents.blockAttemptSignals("pi_01KEZF7C00G8H9D509YEV22P7R",
- * "pia_01KEZF7C00CGGHWWR7KPCGNJRM", {}, { idempotencyKey: idempotencyKey })
- */
-    blockAttemptSignals(payment_intent_id: InputValue<string>, payment_attempt_id: InputValue<string>, params?: PaymentIntentsBlockAttemptSignalsParams, options?: RequestOptions<"merchant">): Promise<WithResponseInfo<BlockFailedAttemptSignalsResult, BlockFailedAttemptSignalsResponse>>;
     /**
  * Cancels a standalone or order-owned payment intent. Read supported_actions for the actions its
  * stored state accepts. Canceling a hold moves all of capturable_money to released_money, and

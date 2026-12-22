@@ -1,12 +1,7 @@
 [Model index](../MODELS.md)
 
-# ImportGiftCardFundingInput to InventoryReservationOwnerRequestInput
+# ImportProductInputSimpleInput to InventoryReservationResultResponseInput
 
-- [ImportGiftCardFundingInput](ImportGiftCardFundingInput.md)
-- [ImportGiftCardRequestInput](ImportGiftCardRequestInput.md)
-- [ImportListResponseInput](ImportListResponseInput.md)
-- [ImportOpeningStockRequestInput](ImportOpeningStockRequestInput.md)
-- [ImportProductInputOptionedInput](ImportProductInputOptionedInput.md)
 - [ImportProductInputSimpleInput](ImportProductInputSimpleInput.md)
 - [ImportProductRequestInput](ImportProductRequestInput.md)
 - [ImportProductVariantRequestInput](ImportProductVariantRequestInput.md)
@@ -102,4 +97,9 @@
 - [InventoryReservationOwnerOrderPreviousAttributesInput](InventoryReservationOwnerOrderPreviousAttributesInput.md)
 - [InventoryReservationOwnerPreviousAttributesInput](InventoryReservationOwnerPreviousAttributesInput.md)
 - [InventoryReservationOwnerRequestInput](InventoryReservationOwnerRequestInput.md)
+- [InventoryReservationReleasedInstalledMerchantsEventInput](InventoryReservationReleasedInstalledMerchantsEventInput.md)
+- [InventoryReservationReleasedMerchantEventInput](InventoryReservationReleasedMerchantEventInput.md)
+- [InventoryReservationResponseInput](InventoryReservationResponseInput.md)
+- [InventoryReservationResultInput](InventoryReservationResultInput.md)
+- [InventoryReservationResultResponseInput](InventoryReservationResultResponseInput.md)
 

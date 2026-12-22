@@ -1,12 +1,7 @@
 [Model index](../MODELS.md)
 
-# CreateReturnReasonRequestInput to CreditNoteBalanceUpdatedInstalledMerchantsEvent
+# CreateReturnResolutionPreviewRequest to CreditNoteCorrectionRequestAmountRequestInput
 
-- [CreateReturnReasonRequestInput](CreateReturnReasonRequestInput.md)
-- [CreateReturnReceiptRequest](CreateReturnReceiptRequest.md)
-- [CreateReturnReceiptRequestInput](CreateReturnReceiptRequestInput.md)
-- [CreateReturnRequest](CreateReturnRequest.md)
-- [CreateReturnRequestInput](CreateReturnRequestInput.md)
 - [CreateReturnResolutionPreviewRequest](CreateReturnResolutionPreviewRequest.md)
 - [CreateReturnResolutionPreviewRequestInput](CreateReturnResolutionPreviewRequestInput.md)
 - [CreateReturnResolutionPreviewRequestCorrection](CreateReturnResolutionPreviewRequestCorrection.md)
@@ -102,4 +97,9 @@
 - [CreditNoteAllocationReversedInstalledMerchantsEvent](CreditNoteAllocationReversedInstalledMerchantsEvent.md)
 - [CreditNoteAllocationReversedMerchantEvent](CreditNoteAllocationReversedMerchantEvent.md)
 - [CreditNoteBalanceUpdatedInstalledMerchantsEvent](CreditNoteBalanceUpdatedInstalledMerchantsEvent.md)
+- [CreditNoteBalanceUpdatedMerchantEvent](CreditNoteBalanceUpdatedMerchantEvent.md)
+- [CreditNoteCorrectionRequest](CreditNoteCorrectionRequest.md)
+- [CreditNoteCorrectionRequestAmount](CreditNoteCorrectionRequestAmount.md)
+- [CreditNoteCorrectionRequestAmountPreviousAttributes](CreditNoteCorrectionRequestAmountPreviousAttributes.md)
+- [CreditNoteCorrectionRequestAmountRequestInput](CreditNoteCorrectionRequestAmountRequestInput.md)
 

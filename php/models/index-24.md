@@ -1,14 +1,7 @@
 [Model index](../MODELS.md)
 
-# OrderTaxPreviousAttributesInput to PaymentClientActionURLPreviousAttributesInput
+# PackageCreatedMerchantEventInput to PaymentDisputeOutcomeInput
 
-- [OrderTaxPreviousAttributesInput](OrderTaxPreviousAttributesInput.md)
-- [OrderTaxRequestInput](OrderTaxRequestInput.md)
-- [OrderTaxUpdateRequestInput](OrderTaxUpdateRequestInput.md)
-- [OrderUpdatedInstalledMerchantsEventInput](OrderUpdatedInstalledMerchantsEventInput.md)
-- [OrderUpdatedMerchantEventInput](OrderUpdatedMerchantEventInput.md)
-- [PackageInput](PackageInput.md)
-- [PackageCreatedInstalledMerchantsEventInput](PackageCreatedInstalledMerchantsEventInput.md)
 - [PackageCreatedMerchantEventInput](PackageCreatedMerchantEventInput.md)
 - [PackageCreateInputCreatedInput](PackageCreateInputCreatedInput.md)
 - [PackageCreateInputShippedInput](PackageCreateInputShippedInput.md)
@@ -102,4 +95,11 @@
 - [PaymentClientActionStripePreviousAttributesInput](PaymentClientActionStripePreviousAttributesInput.md)
 - [PaymentClientActionURLInput](PaymentClientActionURLInput.md)
 - [PaymentClientActionURLPreviousAttributesInput](PaymentClientActionURLPreviousAttributesInput.md)
+- [PaymentCollectionInput](PaymentCollectionInput.md)
+- [PaymentCollectionPreviousAttributesInput](PaymentCollectionPreviousAttributesInput.md)
+- [PaymentCollectionStripeInput](PaymentCollectionStripeInput.md)
+- [PaymentCollectionStripeElementsInput](PaymentCollectionStripeElementsInput.md)
+- [PaymentCollectionStripeElementsPreviousAttributesInput](PaymentCollectionStripeElementsPreviousAttributesInput.md)
+- [PaymentCollectionStripePreviousAttributesInput](PaymentCollectionStripePreviousAttributesInput.md)
+- [PaymentDisputeOutcomeInput](PaymentDisputeOutcomeInput.md)
 

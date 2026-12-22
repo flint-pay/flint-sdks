@@ -1,1 +1,1 @@
-{"shared":"GiftCardImportAllowanceCreatedEvent","dependencies":["GiftCardImportAllowance","GiftCardImportAllowanceCreatedEvent","MoneyValue","ReturnActor","SharedCodec10","SharedCodec11","SharedCodec12","SharedCodec1439","SharedCodec1440","SharedCodec8","SharedCodec9"]}
+{"shared":"GiftCardImportAllowanceCreatedEvent","dependencies":["GiftCardImportAllowance","GiftCardImportAllowanceCreatedEvent","MoneyValue","ReturnActor","SharedCodec10","SharedCodec11","SharedCodec12","SharedCodec1436","SharedCodec1437","SharedCodec8","SharedCodec9"]}

@@ -1,16 +1,7 @@
 [Model index](../MODELS.md)
 
-# PromotionSchedulePreviousAttributes to RefundLineItemAdjustmentRefund
+# PublicCatalogModifierInputTextInput to RefundLineItemModifierAllocationPreviousAttributes
 
-- [PromotionSchedulePreviousAttributes](PromotionSchedulePreviousAttributes.md)
-- [PromotionScheduleRequestInput](PromotionScheduleRequestInput.md)
-- [PromotionSettings](PromotionSettings.md)
-- [PromotionSettingsRequestInput](PromotionSettingsRequestInput.md)
-- [PromotionUpdatedInstalledMerchantsEvent](PromotionUpdatedInstalledMerchantsEvent.md)
-- [PromotionUpdatedMerchantEvent](PromotionUpdatedMerchantEvent.md)
-- [PublicCatalogModifierInputCatalog](PublicCatalogModifierInputCatalog.md)
-- [PublicCatalogModifierInputCatalogInput](PublicCatalogModifierInputCatalogInput.md)
-- [PublicCatalogModifierInputText](PublicCatalogModifierInputText.md)
 - [PublicCatalogModifierInputTextInput](PublicCatalogModifierInputTextInput.md)
 - [PublicCatalogModifierRequest](PublicCatalogModifierRequest.md)
 - [PublicCatalogModifierRequestInput](PublicCatalogModifierRequestInput.md)
@@ -102,4 +93,13 @@
 - [RefundLineItemAdjustmentInInput](RefundLineItemAdjustmentInInput.md)
 - [RefundLineItemAdjustmentPreviousAttributes](RefundLineItemAdjustmentPreviousAttributes.md)
 - [RefundLineItemAdjustmentRefund](RefundLineItemAdjustmentRefund.md)
+- [RefundLineItemAdjustmentRefundIn](RefundLineItemAdjustmentRefundIn.md)
+- [RefundLineItemAdjustmentRefundInInput](RefundLineItemAdjustmentRefundInInput.md)
+- [RefundLineItemAdjustmentRefundPreviousAttributes](RefundLineItemAdjustmentRefundPreviousAttributes.md)
+- [RefundLineItemAllocation](RefundLineItemAllocation.md)
+- [RefundLineItemAllocationPreviousAttributes](RefundLineItemAllocationPreviousAttributes.md)
+- [RefundLineItemAutomaticRefund](RefundLineItemAutomaticRefund.md)
+- [RefundLineItemAutomaticRefundPreviousAttributes](RefundLineItemAutomaticRefundPreviousAttributes.md)
+- [RefundLineItemModifierAllocation](RefundLineItemModifierAllocation.md)
+- [RefundLineItemModifierAllocationPreviousAttributes](RefundLineItemModifierAllocationPreviousAttributes.md)
 

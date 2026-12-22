@@ -1,1 +1,1 @@
-{"shared":"ReturnDispositionCreatedMerchantEvent","dependencies":["MetadataMap","ReturnActor","ReturnDispositionCreatedMerchantEvent","SharedCodec10","SharedCodec11","SharedCodec12","SharedCodec2932","SharedCodec2933","SharedCodec8","SharedCodec9","WebhookSnapshotReturnDisposition"]}
+{"shared":"ReturnDispositionCreatedMerchantEvent","dependencies":["MetadataMap","ReturnActor","ReturnDispositionCreatedMerchantEvent","SharedCodec10","SharedCodec11","SharedCodec12","SharedCodec2930","SharedCodec2931","SharedCodec8","SharedCodec9","WebhookSnapshotReturnDisposition"]}

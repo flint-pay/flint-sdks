@@ -40,10 +40,7 @@ export type {
     DeliveryProfilesListParams,
     DeliveryProfilesUpdateParams,
     DeliveryProfileUnconfiguredAssignment,
-    DeliveryProfileOriginPolicyRequestInput,
-    DeliveryProfileOriginPolicyInputFixedLocationInput,
-    DeliveryProfileOriginPolicyInputInventoryRoutingInput,
-    DeliveryProfileOriginPolicyInputMethodOriginInput
+    DeliveryProfileOriginPolicyRequestInput
 } from '../declarations/types-24.js';
 export type { RequestOptions } from '../declarations/types-67.js';
 export type {
@@ -52,6 +49,9 @@ export type {
     DeliveryProfile,
     DeliveryProfileListResponse,
     DeliveryProfileConfigurationRequestInput,
+    DeliveryProfileOriginPolicyInputFixedLocationInput,
+    DeliveryProfileOriginPolicyInputInventoryRoutingInput,
+    DeliveryProfileOriginPolicyInputMethodOriginInput,
     DeliveryProfileConfigurationInputNoneInput,
     DeliveryProfileConfigurationInputRequiredInput,
     DeliveryProfileConfigurationInputQuoteInput,
@@ -85,7 +85,7 @@ export {
     makeDeliveryProfileOriginPolicyRequest
 } from '../declarations/types-93.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
-export { makeUpdateDeliveryProfileRequest } from '../declarations/types-102.js';
+export { makeUpdateDeliveryProfileRequest } from '../declarations/types-101.js';
 export interface DeliveryProfilesResource {
     /**
  * Assigns this active delivery profile to physical product variants and bundle components that

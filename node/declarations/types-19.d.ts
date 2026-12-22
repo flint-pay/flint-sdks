@@ -1,5 +1,4 @@
 import type {
-    CustomerTaxExemptionCoverageAllStatesPreviousAttributes,
     CustomerTaxExemption,
     CustomerOnAccount,
     CustomerOnAccountPreviousAttributes,
@@ -18,7 +17,7 @@ import type {
 import type { MarketingConsent, MarketingConsentPreviousAttributes } from './types-45.js';
 import type { MerchantWebhookEnvelope, MetadataMap } from './types-48.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
-import type { TaxIdentity, TaxIdentityPreviousAttributes } from './types-81.js';
+import type { TaxIdentity, TaxIdentityPreviousAttributes } from './types-80.js';
 import type { InputValue } from '../runtime.js';
 import type { ConfirmCustomerVerificationRequestInput } from './types-8.js';
 import type {
@@ -29,7 +28,7 @@ import type {
     CreateCustomerRequestInput,
     CreateCustomerTaxExemptionRequestInput
 } from './types-10.js';
-import type { LinkCustomerGuestPurchasesRequestInput } from './types-43.js';
+import type { LinkCustomerGuestPurchasesRequestInput } from './types-42.js';
 import type {
     UpdateCustomerAddressRequestInput,
     UpdateCustomerRequestInput,
@@ -38,493 +37,10 @@ import type {
 import type { GetReturnInspectionResponse, GetReturnResponse, GetReturnPolicyResponse, GetReturnReasonResponse } from './types-30.js';
 import type { ReturnLineDecision, ReturnLineDecisionInput } from './types-69.js';
 import type {
-    DeliveryBlackoutInterval,
-    DeliveryBlackoutIntervalPreviousAttributes,
-    DeliveryBlackoutIntervalRequestInput
-} from './types-20.js';
-import type {
     DeliveryWeeklyInterval,
     DeliveryWeeklyIntervalPreviousAttributes,
     DeliveryWeeklyIntervalRequestInput
 } from './types-26.js';
-/**
- * Replaced as a whole: send every field you want to keep. Covers all US states or an explicit list
- * of US states and DC.
- */
-export type CustomerTaxExemptionCoverageAllStatesRequestInput = ({
-    /**
-     * Country covered by this exemption. Only US is accepted. Uses ISO 3166-1 alpha-2 country
-     * codes. minLength: 2. maxLength: 2. pattern: ^[A-Z]{2}$. Value enum: "US".
-     */
-    "country": "US";
-    /**
-     * US postal state codes or DC. Required for states and forbidden for all_states. minItems: 1.
-     * maxItems: 60. uniqueItems: true. [] enum: "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE",
-     * "DC", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI",
-     * "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR",
-     * "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY". [] (Value):
-     * string. Value enum: "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL", "GA", "HI",
-     * "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT",
-     * "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD",
-     * "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY".
-     */
-    "states"?: Array<"AL"
-        | "AK"
-        | "AZ"
-        | "AR"
-        | "CA"
-        | "CO"
-        | "CT"
-        | "DE"
-        | "DC"
-        | "FL"
-        | "GA"
-        | "HI"
-        | "ID"
-        | "IL"
-        | "IN"
-        | "IA"
-        | "KS"
-        | "KY"
-        | "LA"
-        | "ME"
-        | "MD"
-        | "MA"
-        | "MI"
-        | "MN"
-        | "MS"
-        | "MO"
-        | "MT"
-        | "NE"
-        | "NV"
-        | "NH"
-        | "NJ"
-        | "NM"
-        | "NY"
-        | "NC"
-        | "ND"
-        | "OH"
-        | "OK"
-        | "OR"
-        | "PA"
-        | "RI"
-        | "SC"
-        | "SD"
-        | "TN"
-        | "TX"
-        | "UT"
-        | "VT"
-        | "VA"
-        | "WA"
-        | "WV"
-        | "WI"
-        | "WY">;
-    /** Choose all_states or states explicitly. Value enum: "all_states". */
-    "type": "all_states";
-})
-    & (({
-    /** Value enum: "all_states". */
-    "type"?: "all_states";
-}) & ({
-    "states"?: never;
-}));
-export type CustomerTaxExemptionCoveragePreviousAttributes = ({
-    /**
-     * Country covered by this exemption. Only US is accepted. Uses ISO 3166-1 alpha-2 country
-     * codes. Value enum: "US". anyOf[1] (Value): string. Country covered by this exemption. Only
-     * US is accepted. Uses ISO 3166-1 alpha-2 country codes. minLength: 2. maxLength: 2. pattern:
-     * ^[A-Z]{2}$. Example: "US". Value enum: "US". anyOf[2] (Value): null.
-     */
-    "country"?: (("US" | (string & {})) | (null));
-    /**
-     * US postal state codes or DC. Required for states and forbidden for all_states. [] enum:
-     * "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL", "GA", "HI", "ID", "IL", "IN",
-     * "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH",
-     * "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT",
-     * "VT", "VA", "WA", "WV", "WI", "WY". anyOf[1] (Value): Array of string. US postal state codes
-     * or DC. Required for states and forbidden for all_states. minItems: 1. maxItems: 60.
-     * uniqueItems: true. [] enum: "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL",
-     * "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS",
-     * "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI",
-     * "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY". anyOf[1][] (Value):
-     * string. Value enum: "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL", "GA", "HI",
-     * "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT",
-     * "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD",
-     * "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY". anyOf[2] (Value): null.
-     */
-    "states"?: ((Array<"AL"
-        | "AK"
-        | "AZ"
-        | "AR"
-        | "CA"
-        | "CO"
-        | "CT"
-        | "DE"
-        | "DC"
-        | "FL"
-        | "GA"
-        | "HI"
-        | "ID"
-        | "IL"
-        | "IN"
-        | "IA"
-        | "KS"
-        | "KY"
-        | "LA"
-        | "ME"
-        | "MD"
-        | "MA"
-        | "MI"
-        | "MN"
-        | "MS"
-        | "MO"
-        | "MT"
-        | "NE"
-        | "NV"
-        | "NH"
-        | "NJ"
-        | "NM"
-        | "NY"
-        | "NC"
-        | "ND"
-        | "OH"
-        | "OK"
-        | "OR"
-        | "PA"
-        | "RI"
-        | "SC"
-        | "SD"
-        | "TN"
-        | "TX"
-        | "UT"
-        | "VT"
-        | "VA"
-        | "WA"
-        | "WV"
-        | "WI"
-        | "WY"
-        | (string & {})>)
-        | (null));
-    /**
-     * Choose all_states or states explicitly. Value enum: "all_states", "states". anyOf[1]
-     * (Value): string. Choose all_states or states explicitly. Value enum: "all_states", "states".
-     * anyOf[2] (Value): null.
-     */
-    "type"?: (("all_states" | "states" | (string & {})) | (null));
-})
-    & (((Exclude<CustomerTaxExemptionCoverageAllStatesPreviousAttributes & object, readonly unknown[]>)
-    | (Exclude<CustomerTaxExemptionCoverageStatesPreviousAttributes & object, readonly unknown[]>)
-    | (Record<string, unknown>)));
-/**
- * Replaced as a whole: send every field you want to keep. Covers all US states or an explicit list
- * of US states and DC.
- */
-export type CustomerTaxExemptionCoverageRequestInput = ({
-    /**
-     * Country covered by this exemption. Only US is accepted. Uses ISO 3166-1 alpha-2 country
-     * codes. minLength: 2. maxLength: 2. pattern: ^[A-Z]{2}$. Value enum: "US".
-     */
-    "country": "US";
-    /**
-     * US postal state codes or DC. Required for states and forbidden for all_states. minItems: 1.
-     * maxItems: 60. uniqueItems: true. [] enum: "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE",
-     * "DC", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI",
-     * "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR",
-     * "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY". [] (Value):
-     * string. Value enum: "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL", "GA", "HI",
-     * "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT",
-     * "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD",
-     * "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY".
-     */
-    "states"?: Array<"AL"
-        | "AK"
-        | "AZ"
-        | "AR"
-        | "CA"
-        | "CO"
-        | "CT"
-        | "DE"
-        | "DC"
-        | "FL"
-        | "GA"
-        | "HI"
-        | "ID"
-        | "IL"
-        | "IN"
-        | "IA"
-        | "KS"
-        | "KY"
-        | "LA"
-        | "ME"
-        | "MD"
-        | "MA"
-        | "MI"
-        | "MN"
-        | "MS"
-        | "MO"
-        | "MT"
-        | "NE"
-        | "NV"
-        | "NH"
-        | "NJ"
-        | "NM"
-        | "NY"
-        | "NC"
-        | "ND"
-        | "OH"
-        | "OK"
-        | "OR"
-        | "PA"
-        | "RI"
-        | "SC"
-        | "SD"
-        | "TN"
-        | "TX"
-        | "UT"
-        | "VT"
-        | "VA"
-        | "WA"
-        | "WV"
-        | "WI"
-        | "WY">;
-    /** Choose all_states or states explicitly. Value enum: "all_states", "states". */
-    "type": "all_states" | "states";
-})
-    & ((Exclude<CustomerTaxExemptionCoverageAllStatesRequestInput & object, readonly unknown[]>)
-    | (Exclude<CustomerTaxExemptionCoverageStatesRequestInput & object, readonly unknown[]>));
-/**
- * Replaced as a whole: send every field you want to keep. Covers all US states or an explicit list
- * of US states and DC.
- */
-export type CustomerTaxExemptionCoverageStates = ({
-    /**
-     * Country covered by this exemption. Only US is accepted. Uses ISO 3166-1 alpha-2 country
-     * codes. minLength: 2. maxLength: 2. pattern: ^[A-Z]{2}$. Example: "US". Value enum: "US".
-     */
-    "country": "US" | (string & {});
-    /**
-     * US postal state codes or DC. Required for states and forbidden for all_states. minItems: 1.
-     * maxItems: 60. uniqueItems: true. [] enum: "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE",
-     * "DC", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI",
-     * "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR",
-     * "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY". [] (Value):
-     * string. Value enum: "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL", "GA", "HI",
-     * "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT",
-     * "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD",
-     * "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY".
-     */
-    "states": Array<"AL"
-        | "AK"
-        | "AZ"
-        | "AR"
-        | "CA"
-        | "CO"
-        | "CT"
-        | "DE"
-        | "DC"
-        | "FL"
-        | "GA"
-        | "HI"
-        | "ID"
-        | "IL"
-        | "IN"
-        | "IA"
-        | "KS"
-        | "KY"
-        | "LA"
-        | "ME"
-        | "MD"
-        | "MA"
-        | "MI"
-        | "MN"
-        | "MS"
-        | "MO"
-        | "MT"
-        | "NE"
-        | "NV"
-        | "NH"
-        | "NJ"
-        | "NM"
-        | "NY"
-        | "NC"
-        | "ND"
-        | "OH"
-        | "OK"
-        | "OR"
-        | "PA"
-        | "RI"
-        | "SC"
-        | "SD"
-        | "TN"
-        | "TX"
-        | "UT"
-        | "VT"
-        | "VA"
-        | "WA"
-        | "WV"
-        | "WI"
-        | "WY"
-        | (string & {})>;
-    /** Choose all_states or states explicitly. Value enum: "states". */
-    "type": "states" | (string & {});
-})
-    & ({
-    /** Value enum: "states". */
-    "type"?: "states" | (string & {});
-    /**
-     * US postal state codes or DC. Required for states and forbidden for all_states. minItems: 1.
-     * maxItems: 60. uniqueItems: true. [] enum: "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE",
-     * "DC", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI",
-     * "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR",
-     * "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY". [] (Value):
-     * string. Value enum: "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL", "GA", "HI",
-     * "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT",
-     * "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD",
-     * "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY".
-     */
-    "states": Array<"AL"
-        | "AK"
-        | "AZ"
-        | "AR"
-        | "CA"
-        | "CO"
-        | "CT"
-        | "DE"
-        | "DC"
-        | "FL"
-        | "GA"
-        | "HI"
-        | "ID"
-        | "IL"
-        | "IN"
-        | "IA"
-        | "KS"
-        | "KY"
-        | "LA"
-        | "ME"
-        | "MD"
-        | "MA"
-        | "MI"
-        | "MN"
-        | "MS"
-        | "MO"
-        | "MT"
-        | "NE"
-        | "NV"
-        | "NH"
-        | "NJ"
-        | "NM"
-        | "NY"
-        | "NC"
-        | "ND"
-        | "OH"
-        | "OK"
-        | "OR"
-        | "PA"
-        | "RI"
-        | "SC"
-        | "SD"
-        | "TN"
-        | "TX"
-        | "UT"
-        | "VT"
-        | "VA"
-        | "WA"
-        | "WV"
-        | "WI"
-        | "WY"
-        | (string & {})>;
-});
-export type CustomerTaxExemptionCoverageStatesPreviousAttributes = ({
-    /**
-     * Country covered by this exemption. Only US is accepted. Uses ISO 3166-1 alpha-2 country
-     * codes. Value enum: "US". anyOf[1] (Value): string. Country covered by this exemption. Only
-     * US is accepted. Uses ISO 3166-1 alpha-2 country codes. minLength: 2. maxLength: 2. pattern:
-     * ^[A-Z]{2}$. Example: "US". Value enum: "US". anyOf[2] (Value): null.
-     */
-    "country"?: (("US" | (string & {})) | (null));
-    /**
-     * US postal state codes or DC. Required for states and forbidden for all_states. [] enum:
-     * "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL", "GA", "HI", "ID", "IL", "IN",
-     * "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH",
-     * "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT",
-     * "VT", "VA", "WA", "WV", "WI", "WY". anyOf[1] (Value): Array of string. US postal state codes
-     * or DC. Required for states and forbidden for all_states. minItems: 1. maxItems: 60.
-     * uniqueItems: true. [] enum: "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL",
-     * "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS",
-     * "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI",
-     * "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY". anyOf[1][] (Value):
-     * string. Value enum: "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL", "GA", "HI",
-     * "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT",
-     * "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD",
-     * "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY". anyOf[2] (Value): null.
-     */
-    "states"?: ((Array<"AL"
-        | "AK"
-        | "AZ"
-        | "AR"
-        | "CA"
-        | "CO"
-        | "CT"
-        | "DE"
-        | "DC"
-        | "FL"
-        | "GA"
-        | "HI"
-        | "ID"
-        | "IL"
-        | "IN"
-        | "IA"
-        | "KS"
-        | "KY"
-        | "LA"
-        | "ME"
-        | "MD"
-        | "MA"
-        | "MI"
-        | "MN"
-        | "MS"
-        | "MO"
-        | "MT"
-        | "NE"
-        | "NV"
-        | "NH"
-        | "NJ"
-        | "NM"
-        | "NY"
-        | "NC"
-        | "ND"
-        | "OH"
-        | "OK"
-        | "OR"
-        | "PA"
-        | "RI"
-        | "SC"
-        | "SD"
-        | "TN"
-        | "TX"
-        | "UT"
-        | "VT"
-        | "VA"
-        | "WA"
-        | "WV"
-        | "WI"
-        | "WY"
-        | (string & {})>)
-        | (null));
-    /**
-     * Choose all_states or states explicitly. Value enum: "states". anyOf[1] (Value): string.
-     * Choose all_states or states explicitly. Value enum: "states". anyOf[2] (Value): null.
-     */
-    "type"?: (("states" | (string & {})) | (null));
-})
-    & ({
-    /**
-     * Value enum: "states". anyOf[1] (Value): string. Value enum: "states". anyOf[2] (Value):
-     * null.
-     */
-    "type"?: (("states" | (string & {})) | (null));
-});
 /**
  * Replaced as a whole: send every field you want to keep. Covers all US states or an explicit list
  * of US states and DC.
@@ -3688,4 +3204,52 @@ export type DeliveryAvailabilityRequestInput = {
      * and minute to an end weekday and minute, used in a delivery method's availability schedule.
      */
     "weekly_intervals": Array<DeliveryWeeklyIntervalRequestInput>;
+};
+/** A local start and end time during which a delivery schedule offers no windows. */
+export type DeliveryBlackoutInterval = {
+    /**
+     * Local date and time the blackout ends, as `YYYY-MM-DDTHH:MM:SS` in the schedule's timezone.
+     * minLength: 1.
+     */
+    "end_local": string;
+    /**
+     * Local date and time the blackout starts, as `YYYY-MM-DDTHH:MM:SS` in the schedule's
+     * timezone. minLength: 1.
+     */
+    "start_local": string;
+};
+export type DeliveryBlackoutIntervalPreviousAttributes = {
+    /**
+     * Local date and time the blackout ends, as `YYYY-MM-DDTHH:MM:SS` in the schedule's timezone.
+     * anyOf[1] (Value): string. Local date and time the blackout ends, as `YYYY-MM-DDTHH:MM:SS` in
+     * the schedule's timezone. minLength: 1. anyOf[2] (Value): null.
+     */
+    "end_local"?: ((string) | (null));
+    /**
+     * Local date and time the blackout starts, as `YYYY-MM-DDTHH:MM:SS` in the schedule's
+     * timezone. anyOf[1] (Value): string. Local date and time the blackout starts, as
+     * `YYYY-MM-DDTHH:MM:SS` in the schedule's timezone. minLength: 1. anyOf[2] (Value): null.
+     */
+    "start_local"?: ((string) | (null));
+};
+/** A local start and end time during which a delivery schedule offers no windows. */
+export type DeliveryBlackoutIntervalRequestInput = DeliveryBlackoutInterval;
+/** A minimum and maximum number of business days, used in transit time estimates. */
+export type DeliveryBusinessDayRange = {
+    /** Most business days, from `minimum` to 365. */
+    "maximum": number;
+    /** Fewest business days, from 0. */
+    "minimum": number;
+};
+export type DeliveryBusinessDayRangePreviousAttributes = {
+    /**
+     * Most business days, from `minimum` to 365. anyOf[1] (Value): integer. Most business days,
+     * from `minimum` to 365. anyOf[2] (Value): null.
+     */
+    "maximum"?: ((number) | (null));
+    /**
+     * Fewest business days, from 0. anyOf[1] (Value): integer. Fewest business days, from 0.
+     * anyOf[2] (Value): null.
+     */
+    "minimum"?: ((number) | (null));
 };

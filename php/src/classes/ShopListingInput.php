@@ -6,7 +6,6 @@ namespace Flint;
  * @property-read bool $is_catalog_item_unavailable
  * @property-read string $product_id
  * @property-read ImageInput|array<array-key, mixed>|\stdClass $resolved_image
- * @property-read string $resolved_image_url
  * @property-read string $resolved_name
  * @property-read ProductPriceRangeInput|array<array-key, mixed>|\stdClass $resolved_price_range
  * @property-read string $shop_id
@@ -14,7 +13,7 @@ namespace Flint;
  * @property-read string $type
  * Presence-aware input; omitted fields throw when accessed. */
 final class ShopListingInput extends Model {
-    /** @param array{'bundle_id'?: string, 'is_catalog_item_unavailable': bool, 'product_id'?: string, 'resolved_image'?: ImageInput|array<array-key, mixed>|\stdClass, 'resolved_image_url'?: string, 'resolved_name'?: string, 'resolved_price_range'?: ProductPriceRangeInput|array<array-key, mixed>|\stdClass, 'shop_id': string, 'shop_listing_id': string, 'type': string, ...}|object $values */
+    /** @param array{'bundle_id'?: string, 'is_catalog_item_unavailable': bool, 'product_id'?: string, 'resolved_image'?: ImageInput|array<array-key, mixed>|\stdClass, 'resolved_name'?: string, 'resolved_price_range'?: ProductPriceRangeInput|array<array-key, mixed>|\stdClass, 'shop_id': string, 'shop_listing_id': string, 'type': string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ShopListingInput')); }
     /** The listed bundle. Omitted when the listing uses a product. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
      * @return string
@@ -34,18 +33,12 @@ final class ShopListingInput extends Model {
      */
     public function getProductId(): string { return $this->get('product_id'); }
     public function hasProductId(): bool { return $this->has('product_id'); }
-    /** An image with its URL, size, and alt text.
+    /** First image of the listed product or bundle. Omitted when there is no image. An image with its URL, size, and alt text.
      * @return ImageInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When resolved_image is omitted; use hasResolvedImage() or valueOrDefault().
      */
     public function getResolvedImage(): mixed { return $this->get('resolved_image'); }
     public function hasResolvedImage(): bool { return $this->has('resolved_image'); }
-    /** First image of the listed product or bundle. Omitted when there is no image. Format: uri. Example: "https://example.com/receipt".
-     * @return string
-     * @throws SdkError When resolved_image_url is omitted; use hasResolvedImageUrl() or valueOrDefault().
-     */
-    public function getResolvedImageUrl(): string { return $this->get('resolved_image_url'); }
-    public function hasResolvedImageUrl(): bool { return $this->has('resolved_image_url'); }
     /** Current name from the catalog.
      * @return string
      * @throws SdkError When resolved_name is omitted; use hasResolvedName() or valueOrDefault().

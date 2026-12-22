@@ -1,12 +1,7 @@
 [Model index](../MODELS.md)
 
-# CreateOrderRequest to CreateReturnReasonRequest
+# CreateOrderTipAmountInput to CreateReturnRequestInput
 
-- [CreateOrderRequest](CreateOrderRequest.md)
-- [CreateOrderRequestInput](CreateOrderRequestInput.md)
-- [CreateOrderTip](CreateOrderTip.md)
-- [CreateOrderTipInput](CreateOrderTipInput.md)
-- [CreateOrderTipAmount](CreateOrderTipAmount.md)
 - [CreateOrderTipAmountInput](CreateOrderTipAmountInput.md)
 - [CreateOrderTipPercent](CreateOrderTipPercent.md)
 - [CreateOrderTipPercentInput](CreateOrderTipPercentInput.md)
@@ -102,4 +97,9 @@
 - [CreateReturnPreviewRequestResolutionInput](CreateReturnPreviewRequestResolutionInput.md)
 - [CreateReturnPreviewResponse](CreateReturnPreviewResponse.md)
 - [CreateReturnReasonRequest](CreateReturnReasonRequest.md)
+- [CreateReturnReasonRequestInput](CreateReturnReasonRequestInput.md)
+- [CreateReturnReceiptRequest](CreateReturnReceiptRequest.md)
+- [CreateReturnReceiptRequestInput](CreateReturnReceiptRequestInput.md)
+- [CreateReturnRequest](CreateReturnRequest.md)
+- [CreateReturnRequestInput](CreateReturnRequestInput.md)
 

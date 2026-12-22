@@ -38,31 +38,31 @@ export type {
     RiskRulesListParams,
     RiskRuleListResponse,
     RiskRulesUpdateParams,
-    RiskPredicateNodeRequestInput,
-    RiskPredicateNodeNotRequestInput,
-    RiskPredicateNodeMoneyComparisonRequestInput,
-    RiskPredicateNodeInRequestInput,
-    RiskPredicateNodeInListRequestInput,
-    RiskPredicateNodeIsMissingRequestInput,
-    RiskRuleIssue,
-    RiskPredicateNodeNot,
-    RiskPredicateNodeMoneyComparison,
-    RiskPredicateNodeInList,
-    RiskPredicateNodeIsMissing
+    RiskRuleIssue
 } from '../declarations/types-73.js';
 export type { RequestOptions } from '../declarations/types-67.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type {
     RiskAttributeRegistry,
     RiskAttributeRegistryResponse,
+    RiskPredicateNodeRequestInput,
     RiskPredicateNodeAllRequestInput,
     RiskPredicateNodeAnyRequestInput,
+    RiskPredicateNodeNotRequestInput,
     RiskPredicateNodeComparisonRequestInput,
+    RiskPredicateNodeMoneyComparisonRequestInput,
+    RiskPredicateNodeInRequestInput,
+    RiskPredicateNodeInListRequestInput,
+    RiskPredicateNodeIsMissingRequestInput,
     RiskPredicateNode,
     RiskPredicateNodeAll,
     RiskPredicateNodeAny,
+    RiskPredicateNodeNot,
     RiskPredicateNodeComparison,
+    RiskPredicateNodeMoneyComparison,
     RiskPredicateNodeIn,
+    RiskPredicateNodeInList,
+    RiskPredicateNodeIsMissing,
     RiskAttribute
 } from '../declarations/types-72.js';
 export type { ClientOptions } from '../declarations/types-8.js';
@@ -87,7 +87,7 @@ export {
     makeRiskPredicateNodeNotRequest,
     makeRiskPredicateNodeRequest
 } from '../declarations/types-100.js';
-export { makeUpdateRiskRuleRequest } from '../declarations/types-103.js';
+export { makeUpdateRiskRuleRequest } from '../declarations/types-102.js';
 export interface RiskRulesResource {
     /**
  * Creates a rule that applies from the next payment attempt. Flint validates the predicate and

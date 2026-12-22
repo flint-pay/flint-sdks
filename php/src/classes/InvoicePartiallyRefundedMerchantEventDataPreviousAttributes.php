@@ -251,7 +251,7 @@ final class InvoicePartiallyRefundedMerchantEventDataPreviousAttributes extends 
      */
     public function getServiceDate(): string|null { return $this->get('service_date'); }
     public function hasServiceDate(): bool { return $this->has('service_date'); }
-    /** Payments, refunds, write-offs, allocated credit notes, late fees, and the remaining invoice balance. The remaining balance equals billed_total_money minus paid_money, credited_money, and written_off_money, floored at zero. It is 0 on paid, credited, uncollectible, and voided invoices, and equals the invoice price on a draft. Refunds and card chargebacks don't change it. Lost bank returns reopen the balance. anyOf[1] (Value): {@see InvoiceSettlementAmountsPreviousAttributes}. anyOf[2] (Value): null.
+    /** Payments, refunds, write-offs, allocated credit notes, late fees, and the remaining invoice balance. The remaining balance equals pricing_amounts.total_money plus late_fee_money, minus paid_money, credited_money, and written_off_money, floored at zero. It is 0 on paid, credited, uncollectible, and voided invoices, and equals the invoice price on a draft. Refunds and card chargebacks don't change it. Lost bank returns reopen the balance. anyOf[1] (Value): {@see InvoiceSettlementAmountsPreviousAttributes}. anyOf[2] (Value): null.
      * @return InvoiceSettlementAmountsPreviousAttributes|null
      */
     public function getSettlementAmounts(): InvoiceSettlementAmountsPreviousAttributes|null { return $this->get('settlement_amounts'); }

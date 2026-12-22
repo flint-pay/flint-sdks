@@ -17,15 +17,13 @@ import type {
     OnboardingStartResponse,
     OnboardingStartResult,
     OnboardingState,
-    OnboardingStateResponse
-} from '../declarations/types-49.js';
-import type {
+    OnboardingStateResponse,
     OnboardingVerifyEmailParams,
     OnboardingVerifyEmailRequest,
     OnboardingVerifyEmailRequestInput,
     OnboardingVerifyEmailResponse,
     OnboardingVerifyEmailResult
-} from '../declarations/types-50.js';
+} from '../declarations/types-49.js';
 import type { RequestOptions } from '../declarations/types-67.js';
 import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
@@ -51,6 +49,9 @@ export type {
     OnboardingStartParams,
     OnboardingStartResult,
     OnboardingStartResponse,
+    OnboardingVerifyEmailParams,
+    OnboardingVerifyEmailResult,
+    OnboardingVerifyEmailResponse,
     OnboardingAdvanceRequest,
     OnboardingAdvanceRequestInput,
     OnboardingProfile,
@@ -59,31 +60,32 @@ export type {
     OnboardingSessionAuthContext,
     OnboardingStartRequest,
     OnboardingStartRequestInput,
+    OnboardingVerifyEmailRequest,
+    OnboardingVerifyEmailRequestInput,
     NextAction,
     MoneyValue
 } from '../declarations/types-49.js';
 export type { RequestOptions } from '../declarations/types-67.js';
 export type { AccessLink, AccessLinkResponse, Address } from '../declarations/types-0.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
-export type {
-    OnboardingVerifyEmailParams,
-    OnboardingVerifyEmailResult,
-    OnboardingVerifyEmailResponse,
-    OnboardingVerifyEmailRequest,
-    OnboardingVerifyEmailRequestInput
-} from '../declarations/types-50.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
-export type { ReadinessAction, ReadinessMerchantAccountSession, ReadinessAxis } from '../declarations/types-65.js';
+export type {
+    ReadinessAction,
+    ReadinessMerchantAccountSession,
+    ReadinessRequirements,
+    ReadinessRequirementError,
+    ReadinessAxis,
+    ReadinessRecommendation
+} from '../declarations/types-65.js';
 export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { CreateOnboardingAccessLinkRequestInput, CreateOnboardingAccessLinkRequest } from '../declarations/types-13.js';
 export type { Merchant, MerchantReadiness } from '../declarations/types-47.js';
 export type { ImageAttachment } from '../declarations/types-33.js';
 export type { MetadataMap } from '../declarations/types-48.js';
 export type { PaymentsAccount } from '../declarations/types-60.js';
-export type { CapabilityReadiness } from '../declarations/types-6.js';
-export type { ReadinessRequirements, ReadinessRequirementError, ReadinessRecommendation } from '../declarations/types-66.js';
+export type { CapabilityReadiness } from '../declarations/types-5.js';
 export type { User } from '../declarations/types-85.js';
 export type { DisputesAcceptParams } from '../declarations/types-28.js';
 export { makeCreateOnboardingAccessLinkRequest } from '../declarations/types-90.js';
@@ -91,9 +93,9 @@ export {
     makeMoneyValue,
     makeOnboardingAdvanceRequest,
     makeOnboardingProfileRequest,
-    makeOnboardingStartRequest
+    makeOnboardingStartRequest,
+    makeOnboardingVerifyEmailRequest
 } from '../declarations/types-96.js';
-export { makeOnboardingVerifyEmailRequest } from '../declarations/types-97.js';
 export interface OnboardingResource {
     /**
  * Submits whatever the caller currently knows, re-evaluates onboarding, reconciles onboarding

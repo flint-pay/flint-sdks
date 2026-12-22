@@ -1,31 +1,27 @@
-import type { MetadataRequestInput, MetadataMap } from './types-48.js';
-import type { MoneyValueInput, MoneyValue } from './types-49.js';
-import type { AddressRequest, AddressRequestInput } from './types-0.js';
+import type { ResponseMeta } from './types-68.js';
+import type { PriceList, PriceListPriceAddition } from './types-61.js';
+import type { MetadataMap, MetadataRequestInput } from './types-48.js';
 import type {
-    PriceListPriceRequest,
-    PriceListPriceRequestInput,
     PricePreviewLineRequest,
     PricePreviewLineRequestInput,
     ProductImportEntryRequest,
-    ProductImportEntryRequestInput
+    ProductImportEntryRequestInput,
+    ProductVariantRequest,
+    ProductVariantRequestInput
 } from './types-62.js';
-import type { ResponseMeta } from './types-68.js';
-import type { PriceList, PriceListPriceAddition } from './types-61.js';
 import type { ImageRequest, ImageRequestInput } from './types-33.js';
 import type {
-    ProductVariantRequest,
-    ProductVariantRequestInput,
     PromotionApplicationMethodRequest,
     PromotionCodeRequest,
     PromotionCombinesWithPatch,
+    PromotionExclusivityRequest,
     PromotionApplicationMethodRequestInput,
-    PromotionCodeRequestInput
+    PromotionCodeRequestInput,
+    PromotionCombinesWithRequestInput
 } from './types-63.js';
 import type {
-    PromotionExclusivityRequest,
     PromotionRuleGroupRequest,
     PromotionSchedule,
-    PromotionCombinesWithRequestInput,
     PromotionExclusivityRequestInput,
     PromotionRuleGroupRequestInput,
     PromotionScheduleRequestInput
@@ -33,22 +29,25 @@ import type {
 import type {
     CreateSmartReaderRequest,
     CreateSmartReaderRequestInput,
-    CreateReturnPreviewRequestResolution,
-    CreateReturnResolutionPreviewRequest
+    CreateReturnResolutionPreviewRequest,
+    CreateReturnResolutionPreviewRequestInput
 } from './types-15.js';
 import type { CreateTapToPayReaderRequest, CreateTapToPayReaderRequestInput } from './types-16.js';
+import type { MoneyValue, MoneyValueInput } from './types-49.js';
 import type {
     RefundCharge,
     RefundDestinations,
     RefundLineItem,
     RefundTaxBreakdownRefundIn,
+    RefundTenderAllocationRequest,
     RefundChargeInput,
     RefundDestinationsInput,
     RefundLineItemInput,
-    RefundTaxBreakdownRefundInInput
+    RefundTaxBreakdownRefundInInput,
+    RefundTenderAllocationRequestInput
 } from './types-66.js';
-import type { RefundTenderAllocationRequest, RefundTenderAllocationRequestInput, RefundWithGiftCardCodes } from './types-67.js';
 import type { SplitReversalRequest, SplitReversalRequestInput } from './types-75.js';
+import type { RefundWithGiftCardCodes } from './types-67.js';
 import type { CreateIntervalReportRequest, CreateIntervalReportRequestInput } from './types-11.js';
 import type { GetReturnDispositionResponse, GetReturnInspectionResponse, GetReturnPolicyResponse } from './types-30.js';
 import type {
@@ -58,184 +57,8 @@ import type {
     ReturnInspectionLineItemRequestInput,
     ReturnEligibilityPreview
 } from './types-69.js';
-import type { ReturnSourceSystemRequest, ReturnSourceSystemRequestInput } from './types-72.js';
+import type { ReturnSourceSystemRequest, ReturnSourceSystemRequestInput, ReturnResolutionPreview } from './types-71.js';
 import type { ReturnPolicyRevisionRequest, ReturnPolicyRevisionRequestInput } from './types-70.js';
-import type { ReturnResolutionPreview } from './types-71.js';
-/** The request body for: Create a payout. */
-export type CreatePayoutRequestInput = {
-    /**
-     * Amount to send, above zero. It can't exceed what one balance source has in
-     * available_by_source_type. Monetary amount represented as integer minor units plus an ISO
-     * 4217 currency code.
-     */
-    "amount_money": MoneyValueInput;
-    /**
-     * Balance source this payout draws from. Flint chooses the source when omitted. Value enum:
-     * "card", "bank_account".
-     */
-    "balance_source_type"?: "card" | "bank_account";
-    /** Your description of the payout, returned on the payout. minLength: 1. */
-    "description"?: string;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /** Only `standard`. Flint doesn't offer instant payouts. Value enum: "standard". */
-    "method"?: "standard";
-    /**
-     * Destination to pay. It must be active and in the payout's currency. Omit it to pay the
-     * currency's default destination. minLength: 1. Example: "pdest_01KEZF7C00M55HZDZXZP6YVE6B".
-     */
-    "payout_destination_id"?: string;
-    /** Text shown on your bank statement for this deposit, 22 characters or fewer. minLength: 1. */
-    "statement_descriptor"?: string;
-};
-/**
- * Pickup details you supply when creating a fulfillment: the pickup address, location, window,
- * instructions, and curbside details.
- */
-export type CreatePickupFulfillmentDetails = {
-    /**
-     * Address where the buyer collects the order. A complete postal address. State and postal_code
-     * are required for US addresses and optional for other countries. Send null or omit line2,
-     * state, and postal_code when the address has none.
-     */
-    "address"?: AddressRequest;
-    /** Instructions specific to curbside handoff. minLength: 1. maxLength: 2048. */
-    "curbside_instructions"?: string;
-    /**
-     * Buyer-reported arrival time for curbside or counter pickup. Format: date-time. minLength: 1.
-     * Example: "2026-08-02T16:00:00Z".
-     */
-    "customer_arrived_at"?: string;
-    /** Pickup instructions for the buyer, such as where to go on arrival. minLength: 1. */
-    "instructions"?: string;
-    /** Name of the store or place where the buyer collects the order. minLength: 1. */
-    "location_name"?: string;
-    /**
-     * Time by which the buyer should collect the order. Passing it does not change status or emit
-     * an event automatically; the merchant decides how to follow up. Format: date-time. minLength:
-     * 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "pickup_due_at"?: string;
-    /**
-     * Width of the promised pickup window, from 0 to 86400 seconds. Format: int64. minimum: 0.
-     * maximum: 86400.
-     */
-    "pickup_window_duration_seconds"?: number;
-    /**
-     * Expected preparation time for restaurant and made-to-order pickup, from 0 to 86400 seconds.
-     * Format: int64. minimum: 0. maximum: 86400.
-     */
-    "prep_time_duration_seconds"?: number;
-    /** RFC3339 timestamp. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z". */
-    "ready_at"?: string;
-    /** Uses an IANA time zone name. minLength: 1. */
-    "timezone"?: string;
-    /** Buyer vehicle description used for curbside handoff. minLength: 1. maxLength: 500. */
-    "vehicle_description"?: string;
-    /** RFC3339 timestamp. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z". */
-    "window_end_at"?: string;
-    /** RFC3339 timestamp. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z". */
-    "window_start_at"?: string;
-};
-/**
- * Pickup details you supply when creating a fulfillment: the pickup address, location, window,
- * instructions, and curbside details.
- */
-export type CreatePickupFulfillmentDetailsInput = {
-    /**
-     * Address where the buyer collects the order. A complete postal address. State and postal_code
-     * are required for US addresses and optional for other countries. Send null or omit line2,
-     * state, and postal_code when the address has none.
-     */
-    "address"?: AddressRequestInput;
-    /** Instructions specific to curbside handoff. minLength: 1. maxLength: 2048. */
-    "curbside_instructions"?: string;
-    /**
-     * Buyer-reported arrival time for curbside or counter pickup. Format: date-time. minLength: 1.
-     * Example: "2026-08-02T16:00:00Z".
-     */
-    "customer_arrived_at"?: string | globalThis.Date;
-    /** Pickup instructions for the buyer, such as where to go on arrival. minLength: 1. */
-    "instructions"?: string;
-    /** Name of the store or place where the buyer collects the order. minLength: 1. */
-    "location_name"?: string;
-    /**
-     * Time by which the buyer should collect the order. Passing it does not change status or emit
-     * an event automatically; the merchant decides how to follow up. Format: date-time. minLength:
-     * 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "pickup_due_at"?: string | globalThis.Date;
-    /**
-     * Width of the promised pickup window, from 0 to 86400 seconds. Format: int64. minimum: 0.
-     * maximum: 86400.
-     */
-    "pickup_window_duration_seconds"?: number;
-    /**
-     * Expected preparation time for restaurant and made-to-order pickup, from 0 to 86400 seconds.
-     * Format: int64. minimum: 0. maximum: 86400.
-     */
-    "prep_time_duration_seconds"?: number;
-    /** RFC3339 timestamp. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z". */
-    "ready_at"?: string | globalThis.Date;
-    /** Uses an IANA time zone name. minLength: 1. */
-    "timezone"?: string;
-    /** Buyer vehicle description used for curbside handoff. minLength: 1. maxLength: 500. */
-    "vehicle_description"?: string;
-    /** RFC3339 timestamp. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z". */
-    "window_end_at"?: string | globalThis.Date;
-    /** RFC3339 timestamp. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z". */
-    "window_start_at"?: string | globalThis.Date;
-};
-/** Add or update a batch of variant prices atomically. */
-export type CreatePriceListPricesRequest = {
-    /**
-     * Price list aggregate version last read. A mismatch rejects the entire batch. Format: uint64.
-     * minimum: 1.
-     */
-    "expected_price_list_version"?: number;
-    /**
-     * Behavior when the list already prices a variant. Default: "return_existing". Value enum:
-     * "return_existing", "update".
-     */
-    "on_variant_conflict"?: "return_existing" | "update" | (string & {});
-    /**
-     * Between 1 and 500 variant prices. A price list holds at most 10,000 prices. minItems: 1.
-     * maxItems: 500. [] (Value): {@link PriceListPriceRequest}. A variant price to add to a price
-     * list.
-     */
-    "prices": Array<PriceListPriceRequest>;
-};
-/** Add or update a batch of variant prices atomically. */
-export type CreatePriceListPricesRequestInput = {
-    /**
-     * Price list aggregate version last read. A mismatch rejects the entire batch. Format: uint64.
-     * minimum: 1.
-     */
-    "expected_price_list_version"?: number;
-    /**
-     * Behavior when the list already prices a variant. Default: "return_existing". Value enum:
-     * "return_existing", "update".
-     */
-    "on_variant_conflict"?: "return_existing" | "update";
-    /**
-     * Between 1 and 500 variant prices. A price list holds at most 10,000 prices. minItems: 1.
-     * maxItems: 500. [] (Value): {@link PriceListPriceRequestInput}. A variant price to add to a
-     * price list.
-     */
-    "prices": Array<PriceListPriceRequestInput>;
-};
 /** A response containing `CreatePriceListPricesResult` data. */
 export type CreatePriceListPricesResponse = {
     /**
@@ -4174,3 +3997,123 @@ export type CreateReturnPreviewRequestEligibility = ({
      */
     "eligibility": CreateReturnEligibilityPreviewRequest;
 }));
+/** The `eligibility` variant of `CreateReturnPreviewRequest`. */
+export type CreateReturnPreviewRequestEligibilityInput = ({
+    /**
+     * The eligibility check. Present when `mode` is `eligibility`. A request to preview which
+     * items of an order can be returned, given an order and a selection.
+     */
+    "eligibility": CreateReturnEligibilityPreviewRequestInput;
+    /** Which preview to run. Value enum: "eligibility". */
+    "mode": "eligibility";
+    /**
+     * The priced resolution. Present when `mode` is `resolution`. A request to preview the amounts
+     * of a return resolution for a return, selected by `resolution_type`: refund, exchange,
+     * replacement, no monetary action, or correction.
+     */
+    "resolution"?: CreateReturnResolutionPreviewRequestInput;
+})
+    & (({
+    /** Which preview to run. Value enum: "eligibility". */
+    "mode": "eligibility";
+    /**
+     * The eligibility check. Present when `mode` is `eligibility`. A request to preview which
+     * items of an order can be returned, given an order and a selection.
+     */
+    "eligibility": CreateReturnEligibilityPreviewRequestInput;
+})
+    & ({
+    "resolution"?: never;
+}));
+/** The request body for: Create return preview. */
+export type CreateReturnPreviewRequestInput = ({
+    /**
+     * The eligibility check. Present when `mode` is `eligibility`. A request to preview which
+     * items of an order can be returned, given an order and a selection.
+     */
+    "eligibility"?: CreateReturnEligibilityPreviewRequestInput;
+    /** Which preview to run. Value enum: "eligibility", "resolution". */
+    "mode": "eligibility" | "resolution";
+    /**
+     * The priced resolution. Present when `mode` is `resolution`. A request to preview the amounts
+     * of a return resolution for a return, selected by `resolution_type`: refund, exchange,
+     * replacement, no monetary action, or correction.
+     */
+    "resolution"?: CreateReturnResolutionPreviewRequestInput;
+})
+    & ((Exclude<CreateReturnPreviewRequestEligibilityInput & object, readonly unknown[]>)
+    | (Exclude<CreateReturnPreviewRequestResolutionInput & object, readonly unknown[]>));
+/** The `resolution` variant of `CreateReturnPreviewRequest`. */
+export type CreateReturnPreviewRequestResolution = ({
+    /**
+     * The eligibility check. Present when `mode` is `eligibility`. A request to preview which
+     * items of an order can be returned, given an order and a selection.
+     */
+    "eligibility"?: CreateReturnEligibilityPreviewRequest;
+    /** Which preview to run. Value enum: "resolution". */
+    "mode": "resolution" | (string & {});
+    /**
+     * The priced resolution. Present when `mode` is `resolution`. A request to preview the amounts
+     * of a return resolution for a return, selected by `resolution_type`: refund, exchange,
+     * replacement, no monetary action, or correction.
+     */
+    "resolution": CreateReturnResolutionPreviewRequest;
+})
+    & (({
+    /** Which preview to run. Value enum: "resolution". */
+    "mode": unknown;
+    /**
+     * The priced resolution. Present when `mode` is `resolution`. A request to preview the amounts
+     * of a return resolution for a return, selected by `resolution_type`: refund, exchange,
+     * replacement, no monetary action, or correction.
+     */
+    "resolution": CreateReturnResolutionPreviewRequest;
+}));
+/** The `resolution` variant of `CreateReturnPreviewRequest`. */
+export type CreateReturnPreviewRequestResolutionInput = ({
+    /**
+     * The eligibility check. Present when `mode` is `eligibility`. A request to preview which
+     * items of an order can be returned, given an order and a selection.
+     */
+    "eligibility"?: CreateReturnEligibilityPreviewRequestInput;
+    /** Which preview to run. Value enum: "resolution". */
+    "mode": "resolution";
+    /**
+     * The priced resolution. Present when `mode` is `resolution`. A request to preview the amounts
+     * of a return resolution for a return, selected by `resolution_type`: refund, exchange,
+     * replacement, no monetary action, or correction.
+     */
+    "resolution": CreateReturnResolutionPreviewRequestInput;
+})
+    & (({
+    /** Which preview to run. Value enum: "resolution". */
+    "mode": "resolution";
+    /**
+     * The priced resolution. Present when `mode` is `resolution`. A request to preview the amounts
+     * of a return resolution for a return, selected by `resolution_type`: refund, exchange,
+     * replacement, no monetary action, or correction.
+     */
+    "resolution": CreateReturnResolutionPreviewRequestInput;
+})
+    & ({
+    "eligibility"?: never;
+}));
+/** A response containing `CreateReturnPreviewData` data. */
+export type CreateReturnPreviewResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. A return preview,
+     * selected by `mode`: either the eligibility of the selected items or the amounts of a
+     * resolution.
+     */
+    "data": CreateReturnPreviewData;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};

@@ -19,6 +19,7 @@
 | `reader_id` | Optional | string or null | The reader the payment is or was last presented on. Set when Flint presents it and kept afterward. While processing or requires_action with a reader_id and no payment_source.card.card_present, the payment is on that reader now. After a card is read, the payment can stay processing while Flint captures it. `reader_id`: [declared alternatives](../models/PaymentAttemptPaymentIntentPreviousAttributes.md#paymentattemptpaymentintentpreviousattributesreader_id). |
 | `selected_payment_option` | Optional | string or null | Payment option used by this leg, using the same values as PaymentIntent.selected_payment_option. Fixed when the attempt becomes terminal. Omitted when no payment option has been selected. Values: `"card"`, `"apple_pay"`, `"google_pay"`, `"affirm"`, `"ach_debit"`, `"card_present"`. `selected_payment_option`: [declared alternatives](../models/PaymentAttemptPaymentIntentPreviousAttributes.md#paymentattemptpaymentintentpreviousattributesselected_payment_option). |
 | `status` | Optional | string or null | Lifecycle status. requires_payment_method covers both a new payment intent and one whose last attempt failed, so read last_payment_error with it. succeeded, canceled, and expired are final. Refunds and disputes never change status. Values: `"requires_payment_method"`, `"requires_confirmation"`, `"requires_action"`, `"processing"`, `"requires_capture"`, `"canceled"`, `"succeeded"`, `"expired"`. `status`: [declared alternatives](../models/BuyerExpandedPaymentIntentSummaryPreviousAttributes.md#buyerexpandedpaymentintentsummarypreviousattributesstatus). |
+| `supported_actions` | Optional | Array of string or null | Actions available on the corresponding PaymentIntent, including whether capture is available during merchant review. An attempt's historical legs list no actions. Present on merchant reads. Always present with merchant credentials. Items values: `"confirm"`, `"capture"`, `"cancel"`. `supported_actions`: [declared alternatives](../models/PaymentAttemptPaymentIntentPreviousAttributes.md#paymentattemptpaymentintentpreviousattributessupported_actions). |
 | `tip_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | The part of `amount_money` that is a tip. Zero when the payment carries no tip. `tip_money`: [declared alternatives](../models/PaymentAttemptPaymentIntentPreviousAttributes.md#paymentattemptpaymentintentpreviousattributestip_money). |
 
 ### PaymentAttemptPaymentIntentPreviousAttributes.amount_money
@@ -128,6 +129,20 @@ anyOf variant 2.
 ### PaymentAttemptPaymentIntentPreviousAttributes.status
 
 Declared alternatives: [BuyerExpandedPaymentIntentSummaryPreviousAttributes.status](../models/BuyerExpandedPaymentIntentSummaryPreviousAttributes.md#buyerexpandedpaymentintentsummarypreviousattributesstatus).
+
+### PaymentAttemptPaymentIntentPreviousAttributes.supported_actions
+
+### PaymentAttemptPaymentIntentPreviousAttributes.supported_actions variant 1
+
+anyOf variant 1: Actions available on the corresponding PaymentIntent, including whether capture is available during merchant review. An attempt's historical legs list no actions. Present on merchant reads. Always present with merchant credentials..
+
+- Value shape: Array of string. Actions available on the corresponding PaymentIntent, including whether capture is available during merchant review. An attempt's historical legs list no actions. Present on merchant reads. Always present with merchant credentials. Items values: `"confirm"`, `"capture"`, `"cancel"`.
+
+### PaymentAttemptPaymentIntentPreviousAttributes.supported_actions variant 2
+
+anyOf variant 2.
+
+- Value shape: null. Actions available on the corresponding PaymentIntent, including whether capture is available during merchant review. An attempt's historical legs list no actions. Present on merchant reads. Always present with merchant credentials. 
 
 ### PaymentAttemptPaymentIntentPreviousAttributes.tip_money
 

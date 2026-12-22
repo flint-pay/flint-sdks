@@ -14,7 +14,7 @@ final class SubscriptionDeliveryMethodCountsInput extends Model {
      */
     public function getDeliveryMethodId(): string { return $this->get('delivery_method_id'); }
     public function hasDeliveryMethodId(): bool { return $this->has('delivery_method_id'); }
-    /** Live subscriptions that use the method, by status. Delivery usage counts by stored status, with separate subsets for active subscriptions that are canceling or on billing hold.
+    /** Live subscriptions that use the method, by status. Delivery usage counts by stored status. active includes subscriptions scheduled to cancel or on a billing hold.
      * @return SubscriptionCountsInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When subscription_counts is omitted; use hasSubscriptionCounts() or valueOrDefault().
      */

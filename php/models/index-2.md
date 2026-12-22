@@ -1,9 +1,7 @@
 [Model index](../MODELS.md)
 
-# BuyerCheckoutSessionInput to BuyerPaymentIntentInput
+# BuyerCheckoutSessionLaunchResponseInput to BuyerPaymentIntentResponseInput
 
-- [BuyerCheckoutSessionInput](BuyerCheckoutSessionInput.md)
-- [BuyerCheckoutSessionLaunchInput](BuyerCheckoutSessionLaunchInput.md)
 - [BuyerCheckoutSessionLaunchResponseInput](BuyerCheckoutSessionLaunchResponseInput.md)
 - [BuyerCheckoutSessionWithSecretInput](BuyerCheckoutSessionWithSecretInput.md)
 - [BuyerCreateReturnPreviewRequestInput](BuyerCreateReturnPreviewRequestInput.md)
@@ -102,4 +100,6 @@
 - [BuyerPaymentCollectionStripeElementsInput](BuyerPaymentCollectionStripeElementsInput.md)
 - [BuyerPaymentErrorSummaryInput](BuyerPaymentErrorSummaryInput.md)
 - [BuyerPaymentIntentInput](BuyerPaymentIntentInput.md)
+- [BuyerPaymentIntentListResponseInput](BuyerPaymentIntentListResponseInput.md)
+- [BuyerPaymentIntentResponseInput](BuyerPaymentIntentResponseInput.md)
 

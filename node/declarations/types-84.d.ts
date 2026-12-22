@@ -1,10 +1,8 @@
+import type { ImageRequestInput, ImageRequest } from './types-33.js';
 import type { MetadataPatchRequestInput, MetadataPatchRequest } from './types-48.js';
-import type { MoneyValue, MoneyValueInput } from './types-49.js';
-import type { AddressRequest, AddressRequestInput } from './types-0.js';
-import type { QuantityPriceBreak, QuantityPriceBreakRequestInput } from './types-65.js';
-import type { ImageRequest, ImageRequestInput } from './types-33.js';
+import type { UpdateProductOptionRequestInput } from './types-83.js';
 import type { Dimensions, DimensionsRequestInput } from './types-27.js';
-import type { GiftCardProductConfiguration, GiftCardProductConfigurationRequestInput } from './types-32.js';
+import type { GiftCardProductConfiguration, GiftCardProductConfigurationRequestInput } from './types-31.js';
 import type { InventoryItemCreateRequest, InventoryItemCreateRequestInput } from './types-34.js';
 import type {
     LicenseKeyConfigurationRequest,
@@ -13,38 +11,40 @@ import type {
     LegalSettingsRequestInput,
     LegalSettings
 } from './types-41.js';
+import type { MoneyValue, MoneyValueInput } from './types-49.js';
+import type { ProductVariantSelectedOptionRequest, ProductVariantSelectedOptionRequestInput } from './types-62.js';
 import type {
-    ProductVariantSelectedOptionRequest,
-    ProductVariantSelectedOptionRequestInput,
+    QuantityPriceBreak,
+    QuantityPriceBreakRequestInput,
+    ReceiptSettingsPatch,
+    ReceiptSettingsPatchInput
+} from './types-65.js';
+import type { Weight, WeightRequestInput } from './types-86.js';
+import type {
     PromotionApplicationMethodPatch,
     PromotionCombinesWithPatch,
-    PromotionApplicationMethodPatchInput,
-    PromotionCombinesWithPatchInput
-} from './types-63.js';
-import type { Weight, WeightRequestInput } from './types-87.js';
-import type {
     PromotionExclusivityPatch,
+    PromotionApplicationMethodPatchInput,
+    PromotionCombinesWithPatchInput,
+    PromotionExclusivityPatchInput
+} from './types-63.js';
+import type {
     PromotionRuleGroupRequest,
     PromotionSchedulePatch,
-    PromotionExclusivityPatchInput,
     PromotionRuleGroupRequestInput,
     PromotionSchedulePatchInput,
     PromotionSettings,
     PromotionSettingsRequestInput
 } from './types-64.js';
-import type {
-    GetReturnResponse,
-    GetReturnPolicyResponse,
-    GetReturnReasonResponse,
-    GetReturnResolutionResponse,
-    FulfillmentSettings,
-    FulfillmentSettingsRequestInput
-} from './types-30.js';
+import type { GetReturnResponse, GetReturnPolicyResponse, GetReturnReasonResponse, GetReturnResolutionResponse } from './types-30.js';
 import type { LineItemFulfillmentRequest, LineItemFulfillmentRequestModelInput } from './types-42.js';
-import type { OrderCalculatedLineItemTax, OrderDraftLineItemTaxCalculationRequestModelInput } from './types-50.js';
-import type { TaxCalculationRequest } from './types-80.js';
-import type { ReturnReplacementTaxRequestInput } from './types-71.js';
-import type { RiskPredicateNodeRequest, RiskPredicateNodeRequestInput } from './types-73.js';
+import type {
+    OrderCalculatedLineItemTax,
+    OrderDraftLineItemTaxCalculationRequestModelInput,
+    OrderDraftLineItemTaxRequestModelInput
+} from './types-50.js';
+import type { TaxCalculationRequest, TaxIdentityPatch, TaxIdentityPatchInput } from './types-80.js';
+import type { RiskPredicateNodeRequest, RiskPredicateNodeRequestInput } from './types-72.js';
 import type { BrandingSettingsRequest, BrandingSettingsRequestInput } from './types-1.js';
 import type {
     CheckoutSettings,
@@ -60,6 +60,7 @@ import type {
     CustomerAccountSettingsRequestInput,
     CustomerEmailDeliverySettingsRequestInput
 } from './types-18.js';
+import type { FulfillmentSettings, FulfillmentSettingsRequestInput } from './types-29.js';
 import type {
     InventorySettingsRequest,
     InventorySettingsRequestInput,
@@ -69,9 +70,8 @@ import type {
 import type { InvoiceSettingsPatch, InvoiceSettingsPatchInput } from './types-40.js';
 import type { PaymentLimitSettingsPatch, PaymentLimitSettingsPatchInput } from './types-57.js';
 import type { PaymentSettingsPatch, PaymentSettingsPatchInput } from './types-59.js';
-import type { ReceiptSettingsPatch, ReceiptSettingsPatchInput } from './types-66.js';
-import type { SubscriptionSettings, SubscriptionSettingsRequestInput } from './types-79.js';
-import type { TaxIdentityPatch, TaxSettingsRequest, TaxIdentityPatchInput, TaxSettingsRequestInput } from './types-81.js';
+import type { SubscriptionSettings, SubscriptionSettingsRequestInput, SubscriptionTaxRequest } from './types-79.js';
+import type { TaxSettingsRequest, TaxSettingsRequestInput } from './types-81.js';
 import type { TippingSettingsPatch, TippingSettingsPatchInput } from './types-82.js';
 import type {
     CheckoutBuyerFieldsPatchRequest,
@@ -94,680 +94,22 @@ import type {
     ShopListingPatchRequestInput,
     ShopPaymentPatchRequestInput
 } from './types-74.js';
-/** The request body for: Update payout destination metadata. minProperties: 1. */
-export type UpdatePayoutDestinationRequestInput = {
-    /**
-     * Version last read from the resource returned in `data` (the primary resource for a result
-     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
-     * the operation and fields being changed. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequestInput}. Changes to a caller-owned metadata
-     * map. Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes
-     * the key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequestInput) | (null));
-};
-/** The request body for: Update payout settings. minProperties: 1. */
-export type UpdatePayoutSettingsRequest = ({
-    /**
-     * Makes each listed destination the default for its currency, keyed by currency code.
-     * Currencies you leave out keep their default. Each destination must be `active` and in that
-     * currency. A currency's default can't be removed, only replaced, so values can't be null.
-     * Requires expected_version. maxProperties: 20. * (Value): string. minLength: 1. pattern:
-     * ^pdest_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "default_payout_destinations"?: Record<string, string>;
-    /**
-     * Days, 0 through 31, a payment stays pending before its funds become available, in place of
-     * the account's default. Send null to go back to the default. Format: int32.
-     */
-    "delay_days_override"?: number | null;
-    /**
-     * Expected version of the payout settings. Required when sending default_payout_destinations,
-     * minimum_balance_currency_options, monthly_payout_days, or weekly_payout_days, including
-     * empty collections and supported null clears. A stale value returns 409 VERSION_CONFLICT;
-     * retrieve the settings and rebuild the request before retrying. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * When Flint sends available funds: daily, weekly on weekly_payout_days, monthly on
-     * monthly_payout_days, or manual, which sends nothing until you create a payout. weekly and
-     * monthly need their day list in the same request. Value enum: "manual", "daily", "weekly",
-     * "monthly".
-     */
-    "interval"?: "manual" | "daily" | "weekly" | "monthly" | (string & {});
-    /**
-     * Amount to keep in your balance instead of paying it out, keyed by uppercase ISO 4217
-     * currency code, such as USD. Each value's currency must match its key and its amount can't be
-     * negative. Set a currency to null to remove its minimum. * (Value): {@link MoneyValue} or
-     * null. *.anyOf[1] (Value): {@link MoneyValue}. Monetary amount represented as integer minor
-     * units plus an ISO 4217 currency code. *.anyOf[2] (Value): null.
-     */
-    "minimum_balance_currency_options"?: Record<string, ((MoneyValue) | (null))>;
-    /**
-     * Days of the month, 1 through 31, on which monthly payouts are sent. Send it with interval
-     * monthly; it is rejected with any other interval. [] (Value): integer. Format: int32.
-     */
-    "monthly_payout_days"?: Array<number>;
-    /**
-     * Text shown on your bank statement for payouts, 22 characters or fewer. Send null to clear
-     * it. minLength: 1.
-     */
-    "statement_descriptor"?: string | null;
-    /**
-     * Weekdays on which weekly payouts are sent, monday through friday. Send it with interval
-     * weekly; it is rejected with any other interval. [] enum: "monday", "tuesday", "wednesday",
-     * "thursday", "friday". [] (Value): string. Value enum: "monday", "tuesday", "wednesday",
-     * "thursday", "friday".
-     */
-    "weekly_payout_days"?: Array<"monday" | "tuesday" | "wednesday" | "thursday" | "friday" | (string & {})>;
-});
-/** The request body for: Update payout settings. minProperties: 1. */
-export type UpdatePayoutSettingsRequestInput = ({
-    /**
-     * Makes each listed destination the default for its currency, keyed by currency code.
-     * Currencies you leave out keep their default. Each destination must be `active` and in that
-     * currency. A currency's default can't be removed, only replaced, so values can't be null.
-     * Requires expected_version. maxProperties: 20. * (Value): string. minLength: 1. pattern:
-     * ^pdest_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "default_payout_destinations"?: Record<string, string>;
-    /**
-     * Days, 0 through 31, a payment stays pending before its funds become available, in place of
-     * the account's default. Send null to go back to the default. Format: int32.
-     */
-    "delay_days_override"?: number | null;
-    /**
-     * Expected version of the payout settings. Required when sending default_payout_destinations,
-     * minimum_balance_currency_options, monthly_payout_days, or weekly_payout_days, including
-     * empty collections and supported null clears. A stale value returns 409 VERSION_CONFLICT;
-     * retrieve the settings and rebuild the request before retrying. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * When Flint sends available funds: daily, weekly on weekly_payout_days, monthly on
-     * monthly_payout_days, or manual, which sends nothing until you create a payout. weekly and
-     * monthly need their day list in the same request. Value enum: "manual", "daily", "weekly",
-     * "monthly".
-     */
-    "interval"?: "manual" | "daily" | "weekly" | "monthly";
-    /**
-     * Amount to keep in your balance instead of paying it out, keyed by uppercase ISO 4217
-     * currency code, such as USD. Each value's currency must match its key and its amount can't be
-     * negative. Set a currency to null to remove its minimum. * (Value): {@link MoneyValueInput}
-     * or null. *.anyOf[1] (Value): {@link MoneyValueInput}. Monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code. *.anyOf[2] (Value): null.
-     */
-    "minimum_balance_currency_options"?: Record<string, ((MoneyValueInput) | (null))>;
-    /**
-     * Days of the month, 1 through 31, on which monthly payouts are sent. Send it with interval
-     * monthly; it is rejected with any other interval. [] (Value): integer. Format: int32.
-     */
-    "monthly_payout_days"?: Array<number>;
-    /**
-     * Text shown on your bank statement for payouts, 22 characters or fewer. Send null to clear
-     * it. minLength: 1.
-     */
-    "statement_descriptor"?: string | null;
-    /**
-     * Weekdays on which weekly payouts are sent, monday through friday. Send it with interval
-     * weekly; it is rejected with any other interval. [] enum: "monday", "tuesday", "wednesday",
-     * "thursday", "friday". [] (Value): string. Value enum: "monday", "tuesday", "wednesday",
-     * "thursday", "friday".
-     */
-    "weekly_payout_days"?: Array<"monday" | "tuesday" | "wednesday" | "thursday" | "friday">;
-});
-/**
- * Pickup fulfillment fields to change when updating a fulfillment, such as location, pickup
- * window, and curbside details. Send null to clear a field.
- */
-export type UpdatePickupFulfillmentDetails = {
-    /**
-     * Address where the buyer collects the order. anyOf[1] (Value): {@link AddressRequest}. A
-     * complete postal address. State and postal_code are required for US addresses and optional
-     * for other countries. Send null or omit line2, state, and postal_code when the address has
-     * none. anyOf[2] (Value): null.
-     */
-    "address"?: ((AddressRequest) | (null));
-    /**
-     * Instructions specific to curbside handoff. Send null to clear it. minLength: 1. maxLength:
-     * 2048.
-     */
-    "curbside_instructions"?: string | null;
-    /**
-     * Buyer-reported arrival time for curbside or counter pickup. Send null to clear it. Format:
-     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "customer_arrived_at"?: string | null;
-    /**
-     * Pickup instructions for the buyer, such as where to go on arrival. Send null to clear it.
-     * minLength: 1.
-     */
-    "instructions"?: string | null;
-    /**
-     * Name of the store or place where the buyer collects the order. Send null to clear it.
-     * minLength: 1.
-     */
-    "location_name"?: string | null;
-    /**
-     * RFC3339 timestamp. Send null to clear it. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "picked_up_at"?: string | null;
-    /**
-     * Time by which the buyer should collect the order. Passing it does not change status or emit
-     * an event automatically; the merchant decides how to follow up. Send null to clear it.
-     * Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "pickup_due_at"?: string | null;
-    /**
-     * Width of the promised pickup window, from 0 to 86400 seconds. Format: int64. minimum: 0.
-     * maximum: 86400.
-     */
-    "pickup_window_duration_seconds"?: number | null;
-    /**
-     * Expected preparation time for restaurant and made-to-order pickup, from 0 to 86400 seconds.
-     * Format: int64. minimum: 0. maximum: 86400.
-     */
-    "prep_time_duration_seconds"?: number | null;
-    /**
-     * RFC3339 timestamp. Send null to clear it. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "ready_at"?: string | null;
-    /** Uses an IANA time zone name. minLength: 1. */
-    "timezone"?: string;
-    /**
-     * Buyer vehicle description used for curbside handoff. Send null to clear it. minLength: 1.
-     * maxLength: 500.
-     */
-    "vehicle_description"?: string | null;
-    /**
-     * RFC3339 timestamp. Send null to clear it. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "window_end_at"?: string | null;
-    /**
-     * RFC3339 timestamp. Send null to clear it. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "window_start_at"?: string | null;
-};
-/**
- * Pickup fulfillment fields to change when updating a fulfillment, such as location, pickup
- * window, and curbside details. Send null to clear a field.
- */
-export type UpdatePickupFulfillmentDetailsInput = {
-    /**
-     * Address where the buyer collects the order. anyOf[1] (Value): {@link AddressRequestInput}. A
-     * complete postal address. State and postal_code are required for US addresses and optional
-     * for other countries. Send null or omit line2, state, and postal_code when the address has
-     * none. anyOf[2] (Value): null.
-     */
-    "address"?: ((AddressRequestInput) | (null));
-    /**
-     * Instructions specific to curbside handoff. Send null to clear it. minLength: 1. maxLength:
-     * 2048.
-     */
-    "curbside_instructions"?: string | null;
-    /**
-     * Buyer-reported arrival time for curbside or counter pickup. Send null to clear it. Format:
-     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "customer_arrived_at"?: string | globalThis.Date | null;
-    /**
-     * Pickup instructions for the buyer, such as where to go on arrival. Send null to clear it.
-     * minLength: 1.
-     */
-    "instructions"?: string | null;
-    /**
-     * Name of the store or place where the buyer collects the order. Send null to clear it.
-     * minLength: 1.
-     */
-    "location_name"?: string | null;
-    /**
-     * RFC3339 timestamp. Send null to clear it. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "picked_up_at"?: string | globalThis.Date | null;
-    /**
-     * Time by which the buyer should collect the order. Passing it does not change status or emit
-     * an event automatically; the merchant decides how to follow up. Send null to clear it.
-     * Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "pickup_due_at"?: string | globalThis.Date | null;
-    /**
-     * Width of the promised pickup window, from 0 to 86400 seconds. Format: int64. minimum: 0.
-     * maximum: 86400.
-     */
-    "pickup_window_duration_seconds"?: number | null;
-    /**
-     * Expected preparation time for restaurant and made-to-order pickup, from 0 to 86400 seconds.
-     * Format: int64. minimum: 0. maximum: 86400.
-     */
-    "prep_time_duration_seconds"?: number | null;
-    /**
-     * RFC3339 timestamp. Send null to clear it. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "ready_at"?: string | globalThis.Date | null;
-    /** Uses an IANA time zone name. minLength: 1. */
-    "timezone"?: string;
-    /**
-     * Buyer vehicle description used for curbside handoff. Send null to clear it. minLength: 1.
-     * maxLength: 500.
-     */
-    "vehicle_description"?: string | null;
-    /**
-     * RFC3339 timestamp. Send null to clear it. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "window_end_at"?: string | globalThis.Date | null;
-    /**
-     * RFC3339 timestamp. Send null to clear it. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "window_start_at"?: string | globalThis.Date | null;
-};
-/** Change one price or its quantity schedule. Omitted fields remain unchanged. minProperties: 1. */
-export type UpdatePriceListPriceRequest = ({
-    /**
-     * Version of this child price last read. Required when quantity_price_breaks is present. A
-     * mismatch returns VERSION_CONFLICT. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Replace the complete quantity schedule. Omit to preserve it; send [] to clear it. The
-     * resulting complete schedule must remain valid. Include expected_version whenever
-     * quantity_price_breaks is supplied. maxItems: 10. [] (Value): {@link QuantityPriceBreak}. A
-     * net unit price that applies when one catalog line reaches minimum_quantity.
-     */
-    "quantity_price_breaks"?: Array<QuantityPriceBreak>;
-    /**
-     * New base net unit price in the list's currency. Use zero for a free line. The resulting
-     * complete schedule must remain valid. Monetary amount represented as integer minor units plus
-     * an ISO 4217 currency code.
-     */
-    "unit_price_money"?: MoneyValue;
-});
-/** Change one price or its quantity schedule. Omitted fields remain unchanged. minProperties: 1. */
-export type UpdatePriceListPriceRequestInput = ({
-    /**
-     * Version of this child price last read. Required when quantity_price_breaks is present. A
-     * mismatch returns VERSION_CONFLICT. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Replace the complete quantity schedule. Omit to preserve it; send [] to clear it. The
-     * resulting complete schedule must remain valid. Include expected_version whenever
-     * quantity_price_breaks is supplied. maxItems: 10. [] (Value): {@link
-     * QuantityPriceBreakRequestInput}. A net unit price that applies when one catalog line reaches
-     * minimum_quantity.
-     */
-    "quantity_price_breaks"?: Array<QuantityPriceBreakRequestInput>;
-    /**
-     * New base net unit price in the list's currency. Use zero for a free line. The resulting
-     * complete schedule must remain valid. Monetary amount represented as integer minor units plus
-     * an ISO 4217 currency code.
-     */
-    "unit_price_money"?: MoneyValueInput;
-});
-/**
- * Fields to change on an unarchived price list. Omitted fields remain unchanged. minProperties: 1.
- */
-export type UpdatePriceListRequest = ({
-    /**
-     * Complete set of Customer.segment labels to assign, at most 20. Each label can belong to only
-     * one unarchived list, including inactive lists. On PATCH, omission preserves the set and []
-     * clears it. Include expected_version whenever customer_segments is supplied. maxItems: 20.
-     * uniqueItems: true. [] (Value): string. minLength: 1.
-     */
-    "customer_segments"?: Array<string>;
-    /**
-     * Aggregate version last read. Required when customer_segments is present. A mismatch returns
-     * VERSION_CONFLICT without changing the list. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Omit to keep it unchanged;
-     * send null to clear it. minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Metadata patch. Omit to keep metadata unchanged; send null to clear all metadata. anyOf[1]
-     * (Value): {@link MetadataPatchRequest}. Changes to a caller-owned metadata map. Omit the
-     * field to leave metadata unchanged. Each key sets a value, a null value deletes the key, and
-     * an empty object makes no change; send null for the whole field to clear all caller-owned
-     * metadata. The resulting map is limited the same way as MetadataInput: Up to 50 key-value
-     * pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and
-     * keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is
-     * allowed, so the number of operations is not itself the stored-map limit. Values can't be
-     * empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2] (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequest) | (null));
-    /**
-     * Name used to identify the price list. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 100.
-     */
-    "name"?: string;
-    /**
-     * Set active or inactive. To archive a price list, use DELETE /v1/price-lists/{price_list_id}.
-     * Value enum: "active", "inactive".
-     */
-    "status"?: "active" | "inactive" | (string & {});
-});
-/**
- * Fields to change on an unarchived price list. Omitted fields remain unchanged. minProperties: 1.
- */
-export type UpdatePriceListRequestInput = ({
-    /**
-     * Complete set of Customer.segment labels to assign, at most 20. Each label can belong to only
-     * one unarchived list, including inactive lists. On PATCH, omission preserves the set and []
-     * clears it. Include expected_version whenever customer_segments is supplied. maxItems: 20.
-     * uniqueItems: true. [] (Value): string. minLength: 1.
-     */
-    "customer_segments"?: Array<string>;
-    /**
-     * Aggregate version last read. Required when customer_segments is present. A mismatch returns
-     * VERSION_CONFLICT without changing the list. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Omit to keep it unchanged;
-     * send null to clear it. minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Metadata patch. Omit to keep metadata unchanged; send null to clear all metadata. anyOf[1]
-     * (Value): {@link MetadataPatchRequestInput}. Changes to a caller-owned metadata map. Omit the
-     * field to leave metadata unchanged. Each key sets a value, a null value deletes the key, and
-     * an empty object makes no change; send null for the whole field to clear all caller-owned
-     * metadata. The resulting map is limited the same way as MetadataInput: Up to 50 key-value
-     * pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and
-     * keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is
-     * allowed, so the number of operations is not itself the stored-map limit. Values can't be
-     * empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2] (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequestInput) | (null));
-    /**
-     * Name used to identify the price list. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 100.
-     */
-    "name"?: string;
-    /**
-     * Set active or inactive. To archive a price list, use DELETE /v1/price-lists/{price_list_id}.
-     * Value enum: "active", "inactive".
-     */
-    "status"?: "active" | "inactive";
-});
-/**
- * A product option to keep or add when updating a product, with its name, position, status, and
- * values.
- */
-export type UpdateProductOptionRequest = {
-    /**
-     * Value of this option given to every active variant that has no active value for it after
-     * this request, such as when you add an option to a product that already has active variants.
-     * It must match one of this option's active `values`, ignoring case and surrounding
-     * whitespace. Flint keeps the selection on each variant and updates names that still match the
-     * previous option values or the default name. minLength: 1. maxLength: 255.
-     */
-    "existing_variant_value"?: string;
-    /**
-     * Complete caller-owned metadata for this option. Retained options are replaced as members of
-     * the options array, so omitting metadata, sending null, or sending {} clears it. A
-     * null-valued key is omitted from the replacement. Values can't be empty strings. Keys
-     * starting with flint_ are reserved and cannot be written through the public API. * (Value):
-     * string or null. minLength: 1.
-     */
-    "metadata"?: Record<string, string | null> | null;
-    /**
-     * Option name, such as Size or Color. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 255.
-     */
-    "name": string;
-    /**
-     * Identifier of an existing option to retain. Omit it to create a new option. minLength: 1.
-     * pattern: ^opt_[0-9A-HJKMNP-TV-Z]{26}$. Example: "opt_01KEZF7C008R5Q9BG9B4B4KQH8".
-     */
-    "option_id"?: string;
-    /**
-     * Display order among the product's options, starting at zero. Defaults to the option's array
-     * index when omitted. Format: int32. minimum: 0.
-     */
-    "position"?: number;
-    /**
-     * Whether the option is active or inactive. Active variants must select an active value for
-     * every active option. Value enum: "active", "inactive".
-     */
-    "status"?: "active" | "inactive" | (string & {});
-    /**
-     * Values offered for this option, such as Small, Medium, and Large for Size. [] (Value):
-     * {@link UpdateProductOptionValueRequest}. A value to keep or add on a product option when
-     * updating a product, with its position and status.
-     */
-    "values"?: Array<UpdateProductOptionValueRequest>;
-};
-/**
- * A product option to keep or add when updating a product, with its name, position, status, and
- * values.
- */
-export type UpdateProductOptionRequestInput = {
-    /**
-     * Value of this option given to every active variant that has no active value for it after
-     * this request, such as when you add an option to a product that already has active variants.
-     * It must match one of this option's active `values`, ignoring case and surrounding
-     * whitespace. Flint keeps the selection on each variant and updates names that still match the
-     * previous option values or the default name. minLength: 1. maxLength: 255.
-     */
-    "existing_variant_value"?: string;
-    /**
-     * Complete caller-owned metadata for this option. Retained options are replaced as members of
-     * the options array, so omitting metadata, sending null, or sending {} clears it. A
-     * null-valued key is omitted from the replacement. Values can't be empty strings. Keys
-     * starting with flint_ are reserved and cannot be written through the public API. * (Value):
-     * string or null. minLength: 1.
-     */
-    "metadata"?: Record<string, string | null> | null;
-    /**
-     * Option name, such as Size or Color. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 255.
-     */
-    "name": string;
-    /**
-     * Identifier of an existing option to retain. Omit it to create a new option. minLength: 1.
-     * pattern: ^opt_[0-9A-HJKMNP-TV-Z]{26}$. Example: "opt_01KEZF7C008R5Q9BG9B4B4KQH8".
-     */
-    "option_id"?: string;
-    /**
-     * Display order among the product's options, starting at zero. Defaults to the option's array
-     * index when omitted. Format: int32. minimum: 0.
-     */
-    "position"?: number;
-    /**
-     * Whether the option is active or inactive. Active variants must select an active value for
-     * every active option. Value enum: "active", "inactive".
-     */
-    "status"?: "active" | "inactive";
-    /**
-     * Values offered for this option, such as Small, Medium, and Large for Size. [] (Value):
-     * {@link UpdateProductOptionValueRequestInput}. A value to keep or add on a product option
-     * when updating a product, with its position and status.
-     */
-    "values"?: Array<UpdateProductOptionValueRequestInput>;
-};
-/**
- * A value to keep or add on a product option when updating a product, with its position and
- * status.
- */
-export type UpdateProductOptionValueRequest = {
-    /**
-     * Complete caller-owned metadata for this option value. Retained option values are replaced as
-     * members of the options array, so omitting metadata, sending null, or sending {} clears it. A
-     * null-valued key is omitted from the replacement. Values can't be empty strings. Keys
-     * starting with flint_ are reserved and cannot be written through the public API. * (Value):
-     * string or null. minLength: 1.
-     */
-    "metadata"?: Record<string, string | null> | null;
-    /**
-     * Identifier of an existing option value to retain. Omit it to create a new value. minLength:
-     * 1. pattern: ^optv_[0-9A-HJKMNP-TV-Z]{26}$. Example: "optv_01KEZF7C0078SVZ1T7PVRXQK7F".
-     */
-    "option_value_id"?: string;
-    /**
-     * Display order among the option's values, starting at zero. Defaults to the value's array
-     * index when omitted. Format: int32. minimum: 0.
-     */
-    "position"?: number;
-    /**
-     * Whether the value is active or inactive. Active variants cannot newly select an inactive
-     * value. Value enum: "active", "inactive".
-     */
-    "status"?: "active" | "inactive" | (string & {});
-    /** Option value shown to buyers, such as Medium. minLength: 1. maxLength: 255. */
-    "value": string;
-};
-/**
- * A value to keep or add on a product option when updating a product, with its position and
- * status.
- */
-export type UpdateProductOptionValueRequestInput = {
-    /**
-     * Complete caller-owned metadata for this option value. Retained option values are replaced as
-     * members of the options array, so omitting metadata, sending null, or sending {} clears it. A
-     * null-valued key is omitted from the replacement. Values can't be empty strings. Keys
-     * starting with flint_ are reserved and cannot be written through the public API. * (Value):
-     * string or null. minLength: 1.
-     */
-    "metadata"?: Record<string, string | null> | null;
-    /**
-     * Identifier of an existing option value to retain. Omit it to create a new value. minLength:
-     * 1. pattern: ^optv_[0-9A-HJKMNP-TV-Z]{26}$. Example: "optv_01KEZF7C0078SVZ1T7PVRXQK7F".
-     */
-    "option_value_id"?: string;
-    /**
-     * Display order among the option's values, starting at zero. Defaults to the value's array
-     * index when omitted. Format: int32. minimum: 0.
-     */
-    "position"?: number;
-    /**
-     * Whether the value is active or inactive. Active variants cannot newly select an inactive
-     * value. Value enum: "active", "inactive".
-     */
-    "status"?: "active" | "inactive";
-    /** Option value shown to buyers, such as Medium. minLength: 1. maxLength: 255. */
-    "value": string;
-};
-/**
- * Send only fields to change. Omitted fields keep their stored values. null clears nullable
- * fields; null on any other field returns 400 INVALID_REQUEST with details[0].code INVALID_VALUE.
- * Metadata merges by key, with at most 50 keys after merging. minProperties: 1.
- */
-export type UpdateProductRequest = ({
-    /**
-     * Relationship set of category handles that must already exist. Each handle has 1 to 100
-     * characters (Unicode code points). Unknown handles return RESOURCE_NOT_FOUND. Replaces the
-     * whole set when present; send [] to clear it. On PATCH, omission leaves it unchanged. Does
-     * not require expected_version. maxItems: 100. uniqueItems: true. [] (Value): string.
-     * minLength: 1. maxLength: 100. pattern: ^[a-z0-9]+(-[a-z0-9]+)*$.
-     */
-    "category_handles"?: Array<string>;
-    /** Send null to clear it. minLength: 1. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". */
-    "default_variant_id"?: string | null;
-    /** Send null to clear it. minLength: 1. maxLength: 2048. */
-    "description"?: string | null;
-    /**
-     * Resource version last read by the caller. Required when options or images is present.
-     * Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * The complete desired gallery in display order. The first image is primary. Send [] to clear
-     * the gallery. minItems: 0. maxItems: 8. [] (Value): {@link ImageRequest}. An image you supply
-     * by `source_url`, with optional `alt` text and external reference.
-     */
-    "images"?: Array<ImageRequest>;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. This operation also limits the metadata object you send, before merging: at most 50
-     * keys, counting null deletions, each key 1 to 256 Unicode code points, and at most 32768
-     * UTF-8 bytes of keys plus values. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to
-     * a caller-owned metadata map. Omit the field to leave metadata unchanged. Each key sets a
-     * value, a null value deletes the key, and an empty object makes no change; send null for the
-     * whole field to clear all caller-owned metadata. The resulting map is limited the same way as
-     * MetadataInput: Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points, values are 1
-     * to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8 bytes. Deleting
-     * a key that does not exist is allowed, so the number of operations is not itself the
-     * stored-map limit. Values can't be empty strings, and keys starting with flint_ are reserved
-     * for Flint. maxProperties: 50. Changes to a caller-owned metadata map. Omit the field to
-     * leave metadata unchanged. Each key sets a value, a null value deletes the key, and an empty
-     * object makes no change; send null for the whole field to clear all caller-owned metadata.
-     * The resulting map is limited the same way as MetadataInput: Up to 50 key-value pairs. Keys
-     * are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys plus
-     * values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is allowed, so
-     * the number of operations is not itself the stored-map limit. Values can't be empty strings,
-     * and keys starting with flint_ are reserved for Flint. anyOf[1].* (Value): string or null.
-     * minLength: 1. maxLength: 4096. anyOf[2] (Value): null.
-     */
-    "metadata"?: (((Exclude<MetadataPatchRequest & object, readonly unknown[]>)) | (null) | (unknown));
-    /**
-     * Attached modifier set. Send null on update to remove it. minLength: 1. Example:
-     * "ms_01KEZF7C007EWZVVFAWVJJM8NR".
-     */
-    "modifier_set_id"?: string | null;
-    /**
-     * Product name shown to buyers. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     * maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * Replaces all product options and values atomically. Include existing option_id and
-     * option_value_id values to retain members. Omitted members are archived. Generated names on
-     * active variants follow changes to their option values or order. Null is not accepted. []
-     * (Value): {@link UpdateProductOptionRequest}. A product option to keep or add when updating a
-     * product, with its name, position, status, and values.
-     */
-    "options"?: Array<UpdateProductOptionRequest>;
-    /**
-     * Kind of goods or service this product represents. Changing to digital fills unset
-     * line_item_tax_category on non-archived variants with digital_goods. Changing away clears
-     * categories Flint recorded as set by the type change. Explicit categories are preserved and
-     * category changes advance variant versions. Returns 409 ACTION_NOT_ALLOWED with reason
-     * mixed_tax_treatment and blocking_resources if a containing bundle would become mixed. Value
-     * enum: "physical", "service", "fee", "digital", "gift_card".
-     */
-    "product_type"?: "physical" | "service" | "fee" | "digital" | "gift_card" | (string & {});
-    /**
-     * Whether the product is active or inactive. An inactive product's variants cannot be sold.
-     * Value enum: "active", "inactive".
-     */
-    "status"?: "active" | "inactive" | (string & {});
-});
+import type {
+    SubscriptionIntervalOption,
+    SubscriptionIntervalOptionRequestInput,
+    SubscriptionEndAfterRequest,
+    SubscriptionGiftRecipientRequest
+} from './types-77.js';
+import type {
+    OrderLineItemModifierRequest,
+    OrderLineItemTax,
+    OrderLineItemModifierRequestModelInput,
+    OrderLineItemTaxRequestInput
+} from './types-51.js';
+import type { SubscriptionEndAfterCycles, SubscriptionEndAfterCyclesRequestInput, SubscriptionDeliveryRequest } from './types-76.js';
+import type { SubscriptionPlanChangeOption, SubscriptionPlanChangeOptionRequestInput } from './types-78.js';
+import type { PlatformFeeRuleRequest } from './types-61.js';
+import type { SubscriptionBillingScheduleUpdateRequest } from './types-75.js';
 /**
  * Send only fields to change. Omitted fields keep their stored values. null clears nullable
  * fields; null on any other field returns 400 INVALID_REQUEST with details[0].code INVALID_VALUE.
@@ -1737,13 +1079,7 @@ export type UpdateReturnLineItemRequest = {
     /**
      * ID of one variant of the same product for an exchange. Omit to preserve it or send null to
      * clear it. Clear the variant when changing the requested outcome away from exchange.
-     * minLength: 1.
-     */
-    "requested_variant"?: string | null;
-    /**
-     * ID of one variant of the same product for an exchange. Omit to preserve it or send null to
-     * clear it. Clear the variant when changing the requested outcome away from exchange.
-     * minLength: 1.
+     * minLength: 1. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
      */
     "requested_variant_id"?: string | null;
     /**
@@ -1775,13 +1111,7 @@ export type UpdateReturnLineItemRequestInput = {
     /**
      * ID of one variant of the same product for an exchange. Omit to preserve it or send null to
      * clear it. Clear the variant when changing the requested outcome away from exchange.
-     * minLength: 1.
-     */
-    "requested_variant"?: string | null;
-    /**
-     * ID of one variant of the same product for an exchange. Omit to preserve it or send null to
-     * clear it. Clear the variant when changing the requested outcome away from exchange.
-     * minLength: 1.
+     * minLength: 1. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
      */
     "requested_variant_id"?: string | null;
     /**
@@ -1981,10 +1311,14 @@ export type UpdateReturnReplacementLineItemInputBundle = ({
     /** SKU of the replacement item. minLength: 1. */
     "sku"?: string;
     /**
-     * Tax inputs for this replacement. Omit on a proposed line edit to keep its tax inputs.
-     * Automatic tax accepts taxability and category for custom merchandise. External tax can reuse
-     * an unambiguous original calculation for matching returned merchandise at the original
-     * destination. Tax inputs for replacement merchandise. Only merchants can supply these inputs.
+     * Tax inputs for this replacement, in the same shape as a draft order line's tax. Only
+     * merchants can supply them. Omit on a proposed line edit to keep its tax inputs. With
+     * automatic tax, custom merchandise accepts taxable (default true) and line_item_tax_category
+     * (default: the order's default category); catalog merchandise uses its catalog taxability.
+     * With external tax, send calculation; an unambiguous original calculation for matching
+     * returned merchandise at the original destination is reused when you omit it. Tax settings
+     * you supply for a draft order line item: its tax category, whether it is taxable, and an
+     * optional tax calculation.
      */
     "tax"?: OrderCalculatedLineItemTax;
     /**
@@ -2058,12 +1392,16 @@ export type UpdateReturnReplacementLineItemInputBundleInput = ({
     /** SKU of the replacement item. minLength: 1. */
     "sku"?: string;
     /**
-     * Tax inputs for this replacement. Omit on a proposed line edit to keep its tax inputs.
-     * Automatic tax accepts taxability and category for custom merchandise. External tax can reuse
-     * an unambiguous original calculation for matching returned merchandise at the original
-     * destination. Tax inputs for replacement merchandise. Only merchants can supply these inputs.
+     * Tax inputs for this replacement, in the same shape as a draft order line's tax. Only
+     * merchants can supply them. Omit on a proposed line edit to keep its tax inputs. With
+     * automatic tax, custom merchandise accepts taxable (default true) and line_item_tax_category
+     * (default: the order's default category); catalog merchandise uses its catalog taxability.
+     * With external tax, send calculation; an unambiguous original calculation for matching
+     * returned merchandise at the original destination is reused when you omit it. Tax settings
+     * you supply for a draft order line item: its tax category, whether it is taxable, and an
+     * optional tax calculation.
      */
-    "tax"?: ReturnReplacementTaxRequestInput;
+    "tax"?: OrderDraftLineItemTaxRequestModelInput;
     /**
      * The source of the replacement merchandise: variant, bundle, or custom. Value enum: "bundle".
      */
@@ -2143,10 +1481,14 @@ export type UpdateReturnReplacementLineItemInputCustom = ({
     /** SKU of the replacement item. minLength: 1. */
     "sku"?: string;
     /**
-     * Tax inputs for this replacement. Omit on a proposed line edit to keep its tax inputs.
-     * Automatic tax accepts taxability and category for custom merchandise. External tax can reuse
-     * an unambiguous original calculation for matching returned merchandise at the original
-     * destination. Tax inputs for replacement merchandise. Only merchants can supply these inputs.
+     * Tax inputs for this replacement, in the same shape as a draft order line's tax. Only
+     * merchants can supply them. Omit on a proposed line edit to keep its tax inputs. With
+     * automatic tax, custom merchandise accepts taxable (default true) and line_item_tax_category
+     * (default: the order's default category); catalog merchandise uses its catalog taxability.
+     * With external tax, send calculation; an unambiguous original calculation for matching
+     * returned merchandise at the original destination is reused when you omit it. Tax settings
+     * you supply for a draft order line item: its tax category, whether it is taxable, and an
+     * optional tax calculation.
      */
     "tax"?: OrderCalculatedLineItemTax;
     /**
@@ -2216,12 +1558,16 @@ export type UpdateReturnReplacementLineItemInputCustomInput = ({
     /** SKU of the replacement item. minLength: 1. */
     "sku"?: string;
     /**
-     * Tax inputs for this replacement. Omit on a proposed line edit to keep its tax inputs.
-     * Automatic tax accepts taxability and category for custom merchandise. External tax can reuse
-     * an unambiguous original calculation for matching returned merchandise at the original
-     * destination. Tax inputs for replacement merchandise. Only merchants can supply these inputs.
+     * Tax inputs for this replacement, in the same shape as a draft order line's tax. Only
+     * merchants can supply them. Omit on a proposed line edit to keep its tax inputs. With
+     * automatic tax, custom merchandise accepts taxable (default true) and line_item_tax_category
+     * (default: the order's default category); catalog merchandise uses its catalog taxability.
+     * With external tax, send calculation; an unambiguous original calculation for matching
+     * returned merchandise at the original destination is reused when you omit it. Tax settings
+     * you supply for a draft order line item: its tax category, whether it is taxable, and an
+     * optional tax calculation.
      */
-    "tax"?: ReturnReplacementTaxRequestInput;
+    "tax"?: OrderDraftLineItemTaxRequestModelInput;
     /**
      * The source of the replacement merchandise: variant, bundle, or custom. Value enum: "custom".
      */
@@ -2294,10 +1640,14 @@ export type UpdateReturnReplacementLineItemInputVariant = ({
     /** SKU of the replacement item. minLength: 1. */
     "sku"?: string;
     /**
-     * Tax inputs for this replacement. Omit on a proposed line edit to keep its tax inputs.
-     * Automatic tax accepts taxability and category for custom merchandise. External tax can reuse
-     * an unambiguous original calculation for matching returned merchandise at the original
-     * destination. Tax inputs for replacement merchandise. Only merchants can supply these inputs.
+     * Tax inputs for this replacement, in the same shape as a draft order line's tax. Only
+     * merchants can supply them. Omit on a proposed line edit to keep its tax inputs. With
+     * automatic tax, custom merchandise accepts taxable (default true) and line_item_tax_category
+     * (default: the order's default category); catalog merchandise uses its catalog taxability.
+     * With external tax, send calculation; an unambiguous original calculation for matching
+     * returned merchandise at the original destination is reused when you omit it. Tax settings
+     * you supply for a draft order line item: its tax category, whether it is taxable, and an
+     * optional tax calculation.
      */
     "tax"?: OrderCalculatedLineItemTax;
     /**
@@ -2373,12 +1723,16 @@ export type UpdateReturnReplacementLineItemInputVariantInput = ({
     /** SKU of the replacement item. minLength: 1. */
     "sku"?: string;
     /**
-     * Tax inputs for this replacement. Omit on a proposed line edit to keep its tax inputs.
-     * Automatic tax accepts taxability and category for custom merchandise. External tax can reuse
-     * an unambiguous original calculation for matching returned merchandise at the original
-     * destination. Tax inputs for replacement merchandise. Only merchants can supply these inputs.
+     * Tax inputs for this replacement, in the same shape as a draft order line's tax. Only
+     * merchants can supply them. Omit on a proposed line edit to keep its tax inputs. With
+     * automatic tax, custom merchandise accepts taxable (default true) and line_item_tax_category
+     * (default: the order's default category); catalog merchandise uses its catalog taxability.
+     * With external tax, send calculation; an unambiguous original calculation for matching
+     * returned merchandise at the original destination is reused when you omit it. Tax settings
+     * you supply for a draft order line item: its tax category, whether it is taxable, and an
+     * optional tax calculation.
      */
-    "tax"?: ReturnReplacementTaxRequestInput;
+    "tax"?: OrderDraftLineItemTaxRequestModelInput;
     /**
      * The source of the replacement merchandise: variant, bundle, or custom. Value enum:
      * "variant".
@@ -2463,10 +1817,14 @@ export type UpdateReturnReplacementLineItemRequest = ({
     /** SKU of the replacement item. minLength: 1. */
     "sku"?: string;
     /**
-     * Tax inputs for this replacement. Omit on a proposed line edit to keep its tax inputs.
-     * Automatic tax accepts taxability and category for custom merchandise. External tax can reuse
-     * an unambiguous original calculation for matching returned merchandise at the original
-     * destination. Tax inputs for replacement merchandise. Only merchants can supply these inputs.
+     * Tax inputs for this replacement, in the same shape as a draft order line's tax. Only
+     * merchants can supply them. Omit on a proposed line edit to keep its tax inputs. With
+     * automatic tax, custom merchandise accepts taxable (default true) and line_item_tax_category
+     * (default: the order's default category); catalog merchandise uses its catalog taxability.
+     * With external tax, send calculation; an unambiguous original calculation for matching
+     * returned merchandise at the original destination is reused when you omit it. Tax settings
+     * you supply for a draft order line item: its tax category, whether it is taxable, and an
+     * optional tax calculation.
      */
     "tax"?: OrderCalculatedLineItemTax;
     /**
@@ -2525,12 +1883,16 @@ export type UpdateReturnReplacementLineItemRequestInput = ({
     /** SKU of the replacement item. minLength: 1. */
     "sku"?: string;
     /**
-     * Tax inputs for this replacement. Omit on a proposed line edit to keep its tax inputs.
-     * Automatic tax accepts taxability and category for custom merchandise. External tax can reuse
-     * an unambiguous original calculation for matching returned merchandise at the original
-     * destination. Tax inputs for replacement merchandise. Only merchants can supply these inputs.
+     * Tax inputs for this replacement, in the same shape as a draft order line's tax. Only
+     * merchants can supply them. Omit on a proposed line edit to keep its tax inputs. With
+     * automatic tax, custom merchandise accepts taxable (default true) and line_item_tax_category
+     * (default: the order's default category); catalog merchandise uses its catalog taxability.
+     * With external tax, send calculation; an unambiguous original calculation for matching
+     * returned merchandise at the original destination is reused when you omit it. Tax settings
+     * you supply for a draft order line item: its tax category, whether it is taxable, and an
+     * optional tax calculation.
      */
-    "tax"?: ReturnReplacementTaxRequestInput;
+    "tax"?: OrderDraftLineItemTaxRequestModelInput;
     /**
      * The source of the replacement merchandise: variant, bundle, or custom. Value enum:
      * "variant", "bundle", "custom".
@@ -3666,3 +3028,1672 @@ export type UpdateSubscriptionLineItemRequest = {
      */
     "variant_id"?: string;
 };
+/** The request body for: Update subscription line item. minProperties: 1. */
+export type UpdateSubscriptionLineItemRequestInput = UpdateSubscriptionLineItemRequest;
+/** The request body for: Update subscription offer. minProperties: 1. */
+export type UpdateSubscriptionOfferRequest = {
+    /**
+     * Offered billing interval and count pairs. Every option bills the same catalog line prices
+     * once per period; changing cadence does not scale prices. minItems: 1. maxItems: 12.
+     * uniqueItems: true. [] (Value): {@link SubscriptionIntervalOption}. A billing interval, such
+     * as every 2 months, that a plan, offer, or subscription lets buyers choose. Prices of lines
+     * that ship are per delivery, and each option charges for all deliveries in its period.
+     * Without a delivery cadence there is one delivery per period, so every option bills the same
+     * line prices once per period. With a delivery cadence, a longer period bills more deliveries
+     * of the lines that ship; other lines bill once per period. For a different price per interval
+     * with no delivery cadence, create separate plans.
+     */
+    "billing_interval_options"?: Array<SubscriptionIntervalOption>;
+    /**
+     * The version read before editing. A mismatch returns VERSION_CONFLICT. Format: uint64.
+     * minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * Caller-owned identifier for this resource in an external system. Omission leaves this field
+     * unchanged. Null clears it. minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string | null;
+    /**
+     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
+     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
+     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
+     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
+     * API. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to a caller-owned metadata map.
+     * Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes the
+     * key, and an empty object makes no change; send null for the whole field to clear all
+     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
+     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
+     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
+     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
+     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
+     * (Value): null.
+     */
+    "metadata"?: ((MetadataPatchRequest) | (null));
+    /**
+     * Name of the offer. Buyers see it on the order lines it covers, so write it for them.
+     * Surrounding whitespace is trimmed before length validation. A supplied value cannot be
+     * blank; use null where clearing is supported. minLength: 1. maxLength: 255.
+     */
+    "name"?: string;
+    /**
+     * Products whose active variants the offer covers, including variants added later. At most
+     * 100. Send at least one product or variant. Each product must be active and physical,
+     * digital, or a service. A variant can be in only one active offer; an overlap returns `409
+     * ALREADY_EXISTS` naming the other offer. maxItems: 100. uniqueItems: true. [] (Value):
+     * string. minLength: 1. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
+     */
+    "product_ids"?: Array<string>;
+    /**
+     * An active promotion with forever recurrence. On PATCH, null removes the discount for new
+     * signups; omission keeps it. minLength: 1. Example: "promo_01KEZF7C00QQ8EZ74BDYSZ315V".
+     */
+    "promotion_id"?: string | null;
+    /** Use active or inactive. Archive the offer with DELETE. Value enum: "active", "inactive". */
+    "status"?: "active" | "inactive" | (string & {});
+    /**
+     * Delivery methods offered at signup. An empty array uses the store's checkout defaults.
+     * Existing subscriptions keep their selected method. maxItems: 25. uniqueItems: true. []
+     * (Value): string. minLength: 1. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
+     */
+    "subscription_delivery_method_ids"?: Array<string>;
+    /**
+     * Individual variants the offer covers. At most 100. Send at least one product or variant. A
+     * variant can be in only one active offer; an overlap returns `409 ALREADY_EXISTS` naming the
+     * other offer. maxItems: 100. uniqueItems: true. [] (Value): string. minLength: 1. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_ids"?: Array<string>;
+};
+/** The request body for: Update subscription offer. minProperties: 1. */
+export type UpdateSubscriptionOfferRequestInput = {
+    /**
+     * Offered billing interval and count pairs. Every option bills the same catalog line prices
+     * once per period; changing cadence does not scale prices. minItems: 1. maxItems: 12.
+     * uniqueItems: true. [] (Value): {@link SubscriptionIntervalOptionRequestInput}. A billing
+     * interval, such as every 2 months, that a plan, offer, or subscription lets buyers choose.
+     * Prices of lines that ship are per delivery, and each option charges for all deliveries in
+     * its period. Without a delivery cadence there is one delivery per period, so every option
+     * bills the same line prices once per period. With a delivery cadence, a longer period bills
+     * more deliveries of the lines that ship; other lines bill once per period. For a different
+     * price per interval with no delivery cadence, create separate plans.
+     */
+    "billing_interval_options"?: Array<SubscriptionIntervalOptionRequestInput>;
+    /**
+     * The version read before editing. A mismatch returns VERSION_CONFLICT. Format: uint64.
+     * minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * Caller-owned identifier for this resource in an external system. Omission leaves this field
+     * unchanged. Null clears it. minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string | null;
+    /**
+     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
+     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
+     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
+     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
+     * API. anyOf[1] (Value): {@link MetadataPatchRequestInput}. Changes to a caller-owned metadata
+     * map. Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes
+     * the key, and an empty object makes no change; send null for the whole field to clear all
+     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
+     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
+     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
+     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
+     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
+     * (Value): null.
+     */
+    "metadata"?: ((MetadataPatchRequestInput) | (null));
+    /**
+     * Name of the offer. Buyers see it on the order lines it covers, so write it for them.
+     * Surrounding whitespace is trimmed before length validation. A supplied value cannot be
+     * blank; use null where clearing is supported. minLength: 1. maxLength: 255.
+     */
+    "name"?: string;
+    /**
+     * Products whose active variants the offer covers, including variants added later. At most
+     * 100. Send at least one product or variant. Each product must be active and physical,
+     * digital, or a service. A variant can be in only one active offer; an overlap returns `409
+     * ALREADY_EXISTS` naming the other offer. maxItems: 100. uniqueItems: true. [] (Value):
+     * string. minLength: 1. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
+     */
+    "product_ids"?: Array<string>;
+    /**
+     * An active promotion with forever recurrence. On PATCH, null removes the discount for new
+     * signups; omission keeps it. minLength: 1. Example: "promo_01KEZF7C00QQ8EZ74BDYSZ315V".
+     */
+    "promotion_id"?: string | null;
+    /** Use active or inactive. Archive the offer with DELETE. Value enum: "active", "inactive". */
+    "status"?: "active" | "inactive";
+    /**
+     * Delivery methods offered at signup. An empty array uses the store's checkout defaults.
+     * Existing subscriptions keep their selected method. maxItems: 25. uniqueItems: true. []
+     * (Value): string. minLength: 1. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
+     */
+    "subscription_delivery_method_ids"?: Array<string>;
+    /**
+     * Individual variants the offer covers. At most 100. Send at least one product or variant. A
+     * variant can be in only one active offer; an overlap returns `409 ALREADY_EXISTS` naming the
+     * other offer. maxItems: 100. uniqueItems: true. [] (Value): string. minLength: 1. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_ids"?: Array<string>;
+};
+/** The `bundle` variant of `UpdateSubscriptionPlanLineItemInput`. */
+export type UpdateSubscriptionPlanLineItemInputBundle = ({
+    /**
+     * Whether buyers may adjust this line quantity. Defaults to false. At most one line per plan
+     * may allow adjustment. Default: false.
+     */
+    "allow_quantity_adjustment"?: boolean;
+    /**
+     * ID of the catalog bundle to sell on this line. Send it with `type` bundle and without
+     * `variant_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from
+     * the bundle. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
+     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
+     */
+    "bundle_id": string;
+    /**
+     * Description of the line. Optional on a custom line, and not allowed on a variant or bundle
+     * line, which take the catalog description. minLength: 1.
+     */
+    "description"?: string;
+    /**
+     * Maximum buyer quantity. Defaults to 9999. Merchants may set any line quantity from 1 to
+     * 9999. Whole-number quantity; fractional quantities are not supported. Format: int32.
+     * minimum: 1. maximum: 9999. Default: 9999.
+     */
+    "max_quantity"?: number;
+    /**
+     * Minimum buyer quantity. Defaults to 1. The bounds must enclose the plan line quantity.
+     * Whole-number quantity; fractional quantities are not supported. Format: int32. minimum: 1.
+     * maximum: 9999. Default: 1.
+     */
+    "min_quantity"?: number;
+    /**
+     * Modifiers for a variant or bundle line. On a new line, omit to apply the catalog item's
+     * default modifiers. On a retained line with the same variant or bundle, omit to keep its
+     * recorded choices. Changing `variant_id` or `bundle_id` requires `modifiers`. Not allowed on
+     * a custom line, and `null` is rejected. [] (Value): {@link OrderLineItemModifierRequest}. A
+     * modifier selection you supply on a line item: a catalog modifier by ID or a text modifier,
+     * with a quantity. [].metadata (Optional): {@link MetadataMap}. Caller-owned metadata for this
+     * selection, returned on the order line item's modifier. Values can't be empty strings. Keys
+     * starting with flint_ are reserved for Flint, are not returned, and cannot be written through
+     * the public API. Caller-owned key-value data for a new or replaced map. Omit it for no
+     * metadata. Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to
+     * 4096 Unicode code points, and keys plus values total at most 32768 UTF-8 bytes. Values can't
+     * be empty strings, and keys starting with flint_ are reserved for Flint. maxProperties: 50.
+     * [].modifier_id (Optional): string. ID of the existing modifier. Treated as an opaque
+     * resource reference; accepted spellings follow resource ID validation. Its resolved price and
+     * the resulting line subtotal must satisfy the order money ceiling. The amount and every
+     * computed order amount must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects
+     * an input or calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at
+     * the responsible input field. Lower payment option limits can apply. minLength: 1. Example:
+     * "mod_01KEZF7C00SAWDZBQJX5H0XW1S". [].order_line_item_modifier_id (Optional): string.
+     * Existing selection ID to retain during replacement. minLength: 1. pattern:
+     * ^olim_[0-9A-HJKMNP-TV-Z]{26}$. Example: "olim_01KEZF7C00YP0WSZGRAD25EB1Z". [].quantity
+     * (Optional): integer. Whole-number quantity; fractional quantities are not supported. Format:
+     * int64. [].text (Optional): {@link TextModifierRequest}. The text to use. Send it with a
+     * `text` modifier. Text a buyer entered for a text modifier group on an order line item.
+     * [].type (Required): string. Selects the type branch. Value enum: "catalog", "text".
+     * [].oneOf[1] (Value): {@link OrderLineItemModifierInputCatalog}. The `catalog` variant of
+     * `OrderLineItemModifierInput`. [].oneOf[2] (Value): {@link OrderLineItemModifierInputText}.
+     * The `text` variant of `OrderLineItemModifierInput`.
+     */
+    "modifiers"?: Array<(Exclude<OrderLineItemModifierRequest & object, readonly unknown[]>)>;
+    /**
+     * Name of the line. Required for a custom line, and not allowed on a variant or bundle line,
+     * which take the catalog name. Surrounding whitespace is trimmed before length validation. A
+     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
+     */
+    "name"?: string;
+    /**
+     * Whole-number quantity; fractional quantities are not supported. Omission uses 1. Format:
+     * int32. minimum: 1. maximum: 9999. Default: 1.
+     */
+    "quantity"?: number;
+    /**
+     * ID of an existing item on this plan to retain. Omit for a new item. Duplicate IDs and IDs
+     * from other plans are rejected. minLength: 1. Example: "spli_01KEZF7C00H9FGC2KBRF82H87N".
+     */
+    "subscription_plan_line_item_id"?: string;
+    /**
+     * Variants a subscriber can swap this line to. Only for a variant line. At most 25, with no
+     * repeats, none equal to the line's own variant, and all from the same product. On a retained
+     * line with the same variant, omit to keep its current choices. maxItems: 25. uniqueItems:
+     * true. [] (Value): string. minLength: 1. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "swap_variant_ids"?: Array<string>;
+    /**
+     * Whether the line is taxable and its tax category. A custom line needs `taxable` when it
+     * sends `tax`. Not allowed on a variant or bundle line, which take the catalog tax settings. A
+     * line item's tax category and whether it is taxable.
+     */
+    "tax"?: OrderLineItemTax;
+    /**
+     * The kind of line to keep or add. It must match the other fields: `variant` needs
+     * `variant_id`, `bundle` needs `bundle_id`, and `custom` needs `name` and `unit_price_money`.
+     * Value enum: "bundle".
+     */
+    "type": "bundle" | (string & {});
+    /**
+     * Price of one unit, in the plan's currency. Required for a custom line, with an amount above
+     * zero, and not allowed on a variant or bundle line, which take the catalog price. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "unit_price_money"?: MoneyValue;
+    /**
+     * ID of the catalog variant to sell on this line. Send it with `type` variant and without
+     * `bundle_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from the
+     * variant. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id"?: string;
+})
+    & (({
+    /**
+     * The kind of line to keep or add. It must match the other fields: `variant` needs
+     * `variant_id`, `bundle` needs `bundle_id`, and `custom` needs `name` and `unit_price_money`.
+     * Value enum: "bundle".
+     */
+    "type": "bundle" | (string & {});
+    /**
+     * ID of the catalog bundle to sell on this line. Send it with `type` bundle and without
+     * `variant_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from
+     * the bundle. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
+     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
+     */
+    "bundle_id": string;
+}));
+/** The `bundle` variant of `UpdateSubscriptionPlanLineItemInput`. */
+export type UpdateSubscriptionPlanLineItemInputBundleInput = ({
+    /**
+     * Whether buyers may adjust this line quantity. Defaults to false. At most one line per plan
+     * may allow adjustment. Default: false.
+     */
+    "allow_quantity_adjustment"?: boolean;
+    /**
+     * ID of the catalog bundle to sell on this line. Send it with `type` bundle and without
+     * `variant_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from
+     * the bundle. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
+     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
+     */
+    "bundle_id": string;
+    /**
+     * Description of the line. Optional on a custom line, and not allowed on a variant or bundle
+     * line, which take the catalog description. minLength: 1.
+     */
+    "description"?: string;
+    /**
+     * Maximum buyer quantity. Defaults to 9999. Merchants may set any line quantity from 1 to
+     * 9999. Whole-number quantity; fractional quantities are not supported. Format: int32.
+     * minimum: 1. maximum: 9999. Default: 9999.
+     */
+    "max_quantity"?: number;
+    /**
+     * Minimum buyer quantity. Defaults to 1. The bounds must enclose the plan line quantity.
+     * Whole-number quantity; fractional quantities are not supported. Format: int32. minimum: 1.
+     * maximum: 9999. Default: 1.
+     */
+    "min_quantity"?: number;
+    /**
+     * Modifiers for a variant or bundle line. On a new line, omit to apply the catalog item's
+     * default modifiers. On a retained line with the same variant or bundle, omit to keep its
+     * recorded choices. Changing `variant_id` or `bundle_id` requires `modifiers`. Not allowed on
+     * a custom line, and `null` is rejected. [] (Value): {@link
+     * OrderLineItemModifierRequestModelInput}. A modifier selection you supply on a line item: a
+     * catalog modifier by ID or a text modifier, with a quantity. [].metadata (Optional): {@link
+     * MetadataRequestInput}. Caller-owned metadata for this selection, returned on the order line
+     * item's modifier. Values can't be empty strings. Keys starting with flint_ are reserved for
+     * Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50. [].modifier_id (Optional):
+     * string. ID of the existing modifier. Treated as an opaque resource reference; accepted
+     * spellings follow resource ID validation. Its resolved price and the resulting line subtotal
+     * must satisfy the order money ceiling. The amount and every computed order amount must not
+     * exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or calculation above
+     * this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the responsible input field.
+     * Lower payment option limits can apply. minLength: 1. Example:
+     * "mod_01KEZF7C00SAWDZBQJX5H0XW1S". [].order_line_item_modifier_id (Optional): string.
+     * Existing selection ID to retain during replacement. minLength: 1. pattern:
+     * ^olim_[0-9A-HJKMNP-TV-Z]{26}$. Example: "olim_01KEZF7C00YP0WSZGRAD25EB1Z". [].quantity
+     * (Optional): integer. Whole-number quantity; fractional quantities are not supported. Format:
+     * int64. [].text (Optional): {@link TextModifierRequestInput}. The text to use. Send it with a
+     * `text` modifier. Text a buyer entered for a text modifier group on an order line item.
+     * [].type (Required): string. Selects the type branch. Value enum: "catalog", "text".
+     * [].oneOf[1] (Value): {@link OrderLineItemModifierInputCatalogRequestInput}. The `catalog`
+     * variant of `OrderLineItemModifierInput`. [].oneOf[2] (Value): {@link
+     * OrderLineItemModifierInputTextRequestInput}. The `text` variant of
+     * `OrderLineItemModifierInput`.
+     */
+    "modifiers"?: Array<(Exclude<OrderLineItemModifierRequestModelInput & object, readonly unknown[]>)
+        & (({
+        "order_line_item_modifier_id"?: never;
+    }))>;
+    /**
+     * Name of the line. Required for a custom line, and not allowed on a variant or bundle line,
+     * which take the catalog name. Surrounding whitespace is trimmed before length validation. A
+     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
+     */
+    "name"?: string;
+    /**
+     * Whole-number quantity; fractional quantities are not supported. Omission uses 1. Format:
+     * int32. minimum: 1. maximum: 9999. Default: 1.
+     */
+    "quantity"?: number;
+    /**
+     * ID of an existing item on this plan to retain. Omit for a new item. Duplicate IDs and IDs
+     * from other plans are rejected. minLength: 1. Example: "spli_01KEZF7C00H9FGC2KBRF82H87N".
+     */
+    "subscription_plan_line_item_id"?: string;
+    /**
+     * Variants a subscriber can swap this line to. Only for a variant line. At most 25, with no
+     * repeats, none equal to the line's own variant, and all from the same product. On a retained
+     * line with the same variant, omit to keep its current choices. maxItems: 25. uniqueItems:
+     * true. [] (Value): string. minLength: 1. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "swap_variant_ids"?: Array<string>;
+    /**
+     * Whether the line is taxable and its tax category. A custom line needs `taxable` when it
+     * sends `tax`. Not allowed on a variant or bundle line, which take the catalog tax settings. A
+     * line item's tax category and whether it is taxable.
+     */
+    "tax"?: OrderLineItemTaxRequestInput;
+    /**
+     * The kind of line to keep or add. It must match the other fields: `variant` needs
+     * `variant_id`, `bundle` needs `bundle_id`, and `custom` needs `name` and `unit_price_money`.
+     * Value enum: "bundle".
+     */
+    "type": "bundle";
+    /**
+     * Price of one unit, in the plan's currency. Required for a custom line, with an amount above
+     * zero, and not allowed on a variant or bundle line, which take the catalog price. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "unit_price_money"?: MoneyValueInput;
+    /**
+     * ID of the catalog variant to sell on this line. Send it with `type` variant and without
+     * `bundle_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from the
+     * variant. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id"?: string;
+})
+    & (({
+    /**
+     * The kind of line to keep or add. It must match the other fields: `variant` needs
+     * `variant_id`, `bundle` needs `bundle_id`, and `custom` needs `name` and `unit_price_money`.
+     * Value enum: "bundle".
+     */
+    "type": ("bundle") & ("bundle");
+    /**
+     * ID of the catalog bundle to sell on this line. Send it with `type` bundle and without
+     * `variant_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from
+     * the bundle. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
+     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
+     */
+    "bundle_id": string;
+})
+    & (({
+    "variant_id"?: never;
+})
+    & ({
+    "name"?: never;
+})
+    & ({
+    "unit_price_money"?: never;
+})
+    & ({
+    "description"?: never;
+})
+    & ({
+    "tax"?: never;
+})));
+/** The `custom` variant of `UpdateSubscriptionPlanLineItemInput`. */
+export type UpdateSubscriptionPlanLineItemInputCustom = ({
+    /**
+     * Whether buyers may adjust this line quantity. Defaults to false. At most one line per plan
+     * may allow adjustment. Default: false.
+     */
+    "allow_quantity_adjustment"?: boolean;
+    /**
+     * ID of the catalog bundle to sell on this line. Send it with `type` bundle and without
+     * `variant_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from
+     * the bundle. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
+     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
+     */
+    "bundle_id"?: string;
+    /**
+     * Description of the line. Optional on a custom line, and not allowed on a variant or bundle
+     * line, which take the catalog description. minLength: 1.
+     */
+    "description"?: string;
+    /**
+     * Maximum buyer quantity. Defaults to 9999. Merchants may set any line quantity from 1 to
+     * 9999. Whole-number quantity; fractional quantities are not supported. Format: int32.
+     * minimum: 1. maximum: 9999. Default: 9999.
+     */
+    "max_quantity"?: number;
+    /**
+     * Minimum buyer quantity. Defaults to 1. The bounds must enclose the plan line quantity.
+     * Whole-number quantity; fractional quantities are not supported. Format: int32. minimum: 1.
+     * maximum: 9999. Default: 1.
+     */
+    "min_quantity"?: number;
+    /**
+     * Modifiers for a variant or bundle line. On a new line, omit to apply the catalog item's
+     * default modifiers. On a retained line with the same variant or bundle, omit to keep its
+     * recorded choices. Changing `variant_id` or `bundle_id` requires `modifiers`. Not allowed on
+     * a custom line, and `null` is rejected. [] (Value): {@link OrderLineItemModifierRequest}. A
+     * modifier selection you supply on a line item: a catalog modifier by ID or a text modifier,
+     * with a quantity. [].metadata (Optional): {@link MetadataMap}. Caller-owned metadata for this
+     * selection, returned on the order line item's modifier. Values can't be empty strings. Keys
+     * starting with flint_ are reserved for Flint, are not returned, and cannot be written through
+     * the public API. Caller-owned key-value data for a new or replaced map. Omit it for no
+     * metadata. Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to
+     * 4096 Unicode code points, and keys plus values total at most 32768 UTF-8 bytes. Values can't
+     * be empty strings, and keys starting with flint_ are reserved for Flint. maxProperties: 50.
+     * [].modifier_id (Optional): string. ID of the existing modifier. Treated as an opaque
+     * resource reference; accepted spellings follow resource ID validation. Its resolved price and
+     * the resulting line subtotal must satisfy the order money ceiling. The amount and every
+     * computed order amount must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects
+     * an input or calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at
+     * the responsible input field. Lower payment option limits can apply. minLength: 1. Example:
+     * "mod_01KEZF7C00SAWDZBQJX5H0XW1S". [].order_line_item_modifier_id (Optional): string.
+     * Existing selection ID to retain during replacement. minLength: 1. pattern:
+     * ^olim_[0-9A-HJKMNP-TV-Z]{26}$. Example: "olim_01KEZF7C00YP0WSZGRAD25EB1Z". [].quantity
+     * (Optional): integer. Whole-number quantity; fractional quantities are not supported. Format:
+     * int64. [].text (Optional): {@link TextModifierRequest}. The text to use. Send it with a
+     * `text` modifier. Text a buyer entered for a text modifier group on an order line item.
+     * [].type (Required): string. Selects the type branch. Value enum: "catalog", "text".
+     * [].oneOf[1] (Value): {@link OrderLineItemModifierInputCatalog}. The `catalog` variant of
+     * `OrderLineItemModifierInput`. [].oneOf[2] (Value): {@link OrderLineItemModifierInputText}.
+     * The `text` variant of `OrderLineItemModifierInput`.
+     */
+    "modifiers"?: Array<(Exclude<OrderLineItemModifierRequest & object, readonly unknown[]>)>;
+    /**
+     * Name of the line. Required for a custom line, and not allowed on a variant or bundle line,
+     * which take the catalog name. Surrounding whitespace is trimmed before length validation. A
+     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
+     */
+    "name": string;
+    /**
+     * Whole-number quantity; fractional quantities are not supported. Omission uses 1. Format:
+     * int32. minimum: 1. maximum: 9999. Default: 1.
+     */
+    "quantity"?: number;
+    /**
+     * ID of an existing item on this plan to retain. Omit for a new item. Duplicate IDs and IDs
+     * from other plans are rejected. minLength: 1. Example: "spli_01KEZF7C00H9FGC2KBRF82H87N".
+     */
+    "subscription_plan_line_item_id"?: string;
+    /**
+     * Variants a subscriber can swap this line to. Only for a variant line. At most 25, with no
+     * repeats, none equal to the line's own variant, and all from the same product. On a retained
+     * line with the same variant, omit to keep its current choices. maxItems: 25. uniqueItems:
+     * true. [] (Value): string. minLength: 1. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "swap_variant_ids"?: Array<string>;
+    /**
+     * Whether the line is taxable and its tax category. A custom line needs `taxable` when it
+     * sends `tax`. Not allowed on a variant or bundle line, which take the catalog tax settings. A
+     * line item's tax category and whether it is taxable.
+     */
+    "tax"?: OrderLineItemTax;
+    /**
+     * The kind of line to keep or add. It must match the other fields: `variant` needs
+     * `variant_id`, `bundle` needs `bundle_id`, and `custom` needs `name` and `unit_price_money`.
+     * Value enum: "custom".
+     */
+    "type": "custom" | (string & {});
+    /**
+     * Price of one unit, in the plan's currency. Required for a custom line, with an amount above
+     * zero, and not allowed on a variant or bundle line, which take the catalog price. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "unit_price_money": MoneyValue;
+    /**
+     * ID of the catalog variant to sell on this line. Send it with `type` variant and without
+     * `bundle_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from the
+     * variant. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id"?: string;
+})
+    & (({
+    /**
+     * The kind of line to keep or add. It must match the other fields: `variant` needs
+     * `variant_id`, `bundle` needs `bundle_id`, and `custom` needs `name` and `unit_price_money`.
+     * Value enum: "custom".
+     */
+    "type": "custom" | (string & {});
+    /**
+     * Name of the line. Required for a custom line, and not allowed on a variant or bundle line,
+     * which take the catalog name. Surrounding whitespace is trimmed before length validation. A
+     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
+     */
+    "name": string;
+    /**
+     * Price of one unit, in the plan's currency. Required for a custom line, with an amount above
+     * zero, and not allowed on a variant or bundle line, which take the catalog price. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "unit_price_money": MoneyValue;
+}));
+/** The `custom` variant of `UpdateSubscriptionPlanLineItemInput`. */
+export type UpdateSubscriptionPlanLineItemInputCustomInput = ({
+    /**
+     * Whether buyers may adjust this line quantity. Defaults to false. At most one line per plan
+     * may allow adjustment. Default: false.
+     */
+    "allow_quantity_adjustment"?: boolean;
+    /**
+     * ID of the catalog bundle to sell on this line. Send it with `type` bundle and without
+     * `variant_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from
+     * the bundle. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
+     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
+     */
+    "bundle_id"?: string;
+    /**
+     * Description of the line. Optional on a custom line, and not allowed on a variant or bundle
+     * line, which take the catalog description. minLength: 1.
+     */
+    "description"?: string;
+    /**
+     * Maximum buyer quantity. Defaults to 9999. Merchants may set any line quantity from 1 to
+     * 9999. Whole-number quantity; fractional quantities are not supported. Format: int32.
+     * minimum: 1. maximum: 9999. Default: 9999.
+     */
+    "max_quantity"?: number;
+    /**
+     * Minimum buyer quantity. Defaults to 1. The bounds must enclose the plan line quantity.
+     * Whole-number quantity; fractional quantities are not supported. Format: int32. minimum: 1.
+     * maximum: 9999. Default: 1.
+     */
+    "min_quantity"?: number;
+    /**
+     * Modifiers for a variant or bundle line. On a new line, omit to apply the catalog item's
+     * default modifiers. On a retained line with the same variant or bundle, omit to keep its
+     * recorded choices. Changing `variant_id` or `bundle_id` requires `modifiers`. Not allowed on
+     * a custom line, and `null` is rejected. [] (Value): {@link
+     * OrderLineItemModifierRequestModelInput}. A modifier selection you supply on a line item: a
+     * catalog modifier by ID or a text modifier, with a quantity. [].metadata (Optional): {@link
+     * MetadataRequestInput}. Caller-owned metadata for this selection, returned on the order line
+     * item's modifier. Values can't be empty strings. Keys starting with flint_ are reserved for
+     * Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50. [].modifier_id (Optional):
+     * string. ID of the existing modifier. Treated as an opaque resource reference; accepted
+     * spellings follow resource ID validation. Its resolved price and the resulting line subtotal
+     * must satisfy the order money ceiling. The amount and every computed order amount must not
+     * exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or calculation above
+     * this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the responsible input field.
+     * Lower payment option limits can apply. minLength: 1. Example:
+     * "mod_01KEZF7C00SAWDZBQJX5H0XW1S". [].order_line_item_modifier_id (Optional): string.
+     * Existing selection ID to retain during replacement. minLength: 1. pattern:
+     * ^olim_[0-9A-HJKMNP-TV-Z]{26}$. Example: "olim_01KEZF7C00YP0WSZGRAD25EB1Z". [].quantity
+     * (Optional): integer. Whole-number quantity; fractional quantities are not supported. Format:
+     * int64. [].text (Optional): {@link TextModifierRequestInput}. The text to use. Send it with a
+     * `text` modifier. Text a buyer entered for a text modifier group on an order line item.
+     * [].type (Required): string. Selects the type branch. Value enum: "catalog", "text".
+     * [].oneOf[1] (Value): {@link OrderLineItemModifierInputCatalogRequestInput}. The `catalog`
+     * variant of `OrderLineItemModifierInput`. [].oneOf[2] (Value): {@link
+     * OrderLineItemModifierInputTextRequestInput}. The `text` variant of
+     * `OrderLineItemModifierInput`.
+     */
+    "modifiers"?: Array<(Exclude<OrderLineItemModifierRequestModelInput & object, readonly unknown[]>)
+        & (({
+        "order_line_item_modifier_id"?: never;
+    }))>;
+    /**
+     * Name of the line. Required for a custom line, and not allowed on a variant or bundle line,
+     * which take the catalog name. Surrounding whitespace is trimmed before length validation. A
+     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
+     */
+    "name": string;
+    /**
+     * Whole-number quantity; fractional quantities are not supported. Omission uses 1. Format:
+     * int32. minimum: 1. maximum: 9999. Default: 1.
+     */
+    "quantity"?: number;
+    /**
+     * ID of an existing item on this plan to retain. Omit for a new item. Duplicate IDs and IDs
+     * from other plans are rejected. minLength: 1. Example: "spli_01KEZF7C00H9FGC2KBRF82H87N".
+     */
+    "subscription_plan_line_item_id"?: string;
+    /**
+     * Variants a subscriber can swap this line to. Only for a variant line. At most 25, with no
+     * repeats, none equal to the line's own variant, and all from the same product. On a retained
+     * line with the same variant, omit to keep its current choices. maxItems: 25. uniqueItems:
+     * true. [] (Value): string. minLength: 1. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "swap_variant_ids"?: Array<string>;
+    /**
+     * Whether the line is taxable and its tax category. A custom line needs `taxable` when it
+     * sends `tax`. Not allowed on a variant or bundle line, which take the catalog tax settings. A
+     * line item's tax category and whether it is taxable.
+     */
+    "tax"?: OrderLineItemTaxRequestInput;
+    /**
+     * The kind of line to keep or add. It must match the other fields: `variant` needs
+     * `variant_id`, `bundle` needs `bundle_id`, and `custom` needs `name` and `unit_price_money`.
+     * Value enum: "custom".
+     */
+    "type": "custom";
+    /**
+     * Price of one unit, in the plan's currency. Required for a custom line, with an amount above
+     * zero, and not allowed on a variant or bundle line, which take the catalog price. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "unit_price_money": MoneyValueInput;
+    /**
+     * ID of the catalog variant to sell on this line. Send it with `type` variant and without
+     * `bundle_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from the
+     * variant. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id"?: string;
+})
+    & (({
+    /**
+     * The kind of line to keep or add. It must match the other fields: `variant` needs
+     * `variant_id`, `bundle` needs `bundle_id`, and `custom` needs `name` and `unit_price_money`.
+     * Value enum: "custom".
+     */
+    "type": ("custom") & ("custom");
+    /**
+     * Name of the line. Required for a custom line, and not allowed on a variant or bundle line,
+     * which take the catalog name. Surrounding whitespace is trimmed before length validation. A
+     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
+     */
+    "name": string;
+    /**
+     * Price of one unit, in the plan's currency. Required for a custom line, with an amount above
+     * zero, and not allowed on a variant or bundle line, which take the catalog price. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "unit_price_money": MoneyValueInput;
+})
+    & (({
+    "variant_id"?: never;
+}) & ({
+    "bundle_id"?: never;
+})));
+/** The `variant` variant of `UpdateSubscriptionPlanLineItemInput`. */
+export type UpdateSubscriptionPlanLineItemInputVariant = ({
+    /**
+     * Whether buyers may adjust this line quantity. Defaults to false. At most one line per plan
+     * may allow adjustment. Default: false.
+     */
+    "allow_quantity_adjustment"?: boolean;
+    /**
+     * ID of the catalog bundle to sell on this line. Send it with `type` bundle and without
+     * `variant_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from
+     * the bundle. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
+     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
+     */
+    "bundle_id"?: string;
+    /**
+     * Description of the line. Optional on a custom line, and not allowed on a variant or bundle
+     * line, which take the catalog description. minLength: 1.
+     */
+    "description"?: string;
+    /**
+     * Maximum buyer quantity. Defaults to 9999. Merchants may set any line quantity from 1 to
+     * 9999. Whole-number quantity; fractional quantities are not supported. Format: int32.
+     * minimum: 1. maximum: 9999. Default: 9999.
+     */
+    "max_quantity"?: number;
+    /**
+     * Minimum buyer quantity. Defaults to 1. The bounds must enclose the plan line quantity.
+     * Whole-number quantity; fractional quantities are not supported. Format: int32. minimum: 1.
+     * maximum: 9999. Default: 1.
+     */
+    "min_quantity"?: number;
+    /**
+     * Modifiers for a variant or bundle line. On a new line, omit to apply the catalog item's
+     * default modifiers. On a retained line with the same variant or bundle, omit to keep its
+     * recorded choices. Changing `variant_id` or `bundle_id` requires `modifiers`. Not allowed on
+     * a custom line, and `null` is rejected. [] (Value): {@link OrderLineItemModifierRequest}. A
+     * modifier selection you supply on a line item: a catalog modifier by ID or a text modifier,
+     * with a quantity. [].metadata (Optional): {@link MetadataMap}. Caller-owned metadata for this
+     * selection, returned on the order line item's modifier. Values can't be empty strings. Keys
+     * starting with flint_ are reserved for Flint, are not returned, and cannot be written through
+     * the public API. Caller-owned key-value data for a new or replaced map. Omit it for no
+     * metadata. Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to
+     * 4096 Unicode code points, and keys plus values total at most 32768 UTF-8 bytes. Values can't
+     * be empty strings, and keys starting with flint_ are reserved for Flint. maxProperties: 50.
+     * [].modifier_id (Optional): string. ID of the existing modifier. Treated as an opaque
+     * resource reference; accepted spellings follow resource ID validation. Its resolved price and
+     * the resulting line subtotal must satisfy the order money ceiling. The amount and every
+     * computed order amount must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects
+     * an input or calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at
+     * the responsible input field. Lower payment option limits can apply. minLength: 1. Example:
+     * "mod_01KEZF7C00SAWDZBQJX5H0XW1S". [].order_line_item_modifier_id (Optional): string.
+     * Existing selection ID to retain during replacement. minLength: 1. pattern:
+     * ^olim_[0-9A-HJKMNP-TV-Z]{26}$. Example: "olim_01KEZF7C00YP0WSZGRAD25EB1Z". [].quantity
+     * (Optional): integer. Whole-number quantity; fractional quantities are not supported. Format:
+     * int64. [].text (Optional): {@link TextModifierRequest}. The text to use. Send it with a
+     * `text` modifier. Text a buyer entered for a text modifier group on an order line item.
+     * [].type (Required): string. Selects the type branch. Value enum: "catalog", "text".
+     * [].oneOf[1] (Value): {@link OrderLineItemModifierInputCatalog}. The `catalog` variant of
+     * `OrderLineItemModifierInput`. [].oneOf[2] (Value): {@link OrderLineItemModifierInputText}.
+     * The `text` variant of `OrderLineItemModifierInput`.
+     */
+    "modifiers"?: Array<(Exclude<OrderLineItemModifierRequest & object, readonly unknown[]>)>;
+    /**
+     * Name of the line. Required for a custom line, and not allowed on a variant or bundle line,
+     * which take the catalog name. Surrounding whitespace is trimmed before length validation. A
+     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
+     */
+    "name"?: string;
+    /**
+     * Whole-number quantity; fractional quantities are not supported. Omission uses 1. Format:
+     * int32. minimum: 1. maximum: 9999. Default: 1.
+     */
+    "quantity"?: number;
+    /**
+     * ID of an existing item on this plan to retain. Omit for a new item. Duplicate IDs and IDs
+     * from other plans are rejected. minLength: 1. Example: "spli_01KEZF7C00H9FGC2KBRF82H87N".
+     */
+    "subscription_plan_line_item_id"?: string;
+    /**
+     * Variants a subscriber can swap this line to. Only for a variant line. At most 25, with no
+     * repeats, none equal to the line's own variant, and all from the same product. On a retained
+     * line with the same variant, omit to keep its current choices. maxItems: 25. uniqueItems:
+     * true. [] (Value): string. minLength: 1. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "swap_variant_ids"?: Array<string>;
+    /**
+     * Whether the line is taxable and its tax category. A custom line needs `taxable` when it
+     * sends `tax`. Not allowed on a variant or bundle line, which take the catalog tax settings. A
+     * line item's tax category and whether it is taxable.
+     */
+    "tax"?: OrderLineItemTax;
+    /**
+     * The kind of line to keep or add. It must match the other fields: `variant` needs
+     * `variant_id`, `bundle` needs `bundle_id`, and `custom` needs `name` and `unit_price_money`.
+     * Value enum: "variant".
+     */
+    "type": "variant" | (string & {});
+    /**
+     * Price of one unit, in the plan's currency. Required for a custom line, with an amount above
+     * zero, and not allowed on a variant or bundle line, which take the catalog price. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "unit_price_money"?: MoneyValue;
+    /**
+     * ID of the catalog variant to sell on this line. Send it with `type` variant and without
+     * `bundle_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from the
+     * variant. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id": string;
+})
+    & (({
+    /**
+     * The kind of line to keep or add. It must match the other fields: `variant` needs
+     * `variant_id`, `bundle` needs `bundle_id`, and `custom` needs `name` and `unit_price_money`.
+     * Value enum: "variant".
+     */
+    "type": "variant" | (string & {});
+    /**
+     * ID of the catalog variant to sell on this line. Send it with `type` variant and without
+     * `bundle_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from the
+     * variant. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id": string;
+}));
+/** The `variant` variant of `UpdateSubscriptionPlanLineItemInput`. */
+export type UpdateSubscriptionPlanLineItemInputVariantInput = ({
+    /**
+     * Whether buyers may adjust this line quantity. Defaults to false. At most one line per plan
+     * may allow adjustment. Default: false.
+     */
+    "allow_quantity_adjustment"?: boolean;
+    /**
+     * ID of the catalog bundle to sell on this line. Send it with `type` bundle and without
+     * `variant_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from
+     * the bundle. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
+     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
+     */
+    "bundle_id"?: string;
+    /**
+     * Description of the line. Optional on a custom line, and not allowed on a variant or bundle
+     * line, which take the catalog description. minLength: 1.
+     */
+    "description"?: string;
+    /**
+     * Maximum buyer quantity. Defaults to 9999. Merchants may set any line quantity from 1 to
+     * 9999. Whole-number quantity; fractional quantities are not supported. Format: int32.
+     * minimum: 1. maximum: 9999. Default: 9999.
+     */
+    "max_quantity"?: number;
+    /**
+     * Minimum buyer quantity. Defaults to 1. The bounds must enclose the plan line quantity.
+     * Whole-number quantity; fractional quantities are not supported. Format: int32. minimum: 1.
+     * maximum: 9999. Default: 1.
+     */
+    "min_quantity"?: number;
+    /**
+     * Modifiers for a variant or bundle line. On a new line, omit to apply the catalog item's
+     * default modifiers. On a retained line with the same variant or bundle, omit to keep its
+     * recorded choices. Changing `variant_id` or `bundle_id` requires `modifiers`. Not allowed on
+     * a custom line, and `null` is rejected. [] (Value): {@link
+     * OrderLineItemModifierRequestModelInput}. A modifier selection you supply on a line item: a
+     * catalog modifier by ID or a text modifier, with a quantity. [].metadata (Optional): {@link
+     * MetadataRequestInput}. Caller-owned metadata for this selection, returned on the order line
+     * item's modifier. Values can't be empty strings. Keys starting with flint_ are reserved for
+     * Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50. [].modifier_id (Optional):
+     * string. ID of the existing modifier. Treated as an opaque resource reference; accepted
+     * spellings follow resource ID validation. Its resolved price and the resulting line subtotal
+     * must satisfy the order money ceiling. The amount and every computed order amount must not
+     * exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or calculation above
+     * this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the responsible input field.
+     * Lower payment option limits can apply. minLength: 1. Example:
+     * "mod_01KEZF7C00SAWDZBQJX5H0XW1S". [].order_line_item_modifier_id (Optional): string.
+     * Existing selection ID to retain during replacement. minLength: 1. pattern:
+     * ^olim_[0-9A-HJKMNP-TV-Z]{26}$. Example: "olim_01KEZF7C00YP0WSZGRAD25EB1Z". [].quantity
+     * (Optional): integer. Whole-number quantity; fractional quantities are not supported. Format:
+     * int64. [].text (Optional): {@link TextModifierRequestInput}. The text to use. Send it with a
+     * `text` modifier. Text a buyer entered for a text modifier group on an order line item.
+     * [].type (Required): string. Selects the type branch. Value enum: "catalog", "text".
+     * [].oneOf[1] (Value): {@link OrderLineItemModifierInputCatalogRequestInput}. The `catalog`
+     * variant of `OrderLineItemModifierInput`. [].oneOf[2] (Value): {@link
+     * OrderLineItemModifierInputTextRequestInput}. The `text` variant of
+     * `OrderLineItemModifierInput`.
+     */
+    "modifiers"?: Array<(Exclude<OrderLineItemModifierRequestModelInput & object, readonly unknown[]>)
+        & (({
+        "order_line_item_modifier_id"?: never;
+    }))>;
+    /**
+     * Name of the line. Required for a custom line, and not allowed on a variant or bundle line,
+     * which take the catalog name. Surrounding whitespace is trimmed before length validation. A
+     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
+     */
+    "name"?: string;
+    /**
+     * Whole-number quantity; fractional quantities are not supported. Omission uses 1. Format:
+     * int32. minimum: 1. maximum: 9999. Default: 1.
+     */
+    "quantity"?: number;
+    /**
+     * ID of an existing item on this plan to retain. Omit for a new item. Duplicate IDs and IDs
+     * from other plans are rejected. minLength: 1. Example: "spli_01KEZF7C00H9FGC2KBRF82H87N".
+     */
+    "subscription_plan_line_item_id"?: string;
+    /**
+     * Variants a subscriber can swap this line to. Only for a variant line. At most 25, with no
+     * repeats, none equal to the line's own variant, and all from the same product. On a retained
+     * line with the same variant, omit to keep its current choices. maxItems: 25. uniqueItems:
+     * true. [] (Value): string. minLength: 1. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "swap_variant_ids"?: Array<string>;
+    /**
+     * Whether the line is taxable and its tax category. A custom line needs `taxable` when it
+     * sends `tax`. Not allowed on a variant or bundle line, which take the catalog tax settings. A
+     * line item's tax category and whether it is taxable.
+     */
+    "tax"?: OrderLineItemTaxRequestInput;
+    /**
+     * The kind of line to keep or add. It must match the other fields: `variant` needs
+     * `variant_id`, `bundle` needs `bundle_id`, and `custom` needs `name` and `unit_price_money`.
+     * Value enum: "variant".
+     */
+    "type": "variant";
+    /**
+     * Price of one unit, in the plan's currency. Required for a custom line, with an amount above
+     * zero, and not allowed on a variant or bundle line, which take the catalog price. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "unit_price_money"?: MoneyValueInput;
+    /**
+     * ID of the catalog variant to sell on this line. Send it with `type` variant and without
+     * `bundle_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from the
+     * variant. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id": string;
+})
+    & (({
+    /**
+     * The kind of line to keep or add. It must match the other fields: `variant` needs
+     * `variant_id`, `bundle` needs `bundle_id`, and `custom` needs `name` and `unit_price_money`.
+     * Value enum: "variant".
+     */
+    "type": ("variant") & ("variant");
+    /**
+     * ID of the catalog variant to sell on this line. Send it with `type` variant and without
+     * `bundle_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from the
+     * variant. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id": string;
+})
+    & (({
+    "bundle_id"?: never;
+})
+    & ({
+    "name"?: never;
+})
+    & ({
+    "unit_price_money"?: never;
+})
+    & ({
+    "description"?: never;
+})
+    & ({
+    "tax"?: never;
+})));
+/**
+ * A line item to keep or add when updating a subscription plan. Include
+ * `subscription_plan_line_item_id` to keep an existing one.
+ */
+export type UpdateSubscriptionPlanLineItemRequest = ({
+    /**
+     * Whether buyers may adjust this line quantity. Defaults to false. At most one line per plan
+     * may allow adjustment. Default: false.
+     */
+    "allow_quantity_adjustment"?: boolean;
+    /**
+     * ID of the catalog bundle to sell on this line. Send it with `type` bundle and without
+     * `variant_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from
+     * the bundle. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
+     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
+     */
+    "bundle_id"?: string;
+    /**
+     * Description of the line. Optional on a custom line, and not allowed on a variant or bundle
+     * line, which take the catalog description. minLength: 1.
+     */
+    "description"?: string;
+    /**
+     * Maximum buyer quantity. Defaults to 9999. Merchants may set any line quantity from 1 to
+     * 9999. Whole-number quantity; fractional quantities are not supported. Format: int32.
+     * minimum: 1. maximum: 9999. Default: 9999.
+     */
+    "max_quantity"?: number;
+    /**
+     * Minimum buyer quantity. Defaults to 1. The bounds must enclose the plan line quantity.
+     * Whole-number quantity; fractional quantities are not supported. Format: int32. minimum: 1.
+     * maximum: 9999. Default: 1.
+     */
+    "min_quantity"?: number;
+    /**
+     * Modifiers for a variant or bundle line. On a new line, omit to apply the catalog item's
+     * default modifiers. On a retained line with the same variant or bundle, omit to keep its
+     * recorded choices. Changing `variant_id` or `bundle_id` requires `modifiers`. Not allowed on
+     * a custom line, and `null` is rejected. [] (Value): {@link OrderLineItemModifierRequest}. A
+     * modifier selection you supply on a line item: a catalog modifier by ID or a text modifier,
+     * with a quantity. [].metadata (Optional): {@link MetadataMap}. Caller-owned metadata for this
+     * selection, returned on the order line item's modifier. Values can't be empty strings. Keys
+     * starting with flint_ are reserved for Flint, are not returned, and cannot be written through
+     * the public API. Caller-owned key-value data for a new or replaced map. Omit it for no
+     * metadata. Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to
+     * 4096 Unicode code points, and keys plus values total at most 32768 UTF-8 bytes. Values can't
+     * be empty strings, and keys starting with flint_ are reserved for Flint. maxProperties: 50.
+     * [].modifier_id (Optional): string. ID of the existing modifier. Treated as an opaque
+     * resource reference; accepted spellings follow resource ID validation. Its resolved price and
+     * the resulting line subtotal must satisfy the order money ceiling. The amount and every
+     * computed order amount must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects
+     * an input or calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at
+     * the responsible input field. Lower payment option limits can apply. minLength: 1. Example:
+     * "mod_01KEZF7C00SAWDZBQJX5H0XW1S". [].order_line_item_modifier_id (Optional): string.
+     * Existing selection ID to retain during replacement. minLength: 1. pattern:
+     * ^olim_[0-9A-HJKMNP-TV-Z]{26}$. Example: "olim_01KEZF7C00YP0WSZGRAD25EB1Z". [].quantity
+     * (Optional): integer. Whole-number quantity; fractional quantities are not supported. Format:
+     * int64. [].text (Optional): {@link TextModifierRequest}. The text to use. Send it with a
+     * `text` modifier. Text a buyer entered for a text modifier group on an order line item.
+     * [].type (Required): string. Selects the type branch. Value enum: "catalog", "text".
+     * [].oneOf[1] (Value): {@link OrderLineItemModifierInputCatalog}. The `catalog` variant of
+     * `OrderLineItemModifierInput`. [].oneOf[2] (Value): {@link OrderLineItemModifierInputText}.
+     * The `text` variant of `OrderLineItemModifierInput`.
+     */
+    "modifiers"?: Array<(Exclude<OrderLineItemModifierRequest & object, readonly unknown[]>)>;
+    /**
+     * Name of the line. Required for a custom line, and not allowed on a variant or bundle line,
+     * which take the catalog name. Surrounding whitespace is trimmed before length validation. A
+     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
+     */
+    "name"?: string;
+    /**
+     * Whole-number quantity; fractional quantities are not supported. Omission uses 1. Format:
+     * int32. minimum: 1. maximum: 9999. Default: 1.
+     */
+    "quantity"?: number;
+    /**
+     * ID of an existing item on this plan to retain. Omit for a new item. Duplicate IDs and IDs
+     * from other plans are rejected. minLength: 1. Example: "spli_01KEZF7C00H9FGC2KBRF82H87N".
+     */
+    "subscription_plan_line_item_id"?: string;
+    /**
+     * Variants a subscriber can swap this line to. Only for a variant line. At most 25, with no
+     * repeats, none equal to the line's own variant, and all from the same product. On a retained
+     * line with the same variant, omit to keep its current choices. maxItems: 25. uniqueItems:
+     * true. [] (Value): string. minLength: 1. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "swap_variant_ids"?: Array<string>;
+    /**
+     * Whether the line is taxable and its tax category. A custom line needs `taxable` when it
+     * sends `tax`. Not allowed on a variant or bundle line, which take the catalog tax settings. A
+     * line item's tax category and whether it is taxable.
+     */
+    "tax"?: OrderLineItemTax;
+    /**
+     * The kind of line to keep or add. It must match the other fields: `variant` needs
+     * `variant_id`, `bundle` needs `bundle_id`, and `custom` needs `name` and `unit_price_money`.
+     * Value enum: "variant", "bundle", "custom".
+     */
+    "type": "variant" | "bundle" | "custom" | (string & {});
+    /**
+     * Price of one unit, in the plan's currency. Required for a custom line, with an amount above
+     * zero, and not allowed on a variant or bundle line, which take the catalog price. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "unit_price_money"?: MoneyValue;
+    /**
+     * ID of the catalog variant to sell on this line. Send it with `type` variant and without
+     * `bundle_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from the
+     * variant. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id"?: string;
+})
+    & ((Exclude<UpdateSubscriptionPlanLineItemInputVariant & object, readonly unknown[]>)
+    | (Exclude<UpdateSubscriptionPlanLineItemInputBundle & object, readonly unknown[]>)
+    | (Exclude<UpdateSubscriptionPlanLineItemInputCustom & object, readonly unknown[]>)
+    | (Record<string, unknown>));
+/**
+ * A line item to keep or add when updating a subscription plan. Include
+ * `subscription_plan_line_item_id` to keep an existing one.
+ */
+export type UpdateSubscriptionPlanLineItemRequestInput = ({
+    /**
+     * Whether buyers may adjust this line quantity. Defaults to false. At most one line per plan
+     * may allow adjustment. Default: false.
+     */
+    "allow_quantity_adjustment"?: boolean;
+    /**
+     * ID of the catalog bundle to sell on this line. Send it with `type` bundle and without
+     * `variant_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from
+     * the bundle. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
+     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
+     */
+    "bundle_id"?: string;
+    /**
+     * Description of the line. Optional on a custom line, and not allowed on a variant or bundle
+     * line, which take the catalog description. minLength: 1.
+     */
+    "description"?: string;
+    /**
+     * Maximum buyer quantity. Defaults to 9999. Merchants may set any line quantity from 1 to
+     * 9999. Whole-number quantity; fractional quantities are not supported. Format: int32.
+     * minimum: 1. maximum: 9999. Default: 9999.
+     */
+    "max_quantity"?: number;
+    /**
+     * Minimum buyer quantity. Defaults to 1. The bounds must enclose the plan line quantity.
+     * Whole-number quantity; fractional quantities are not supported. Format: int32. minimum: 1.
+     * maximum: 9999. Default: 1.
+     */
+    "min_quantity"?: number;
+    /**
+     * Modifiers for a variant or bundle line. On a new line, omit to apply the catalog item's
+     * default modifiers. On a retained line with the same variant or bundle, omit to keep its
+     * recorded choices. Changing `variant_id` or `bundle_id` requires `modifiers`. Not allowed on
+     * a custom line, and `null` is rejected. [] (Value): {@link
+     * OrderLineItemModifierRequestModelInput}. A modifier selection you supply on a line item: a
+     * catalog modifier by ID or a text modifier, with a quantity. [].metadata (Optional): {@link
+     * MetadataRequestInput}. Caller-owned metadata for this selection, returned on the order line
+     * item's modifier. Values can't be empty strings. Keys starting with flint_ are reserved for
+     * Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50. [].modifier_id (Optional):
+     * string. ID of the existing modifier. Treated as an opaque resource reference; accepted
+     * spellings follow resource ID validation. Its resolved price and the resulting line subtotal
+     * must satisfy the order money ceiling. The amount and every computed order amount must not
+     * exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or calculation above
+     * this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the responsible input field.
+     * Lower payment option limits can apply. minLength: 1. Example:
+     * "mod_01KEZF7C00SAWDZBQJX5H0XW1S". [].order_line_item_modifier_id (Optional): string.
+     * Existing selection ID to retain during replacement. minLength: 1. pattern:
+     * ^olim_[0-9A-HJKMNP-TV-Z]{26}$. Example: "olim_01KEZF7C00YP0WSZGRAD25EB1Z". [].quantity
+     * (Optional): integer. Whole-number quantity; fractional quantities are not supported. Format:
+     * int64. [].text (Optional): {@link TextModifierRequestInput}. The text to use. Send it with a
+     * `text` modifier. Text a buyer entered for a text modifier group on an order line item.
+     * [].type (Required): string. Selects the type branch. Value enum: "catalog", "text".
+     * [].oneOf[1] (Value): {@link OrderLineItemModifierInputCatalogRequestInput}. The `catalog`
+     * variant of `OrderLineItemModifierInput`. [].oneOf[2] (Value): {@link
+     * OrderLineItemModifierInputTextRequestInput}. The `text` variant of
+     * `OrderLineItemModifierInput`.
+     */
+    "modifiers"?: Array<(Exclude<OrderLineItemModifierRequestModelInput & object, readonly unknown[]>)
+        & (({
+        "order_line_item_modifier_id"?: never;
+    }))>;
+    /**
+     * Name of the line. Required for a custom line, and not allowed on a variant or bundle line,
+     * which take the catalog name. Surrounding whitespace is trimmed before length validation. A
+     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
+     */
+    "name"?: string;
+    /**
+     * Whole-number quantity; fractional quantities are not supported. Omission uses 1. Format:
+     * int32. minimum: 1. maximum: 9999. Default: 1.
+     */
+    "quantity"?: number;
+    /**
+     * ID of an existing item on this plan to retain. Omit for a new item. Duplicate IDs and IDs
+     * from other plans are rejected. minLength: 1. Example: "spli_01KEZF7C00H9FGC2KBRF82H87N".
+     */
+    "subscription_plan_line_item_id"?: string;
+    /**
+     * Variants a subscriber can swap this line to. Only for a variant line. At most 25, with no
+     * repeats, none equal to the line's own variant, and all from the same product. On a retained
+     * line with the same variant, omit to keep its current choices. maxItems: 25. uniqueItems:
+     * true. [] (Value): string. minLength: 1. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "swap_variant_ids"?: Array<string>;
+    /**
+     * Whether the line is taxable and its tax category. A custom line needs `taxable` when it
+     * sends `tax`. Not allowed on a variant or bundle line, which take the catalog tax settings. A
+     * line item's tax category and whether it is taxable.
+     */
+    "tax"?: OrderLineItemTaxRequestInput;
+    /**
+     * The kind of line to keep or add. It must match the other fields: `variant` needs
+     * `variant_id`, `bundle` needs `bundle_id`, and `custom` needs `name` and `unit_price_money`.
+     * Value enum: "variant", "bundle", "custom".
+     */
+    "type": "variant" | "bundle" | "custom";
+    /**
+     * Price of one unit, in the plan's currency. Required for a custom line, with an amount above
+     * zero, and not allowed on a variant or bundle line, which take the catalog price. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "unit_price_money"?: MoneyValueInput;
+    /**
+     * ID of the catalog variant to sell on this line. Send it with `type` variant and without
+     * `bundle_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from the
+     * variant. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id"?: string;
+})
+    & ((Exclude<UpdateSubscriptionPlanLineItemInputVariantInput & object, readonly unknown[]>)
+    | (Exclude<UpdateSubscriptionPlanLineItemInputBundleInput & object, readonly unknown[]>)
+    | (Exclude<UpdateSubscriptionPlanLineItemInputCustomInput & object, readonly unknown[]>));
+/** The request body for: Update subscription plan. minProperties: 1. */
+export type UpdateSubscriptionPlanRequest = ({
+    /**
+     * New unit of the plan's default billing period. Omit to keep it. A plan with its own
+     * `billing_interval_options` must list the new default pair among them, so send options that
+     * include it unless they already do. Existing subscriptions keep the interval they already
+     * bill on. Value enum: "daily", "weekly", "monthly", "yearly".
+     */
+    "billing_interval"?: "daily" | "weekly" | "monthly" | "yearly" | (string & {});
+    /**
+     * New number of `billing_interval` units between charges on the plan's default pair, up to
+     * 365. Omit to keep it. The same rule about `billing_interval_options` applies. Format: int32.
+     */
+    "billing_interval_count"?: number;
+    /**
+     * Omission leaves the choices unchanged. Send [] to reset to the plan's default billing
+     * interval and count. Null is invalid. Prices of lines that ship are per delivery. Each option
+     * charges for all deliveries in its period. Use separate plans or promotions for different
+     * prices per interval. maxItems: 12. uniqueItems: true. [] (Value): {@link
+     * SubscriptionIntervalOption}. A billing interval, such as every 2 months, that a plan, offer,
+     * or subscription lets buyers choose. Prices of lines that ship are per delivery, and each
+     * option charges for all deliveries in its period. Without a delivery cadence there is one
+     * delivery per period, so every option bills the same line prices once per period. With a
+     * delivery cadence, a longer period bills more deliveries of the lines that ship; other lines
+     * bill once per period. For a different price per interval with no delivery cadence, create
+     * separate plans.
+     */
+    "billing_interval_options"?: Array<SubscriptionIntervalOption>;
+    /**
+     * A commitment period you agree with the buyer, 1 to 120 months. Flint shows it at checkout
+     * and records it on each new subscription (contract_start_at, contract_end_at). Flint does not
+     * stop the buyer from canceling earlier. Format: int32. minimum: 1. maximum: 120.
+     */
+    "contract_term_months"?: number;
+    /**
+     * Delivery cadence, set together with delivery_interval_count. Null when no separate delivery
+     * cadence is set; one delivery is made per billing period. Each billing option must be a whole
+     * multiple in the same unit family (days/weeks or months/years), with 1 to 24 deliveries per
+     * period. Existing subscriptions keep their frozen cadence. Omit both fields on PATCH to keep
+     * the cadence; send both as null to clear it. Value enum: "daily", "weekly", "monthly",
+     * "yearly", null.
+     */
+    "delivery_interval"?: "daily" | "weekly" | "monthly" | "yearly" | null | (string & {}) | null;
+    /**
+     * Positive number of delivery intervals between deliveries. Set or clear together with
+     * delivery_interval. Null when no separate delivery cadence is set; one delivery is made per
+     * billing period. Format: int32. minimum: 1.
+     */
+    "delivery_interval_count"?: number | null;
+    /** Omission leaves this field unchanged. Null clears it. minLength: 1. */
+    "description"?: string | null;
+    /**
+     * A fee you agree the buyer owes for canceling before the contract term ends. Flint shows it
+     * at checkout and records it on each new subscription, but never charges it. To collect it,
+     * charge the buyer yourself, for example with an order on their saved payment method. Requires
+     * contract_term_months. Monetary amount represented as integer minor units plus an ISO 4217
+     * currency code.
+     */
+    "early_termination_fee_money"?: MoneyValue;
+    /**
+     * Default automatic end for new subscriptions. Counts charged billing cycles, from 1 to 1200.
+     * Send null for no automatic end. Existing subscriptions keep their recorded condition. Null
+     * when no default automatic end is set. anyOf[1] (Value): {@link SubscriptionEndAfterCycles}.
+     * A subscription automatic end measured by the total number of charged billing cycles.
+     * anyOf[2] (Value): null.
+     */
+    "end_after"?: ((SubscriptionEndAfterCycles) | (null));
+    /**
+     * Resource version last read by the caller. Required when replacing an owned collection.
+     * Required when any of these fields is present: images, line_items, plan_change_options.
+     * Format: uint64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * Caller-owned identifier for this resource in an external system. Omission leaves this field
+     * unchanged. Null clears it. minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string | null;
+    /**
+     * Whether checkout buyers can name a gift recipient. Checkout sessions that are already open
+     * keep the setting they were created with.
+     */
+    "gifts_enabled"?: boolean;
+    /**
+     * The complete desired gallery in display order. The first image is primary. Send [] to clear
+     * the gallery. minItems: 0. maxItems: 8. [] (Value): {@link ImageRequest}. An image you supply
+     * by `source_url`, with optional `alt` text and external reference.
+     */
+    "images"?: Array<ImageRequest>;
+    /**
+     * Replaces the plan's routing source. Subscriptions and payment links that already exist keep
+     * the source they copied. It can't be cleared. Where you want inventory routed from: a fixed
+     * Location, an inventory allocation policy, or one policy revision, selected by `type`.
+     */
+    "inventory_routing_source"?: InventoryRoutingSourceRequest;
+    /**
+     * Replaces all owned plan line items atomically. Requires expected_version. Omission leaves
+     * items unchanged; an empty array or null is invalid. Include subscription_plan_line_item_id
+     * to retain an item; omit it for a new server-generated ID. Omitted members are removed.
+     * Existing subscriptions keep their snapshots. Retained catalog items with the same source
+     * keep their catalog snapshot; omitted modifiers keep their recorded choices. minItems: 1. []
+     * (Value): {@link UpdateSubscriptionPlanLineItemRequest}. A line item to keep or add when
+     * updating a subscription plan. Include `subscription_plan_line_item_id` to keep an existing
+     * one.
+     */
+    "line_items"?: Array<UpdateSubscriptionPlanLineItemRequest>;
+    /**
+     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
+     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
+     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
+     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
+     * API. This operation also limits the metadata object you send, before merging: at most 50
+     * keys, counting null deletions, each key 1 to 256 Unicode code points, and at most 32768
+     * UTF-8 bytes of keys plus values. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to
+     * a caller-owned metadata map. Omit the field to leave metadata unchanged. Each key sets a
+     * value, a null value deletes the key, and an empty object makes no change; send null for the
+     * whole field to clear all caller-owned metadata. The resulting map is limited the same way as
+     * MetadataInput: Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points, values are 1
+     * to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8 bytes. Deleting
+     * a key that does not exist is allowed, so the number of operations is not itself the
+     * stored-map limit. Values can't be empty strings, and keys starting with flint_ are reserved
+     * for Flint. maxProperties: 50. Changes to a caller-owned metadata map. Omit the field to
+     * leave metadata unchanged. Each key sets a value, a null value deletes the key, and an empty
+     * object makes no change; send null for the whole field to clear all caller-owned metadata.
+     * The resulting map is limited the same way as MetadataInput: Up to 50 key-value pairs. Keys
+     * are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys plus
+     * values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is allowed, so
+     * the number of operations is not itself the stored-map limit. Values can't be empty strings,
+     * and keys starting with flint_ are reserved for Flint. anyOf[1].* (Value): string or null.
+     * minLength: 1. maxLength: 4096. anyOf[2] (Value): null.
+     */
+    "metadata"?: (((Exclude<MetadataPatchRequest & object, readonly unknown[]>)) | (null) | (unknown));
+    /**
+     * New name of the plan. Omit to keep it. Can't be empty. Surrounding whitespace is trimmed
+     * before length validation. A supplied value cannot be blank; use null where clearing is
+     * supported. minLength: 1.
+     */
+    "name"?: string;
+    /**
+     * Plans subscribers may switch to, in display order, with the billing timing for each target.
+     * Empty means plan changes are off. Omission on PATCH keeps the options; an array replaces
+     * them and requires expected_version. Send [] to clear. Null is invalid. maxItems: 25. []
+     * (Value): {@link SubscriptionPlanChangeOption}. A target plan subscribers may switch to and
+     * the billing timing for that change.
+     */
+    "plan_change_options"?: Array<SubscriptionPlanChangeOption>;
+    /**
+     * New one-time fee charged with the first payment of a new subscription, except one that
+     * continues an imported paid period. Must be above zero and in the plan's currency. Omit to
+     * keep it; send `null` to remove it. Monetary amount represented as integer minor units plus
+     * an ISO 4217 currency code.
+     */
+    "setup_fee_money"?: MoneyValue;
+    /**
+     * Active plans accept new signups. Inactive plans refuse new signups with ACTION_NOT_ALLOWED
+     * while existing subscriptions keep renewing. Archived plans are read-only and their status is
+     * set only by DELETE /v1/subscription-plans/{subscription_plan_id}. Value enum: "active",
+     * "inactive".
+     */
+    "status"?: "active" | "inactive" | (string & {});
+    /**
+     * Omission leaves the delivery methods unchanged. Send [] to remove all delivery methods. Null
+     * is invalid. [] (Value): string. minLength: 1. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
+     */
+    "subscription_delivery_method_ids"?: Array<string>;
+    /**
+     * Days of free trial before the first charge, from 0 to 365; 0 means no trial. Send 0 to
+     * remove the trial. Not allowed on plans with lines that ship. Format: int32. minimum: 0.
+     * maximum: 365.
+     */
+    "trial_period_days"?: number;
+});
+/** The request body for: Update subscription plan. minProperties: 1. */
+export type UpdateSubscriptionPlanRequestInput = ({
+    /**
+     * New unit of the plan's default billing period. Omit to keep it. A plan with its own
+     * `billing_interval_options` must list the new default pair among them, so send options that
+     * include it unless they already do. Existing subscriptions keep the interval they already
+     * bill on. Value enum: "daily", "weekly", "monthly", "yearly".
+     */
+    "billing_interval"?: "daily" | "weekly" | "monthly" | "yearly";
+    /**
+     * New number of `billing_interval` units between charges on the plan's default pair, up to
+     * 365. Omit to keep it. The same rule about `billing_interval_options` applies. Format: int32.
+     */
+    "billing_interval_count"?: number;
+    /**
+     * Omission leaves the choices unchanged. Send [] to reset to the plan's default billing
+     * interval and count. Null is invalid. Prices of lines that ship are per delivery. Each option
+     * charges for all deliveries in its period. Use separate plans or promotions for different
+     * prices per interval. maxItems: 12. uniqueItems: true. [] (Value): {@link
+     * SubscriptionIntervalOptionRequestInput}. A billing interval, such as every 2 months, that a
+     * plan, offer, or subscription lets buyers choose. Prices of lines that ship are per delivery,
+     * and each option charges for all deliveries in its period. Without a delivery cadence there
+     * is one delivery per period, so every option bills the same line prices once per period. With
+     * a delivery cadence, a longer period bills more deliveries of the lines that ship; other
+     * lines bill once per period. For a different price per interval with no delivery cadence,
+     * create separate plans.
+     */
+    "billing_interval_options"?: Array<SubscriptionIntervalOptionRequestInput>;
+    /**
+     * A commitment period you agree with the buyer, 1 to 120 months. Flint shows it at checkout
+     * and records it on each new subscription (contract_start_at, contract_end_at). Flint does not
+     * stop the buyer from canceling earlier. Format: int32. minimum: 1. maximum: 120.
+     */
+    "contract_term_months"?: number;
+    /**
+     * Delivery cadence, set together with delivery_interval_count. Null when no separate delivery
+     * cadence is set; one delivery is made per billing period. Each billing option must be a whole
+     * multiple in the same unit family (days/weeks or months/years), with 1 to 24 deliveries per
+     * period. Existing subscriptions keep their frozen cadence. Omit both fields on PATCH to keep
+     * the cadence; send both as null to clear it. Value enum: "daily", "weekly", "monthly",
+     * "yearly", null.
+     */
+    "delivery_interval"?: "daily" | "weekly" | "monthly" | "yearly" | null;
+    /**
+     * Positive number of delivery intervals between deliveries. Set or clear together with
+     * delivery_interval. Null when no separate delivery cadence is set; one delivery is made per
+     * billing period. Format: int32. minimum: 1.
+     */
+    "delivery_interval_count"?: number | null;
+    /** Omission leaves this field unchanged. Null clears it. minLength: 1. */
+    "description"?: string | null;
+    /**
+     * A fee you agree the buyer owes for canceling before the contract term ends. Flint shows it
+     * at checkout and records it on each new subscription, but never charges it. To collect it,
+     * charge the buyer yourself, for example with an order on their saved payment method. Requires
+     * contract_term_months. Monetary amount represented as integer minor units plus an ISO 4217
+     * currency code.
+     */
+    "early_termination_fee_money"?: MoneyValueInput;
+    /**
+     * Default automatic end for new subscriptions. Counts charged billing cycles, from 1 to 1200.
+     * Send null for no automatic end. Existing subscriptions keep their recorded condition. Null
+     * when no default automatic end is set. anyOf[1] (Value): {@link
+     * SubscriptionEndAfterCyclesRequestInput}. A subscription automatic end measured by the total
+     * number of charged billing cycles. anyOf[2] (Value): null.
+     */
+    "end_after"?: ((SubscriptionEndAfterCyclesRequestInput) | (null));
+    /**
+     * Resource version last read by the caller. Required when replacing an owned collection.
+     * Required when any of these fields is present: images, line_items, plan_change_options.
+     * Format: uint64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * Caller-owned identifier for this resource in an external system. Omission leaves this field
+     * unchanged. Null clears it. minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string | null;
+    /**
+     * Whether checkout buyers can name a gift recipient. Checkout sessions that are already open
+     * keep the setting they were created with.
+     */
+    "gifts_enabled"?: boolean;
+    /**
+     * The complete desired gallery in display order. The first image is primary. Send [] to clear
+     * the gallery. minItems: 0. maxItems: 8. [] (Value): {@link ImageRequestInput}. An image you
+     * supply by `source_url`, with optional `alt` text and external reference.
+     */
+    "images"?: Array<ImageRequestInput>;
+    /**
+     * Replaces the plan's routing source. Subscriptions and payment links that already exist keep
+     * the source they copied. It can't be cleared. Where you want inventory routed from: a fixed
+     * Location, an inventory allocation policy, or one policy revision, selected by `type`.
+     */
+    "inventory_routing_source"?: InventoryRoutingSourceRequestInput;
+    /**
+     * Replaces all owned plan line items atomically. Requires expected_version. Omission leaves
+     * items unchanged; an empty array or null is invalid. Include subscription_plan_line_item_id
+     * to retain an item; omit it for a new server-generated ID. Omitted members are removed.
+     * Existing subscriptions keep their snapshots. Retained catalog items with the same source
+     * keep their catalog snapshot; omitted modifiers keep their recorded choices. minItems: 1. []
+     * (Value): {@link UpdateSubscriptionPlanLineItemRequestInput}. A line item to keep or add when
+     * updating a subscription plan. Include `subscription_plan_line_item_id` to keep an existing
+     * one.
+     */
+    "line_items"?: Array<UpdateSubscriptionPlanLineItemRequestInput>;
+    /**
+     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
+     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
+     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
+     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
+     * API. This operation also limits the metadata object you send, before merging: at most 50
+     * keys, counting null deletions, each key 1 to 256 Unicode code points, and at most 32768
+     * UTF-8 bytes of keys plus values. anyOf[1] (Value): {@link MetadataPatchRequestInput}.
+     * Changes to a caller-owned metadata map. Omit the field to leave metadata unchanged. Each key
+     * sets a value, a null value deletes the key, and an empty object makes no change; send null
+     * for the whole field to clear all caller-owned metadata. The resulting map is limited the
+     * same way as MetadataInput: Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points,
+     * values are 1 to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8
+     * bytes. Deleting a key that does not exist is allowed, so the number of operations is not
+     * itself the stored-map limit. Values can't be empty strings, and keys starting with flint_
+     * are reserved for Flint. maxProperties: 50. Changes to a caller-owned metadata map. Omit the
+     * field to leave metadata unchanged. Each key sets a value, a null value deletes the key, and
+     * an empty object makes no change; send null for the whole field to clear all caller-owned
+     * metadata. The resulting map is limited the same way as MetadataInput: Up to 50 key-value
+     * pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and
+     * keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is
+     * allowed, so the number of operations is not itself the stored-map limit. Values can't be
+     * empty strings, and keys starting with flint_ are reserved for Flint. anyOf[1].* (Value):
+     * string or null. minLength: 1. maxLength: 4096. anyOf[2] (Value): null.
+     */
+    "metadata"?: (((Exclude<MetadataPatchRequestInput & object, readonly unknown[]>)) | (null));
+    /**
+     * New name of the plan. Omit to keep it. Can't be empty. Surrounding whitespace is trimmed
+     * before length validation. A supplied value cannot be blank; use null where clearing is
+     * supported. minLength: 1.
+     */
+    "name"?: string;
+    /**
+     * Plans subscribers may switch to, in display order, with the billing timing for each target.
+     * Empty means plan changes are off. Omission on PATCH keeps the options; an array replaces
+     * them and requires expected_version. Send [] to clear. Null is invalid. maxItems: 25. []
+     * (Value): {@link SubscriptionPlanChangeOptionRequestInput}. A target plan subscribers may
+     * switch to and the billing timing for that change.
+     */
+    "plan_change_options"?: Array<SubscriptionPlanChangeOptionRequestInput>;
+    /**
+     * New one-time fee charged with the first payment of a new subscription, except one that
+     * continues an imported paid period. Must be above zero and in the plan's currency. Omit to
+     * keep it; send `null` to remove it. Monetary amount represented as integer minor units plus
+     * an ISO 4217 currency code.
+     */
+    "setup_fee_money"?: MoneyValueInput;
+    /**
+     * Active plans accept new signups. Inactive plans refuse new signups with ACTION_NOT_ALLOWED
+     * while existing subscriptions keep renewing. Archived plans are read-only and their status is
+     * set only by DELETE /v1/subscription-plans/{subscription_plan_id}. Value enum: "active",
+     * "inactive".
+     */
+    "status"?: "active" | "inactive";
+    /**
+     * Omission leaves the delivery methods unchanged. Send [] to remove all delivery methods. Null
+     * is invalid. [] (Value): string. minLength: 1. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
+     */
+    "subscription_delivery_method_ids"?: Array<string>;
+    /**
+     * Days of free trial before the first charge, from 0 to 365; 0 means no trial. Send 0 to
+     * remove the trial. Not allowed on plans with lines that ship. Format: int32. minimum: 0.
+     * maximum: 365.
+     */
+    "trial_period_days"?: number;
+});
+/** The request body for: Update subscription. minProperties: 1. */
+export type UpdateSubscriptionRequest = ({
+    /**
+     * New billing interval unit. Send it with `billing_interval_count`; the pair must be one the
+     * subscription's `billing_interval_options` offer. It applies from the next renewal that has
+     * not been paid, and it is refused while a plan change is scheduled. Not accepted as null.
+     * Value enum: "daily", "weekly", "monthly", "yearly".
+     */
+    "billing_interval"?: "daily" | "weekly" | "monthly" | "yearly" | (string & {});
+    /**
+     * Number of `billing_interval` units between charges, from 1 to 365. Send it with
+     * `billing_interval`. Not accepted as null. minimum: 1. maximum: 365.
+     */
+    "billing_interval_count"?: number;
+    /**
+     * Changes who supplies billing dates and, for a Flint-owned schedule, the next billing date.
+     * Send it alone: combining it with other subscription fields is refused. A closed
+     * owner-specific billing schedule update.
+     */
+    "billing_schedule"?: SubscriptionBillingScheduleUpdateRequest;
+    /**
+     * Send `false` to undo a scheduled cancellation. `true` isn't accepted: schedule a
+     * cancellation with POST /v1/subscriptions/{subscription_id}/cancel. Not accepted as null.
+     * Value enum: false.
+     */
+    "cancel_at_period_end"?: boolean;
+    /**
+     * Replaces the whole saved delivery preference. The delivery method must be one the
+     * subscription's plan offers. Not accepted as null. The delivery preference to set on a
+     * subscription: delivery method, type, destination, and recipient.
+     */
+    "delivery"?: SubscriptionDeliveryRequest;
+    /**
+     * Replace the complete automatic end condition, or send null to clear it. Requires
+     * expected_version. Buyers cannot change this field. anyOf[1] (Value): {@link
+     * SubscriptionEndAfterRequest}. An automatic end condition to assign to a subscription,
+     * measured by charged billing cycles or a local calendar date. anyOf[2] (Value): null.
+     */
+    "end_after"?: ((SubscriptionEndAfterRequest) | (null) | (unknown));
+    /**
+     * The current subscription version. Required when end_after or platform_fee_rule is present.
+     * Format: uint64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * Caller-owned identifier for this resource in an external system. Send null to clear it.
+     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string | null;
+    /**
+     * Replace the whole gift recipient, or send null to clear it. There are no partial changes.
+     * Send expected_version to guard against concurrent changes. Buyers cannot change this field.
+     * anyOf[1] (Value): {@link SubscriptionGiftRecipientRequest}. Who receives a gift
+     * subscription. Sending it replaces the whole recipient. anyOf[2] (Value): null.
+     */
+    "gift_recipient"?: ((SubscriptionGiftRecipientRequest) | (null));
+    /**
+     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
+     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
+     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
+     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
+     * API. This operation also limits the metadata object you send, before merging: at most 50
+     * keys, counting null deletions, each key 1 to 256 Unicode code points, and at most 32768
+     * UTF-8 bytes of keys plus values. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to
+     * a caller-owned metadata map. Omit the field to leave metadata unchanged. Each key sets a
+     * value, a null value deletes the key, and an empty object makes no change; send null for the
+     * whole field to clear all caller-owned metadata. The resulting map is limited the same way as
+     * MetadataInput: Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points, values are 1
+     * to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8 bytes. Deleting
+     * a key that does not exist is allowed, so the number of operations is not itself the
+     * stored-map limit. Values can't be empty strings, and keys starting with flint_ are reserved
+     * for Flint. maxProperties: 50. Changes to a caller-owned metadata map. Omit the field to
+     * leave metadata unchanged. Each key sets a value, a null value deletes the key, and an empty
+     * object makes no change; send null for the whole field to clear all caller-owned metadata.
+     * The resulting map is limited the same way as MetadataInput: Up to 50 key-value pairs. Keys
+     * are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys plus
+     * values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is allowed, so
+     * the number of operations is not itself the stored-map limit. Values can't be empty strings,
+     * and keys starting with flint_ are reserved for Flint. anyOf[1].* (Value): string or null.
+     * minLength: 1. maxLength: 4096. anyOf[2] (Value): null.
+     */
+    "metadata"?: (((Exclude<MetadataPatchRequest & object, readonly unknown[]>)) | (null) | (unknown));
+    /**
+     * ID of the saved payment method to charge for renewals. It must belong to the subscription's
+     * customer, be active, and allow charges without the buyer present. Not accepted as null.
+     * minLength: 1. Example: "pm_01KEZF7C0034B248TXXE4NXYFZ".
+     */
+    "payment_method_id"?: string;
+    /**
+     * Replace the whole rule or send null to remove it. Requires expected_version. Only a partner
+     * app install token can set or remove a platform fee rule. anyOf[1] (Value): {@link
+     * PlatformFeeRuleRequest}. Replaced as a whole: send every field you want to keep. anyOf[2]
+     * (Value): null.
+     */
+    "platform_fee_rule"?: ((PlatformFeeRuleRequest) | (null));
+    /**
+     * Send null to cancel a scheduled plan change and keep the current plan. Omit to leave it
+     * unchanged. Schedule or replace through change-plan.
+     */
+    "scheduled_plan_change"?: null;
+    /**
+     * Replace the subscription's tax as a whole, or send null to clear it, so its orders follow
+     * your settings again. Orders Flint creates after the change use it; an open renewal order
+     * keeps the tax it was created with. Buyers cannot change this field. anyOf[1] (Value): {@link
+     * SubscriptionTaxRequest}. Replaced as a whole: send every field you want to keep. anyOf[2]
+     * (Value): null.
+     */
+    "tax"?: ((SubscriptionTaxRequest) | (null));
+});

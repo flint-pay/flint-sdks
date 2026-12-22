@@ -9,7 +9,6 @@ Request input.
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `discount_money` | Optional | [MoneyValuePreviousAttributesInput](../models/MoneyValuePreviousAttributesInput.md#moneyvaluepreviousattributesinput) or null | Remaining discount component. |
-| `gross_money` | Optional | [MoneyValuePreviousAttributesInput](../models/MoneyValuePreviousAttributesInput.md#moneyvaluepreviousattributesinput) or null | Remaining subtotal before discounts and tax. |
 | `quantity` | Optional | integer or null | Whole-number units remaining for a quantity refund target; fractional quantities are not supported. `quantity`: [declared alternatives](../models/OrderLineItemRefundablePreviousAttributesInput.md#orderlineitemrefundablepreviousattributesinputquantity). |
 | `subtotal_money` | Optional | [MoneyValuePreviousAttributesInput](../models/MoneyValuePreviousAttributesInput.md#moneyvaluepreviousattributesinput) or null | Remaining subtotal before discounts and tax. |
 | `tax_money` | Optional | [MoneyValuePreviousAttributesInput](../models/MoneyValuePreviousAttributesInput.md#moneyvaluepreviousattributesinput) or null | Remaining tax component. |

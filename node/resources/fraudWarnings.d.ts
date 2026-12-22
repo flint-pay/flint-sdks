@@ -1,12 +1,7 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type {
-    FraudWarning,
-    FraudWarningListResponse,
-    FraudWarningResponse,
-    FraudWarningsGetParams,
-    FraudWarningsListParams
-} from '../declarations/types-29.js';
+import type { FraudWarning } from '../declarations/types-28.js';
+import type { FraudWarningListResponse, FraudWarningResponse, FraudWarningsGetParams, FraudWarningsListParams } from '../declarations/types-29.js';
 import type { RequestOptions } from '../declarations/types-67.js';
 import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
@@ -25,7 +20,6 @@ export type {
 } from '../runtime.js';
 export type {
     FraudWarningsGetParams,
-    FraudWarning,
     FraudWarningResponse,
     FraudWarningsListParams,
     FraudWarningListResponse,
@@ -33,17 +27,17 @@ export type {
 } from '../declarations/types-29.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { RequestOptions } from '../declarations/types-67.js';
+export type { FraudWarning, ExpandedCustomerSummary, ExpandedOrderSummary, ExpandedPaymentIntentSummary } from '../declarations/types-28.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
 export type { Dispute } from '../declarations/types-27.js';
 export type { MoneyValue, NextAction } from '../declarations/types-49.js';
-export type { ExpandedCustomerSummary, ExpandedOrderSummary, ExpandedPaymentIntentSummary } from '../declarations/types-28.js';
 export type { CheckoutBuyerContact } from '../declarations/types-6.js';
 export type { DeferredPromotion } from '../declarations/types-19.js';
 export type { PricingAmounts } from '../declarations/types-62.js';
 export type { OrderSettlementAmounts } from '../declarations/types-52.js';
-export type { SettlementAmounts } from '../declarations/types-74.js';
+export type { SettlementAmounts } from '../declarations/types-73.js';
 export type {
     PaymentSourceSummary,
     PaymentSourceAchDebitSummary,

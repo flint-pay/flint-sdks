@@ -1,31 +1,9 @@
-import type { UpdateSubscriptionLineItemRequest } from './types-84.js';
-import type {
-    MetadataPatchRequest,
-    MetadataPatchRequestInput,
-    MerchantSignupTermsAcceptanceRequestInput,
-    MetadataMap
-} from './types-48.js';
-import type {
-    SubscriptionIntervalOption,
-    SubscriptionIntervalOptionRequestInput,
-    SubscriptionEndAfterCycles,
-    SubscriptionEndAfterCyclesRequestInput,
-    SubscriptionDeliveryRequest,
-    SubscriptionEndAfterRequest,
-    SubscriptionGiftRecipientRequest,
-    SubscriptionDeliveryRequestInput,
-    SubscriptionEndAfterRequestInput,
-    SubscriptionGiftRecipientRequestInput
-} from './types-77.js';
-import type { MoneyValue, MoneyValueInput } from './types-49.js';
-import type { OrderLineItemModifierRequest, OrderLineItemModifierRequestModelInput } from './types-51.js';
-import type { OrderLineItemTax, OrderLineItemTaxRequestInput } from './types-52.js';
-import type { ImageRequest, ImageRequestInput, ImageAttachment } from './types-33.js';
-import type { InventoryRoutingSourceRequest, InventoryRoutingSourceRequestInput } from './types-36.js';
-import type { SubscriptionPlanChangeOption, SubscriptionPlanChangeOptionRequestInput } from './types-78.js';
-import type { PlatformFeeRuleRequest, PlatformFeeRuleRequestInput, PlatformFeeRule } from './types-61.js';
-import type { SubscriptionBillingScheduleUpdateRequest, SubscriptionBillingScheduleUpdateRequestInput } from './types-76.js';
-import type { SubscriptionTaxRequest, SubscriptionTaxRequestInput } from './types-79.js';
+import type { MetadataPatchRequestInput, MetadataMap } from './types-48.js';
+import type { PlatformFeeRuleRequestInput, PlatformFeeRule } from './types-61.js';
+import type { SubscriptionBillingScheduleUpdateRequestInput } from './types-75.js';
+import type { SubscriptionDeliveryRequestInput } from './types-76.js';
+import type { SubscriptionEndAfterRequestInput, SubscriptionGiftRecipientRequestInput } from './types-77.js';
+import type { SubscriptionTaxRequestInput } from './types-79.js';
 import type {
     TaxCalculationCallbackConfigurationPatchRequest,
     TaxCalculationCallbackConfigurationPatchRequestInput
@@ -38,28 +16,31 @@ import type {
 } from './types-86.js';
 import type { WorkloadIdentityClaimConditionRequest, WorkloadIdentityClaimConditionRequestInput } from './types-87.js';
 import type { KnownWebhookEvent, LegalSettings } from './types-41.js';
-import type { MerchantSignupTermsAcceptanceRequest } from './types-47.js';
+import type { MerchantSignupTermsAcceptanceRequest, MerchantSignupTermsAcceptanceRequestInput } from './types-47.js';
 import type { GetReturnReceiptResponse, GetReturnResponse } from './types-30.js';
-import type { ResponseMeta, ResendWebhookDeliveryRequestInput, ResourceReference } from './types-68.js';
-import type { Package } from './types-54.js';
-import type { Shipment, SetupCollection } from './types-74.js';
+import type { ResponseMeta, ResourceReference } from './types-68.js';
+import type { Package } from './types-53.js';
+import type { Shipment, SignWebhookEndpointDeliveryRequestInput } from './types-74.js';
 import type { BundleComponent } from './types-1.js';
 import type {
     CategoryReference,
     CheckoutBuyerContact,
     CheckoutBuyerFields,
     CheckoutCustomTextConfig,
-    CheckoutDerivedDeliveryResource
+    CheckoutDerivedDeliveryResource,
+    CheckoutGiftCardChallenge
 } from './types-6.js';
+import type { ImageAttachment } from './types-33.js';
+import type { MoneyValue } from './types-49.js';
 import type {
-    CheckoutGiftCardChallenge,
     CheckoutPaymentConfig,
     CheckoutPrefill,
     CheckoutProblemResource,
     CheckoutPromotionConfig,
-    CheckoutRedirects
+    CheckoutRedirects,
+    CheckoutSessionTax
 } from './types-7.js';
-import type { CheckoutSessionTax, CheckoutSubscriptionTerms, CheckoutTheme, CheckoutTipConfig } from './types-8.js';
+import type { CheckoutSubscriptionTerms, CheckoutTheme, CheckoutTipConfig } from './types-8.js';
 import type { CustomField, CustomFieldAnswer } from './types-17.js';
 import type {
     ExpandedCustomerSummary,
@@ -69,1681 +50,17 @@ import type {
     ExpandedPaymentLinkSummary,
     DisputesAcceptParams
 } from './types-28.js';
-import type { LicenseKeyInventoryAvailability } from './types-42.js';
 import type { PaymentCollection } from './types-56.js';
+import type { SetupCollection, RotateWebhookSecretRequestInput } from './types-73.js';
 import type { InputValue } from '../runtime.js';
-import type { CreateWebhookDeliveryRequestInput } from './types-16.js';
+import type {
+    CreateWebhookDeliveryRequestInput,
+    CreateWebhookEndpointRequestInput,
+    CreateWebhookTestEventRequestInput
+} from './types-16.js';
 import type { CustomersListAddressesParams } from './types-19.js';
+import type { ResendWebhookDeliveryRequestInput } from './types-67.js';
 import type { DeliveryProfileConfiguration } from './types-23.js';
-/** The request body for: Update subscription line item. minProperties: 1. */
-export type UpdateSubscriptionLineItemRequestInput = UpdateSubscriptionLineItemRequest;
-/** The request body for: Update subscription offer. minProperties: 1. */
-export type UpdateSubscriptionOfferRequest = {
-    /**
-     * Offered billing interval and count pairs. Every option bills the same catalog line prices
-     * once per period; changing cadence does not scale prices. minItems: 1. maxItems: 12.
-     * uniqueItems: true. [] (Value): {@link SubscriptionIntervalOption}. A billing interval, such
-     * as every 2 months, that a plan, offer, or subscription lets buyers choose. Prices of lines
-     * that ship are per delivery, and each option charges for all deliveries in its period.
-     * Without a delivery cadence there is one delivery per period, so every option bills the same
-     * line prices once per period. With a delivery cadence, a longer period bills more deliveries
-     * of the lines that ship; other lines bill once per period. For a different price per interval
-     * with no delivery cadence, create separate plans.
-     */
-    "billing_interval_options"?: Array<SubscriptionIntervalOption>;
-    /**
-     * The version read before editing. A mismatch returns VERSION_CONFLICT. Format: uint64.
-     * minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Omission leaves this field
-     * unchanged. Null clears it. minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to a caller-owned metadata map.
-     * Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes the
-     * key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequest) | (null));
-    /**
-     * Name of the offer. Buyers see it on the order lines it covers, so write it for them.
-     * Surrounding whitespace is trimmed before length validation. A supplied value cannot be
-     * blank; use null where clearing is supported. minLength: 1. maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * Products whose active variants the offer covers, including variants added later. At most
-     * 100. Send at least one product or variant. Each product must be active and physical,
-     * digital, or a service. A variant can be in only one active offer; an overlap returns `409
-     * ALREADY_EXISTS` naming the other offer. maxItems: 100. uniqueItems: true. [] (Value):
-     * string. minLength: 1. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_ids"?: Array<string>;
-    /**
-     * An active promotion with forever recurrence. On PATCH, null removes the discount for new
-     * signups; omission keeps it. minLength: 1. Example: "promo_01KEZF7C00QQ8EZ74BDYSZ315V".
-     */
-    "promotion_id"?: string | null;
-    /** Use active or inactive. Archive the offer with DELETE. Value enum: "active", "inactive". */
-    "status"?: "active" | "inactive" | (string & {});
-    /**
-     * Delivery methods offered at signup. An empty array uses the store's checkout defaults.
-     * Existing subscriptions keep their selected method. maxItems: 25. uniqueItems: true. []
-     * (Value): string. minLength: 1. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
-     */
-    "subscription_delivery_method_ids"?: Array<string>;
-    /**
-     * Individual variants the offer covers. At most 100. Send at least one product or variant. A
-     * variant can be in only one active offer; an overlap returns `409 ALREADY_EXISTS` naming the
-     * other offer. maxItems: 100. uniqueItems: true. [] (Value): string. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_ids"?: Array<string>;
-};
-/** The request body for: Update subscription offer. minProperties: 1. */
-export type UpdateSubscriptionOfferRequestInput = {
-    /**
-     * Offered billing interval and count pairs. Every option bills the same catalog line prices
-     * once per period; changing cadence does not scale prices. minItems: 1. maxItems: 12.
-     * uniqueItems: true. [] (Value): {@link SubscriptionIntervalOptionRequestInput}. A billing
-     * interval, such as every 2 months, that a plan, offer, or subscription lets buyers choose.
-     * Prices of lines that ship are per delivery, and each option charges for all deliveries in
-     * its period. Without a delivery cadence there is one delivery per period, so every option
-     * bills the same line prices once per period. With a delivery cadence, a longer period bills
-     * more deliveries of the lines that ship; other lines bill once per period. For a different
-     * price per interval with no delivery cadence, create separate plans.
-     */
-    "billing_interval_options"?: Array<SubscriptionIntervalOptionRequestInput>;
-    /**
-     * The version read before editing. A mismatch returns VERSION_CONFLICT. Format: uint64.
-     * minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Omission leaves this field
-     * unchanged. Null clears it. minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequestInput}. Changes to a caller-owned metadata
-     * map. Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes
-     * the key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequestInput) | (null));
-    /**
-     * Name of the offer. Buyers see it on the order lines it covers, so write it for them.
-     * Surrounding whitespace is trimmed before length validation. A supplied value cannot be
-     * blank; use null where clearing is supported. minLength: 1. maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * Products whose active variants the offer covers, including variants added later. At most
-     * 100. Send at least one product or variant. Each product must be active and physical,
-     * digital, or a service. A variant can be in only one active offer; an overlap returns `409
-     * ALREADY_EXISTS` naming the other offer. maxItems: 100. uniqueItems: true. [] (Value):
-     * string. minLength: 1. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_ids"?: Array<string>;
-    /**
-     * An active promotion with forever recurrence. On PATCH, null removes the discount for new
-     * signups; omission keeps it. minLength: 1. Example: "promo_01KEZF7C00QQ8EZ74BDYSZ315V".
-     */
-    "promotion_id"?: string | null;
-    /** Use active or inactive. Archive the offer with DELETE. Value enum: "active", "inactive". */
-    "status"?: "active" | "inactive";
-    /**
-     * Delivery methods offered at signup. An empty array uses the store's checkout defaults.
-     * Existing subscriptions keep their selected method. maxItems: 25. uniqueItems: true. []
-     * (Value): string. minLength: 1. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
-     */
-    "subscription_delivery_method_ids"?: Array<string>;
-    /**
-     * Individual variants the offer covers. At most 100. Send at least one product or variant. A
-     * variant can be in only one active offer; an overlap returns `409 ALREADY_EXISTS` naming the
-     * other offer. maxItems: 100. uniqueItems: true. [] (Value): string. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_ids"?: Array<string>;
-};
-/** The `bundle` variant of `UpdateSubscriptionPlanLineItemInput`. */
-export type UpdateSubscriptionPlanLineItemInputBundle = ({
-    /**
-     * Whether buyers may adjust this line quantity. Defaults to false. At most one line per plan
-     * may allow adjustment. Default: false.
-     */
-    "allow_quantity_adjustment"?: boolean;
-    /**
-     * ID of the catalog bundle to sell on this line. Send it with `type` bundle and without
-     * `variant_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from
-     * the bundle. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id": string;
-    /**
-     * Description of the line. Optional on a custom line, and not allowed on a variant or bundle
-     * line, which take the catalog description. minLength: 1.
-     */
-    "description"?: string;
-    /**
-     * Maximum buyer quantity. Defaults to 9999. Merchants may set any line quantity from 1 to
-     * 9999. Whole-number quantity; fractional quantities are not supported. Format: int32.
-     * minimum: 1. maximum: 9999. Default: 9999.
-     */
-    "max_quantity"?: number;
-    /**
-     * Minimum buyer quantity. Defaults to 1. The bounds must enclose the plan line quantity.
-     * Whole-number quantity; fractional quantities are not supported. Format: int32. minimum: 1.
-     * maximum: 9999. Default: 1.
-     */
-    "min_quantity"?: number;
-    /**
-     * Modifiers for a variant or bundle line. On a new line, omit to apply the catalog item's
-     * default modifiers. On a retained line with the same variant or bundle, omit to keep its
-     * recorded choices. Changing `variant_id` or `bundle_id` requires `modifiers`. Not allowed on
-     * a custom line, and `null` is rejected. [] (Value): {@link OrderLineItemModifierRequest}. A
-     * modifier selection you supply on a line item: a catalog modifier by ID or a text modifier,
-     * with a quantity. [].metadata (Optional): {@link MetadataMap}. Caller-owned metadata for this
-     * selection, returned on the order line item's modifier. Values can't be empty strings. Keys
-     * starting with flint_ are reserved for Flint, are not returned, and cannot be written through
-     * the public API. Caller-owned key-value data for a new or replaced map. Omit it for no
-     * metadata. Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to
-     * 4096 Unicode code points, and keys plus values total at most 32768 UTF-8 bytes. Values can't
-     * be empty strings, and keys starting with flint_ are reserved for Flint. maxProperties: 50.
-     * [].modifier_id (Optional): string. ID of the existing modifier. Treated as an opaque
-     * resource reference; accepted spellings follow resource ID validation. Its resolved price and
-     * the resulting line subtotal must satisfy the order money ceiling. The amount and every
-     * computed order amount must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects
-     * an input or calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at
-     * the responsible input field. Lower payment option limits can apply. minLength: 1. Example:
-     * "mod_01KEZF7C00SAWDZBQJX5H0XW1S". [].order_line_item_modifier_id (Optional): string.
-     * Existing selection ID to retain during replacement. minLength: 1. pattern:
-     * ^olim_[0-9A-HJKMNP-TV-Z]{26}$. Example: "olim_01KEZF7C00YP0WSZGRAD25EB1Z". [].quantity
-     * (Optional): integer. Whole-number quantity; fractional quantities are not supported. Format:
-     * int64. [].text (Optional): {@link TextModifierRequest}. The text to use. Send it with a
-     * `text` modifier. Text a buyer entered for a text modifier group on an order line item.
-     * [].type (Required): string. Selects the type branch. Value enum: "catalog", "text".
-     * [].oneOf[1] (Value): {@link OrderLineItemModifierInputCatalog}. The `catalog` variant of
-     * `OrderLineItemModifierInput`. [].oneOf[2] (Value): {@link OrderLineItemModifierInputText}.
-     * The `text` variant of `OrderLineItemModifierInput`.
-     */
-    "modifiers"?: Array<(Exclude<OrderLineItemModifierRequest & object, readonly unknown[]>)>;
-    /**
-     * Name of the line. Required for a custom line, and not allowed on a variant or bundle line,
-     * which take the catalog name. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name"?: string;
-    /**
-     * Whole-number quantity; fractional quantities are not supported. Omission uses 1. Format:
-     * int32. minimum: 1. maximum: 9999. Default: 1.
-     */
-    "quantity"?: number;
-    /**
-     * ID of an existing item on this plan to retain. Omit for a new item. Duplicate IDs and IDs
-     * from other plans are rejected. minLength: 1. Example: "spli_01KEZF7C00H9FGC2KBRF82H87N".
-     */
-    "subscription_plan_line_item_id"?: string;
-    /**
-     * Variants a subscriber can swap this line to. Only for a variant line. At most 25, with no
-     * repeats, none equal to the line's own variant, and all from the same product. On a retained
-     * line with the same variant, omit to keep its current choices. maxItems: 25. uniqueItems:
-     * true. [] (Value): string. minLength: 1. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "swap_variant_ids"?: Array<string>;
-    /**
-     * Whether the line is taxable and its tax category. A custom line needs `taxable` when it
-     * sends `tax`. Not allowed on a variant or bundle line, which take the catalog tax settings. A
-     * line item's tax category and whether it is taxable.
-     */
-    "tax"?: OrderLineItemTax;
-    /**
-     * The kind of line to keep or add. It must match the other fields: `variant` needs
-     * `variant_id`, `bundle` needs `bundle_id`, and `custom` needs `name` and `unit_price_money`.
-     * Value enum: "bundle".
-     */
-    "type": "bundle" | (string & {});
-    /**
-     * Price of one unit, in the plan's currency. Required for a custom line, with an amount above
-     * zero, and not allowed on a variant or bundle line, which take the catalog price. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "unit_price_money"?: MoneyValue;
-    /**
-     * ID of the catalog variant to sell on this line. Send it with `type` variant and without
-     * `bundle_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from the
-     * variant. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-})
-    & (({
-    /**
-     * The kind of line to keep or add. It must match the other fields: `variant` needs
-     * `variant_id`, `bundle` needs `bundle_id`, and `custom` needs `name` and `unit_price_money`.
-     * Value enum: "bundle".
-     */
-    "type": "bundle" | (string & {});
-    /**
-     * ID of the catalog bundle to sell on this line. Send it with `type` bundle and without
-     * `variant_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from
-     * the bundle. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id": string;
-}));
-/** The `bundle` variant of `UpdateSubscriptionPlanLineItemInput`. */
-export type UpdateSubscriptionPlanLineItemInputBundleInput = ({
-    /**
-     * Whether buyers may adjust this line quantity. Defaults to false. At most one line per plan
-     * may allow adjustment. Default: false.
-     */
-    "allow_quantity_adjustment"?: boolean;
-    /**
-     * ID of the catalog bundle to sell on this line. Send it with `type` bundle and without
-     * `variant_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from
-     * the bundle. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id": string;
-    /**
-     * Description of the line. Optional on a custom line, and not allowed on a variant or bundle
-     * line, which take the catalog description. minLength: 1.
-     */
-    "description"?: string;
-    /**
-     * Maximum buyer quantity. Defaults to 9999. Merchants may set any line quantity from 1 to
-     * 9999. Whole-number quantity; fractional quantities are not supported. Format: int32.
-     * minimum: 1. maximum: 9999. Default: 9999.
-     */
-    "max_quantity"?: number;
-    /**
-     * Minimum buyer quantity. Defaults to 1. The bounds must enclose the plan line quantity.
-     * Whole-number quantity; fractional quantities are not supported. Format: int32. minimum: 1.
-     * maximum: 9999. Default: 1.
-     */
-    "min_quantity"?: number;
-    /**
-     * Modifiers for a variant or bundle line. On a new line, omit to apply the catalog item's
-     * default modifiers. On a retained line with the same variant or bundle, omit to keep its
-     * recorded choices. Changing `variant_id` or `bundle_id` requires `modifiers`. Not allowed on
-     * a custom line, and `null` is rejected. [] (Value): {@link
-     * OrderLineItemModifierRequestModelInput}. A modifier selection you supply on a line item: a
-     * catalog modifier by ID or a text modifier, with a quantity. [].metadata (Optional): {@link
-     * MetadataRequestInput}. Caller-owned metadata for this selection, returned on the order line
-     * item's modifier. Values can't be empty strings. Keys starting with flint_ are reserved for
-     * Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50. [].modifier_id (Optional):
-     * string. ID of the existing modifier. Treated as an opaque resource reference; accepted
-     * spellings follow resource ID validation. Its resolved price and the resulting line subtotal
-     * must satisfy the order money ceiling. The amount and every computed order amount must not
-     * exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or calculation above
-     * this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the responsible input field.
-     * Lower payment option limits can apply. minLength: 1. Example:
-     * "mod_01KEZF7C00SAWDZBQJX5H0XW1S". [].order_line_item_modifier_id (Optional): string.
-     * Existing selection ID to retain during replacement. minLength: 1. pattern:
-     * ^olim_[0-9A-HJKMNP-TV-Z]{26}$. Example: "olim_01KEZF7C00YP0WSZGRAD25EB1Z". [].quantity
-     * (Optional): integer. Whole-number quantity; fractional quantities are not supported. Format:
-     * int64. [].text (Optional): {@link TextModifierRequestInput}. The text to use. Send it with a
-     * `text` modifier. Text a buyer entered for a text modifier group on an order line item.
-     * [].type (Required): string. Selects the type branch. Value enum: "catalog", "text".
-     * [].oneOf[1] (Value): {@link OrderLineItemModifierInputCatalogRequestInput}. The `catalog`
-     * variant of `OrderLineItemModifierInput`. [].oneOf[2] (Value): {@link
-     * OrderLineItemModifierInputTextRequestInput}. The `text` variant of
-     * `OrderLineItemModifierInput`.
-     */
-    "modifiers"?: Array<(Exclude<OrderLineItemModifierRequestModelInput & object, readonly unknown[]>)
-        & (({
-        "order_line_item_modifier_id"?: never;
-    }))>;
-    /**
-     * Name of the line. Required for a custom line, and not allowed on a variant or bundle line,
-     * which take the catalog name. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name"?: string;
-    /**
-     * Whole-number quantity; fractional quantities are not supported. Omission uses 1. Format:
-     * int32. minimum: 1. maximum: 9999. Default: 1.
-     */
-    "quantity"?: number;
-    /**
-     * ID of an existing item on this plan to retain. Omit for a new item. Duplicate IDs and IDs
-     * from other plans are rejected. minLength: 1. Example: "spli_01KEZF7C00H9FGC2KBRF82H87N".
-     */
-    "subscription_plan_line_item_id"?: string;
-    /**
-     * Variants a subscriber can swap this line to. Only for a variant line. At most 25, with no
-     * repeats, none equal to the line's own variant, and all from the same product. On a retained
-     * line with the same variant, omit to keep its current choices. maxItems: 25. uniqueItems:
-     * true. [] (Value): string. minLength: 1. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "swap_variant_ids"?: Array<string>;
-    /**
-     * Whether the line is taxable and its tax category. A custom line needs `taxable` when it
-     * sends `tax`. Not allowed on a variant or bundle line, which take the catalog tax settings. A
-     * line item's tax category and whether it is taxable.
-     */
-    "tax"?: OrderLineItemTaxRequestInput;
-    /**
-     * The kind of line to keep or add. It must match the other fields: `variant` needs
-     * `variant_id`, `bundle` needs `bundle_id`, and `custom` needs `name` and `unit_price_money`.
-     * Value enum: "bundle".
-     */
-    "type": "bundle";
-    /**
-     * Price of one unit, in the plan's currency. Required for a custom line, with an amount above
-     * zero, and not allowed on a variant or bundle line, which take the catalog price. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "unit_price_money"?: MoneyValueInput;
-    /**
-     * ID of the catalog variant to sell on this line. Send it with `type` variant and without
-     * `bundle_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from the
-     * variant. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-})
-    & (({
-    /**
-     * The kind of line to keep or add. It must match the other fields: `variant` needs
-     * `variant_id`, `bundle` needs `bundle_id`, and `custom` needs `name` and `unit_price_money`.
-     * Value enum: "bundle".
-     */
-    "type": ("bundle") & ("bundle");
-    /**
-     * ID of the catalog bundle to sell on this line. Send it with `type` bundle and without
-     * `variant_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from
-     * the bundle. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id": string;
-})
-    & (({
-    "variant_id"?: never;
-})
-    & ({
-    "name"?: never;
-})
-    & ({
-    "unit_price_money"?: never;
-})
-    & ({
-    "description"?: never;
-})
-    & ({
-    "tax"?: never;
-})));
-/** The `custom` variant of `UpdateSubscriptionPlanLineItemInput`. */
-export type UpdateSubscriptionPlanLineItemInputCustom = ({
-    /**
-     * Whether buyers may adjust this line quantity. Defaults to false. At most one line per plan
-     * may allow adjustment. Default: false.
-     */
-    "allow_quantity_adjustment"?: boolean;
-    /**
-     * ID of the catalog bundle to sell on this line. Send it with `type` bundle and without
-     * `variant_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from
-     * the bundle. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /**
-     * Description of the line. Optional on a custom line, and not allowed on a variant or bundle
-     * line, which take the catalog description. minLength: 1.
-     */
-    "description"?: string;
-    /**
-     * Maximum buyer quantity. Defaults to 9999. Merchants may set any line quantity from 1 to
-     * 9999. Whole-number quantity; fractional quantities are not supported. Format: int32.
-     * minimum: 1. maximum: 9999. Default: 9999.
-     */
-    "max_quantity"?: number;
-    /**
-     * Minimum buyer quantity. Defaults to 1. The bounds must enclose the plan line quantity.
-     * Whole-number quantity; fractional quantities are not supported. Format: int32. minimum: 1.
-     * maximum: 9999. Default: 1.
-     */
-    "min_quantity"?: number;
-    /**
-     * Modifiers for a variant or bundle line. On a new line, omit to apply the catalog item's
-     * default modifiers. On a retained line with the same variant or bundle, omit to keep its
-     * recorded choices. Changing `variant_id` or `bundle_id` requires `modifiers`. Not allowed on
-     * a custom line, and `null` is rejected. [] (Value): {@link OrderLineItemModifierRequest}. A
-     * modifier selection you supply on a line item: a catalog modifier by ID or a text modifier,
-     * with a quantity. [].metadata (Optional): {@link MetadataMap}. Caller-owned metadata for this
-     * selection, returned on the order line item's modifier. Values can't be empty strings. Keys
-     * starting with flint_ are reserved for Flint, are not returned, and cannot be written through
-     * the public API. Caller-owned key-value data for a new or replaced map. Omit it for no
-     * metadata. Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to
-     * 4096 Unicode code points, and keys plus values total at most 32768 UTF-8 bytes. Values can't
-     * be empty strings, and keys starting with flint_ are reserved for Flint. maxProperties: 50.
-     * [].modifier_id (Optional): string. ID of the existing modifier. Treated as an opaque
-     * resource reference; accepted spellings follow resource ID validation. Its resolved price and
-     * the resulting line subtotal must satisfy the order money ceiling. The amount and every
-     * computed order amount must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects
-     * an input or calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at
-     * the responsible input field. Lower payment option limits can apply. minLength: 1. Example:
-     * "mod_01KEZF7C00SAWDZBQJX5H0XW1S". [].order_line_item_modifier_id (Optional): string.
-     * Existing selection ID to retain during replacement. minLength: 1. pattern:
-     * ^olim_[0-9A-HJKMNP-TV-Z]{26}$. Example: "olim_01KEZF7C00YP0WSZGRAD25EB1Z". [].quantity
-     * (Optional): integer. Whole-number quantity; fractional quantities are not supported. Format:
-     * int64. [].text (Optional): {@link TextModifierRequest}. The text to use. Send it with a
-     * `text` modifier. Text a buyer entered for a text modifier group on an order line item.
-     * [].type (Required): string. Selects the type branch. Value enum: "catalog", "text".
-     * [].oneOf[1] (Value): {@link OrderLineItemModifierInputCatalog}. The `catalog` variant of
-     * `OrderLineItemModifierInput`. [].oneOf[2] (Value): {@link OrderLineItemModifierInputText}.
-     * The `text` variant of `OrderLineItemModifierInput`.
-     */
-    "modifiers"?: Array<(Exclude<OrderLineItemModifierRequest & object, readonly unknown[]>)>;
-    /**
-     * Name of the line. Required for a custom line, and not allowed on a variant or bundle line,
-     * which take the catalog name. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name": string;
-    /**
-     * Whole-number quantity; fractional quantities are not supported. Omission uses 1. Format:
-     * int32. minimum: 1. maximum: 9999. Default: 1.
-     */
-    "quantity"?: number;
-    /**
-     * ID of an existing item on this plan to retain. Omit for a new item. Duplicate IDs and IDs
-     * from other plans are rejected. minLength: 1. Example: "spli_01KEZF7C00H9FGC2KBRF82H87N".
-     */
-    "subscription_plan_line_item_id"?: string;
-    /**
-     * Variants a subscriber can swap this line to. Only for a variant line. At most 25, with no
-     * repeats, none equal to the line's own variant, and all from the same product. On a retained
-     * line with the same variant, omit to keep its current choices. maxItems: 25. uniqueItems:
-     * true. [] (Value): string. minLength: 1. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "swap_variant_ids"?: Array<string>;
-    /**
-     * Whether the line is taxable and its tax category. A custom line needs `taxable` when it
-     * sends `tax`. Not allowed on a variant or bundle line, which take the catalog tax settings. A
-     * line item's tax category and whether it is taxable.
-     */
-    "tax"?: OrderLineItemTax;
-    /**
-     * The kind of line to keep or add. It must match the other fields: `variant` needs
-     * `variant_id`, `bundle` needs `bundle_id`, and `custom` needs `name` and `unit_price_money`.
-     * Value enum: "custom".
-     */
-    "type": "custom" | (string & {});
-    /**
-     * Price of one unit, in the plan's currency. Required for a custom line, with an amount above
-     * zero, and not allowed on a variant or bundle line, which take the catalog price. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "unit_price_money": MoneyValue;
-    /**
-     * ID of the catalog variant to sell on this line. Send it with `type` variant and without
-     * `bundle_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from the
-     * variant. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-})
-    & (({
-    /**
-     * The kind of line to keep or add. It must match the other fields: `variant` needs
-     * `variant_id`, `bundle` needs `bundle_id`, and `custom` needs `name` and `unit_price_money`.
-     * Value enum: "custom".
-     */
-    "type": "custom" | (string & {});
-    /**
-     * Name of the line. Required for a custom line, and not allowed on a variant or bundle line,
-     * which take the catalog name. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name": string;
-    /**
-     * Price of one unit, in the plan's currency. Required for a custom line, with an amount above
-     * zero, and not allowed on a variant or bundle line, which take the catalog price. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "unit_price_money": MoneyValue;
-}));
-/** The `custom` variant of `UpdateSubscriptionPlanLineItemInput`. */
-export type UpdateSubscriptionPlanLineItemInputCustomInput = ({
-    /**
-     * Whether buyers may adjust this line quantity. Defaults to false. At most one line per plan
-     * may allow adjustment. Default: false.
-     */
-    "allow_quantity_adjustment"?: boolean;
-    /**
-     * ID of the catalog bundle to sell on this line. Send it with `type` bundle and without
-     * `variant_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from
-     * the bundle. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /**
-     * Description of the line. Optional on a custom line, and not allowed on a variant or bundle
-     * line, which take the catalog description. minLength: 1.
-     */
-    "description"?: string;
-    /**
-     * Maximum buyer quantity. Defaults to 9999. Merchants may set any line quantity from 1 to
-     * 9999. Whole-number quantity; fractional quantities are not supported. Format: int32.
-     * minimum: 1. maximum: 9999. Default: 9999.
-     */
-    "max_quantity"?: number;
-    /**
-     * Minimum buyer quantity. Defaults to 1. The bounds must enclose the plan line quantity.
-     * Whole-number quantity; fractional quantities are not supported. Format: int32. minimum: 1.
-     * maximum: 9999. Default: 1.
-     */
-    "min_quantity"?: number;
-    /**
-     * Modifiers for a variant or bundle line. On a new line, omit to apply the catalog item's
-     * default modifiers. On a retained line with the same variant or bundle, omit to keep its
-     * recorded choices. Changing `variant_id` or `bundle_id` requires `modifiers`. Not allowed on
-     * a custom line, and `null` is rejected. [] (Value): {@link
-     * OrderLineItemModifierRequestModelInput}. A modifier selection you supply on a line item: a
-     * catalog modifier by ID or a text modifier, with a quantity. [].metadata (Optional): {@link
-     * MetadataRequestInput}. Caller-owned metadata for this selection, returned on the order line
-     * item's modifier. Values can't be empty strings. Keys starting with flint_ are reserved for
-     * Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50. [].modifier_id (Optional):
-     * string. ID of the existing modifier. Treated as an opaque resource reference; accepted
-     * spellings follow resource ID validation. Its resolved price and the resulting line subtotal
-     * must satisfy the order money ceiling. The amount and every computed order amount must not
-     * exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or calculation above
-     * this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the responsible input field.
-     * Lower payment option limits can apply. minLength: 1. Example:
-     * "mod_01KEZF7C00SAWDZBQJX5H0XW1S". [].order_line_item_modifier_id (Optional): string.
-     * Existing selection ID to retain during replacement. minLength: 1. pattern:
-     * ^olim_[0-9A-HJKMNP-TV-Z]{26}$. Example: "olim_01KEZF7C00YP0WSZGRAD25EB1Z". [].quantity
-     * (Optional): integer. Whole-number quantity; fractional quantities are not supported. Format:
-     * int64. [].text (Optional): {@link TextModifierRequestInput}. The text to use. Send it with a
-     * `text` modifier. Text a buyer entered for a text modifier group on an order line item.
-     * [].type (Required): string. Selects the type branch. Value enum: "catalog", "text".
-     * [].oneOf[1] (Value): {@link OrderLineItemModifierInputCatalogRequestInput}. The `catalog`
-     * variant of `OrderLineItemModifierInput`. [].oneOf[2] (Value): {@link
-     * OrderLineItemModifierInputTextRequestInput}. The `text` variant of
-     * `OrderLineItemModifierInput`.
-     */
-    "modifiers"?: Array<(Exclude<OrderLineItemModifierRequestModelInput & object, readonly unknown[]>)
-        & (({
-        "order_line_item_modifier_id"?: never;
-    }))>;
-    /**
-     * Name of the line. Required for a custom line, and not allowed on a variant or bundle line,
-     * which take the catalog name. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name": string;
-    /**
-     * Whole-number quantity; fractional quantities are not supported. Omission uses 1. Format:
-     * int32. minimum: 1. maximum: 9999. Default: 1.
-     */
-    "quantity"?: number;
-    /**
-     * ID of an existing item on this plan to retain. Omit for a new item. Duplicate IDs and IDs
-     * from other plans are rejected. minLength: 1. Example: "spli_01KEZF7C00H9FGC2KBRF82H87N".
-     */
-    "subscription_plan_line_item_id"?: string;
-    /**
-     * Variants a subscriber can swap this line to. Only for a variant line. At most 25, with no
-     * repeats, none equal to the line's own variant, and all from the same product. On a retained
-     * line with the same variant, omit to keep its current choices. maxItems: 25. uniqueItems:
-     * true. [] (Value): string. minLength: 1. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "swap_variant_ids"?: Array<string>;
-    /**
-     * Whether the line is taxable and its tax category. A custom line needs `taxable` when it
-     * sends `tax`. Not allowed on a variant or bundle line, which take the catalog tax settings. A
-     * line item's tax category and whether it is taxable.
-     */
-    "tax"?: OrderLineItemTaxRequestInput;
-    /**
-     * The kind of line to keep or add. It must match the other fields: `variant` needs
-     * `variant_id`, `bundle` needs `bundle_id`, and `custom` needs `name` and `unit_price_money`.
-     * Value enum: "custom".
-     */
-    "type": "custom";
-    /**
-     * Price of one unit, in the plan's currency. Required for a custom line, with an amount above
-     * zero, and not allowed on a variant or bundle line, which take the catalog price. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "unit_price_money": MoneyValueInput;
-    /**
-     * ID of the catalog variant to sell on this line. Send it with `type` variant and without
-     * `bundle_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from the
-     * variant. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-})
-    & (({
-    /**
-     * The kind of line to keep or add. It must match the other fields: `variant` needs
-     * `variant_id`, `bundle` needs `bundle_id`, and `custom` needs `name` and `unit_price_money`.
-     * Value enum: "custom".
-     */
-    "type": ("custom") & ("custom");
-    /**
-     * Name of the line. Required for a custom line, and not allowed on a variant or bundle line,
-     * which take the catalog name. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name": string;
-    /**
-     * Price of one unit, in the plan's currency. Required for a custom line, with an amount above
-     * zero, and not allowed on a variant or bundle line, which take the catalog price. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "unit_price_money": MoneyValueInput;
-})
-    & (({
-    "variant_id"?: never;
-}) & ({
-    "bundle_id"?: never;
-})));
-/** The `variant` variant of `UpdateSubscriptionPlanLineItemInput`. */
-export type UpdateSubscriptionPlanLineItemInputVariant = ({
-    /**
-     * Whether buyers may adjust this line quantity. Defaults to false. At most one line per plan
-     * may allow adjustment. Default: false.
-     */
-    "allow_quantity_adjustment"?: boolean;
-    /**
-     * ID of the catalog bundle to sell on this line. Send it with `type` bundle and without
-     * `variant_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from
-     * the bundle. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /**
-     * Description of the line. Optional on a custom line, and not allowed on a variant or bundle
-     * line, which take the catalog description. minLength: 1.
-     */
-    "description"?: string;
-    /**
-     * Maximum buyer quantity. Defaults to 9999. Merchants may set any line quantity from 1 to
-     * 9999. Whole-number quantity; fractional quantities are not supported. Format: int32.
-     * minimum: 1. maximum: 9999. Default: 9999.
-     */
-    "max_quantity"?: number;
-    /**
-     * Minimum buyer quantity. Defaults to 1. The bounds must enclose the plan line quantity.
-     * Whole-number quantity; fractional quantities are not supported. Format: int32. minimum: 1.
-     * maximum: 9999. Default: 1.
-     */
-    "min_quantity"?: number;
-    /**
-     * Modifiers for a variant or bundle line. On a new line, omit to apply the catalog item's
-     * default modifiers. On a retained line with the same variant or bundle, omit to keep its
-     * recorded choices. Changing `variant_id` or `bundle_id` requires `modifiers`. Not allowed on
-     * a custom line, and `null` is rejected. [] (Value): {@link OrderLineItemModifierRequest}. A
-     * modifier selection you supply on a line item: a catalog modifier by ID or a text modifier,
-     * with a quantity. [].metadata (Optional): {@link MetadataMap}. Caller-owned metadata for this
-     * selection, returned on the order line item's modifier. Values can't be empty strings. Keys
-     * starting with flint_ are reserved for Flint, are not returned, and cannot be written through
-     * the public API. Caller-owned key-value data for a new or replaced map. Omit it for no
-     * metadata. Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to
-     * 4096 Unicode code points, and keys plus values total at most 32768 UTF-8 bytes. Values can't
-     * be empty strings, and keys starting with flint_ are reserved for Flint. maxProperties: 50.
-     * [].modifier_id (Optional): string. ID of the existing modifier. Treated as an opaque
-     * resource reference; accepted spellings follow resource ID validation. Its resolved price and
-     * the resulting line subtotal must satisfy the order money ceiling. The amount and every
-     * computed order amount must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects
-     * an input or calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at
-     * the responsible input field. Lower payment option limits can apply. minLength: 1. Example:
-     * "mod_01KEZF7C00SAWDZBQJX5H0XW1S". [].order_line_item_modifier_id (Optional): string.
-     * Existing selection ID to retain during replacement. minLength: 1. pattern:
-     * ^olim_[0-9A-HJKMNP-TV-Z]{26}$. Example: "olim_01KEZF7C00YP0WSZGRAD25EB1Z". [].quantity
-     * (Optional): integer. Whole-number quantity; fractional quantities are not supported. Format:
-     * int64. [].text (Optional): {@link TextModifierRequest}. The text to use. Send it with a
-     * `text` modifier. Text a buyer entered for a text modifier group on an order line item.
-     * [].type (Required): string. Selects the type branch. Value enum: "catalog", "text".
-     * [].oneOf[1] (Value): {@link OrderLineItemModifierInputCatalog}. The `catalog` variant of
-     * `OrderLineItemModifierInput`. [].oneOf[2] (Value): {@link OrderLineItemModifierInputText}.
-     * The `text` variant of `OrderLineItemModifierInput`.
-     */
-    "modifiers"?: Array<(Exclude<OrderLineItemModifierRequest & object, readonly unknown[]>)>;
-    /**
-     * Name of the line. Required for a custom line, and not allowed on a variant or bundle line,
-     * which take the catalog name. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name"?: string;
-    /**
-     * Whole-number quantity; fractional quantities are not supported. Omission uses 1. Format:
-     * int32. minimum: 1. maximum: 9999. Default: 1.
-     */
-    "quantity"?: number;
-    /**
-     * ID of an existing item on this plan to retain. Omit for a new item. Duplicate IDs and IDs
-     * from other plans are rejected. minLength: 1. Example: "spli_01KEZF7C00H9FGC2KBRF82H87N".
-     */
-    "subscription_plan_line_item_id"?: string;
-    /**
-     * Variants a subscriber can swap this line to. Only for a variant line. At most 25, with no
-     * repeats, none equal to the line's own variant, and all from the same product. On a retained
-     * line with the same variant, omit to keep its current choices. maxItems: 25. uniqueItems:
-     * true. [] (Value): string. minLength: 1. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "swap_variant_ids"?: Array<string>;
-    /**
-     * Whether the line is taxable and its tax category. A custom line needs `taxable` when it
-     * sends `tax`. Not allowed on a variant or bundle line, which take the catalog tax settings. A
-     * line item's tax category and whether it is taxable.
-     */
-    "tax"?: OrderLineItemTax;
-    /**
-     * The kind of line to keep or add. It must match the other fields: `variant` needs
-     * `variant_id`, `bundle` needs `bundle_id`, and `custom` needs `name` and `unit_price_money`.
-     * Value enum: "variant".
-     */
-    "type": "variant" | (string & {});
-    /**
-     * Price of one unit, in the plan's currency. Required for a custom line, with an amount above
-     * zero, and not allowed on a variant or bundle line, which take the catalog price. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "unit_price_money"?: MoneyValue;
-    /**
-     * ID of the catalog variant to sell on this line. Send it with `type` variant and without
-     * `bundle_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from the
-     * variant. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id": string;
-})
-    & (({
-    /**
-     * The kind of line to keep or add. It must match the other fields: `variant` needs
-     * `variant_id`, `bundle` needs `bundle_id`, and `custom` needs `name` and `unit_price_money`.
-     * Value enum: "variant".
-     */
-    "type": "variant" | (string & {});
-    /**
-     * ID of the catalog variant to sell on this line. Send it with `type` variant and without
-     * `bundle_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from the
-     * variant. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id": string;
-}));
-/** The `variant` variant of `UpdateSubscriptionPlanLineItemInput`. */
-export type UpdateSubscriptionPlanLineItemInputVariantInput = ({
-    /**
-     * Whether buyers may adjust this line quantity. Defaults to false. At most one line per plan
-     * may allow adjustment. Default: false.
-     */
-    "allow_quantity_adjustment"?: boolean;
-    /**
-     * ID of the catalog bundle to sell on this line. Send it with `type` bundle and without
-     * `variant_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from
-     * the bundle. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /**
-     * Description of the line. Optional on a custom line, and not allowed on a variant or bundle
-     * line, which take the catalog description. minLength: 1.
-     */
-    "description"?: string;
-    /**
-     * Maximum buyer quantity. Defaults to 9999. Merchants may set any line quantity from 1 to
-     * 9999. Whole-number quantity; fractional quantities are not supported. Format: int32.
-     * minimum: 1. maximum: 9999. Default: 9999.
-     */
-    "max_quantity"?: number;
-    /**
-     * Minimum buyer quantity. Defaults to 1. The bounds must enclose the plan line quantity.
-     * Whole-number quantity; fractional quantities are not supported. Format: int32. minimum: 1.
-     * maximum: 9999. Default: 1.
-     */
-    "min_quantity"?: number;
-    /**
-     * Modifiers for a variant or bundle line. On a new line, omit to apply the catalog item's
-     * default modifiers. On a retained line with the same variant or bundle, omit to keep its
-     * recorded choices. Changing `variant_id` or `bundle_id` requires `modifiers`. Not allowed on
-     * a custom line, and `null` is rejected. [] (Value): {@link
-     * OrderLineItemModifierRequestModelInput}. A modifier selection you supply on a line item: a
-     * catalog modifier by ID or a text modifier, with a quantity. [].metadata (Optional): {@link
-     * MetadataRequestInput}. Caller-owned metadata for this selection, returned on the order line
-     * item's modifier. Values can't be empty strings. Keys starting with flint_ are reserved for
-     * Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50. [].modifier_id (Optional):
-     * string. ID of the existing modifier. Treated as an opaque resource reference; accepted
-     * spellings follow resource ID validation. Its resolved price and the resulting line subtotal
-     * must satisfy the order money ceiling. The amount and every computed order amount must not
-     * exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or calculation above
-     * this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the responsible input field.
-     * Lower payment option limits can apply. minLength: 1. Example:
-     * "mod_01KEZF7C00SAWDZBQJX5H0XW1S". [].order_line_item_modifier_id (Optional): string.
-     * Existing selection ID to retain during replacement. minLength: 1. pattern:
-     * ^olim_[0-9A-HJKMNP-TV-Z]{26}$. Example: "olim_01KEZF7C00YP0WSZGRAD25EB1Z". [].quantity
-     * (Optional): integer. Whole-number quantity; fractional quantities are not supported. Format:
-     * int64. [].text (Optional): {@link TextModifierRequestInput}. The text to use. Send it with a
-     * `text` modifier. Text a buyer entered for a text modifier group on an order line item.
-     * [].type (Required): string. Selects the type branch. Value enum: "catalog", "text".
-     * [].oneOf[1] (Value): {@link OrderLineItemModifierInputCatalogRequestInput}. The `catalog`
-     * variant of `OrderLineItemModifierInput`. [].oneOf[2] (Value): {@link
-     * OrderLineItemModifierInputTextRequestInput}. The `text` variant of
-     * `OrderLineItemModifierInput`.
-     */
-    "modifiers"?: Array<(Exclude<OrderLineItemModifierRequestModelInput & object, readonly unknown[]>)
-        & (({
-        "order_line_item_modifier_id"?: never;
-    }))>;
-    /**
-     * Name of the line. Required for a custom line, and not allowed on a variant or bundle line,
-     * which take the catalog name. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name"?: string;
-    /**
-     * Whole-number quantity; fractional quantities are not supported. Omission uses 1. Format:
-     * int32. minimum: 1. maximum: 9999. Default: 1.
-     */
-    "quantity"?: number;
-    /**
-     * ID of an existing item on this plan to retain. Omit for a new item. Duplicate IDs and IDs
-     * from other plans are rejected. minLength: 1. Example: "spli_01KEZF7C00H9FGC2KBRF82H87N".
-     */
-    "subscription_plan_line_item_id"?: string;
-    /**
-     * Variants a subscriber can swap this line to. Only for a variant line. At most 25, with no
-     * repeats, none equal to the line's own variant, and all from the same product. On a retained
-     * line with the same variant, omit to keep its current choices. maxItems: 25. uniqueItems:
-     * true. [] (Value): string. minLength: 1. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "swap_variant_ids"?: Array<string>;
-    /**
-     * Whether the line is taxable and its tax category. A custom line needs `taxable` when it
-     * sends `tax`. Not allowed on a variant or bundle line, which take the catalog tax settings. A
-     * line item's tax category and whether it is taxable.
-     */
-    "tax"?: OrderLineItemTaxRequestInput;
-    /**
-     * The kind of line to keep or add. It must match the other fields: `variant` needs
-     * `variant_id`, `bundle` needs `bundle_id`, and `custom` needs `name` and `unit_price_money`.
-     * Value enum: "variant".
-     */
-    "type": "variant";
-    /**
-     * Price of one unit, in the plan's currency. Required for a custom line, with an amount above
-     * zero, and not allowed on a variant or bundle line, which take the catalog price. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "unit_price_money"?: MoneyValueInput;
-    /**
-     * ID of the catalog variant to sell on this line. Send it with `type` variant and without
-     * `bundle_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from the
-     * variant. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id": string;
-})
-    & (({
-    /**
-     * The kind of line to keep or add. It must match the other fields: `variant` needs
-     * `variant_id`, `bundle` needs `bundle_id`, and `custom` needs `name` and `unit_price_money`.
-     * Value enum: "variant".
-     */
-    "type": ("variant") & ("variant");
-    /**
-     * ID of the catalog variant to sell on this line. Send it with `type` variant and without
-     * `bundle_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from the
-     * variant. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id": string;
-})
-    & (({
-    "bundle_id"?: never;
-})
-    & ({
-    "name"?: never;
-})
-    & ({
-    "unit_price_money"?: never;
-})
-    & ({
-    "description"?: never;
-})
-    & ({
-    "tax"?: never;
-})));
-/**
- * A line item to keep or add when updating a subscription plan. Include
- * `subscription_plan_line_item_id` to keep an existing one.
- */
-export type UpdateSubscriptionPlanLineItemRequest = ({
-    /**
-     * Whether buyers may adjust this line quantity. Defaults to false. At most one line per plan
-     * may allow adjustment. Default: false.
-     */
-    "allow_quantity_adjustment"?: boolean;
-    /**
-     * ID of the catalog bundle to sell on this line. Send it with `type` bundle and without
-     * `variant_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from
-     * the bundle. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /**
-     * Description of the line. Optional on a custom line, and not allowed on a variant or bundle
-     * line, which take the catalog description. minLength: 1.
-     */
-    "description"?: string;
-    /**
-     * Maximum buyer quantity. Defaults to 9999. Merchants may set any line quantity from 1 to
-     * 9999. Whole-number quantity; fractional quantities are not supported. Format: int32.
-     * minimum: 1. maximum: 9999. Default: 9999.
-     */
-    "max_quantity"?: number;
-    /**
-     * Minimum buyer quantity. Defaults to 1. The bounds must enclose the plan line quantity.
-     * Whole-number quantity; fractional quantities are not supported. Format: int32. minimum: 1.
-     * maximum: 9999. Default: 1.
-     */
-    "min_quantity"?: number;
-    /**
-     * Modifiers for a variant or bundle line. On a new line, omit to apply the catalog item's
-     * default modifiers. On a retained line with the same variant or bundle, omit to keep its
-     * recorded choices. Changing `variant_id` or `bundle_id` requires `modifiers`. Not allowed on
-     * a custom line, and `null` is rejected. [] (Value): {@link OrderLineItemModifierRequest}. A
-     * modifier selection you supply on a line item: a catalog modifier by ID or a text modifier,
-     * with a quantity. [].metadata (Optional): {@link MetadataMap}. Caller-owned metadata for this
-     * selection, returned on the order line item's modifier. Values can't be empty strings. Keys
-     * starting with flint_ are reserved for Flint, are not returned, and cannot be written through
-     * the public API. Caller-owned key-value data for a new or replaced map. Omit it for no
-     * metadata. Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to
-     * 4096 Unicode code points, and keys plus values total at most 32768 UTF-8 bytes. Values can't
-     * be empty strings, and keys starting with flint_ are reserved for Flint. maxProperties: 50.
-     * [].modifier_id (Optional): string. ID of the existing modifier. Treated as an opaque
-     * resource reference; accepted spellings follow resource ID validation. Its resolved price and
-     * the resulting line subtotal must satisfy the order money ceiling. The amount and every
-     * computed order amount must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects
-     * an input or calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at
-     * the responsible input field. Lower payment option limits can apply. minLength: 1. Example:
-     * "mod_01KEZF7C00SAWDZBQJX5H0XW1S". [].order_line_item_modifier_id (Optional): string.
-     * Existing selection ID to retain during replacement. minLength: 1. pattern:
-     * ^olim_[0-9A-HJKMNP-TV-Z]{26}$. Example: "olim_01KEZF7C00YP0WSZGRAD25EB1Z". [].quantity
-     * (Optional): integer. Whole-number quantity; fractional quantities are not supported. Format:
-     * int64. [].text (Optional): {@link TextModifierRequest}. The text to use. Send it with a
-     * `text` modifier. Text a buyer entered for a text modifier group on an order line item.
-     * [].type (Required): string. Selects the type branch. Value enum: "catalog", "text".
-     * [].oneOf[1] (Value): {@link OrderLineItemModifierInputCatalog}. The `catalog` variant of
-     * `OrderLineItemModifierInput`. [].oneOf[2] (Value): {@link OrderLineItemModifierInputText}.
-     * The `text` variant of `OrderLineItemModifierInput`.
-     */
-    "modifiers"?: Array<(Exclude<OrderLineItemModifierRequest & object, readonly unknown[]>)>;
-    /**
-     * Name of the line. Required for a custom line, and not allowed on a variant or bundle line,
-     * which take the catalog name. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name"?: string;
-    /**
-     * Whole-number quantity; fractional quantities are not supported. Omission uses 1. Format:
-     * int32. minimum: 1. maximum: 9999. Default: 1.
-     */
-    "quantity"?: number;
-    /**
-     * ID of an existing item on this plan to retain. Omit for a new item. Duplicate IDs and IDs
-     * from other plans are rejected. minLength: 1. Example: "spli_01KEZF7C00H9FGC2KBRF82H87N".
-     */
-    "subscription_plan_line_item_id"?: string;
-    /**
-     * Variants a subscriber can swap this line to. Only for a variant line. At most 25, with no
-     * repeats, none equal to the line's own variant, and all from the same product. On a retained
-     * line with the same variant, omit to keep its current choices. maxItems: 25. uniqueItems:
-     * true. [] (Value): string. minLength: 1. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "swap_variant_ids"?: Array<string>;
-    /**
-     * Whether the line is taxable and its tax category. A custom line needs `taxable` when it
-     * sends `tax`. Not allowed on a variant or bundle line, which take the catalog tax settings. A
-     * line item's tax category and whether it is taxable.
-     */
-    "tax"?: OrderLineItemTax;
-    /**
-     * The kind of line to keep or add. It must match the other fields: `variant` needs
-     * `variant_id`, `bundle` needs `bundle_id`, and `custom` needs `name` and `unit_price_money`.
-     * Value enum: "variant", "bundle", "custom".
-     */
-    "type": "variant" | "bundle" | "custom" | (string & {});
-    /**
-     * Price of one unit, in the plan's currency. Required for a custom line, with an amount above
-     * zero, and not allowed on a variant or bundle line, which take the catalog price. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "unit_price_money"?: MoneyValue;
-    /**
-     * ID of the catalog variant to sell on this line. Send it with `type` variant and without
-     * `bundle_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from the
-     * variant. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-})
-    & ((Exclude<UpdateSubscriptionPlanLineItemInputVariant & object, readonly unknown[]>)
-    | (Exclude<UpdateSubscriptionPlanLineItemInputBundle & object, readonly unknown[]>)
-    | (Exclude<UpdateSubscriptionPlanLineItemInputCustom & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-/**
- * A line item to keep or add when updating a subscription plan. Include
- * `subscription_plan_line_item_id` to keep an existing one.
- */
-export type UpdateSubscriptionPlanLineItemRequestInput = ({
-    /**
-     * Whether buyers may adjust this line quantity. Defaults to false. At most one line per plan
-     * may allow adjustment. Default: false.
-     */
-    "allow_quantity_adjustment"?: boolean;
-    /**
-     * ID of the catalog bundle to sell on this line. Send it with `type` bundle and without
-     * `variant_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from
-     * the bundle. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /**
-     * Description of the line. Optional on a custom line, and not allowed on a variant or bundle
-     * line, which take the catalog description. minLength: 1.
-     */
-    "description"?: string;
-    /**
-     * Maximum buyer quantity. Defaults to 9999. Merchants may set any line quantity from 1 to
-     * 9999. Whole-number quantity; fractional quantities are not supported. Format: int32.
-     * minimum: 1. maximum: 9999. Default: 9999.
-     */
-    "max_quantity"?: number;
-    /**
-     * Minimum buyer quantity. Defaults to 1. The bounds must enclose the plan line quantity.
-     * Whole-number quantity; fractional quantities are not supported. Format: int32. minimum: 1.
-     * maximum: 9999. Default: 1.
-     */
-    "min_quantity"?: number;
-    /**
-     * Modifiers for a variant or bundle line. On a new line, omit to apply the catalog item's
-     * default modifiers. On a retained line with the same variant or bundle, omit to keep its
-     * recorded choices. Changing `variant_id` or `bundle_id` requires `modifiers`. Not allowed on
-     * a custom line, and `null` is rejected. [] (Value): {@link
-     * OrderLineItemModifierRequestModelInput}. A modifier selection you supply on a line item: a
-     * catalog modifier by ID or a text modifier, with a quantity. [].metadata (Optional): {@link
-     * MetadataRequestInput}. Caller-owned metadata for this selection, returned on the order line
-     * item's modifier. Values can't be empty strings. Keys starting with flint_ are reserved for
-     * Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50. [].modifier_id (Optional):
-     * string. ID of the existing modifier. Treated as an opaque resource reference; accepted
-     * spellings follow resource ID validation. Its resolved price and the resulting line subtotal
-     * must satisfy the order money ceiling. The amount and every computed order amount must not
-     * exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or calculation above
-     * this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the responsible input field.
-     * Lower payment option limits can apply. minLength: 1. Example:
-     * "mod_01KEZF7C00SAWDZBQJX5H0XW1S". [].order_line_item_modifier_id (Optional): string.
-     * Existing selection ID to retain during replacement. minLength: 1. pattern:
-     * ^olim_[0-9A-HJKMNP-TV-Z]{26}$. Example: "olim_01KEZF7C00YP0WSZGRAD25EB1Z". [].quantity
-     * (Optional): integer. Whole-number quantity; fractional quantities are not supported. Format:
-     * int64. [].text (Optional): {@link TextModifierRequestInput}. The text to use. Send it with a
-     * `text` modifier. Text a buyer entered for a text modifier group on an order line item.
-     * [].type (Required): string. Selects the type branch. Value enum: "catalog", "text".
-     * [].oneOf[1] (Value): {@link OrderLineItemModifierInputCatalogRequestInput}. The `catalog`
-     * variant of `OrderLineItemModifierInput`. [].oneOf[2] (Value): {@link
-     * OrderLineItemModifierInputTextRequestInput}. The `text` variant of
-     * `OrderLineItemModifierInput`.
-     */
-    "modifiers"?: Array<(Exclude<OrderLineItemModifierRequestModelInput & object, readonly unknown[]>)
-        & (({
-        "order_line_item_modifier_id"?: never;
-    }))>;
-    /**
-     * Name of the line. Required for a custom line, and not allowed on a variant or bundle line,
-     * which take the catalog name. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name"?: string;
-    /**
-     * Whole-number quantity; fractional quantities are not supported. Omission uses 1. Format:
-     * int32. minimum: 1. maximum: 9999. Default: 1.
-     */
-    "quantity"?: number;
-    /**
-     * ID of an existing item on this plan to retain. Omit for a new item. Duplicate IDs and IDs
-     * from other plans are rejected. minLength: 1. Example: "spli_01KEZF7C00H9FGC2KBRF82H87N".
-     */
-    "subscription_plan_line_item_id"?: string;
-    /**
-     * Variants a subscriber can swap this line to. Only for a variant line. At most 25, with no
-     * repeats, none equal to the line's own variant, and all from the same product. On a retained
-     * line with the same variant, omit to keep its current choices. maxItems: 25. uniqueItems:
-     * true. [] (Value): string. minLength: 1. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "swap_variant_ids"?: Array<string>;
-    /**
-     * Whether the line is taxable and its tax category. A custom line needs `taxable` when it
-     * sends `tax`. Not allowed on a variant or bundle line, which take the catalog tax settings. A
-     * line item's tax category and whether it is taxable.
-     */
-    "tax"?: OrderLineItemTaxRequestInput;
-    /**
-     * The kind of line to keep or add. It must match the other fields: `variant` needs
-     * `variant_id`, `bundle` needs `bundle_id`, and `custom` needs `name` and `unit_price_money`.
-     * Value enum: "variant", "bundle", "custom".
-     */
-    "type": "variant" | "bundle" | "custom";
-    /**
-     * Price of one unit, in the plan's currency. Required for a custom line, with an amount above
-     * zero, and not allowed on a variant or bundle line, which take the catalog price. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "unit_price_money"?: MoneyValueInput;
-    /**
-     * ID of the catalog variant to sell on this line. Send it with `type` variant and without
-     * `bundle_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from the
-     * variant. Changing it on a retained line needs `modifiers`. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-})
-    & ((Exclude<UpdateSubscriptionPlanLineItemInputVariantInput & object, readonly unknown[]>)
-    | (Exclude<UpdateSubscriptionPlanLineItemInputBundleInput & object, readonly unknown[]>)
-    | (Exclude<UpdateSubscriptionPlanLineItemInputCustomInput & object, readonly unknown[]>));
-/** The request body for: Update subscription plan. minProperties: 1. */
-export type UpdateSubscriptionPlanRequest = ({
-    /**
-     * New unit of the plan's default billing period. Omit to keep it. A plan with its own
-     * `billing_interval_options` must list the new default pair among them, so send options that
-     * include it unless they already do. Existing subscriptions keep the interval they already
-     * bill on. Value enum: "daily", "weekly", "monthly", "yearly".
-     */
-    "billing_interval"?: "daily" | "weekly" | "monthly" | "yearly" | (string & {});
-    /**
-     * New number of `billing_interval` units between charges on the plan's default pair, up to
-     * 365. Omit to keep it. The same rule about `billing_interval_options` applies. Format: int32.
-     */
-    "billing_interval_count"?: number;
-    /**
-     * Omission leaves the choices unchanged. Send [] to reset to the plan's default billing
-     * interval and count. Null is invalid. Prices of lines that ship are per delivery. Each option
-     * charges for all deliveries in its period. Use separate plans or promotions for different
-     * prices per interval. maxItems: 12. uniqueItems: true. [] (Value): {@link
-     * SubscriptionIntervalOption}. A billing interval, such as every 2 months, that a plan, offer,
-     * or subscription lets buyers choose. Prices of lines that ship are per delivery, and each
-     * option charges for all deliveries in its period. Without a delivery cadence there is one
-     * delivery per period, so every option bills the same line prices once per period. With a
-     * delivery cadence, a longer period bills more deliveries of the lines that ship; other lines
-     * bill once per period. For a different price per interval with no delivery cadence, create
-     * separate plans.
-     */
-    "billing_interval_options"?: Array<SubscriptionIntervalOption>;
-    /**
-     * A commitment period you agree with the buyer, 1 to 120 months. Flint shows it at checkout
-     * and records it on each new subscription (contract_start_at, contract_end_at). Flint does not
-     * stop the buyer from canceling earlier. Format: int32. minimum: 1. maximum: 120.
-     */
-    "contract_term_months"?: number;
-    /**
-     * Delivery cadence, set together with delivery_interval_count. Null when no separate delivery
-     * cadence is set; one delivery is made per billing period. Each billing option must be a whole
-     * multiple in the same unit family (days/weeks or months/years), with 1 to 24 deliveries per
-     * period. Existing subscriptions keep their frozen cadence. Omit both fields on PATCH to keep
-     * the cadence; send both as null to clear it. Value enum: "daily", "weekly", "monthly",
-     * "yearly", null.
-     */
-    "delivery_interval"?: "daily" | "weekly" | "monthly" | "yearly" | null | (string & {}) | null;
-    /**
-     * Positive number of delivery intervals between deliveries. Set or clear together with
-     * delivery_interval. Null when no separate delivery cadence is set; one delivery is made per
-     * billing period. Format: int32. minimum: 1.
-     */
-    "delivery_interval_count"?: number | null;
-    /** Omission leaves this field unchanged. Null clears it. minLength: 1. */
-    "description"?: string | null;
-    /**
-     * A fee you agree the buyer owes for canceling before the contract term ends. Flint shows it
-     * at checkout and records it on each new subscription, but never charges it. To collect it,
-     * charge the buyer yourself, for example with an order on their saved payment method. Requires
-     * contract_term_months. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "early_termination_fee_money"?: MoneyValue;
-    /**
-     * Default automatic end for new subscriptions. Counts charged billing cycles, from 1 to 1200.
-     * Send null for no automatic end. Existing subscriptions keep their recorded condition. Null
-     * when no default automatic end is set. anyOf[1] (Value): {@link SubscriptionEndAfterCycles}.
-     * A subscription automatic end measured by the total number of charged billing cycles.
-     * anyOf[2] (Value): null.
-     */
-    "end_after"?: ((SubscriptionEndAfterCycles) | (null));
-    /**
-     * Resource version last read by the caller. Required when replacing an owned collection.
-     * Required when any of these fields is present: images, line_items, plan_change_options.
-     * Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Omission leaves this field
-     * unchanged. Null clears it. minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Whether checkout buyers can name a gift recipient. Checkout sessions that are already open
-     * keep the setting they were created with.
-     */
-    "gifts_enabled"?: boolean;
-    /**
-     * The complete desired gallery in display order. The first image is primary. Send [] to clear
-     * the gallery. minItems: 0. maxItems: 8. [] (Value): {@link ImageRequest}. An image you supply
-     * by `source_url`, with optional `alt` text and external reference.
-     */
-    "images"?: Array<ImageRequest>;
-    /**
-     * Replaces the plan's routing source. Subscriptions and payment links that already exist keep
-     * the source they copied. It can't be cleared. Where you want inventory routed from: a fixed
-     * Location, an inventory allocation policy, or one policy revision, selected by `type`.
-     */
-    "inventory_routing_source"?: InventoryRoutingSourceRequest;
-    /**
-     * Replaces all owned plan line items atomically. Requires expected_version. Omission leaves
-     * items unchanged; an empty array or null is invalid. Include subscription_plan_line_item_id
-     * to retain an item; omit it for a new server-generated ID. Omitted members are removed.
-     * Existing subscriptions keep their snapshots. Retained catalog items with the same source
-     * keep their catalog snapshot; omitted modifiers keep their recorded choices. minItems: 1. []
-     * (Value): {@link UpdateSubscriptionPlanLineItemRequest}. A line item to keep or add when
-     * updating a subscription plan. Include `subscription_plan_line_item_id` to keep an existing
-     * one.
-     */
-    "line_items"?: Array<UpdateSubscriptionPlanLineItemRequest>;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. This operation also limits the metadata object you send, before merging: at most 50
-     * keys, counting null deletions, each key 1 to 256 Unicode code points, and at most 32768
-     * UTF-8 bytes of keys plus values. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to
-     * a caller-owned metadata map. Omit the field to leave metadata unchanged. Each key sets a
-     * value, a null value deletes the key, and an empty object makes no change; send null for the
-     * whole field to clear all caller-owned metadata. The resulting map is limited the same way as
-     * MetadataInput: Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points, values are 1
-     * to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8 bytes. Deleting
-     * a key that does not exist is allowed, so the number of operations is not itself the
-     * stored-map limit. Values can't be empty strings, and keys starting with flint_ are reserved
-     * for Flint. maxProperties: 50. Changes to a caller-owned metadata map. Omit the field to
-     * leave metadata unchanged. Each key sets a value, a null value deletes the key, and an empty
-     * object makes no change; send null for the whole field to clear all caller-owned metadata.
-     * The resulting map is limited the same way as MetadataInput: Up to 50 key-value pairs. Keys
-     * are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys plus
-     * values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is allowed, so
-     * the number of operations is not itself the stored-map limit. Values can't be empty strings,
-     * and keys starting with flint_ are reserved for Flint. anyOf[1].* (Value): string or null.
-     * minLength: 1. maxLength: 4096. anyOf[2] (Value): null.
-     */
-    "metadata"?: (((Exclude<MetadataPatchRequest & object, readonly unknown[]>)) | (null) | (unknown));
-    /**
-     * New name of the plan. Omit to keep it. Can't be empty. Surrounding whitespace is trimmed
-     * before length validation. A supplied value cannot be blank; use null where clearing is
-     * supported. minLength: 1.
-     */
-    "name"?: string;
-    /**
-     * Plans subscribers may switch to, in display order, with the billing timing for each target.
-     * Empty means plan changes are off. Omission on PATCH keeps the options; an array replaces
-     * them and requires expected_version. Send [] to clear. Null is invalid. maxItems: 25. []
-     * (Value): {@link SubscriptionPlanChangeOption}. A target plan subscribers may switch to and
-     * the billing timing for that change.
-     */
-    "plan_change_options"?: Array<SubscriptionPlanChangeOption>;
-    /**
-     * New one-time fee charged with the first payment of a new subscription, except one that
-     * continues an imported paid period. Must be above zero and in the plan's currency. Omit to
-     * keep it; send `null` to remove it. Monetary amount represented as integer minor units plus
-     * an ISO 4217 currency code.
-     */
-    "setup_fee_money"?: MoneyValue;
-    /**
-     * Active plans accept new signups. Inactive plans refuse new signups with ACTION_NOT_ALLOWED
-     * while existing subscriptions keep renewing. Archived plans are read-only and their status is
-     * set only by DELETE /v1/subscription-plans/{subscription_plan_id}. Value enum: "active",
-     * "inactive".
-     */
-    "status"?: "active" | "inactive" | (string & {});
-    /**
-     * Omission leaves the delivery methods unchanged. Send [] to remove all delivery methods. Null
-     * is invalid. [] (Value): string. minLength: 1. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
-     */
-    "subscription_delivery_method_ids"?: Array<string>;
-    /**
-     * Days of free trial before the first charge, from 0 to 365; 0 means no trial. Send 0 to
-     * remove the trial. Not allowed on plans with lines that ship. Format: int32. minimum: 0.
-     * maximum: 365.
-     */
-    "trial_period_days"?: number;
-});
-/** The request body for: Update subscription plan. minProperties: 1. */
-export type UpdateSubscriptionPlanRequestInput = ({
-    /**
-     * New unit of the plan's default billing period. Omit to keep it. A plan with its own
-     * `billing_interval_options` must list the new default pair among them, so send options that
-     * include it unless they already do. Existing subscriptions keep the interval they already
-     * bill on. Value enum: "daily", "weekly", "monthly", "yearly".
-     */
-    "billing_interval"?: "daily" | "weekly" | "monthly" | "yearly";
-    /**
-     * New number of `billing_interval` units between charges on the plan's default pair, up to
-     * 365. Omit to keep it. The same rule about `billing_interval_options` applies. Format: int32.
-     */
-    "billing_interval_count"?: number;
-    /**
-     * Omission leaves the choices unchanged. Send [] to reset to the plan's default billing
-     * interval and count. Null is invalid. Prices of lines that ship are per delivery. Each option
-     * charges for all deliveries in its period. Use separate plans or promotions for different
-     * prices per interval. maxItems: 12. uniqueItems: true. [] (Value): {@link
-     * SubscriptionIntervalOptionRequestInput}. A billing interval, such as every 2 months, that a
-     * plan, offer, or subscription lets buyers choose. Prices of lines that ship are per delivery,
-     * and each option charges for all deliveries in its period. Without a delivery cadence there
-     * is one delivery per period, so every option bills the same line prices once per period. With
-     * a delivery cadence, a longer period bills more deliveries of the lines that ship; other
-     * lines bill once per period. For a different price per interval with no delivery cadence,
-     * create separate plans.
-     */
-    "billing_interval_options"?: Array<SubscriptionIntervalOptionRequestInput>;
-    /**
-     * A commitment period you agree with the buyer, 1 to 120 months. Flint shows it at checkout
-     * and records it on each new subscription (contract_start_at, contract_end_at). Flint does not
-     * stop the buyer from canceling earlier. Format: int32. minimum: 1. maximum: 120.
-     */
-    "contract_term_months"?: number;
-    /**
-     * Delivery cadence, set together with delivery_interval_count. Null when no separate delivery
-     * cadence is set; one delivery is made per billing period. Each billing option must be a whole
-     * multiple in the same unit family (days/weeks or months/years), with 1 to 24 deliveries per
-     * period. Existing subscriptions keep their frozen cadence. Omit both fields on PATCH to keep
-     * the cadence; send both as null to clear it. Value enum: "daily", "weekly", "monthly",
-     * "yearly", null.
-     */
-    "delivery_interval"?: "daily" | "weekly" | "monthly" | "yearly" | null;
-    /**
-     * Positive number of delivery intervals between deliveries. Set or clear together with
-     * delivery_interval. Null when no separate delivery cadence is set; one delivery is made per
-     * billing period. Format: int32. minimum: 1.
-     */
-    "delivery_interval_count"?: number | null;
-    /** Omission leaves this field unchanged. Null clears it. minLength: 1. */
-    "description"?: string | null;
-    /**
-     * A fee you agree the buyer owes for canceling before the contract term ends. Flint shows it
-     * at checkout and records it on each new subscription, but never charges it. To collect it,
-     * charge the buyer yourself, for example with an order on their saved payment method. Requires
-     * contract_term_months. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "early_termination_fee_money"?: MoneyValueInput;
-    /**
-     * Default automatic end for new subscriptions. Counts charged billing cycles, from 1 to 1200.
-     * Send null for no automatic end. Existing subscriptions keep their recorded condition. Null
-     * when no default automatic end is set. anyOf[1] (Value): {@link
-     * SubscriptionEndAfterCyclesRequestInput}. A subscription automatic end measured by the total
-     * number of charged billing cycles. anyOf[2] (Value): null.
-     */
-    "end_after"?: ((SubscriptionEndAfterCyclesRequestInput) | (null));
-    /**
-     * Resource version last read by the caller. Required when replacing an owned collection.
-     * Required when any of these fields is present: images, line_items, plan_change_options.
-     * Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Omission leaves this field
-     * unchanged. Null clears it. minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Whether checkout buyers can name a gift recipient. Checkout sessions that are already open
-     * keep the setting they were created with.
-     */
-    "gifts_enabled"?: boolean;
-    /**
-     * The complete desired gallery in display order. The first image is primary. Send [] to clear
-     * the gallery. minItems: 0. maxItems: 8. [] (Value): {@link ImageRequestInput}. An image you
-     * supply by `source_url`, with optional `alt` text and external reference.
-     */
-    "images"?: Array<ImageRequestInput>;
-    /**
-     * Replaces the plan's routing source. Subscriptions and payment links that already exist keep
-     * the source they copied. It can't be cleared. Where you want inventory routed from: a fixed
-     * Location, an inventory allocation policy, or one policy revision, selected by `type`.
-     */
-    "inventory_routing_source"?: InventoryRoutingSourceRequestInput;
-    /**
-     * Replaces all owned plan line items atomically. Requires expected_version. Omission leaves
-     * items unchanged; an empty array or null is invalid. Include subscription_plan_line_item_id
-     * to retain an item; omit it for a new server-generated ID. Omitted members are removed.
-     * Existing subscriptions keep their snapshots. Retained catalog items with the same source
-     * keep their catalog snapshot; omitted modifiers keep their recorded choices. minItems: 1. []
-     * (Value): {@link UpdateSubscriptionPlanLineItemRequestInput}. A line item to keep or add when
-     * updating a subscription plan. Include `subscription_plan_line_item_id` to keep an existing
-     * one.
-     */
-    "line_items"?: Array<UpdateSubscriptionPlanLineItemRequestInput>;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. This operation also limits the metadata object you send, before merging: at most 50
-     * keys, counting null deletions, each key 1 to 256 Unicode code points, and at most 32768
-     * UTF-8 bytes of keys plus values. anyOf[1] (Value): {@link MetadataPatchRequestInput}.
-     * Changes to a caller-owned metadata map. Omit the field to leave metadata unchanged. Each key
-     * sets a value, a null value deletes the key, and an empty object makes no change; send null
-     * for the whole field to clear all caller-owned metadata. The resulting map is limited the
-     * same way as MetadataInput: Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points,
-     * values are 1 to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8
-     * bytes. Deleting a key that does not exist is allowed, so the number of operations is not
-     * itself the stored-map limit. Values can't be empty strings, and keys starting with flint_
-     * are reserved for Flint. maxProperties: 50. Changes to a caller-owned metadata map. Omit the
-     * field to leave metadata unchanged. Each key sets a value, a null value deletes the key, and
-     * an empty object makes no change; send null for the whole field to clear all caller-owned
-     * metadata. The resulting map is limited the same way as MetadataInput: Up to 50 key-value
-     * pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and
-     * keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is
-     * allowed, so the number of operations is not itself the stored-map limit. Values can't be
-     * empty strings, and keys starting with flint_ are reserved for Flint. anyOf[1].* (Value):
-     * string or null. minLength: 1. maxLength: 4096. anyOf[2] (Value): null.
-     */
-    "metadata"?: (((Exclude<MetadataPatchRequestInput & object, readonly unknown[]>)) | (null));
-    /**
-     * New name of the plan. Omit to keep it. Can't be empty. Surrounding whitespace is trimmed
-     * before length validation. A supplied value cannot be blank; use null where clearing is
-     * supported. minLength: 1.
-     */
-    "name"?: string;
-    /**
-     * Plans subscribers may switch to, in display order, with the billing timing for each target.
-     * Empty means plan changes are off. Omission on PATCH keeps the options; an array replaces
-     * them and requires expected_version. Send [] to clear. Null is invalid. maxItems: 25. []
-     * (Value): {@link SubscriptionPlanChangeOptionRequestInput}. A target plan subscribers may
-     * switch to and the billing timing for that change.
-     */
-    "plan_change_options"?: Array<SubscriptionPlanChangeOptionRequestInput>;
-    /**
-     * New one-time fee charged with the first payment of a new subscription, except one that
-     * continues an imported paid period. Must be above zero and in the plan's currency. Omit to
-     * keep it; send `null` to remove it. Monetary amount represented as integer minor units plus
-     * an ISO 4217 currency code.
-     */
-    "setup_fee_money"?: MoneyValueInput;
-    /**
-     * Active plans accept new signups. Inactive plans refuse new signups with ACTION_NOT_ALLOWED
-     * while existing subscriptions keep renewing. Archived plans are read-only and their status is
-     * set only by DELETE /v1/subscription-plans/{subscription_plan_id}. Value enum: "active",
-     * "inactive".
-     */
-    "status"?: "active" | "inactive";
-    /**
-     * Omission leaves the delivery methods unchanged. Send [] to remove all delivery methods. Null
-     * is invalid. [] (Value): string. minLength: 1. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
-     */
-    "subscription_delivery_method_ids"?: Array<string>;
-    /**
-     * Days of free trial before the first charge, from 0 to 365; 0 means no trial. Send 0 to
-     * remove the trial. Not allowed on plans with lines that ship. Format: int32. minimum: 0.
-     * maximum: 365.
-     */
-    "trial_period_days"?: number;
-});
-/** The request body for: Update subscription. minProperties: 1. */
-export type UpdateSubscriptionRequest = ({
-    /**
-     * New billing interval unit. Send it with `billing_interval_count`; the pair must be one the
-     * subscription's `billing_interval_options` offer. It applies from the next renewal that has
-     * not been paid, and it is refused while a plan change is scheduled. Not accepted as null.
-     * Value enum: "daily", "weekly", "monthly", "yearly".
-     */
-    "billing_interval"?: "daily" | "weekly" | "monthly" | "yearly" | (string & {});
-    /**
-     * Number of `billing_interval` units between charges, from 1 to 365. Send it with
-     * `billing_interval`. Not accepted as null. minimum: 1. maximum: 365.
-     */
-    "billing_interval_count"?: number;
-    /**
-     * Changes who supplies billing dates and, for a Flint-owned schedule, the next billing date.
-     * Send it alone: combining it with other subscription fields is refused. A closed
-     * owner-specific billing schedule update.
-     */
-    "billing_schedule"?: SubscriptionBillingScheduleUpdateRequest;
-    /**
-     * Send `false` to undo a scheduled cancellation. `true` isn't accepted: schedule a
-     * cancellation with POST /v1/subscriptions/{subscription_id}/cancel. Not accepted as null.
-     * Value enum: false.
-     */
-    "cancel_at_period_end"?: boolean;
-    /**
-     * Replaces the whole saved delivery preference. The delivery method must be one the
-     * subscription's plan offers. Not accepted as null. The delivery preference to set on a
-     * subscription: delivery method, type, destination, and recipient.
-     */
-    "delivery"?: SubscriptionDeliveryRequest;
-    /**
-     * Replace the complete automatic end condition, or send null to clear it. Requires
-     * expected_version. Buyers cannot change this field. anyOf[1] (Value): {@link
-     * SubscriptionEndAfterRequest}. An automatic end condition to assign to a subscription,
-     * measured by charged billing cycles or a local calendar date. anyOf[2] (Value): null.
-     */
-    "end_after"?: ((SubscriptionEndAfterRequest) | (null) | (unknown));
-    /**
-     * The current subscription version. Required when end_after or platform_fee_rule is present.
-     * Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Replace the whole gift recipient, or send null to clear it. There are no partial changes.
-     * Send expected_version to guard against concurrent changes. Buyers cannot change this field.
-     * anyOf[1] (Value): {@link SubscriptionGiftRecipientRequest}. Who receives a gift
-     * subscription. Sending it replaces the whole recipient. anyOf[2] (Value): null.
-     */
-    "gift_recipient"?: ((SubscriptionGiftRecipientRequest) | (null));
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. This operation also limits the metadata object you send, before merging: at most 50
-     * keys, counting null deletions, each key 1 to 256 Unicode code points, and at most 32768
-     * UTF-8 bytes of keys plus values. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to
-     * a caller-owned metadata map. Omit the field to leave metadata unchanged. Each key sets a
-     * value, a null value deletes the key, and an empty object makes no change; send null for the
-     * whole field to clear all caller-owned metadata. The resulting map is limited the same way as
-     * MetadataInput: Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points, values are 1
-     * to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8 bytes. Deleting
-     * a key that does not exist is allowed, so the number of operations is not itself the
-     * stored-map limit. Values can't be empty strings, and keys starting with flint_ are reserved
-     * for Flint. maxProperties: 50. Changes to a caller-owned metadata map. Omit the field to
-     * leave metadata unchanged. Each key sets a value, a null value deletes the key, and an empty
-     * object makes no change; send null for the whole field to clear all caller-owned metadata.
-     * The resulting map is limited the same way as MetadataInput: Up to 50 key-value pairs. Keys
-     * are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys plus
-     * values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is allowed, so
-     * the number of operations is not itself the stored-map limit. Values can't be empty strings,
-     * and keys starting with flint_ are reserved for Flint. anyOf[1].* (Value): string or null.
-     * minLength: 1. maxLength: 4096. anyOf[2] (Value): null.
-     */
-    "metadata"?: (((Exclude<MetadataPatchRequest & object, readonly unknown[]>)) | (null) | (unknown));
-    /**
-     * ID of the saved payment method to charge for renewals. It must belong to the subscription's
-     * customer, be active, and allow charges without the buyer present. Not accepted as null.
-     * minLength: 1. Example: "pm_01KEZF7C0034B248TXXE4NXYFZ".
-     */
-    "payment_method_id"?: string;
-    /**
-     * Replace the whole rule or send null to remove it. Requires expected_version. Only a partner
-     * app install token can set or remove a platform fee rule. anyOf[1] (Value): {@link
-     * PlatformFeeRuleRequest}. Replaced as a whole: send every field you want to keep. anyOf[2]
-     * (Value): null.
-     */
-    "platform_fee_rule"?: ((PlatformFeeRuleRequest) | (null));
-    /**
-     * Send null to cancel a scheduled plan change and keep the current plan. Omit to leave it
-     * unchanged. Schedule or replace through change-plan.
-     */
-    "scheduled_plan_change"?: null;
-    /**
-     * Replace the subscription's tax as a whole, or send null to clear it, so its orders follow
-     * your settings again. Orders Flint creates after the change use it; an open renewal order
-     * keeps the tax it was created with. Buyers cannot change this field. anyOf[1] (Value): {@link
-     * SubscriptionTaxRequest}. Replaced as a whole: send every field you want to keep. anyOf[2]
-     * (Value): null.
-     */
-    "tax"?: ((SubscriptionTaxRequest) | (null));
-});
 /** The request body for: Update subscription. minProperties: 1. */
 export type UpdateSubscriptionRequestInput = ({
     /**
@@ -3103,12 +1420,11 @@ export type WebhookBundle = ({
  * The resource snapshot, without expansions. Webhooks omit these fields: `can_place_on_account`,
  * `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`,
  * `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`,
- * `can_apply_customer_prices`, `can_retry_refunded_signup`, `can_save_payment_method`,
- * `save_payment_method_types`, `save_payment_method_requires_verification`,
- * `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`,
- * `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`,
- * `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`,
- * `customer_account_url`.
+ * `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`,
+ * `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`,
+ * `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`,
+ * `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`,
+ * `payment_link_image`, `platform_fee`, `customer_account_url`.
  */
 export type WebhookCheckoutSession = ({
     /**
@@ -3239,18 +1555,6 @@ export type WebhookCheckoutSession = ({
      */
     "gift_card_challenge"?: CheckoutGiftCardChallenge;
     /**
-     * Stock for order lines that use imported license keys. Returned when reading an open or
-     * partially paid checkout session or launching an open session, while the order remains open
-     * and has not been paid in full. Keys held for the order count as available. For each pool,
-     * Flint divides available keys by the most keys any one line needs per unit, then rounds down.
-     * Components of a bundle that use the same pool count together. Flint checks each pool against
-     * the order's total demand. It reports the pool with the fewest purchase units within the
-     * highest-priority status, in order of out_of_stock, low_stock, then in_stock. This check
-     * holds no stock. Current stock of imported license keys for a purchase. Generated keys have
-     * no pool stock limit.
-     */
-    "inventory_availability"?: LicenseKeyInventoryAvailability;
-    /**
      * Immutable cart hold IDs authorized by the merchant at session creation. Omitted when empty
      * and from checkout-credential responses. Buyer and merchant delivery requests that omit IDs
      * use eligible bound holds; explicit merchant IDs replace the binding for that request. First
@@ -3377,8 +1681,9 @@ export type WebhookCheckoutSession = ({
     /**
      * Named conditions that affect checkout completion. Follow each problem's remediation action
      * instead of reconstructing delivery lifecycle rules in the client. payment_in_progress means
-     * another payment for the order must finish before this checkout can complete. When Flint
-     * cannot read the checkout's delivery, the read still succeeds and reports
+     * another payment for the order must finish before this checkout can complete. out_of_stock
+     * means the order's requested quantities exceed the stock available as of this read; webhooks
+     * omit it. When Flint cannot read the checkout's delivery, the read still succeeds and reports
      * delivery_unreadable; its remediation says whether reading the session again can succeed, and
      * its next action's reason_code names the error. [] (Value): {@link CheckoutProblemResource}.
      * A problem with a checkout session, such as a stale delivery selection, with its `code`,
@@ -4154,6 +2459,1603 @@ export type WebhookEndpointWithSecretResponse = {
      * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
      */
     "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+export type WebhookEndpointsCreateParams = (InputValue<CreateWebhookEndpointRequestInput>);
+export type WebhookEndpointsCreateTestEventParams = (InputValue<CreateWebhookTestEventRequestInput>);
+export type WebhookEndpointsDeleteParams = {
+    /**
+     * Optional configuration version last read by the caller. Format: uint64. minimum: 1. maximum:
+     * 9007199254740991.
+     */
+    "expected_version"?: InputValue<number>;
+};
+export type WebhookEndpointsGetParams = DisputesAcceptParams;
+export type WebhookEndpointsListParams = {
+    /**
+     * Filter by the exact ID of the API key, user, partner app, or workload identity that created
+     * the endpoint. Unknown IDs return an empty list. pattern:
+     * ^(key|usr|papp|wid)_[0-7][0-9A-HJKMNP-TV-Z]{25}$.
+     */
+    "created_by"?: InputValue<string>;
+    /**
+     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
+     * 100. Default: 20.
+     */
+    "page_size"?: InputValue<number>;
+    /**
+     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
+     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
+     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
+     * invalid, expired, or mismatched token returns a validation error.
+     */
+    "page_token"?: InputValue<string>;
+    /**
+     * Filter by status. Omitted, the list leaves out deleted rows; name deleted to include them.
+     * Values are trimmed and deduplicated in first-seen order; empty or unknown entries are
+     * rejected. Values within this filter are ORed; separate filters are ANDed. [] enum: "active",
+     * "inactive", "deleted". Value enum: "active", "inactive", "deleted". anyOf[1] (Value): Array
+     * of string. minItems: 1. [] enum: "active", "inactive", "deleted". anyOf[1][] (Value):
+     * string. Value enum: "active", "inactive", "deleted". anyOf[2] (Value): string. Value enum:
+     * "active", "inactive", "deleted".
+     */
+    "status"?: InputValue<("active" | "inactive" | "deleted") | readonly ("active" | "inactive" | "deleted")[]>;
+    /**
+     * Filter by webhook endpoint event sources. Values are trimmed and deduplicated in first-seen
+     * order; empty or unknown entries are rejected. Values within this filter are ORed; separate
+     * filters are ANDed. [] enum: "merchant", "partner_app", "installed_merchants". Value enum:
+     * "merchant", "partner_app", "installed_merchants". anyOf[1] (Value): Array of string.
+     * minItems: 1. [] enum: "merchant", "partner_app", "installed_merchants". anyOf[1][] (Value):
+     * string. Value enum: "merchant", "partner_app", "installed_merchants". anyOf[2] (Value):
+     * string. Value enum: "merchant", "partner_app", "installed_merchants".
+     */
+    "event_sources"?: InputValue<("merchant" | "partner_app" | "installed_merchants")
+        | readonly ("merchant" | "partner_app" | "installed_merchants")[]>;
+    /**
+     * Filter by partner app ID for partner-source webhook endpoints. pattern:
+     * ^papp_[0-9A-HJKMNP-TV-Z]{26}$. Example: "papp_01KEZF7C00Y8VMXYZ1GNPP3WHV".
+     */
+    "partner_app_id"?: InputValue<string>;
+    /**
+     * Exact-match filter on partner_app_install_id. pattern: ^pinst_[0-9A-HJKMNP-TV-Z]{26}$.
+     * Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+     */
+    "partner_app_install_id"?: InputValue<string>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type WebhookEndpointsRotateSecretParams = (InputValue<RotateWebhookSecretRequestInput>);
+export type WebhookEndpointsSignDeliveryParams = (InputValue<SignWebhookEndpointDeliveryRequestInput>);
+export type WebhookEndpointsUpdateParams = (InputValue<UpdateWebhookEndpointRequestInput>);
+/** An event prepared for delivery to webhook endpoints. */
+export type WebhookEvent = ({
+    /**
+     * ID of the API request log associated with the event. Omitted when none is associated.
+     * Example: "rlog_01KEZF7C008XJCH6BHA224X46F".
+     */
+    "api_request_log_id"?: string;
+    /**
+     * API version of the event data. Stored data follows the same versioning rules as webhook
+     * deliveries. Format: date. Example: "2026-08-02".
+     */
+    "api_version": string;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * The delivered envelope's data, including its payload-version-specific shape. Omitted from
+     * list responses and from detail responses when the caller lacks read access to the attributed
+     * resource or the payload has expired after 14 days.
+     */
+    "data"?: {
+        [key: string]: unknown;
+    };
+    /**
+     * Envelope discriminator identifying merchant events, partner app lifecycle events, or events
+     * forwarded from installed merchants. Value enum: "merchant", "partner_app",
+     * "installed_merchants".
+     */
+    "event_source"?: "merchant" | "partner_app" | "installed_merchants" | (string & {});
+    /**
+     * Type of event Flint recorded, using the current event type name. Value enum:
+     * "api_key.created", "api_key.revoked", "api_key.updated", "balance.updated",
+     * "balance_transaction.created", "balance_transaction.updated", "bundle.archived",
+     * "bundle.created", "bundle.updated", "category.created", "category.deleted",
+     * "category.updated", "checkout_session.closed", "checkout_session.created",
+     * "checkout_session.expired", "checkout_session.invalidated", "checkout_session.paid",
+     * "checkout_session.partially_paid", "checkout_session.placed", "checkout_session.updated",
+     * "credit_note.balance_updated", "credit_note.created", "credit_note.issued",
+     * "credit_note.updated", "credit_note.voided", "credit_note_allocation.created",
+     * "credit_note_allocation.reversed", "custom_domain.archived", "custom_domain.updated",
+     * "customer.created", "customer.deleted", "customer.updated",
+     * "customer_deletion_request.completed", "customer_deletion_request.created",
+     * "customer_deletion_request.failed", "customer_deletion_request.processing",
+     * "customer_deletion_request.rejected", "customer_email_preferences.updated",
+     * "delivery_location_set.archived", "delivery_location_set.created",
+     * "delivery_location_set.updated", "delivery_method.activated", "delivery_method.archived",
+     * "delivery_method.created", "delivery_method.deactivated", "delivery_method.updated",
+     * "delivery_profile.archived", "delivery_profile.created", "delivery_profile.updated",
+     * "delivery_rate_callback.activated", "delivery_rate_callback.archived",
+     * "delivery_rate_callback.created", "delivery_rate_callback.deactivated",
+     * "delivery_rate_callback.updated", "delivery_revocation.created",
+     * "delivery_selection.committed", "delivery_zone.archived", "delivery_zone.created",
+     * "delivery_zone.updated", "dispute.created", "dispute.inquiry_closed", "dispute.lost",
+     * "dispute.needs_response", "dispute.prevented", "dispute.updated", "dispute.won",
+     * "environment_grant.created", "environment_grant.revoked", "environment_grant.updated",
+     * "fraud_warning.created", "fraud_warning.updated", "fulfillment.canceled",
+     * "fulfillment.completed", "fulfillment.created", "fulfillment.failed", "fulfillment.updated",
+     * "fulfillment_event.created", "gift_card.created", "gift_card.updated",
+     * "gift_card_import_allowance.canceled", "gift_card_import_allowance.created",
+     * "gift_card_import_allowance.expired", "gift_card_import_allowance.used_up",
+     * "gift_card_load.created", "gift_card_load.updated", "gift_card_notification.created",
+     * "gift_card_notification.updated", "gift_card_redemption.created",
+     * "gift_card_redemption.updated", "gift_card_transaction.created", "import.canceled",
+     * "import.completed", "inventory_count.applied", "inventory_count.updated",
+     * "inventory_level.shortage_detected", "inventory_level.updated", "inventory_receipt.created",
+     * "inventory_reservation.action_required", "inventory_reservation.at_risk",
+     * "inventory_reservation.closed", "inventory_reservation.committed",
+     * "inventory_reservation.consumed", "inventory_reservation.created",
+     * "inventory_reservation.hold_expired", "inventory_reservation.released",
+     * "inventory_reservation.updated", "inventory_transfer.closed", "inventory_transfer.departed",
+     * "inventory_transfer.lost", "inventory_transfer.received", "inventory_transfer.returned",
+     * "inventory_transfer.updated", "invoice.collection_block_resolved",
+     * "invoice.collection_blocked", "invoice.created", "invoice.credited", "invoice.issue_failed",
+     * "invoice.issued", "invoice.late_fee_assessed", "invoice.late_fee_due",
+     * "invoice.late_fee_waived", "invoice.marked_uncollectible", "invoice.overdue",
+     * "invoice.paid", "invoice.partially_paid", "invoice.partially_refunded", "invoice.refunded",
+     * "invoice.reminder_due", "invoice.reopened", "invoice.sent", "invoice.updated",
+     * "invoice.voided", "invoice_delivery_attempt.failed", "invoice_delivery_attempt.sent",
+     * "invoice_delivery_attempt.suppressed", "invoice_manual_payment.created",
+     * "invoice_manual_payment.reversed", "invoice_payment_attempt.canceled",
+     * "invoice_payment_attempt.expired", "invoice_payment_attempt.failed",
+     * "invoice_payment_attempt.processing", "invoice_payment_attempt.succeeded",
+     * "license_key.created", "license_key.disabled", "license_key.expired", "license_key.updated",
+     * "license_key_activation.created", "license_key_activation.released",
+     * "license_key_pool.archived", "license_key_pool.created", "license_key_pool.low_stock",
+     * "license_key_pool.out_of_stock", "license_key_pool.updated", "loyalty_account.archived",
+     * "loyalty_account.created", "loyalty_account.updated", "loyalty_program.archived",
+     * "loyalty_program.created", "loyalty_program.updated", "loyalty_reward.archived",
+     * "loyalty_reward.created", "loyalty_reward.updated", "loyalty_transaction.created",
+     * "merchant.readiness_updated", "merchant.updated", "merchant_billing_balance.updated",
+     * "merchant_billing_invoice.issued", "merchant_billing_invoice.updated",
+     * "modifier_group.archived", "modifier_group.created", "modifier_group.updated",
+     * "modifier_set.archived", "modifier_set.created", "modifier_set.updated", "order.closed",
+     * "order.created", "order.inventory_exception_created", "order.inventory_exception_resolved",
+     * "order.paid", "order.partially_paid", "order.partially_refunded", "order.placed_on_account",
+     * "order.refunded", "order.updated", "order_edit.canceled", "order_edit.completed",
+     * "order_edit.created", "order_edit.updated", "package.created", "package.updated",
+     * "partner_app.platform_approved", "partner_app.platform_limited",
+     * "partner_app.platform_rejected", "partner_app.updated", "partner_app_install.created",
+     * "partner_app_install.permissions_updated", "partner_app_install.revoked",
+     * "partner_app_install.updated", "payment_intent.authorization_expiring",
+     * "payment_intent.canceled", "payment_intent.created", "payment_intent.expired",
+     * "payment_intent.fulfillment_hold_updated", "payment_intent.payment_failed",
+     * "payment_intent.processing", "payment_intent.requires_action",
+     * "payment_intent.requires_capture", "payment_intent.succeeded", "payment_intent.updated",
+     * "payment_link.created", "payment_link.updated", "payment_method.activated",
+     * "payment_method.archived", "payment_method.failed", "payment_method.updated",
+     * "payment_review.closed", "payment_review.opened", "payment_review.reopened",
+     * "payment_split.canceled", "payment_split.created", "payment_split.failed",
+     * "payment_split.succeeded", "payment_split.updated", "payout.canceled", "payout.created",
+     * "payout.failed", "payout.reversed", "payout.succeeded", "payout.updated",
+     * "payout_destination.archived", "payout_destination.created", "payout_destination.disabled",
+     * "payout_destination.updated", "payout_settings.updated", "platform_fee.canceled",
+     * "platform_fee.created", "platform_fee.succeeded", "platform_fee.updated",
+     * "platform_fee_payout.created", "platform_fee_payout.failed",
+     * "platform_fee_payout.succeeded", "price_list.archived", "price_list.created",
+     * "price_list.updated", "product.archived", "product.created", "product.updated",
+     * "product_variant.archived", "product_variant.created", "product_variant.updated",
+     * "promotion.archived", "promotion.created", "promotion.updated", "promotion_code.archived",
+     * "promotion_code.created", "promotion_code.updated", "reader.archived", "reader.created",
+     * "reader.updated", "refund.created", "refund.failed", "refund.partially_succeeded",
+     * "refund.succeeded", "refund.updated", "report.failed", "report.succeeded",
+     * "return.canceled", "return.completed", "return.created", "return.decision_recorded",
+     * "return.reopened", "return.updated", "return_disposition.created",
+     * "return_disposition.updated", "return_inspection.acceptance_decided",
+     * "return_inspection.created", "return_inspection.superseded", "return_receipt.created",
+     * "return_receipt.superseded", "return_receipt.verified", "return_resolution.created",
+     * "return_resolution.updated", "shipment.created", "shipment.updated", "shop.archived",
+     * "shop.created", "shop.updated", "subscription.activated", "subscription.canceled",
+     * "subscription.cancellation_scheduled", "subscription.created", "subscription.cycle_skipped",
+     * "subscription.delivery_action_required", "subscription.delivery_pause_upcoming",
+     * "subscription.delivery_updated", "subscription.dunning_exhausted",
+     * "subscription.end_upcoming", "subscription.past_due", "subscription.paused",
+     * "subscription.payment_succeeded", "subscription.plan_change_canceled",
+     * "subscription.plan_change_scheduled", "subscription.plan_changed",
+     * "subscription.reactivated", "subscription.renewal_upcoming", "subscription.resumed",
+     * "subscription.trial_ending", "subscription.updated",
+     * "subscription_delivery_migration.completed", "subscription_payment_retry.created",
+     * "subscription_payment_retry.failed", "subscription_payment_retry.succeeded",
+     * "tax_calculation_callback.activated", "tax_calculation_callback.archived",
+     * "tax_calculation_callback.created", "tax_calculation_callback.deactivated",
+     * "tax_calculation_callback.updated", "tax_connection.updated", "test_clock.advancing",
+     * "test_clock.archived", "test_clock.created", "test_clock.failed", "test_clock.ready",
+     * "ticket.checked_in", "ticket.created", "ticket.updated", "ticket.voided".
+     */
+    "event_type": "api_key.created"
+        | "api_key.revoked"
+        | "api_key.updated"
+        | "balance.updated"
+        | "balance_transaction.created"
+        | "balance_transaction.updated"
+        | "bundle.archived"
+        | "bundle.created"
+        | "bundle.updated"
+        | "category.created"
+        | "category.deleted"
+        | "category.updated"
+        | "checkout_session.closed"
+        | "checkout_session.created"
+        | "checkout_session.expired"
+        | "checkout_session.invalidated"
+        | "checkout_session.paid"
+        | "checkout_session.partially_paid"
+        | "checkout_session.placed"
+        | "checkout_session.updated"
+        | "credit_note.balance_updated"
+        | "credit_note.created"
+        | "credit_note.issued"
+        | "credit_note.updated"
+        | "credit_note.voided"
+        | "credit_note_allocation.created"
+        | "credit_note_allocation.reversed"
+        | "custom_domain.archived"
+        | "custom_domain.updated"
+        | "customer.created"
+        | "customer.deleted"
+        | "customer.updated"
+        | "customer_deletion_request.completed"
+        | "customer_deletion_request.created"
+        | "customer_deletion_request.failed"
+        | "customer_deletion_request.processing"
+        | "customer_deletion_request.rejected"
+        | "customer_email_preferences.updated"
+        | "delivery_location_set.archived"
+        | "delivery_location_set.created"
+        | "delivery_location_set.updated"
+        | "delivery_method.activated"
+        | "delivery_method.archived"
+        | "delivery_method.created"
+        | "delivery_method.deactivated"
+        | "delivery_method.updated"
+        | "delivery_profile.archived"
+        | "delivery_profile.created"
+        | "delivery_profile.updated"
+        | "delivery_rate_callback.activated"
+        | "delivery_rate_callback.archived"
+        | "delivery_rate_callback.created"
+        | "delivery_rate_callback.deactivated"
+        | "delivery_rate_callback.updated"
+        | "delivery_revocation.created"
+        | "delivery_selection.committed"
+        | "delivery_zone.archived"
+        | "delivery_zone.created"
+        | "delivery_zone.updated"
+        | "dispute.created"
+        | "dispute.inquiry_closed"
+        | "dispute.lost"
+        | "dispute.needs_response"
+        | "dispute.prevented"
+        | "dispute.updated"
+        | "dispute.won"
+        | "environment_grant.created"
+        | "environment_grant.revoked"
+        | "environment_grant.updated"
+        | "fraud_warning.created"
+        | "fraud_warning.updated"
+        | "fulfillment.canceled"
+        | "fulfillment.completed"
+        | "fulfillment.created"
+        | "fulfillment.failed"
+        | "fulfillment.updated"
+        | "fulfillment_event.created"
+        | "gift_card.created"
+        | "gift_card.updated"
+        | "gift_card_import_allowance.canceled"
+        | "gift_card_import_allowance.created"
+        | "gift_card_import_allowance.expired"
+        | "gift_card_import_allowance.used_up"
+        | "gift_card_load.created"
+        | "gift_card_load.updated"
+        | "gift_card_notification.created"
+        | "gift_card_notification.updated"
+        | "gift_card_redemption.created"
+        | "gift_card_redemption.updated"
+        | "gift_card_transaction.created"
+        | "import.canceled"
+        | "import.completed"
+        | "inventory_count.applied"
+        | "inventory_count.updated"
+        | "inventory_level.shortage_detected"
+        | "inventory_level.updated"
+        | "inventory_receipt.created"
+        | "inventory_reservation.action_required"
+        | "inventory_reservation.at_risk"
+        | "inventory_reservation.closed"
+        | "inventory_reservation.committed"
+        | "inventory_reservation.consumed"
+        | "inventory_reservation.created"
+        | "inventory_reservation.hold_expired"
+        | "inventory_reservation.released"
+        | "inventory_reservation.updated"
+        | "inventory_transfer.closed"
+        | "inventory_transfer.departed"
+        | "inventory_transfer.lost"
+        | "inventory_transfer.received"
+        | "inventory_transfer.returned"
+        | "inventory_transfer.updated"
+        | "invoice.collection_block_resolved"
+        | "invoice.collection_blocked"
+        | "invoice.created"
+        | "invoice.credited"
+        | "invoice.issue_failed"
+        | "invoice.issued"
+        | "invoice.late_fee_assessed"
+        | "invoice.late_fee_due"
+        | "invoice.late_fee_waived"
+        | "invoice.marked_uncollectible"
+        | "invoice.overdue"
+        | "invoice.paid"
+        | "invoice.partially_paid"
+        | "invoice.partially_refunded"
+        | "invoice.refunded"
+        | "invoice.reminder_due"
+        | "invoice.reopened"
+        | "invoice.sent"
+        | "invoice.updated"
+        | "invoice.voided"
+        | "invoice_delivery_attempt.failed"
+        | "invoice_delivery_attempt.sent"
+        | "invoice_delivery_attempt.suppressed"
+        | "invoice_manual_payment.created"
+        | "invoice_manual_payment.reversed"
+        | "invoice_payment_attempt.canceled"
+        | "invoice_payment_attempt.expired"
+        | "invoice_payment_attempt.failed"
+        | "invoice_payment_attempt.processing"
+        | "invoice_payment_attempt.succeeded"
+        | "license_key.created"
+        | "license_key.disabled"
+        | "license_key.expired"
+        | "license_key.updated"
+        | "license_key_activation.created"
+        | "license_key_activation.released"
+        | "license_key_pool.archived"
+        | "license_key_pool.created"
+        | "license_key_pool.low_stock"
+        | "license_key_pool.out_of_stock"
+        | "license_key_pool.updated"
+        | "loyalty_account.archived"
+        | "loyalty_account.created"
+        | "loyalty_account.updated"
+        | "loyalty_program.archived"
+        | "loyalty_program.created"
+        | "loyalty_program.updated"
+        | "loyalty_reward.archived"
+        | "loyalty_reward.created"
+        | "loyalty_reward.updated"
+        | "loyalty_transaction.created"
+        | "merchant.readiness_updated"
+        | "merchant.updated"
+        | "merchant_billing_balance.updated"
+        | "merchant_billing_invoice.issued"
+        | "merchant_billing_invoice.updated"
+        | "modifier_group.archived"
+        | "modifier_group.created"
+        | "modifier_group.updated"
+        | "modifier_set.archived"
+        | "modifier_set.created"
+        | "modifier_set.updated"
+        | "order.closed"
+        | "order.created"
+        | "order.inventory_exception_created"
+        | "order.inventory_exception_resolved"
+        | "order.paid"
+        | "order.partially_paid"
+        | "order.partially_refunded"
+        | "order.placed_on_account"
+        | "order.refunded"
+        | "order.updated"
+        | "order_edit.canceled"
+        | "order_edit.completed"
+        | "order_edit.created"
+        | "order_edit.updated"
+        | "package.created"
+        | "package.updated"
+        | "partner_app.platform_approved"
+        | "partner_app.platform_limited"
+        | "partner_app.platform_rejected"
+        | "partner_app.updated"
+        | "partner_app_install.created"
+        | "partner_app_install.permissions_updated"
+        | "partner_app_install.revoked"
+        | "partner_app_install.updated"
+        | "payment_intent.authorization_expiring"
+        | "payment_intent.canceled"
+        | "payment_intent.created"
+        | "payment_intent.expired"
+        | "payment_intent.fulfillment_hold_updated"
+        | "payment_intent.payment_failed"
+        | "payment_intent.processing"
+        | "payment_intent.requires_action"
+        | "payment_intent.requires_capture"
+        | "payment_intent.succeeded"
+        | "payment_intent.updated"
+        | "payment_link.created"
+        | "payment_link.updated"
+        | "payment_method.activated"
+        | "payment_method.archived"
+        | "payment_method.failed"
+        | "payment_method.updated"
+        | "payment_review.closed"
+        | "payment_review.opened"
+        | "payment_review.reopened"
+        | "payment_split.canceled"
+        | "payment_split.created"
+        | "payment_split.failed"
+        | "payment_split.succeeded"
+        | "payment_split.updated"
+        | "payout.canceled"
+        | "payout.created"
+        | "payout.failed"
+        | "payout.reversed"
+        | "payout.succeeded"
+        | "payout.updated"
+        | "payout_destination.archived"
+        | "payout_destination.created"
+        | "payout_destination.disabled"
+        | "payout_destination.updated"
+        | "payout_settings.updated"
+        | "platform_fee.canceled"
+        | "platform_fee.created"
+        | "platform_fee.succeeded"
+        | "platform_fee.updated"
+        | "platform_fee_payout.created"
+        | "platform_fee_payout.failed"
+        | "platform_fee_payout.succeeded"
+        | "price_list.archived"
+        | "price_list.created"
+        | "price_list.updated"
+        | "product.archived"
+        | "product.created"
+        | "product.updated"
+        | "product_variant.archived"
+        | "product_variant.created"
+        | "product_variant.updated"
+        | "promotion.archived"
+        | "promotion.created"
+        | "promotion.updated"
+        | "promotion_code.archived"
+        | "promotion_code.created"
+        | "promotion_code.updated"
+        | "reader.archived"
+        | "reader.created"
+        | "reader.updated"
+        | "refund.created"
+        | "refund.failed"
+        | "refund.partially_succeeded"
+        | "refund.succeeded"
+        | "refund.updated"
+        | "report.failed"
+        | "report.succeeded"
+        | "return.canceled"
+        | "return.completed"
+        | "return.created"
+        | "return.decision_recorded"
+        | "return.reopened"
+        | "return.updated"
+        | "return_disposition.created"
+        | "return_disposition.updated"
+        | "return_inspection.acceptance_decided"
+        | "return_inspection.created"
+        | "return_inspection.superseded"
+        | "return_receipt.created"
+        | "return_receipt.superseded"
+        | "return_receipt.verified"
+        | "return_resolution.created"
+        | "return_resolution.updated"
+        | "shipment.created"
+        | "shipment.updated"
+        | "shop.archived"
+        | "shop.created"
+        | "shop.updated"
+        | "subscription.activated"
+        | "subscription.canceled"
+        | "subscription.cancellation_scheduled"
+        | "subscription.created"
+        | "subscription.cycle_skipped"
+        | "subscription.delivery_action_required"
+        | "subscription.delivery_pause_upcoming"
+        | "subscription.delivery_updated"
+        | "subscription.dunning_exhausted"
+        | "subscription.end_upcoming"
+        | "subscription.past_due"
+        | "subscription.paused"
+        | "subscription.payment_succeeded"
+        | "subscription.plan_change_canceled"
+        | "subscription.plan_change_scheduled"
+        | "subscription.plan_changed"
+        | "subscription.reactivated"
+        | "subscription.renewal_upcoming"
+        | "subscription.resumed"
+        | "subscription.trial_ending"
+        | "subscription.updated"
+        | "subscription_delivery_migration.completed"
+        | "subscription_payment_retry.created"
+        | "subscription_payment_retry.failed"
+        | "subscription_payment_retry.succeeded"
+        | "tax_calculation_callback.activated"
+        | "tax_calculation_callback.archived"
+        | "tax_calculation_callback.created"
+        | "tax_calculation_callback.deactivated"
+        | "tax_calculation_callback.updated"
+        | "tax_connection.updated"
+        | "test_clock.advancing"
+        | "test_clock.archived"
+        | "test_clock.created"
+        | "test_clock.failed"
+        | "test_clock.ready"
+        | "ticket.checked_in"
+        | "ticket.created"
+        | "ticket.updated"
+        | "ticket.voided"
+        | (string & {});
+    /** ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+    "merchant_id"?: string;
+    /** Environment used for this resource or request. Value enum: "test", "live". */
+    "mode"?: "test" | "live" | (string & {});
+    /**
+     * ID of the partner app that owns this partner event. Omitted for merchant events. Example:
+     * "papp_01KEZF7C00Y8VMXYZ1GNPP3WHV".
+     */
+    "partner_app_id"?: string;
+    /**
+     * Envelope payload version. Present only while the stored payload is retained. Value enum: 1,
+     * 2.
+     */
+    "payload_version"?: number;
+    /**
+     * Originating request. `null` when the event is synthetic or no originating request ID is
+     * recorded. The idempotency key is included only on an authorized detail read while the
+     * payload is retained. Omitted for partner events. id (Required): string. Request ID of the
+     * request that caused the event. idempotency_key (Optional): string. The Idempotency-Key the
+     * originating request sent. Absent when it sent none.
+     */
+    "request"?: {
+        /** Request ID of the request that caused the event. */
+        "id": string;
+        /** The Idempotency-Key the originating request sent. Absent when it sent none. */
+        "idempotency_key"?: string;
+    }
+        | null;
+    /**
+     * ID of the resource affected by the event. Omitted when no resource ID is attributed.
+     * Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "resource_id"?: string;
+    /**
+     * Public resource type affected by the event. Omitted when no public resource type is
+     * attributed. Example: "order". Value enum: "api_key", "api_request_log", "balance",
+     * "balance_transaction", "bundle", "bundle_component", "category", "checkout_session",
+     * "checkout_session_customer_verification", "credit_note", "credit_note_allocation",
+     * "custom_domain", "customer", "customer_address", "customer_deletion_request",
+     * "customer_email_preferences", "customer_session", "customer_tax_exemption",
+     * "customer_verification", "delivery_choice_group", "delivery_location_set",
+     * "delivery_method", "delivery_profile", "delivery_quote", "delivery_rate",
+     * "delivery_rate_callback", "delivery_revocation", "delivery_selection", "delivery_zone",
+     * "demo_session", "device", "discount", "dispute", "email_change_request",
+     * "environment_grant", "file", "flint_wallet", "flint_wallet_card", "fraud_warning",
+     * "fulfillment", "fulfillment_event", "fulfillment_notification", "gift_card",
+     * "gift_card_funding_disposition", "gift_card_import_allowance", "gift_card_load",
+     * "gift_card_notification", "gift_card_redemption", "gift_card_transaction", "image",
+     * "import", "import_entry", "inventory_adjustment", "inventory_allocation_policy",
+     * "inventory_allocation_policy_revision", "inventory_count", "inventory_item",
+     * "inventory_level", "inventory_movement", "inventory_receipt", "inventory_reservation",
+     * "inventory_reservation_line", "inventory_transfer", "inventory_transfer_line", "invoice",
+     * "invoice_delivery_attempt", "invoice_late_fee", "invoice_line_item",
+     * "invoice_manual_payment", "invoice_payment_attempt", "invoice_payment_term", "license_key",
+     * "license_key_activation", "license_key_pool", "license_key_pool_key", "location",
+     * "loyalty_account", "loyalty_earning_rule", "loyalty_program", "loyalty_reward",
+     * "loyalty_transaction", "merchant", "merchant_billing_balance", "merchant_billing_entry",
+     * "merchant_billing_invoice", "merchant_signup", "modifier", "modifier_group", "modifier_set",
+     * "notification_contact", "order", "order_charge", "order_edit", "order_line_item",
+     * "order_line_item_modifier", "order_payment_attempt", "package", "package_item",
+     * "partner_app", "partner_app_credential", "partner_app_install", "payment_attempt",
+     * "payment_intent", "payment_link", "payment_link_custom_field", "payment_link_line_item",
+     * "payment_method", "payment_method_domain", "payment_review", "payment_split", "payout",
+     * "payout_destination", "payout_settings", "platform_fee", "platform_fee_balance_transaction",
+     * "platform_fee_payout", "price_list", "price_list_price", "product", "product_option",
+     * "product_option_value", "product_variant", "promotion", "promotion_code",
+     * "purchase_refund_allocation", "reader", "refund", "refund_allocation",
+     * "refund_line_item_adjustment", "remembered_buyer", "report", "report_download", "return",
+     * "return_activity", "return_disposition", "return_inspection", "return_inspection_line_item",
+     * "return_line_item", "return_policy", "return_policy_revision", "return_reason",
+     * "return_receipt", "return_receipt_line_item", "return_resolution", "risk_list",
+     * "risk_list_item", "risk_rule", "sandbox", "settings", "shipment", "shop", "shop_listing",
+     * "subscription", "subscription_delivery_migration", "subscription_line_item",
+     * "subscription_offer", "subscription_payment_retry", "subscription_plan",
+     * "subscription_plan_line_item", "tax_calculation_callback", "tax_connection",
+     * "tax_registration", "test_clock", "ticket", "user", "webhook_delivery", "webhook_endpoint",
+     * "webhook_event", "workload_identity".
+     */
+    "resource_type"?: "api_key"
+        | "api_request_log"
+        | "balance"
+        | "balance_transaction"
+        | "bundle"
+        | "bundle_component"
+        | "category"
+        | "checkout_session"
+        | "checkout_session_customer_verification"
+        | "credit_note"
+        | "credit_note_allocation"
+        | "custom_domain"
+        | "customer"
+        | "customer_address"
+        | "customer_deletion_request"
+        | "customer_email_preferences"
+        | "customer_session"
+        | "customer_tax_exemption"
+        | "customer_verification"
+        | "delivery_choice_group"
+        | "delivery_location_set"
+        | "delivery_method"
+        | "delivery_profile"
+        | "delivery_quote"
+        | "delivery_rate"
+        | "delivery_rate_callback"
+        | "delivery_revocation"
+        | "delivery_selection"
+        | "delivery_zone"
+        | "demo_session"
+        | "device"
+        | "discount"
+        | "dispute"
+        | "email_change_request"
+        | "environment_grant"
+        | "file"
+        | "flint_wallet"
+        | "flint_wallet_card"
+        | "fraud_warning"
+        | "fulfillment"
+        | "fulfillment_event"
+        | "fulfillment_notification"
+        | "gift_card"
+        | "gift_card_funding_disposition"
+        | "gift_card_import_allowance"
+        | "gift_card_load"
+        | "gift_card_notification"
+        | "gift_card_redemption"
+        | "gift_card_transaction"
+        | "image"
+        | "import"
+        | "import_entry"
+        | "inventory_adjustment"
+        | "inventory_allocation_policy"
+        | "inventory_allocation_policy_revision"
+        | "inventory_count"
+        | "inventory_item"
+        | "inventory_level"
+        | "inventory_movement"
+        | "inventory_receipt"
+        | "inventory_reservation"
+        | "inventory_reservation_line"
+        | "inventory_transfer"
+        | "inventory_transfer_line"
+        | "invoice"
+        | "invoice_delivery_attempt"
+        | "invoice_late_fee"
+        | "invoice_line_item"
+        | "invoice_manual_payment"
+        | "invoice_payment_attempt"
+        | "invoice_payment_term"
+        | "license_key"
+        | "license_key_activation"
+        | "license_key_pool"
+        | "license_key_pool_key"
+        | "location"
+        | "loyalty_account"
+        | "loyalty_earning_rule"
+        | "loyalty_program"
+        | "loyalty_reward"
+        | "loyalty_transaction"
+        | "merchant"
+        | "merchant_billing_balance"
+        | "merchant_billing_entry"
+        | "merchant_billing_invoice"
+        | "merchant_signup"
+        | "modifier"
+        | "modifier_group"
+        | "modifier_set"
+        | "notification_contact"
+        | "order"
+        | "order_charge"
+        | "order_edit"
+        | "order_line_item"
+        | "order_line_item_modifier"
+        | "order_payment_attempt"
+        | "package"
+        | "package_item"
+        | "partner_app"
+        | "partner_app_credential"
+        | "partner_app_install"
+        | "payment_attempt"
+        | "payment_intent"
+        | "payment_link"
+        | "payment_link_custom_field"
+        | "payment_link_line_item"
+        | "payment_method"
+        | "payment_method_domain"
+        | "payment_review"
+        | "payment_split"
+        | "payout"
+        | "payout_destination"
+        | "payout_settings"
+        | "platform_fee"
+        | "platform_fee_balance_transaction"
+        | "platform_fee_payout"
+        | "price_list"
+        | "price_list_price"
+        | "product"
+        | "product_option"
+        | "product_option_value"
+        | "product_variant"
+        | "promotion"
+        | "promotion_code"
+        | "purchase_refund_allocation"
+        | "reader"
+        | "refund"
+        | "refund_allocation"
+        | "refund_line_item_adjustment"
+        | "remembered_buyer"
+        | "report"
+        | "report_download"
+        | "return"
+        | "return_activity"
+        | "return_disposition"
+        | "return_inspection"
+        | "return_inspection_line_item"
+        | "return_line_item"
+        | "return_policy"
+        | "return_policy_revision"
+        | "return_reason"
+        | "return_receipt"
+        | "return_receipt_line_item"
+        | "return_resolution"
+        | "risk_list"
+        | "risk_list_item"
+        | "risk_rule"
+        | "sandbox"
+        | "settings"
+        | "shipment"
+        | "shop"
+        | "shop_listing"
+        | "subscription"
+        | "subscription_delivery_migration"
+        | "subscription_line_item"
+        | "subscription_offer"
+        | "subscription_payment_retry"
+        | "subscription_plan"
+        | "subscription_plan_line_item"
+        | "tax_calculation_callback"
+        | "tax_connection"
+        | "tax_registration"
+        | "test_clock"
+        | "ticket"
+        | "user"
+        | "webhook_delivery"
+        | "webhook_endpoint"
+        | "webhook_event"
+        | "workload_identity"
+        | (string & {});
+    /**
+     * Public sandbox ID for this event. Present exactly when mode is test; omitted in live mode.
+     * Example: "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "sandbox_id"?: string;
+    /**
+     * Partner envelope source. Present only for partner events while the stored payload is
+     * retained. The merchant and partner app install the event concerns. Environment fields are
+     * present for installed-merchant events.
+     */
+    "source"?: WebhookEventSource;
+    /**
+     * Whether this is a synthetic event created to test an endpoint; independent of live or test
+     * mode.
+     */
+    "test": boolean;
+    /**
+     * Unique identifier for this webhook event, prefixed `whev_`. Example:
+     * "whev_01KEZF7C00362MS3HV970TRZGS".
+     */
+    "webhook_event_id": string;
+});
+/** A page of `WebhookEvent` objects. */
+export type WebhookEventListResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * WebhookEvent}. An event prepared for delivery to webhook endpoints.
+     */
+    "data": Array<WebhookEvent>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** A response containing `WebhookEvent` data. */
+export type WebhookEventResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. An event prepared for
+     * delivery to webhook endpoints.
+     */
+    "data": WebhookEvent;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/**
+ * The merchant and partner app install the event concerns. Environment fields are present for
+ * installed-merchant events.
+ */
+export type WebhookEventSource = ({
+    /**
+     * The grant authorizing delivery from this merchant environment. Example:
+     * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+     */
+    "environment_grant_id"?: string;
+    /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+    "merchant_id": string;
+    /**
+     * Whether the installed merchant event came from live mode or a sandbox. Value enum: "test",
+     * "live".
+     */
+    "mode"?: "test" | "live" | (string & {});
+    /**
+     * The install connecting the merchant to the partner app. Example:
+     * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+     */
+    "partner_app_install_id": string;
+    /**
+     * The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "sandbox_id"?: string;
+});
+/** A webhook event type, with a description and the event sources where it is valid. */
+export type WebhookEventType = {
+    /** Concise semantics for the state transition or event occurrence. */
+    "description": string;
+    /**
+     * Event source buckets where this event type is valid. [] enum: "merchant", "partner_app",
+     * "installed_merchants". [] (Value): string. Value enum: "merchant", "partner_app",
+     * "installed_merchants".
+     */
+    "event_sources": Array<"merchant" | "partner_app" | "installed_merchants" | (string & {})>;
+    /**
+     * Webhook event type string accepted by compatible endpoint enabled_events values and webhook
+     * event filters. Value enum: "api_key.created", "api_key.revoked", "api_key.updated",
+     * "balance.updated", "balance_transaction.created", "balance_transaction.updated",
+     * "bundle.archived", "bundle.created", "bundle.updated", "category.created",
+     * "category.deleted", "category.updated", "checkout_session.closed",
+     * "checkout_session.created", "checkout_session.expired", "checkout_session.invalidated",
+     * "checkout_session.paid", "checkout_session.partially_paid", "checkout_session.placed",
+     * "checkout_session.updated", "credit_note.balance_updated", "credit_note.created",
+     * "credit_note.issued", "credit_note.updated", "credit_note.voided",
+     * "credit_note_allocation.created", "credit_note_allocation.reversed",
+     * "custom_domain.archived", "custom_domain.updated", "customer.created", "customer.deleted",
+     * "customer.updated", "customer_deletion_request.completed",
+     * "customer_deletion_request.created", "customer_deletion_request.failed",
+     * "customer_deletion_request.processing", "customer_deletion_request.rejected",
+     * "customer_email_preferences.updated", "delivery_location_set.archived",
+     * "delivery_location_set.created", "delivery_location_set.updated",
+     * "delivery_method.activated", "delivery_method.archived", "delivery_method.created",
+     * "delivery_method.deactivated", "delivery_method.updated", "delivery_profile.archived",
+     * "delivery_profile.created", "delivery_profile.updated", "delivery_rate_callback.activated",
+     * "delivery_rate_callback.archived", "delivery_rate_callback.created",
+     * "delivery_rate_callback.deactivated", "delivery_rate_callback.updated",
+     * "delivery_revocation.created", "delivery_selection.committed", "delivery_zone.archived",
+     * "delivery_zone.created", "delivery_zone.updated", "dispute.created",
+     * "dispute.inquiry_closed", "dispute.lost", "dispute.needs_response", "dispute.prevented",
+     * "dispute.updated", "dispute.won", "environment_grant.created", "environment_grant.revoked",
+     * "environment_grant.updated", "fraud_warning.created", "fraud_warning.updated",
+     * "fulfillment.canceled", "fulfillment.completed", "fulfillment.created",
+     * "fulfillment.failed", "fulfillment.updated", "fulfillment_event.created",
+     * "gift_card.created", "gift_card.updated", "gift_card_import_allowance.canceled",
+     * "gift_card_import_allowance.created", "gift_card_import_allowance.expired",
+     * "gift_card_import_allowance.used_up", "gift_card_load.created", "gift_card_load.updated",
+     * "gift_card_notification.created", "gift_card_notification.updated",
+     * "gift_card_redemption.created", "gift_card_redemption.updated",
+     * "gift_card_transaction.created", "import.canceled", "import.completed",
+     * "inventory_count.applied", "inventory_count.updated", "inventory_level.shortage_detected",
+     * "inventory_level.updated", "inventory_receipt.created",
+     * "inventory_reservation.action_required", "inventory_reservation.at_risk",
+     * "inventory_reservation.closed", "inventory_reservation.committed",
+     * "inventory_reservation.consumed", "inventory_reservation.created",
+     * "inventory_reservation.hold_expired", "inventory_reservation.released",
+     * "inventory_reservation.updated", "inventory_transfer.closed", "inventory_transfer.departed",
+     * "inventory_transfer.lost", "inventory_transfer.received", "inventory_transfer.returned",
+     * "inventory_transfer.updated", "invoice.collection_block_resolved",
+     * "invoice.collection_blocked", "invoice.created", "invoice.credited", "invoice.issue_failed",
+     * "invoice.issued", "invoice.late_fee_assessed", "invoice.late_fee_due",
+     * "invoice.late_fee_waived", "invoice.marked_uncollectible", "invoice.overdue",
+     * "invoice.paid", "invoice.partially_paid", "invoice.partially_refunded", "invoice.refunded",
+     * "invoice.reminder_due", "invoice.reopened", "invoice.sent", "invoice.updated",
+     * "invoice.voided", "invoice_delivery_attempt.failed", "invoice_delivery_attempt.sent",
+     * "invoice_delivery_attempt.suppressed", "invoice_manual_payment.created",
+     * "invoice_manual_payment.reversed", "invoice_payment_attempt.canceled",
+     * "invoice_payment_attempt.expired", "invoice_payment_attempt.failed",
+     * "invoice_payment_attempt.processing", "invoice_payment_attempt.succeeded",
+     * "license_key.created", "license_key.disabled", "license_key.expired", "license_key.updated",
+     * "license_key_activation.created", "license_key_activation.released",
+     * "license_key_pool.archived", "license_key_pool.created", "license_key_pool.low_stock",
+     * "license_key_pool.out_of_stock", "license_key_pool.updated", "loyalty_account.archived",
+     * "loyalty_account.created", "loyalty_account.updated", "loyalty_program.archived",
+     * "loyalty_program.created", "loyalty_program.updated", "loyalty_reward.archived",
+     * "loyalty_reward.created", "loyalty_reward.updated", "loyalty_transaction.created",
+     * "merchant.readiness_updated", "merchant.updated", "merchant_billing_balance.updated",
+     * "merchant_billing_invoice.issued", "merchant_billing_invoice.updated",
+     * "modifier_group.archived", "modifier_group.created", "modifier_group.updated",
+     * "modifier_set.archived", "modifier_set.created", "modifier_set.updated", "order.closed",
+     * "order.created", "order.inventory_exception_created", "order.inventory_exception_resolved",
+     * "order.paid", "order.partially_paid", "order.partially_refunded", "order.placed_on_account",
+     * "order.refunded", "order.updated", "order_edit.canceled", "order_edit.completed",
+     * "order_edit.created", "order_edit.updated", "package.created", "package.updated",
+     * "partner_app.platform_approved", "partner_app.platform_limited",
+     * "partner_app.platform_rejected", "partner_app.updated", "partner_app_install.created",
+     * "partner_app_install.permissions_updated", "partner_app_install.revoked",
+     * "partner_app_install.updated", "payment_intent.authorization_expiring",
+     * "payment_intent.canceled", "payment_intent.created", "payment_intent.expired",
+     * "payment_intent.fulfillment_hold_updated", "payment_intent.payment_failed",
+     * "payment_intent.processing", "payment_intent.requires_action",
+     * "payment_intent.requires_capture", "payment_intent.succeeded", "payment_intent.updated",
+     * "payment_link.created", "payment_link.updated", "payment_method.activated",
+     * "payment_method.archived", "payment_method.failed", "payment_method.updated",
+     * "payment_review.closed", "payment_review.opened", "payment_review.reopened",
+     * "payment_split.canceled", "payment_split.created", "payment_split.failed",
+     * "payment_split.succeeded", "payment_split.updated", "payout.canceled", "payout.created",
+     * "payout.failed", "payout.reversed", "payout.succeeded", "payout.updated",
+     * "payout_destination.archived", "payout_destination.created", "payout_destination.disabled",
+     * "payout_destination.updated", "payout_settings.updated", "platform_fee.canceled",
+     * "platform_fee.created", "platform_fee.succeeded", "platform_fee.updated",
+     * "platform_fee_payout.created", "platform_fee_payout.failed",
+     * "platform_fee_payout.succeeded", "price_list.archived", "price_list.created",
+     * "price_list.updated", "product.archived", "product.created", "product.updated",
+     * "product_variant.archived", "product_variant.created", "product_variant.updated",
+     * "promotion.archived", "promotion.created", "promotion.updated", "promotion_code.archived",
+     * "promotion_code.created", "promotion_code.updated", "reader.archived", "reader.created",
+     * "reader.updated", "refund.created", "refund.failed", "refund.partially_succeeded",
+     * "refund.succeeded", "refund.updated", "report.failed", "report.succeeded",
+     * "return.canceled", "return.completed", "return.created", "return.decision_recorded",
+     * "return.reopened", "return.updated", "return_disposition.created",
+     * "return_disposition.updated", "return_inspection.acceptance_decided",
+     * "return_inspection.created", "return_inspection.superseded", "return_receipt.created",
+     * "return_receipt.superseded", "return_receipt.verified", "return_resolution.created",
+     * "return_resolution.updated", "shipment.created", "shipment.updated", "shop.archived",
+     * "shop.created", "shop.updated", "subscription.activated", "subscription.canceled",
+     * "subscription.cancellation_scheduled", "subscription.created", "subscription.cycle_skipped",
+     * "subscription.delivery_action_required", "subscription.delivery_pause_upcoming",
+     * "subscription.delivery_updated", "subscription.dunning_exhausted",
+     * "subscription.end_upcoming", "subscription.past_due", "subscription.paused",
+     * "subscription.payment_succeeded", "subscription.plan_change_canceled",
+     * "subscription.plan_change_scheduled", "subscription.plan_changed",
+     * "subscription.reactivated", "subscription.renewal_upcoming", "subscription.resumed",
+     * "subscription.trial_ending", "subscription.updated",
+     * "subscription_delivery_migration.completed", "subscription_payment_retry.created",
+     * "subscription_payment_retry.failed", "subscription_payment_retry.succeeded",
+     * "tax_calculation_callback.activated", "tax_calculation_callback.archived",
+     * "tax_calculation_callback.created", "tax_calculation_callback.deactivated",
+     * "tax_calculation_callback.updated", "tax_connection.updated", "test_clock.advancing",
+     * "test_clock.archived", "test_clock.created", "test_clock.failed", "test_clock.ready",
+     * "ticket.checked_in", "ticket.created", "ticket.updated", "ticket.voided".
+     */
+    "event_type": "api_key.created"
+        | "api_key.revoked"
+        | "api_key.updated"
+        | "balance.updated"
+        | "balance_transaction.created"
+        | "balance_transaction.updated"
+        | "bundle.archived"
+        | "bundle.created"
+        | "bundle.updated"
+        | "category.created"
+        | "category.deleted"
+        | "category.updated"
+        | "checkout_session.closed"
+        | "checkout_session.created"
+        | "checkout_session.expired"
+        | "checkout_session.invalidated"
+        | "checkout_session.paid"
+        | "checkout_session.partially_paid"
+        | "checkout_session.placed"
+        | "checkout_session.updated"
+        | "credit_note.balance_updated"
+        | "credit_note.created"
+        | "credit_note.issued"
+        | "credit_note.updated"
+        | "credit_note.voided"
+        | "credit_note_allocation.created"
+        | "credit_note_allocation.reversed"
+        | "custom_domain.archived"
+        | "custom_domain.updated"
+        | "customer.created"
+        | "customer.deleted"
+        | "customer.updated"
+        | "customer_deletion_request.completed"
+        | "customer_deletion_request.created"
+        | "customer_deletion_request.failed"
+        | "customer_deletion_request.processing"
+        | "customer_deletion_request.rejected"
+        | "customer_email_preferences.updated"
+        | "delivery_location_set.archived"
+        | "delivery_location_set.created"
+        | "delivery_location_set.updated"
+        | "delivery_method.activated"
+        | "delivery_method.archived"
+        | "delivery_method.created"
+        | "delivery_method.deactivated"
+        | "delivery_method.updated"
+        | "delivery_profile.archived"
+        | "delivery_profile.created"
+        | "delivery_profile.updated"
+        | "delivery_rate_callback.activated"
+        | "delivery_rate_callback.archived"
+        | "delivery_rate_callback.created"
+        | "delivery_rate_callback.deactivated"
+        | "delivery_rate_callback.updated"
+        | "delivery_revocation.created"
+        | "delivery_selection.committed"
+        | "delivery_zone.archived"
+        | "delivery_zone.created"
+        | "delivery_zone.updated"
+        | "dispute.created"
+        | "dispute.inquiry_closed"
+        | "dispute.lost"
+        | "dispute.needs_response"
+        | "dispute.prevented"
+        | "dispute.updated"
+        | "dispute.won"
+        | "environment_grant.created"
+        | "environment_grant.revoked"
+        | "environment_grant.updated"
+        | "fraud_warning.created"
+        | "fraud_warning.updated"
+        | "fulfillment.canceled"
+        | "fulfillment.completed"
+        | "fulfillment.created"
+        | "fulfillment.failed"
+        | "fulfillment.updated"
+        | "fulfillment_event.created"
+        | "gift_card.created"
+        | "gift_card.updated"
+        | "gift_card_import_allowance.canceled"
+        | "gift_card_import_allowance.created"
+        | "gift_card_import_allowance.expired"
+        | "gift_card_import_allowance.used_up"
+        | "gift_card_load.created"
+        | "gift_card_load.updated"
+        | "gift_card_notification.created"
+        | "gift_card_notification.updated"
+        | "gift_card_redemption.created"
+        | "gift_card_redemption.updated"
+        | "gift_card_transaction.created"
+        | "import.canceled"
+        | "import.completed"
+        | "inventory_count.applied"
+        | "inventory_count.updated"
+        | "inventory_level.shortage_detected"
+        | "inventory_level.updated"
+        | "inventory_receipt.created"
+        | "inventory_reservation.action_required"
+        | "inventory_reservation.at_risk"
+        | "inventory_reservation.closed"
+        | "inventory_reservation.committed"
+        | "inventory_reservation.consumed"
+        | "inventory_reservation.created"
+        | "inventory_reservation.hold_expired"
+        | "inventory_reservation.released"
+        | "inventory_reservation.updated"
+        | "inventory_transfer.closed"
+        | "inventory_transfer.departed"
+        | "inventory_transfer.lost"
+        | "inventory_transfer.received"
+        | "inventory_transfer.returned"
+        | "inventory_transfer.updated"
+        | "invoice.collection_block_resolved"
+        | "invoice.collection_blocked"
+        | "invoice.created"
+        | "invoice.credited"
+        | "invoice.issue_failed"
+        | "invoice.issued"
+        | "invoice.late_fee_assessed"
+        | "invoice.late_fee_due"
+        | "invoice.late_fee_waived"
+        | "invoice.marked_uncollectible"
+        | "invoice.overdue"
+        | "invoice.paid"
+        | "invoice.partially_paid"
+        | "invoice.partially_refunded"
+        | "invoice.refunded"
+        | "invoice.reminder_due"
+        | "invoice.reopened"
+        | "invoice.sent"
+        | "invoice.updated"
+        | "invoice.voided"
+        | "invoice_delivery_attempt.failed"
+        | "invoice_delivery_attempt.sent"
+        | "invoice_delivery_attempt.suppressed"
+        | "invoice_manual_payment.created"
+        | "invoice_manual_payment.reversed"
+        | "invoice_payment_attempt.canceled"
+        | "invoice_payment_attempt.expired"
+        | "invoice_payment_attempt.failed"
+        | "invoice_payment_attempt.processing"
+        | "invoice_payment_attempt.succeeded"
+        | "license_key.created"
+        | "license_key.disabled"
+        | "license_key.expired"
+        | "license_key.updated"
+        | "license_key_activation.created"
+        | "license_key_activation.released"
+        | "license_key_pool.archived"
+        | "license_key_pool.created"
+        | "license_key_pool.low_stock"
+        | "license_key_pool.out_of_stock"
+        | "license_key_pool.updated"
+        | "loyalty_account.archived"
+        | "loyalty_account.created"
+        | "loyalty_account.updated"
+        | "loyalty_program.archived"
+        | "loyalty_program.created"
+        | "loyalty_program.updated"
+        | "loyalty_reward.archived"
+        | "loyalty_reward.created"
+        | "loyalty_reward.updated"
+        | "loyalty_transaction.created"
+        | "merchant.readiness_updated"
+        | "merchant.updated"
+        | "merchant_billing_balance.updated"
+        | "merchant_billing_invoice.issued"
+        | "merchant_billing_invoice.updated"
+        | "modifier_group.archived"
+        | "modifier_group.created"
+        | "modifier_group.updated"
+        | "modifier_set.archived"
+        | "modifier_set.created"
+        | "modifier_set.updated"
+        | "order.closed"
+        | "order.created"
+        | "order.inventory_exception_created"
+        | "order.inventory_exception_resolved"
+        | "order.paid"
+        | "order.partially_paid"
+        | "order.partially_refunded"
+        | "order.placed_on_account"
+        | "order.refunded"
+        | "order.updated"
+        | "order_edit.canceled"
+        | "order_edit.completed"
+        | "order_edit.created"
+        | "order_edit.updated"
+        | "package.created"
+        | "package.updated"
+        | "partner_app.platform_approved"
+        | "partner_app.platform_limited"
+        | "partner_app.platform_rejected"
+        | "partner_app.updated"
+        | "partner_app_install.created"
+        | "partner_app_install.permissions_updated"
+        | "partner_app_install.revoked"
+        | "partner_app_install.updated"
+        | "payment_intent.authorization_expiring"
+        | "payment_intent.canceled"
+        | "payment_intent.created"
+        | "payment_intent.expired"
+        | "payment_intent.fulfillment_hold_updated"
+        | "payment_intent.payment_failed"
+        | "payment_intent.processing"
+        | "payment_intent.requires_action"
+        | "payment_intent.requires_capture"
+        | "payment_intent.succeeded"
+        | "payment_intent.updated"
+        | "payment_link.created"
+        | "payment_link.updated"
+        | "payment_method.activated"
+        | "payment_method.archived"
+        | "payment_method.failed"
+        | "payment_method.updated"
+        | "payment_review.closed"
+        | "payment_review.opened"
+        | "payment_review.reopened"
+        | "payment_split.canceled"
+        | "payment_split.created"
+        | "payment_split.failed"
+        | "payment_split.succeeded"
+        | "payment_split.updated"
+        | "payout.canceled"
+        | "payout.created"
+        | "payout.failed"
+        | "payout.reversed"
+        | "payout.succeeded"
+        | "payout.updated"
+        | "payout_destination.archived"
+        | "payout_destination.created"
+        | "payout_destination.disabled"
+        | "payout_destination.updated"
+        | "payout_settings.updated"
+        | "platform_fee.canceled"
+        | "platform_fee.created"
+        | "platform_fee.succeeded"
+        | "platform_fee.updated"
+        | "platform_fee_payout.created"
+        | "platform_fee_payout.failed"
+        | "platform_fee_payout.succeeded"
+        | "price_list.archived"
+        | "price_list.created"
+        | "price_list.updated"
+        | "product.archived"
+        | "product.created"
+        | "product.updated"
+        | "product_variant.archived"
+        | "product_variant.created"
+        | "product_variant.updated"
+        | "promotion.archived"
+        | "promotion.created"
+        | "promotion.updated"
+        | "promotion_code.archived"
+        | "promotion_code.created"
+        | "promotion_code.updated"
+        | "reader.archived"
+        | "reader.created"
+        | "reader.updated"
+        | "refund.created"
+        | "refund.failed"
+        | "refund.partially_succeeded"
+        | "refund.succeeded"
+        | "refund.updated"
+        | "report.failed"
+        | "report.succeeded"
+        | "return.canceled"
+        | "return.completed"
+        | "return.created"
+        | "return.decision_recorded"
+        | "return.reopened"
+        | "return.updated"
+        | "return_disposition.created"
+        | "return_disposition.updated"
+        | "return_inspection.acceptance_decided"
+        | "return_inspection.created"
+        | "return_inspection.superseded"
+        | "return_receipt.created"
+        | "return_receipt.superseded"
+        | "return_receipt.verified"
+        | "return_resolution.created"
+        | "return_resolution.updated"
+        | "shipment.created"
+        | "shipment.updated"
+        | "shop.archived"
+        | "shop.created"
+        | "shop.updated"
+        | "subscription.activated"
+        | "subscription.canceled"
+        | "subscription.cancellation_scheduled"
+        | "subscription.created"
+        | "subscription.cycle_skipped"
+        | "subscription.delivery_action_required"
+        | "subscription.delivery_pause_upcoming"
+        | "subscription.delivery_updated"
+        | "subscription.dunning_exhausted"
+        | "subscription.end_upcoming"
+        | "subscription.past_due"
+        | "subscription.paused"
+        | "subscription.payment_succeeded"
+        | "subscription.plan_change_canceled"
+        | "subscription.plan_change_scheduled"
+        | "subscription.plan_changed"
+        | "subscription.reactivated"
+        | "subscription.renewal_upcoming"
+        | "subscription.resumed"
+        | "subscription.trial_ending"
+        | "subscription.updated"
+        | "subscription_delivery_migration.completed"
+        | "subscription_payment_retry.created"
+        | "subscription_payment_retry.failed"
+        | "subscription_payment_retry.succeeded"
+        | "tax_calculation_callback.activated"
+        | "tax_calculation_callback.archived"
+        | "tax_calculation_callback.created"
+        | "tax_calculation_callback.deactivated"
+        | "tax_calculation_callback.updated"
+        | "tax_connection.updated"
+        | "test_clock.advancing"
+        | "test_clock.archived"
+        | "test_clock.created"
+        | "test_clock.failed"
+        | "test_clock.ready"
+        | "ticket.checked_in"
+        | "ticket.created"
+        | "ticket.updated"
+        | "ticket.voided"
+        | (string & {});
+    /**
+     * Whether the event records a resource snapshot or asks you to fetch current state. Value
+     * enum: "snapshot", "notification".
+     */
+    "kind": "snapshot" | "notification" | (string & {});
+    /**
+     * Previous names of this type, retained permanently for reading stored events. Inputs accept
+     * only the current event_type. Empty when the type has never been renamed. [] (Value): string.
+     */
+    "previous_names": Array<string>;
+    /**
+     * Public resource type: the resource's ID field name without `_id`. Value enum: "api_key",
+     * "api_request_log", "balance", "balance_transaction", "bundle", "bundle_component",
+     * "category", "checkout_session", "checkout_session_customer_verification", "credit_note",
+     * "credit_note_allocation", "custom_domain", "customer", "customer_address",
+     * "customer_deletion_request", "customer_email_preferences", "customer_session",
+     * "customer_tax_exemption", "customer_verification", "delivery_choice_group",
+     * "delivery_location_set", "delivery_method", "delivery_profile", "delivery_quote",
+     * "delivery_rate", "delivery_rate_callback", "delivery_revocation", "delivery_selection",
+     * "delivery_zone", "demo_session", "device", "discount", "dispute", "email_change_request",
+     * "environment_grant", "file", "flint_wallet", "flint_wallet_card", "fraud_warning",
+     * "fulfillment", "fulfillment_event", "fulfillment_notification", "gift_card",
+     * "gift_card_funding_disposition", "gift_card_import_allowance", "gift_card_load",
+     * "gift_card_notification", "gift_card_redemption", "gift_card_transaction", "image",
+     * "import", "import_entry", "inventory_adjustment", "inventory_allocation_policy",
+     * "inventory_allocation_policy_revision", "inventory_count", "inventory_item",
+     * "inventory_level", "inventory_movement", "inventory_receipt", "inventory_reservation",
+     * "inventory_reservation_line", "inventory_transfer", "inventory_transfer_line", "invoice",
+     * "invoice_delivery_attempt", "invoice_late_fee", "invoice_line_item",
+     * "invoice_manual_payment", "invoice_payment_attempt", "invoice_payment_term", "license_key",
+     * "license_key_activation", "license_key_pool", "license_key_pool_key", "location",
+     * "loyalty_account", "loyalty_earning_rule", "loyalty_program", "loyalty_reward",
+     * "loyalty_transaction", "merchant", "merchant_billing_balance", "merchant_billing_entry",
+     * "merchant_billing_invoice", "merchant_signup", "modifier", "modifier_group", "modifier_set",
+     * "notification_contact", "order", "order_charge", "order_edit", "order_line_item",
+     * "order_line_item_modifier", "order_payment_attempt", "package", "package_item",
+     * "partner_app", "partner_app_credential", "partner_app_install", "payment_attempt",
+     * "payment_intent", "payment_link", "payment_link_custom_field", "payment_link_line_item",
+     * "payment_method", "payment_method_domain", "payment_review", "payment_split", "payout",
+     * "payout_destination", "payout_settings", "platform_fee", "platform_fee_balance_transaction",
+     * "platform_fee_payout", "price_list", "price_list_price", "product", "product_option",
+     * "product_option_value", "product_variant", "promotion", "promotion_code",
+     * "purchase_refund_allocation", "reader", "refund", "refund_allocation",
+     * "refund_line_item_adjustment", "remembered_buyer", "report", "report_download", "return",
+     * "return_activity", "return_disposition", "return_inspection", "return_inspection_line_item",
+     * "return_line_item", "return_policy", "return_policy_revision", "return_reason",
+     * "return_receipt", "return_receipt_line_item", "return_resolution", "risk_list",
+     * "risk_list_item", "risk_rule", "sandbox", "settings", "shipment", "shop", "shop_listing",
+     * "subscription", "subscription_delivery_migration", "subscription_line_item",
+     * "subscription_offer", "subscription_payment_retry", "subscription_plan",
+     * "subscription_plan_line_item", "tax_calculation_callback", "tax_connection",
+     * "tax_registration", "test_clock", "ticket", "user", "webhook_delivery", "webhook_endpoint",
+     * "webhook_event", "workload_identity".
+     */
+    "resource_type": "api_key"
+        | "api_request_log"
+        | "balance"
+        | "balance_transaction"
+        | "bundle"
+        | "bundle_component"
+        | "category"
+        | "checkout_session"
+        | "checkout_session_customer_verification"
+        | "credit_note"
+        | "credit_note_allocation"
+        | "custom_domain"
+        | "customer"
+        | "customer_address"
+        | "customer_deletion_request"
+        | "customer_email_preferences"
+        | "customer_session"
+        | "customer_tax_exemption"
+        | "customer_verification"
+        | "delivery_choice_group"
+        | "delivery_location_set"
+        | "delivery_method"
+        | "delivery_profile"
+        | "delivery_quote"
+        | "delivery_rate"
+        | "delivery_rate_callback"
+        | "delivery_revocation"
+        | "delivery_selection"
+        | "delivery_zone"
+        | "demo_session"
+        | "device"
+        | "discount"
+        | "dispute"
+        | "email_change_request"
+        | "environment_grant"
+        | "file"
+        | "flint_wallet"
+        | "flint_wallet_card"
+        | "fraud_warning"
+        | "fulfillment"
+        | "fulfillment_event"
+        | "fulfillment_notification"
+        | "gift_card"
+        | "gift_card_funding_disposition"
+        | "gift_card_import_allowance"
+        | "gift_card_load"
+        | "gift_card_notification"
+        | "gift_card_redemption"
+        | "gift_card_transaction"
+        | "image"
+        | "import"
+        | "import_entry"
+        | "inventory_adjustment"
+        | "inventory_allocation_policy"
+        | "inventory_allocation_policy_revision"
+        | "inventory_count"
+        | "inventory_item"
+        | "inventory_level"
+        | "inventory_movement"
+        | "inventory_receipt"
+        | "inventory_reservation"
+        | "inventory_reservation_line"
+        | "inventory_transfer"
+        | "inventory_transfer_line"
+        | "invoice"
+        | "invoice_delivery_attempt"
+        | "invoice_late_fee"
+        | "invoice_line_item"
+        | "invoice_manual_payment"
+        | "invoice_payment_attempt"
+        | "invoice_payment_term"
+        | "license_key"
+        | "license_key_activation"
+        | "license_key_pool"
+        | "license_key_pool_key"
+        | "location"
+        | "loyalty_account"
+        | "loyalty_earning_rule"
+        | "loyalty_program"
+        | "loyalty_reward"
+        | "loyalty_transaction"
+        | "merchant"
+        | "merchant_billing_balance"
+        | "merchant_billing_entry"
+        | "merchant_billing_invoice"
+        | "merchant_signup"
+        | "modifier"
+        | "modifier_group"
+        | "modifier_set"
+        | "notification_contact"
+        | "order"
+        | "order_charge"
+        | "order_edit"
+        | "order_line_item"
+        | "order_line_item_modifier"
+        | "order_payment_attempt"
+        | "package"
+        | "package_item"
+        | "partner_app"
+        | "partner_app_credential"
+        | "partner_app_install"
+        | "payment_attempt"
+        | "payment_intent"
+        | "payment_link"
+        | "payment_link_custom_field"
+        | "payment_link_line_item"
+        | "payment_method"
+        | "payment_method_domain"
+        | "payment_review"
+        | "payment_split"
+        | "payout"
+        | "payout_destination"
+        | "payout_settings"
+        | "platform_fee"
+        | "platform_fee_balance_transaction"
+        | "platform_fee_payout"
+        | "price_list"
+        | "price_list_price"
+        | "product"
+        | "product_option"
+        | "product_option_value"
+        | "product_variant"
+        | "promotion"
+        | "promotion_code"
+        | "purchase_refund_allocation"
+        | "reader"
+        | "refund"
+        | "refund_allocation"
+        | "refund_line_item_adjustment"
+        | "remembered_buyer"
+        | "report"
+        | "report_download"
+        | "return"
+        | "return_activity"
+        | "return_disposition"
+        | "return_inspection"
+        | "return_inspection_line_item"
+        | "return_line_item"
+        | "return_policy"
+        | "return_policy_revision"
+        | "return_reason"
+        | "return_receipt"
+        | "return_receipt_line_item"
+        | "return_resolution"
+        | "risk_list"
+        | "risk_list_item"
+        | "risk_rule"
+        | "sandbox"
+        | "settings"
+        | "shipment"
+        | "shop"
+        | "shop_listing"
+        | "subscription"
+        | "subscription_delivery_migration"
+        | "subscription_line_item"
+        | "subscription_offer"
+        | "subscription_payment_retry"
+        | "subscription_plan"
+        | "subscription_plan_line_item"
+        | "tax_calculation_callback"
+        | "tax_connection"
+        | "tax_registration"
+        | "test_clock"
+        | "ticket"
+        | "user"
+        | "webhook_delivery"
+        | "webhook_endpoint"
+        | "webhook_event"
+        | "workload_identity"
+        | (string & {});
+};
+/** A page of `WebhookEventType` objects. */
+export type WebhookEventTypeListResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * WebhookEventType}. A webhook event type, with a description and the event sources where it
+     * is valid.
+     */
+    "data": Array<WebhookEventType>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
     /**
      * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
      * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".

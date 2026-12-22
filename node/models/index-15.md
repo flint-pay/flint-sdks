@@ -1,12 +1,7 @@
 [Model index](../MODELS.md)
 
-# DeliveryRadiusCondition to DeliveryTieredPricingStrategyInputWeightInput
+# DeliveryRadiusOriginPreviousAttributes to DeliveryTieredPricingStrategyWeight
 
-- [DeliveryRadiusCondition](DeliveryRadiusCondition.md)
-- [DeliveryRadiusConditionPreviousAttributes](DeliveryRadiusConditionPreviousAttributes.md)
-- [DeliveryRadiusConditionRequestInput](DeliveryRadiusConditionRequestInput.md)
-- [DeliveryRadiusOrigin](DeliveryRadiusOrigin.md)
-- [DeliveryRadiusOriginInput](DeliveryRadiusOriginInput.md)
 - [DeliveryRadiusOriginPreviousAttributes](DeliveryRadiusOriginPreviousAttributes.md)
 - [DeliveryRateCallback](DeliveryRateCallback.md)
 - [DeliveryRateCallbackActivatedInstalledMerchantsEvent](DeliveryRateCallbackActivatedInstalledMerchantsEvent.md)
@@ -102,4 +97,9 @@
 - [DeliveryTieredPricingStrategy](DeliveryTieredPricingStrategy.md)
 - [DeliveryTieredPricingStrategyInputQuantityOrMoneyInput](DeliveryTieredPricingStrategyInputQuantityOrMoneyInput.md)
 - [DeliveryTieredPricingStrategyInputWeightInput](DeliveryTieredPricingStrategyInputWeightInput.md)
+- [DeliveryTieredPricingStrategyPreviousAttributes](DeliveryTieredPricingStrategyPreviousAttributes.md)
+- [DeliveryTieredPricingStrategyQuantityOrMoney](DeliveryTieredPricingStrategyQuantityOrMoney.md)
+- [DeliveryTieredPricingStrategyQuantityOrMoneyPreviousAttributes](DeliveryTieredPricingStrategyQuantityOrMoneyPreviousAttributes.md)
+- [DeliveryTieredPricingStrategyRequestInput](DeliveryTieredPricingStrategyRequestInput.md)
+- [DeliveryTieredPricingStrategyWeight](DeliveryTieredPricingStrategyWeight.md)
 

@@ -26,8 +26,6 @@ Response model.
 | `customer_presence` | Optional | string or null | Whether the customer was present for the most recent confirmation. absent means Flint charged a saved card without them, as a merchant-initiated payment on its stored credential. Subscription renewals and automatic invoice charges are absent, and other payments are absent only when confirmed or paid with customer_presence absent. A customer who pays any of them with a card they enter makes it present. Each confirmation sets it again. Values: `"present"`, `"absent"`. `customer_presence`: [declared alternatives](../models/PaymentIntentCanceledMerchantEventDataPreviousAttributes.md#paymentintentcanceledmerchanteventdatapreviousattributescustomer_presence). |
 | `dispute_status` | Optional | string or null | Dispute state of this payment. none means no dispute or inquiry is open or recorded. The inquiry_ values track an issuer inquiry or early warning that isn't a chargeback. Read the dispute with GET /v1/disputes for its deadline and evidence. Values: [10 declared values](#paymentintentcanceledmerchanteventdatapreviousattributes-dispute_status-values). `dispute_status`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributespayment_intents-variant-1-fields-1dispute_status). |
 | `external_reference_id` | Optional | string or null | Caller-owned identifier for this resource in an external system. `null` when no external reference ID has been set on the payment intent. `external_reference_id`: [declared alternatives](../models/PaymentIntentCanceledMerchantEventDataPreviousAttributes.md#paymentintentcanceledmerchanteventdatapreviousattributesexternal_reference_id). |
-| `failed_attempt_count` | Optional | integer or null | All-time failed-attempt count. Present on merchant reads; omitted for buyer credentials. `failed_attempt_count`: [declared alternatives](../models/PaymentIntentCanceledMerchantEventDataPreviousAttributes.md#paymentintentcanceledmerchanteventdatapreviousattributesfailed_attempt_count). |
-| `failed_attempts` | Optional | Array of [FailedPaymentAttemptPreviousAttributes](../models/FailedPaymentAttemptPreviousAttributes.md#failedpaymentattemptpreviousattributes) or null | Newest 50 failed attempts, newest first, with merchant-only card and buyer evidence frozen at admission. Older attempts can be included in failed_attempt_count. `failed_attempts`: [declared alternatives](../models/PaymentIntentCanceledMerchantEventDataPreviousAttributes.md#paymentintentcanceledmerchanteventdatapreviousattributesfailed_attempts). |
 | `fulfillment_hold` | Optional | [PaymentFulfillmentHoldPreviousAttributes](../models/PaymentFulfillmentHoldPreviousAttributes.md#paymentfulfillmentholdpreviousattributes) or null | Present when a payment provider asked Flint to pause fulfillment for this payment. While its status is active, open fulfillments on the order are on hold with reason payment_review. payment_intent.fulfillment_hold_updated is sent when the hold starts and when it lifts. `fulfillment_hold`: [declared alternatives](../models/PaymentIntentCanceledMerchantEventDataPreviousAttributes.md#paymentintentcanceledmerchanteventdatapreviousattributesfulfillment_hold). |
 | `idempotency_key` | Optional | string or null | The Idempotency-Key of the request that created this resource. `null` when that request sent no key, Flint created the resource, the reader isn't the caller that created it (another app install, a buyer, or the merchant reading an app's or buyer's record), or the caller that created an older record is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including replayed responses and webhook events, can return `null`. To find a key that a replay returns as `null`, read the resource. Buyer sessions on routes shared with merchants get `null`. `/v1/me` responses do not include this field. `idempotency_key`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesactive_payment_attempt-variant-1idempotency_key). |
 | `invoice` | Optional | [ExpandedInvoiceSummaryPreviousAttributes](../models/ExpandedInvoiceSummaryPreviousAttributes.md#expandedinvoicesummarypreviousattributes) or null | The linked invoice. Returned only with expand=invoice. Present only when `expand` includes `invoice`; `null` when expanded and there is no related invoice. `invoice`: [declared alternatives](../models/PaymentIntentCanceledMerchantEventDataPreviousAttributes.md#paymentintentcanceledmerchanteventdatapreviousattributesinvoice). |
@@ -63,7 +61,7 @@ Response model.
 | `status` | Optional | string or null | Lifecycle status. requires_payment_method covers both a new payment intent and one whose last attempt failed, so read last_payment_error with it. succeeded, canceled, and expired are final. Refunds and disputes never change status. Values: `"requires_payment_method"`, `"requires_confirmation"`, `"requires_action"`, `"processing"`, `"requires_capture"`, `"canceled"`, `"succeeded"`, `"expired"`. `status`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesactive_payment_attempt-variant-1payment_intents-variant-1-fields-1status). |
 | `subscription_id` | Optional | string or null | The subscription whose billing charged this payment: its first charge, a renewal, a retry or a setup fee. Not set for the checkout payment that created a subscription. `subscription_id`: [declared alternatives](../models/PaymentIntentCanceledMerchantEventDataPreviousAttributes.md#paymentintentcanceledmerchanteventdatapreviousattributessubscription_id). |
 | `support_reference` | Optional | string or null | Opaque payment reference to share with merchant support. Do not parse its format. `support_reference`: [declared alternatives](../models/PaymentIntentCanceledMerchantEventDataPreviousAttributes.md#paymentintentcanceledmerchanteventdatapreviousattributessupport_reference). |
-| `supported_actions` | Optional | Array of string or null | Verbs this payment intent accepts now, each a POST to /v1/payment-intents/{payment_intent_id}/{action}. The list includes stored order facts and can change without a payment intent version change. Order legs list confirm when a single leg can pay the order or an open attempt can continue it. Several unpaid legs, selected gift cards, or automatic tax with a leg below the balance require pay_order instead. Invoice payments list only cancel. An unused first-period subscription payment lists cancel once the subscription is canceled. Order edit payments list confirm while awaiting payment details or action. A listed action can still be refused due to an open risk review, an order payment attempt, a closed order, or the merchant account. A managed_by_owner refusal names the owner and its command in remediation.next_actions. The merchant list is credential-independent. Checkout credentials receive that list filtered to confirm and cancel on their own session's intents, never capture. Customer sessions omit this field. New actions may be added. Items values: `"confirm"`, `"capture"`, `"cancel"`. `supported_actions`: [declared alternatives](../models/PaymentIntentCanceledMerchantEventDataPreviousAttributes.md#paymentintentcanceledmerchanteventdatapreviousattributessupported_actions). |
+| `supported_actions` | Optional | Array of string or null | Verbs this payment intent accepts now, each a POST to /v1/payment-intents/{payment_intent_id}/{action}. The list includes stored order facts and can change without a payment intent version change. During a merchant review that pauses captures, live responses omit capture. Order legs list confirm when a single leg can pay the order or an open attempt can continue it. Several unpaid legs, selected gift cards, or automatic tax with a leg below the balance require pay_order instead. Invoice payments list only cancel. An unused first-period subscription payment lists cancel once the subscription is canceled. Order edit payments list confirm while awaiting payment details or action. A listed action can still be refused due to an open risk review, an order payment attempt, a closed order, or the merchant account. A managed_by_owner refusal names the owner and its command in remediation.next_actions. The merchant list is credential-independent. Checkout credentials receive that list filtered to confirm and cancel on their own session's intents, never capture. Customer sessions omit this field. New actions may be added. Items values: `"confirm"`, `"capture"`, `"cancel"`. `supported_actions`: [declared alternatives](../models/PaymentIntentCanceledMerchantEventDataPreviousAttributes.md#paymentintentcanceledmerchanteventdatapreviousattributessupported_actions). |
 | `tip_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Portion of amount_money that is a tip. Uses amount_money's currency and is at most amount_money. `null` when no tip is set, and for an order payment until its payment attempt has moved past requires_payment_method and requires_confirmation. An order payment without a tip can return an amount of 0 instead. |
 | `transaction_purpose` | Optional | string or null | Why a bank debit is taken. Set only when payment_options includes ach_debit, and fixed once the payment intent exists. Values: `"goods"`, `"services"`, `"other"`. `transaction_purpose`: [declared alternatives](../models/PaymentIntentCanceledMerchantEventDataPreviousAttributes.md#paymentintentcanceledmerchanteventdatapreviousattributestransaction_purpose). |
 | `updated_at` | Optional | string or null | RFC3339 timestamp. `updated_at`: [declared alternatives](../models/ApiKeyRevokedEvent.md#apikeyrevokedeventdata-fields-1previous_attributescreated_at). |
@@ -268,129 +266,6 @@ anyOf variant 1: Caller-owned identifier for this resource in an external system
 anyOf variant 2.
 
 - Value shape: null. Caller-owned identifier for this resource in an external system. `null` when no external reference ID has been set on the payment intent. 
-
-### PaymentIntentCanceledMerchantEventDataPreviousAttributes.failed_attempt_count
-
-### PaymentIntentCanceledMerchantEventDataPreviousAttributes.failed_attempt_count variant 1
-
-anyOf variant 1: All-time failed-attempt count. Present on merchant reads; omitted for buyer credentials..
-
-- Value shape: integer. All-time failed-attempt count. Present on merchant reads; omitted for buyer credentials. All-time failed-attempt count. Present on merchant reads; omitted for buyer credentials. Format: `int64`. 
-
-### PaymentIntentCanceledMerchantEventDataPreviousAttributes.failed_attempt_count variant 2
-
-anyOf variant 2.
-
-- Value shape: null. All-time failed-attempt count. Present on merchant reads; omitted for buyer credentials. 
-
-### PaymentIntentCanceledMerchantEventDataPreviousAttributes.failed_attempts
-
-### PaymentIntentCanceledMerchantEventDataPreviousAttributes.failed_attempts variant 1
-
-anyOf variant 1: Newest 50 failed attempts, newest first, with merchant-only card and buyer evidence frozen at admission. Older attempts can be included in failed_attempt_count..
-
-- Value shape: Array of [FailedPaymentAttemptPreviousAttributes](../models/FailedPaymentAttemptPreviousAttributes.md#failedpaymentattemptpreviousattributes). Newest 50 failed attempts, newest first, with merchant-only card and buyer evidence frozen at admission. Older attempts can be included in failed_attempt_count. 
-
-### PaymentIntentCanceledMerchantEventDataPreviousAttributes.failed_attempts variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Newest 50 failed attempts, newest first, with merchant-only card and buyer evidence frozen at admission. Older attempts can be included in failed_attempt_count. 
-
-### PaymentIntentCanceledMerchantEventDataPreviousAttributes.failed_attempts variant 1.[] fields 1
-
-| Field | Presence | Type | Description |
-| --- | --- | --- | --- |
-| `buyer_email` | Optional | string or null | Email used for risk evaluation at admission. `buyer_email`: [declared alternatives](../models/FailedPaymentAttemptPreviousAttributes.md#failedpaymentattemptpreviousattributesbuyer_email). |
-| `buyer_ip_address` | Optional | string or null | Canonical buyer IP stored at admission. API-key relays must supply a trusted buyer_ip_address. `buyer_ip_address`: [declared alternatives](../models/FailedPaymentAttemptPreviousAttributes.md#failedpaymentattemptpreviousattributesbuyer_ip_address). |
-| `card` | Optional | [PaymentSourceCardSummaryPreviousAttributes](../models/PaymentSourceCardSummaryPreviousAttributes.md#paymentsourcecardsummarypreviousattributes) or null | Display details for a card payment source: brand, last four digits, issuing country, funding type, and payment method ID. `card`: [declared alternatives](../models/FailedPaymentAttemptPreviousAttributes.md#failedpaymentattemptpreviousattributescard). |
-| `card_brand` | Optional | string or null | Card brand recorded before authorization, when available. `card_brand`: [declared alternatives](../models/FailedPaymentAttemptPreviousAttributes.md#failedpaymentattemptpreviousattributescard_brand). |
-| `card_country` | Optional | string or null | Card issuing country, when provided by the processor. Not the buyer IP's country. `card_country`: [declared alternatives](../models/FailedPaymentAttemptPreviousAttributes.md#failedpaymentattemptpreviousattributescard_country). |
-| `card_fingerprint` | Optional | string or null | Merchant/environment-scoped fingerprint used by risk card-fingerprint lists. Never a raw provider fingerprint. `card_fingerprint`: [declared alternatives](../models/FailedPaymentAttemptPreviousAttributes.md#failedpaymentattemptpreviousattributescard_fingerprint). |
-| `card_last4` | Optional | string or null | Last four card digits recorded before authorization. Not a unique card identity. `card_last4`: [declared alternatives](../models/FailedPaymentAttemptPreviousAttributes.md#failedpaymentattemptpreviousattributescard_last4). |
-| `created_at` | Optional | string or null | UTC time the attempt was created. `created_at`: [declared alternatives](../models/PaymentIntentCanceledMerchantEventDataPreviousAttributes.md#paymentintentcanceledmerchanteventdatapreviousattributesfailed_attempts-variant-1-fields-1created_at). |
-| `decline_code` | Optional | string or null | Stable decline code recorded for this attempt, from the same vocabulary as last_payment_error.code. merchant_not_accepting_payments means Flint returned the payment because your account couldn't accept payments when it completed; the buyer's payment method was fine, so it is no reason to block the buyer. `decline_code`: [declared alternatives](../models/FailedPaymentAttemptPreviousAttributes.md#failedpaymentattemptpreviousattributesdecline_code). |
-| `failure_code` | Optional | string or null | Decline reason for a failed payment, from the same vocabulary as the payment's last_payment_error.code. Unrecognized provider reasons are payment_failed. Values: [30 declared values](ErrorDetailInput.md#errordetailinput-failure_code-values). `failure_code`: [declared alternatives](../models/FailedPaymentAttemptPreviousAttributes.md#failedpaymentattemptpreviousattributesfailure_code). |
-| `payment_attempt_id` | Optional | string or null | Identity of the failed attempt. `payment_attempt_id`: [declared alternatives](../models/PaymentIntentCanceledMerchantEventDataPreviousAttributes.md#paymentintentcanceledmerchanteventdatapreviousattributesfailed_attempts-variant-1-fields-1payment_attempt_id). |
-| `shop_id` | Optional | string or null | Shop that created the order, when present. `shop_id`: [declared alternatives](../models/PaymentIntentCanceledMerchantEventDataPreviousAttributes.md#paymentintentcanceledmerchanteventdatapreviousattributesfailed_attempts-variant-1-fields-1shop_id). |
-
-### PaymentIntentCanceledMerchantEventDataPreviousAttributes.failed_attempts variant 1.[] fields 1.buyer_email
-
-Declared alternatives: [FailedPaymentAttemptPreviousAttributes.buyer_email](../models/FailedPaymentAttemptPreviousAttributes.md#failedpaymentattemptpreviousattributesbuyer_email).
-
-### PaymentIntentCanceledMerchantEventDataPreviousAttributes.failed_attempts variant 1.[] fields 1.buyer_ip_address
-
-Declared alternatives: [FailedPaymentAttemptPreviousAttributes.buyer_ip_address](../models/FailedPaymentAttemptPreviousAttributes.md#failedpaymentattemptpreviousattributesbuyer_ip_address).
-
-### PaymentIntentCanceledMerchantEventDataPreviousAttributes.failed_attempts variant 1.[] fields 1.card
-
-Declared alternatives: [FailedPaymentAttemptPreviousAttributes.card](../models/FailedPaymentAttemptPreviousAttributes.md#failedpaymentattemptpreviousattributescard).
-
-### PaymentIntentCanceledMerchantEventDataPreviousAttributes.failed_attempts variant 1.[] fields 1.card_brand
-
-Declared alternatives: [FailedPaymentAttemptPreviousAttributes.card_brand](../models/FailedPaymentAttemptPreviousAttributes.md#failedpaymentattemptpreviousattributescard_brand).
-
-### PaymentIntentCanceledMerchantEventDataPreviousAttributes.failed_attempts variant 1.[] fields 1.card_country
-
-Declared alternatives: [FailedPaymentAttemptPreviousAttributes.card_country](../models/FailedPaymentAttemptPreviousAttributes.md#failedpaymentattemptpreviousattributescard_country).
-
-### PaymentIntentCanceledMerchantEventDataPreviousAttributes.failed_attempts variant 1.[] fields 1.card_fingerprint
-
-Declared alternatives: [FailedPaymentAttemptPreviousAttributes.card_fingerprint](../models/FailedPaymentAttemptPreviousAttributes.md#failedpaymentattemptpreviousattributescard_fingerprint).
-
-### PaymentIntentCanceledMerchantEventDataPreviousAttributes.failed_attempts variant 1.[] fields 1.card_last4
-
-Declared alternatives: [FailedPaymentAttemptPreviousAttributes.card_last4](../models/FailedPaymentAttemptPreviousAttributes.md#failedpaymentattemptpreviousattributescard_last4).
-
-### PaymentIntentCanceledMerchantEventDataPreviousAttributes.failed_attempts variant 1.[] fields 1.created_at
-
-### PaymentIntentCanceledMerchantEventDataPreviousAttributes.failed_attempts variant 1.[] fields 1.created_at variant 1
-
-anyOf variant 1: UTC time the attempt was created..
-
-- Value shape: string. UTC time the attempt was created. UTC time the attempt was created. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. 
-
-### PaymentIntentCanceledMerchantEventDataPreviousAttributes.failed_attempts variant 1.[] fields 1.created_at variant 2
-
-anyOf variant 2.
-
-- Value shape: null. UTC time the attempt was created. 
-
-### PaymentIntentCanceledMerchantEventDataPreviousAttributes.failed_attempts variant 1.[] fields 1.decline_code
-
-Declared alternatives: [FailedPaymentAttemptPreviousAttributes.decline_code](../models/FailedPaymentAttemptPreviousAttributes.md#failedpaymentattemptpreviousattributesdecline_code).
-
-### PaymentIntentCanceledMerchantEventDataPreviousAttributes.failed_attempts variant 1.[] fields 1.failure_code
-
-Declared alternatives: [FailedPaymentAttemptPreviousAttributes.failure_code](../models/FailedPaymentAttemptPreviousAttributes.md#failedpaymentattemptpreviousattributesfailure_code).
-
-### PaymentIntentCanceledMerchantEventDataPreviousAttributes.failed_attempts variant 1.[] fields 1.payment_attempt_id
-
-### PaymentIntentCanceledMerchantEventDataPreviousAttributes.failed_attempts variant 1.[] fields 1.payment_attempt_id variant 1
-
-anyOf variant 1: Identity of the failed attempt..
-
-- Value shape: string. Identity of the failed attempt. Identity of the failed attempt. Example: `"pia_01KEZF7C00CGGHWWR7KPCGNJRM"`. 
-
-### PaymentIntentCanceledMerchantEventDataPreviousAttributes.failed_attempts variant 1.[] fields 1.payment_attempt_id variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Identity of the failed attempt. 
-
-### PaymentIntentCanceledMerchantEventDataPreviousAttributes.failed_attempts variant 1.[] fields 1.shop_id
-
-### PaymentIntentCanceledMerchantEventDataPreviousAttributes.failed_attempts variant 1.[] fields 1.shop_id variant 1
-
-anyOf variant 1: Shop that created the order, when present..
-
-- Value shape: string. Shop that created the order, when present. Shop that created the order, when present. Example: `"shop_01KEZF7C005VQBPV4FZHDZPAHE"`. 
-
-### PaymentIntentCanceledMerchantEventDataPreviousAttributes.failed_attempts variant 1.[] fields 1.shop_id variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Shop that created the order, when present. 
 
 ### PaymentIntentCanceledMerchantEventDataPreviousAttributes.fulfillment_hold
 
@@ -915,7 +790,6 @@ Risk assessment. Always present with merchant credentials. `null` when the payme
 | `outcome` | Conditional | string or null | What the risk evaluation decided about the payment intent's latest payment attempt. `null` when the evaluation has no outcome to report, such as when the attempt was canceled. Values: `"authorized"`, `"manual_review"`, `"blocked"`, `"issuer_declined"`, `"invalid"`, `null`. `outcome`: [declared alternatives](../models/PaymentRiskPreviousAttributes.md#paymentriskpreviousattributesoutcome). |
 | `outcome_reason` | Conditional | string or null | Why the evaluation reached its outcome. `null` when the evaluation has no reason to report, such as an authorized payment that raised no flags. Values: `"highest_risk"`, `"elevated_risk"`, `"low_authorization_probability"`, `"risk_rule"`, `"risk_policy"`, `null`. `outcome_reason`: [declared alternatives](../models/PaymentRiskPreviousAttributes.md#paymentriskpreviousattributesoutcome_reason). |
 | `payment_review_id` | Conditional | string or null | The payment review opened for the attempt. Present only when the outcome is manual_review. `payment_review_id`: [declared alternatives](../models/PaymentIntentCanceledMerchantEventDataPreviousAttributes.md#paymentintentcanceledmerchanteventdatapreviousattributesrisk-variant-1payment_review_id). |
-| `processor_dashboard_url` | Conditional | string or null | Opens the payment in the merchant's own processor dashboard, where they can inspect the rule that blocked it. `processor_dashboard_url`: [declared alternatives](../models/PaymentRiskPreviousAttributes.md#paymentriskpreviousattributesprocessor_dashboard_url). |
 | `score` | Conditional | integer or null | Fraud score from the card processor's screening, from 0 to 99. Higher means riskier. Absent when no score is available, which isn't a score of 0. `score`: [declared alternatives](../models/PaymentRiskPreviousAttributes.md#paymentriskpreviousattributesscore). |
 | `statement` | Conditional | string or null | A plain-language summary of the evaluation. `statement`: [declared alternatives](../models/PaymentRiskPreviousAttributes.md#paymentriskpreviousattributesstatement). |
 
@@ -923,13 +797,13 @@ Risk assessment. Always present with merchant credentials. `null` when the payme
 
 anyOf PaymentRiskPreviousAttributes.
 
-- Optional: `evaluated_at`, `level`, `matched_risk_rule_id`, `outcome`, `outcome_reason`, `payment_review_id`, `processor_dashboard_url`, `score`, `statement`.
+- Optional: `evaluated_at`, `level`, `matched_risk_rule_id`, `outcome`, `outcome_reason`, `payment_review_id`, `score`, `statement`.
 
 ### PaymentIntentCanceledMerchantEventDataPreviousAttributes.risk variant 2
 
 anyOf variant 2.
 
-- Undeclared: `evaluated_at`, `level`, `matched_risk_rule_id`, `outcome`, `outcome_reason`, `payment_review_id`, `processor_dashboard_url`, `score`, `statement`.
+- Undeclared: `evaluated_at`, `level`, `matched_risk_rule_id`, `outcome`, `outcome_reason`, `payment_review_id`, `score`, `statement`.
 - Value shape: null. Risk assessment. Always present with merchant credentials. `null` when the payment intent's latest payment attempt has no completed risk assessment, such as before its first confirmation. Omitted with the checkout credential. 
 
 ### PaymentIntentCanceledMerchantEventDataPreviousAttributes.risk variant 1.evaluated_at
@@ -975,10 +849,6 @@ anyOf variant 1: The payment review opened for the attempt. Present only when th
 anyOf variant 2.
 
 - Value shape: null. The payment review opened for the attempt. Present only when the outcome is manual_review. 
-
-### PaymentIntentCanceledMerchantEventDataPreviousAttributes.risk variant 1.processor_dashboard_url
-
-Declared alternatives: [PaymentRiskPreviousAttributes.processor_dashboard_url](../models/PaymentRiskPreviousAttributes.md#paymentriskpreviousattributesprocessor_dashboard_url).
 
 ### PaymentIntentCanceledMerchantEventDataPreviousAttributes.risk variant 1.score
 
@@ -1274,15 +1144,15 @@ anyOf variant 2.
 
 ### PaymentIntentCanceledMerchantEventDataPreviousAttributes.supported_actions variant 1
 
-anyOf variant 1: Verbs this payment intent accepts now, each a POST to /v1/payment-intents/{payment_intent_id}/{action}. The list includes stored order facts and can change without a payment intent version change. Order legs list confirm when a single leg can pay the order or an open attempt can continue it. Several unpaid legs, selected gift cards, or automatic tax with a leg below the balance require pay_order instead. Invoice payments list only cancel. An unused first-period subscription payment lists cancel once the subscription is canceled. Order edit payments list confirm while awaiting payment details or action. A listed action can still be refused due to an open risk review, an order payment attempt, a closed order, or the merchant account. A managed_by_owner refusal names the owner and its command in remediation.next_actions. The merchant list is credential-independent. Checkout credentials receive that list filtered to confirm and cancel on their own session's intents, never capture. Customer sessions omit this field. New actions may be added..
+anyOf variant 1: Verbs this payment intent accepts now, each a POST to /v1/payment-intents/{payment_intent_id}/{action}. The list includes stored order facts and can change without a payment intent version change. During a merchant review that pauses captures, live responses omit capture. Order legs list confirm when a single leg can pay the order or an open attempt can continue it. Several unpaid legs, selected gift cards, or automatic tax with a leg below the balance require pay_order instead. Invoice payments list only cancel. An unused first-period subscription payment lists cancel once the subscription is canceled. Order edit payments list confirm while awaiting payment details or action. A listed action can still be refused due to an open risk review, an order payment attempt, a closed order, or the merchant account. A managed_by_owner refusal names the owner and its command in remediation.next_actions. The merchant list is credential-independent. Checkout credentials receive that list filtered to confirm and cancel on their own session's intents, never capture. Customer sessions omit this field. New actions may be added..
 
-- Value shape: Array of string. Verbs this payment intent accepts now, each a POST to /v1/payment-intents/{payment_intent_id}/{action}. The list includes stored order facts and can change without a payment intent version change. Order legs list confirm when a single leg can pay the order or an open attempt can continue it. Several unpaid legs, selected gift cards, or automatic tax with a leg below the balance require pay_order instead. Invoice payments list only cancel. An unused first-period subscription payment lists cancel once the subscription is canceled. Order edit payments list confirm while awaiting payment details or action. A listed action can still be refused due to an open risk review, an order payment attempt, a closed order, or the merchant account. A managed_by_owner refusal names the owner and its command in remediation.next_actions. The merchant list is credential-independent. Checkout credentials receive that list filtered to confirm and cancel on their own session's intents, never capture. Customer sessions omit this field. New actions may be added. Items values: `"confirm"`, `"capture"`, `"cancel"`.
+- Value shape: Array of string. Verbs this payment intent accepts now, each a POST to /v1/payment-intents/{payment_intent_id}/{action}. The list includes stored order facts and can change without a payment intent version change. During a merchant review that pauses captures, live responses omit capture. Order legs list confirm when a single leg can pay the order or an open attempt can continue it. Several unpaid legs, selected gift cards, or automatic tax with a leg below the balance require pay_order instead. Invoice payments list only cancel. An unused first-period subscription payment lists cancel once the subscription is canceled. Order edit payments list confirm while awaiting payment details or action. A listed action can still be refused due to an open risk review, an order payment attempt, a closed order, or the merchant account. A managed_by_owner refusal names the owner and its command in remediation.next_actions. The merchant list is credential-independent. Checkout credentials receive that list filtered to confirm and cancel on their own session's intents, never capture. Customer sessions omit this field. New actions may be added. Items values: `"confirm"`, `"capture"`, `"cancel"`.
 
 ### PaymentIntentCanceledMerchantEventDataPreviousAttributes.supported_actions variant 2
 
 anyOf variant 2.
 
-- Value shape: null. Verbs this payment intent accepts now, each a POST to /v1/payment-intents/{payment_intent_id}/{action}. The list includes stored order facts and can change without a payment intent version change. Order legs list confirm when a single leg can pay the order or an open attempt can continue it. Several unpaid legs, selected gift cards, or automatic tax with a leg below the balance require pay_order instead. Invoice payments list only cancel. An unused first-period subscription payment lists cancel once the subscription is canceled. Order edit payments list confirm while awaiting payment details or action. A listed action can still be refused due to an open risk review, an order payment attempt, a closed order, or the merchant account. A managed_by_owner refusal names the owner and its command in remediation.next_actions. The merchant list is credential-independent. Checkout credentials receive that list filtered to confirm and cancel on their own session's intents, never capture. Customer sessions omit this field. New actions may be added. 
+- Value shape: null. Verbs this payment intent accepts now, each a POST to /v1/payment-intents/{payment_intent_id}/{action}. The list includes stored order facts and can change without a payment intent version change. During a merchant review that pauses captures, live responses omit capture. Order legs list confirm when a single leg can pay the order or an open attempt can continue it. Several unpaid legs, selected gift cards, or automatic tax with a leg below the balance require pay_order instead. Invoice payments list only cancel. An unused first-period subscription payment lists cancel once the subscription is canceled. Order edit payments list confirm while awaiting payment details or action. A listed action can still be refused due to an open risk review, an order payment attempt, a closed order, or the merchant account. A managed_by_owner refusal names the owner and its command in remediation.next_actions. The merchant list is credential-independent. Checkout credentials receive that list filtered to confirm and cancel on their own session's intents, never capture. Customer sessions omit this field. New actions may be added. 
 
 ### PaymentIntentCanceledMerchantEventDataPreviousAttributes.transaction_purpose
 

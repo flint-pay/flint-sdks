@@ -1,12 +1,7 @@
 [Model index](../MODELS.md)
 
-# DeliveryTieredPricingStrategyPreviousAttributes to ErrorDetailCode
+# DeliveryTieredPricingStrategyWeightPreviousAttributes to ErrorResourceReference
 
-- [DeliveryTieredPricingStrategyPreviousAttributes](DeliveryTieredPricingStrategyPreviousAttributes.md)
-- [DeliveryTieredPricingStrategyQuantityOrMoney](DeliveryTieredPricingStrategyQuantityOrMoney.md)
-- [DeliveryTieredPricingStrategyQuantityOrMoneyPreviousAttributes](DeliveryTieredPricingStrategyQuantityOrMoneyPreviousAttributes.md)
-- [DeliveryTieredPricingStrategyRequestInput](DeliveryTieredPricingStrategyRequestInput.md)
-- [DeliveryTieredPricingStrategyWeight](DeliveryTieredPricingStrategyWeight.md)
 - [DeliveryTieredPricingStrategyWeightPreviousAttributes](DeliveryTieredPricingStrategyWeightPreviousAttributes.md)
 - [DeliveryTransitTimeRule](DeliveryTransitTimeRule.md)
 - [DeliveryTransitTimeRulePreviousAttributes](DeliveryTransitTimeRulePreviousAttributes.md)
@@ -102,4 +97,9 @@
 - [EnvironmentGrantUpdatedEvent](EnvironmentGrantUpdatedEvent.md)
 - [ErrorDetail](ErrorDetail.md)
 - [ErrorDetailCode](ErrorDetailCode.md)
+- [ErrorEnvelope](ErrorEnvelope.md)
+- [ErrorObject](ErrorObject.md)
+- [ErrorRemediation](ErrorRemediation.md)
+- [ErrorRemediationPreviousAttributes](ErrorRemediationPreviousAttributes.md)
+- [ErrorResourceReference](ErrorResourceReference.md)
 

@@ -1,13 +1,7 @@
 [Model index](../MODELS.md)
 
-# InvoicePartiallyPaidMerchantEvent to InvoiceScheduleDueWriteInvoiceDueDate
+# InvoicePaymentAttemptExpiredInstalledMerchantsEvent to InvoiceScheduleEntryWriteBalance
 
-- [InvoicePartiallyPaidMerchantEvent](InvoicePartiallyPaidMerchantEvent.md)
-- [InvoicePartiallyRefundedInstalledMerchantsEvent](InvoicePartiallyRefundedInstalledMerchantsEvent.md)
-- [InvoicePartiallyRefundedMerchantEvent](InvoicePartiallyRefundedMerchantEvent.md)
-- [InvoicePaymentAttempt](InvoicePaymentAttempt.md)
-- [InvoicePaymentAttemptCanceledInstalledMerchantsEvent](InvoicePaymentAttemptCanceledInstalledMerchantsEvent.md)
-- [InvoicePaymentAttemptCanceledMerchantEvent](InvoicePaymentAttemptCanceledMerchantEvent.md)
 - [InvoicePaymentAttemptExpiredInstalledMerchantsEvent](InvoicePaymentAttemptExpiredInstalledMerchantsEvent.md)
 - [InvoicePaymentAttemptExpiredMerchantEvent](InvoicePaymentAttemptExpiredMerchantEvent.md)
 - [InvoicePaymentAttemptFailedInstalledMerchantsEvent](InvoicePaymentAttemptFailedInstalledMerchantsEvent.md)
@@ -102,4 +96,10 @@
 - [InvoiceScheduleDueWriteAtIssueInput](InvoiceScheduleDueWriteAtIssueInput.md)
 - [InvoiceScheduleDueWriteDateInput](InvoiceScheduleDueWriteDateInput.md)
 - [InvoiceScheduleDueWriteInvoiceDueDate](InvoiceScheduleDueWriteInvoiceDueDate.md)
+- [InvoiceScheduleDueWriteInvoiceDueDateInput](InvoiceScheduleDueWriteInvoiceDueDateInput.md)
+- [InvoiceScheduleEntry](InvoiceScheduleEntry.md)
+- [InvoiceScheduleEntryPreviousAttributes](InvoiceScheduleEntryPreviousAttributes.md)
+- [InvoiceScheduleEntryWrite](InvoiceScheduleEntryWrite.md)
+- [InvoiceScheduleEntryWriteInput](InvoiceScheduleEntryWriteInput.md)
+- [InvoiceScheduleEntryWriteBalance](InvoiceScheduleEntryWriteBalance.md)
 

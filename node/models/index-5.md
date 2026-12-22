@@ -1,10 +1,7 @@
 [Model index](../MODELS.md)
 
-# CheckoutLegalConfigPreviousAttributes to CollectInvoiceResponse
+# CheckoutMarketingOptIn to CommitInventoryReservationRequestInput
 
-- [CheckoutLegalConfigPreviousAttributes](CheckoutLegalConfigPreviousAttributes.md)
-- [CheckoutLegalConfigRequestInput](CheckoutLegalConfigRequestInput.md)
-- [CheckoutLicenseKey](CheckoutLicenseKey.md)
 - [CheckoutMarketingOptIn](CheckoutMarketingOptIn.md)
 - [CheckoutMarketingOptInInput](CheckoutMarketingOptInInput.md)
 - [CheckoutMarketingOptInPatchRequest](CheckoutMarketingOptInPatchRequest.md)
@@ -102,4 +99,7 @@
 - [CollectInvoiceRequest](CollectInvoiceRequest.md)
 - [CollectInvoiceRequestInput](CollectInvoiceRequestInput.md)
 - [CollectInvoiceResponse](CollectInvoiceResponse.md)
+- [CollectInvoiceResult](CollectInvoiceResult.md)
+- [CommitInventoryReservationRequest](CommitInventoryReservationRequest.md)
+- [CommitInventoryReservationRequestInput](CommitInventoryReservationRequestInput.md)
 

@@ -41,7 +41,7 @@ Previous values of changed top-level fields in data.object, at this delivery's A
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `available_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | The balance minus reserved value: what can be spent now. `available_money`: [declared alternatives](../models/GiftCardUpdatedInstalledMerchantsEvent.md#giftcardupdatedinstalledmerchantseventdataprevious_attributesavailable_money). |
+| `available_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | The balance minus reserved value. Check that the card is active before using this amount for a new redemption. `available_money`: [declared alternatives](../models/GiftCardUpdatedInstalledMerchantsEvent.md#giftcardupdatedinstalledmerchantseventdataprevious_attributesavailable_money). |
 | `balance_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | The posted balance, including value reserved for redemptions in progress. `balance_money`: [declared alternatives](../models/GiftCardUpdatedInstalledMerchantsEvent.md#giftcardupdatedinstalledmerchantseventdataprevious_attributesbalance_money). |
 | `code_source` | Optional | string or null | Origin of the current code: generated means Flint issued a random code; imported means the merchant supplied an existing code during import. Rotating the code resets this to generated. Values: `"generated"`, `"imported"`. `code_source`: [declared alternatives](../models/GiftCardUpdatedInstalledMerchantsEvent.md#giftcardupdatedinstalledmerchantseventdataprevious_attributescode_source). |
 | `created_at` | Optional | string or null | RFC3339 timestamp. `created_at`: [declared alternatives](../models/ApiKeyRevokedEvent.md#apikeyrevokedeventdataprevious_attributescreated_at). |
@@ -63,7 +63,7 @@ Previous values of changed top-level fields in data.object, at this delivery's A
 
 ### GiftCardUpdatedInstalledMerchantsEvent.data.previous_attributes.available_money
 
-The balance minus reserved value: what can be spent now.
+The balance minus reserved value. Check that the card is active before using this amount for a new redemption.
 
 Field definitions: [shared fields](PromotionRuleValuePreviousAttributes.md#promotionrulevaluepreviousattributes).
 
@@ -78,7 +78,7 @@ anyOf MoneyValuePreviousAttributes.
 anyOf variant 2.
 
 - Undeclared: `amount`, `currency`.
-- Value shape: null. The balance minus reserved value: what can be spent now. 
+- Value shape: null. The balance minus reserved value. Check that the card is active before using this amount for a new redemption. 
 
 ### GiftCardUpdatedInstalledMerchantsEvent.data.previous_attributes.available_money variant 1.amount
 

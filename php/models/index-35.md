@@ -1,19 +1,7 @@
 [Model index](../MODELS.md)
 
-# SubscriptionRenewalResultInput to TestClockFailedEventInput
+# SubscriptionServiceLocationPreviousAttributesInput to ThemeConfigRequestInput
 
-- [SubscriptionRenewalResultInput](SubscriptionRenewalResultInput.md)
-- [SubscriptionRenewalResultResponseInput](SubscriptionRenewalResultResponseInput.md)
-- [SubscriptionRenewalUpcomingInstalledMerchantsEventInput](SubscriptionRenewalUpcomingInstalledMerchantsEventInput.md)
-- [SubscriptionRenewalUpcomingMerchantEventInput](SubscriptionRenewalUpcomingMerchantEventInput.md)
-- [SubscriptionResponseInput](SubscriptionResponseInput.md)
-- [SubscriptionResumedInstalledMerchantsEventInput](SubscriptionResumedInstalledMerchantsEventInput.md)
-- [SubscriptionResumedMerchantEventInput](SubscriptionResumedMerchantEventInput.md)
-- [SubscriptionScheduledPlanChangeInput](SubscriptionScheduledPlanChangeInput.md)
-- [SubscriptionScheduledPlanChangePreviousAttributesInput](SubscriptionScheduledPlanChangePreviousAttributesInput.md)
-- [SubscriptionServiceLocationInput](SubscriptionServiceLocationInput.md)
-- [SubscriptionServiceLocationInputAddressInput](SubscriptionServiceLocationInputAddressInput.md)
-- [SubscriptionServiceLocationInputCustomerAddressInput](SubscriptionServiceLocationInputCustomerAddressInput.md)
 - [SubscriptionServiceLocationPreviousAttributesInput](SubscriptionServiceLocationPreviousAttributesInput.md)
 - [SubscriptionServiceLocationRequestInput](SubscriptionServiceLocationRequestInput.md)
 - [SubscriptionSettingsInput](SubscriptionSettingsInput.md)
@@ -102,4 +90,16 @@
 - [TestClockArchivedEventInput](TestClockArchivedEventInput.md)
 - [TestClockCreatedEventInput](TestClockCreatedEventInput.md)
 - [TestClockFailedEventInput](TestClockFailedEventInput.md)
+- [TestClockListResponseInput](TestClockListResponseInput.md)
+- [TestClockReadyEventInput](TestClockReadyEventInput.md)
+- [TestClockResponseInput](TestClockResponseInput.md)
+- [TextModifierConfigInput](TextModifierConfigInput.md)
+- [TextModifierConfigPatchRequestInput](TextModifierConfigPatchRequestInput.md)
+- [TextModifierConfigPreviousAttributesInput](TextModifierConfigPreviousAttributesInput.md)
+- [TextModifierConfigRequestInput](TextModifierConfigRequestInput.md)
+- [TextModifierRequestInput](TextModifierRequestInput.md)
+- [TextModifierRequestPreviousAttributesInput](TextModifierRequestPreviousAttributesInput.md)
+- [ThemeConfigInput](ThemeConfigInput.md)
+- [ThemeConfigPreviousAttributesInput](ThemeConfigPreviousAttributesInput.md)
+- [ThemeConfigRequestInput](ThemeConfigRequestInput.md)
 

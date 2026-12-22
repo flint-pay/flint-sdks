@@ -1,13 +1,7 @@
 [Model index](../MODELS.md)
 
-# GetReturnPolicyRevisionResponse to GiftCardPurchaseSnapshot
+# GiftCardCreatedInstalledMerchantsEvent to GiftCardRedemptionResponse
 
-- [GetReturnPolicyRevisionResponse](GetReturnPolicyRevisionResponse.md)
-- [GetReturnReasonResponse](GetReturnReasonResponse.md)
-- [GetReturnReceiptResponse](GetReturnReceiptResponse.md)
-- [GetReturnResolutionResponse](GetReturnResolutionResponse.md)
-- [GetReturnResponse](GetReturnResponse.md)
-- [GiftCard](GiftCard.md)
 - [GiftCardCreatedInstalledMerchantsEvent](GiftCardCreatedInstalledMerchantsEvent.md)
 - [GiftCardCreatedMerchantEvent](GiftCardCreatedMerchantEvent.md)
 - [GiftCardCustomAmountBounds](GiftCardCustomAmountBounds.md)
@@ -102,4 +96,10 @@
 - [GiftCardPurchaseRestoration](GiftCardPurchaseRestoration.md)
 - [GiftCardPurchaseRestorationPreviousAttributes](GiftCardPurchaseRestorationPreviousAttributes.md)
 - [GiftCardPurchaseSnapshot](GiftCardPurchaseSnapshot.md)
+- [GiftCardPurchaseSnapshotPreviousAttributes](GiftCardPurchaseSnapshotPreviousAttributes.md)
+- [GiftCardRedemption](GiftCardRedemption.md)
+- [GiftCardRedemptionCreatedInstalledMerchantsEvent](GiftCardRedemptionCreatedInstalledMerchantsEvent.md)
+- [GiftCardRedemptionCreatedMerchantEvent](GiftCardRedemptionCreatedMerchantEvent.md)
+- [GiftCardRedemptionListResponse](GiftCardRedemptionListResponse.md)
+- [GiftCardRedemptionResponse](GiftCardRedemptionResponse.md)
 

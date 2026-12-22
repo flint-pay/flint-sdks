@@ -9,10 +9,10 @@ namespace Flint;
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $refund_shortfall_money
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $returned_total_money
  * @property-read string $store_credit_destination
- * @property-read list<ReturnRefundTenderEstimateInput|array<array-key, mixed>|\stdClass> $tender_estimates
+ * @property-read list<RefundTenderEstimateInput|array<array-key, mixed>|\stdClass> $tender_estimates
  * Presence-aware input; omitted fields throw when accessed. */
 final class ReturnRefundEstimateInput extends Model {
-    /** @param array{'buyer_refund_amount_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'buyer_store_credit_amount_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'deduction_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'dispute_covered_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'refund_shortfall_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'returned_total_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'store_credit_destination': string, 'tender_estimates': list<ReturnRefundTenderEstimateInput|array<array-key, mixed>|\stdClass>, ...}|object $values */
+    /** @param array{'buyer_refund_amount_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'buyer_store_credit_amount_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'deduction_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'dispute_covered_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'refund_shortfall_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'returned_total_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'store_credit_destination': string, 'tender_estimates': list<RefundTenderEstimateInput|array<array-key, mixed>|\stdClass>, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ReturnRefundEstimateInput')); }
     /** Returned total less policy deductions, floored at zero. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValueInput|array<array-key, mixed>|\stdClass
@@ -56,8 +56,8 @@ final class ReturnRefundEstimateInput extends Model {
      */
     public function getStoreCreditDestination(): string { return $this->get('store_credit_destination'); }
     public function hasStoreCreditDestination(): bool { return $this->has('store_credit_destination'); }
-    /** Estimated original-payment destinations for the payable part of buyer_refund_amount_money, in refund order. Excludes store credit. Empty when no refund is payable. [] (Value): {@see ReturnRefundTenderEstimateInput}. One original tender and its estimated share of a return refund.
-     * @return list<ReturnRefundTenderEstimateInput|array<array-key, mixed>|\stdClass>
+    /** Estimated original-payment destinations for the payable part of buyer_refund_amount_money, in refund order. Excludes store credit. Empty when no refund is payable. [] (Value): {@see RefundTenderEstimateInput}. One original tender and its estimated share of a refund.
+     * @return list<RefundTenderEstimateInput|array<array-key, mixed>|\stdClass>
      * @throws SdkError When tender_estimates is omitted; use hasTenderEstimates() or valueOrDefault().
      */
     public function getTenderEstimates(): array { return $this->get('tender_estimates'); }

@@ -10,7 +10,7 @@ namespace Flint;
  * @property-read int $refunded_quantity
  * Presence-aware input; omitted fields throw when accessed. */
 final class FulfillmentLineItemInput extends Model {
-    /** @param array{'bundle_component_id': string|null, 'modifiers'?: list<OrderLineItemModifierInput|array<array-key, mixed>|\stdClass>, 'order_id': string, 'order_line_item_id': string, 'quantity': int, 'refunded_quantity'?: int, ...}|object $values */
+    /** @param array{'bundle_component_id': string|null, 'modifiers'?: list<OrderLineItemModifierInput|array<array-key, mixed>|\stdClass>, 'order_id': string, 'order_line_item_id': string, 'quantity': int, 'refunded_quantity': int, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('FulfillmentLineItemInput')); }
     /** Bundle component this row counts, in component units. `null` when the line isn't a bundle component. Look it up in the order line's bundle_components. Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1".
      * @return string|null

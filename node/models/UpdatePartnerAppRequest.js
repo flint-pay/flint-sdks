@@ -1,12 +1,12 @@
-import { d8552 as c0 } from '../descriptors/data/376.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
-import { d10972 as c1 } from '../descriptors/data/518.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
-import { d10996 as c2, d10997 as c3, d10998 as c4, d10999 as c5, d11000 as c6, d11001 as c7, d11002 as c8, d11003 as c9, d11004 as c10, d11005 as c11, d11006 as c12, d11007 as c13 } from '../descriptors/data/520.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
-import { d8394 as c14 } from '../descriptors/data/357.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
-import { d8394 as d8394 } from '../descriptors/data/357.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
+import { d8537 as c0 } from '../descriptors/data/375.js?sdk=6bd22e863c97dc007cdfffc88e81d1f1d904059d5c3528fc7f5d382223c84843';
+import { d10955 as c1 } from '../descriptors/data/517.js?sdk=6bd22e863c97dc007cdfffc88e81d1f1d904059d5c3528fc7f5d382223c84843';
+import { d10979 as c2, d10980 as c3, d10981 as c4, d10982 as c5, d10983 as c6, d10984 as c7, d10985 as c8, d10986 as c9, d10987 as c10, d10988 as c11, d10989 as c12, d10990 as c13 } from '../descriptors/data/518.js?sdk=6bd22e863c97dc007cdfffc88e81d1f1d904059d5c3528fc7f5d382223c84843';
+import { d8377 as c14 } from '../descriptors/data/356.js?sdk=6bd22e863c97dc007cdfffc88e81d1f1d904059d5c3528fc7f5d382223c84843';
+import { d8377 as d8377 } from '../descriptors/data/356.js?sdk=6bd22e863c97dc007cdfffc88e81d1f1d904059d5c3528fc7f5d382223c84843';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d8394;
+const read = d8377;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["MoneyValue"]:c0(),["PartnerAppPermissionManifestEntryRequest"]:c1(),["SharedCodec3439"]:c2(),["SharedCodec3440"]:c3(),["SharedCodec3441"]:c4(),["SharedCodec3442"]:c5(),["SharedCodec3443"]:c6(),["SharedCodec3444"]:c7(),["SharedCodec3445"]:c8(),["SharedCodec3446"]:c9(),["SharedCodec3447"]:c10(),["SharedCodec3448"]:c11(),["SharedCodec3449"]:c12(),["SharedCodec3450"]:c13(),["UpdatePartnerAppRequest"]:c14()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["MoneyValue"]:c0(),["PartnerAppPermissionManifestEntryRequest"]:c1(),["SharedCodec3436"]:c2(),["SharedCodec3437"]:c3(),["SharedCodec3438"]:c4(),["SharedCodec3439"]:c5(),["SharedCodec3440"]:c6(),["SharedCodec3441"]:c7(),["SharedCodec3442"]:c8(),["SharedCodec3443"]:c9(),["SharedCodec3444"]:c10(),["SharedCodec3445"]:c11(),["SharedCodec3446"]:c12(),["SharedCodec3447"]:c13(),["UpdatePartnerAppRequest"]:c14()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makeUpdatePartnerAppRequest(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

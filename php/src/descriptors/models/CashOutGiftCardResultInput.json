@@ -1,1 +1,1 @@
-{"shared":"CashOutGiftCardResult","dependencies":["CashOutGiftCardResult","GiftCard","GiftCardRestriction","GiftCardTransaction","MoneyValue","ResourceType","SharedCodec1505","SharedCodec1506","SignedMoney"]}
+{"shared":"CashOutGiftCardResult","dependencies":["CashOutGiftCardResult","GiftCard","GiftCardRestriction","GiftCardTransaction","MoneyValue","ResourceType","SharedCodec1502","SharedCodec1503","SignedMoney"]}

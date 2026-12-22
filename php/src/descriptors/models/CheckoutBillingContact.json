@@ -1,1 +1,0 @@
-{"shared":"CheckoutBillingContact","phpRepresentation":{"kind":"record","fields":{"address":{"kind":"nullable","value":{"kind":"entity","name":"Address"}},"name":{"kind":"value","type":"string"}}},"dependencies":["CheckoutBillingContact","SharedCodec91","SharedCodec92"]}

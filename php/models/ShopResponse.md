@@ -77,7 +77,7 @@ anyOf variant 2.
 
 Explicit inventory routing. Null when checkout settings apply.
 
-Field definitions: [shared fields](CheckoutSessionResponse.md#checkoutsessionresponsedatainventory_availabilityinventory_routing_source).
+Field definitions: [shared fields](BundleResponse.md#bundleresponsedatainventory_availabilityinventory_routing_source).
 
 ### ShopResponse.data.inventory_routing_source variant 1
 

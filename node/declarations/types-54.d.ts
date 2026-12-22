@@ -1,29 +1,18 @@
-import type { InputValue } from '../runtime.js';
-import type {
-    UpdateOrderChargeRequestInput,
-    UpdateLineItemRequestInput,
-    UpdateOrderRequestInput,
-    UpdatePackageItemRequestInput,
-    UpdatePackageRequestInput
-} from './types-83.js';
-import type { Dimensions, DimensionsRequestInput, DimensionsPreviousAttributes } from './types-27.js';
-import type { ExpandedOrderSummary, ExpandedOrderSummaryPreviousAttributes } from './types-28.js';
-import type { MetadataMap, MetadataRequestInput, MerchantWebhookEnvelope } from './types-48.js';
-import type { ReturnHandoffRequirementLineItem, ReturnHandoffRequirementLineItemPreviousAttributes } from './types-69.js';
-import type {
-    Weight,
-    WeightRequestInput,
-    WeightPreviousAttributes,
-    WorkloadIdentityClaimCondition,
-    WorkloadIdentityClaimConditionRequest,
-    WorkloadIdentityClaimConditionRequestInput
-} from './types-87.js';
 import type { CreatePackageItemRequest, CreatePackageItemRequestInput, CreatePackageRequestInput } from './types-13.js';
+import type { Dimensions, DimensionsRequestInput, DimensionsPreviousAttributes } from './types-27.js';
+import type { MetadataMap, MetadataRequestInput, MerchantWebhookEnvelope } from './types-48.js';
+import type {
+    PackageCreateInputCreated,
+    PackageCreateInputShipped,
+    PackageCreateInputCreatedInput,
+    PackageCreateInputShippedInput,
+    Package
+} from './types-53.js';
 import type { ReturnResolutionLineItemRequest, ReturnShipmentLineItemAllocationRequestInput } from './types-71.js';
+import type { Weight, WeightRequestInput, WeightPreviousAttributes, WebhookPartnerAppInstall } from './types-86.js';
+import type { ExpandedOrderSummary, ExpandedOrderSummaryPreviousAttributes } from './types-28.js';
 import type {
     PartnerWebhookEnvelope,
-    PartnerAppMerchantActionRouting,
-    PartnerAppPaymentSplits,
     PartnerAppPermissionManifestEntry,
     PartnerAppPlatform,
     PartnerAppPlatformProfile,
@@ -31,7 +20,9 @@ import type {
     PartnerEnvironmentGrant,
     PartnerEnvironmentGrantPreviousAttributes
 } from './types-55.js';
+import type { ReturnHandoffRequirementLineItem, ReturnHandoffRequirementLineItemPreviousAttributes } from './types-69.js';
 import type { ResponseMeta } from './types-68.js';
+import type { InputValue } from '../runtime.js';
 import type { FulfillmentEventsGetParams } from './types-29.js';
 import type {
     MarkPackageDeliveredRequestInput,
@@ -43,600 +34,14 @@ import type {
     MarkPackageReturnedRequestInput,
     MarkPackageShippedRequestInput
 } from './types-45.js';
+import type { UpdatePackageItemRequestInput, UpdatePackageRequestInput } from './types-83.js';
 import type { VoidPackageRequestInput } from './types-85.js';
 import type { PlatformFeeCap } from './types-61.js';
-import type { WebhookPartnerAppInstall } from './types-86.js';
-export type OrdersUpdateChargeParams = (InputValue<UpdateOrderChargeRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type OrdersUpdateLineItemParams = (InputValue<UpdateLineItemRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type OrdersUpdateParams = (InputValue<UpdateOrderRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-/** A package within a shipment. */
-export type Package = {
-    /** Carrier transporting the package. */
-    "carrier"?: string;
-    /** Creation timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /** Package delivery timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "delivered_at"?: string;
-    /**
-     * Physical length, width, and height of the package. Package or item dimensions as `length`,
-     * `width`, and `height` in the given `unit`.
-     */
-    "dimensions"?: Dimensions;
-    /**
-     * When the carrier or merchant expects this package to arrive. Null when no estimate is set.
-     * Retained after delivery as history. This estimate is separate from the fulfillment's
-     * promised shipment window. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "expected_delivery_at"?: string | null;
-    /**
-     * Caller-owned identifier for this resource in an external system. Requires external_system.
-     * External references are not unique. Use Idempotency-Key for retries. maxLength: 255.
-     * Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Name of the external system that external_reference_id belongs to. External references are
-     * not unique. Use Idempotency-Key for retries.
-     */
-    "external_system"?: string;
-    /** Fulfillment whose items are in the package. Example: "ful_01KEZF7C00F24WVSTTWR1FQX5T". */
-    "fulfillment_id": string;
-    /**
-     * HTTPS shipping-label URL supplied by your integration. Non-Flint URLs require
-     * external_system for provenance. Flint does not host the label file. Omitted for a checkout
-     * session credential that doesn't act for the customer the buyer verified.
-     */
-    "label_url"?: string;
-    /**
-     * Caller-owned key-value metadata associated with the package. Caller-owned key-value data
-     * stored on a resource. Keys starting with flint_ are reserved for Flint and are not returned.
-     * Writes follow the limits on MetadataInput and MetadataPatchInput; maps written before those
-     * limits may not satisfy them.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Order summary returned when the order relationship is expanded. Present only when `expand`
-     * includes `order`; `null` when expanded and there is no related order. anyOf[1] (Value):
-     * {@link ExpandedOrderSummary}. An order's summary fields, including status, payment and
-     * refund status, and pricing and settlement amounts, returned when the order is expanded.
-     * anyOf[2] (Value): null.
-     */
-    "order"?: ((ExpandedOrderSummary) | (null));
-    /** Order whose items are in the package. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
-    "order_id": string;
-    /** Stable identifier of the package. Example: "pkg_01KEZF7C00ZZA16BJCEJBWKJ5R". */
-    "package_id": string;
-    /**
-     * Return this package belongs to. Present only on packages of return shipments. Example:
-     * "ret_01KEZF7C00PG93650ZKVQNGF7X".
-     */
-    "return_id"?: string;
-    /**
-     * Return line quantities allocated to this parcel. Present only on packages of return
-     * shipments. [] (Value): {@link ReturnHandoffRequirementLineItem}. A return line and the
-     * quantity placed in a return shipment or package.
-     */
-    "return_line_items"?: Array<ReturnHandoffRequirementLineItem>;
-    /** Carrier service used for the package. */
-    "service_code"?: string;
-    /** Shipment carrying this package. Example: "shp_01KEZF7C00Q2AFXWXHMCDR3F68". */
-    "shipment_id": string;
-    /** Package handoff timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "shipped_at"?: string;
-    /**
-     * Current package lifecycle state. Package states are the source used to derive shipment
-     * status. - `created`: The package record exists but has not been packed or handed off. -
-     * `packed`: The package is packed and awaiting carrier handoff. - `shipped`: The package was
-     * handed to the carrier. - `in_transit`: The carrier is moving the package through its
-     * network. - `out_for_delivery`: The package is on its final delivery route. - `delivered`:
-     * The carrier reported successful delivery. - `delivery_attempted`: The carrier attempted
-     * delivery but did not complete it. Follow the carrier instructions before retrying delivery.
-     * - `exception`: A carrier exception is blocking normal progress. Resolve the carrier-reported
-     * issue. - `returned`: The package was returned toward or to its origin. - `voided`: The
-     * package was voided and will not continue through delivery. Value enum: "created", "packed",
-     * "shipped", "in_transit", "out_for_delivery", "delivered", "delivery_attempted", "exception",
-     * "returned", "voided".
-     */
-    "status": "created"
-        | "packed"
-        | "shipped"
-        | "in_transit"
-        | "out_for_delivery"
-        | "delivered"
-        | "delivery_attempted"
-        | "exception"
-        | "returned"
-        | "voided"
-        | (string & {});
-    /** Additional explanation of the package's current status. */
-    "status_reason"?: string;
-    /**
-     * Lifecycle actions Flint accepts now. mark_in_transit can repeat while in transit to refresh
-     * expected_delivery_at. [] enum: "mark_delivered", "mark_delivery_attempted",
-     * "mark_exception", "mark_in_transit", "mark_out_for_delivery", "mark_packed",
-     * "mark_returned", "mark_shipped", "void". [] (Value): string. Value enum: "mark_delivered",
-     * "mark_delivery_attempted", "mark_exception", "mark_in_transit", "mark_out_for_delivery",
-     * "mark_packed", "mark_returned", "mark_shipped", "void".
-     */
-    "supported_actions": Array<"mark_delivered"
-        | "mark_delivery_attempted"
-        | "mark_exception"
-        | "mark_in_transit"
-        | "mark_out_for_delivery"
-        | "mark_packed"
-        | "mark_returned"
-        | "mark_shipped"
-        | "void"
-        | (string & {})>;
-    /**
-     * Omitted for a checkout session credential that doesn't act for the customer the buyer
-     * verified.
-     */
-    "tracking_number"?: string;
-    /**
-     * Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. Omitted for a
-     * checkout session credential that doesn't act for the customer the buyer verified.
-     */
-    "tracking_url"?: string;
-    /** Last update timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "updated_at": string;
-    /** Monotonic package version for expected_version checks. Format: uint64. minimum: 1. */
-    "version": number;
-    /**
-     * Physical weight of the package. A weight value in grams, kilograms, ounces, or pounds, used
-     * in delivery profile configuration.
-     */
-    "weight"?: Weight;
-};
-/**
- * Package to create inline with its enclosing shipment or fulfillment. Set status to created
- * before handoff, or shipped to report handoff during creation.
- */
-export type PackageCreateInputCreated = ({
-    /**
-     * Controls buyer email handling. Omit or use send to send when recipient, template, and
-     * deduplication rules allow it. Use suppress when another system owns buyer messaging. Value
-     * enum: "send", "suppress".
-     */
-    "buyer_notification_behavior"?: "send" | "suppress" | (string & {});
-    /** Carrier that handles the package. minLength: 1. */
-    "carrier"?: string;
-    /**
-     * Dimensions of the package. Package or item dimensions as `length`, `width`, and `height` in
-     * the given `unit`.
-     */
-    "dimensions"?: Dimensions;
-    /**
-     * When the carrier or merchant expects this package to arrive. Past dates are allowed. Send
-     * null to clear it; omit to leave it unchanged on updates and transitions. Format: date-time.
-     * minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "expected_delivery_at"?: string | null;
-    /**
-     * Caller-owned identifier for this resource in an external system. Requires external_system.
-     * External references are not unique. Use Idempotency-Key for retries. minLength: 1.
-     * maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Name of the external system that external_reference_id belongs to. External references are
-     * not unique. Use Idempotency-Key for retries. minLength: 1.
-     */
-    "external_system"?: string;
-    /**
-     * Independent package-item collection. Required when status is shipped unless
-     * pack_fulfillment_items is true. Inline creation uses the child-create shape and commits
-     * atomically; edit items through the package item routes after creation. Each order line and
-     * bundle component pair may appear once. minItems: 1. maxItems: 100. [] (Value): {@link
-     * CreatePackageItemRequest}. The request body for: Create package item.
-     */
-    "items"?: Array<CreatePackageItemRequest>;
-    /**
-     * HTTPS shipping-label URL supplied by your integration. Non-Flint URLs require
-     * external_system for provenance. Flint does not host the label file. minLength: 1.
-     */
-    "label_url"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Required for a package on a return shipment: allocates quantities from the shipment's
-     * return_line_items to this parcel. Rejected on outbound shipments. [] (Value): {@link
-     * ReturnResolutionLineItemRequest}. A Return line and the quantity to place in a return
-     * shipment or package. The enclosing Return or shipment determines its parent.
-     */
-    "return_line_items"?: Array<ReturnResolutionLineItemRequest>;
-    /** Carrier's code for the shipping service used. minLength: 1. */
-    "service_code"?: string;
-    /**
-     * Package handoff time. Defaults to request time. Only allowed with status shipped. Format:
-     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "shipped_at"?: string;
-    /**
-     * Outbound packages can start as created or shipped. Return packages must start as created,
-     * omit items, and include return_line_items. Use mark_shipped after the buyer hands over the
-     * return package. Value enum: "created".
-     */
-    "status": "created" | (string & {});
-    /**
-     * Explanation of the package's status, kept as the package's `status_reason`. At most 500
-     * characters. `null` is the same as omitting the field. minLength: 1.
-     */
-    "status_reason"?: string;
-    /** Carrier tracking number for the package. minLength: 1. */
-    "tracking_number"?: string;
-    /** Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. minLength: 1. */
-    "tracking_url"?: string;
-    /**
-     * Weight of the package. A weight value in grams, kilograms, ounces, or pounds, used in
-     * delivery profile configuration.
-     */
-    "weight"?: Weight;
-});
-/**
- * Package to create inline with its enclosing shipment or fulfillment. Set status to created
- * before handoff, or shipped to report handoff during creation.
- */
-export type PackageCreateInputCreatedInput = ({
-    /**
-     * Controls buyer email handling. Omit or use send to send when recipient, template, and
-     * deduplication rules allow it. Use suppress when another system owns buyer messaging. Value
-     * enum: "send", "suppress".
-     */
-    "buyer_notification_behavior"?: "send" | "suppress";
-    /** Carrier that handles the package. minLength: 1. */
-    "carrier"?: string;
-    /**
-     * Dimensions of the package. Package or item dimensions as `length`, `width`, and `height` in
-     * the given `unit`.
-     */
-    "dimensions"?: DimensionsRequestInput;
-    /**
-     * When the carrier or merchant expects this package to arrive. Past dates are allowed. Send
-     * null to clear it; omit to leave it unchanged on updates and transitions. Format: date-time.
-     * minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "expected_delivery_at"?: string | globalThis.Date | null;
-    /**
-     * Caller-owned identifier for this resource in an external system. Requires external_system.
-     * External references are not unique. Use Idempotency-Key for retries. minLength: 1.
-     * maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Name of the external system that external_reference_id belongs to. External references are
-     * not unique. Use Idempotency-Key for retries. minLength: 1.
-     */
-    "external_system"?: string;
-    /**
-     * Independent package-item collection. Required when status is shipped unless
-     * pack_fulfillment_items is true. Inline creation uses the child-create shape and commits
-     * atomically; edit items through the package item routes after creation. Each order line and
-     * bundle component pair may appear once. minItems: 1. maxItems: 100. [] (Value): {@link
-     * CreatePackageItemRequestInput}. The request body for: Create package item.
-     */
-    "items"?: Array<CreatePackageItemRequestInput>;
-    /**
-     * HTTPS shipping-label URL supplied by your integration. Non-Flint URLs require
-     * external_system for provenance. Flint does not host the label file. minLength: 1.
-     */
-    "label_url"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /**
-     * Required for a package on a return shipment: allocates quantities from the shipment's
-     * return_line_items to this parcel. Rejected on outbound shipments. [] (Value): {@link
-     * ReturnShipmentLineItemAllocationRequestInput}. A Return line and the quantity to place in a
-     * return shipment or package. The enclosing Return or shipment determines its parent.
-     */
-    "return_line_items"?: Array<ReturnShipmentLineItemAllocationRequestInput>;
-    /** Carrier's code for the shipping service used. minLength: 1. */
-    "service_code"?: string;
-    /**
-     * Package handoff time. Defaults to request time. Only allowed with status shipped. Format:
-     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "shipped_at"?: string | globalThis.Date;
-    /**
-     * Outbound packages can start as created or shipped. Return packages must start as created,
-     * omit items, and include return_line_items. Use mark_shipped after the buyer hands over the
-     * return package. Value enum: "created".
-     */
-    "status": "created";
-    /**
-     * Explanation of the package's status, kept as the package's `status_reason`. At most 500
-     * characters. `null` is the same as omitting the field. minLength: 1.
-     */
-    "status_reason"?: string;
-    /** Carrier tracking number for the package. minLength: 1. */
-    "tracking_number"?: string;
-    /** Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. minLength: 1. */
-    "tracking_url"?: string;
-    /**
-     * Weight of the package. A weight value in grams, kilograms, ounces, or pounds, used in
-     * delivery profile configuration.
-     */
-    "weight"?: WeightRequestInput;
-})
-    & (({
-    "shipped_at"?: never;
-}))
-    & (({
-    "buyer_notification_behavior"?: never;
-}));
-/**
- * Package to create inline with its enclosing shipment or fulfillment. Set status to created
- * before handoff, or shipped to report handoff during creation.
- */
-export type PackageCreateInputShipped = ({
-    /**
-     * Controls buyer email handling. Omit or use send to send when recipient, template, and
-     * deduplication rules allow it. Use suppress when another system owns buyer messaging. Value
-     * enum: "send", "suppress".
-     */
-    "buyer_notification_behavior"?: "send" | "suppress" | (string & {});
-    /** Carrier that handles the package. minLength: 1. */
-    "carrier"?: string;
-    /**
-     * Dimensions of the package. Package or item dimensions as `length`, `width`, and `height` in
-     * the given `unit`.
-     */
-    "dimensions"?: Dimensions;
-    /**
-     * When the carrier or merchant expects this package to arrive. Past dates are allowed. Send
-     * null to clear it; omit to leave it unchanged on updates and transitions. Format: date-time.
-     * minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "expected_delivery_at"?: string | null;
-    /**
-     * Caller-owned identifier for this resource in an external system. Requires external_system.
-     * External references are not unique. Use Idempotency-Key for retries. minLength: 1.
-     * maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Name of the external system that external_reference_id belongs to. External references are
-     * not unique. Use Idempotency-Key for retries. minLength: 1.
-     */
-    "external_system"?: string;
-    /**
-     * Independent package-item collection. Required when status is shipped unless
-     * pack_fulfillment_items is true. Inline creation uses the child-create shape and commits
-     * atomically; edit items through the package item routes after creation. Each order line and
-     * bundle component pair may appear once. minItems: 1. maxItems: 100. [] (Value): {@link
-     * CreatePackageItemRequest}. The request body for: Create package item.
-     */
-    "items"?: Array<CreatePackageItemRequest>;
-    /**
-     * HTTPS shipping-label URL supplied by your integration. Non-Flint URLs require
-     * external_system for provenance. Flint does not host the label file. minLength: 1.
-     */
-    "label_url"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Put every item in the fulfillment into this outbound package. Use with status shipped and a
-     * single package. Omit items. Value enum: true.
-     */
-    "pack_fulfillment_items"?: boolean;
-    /**
-     * Required for a package on a return shipment: allocates quantities from the shipment's
-     * return_line_items to this parcel. Rejected on outbound shipments. [] (Value): {@link
-     * ReturnResolutionLineItemRequest}. A Return line and the quantity to place in a return
-     * shipment or package. The enclosing Return or shipment determines its parent.
-     */
-    "return_line_items"?: Array<ReturnResolutionLineItemRequest>;
-    /** Carrier's code for the shipping service used. minLength: 1. */
-    "service_code"?: string;
-    /**
-     * Package handoff time. Defaults to request time. Only allowed with status shipped. Format:
-     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "shipped_at"?: string;
-    /**
-     * Outbound packages can start as created or shipped. Return packages must start as created,
-     * omit items, and include return_line_items. Use mark_shipped after the buyer hands over the
-     * return package. Value enum: "shipped".
-     */
-    "status": "shipped" | (string & {});
-    /**
-     * Explanation of the package's status, kept as the package's `status_reason` and recorded as
-     * the reason on the shipped status change. At most 500 characters. `null` is the same as
-     * omitting the field. minLength: 1.
-     */
-    "status_reason"?: string;
-    /** Carrier tracking number for the package. minLength: 1. */
-    "tracking_number"?: string;
-    /** Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. minLength: 1. */
-    "tracking_url"?: string;
-    /**
-     * Weight of the package. A weight value in grams, kilograms, ounces, or pounds, used in
-     * delivery profile configuration.
-     */
-    "weight"?: Weight;
-});
-/**
- * Package to create inline with its enclosing shipment or fulfillment. Set status to created
- * before handoff, or shipped to report handoff during creation.
- */
-export type PackageCreateInputShippedInput = ({
-    /**
-     * Controls buyer email handling. Omit or use send to send when recipient, template, and
-     * deduplication rules allow it. Use suppress when another system owns buyer messaging. Value
-     * enum: "send", "suppress".
-     */
-    "buyer_notification_behavior"?: "send" | "suppress";
-    /** Carrier that handles the package. minLength: 1. */
-    "carrier"?: string;
-    /**
-     * Dimensions of the package. Package or item dimensions as `length`, `width`, and `height` in
-     * the given `unit`.
-     */
-    "dimensions"?: DimensionsRequestInput;
-    /**
-     * When the carrier or merchant expects this package to arrive. Past dates are allowed. Send
-     * null to clear it; omit to leave it unchanged on updates and transitions. Format: date-time.
-     * minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "expected_delivery_at"?: string | globalThis.Date | null;
-    /**
-     * Caller-owned identifier for this resource in an external system. Requires external_system.
-     * External references are not unique. Use Idempotency-Key for retries. minLength: 1.
-     * maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Name of the external system that external_reference_id belongs to. External references are
-     * not unique. Use Idempotency-Key for retries. minLength: 1.
-     */
-    "external_system"?: string;
-    /**
-     * Independent package-item collection. Required when status is shipped unless
-     * pack_fulfillment_items is true. Inline creation uses the child-create shape and commits
-     * atomically; edit items through the package item routes after creation. Each order line and
-     * bundle component pair may appear once. minItems: 1. maxItems: 100. [] (Value): {@link
-     * CreatePackageItemRequestInput}. The request body for: Create package item.
-     */
-    "items"?: Array<CreatePackageItemRequestInput>;
-    /**
-     * HTTPS shipping-label URL supplied by your integration. Non-Flint URLs require
-     * external_system for provenance. Flint does not host the label file. minLength: 1.
-     */
-    "label_url"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /**
-     * Put every item in the fulfillment into this outbound package. Use with status shipped and a
-     * single package. Omit items. Value enum: true.
-     */
-    "pack_fulfillment_items"?: (true) & (true);
-    /**
-     * Required for a package on a return shipment: allocates quantities from the shipment's
-     * return_line_items to this parcel. Rejected on outbound shipments. [] (Value): {@link
-     * ReturnShipmentLineItemAllocationRequestInput}. A Return line and the quantity to place in a
-     * return shipment or package. The enclosing Return or shipment determines its parent.
-     */
-    "return_line_items"?: Array<ReturnShipmentLineItemAllocationRequestInput>;
-    /** Carrier's code for the shipping service used. minLength: 1. */
-    "service_code"?: string;
-    /**
-     * Package handoff time. Defaults to request time. Only allowed with status shipped. Format:
-     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "shipped_at"?: string | globalThis.Date;
-    /**
-     * Outbound packages can start as created or shipped. Return packages must start as created,
-     * omit items, and include return_line_items. Use mark_shipped after the buyer hands over the
-     * return package. Value enum: "shipped".
-     */
-    "status": "shipped";
-    /**
-     * Explanation of the package's status, kept as the package's `status_reason` and recorded as
-     * the reason on the shipped status change. At most 500 characters. `null` is the same as
-     * omitting the field. minLength: 1.
-     */
-    "status_reason"?: string;
-    /** Carrier tracking number for the package. minLength: 1. */
-    "tracking_number"?: string;
-    /** Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. minLength: 1. */
-    "tracking_url"?: string;
-    /**
-     * Weight of the package. A weight value in grams, kilograms, ounces, or pounds, used in
-     * delivery profile configuration.
-     */
-    "weight"?: WeightRequestInput;
-})
-    & (({
-    "return_line_items"?: never;
-}));
+import type {
+    WorkloadIdentityClaimCondition,
+    WorkloadIdentityClaimConditionRequest,
+    WorkloadIdentityClaimConditionRequestInput
+} from './types-87.js';
 /**
  * Package to create inline with its enclosing shipment or fulfillment. Set status to created
  * before handoff, or shipped to report handoff during creation.
@@ -673,11 +78,12 @@ export type PackageCreateRequest = ({
      */
     "external_system"?: string;
     /**
-     * Independent package-item collection. Required when status is shipped unless
-     * pack_fulfillment_items is true. Inline creation uses the child-create shape and commits
-     * atomically; edit items through the package item routes after creation. Each order line and
-     * bundle component pair may appear once. minItems: 1. maxItems: 100. [] (Value): {@link
-     * CreatePackageItemRequest}. The request body for: Create package item.
+     * Independent package-item collection. Required when status is shipped. Inline creation uses
+     * the child-create shape and commits atomically; edit items through the package item routes
+     * after creation. Each order line and bundle component pair may appear once. There is no fixed
+     * entry limit: to ship a whole fulfillment in one package, list every entry of its line_items
+     * at its quantity. minItems: 1. [] (Value): {@link CreatePackageItemRequest}. The request body
+     * for: Create package item.
      */
     "items"?: Array<CreatePackageItemRequest>;
     /**
@@ -694,11 +100,6 @@ export type PackageCreateRequest = ({
      * starting with flint_ are reserved for Flint. maxProperties: 50.
      */
     "metadata"?: MetadataMap;
-    /**
-     * Put every item in the fulfillment into this outbound package. Use with status shipped and a
-     * single package. Omit items. Value enum: true.
-     */
-    "pack_fulfillment_items"?: boolean;
     /**
      * Required for a package on a return shipment: allocates quantities from the shipment's
      * return_line_items to this parcel. Rejected on outbound shipments. [] (Value): {@link
@@ -770,11 +171,12 @@ export type PackageCreateRequestInput = ({
      */
     "external_system"?: string;
     /**
-     * Independent package-item collection. Required when status is shipped unless
-     * pack_fulfillment_items is true. Inline creation uses the child-create shape and commits
-     * atomically; edit items through the package item routes after creation. Each order line and
-     * bundle component pair may appear once. minItems: 1. maxItems: 100. [] (Value): {@link
-     * CreatePackageItemRequestInput}. The request body for: Create package item.
+     * Independent package-item collection. Required when status is shipped. Inline creation uses
+     * the child-create shape and commits atomically; edit items through the package item routes
+     * after creation. Each order line and bundle component pair may appear once. There is no fixed
+     * entry limit: to ship a whole fulfillment in one package, list every entry of its line_items
+     * at its quantity. minItems: 1. [] (Value): {@link CreatePackageItemRequestInput}. The request
+     * body for: Create package item.
      */
     "items"?: Array<CreatePackageItemRequestInput>;
     /**
@@ -791,11 +193,6 @@ export type PackageCreateRequestInput = ({
      * starting with flint_ are reserved for Flint. maxProperties: 50.
      */
     "metadata"?: MetadataRequestInput;
-    /**
-     * Put every item in the fulfillment into this outbound package. Use with status shipped and a
-     * single package. Omit items. Value enum: true.
-     */
-    "pack_fulfillment_items"?: (true) & (true);
     /**
      * Required for a package on a return shipment: allocates quantities from the shipment's
      * return_line_items to this parcel. Rejected on outbound shipments. [] (Value): {@link
@@ -3806,7 +3203,6 @@ export type PackagesListParams = {
 };
 export type PackagesMarkDeliveredParams = (InputValue<MarkPackageDeliveredRequestInput>
     | {
-    "allow_refunded_units"?: never;
     "buyer_notification_behavior"?: never;
     "expected_version"?: never;
     "occurred_at"?: never;
@@ -3834,7 +3230,6 @@ export type PackagesMarkDeliveredParams = (InputValue<MarkPackageDeliveredReques
 };
 export type PackagesMarkDeliveryAttemptedParams = (InputValue<MarkPackageDeliveryAttemptedRequestInput>
     | {
-    "allow_refunded_units"?: never;
     "buyer_notification_behavior"?: never;
     "expected_version"?: never;
     "occurred_at"?: never;
@@ -3889,7 +3284,6 @@ export type PackagesMarkExceptionParams = (InputValue<MarkPackageExceptionReques
 };
 export type PackagesMarkInTransitParams = (InputValue<MarkPackageInTransitRequestInput>
     | {
-    "allow_refunded_units"?: never;
     "buyer_notification_behavior"?: never;
     "expected_delivery_at"?: never;
     "expected_version"?: never;
@@ -3918,7 +3312,6 @@ export type PackagesMarkInTransitParams = (InputValue<MarkPackageInTransitReques
 };
 export type PackagesMarkOutForDeliveryParams = (InputValue<MarkPackageOutForDeliveryRequestInput>
     | {
-    "allow_refunded_units"?: never;
     "buyer_notification_behavior"?: never;
     "expected_delivery_at"?: never;
     "expected_version"?: never;
@@ -3974,7 +3367,6 @@ export type PackagesMarkPackedParams = (InputValue<MarkPackagePackedRequestInput
 };
 export type PackagesMarkReturnedParams = (InputValue<MarkPackageReturnedRequestInput>
     | {
-    "allow_refunded_units"?: never;
     "buyer_notification_behavior"?: never;
     "expected_version"?: never;
     "occurred_at"?: never;
@@ -4002,7 +3394,6 @@ export type PackagesMarkReturnedParams = (InputValue<MarkPackageReturnedRequestI
 };
 export type PackagesMarkShippedParams = (InputValue<MarkPackageShippedRequestInput>
     | {
-    "allow_refunded_units"?: never;
     "buyer_notification_behavior"?: never;
     "carrier"?: never;
     "expected_delivery_at"?: never;
@@ -4840,4 +4231,221 @@ export type PartnerAppListResponse = {
      * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
      */
     "request_id": string;
+};
+/**
+ * The destination merchant emails keep using while a move to another registrable domain is
+ * pending.
+ */
+export type PartnerAppMerchantActionRouting = {
+    /**
+     * When routing switches to the current merchant_action_url. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "expires_at": string;
+    /**
+     * The previous merchant action URL that Flint's merchant emails still use, and whose host code
+     * emails still show. While the app had no merchant action URL before the change, this is
+     * Flint's own page.
+     */
+    "url": string;
+};
+export type PartnerAppMerchantActionRoutingPreviousAttributes = {
+    /**
+     * When routing switches to the current merchant_action_url. anyOf[1] (Value): string. When
+     * routing switches to the current merchant_action_url. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "expires_at"?: ((string) | (null));
+    /**
+     * The previous merchant action URL that Flint's merchant emails still use, and whose host code
+     * emails still show. While the app had no merchant action URL before the change, this is
+     * Flint's own page. anyOf[1] (Value): string. The previous merchant action URL that Flint's
+     * merchant emails still use, and whose host code emails still show. While the app had no
+     * merchant action URL before the change, this is Flint's own page. anyOf[2] (Value): null.
+     */
+    "url"?: ((string) | (null));
+};
+/**
+ * An installed merchant's payments and payouts readiness in one environment, summarized for the
+ * partner app's owner.
+ */
+export type PartnerAppMerchantReadiness = {
+    /**
+     * How many distinct requirements in the merchant's `readiness.requirements.currently_due` and
+     * `past_due` are open. 0 when nothing is due now. Read the merchant with a partner app token
+     * in this grant's mode for the requirement names. Format: int64. minimum: 0.
+     */
+    "blocking_requirement_count": number;
+    /**
+     * When Flint last observed the merchant's account, which the statuses come from. The
+     * merchant's own `readiness.observed_at` can be later, because it also covers capability
+     * observations. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "observed_at": string;
+    /**
+     * Whether the merchant can take payments in this environment, with the `status` and
+     * `status_reason` of `readiness.payments` on the merchant. The status of one readiness area
+     * and the reason for it, as on the merchant's `readiness`.
+     */
+    "payments": PartnerAppMerchantReadinessAxis;
+    /**
+     * Whether the merchant can receive payouts in this environment, with the `status` and
+     * `status_reason` of `readiness.payouts` on the merchant. The status of one readiness area and
+     * the reason for it, as on the merchant's `readiness`.
+     */
+    "payouts": PartnerAppMerchantReadinessAxis;
+};
+/** The status of one readiness area and the reason for it, as on the merchant's `readiness`. */
+export type PartnerAppMerchantReadinessAxis = {
+    /**
+     * Whether this area works now, with the same value as on the merchant's `readiness`. Value
+     * enum: "ready", "pending", "blocked", "not_requested", "not_available".
+     */
+    "status": "ready" | "pending" | "blocked" | "not_requested" | "not_available" | (string & {});
+    /**
+     * Why the status isn't `ready`. Absent when the status is `ready` or `not_requested`. Value
+     * enum: "provisioning", "onboarding_not_started", "requirements_due", "requirements_past_due",
+     * "pending_verification", "account_rejected", "disabled_by_platform_policy",
+     * "billing_suspended", "platform_review", "processing_not_enabled",
+     * "platform_funding_unavailable", "tax_category_required", "service_unavailable",
+     * "payment_option_access_not_provisioned", "payment_option_activation_pending",
+     * "payment_option_not_in_plan", "payment_option_not_available",
+     * "payment_option_declined_by_processor", "capability_not_active",
+     * "payment_account_disconnected", "managed_externally", "business_website_required", "other".
+     */
+    "status_reason"?: "provisioning"
+        | "onboarding_not_started"
+        | "requirements_due"
+        | "requirements_past_due"
+        | "pending_verification"
+        | "account_rejected"
+        | "disabled_by_platform_policy"
+        | "billing_suspended"
+        | "platform_review"
+        | "processing_not_enabled"
+        | "platform_funding_unavailable"
+        | "tax_category_required"
+        | "service_unavailable"
+        | "payment_option_access_not_provisioned"
+        | "payment_option_activation_pending"
+        | "payment_option_not_in_plan"
+        | "payment_option_not_available"
+        | "payment_option_declined_by_processor"
+        | "capability_not_active"
+        | "payment_account_disconnected"
+        | "managed_externally"
+        | "business_website_required"
+        | "other"
+        | (string & {});
+};
+export type PartnerAppMerchantReadinessAxisPreviousAttributes = {
+    /**
+     * Whether this area works now, with the same value as on the merchant's `readiness`. Value
+     * enum: "ready", "pending", "blocked", "not_requested", "not_available". anyOf[1] (Value):
+     * string. Whether this area works now, with the same value as on the merchant's `readiness`.
+     * Value enum: "ready", "pending", "blocked", "not_requested", "not_available". anyOf[2]
+     * (Value): null.
+     */
+    "status"?: (("ready" | "pending" | "blocked" | "not_requested" | "not_available" | (string & {})) | (null));
+    /**
+     * Why the status isn't `ready`. Absent when the status is `ready` or `not_requested`. Value
+     * enum: "provisioning", "onboarding_not_started", "requirements_due", "requirements_past_due",
+     * "pending_verification", "account_rejected", "disabled_by_platform_policy",
+     * "billing_suspended", "platform_review", "processing_not_enabled",
+     * "platform_funding_unavailable", "tax_category_required", "service_unavailable",
+     * "payment_option_access_not_provisioned", "payment_option_activation_pending",
+     * "payment_option_not_in_plan", "payment_option_not_available",
+     * "payment_option_declined_by_processor", "capability_not_active",
+     * "payment_account_disconnected", "managed_externally", "business_website_required", "other".
+     * anyOf[1] (Value): string. Why the status isn't `ready`. Absent when the status is `ready` or
+     * `not_requested`. Value enum: "provisioning", "onboarding_not_started", "requirements_due",
+     * "requirements_past_due", "pending_verification", "account_rejected",
+     * "disabled_by_platform_policy", "billing_suspended", "platform_review",
+     * "processing_not_enabled", "platform_funding_unavailable", "tax_category_required",
+     * "service_unavailable", "payment_option_access_not_provisioned",
+     * "payment_option_activation_pending", "payment_option_not_in_plan",
+     * "payment_option_not_available", "payment_option_declined_by_processor",
+     * "capability_not_active", "payment_account_disconnected", "managed_externally",
+     * "business_website_required", "other". anyOf[2] (Value): null.
+     */
+    "status_reason"?: (("provisioning"
+        | "onboarding_not_started"
+        | "requirements_due"
+        | "requirements_past_due"
+        | "pending_verification"
+        | "account_rejected"
+        | "disabled_by_platform_policy"
+        | "billing_suspended"
+        | "platform_review"
+        | "processing_not_enabled"
+        | "platform_funding_unavailable"
+        | "tax_category_required"
+        | "service_unavailable"
+        | "payment_option_access_not_provisioned"
+        | "payment_option_activation_pending"
+        | "payment_option_not_in_plan"
+        | "payment_option_not_available"
+        | "payment_option_declined_by_processor"
+        | "capability_not_active"
+        | "payment_account_disconnected"
+        | "managed_externally"
+        | "business_website_required"
+        | "other"
+        | (string & {}))
+        | (null));
+};
+export type PartnerAppMerchantReadinessPreviousAttributes = {
+    /**
+     * How many distinct requirements in the merchant's `readiness.requirements.currently_due` and
+     * `past_due` are open. 0 when nothing is due now. Read the merchant with a partner app token
+     * in this grant's mode for the requirement names. anyOf[1] (Value): integer. How many distinct
+     * requirements in the merchant's `readiness.requirements.currently_due` and `past_due` are
+     * open. 0 when nothing is due now. Read the merchant with a partner app token in this grant's
+     * mode for the requirement names. Format: int64. minimum: 0. anyOf[2] (Value): null.
+     */
+    "blocking_requirement_count"?: ((number) | (null));
+    /**
+     * When Flint last observed the merchant's account, which the statuses come from. The
+     * merchant's own `readiness.observed_at` can be later, because it also covers capability
+     * observations. anyOf[1] (Value): string. When Flint last observed the merchant's account,
+     * which the statuses come from. The merchant's own `readiness.observed_at` can be later,
+     * because it also covers capability observations. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "observed_at"?: ((string) | (null));
+    /**
+     * Whether the merchant can take payments in this environment, with the `status` and
+     * `status_reason` of `readiness.payments` on the merchant. anyOf[1] (Value): {@link
+     * PartnerAppMerchantReadinessAxisPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "payments"?: ((PartnerAppMerchantReadinessAxisPreviousAttributes) | (null));
+    /**
+     * Whether the merchant can receive payouts in this environment, with the `status` and
+     * `status_reason` of `readiness.payouts` on the merchant. anyOf[1] (Value): {@link
+     * PartnerAppMerchantReadinessAxisPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "payouts"?: ((PartnerAppMerchantReadinessAxisPreviousAttributes) | (null));
+};
+/**
+ * The app's declaration that its owner sends splits of the payments it collects to sellers:
+ * merchants that installed the app and approved receiving split funds from it. Merchants see it on
+ * the consent screen.
+ */
+export type PartnerAppPaymentSplits = {
+    /**
+     * The marketplace's terms for its sellers, as an HTTPS URL of at most 2,048 characters. The
+     * consent screen links it. Format: uri. maxLength: 2048. pattern: ^https://. Example:
+     * "https://example.com/receipt".
+     */
+    "seller_terms_url": string;
+};
+export type PartnerAppPaymentSplitsPreviousAttributes = {
+    /**
+     * The marketplace's terms for its sellers, as an HTTPS URL of at most 2,048 characters. The
+     * consent screen links it. anyOf[1] (Value): string. The marketplace's terms for its sellers,
+     * as an HTTPS URL of at most 2,048 characters. The consent screen links it. Format: uri.
+     * maxLength: 2048. pattern: ^https://. Example: "https://example.com/receipt". anyOf[2]
+     * (Value): null.
+     */
+    "seller_terms_url"?: ((string) | (null));
 };

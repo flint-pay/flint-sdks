@@ -53,11 +53,11 @@ Field definitions: [OrderResponse.data.authorization_amounts](../models/OrderRes
 
 ### BuyerSubscriptionQuantityChangeResultResponse.data.order variant 1.available_store_credit[]
 
-Field definitions: [OrderResponse.data.available_store_credit[]](../models/OrderResponse.md#orderresponsedataavailable_store_credit).
+Declared alternatives: [OrderResponse.data.available_store_credit[]](../models/OrderResponse.md#orderresponsedataavailable_store_credit).
 
 ### BuyerSubscriptionQuantityChangeResultResponse.data.order variant 1.buyer_actions[]
 
-Field definitions: [OrderResponse.data.buyer_actions[]](../models/OrderResponse.md#orderresponsedatabuyer_actions).
+Field definitions: [BuyerReturnResponse.data.buyer_actions[]](../models/BuyerReturnResponse.md#buyerreturnresponsedatabuyer_actions).
 
 ### BuyerSubscriptionQuantityChangeResultResponse.data.order variant 1.buyer_contact
 
@@ -93,7 +93,7 @@ Field definitions: [OrderResponse.data.gift_card_settlements[]](../models/OrderR
 
 ### BuyerSubscriptionQuantityChangeResultResponse.data.order variant 1.gift_cards[]
 
-Field definitions: [OrderResponse.data.available_store_credit[]](../models/OrderResponse.md#orderresponsedataavailable_store_credit).
+Declared alternatives: [OrderResponse.data.available_store_credit[]](../models/OrderResponse.md#orderresponsedataavailable_store_credit).
 
 ### BuyerSubscriptionQuantityChangeResultResponse.data.order variant 1.line_items[]
 
@@ -167,7 +167,7 @@ Field definitions: [BuyerSubscriptionResponse.data.billing_hold](../models/Buyer
 
 ### BuyerSubscriptionQuantityChangeResultResponse.data.subscription.buyer_actions[]
 
-Field definitions: [OrderResponse.data.buyer_actions[]](../models/OrderResponse.md#orderresponsedatabuyer_actions).
+Field definitions: [BuyerReturnResponse.data.buyer_actions[]](../models/BuyerReturnResponse.md#buyerreturnresponsedatabuyer_actions).
 
 ### BuyerSubscriptionQuantityChangeResultResponse.data.subscription.cancellation_details
 

@@ -88,7 +88,7 @@ $result = $client->webhookEndpoints->create([
 
 ### webhookEndpoints.createTestEvent
 
-Creates a synthetic test webhook event for one active webhook endpoint. For an ordinary endpoint, returns the HTTP delivery attempt. For a flint listen endpoint, publishes to the webhook event stream and returns the event ID and delivery_method: listener_stream. Safe to retry with the same idempotency key. Partner-source endpoints are global configuration. Changes to them or their events and deliveries require a live-mode credential or a Dashboard session, including test events and endpoints subscribed only to test installed-merchant events. Test credentials fail with `FORBIDDEN` and reason `live_mode_required`, including on idempotent replay.
+Creates a synthetic test webhook event for one active webhook endpoint. For an ordinary endpoint, returns the HTTP delivery attempt. For a flint listen endpoint, publishes to the webhook event stream and returns only the event ID, with no delivery attempt. Safe to retry with the same idempotency key. Partner-source endpoints are global configuration. Changes to them or their events and deliveries require a live-mode credential or a Dashboard session, including test events and endpoints subscribed only to test installed-merchant events. Test credentials fail with `FORBIDDEN` and reason `live_mode_required`, including on idempotent replay.
 
 `POST /v1/webhook-endpoints/{webhook_endpoint_id}/test-events`
 

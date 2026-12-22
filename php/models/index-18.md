@@ -1,12 +1,7 @@
 [Model index](../MODELS.md)
 
-# InvoiceLateFeeWaivedMerchantEventInput to InvoiceScheduleAmountSpecificationRemainingBalancePreviousAttributesInput
+# InvoiceManualPaymentCreatedInstalledMerchantsEventInput to InvoiceScheduleDueAtIssuePreviousAttributesInput
 
-- [InvoiceLateFeeWaivedMerchantEventInput](InvoiceLateFeeWaivedMerchantEventInput.md)
-- [InvoiceLineItemInput](InvoiceLineItemInput.md)
-- [InvoiceLineItemPreviousAttributesInput](InvoiceLineItemPreviousAttributesInput.md)
-- [InvoiceListResponseInput](InvoiceListResponseInput.md)
-- [InvoiceManualPaymentInput](InvoiceManualPaymentInput.md)
 - [InvoiceManualPaymentCreatedInstalledMerchantsEventInput](InvoiceManualPaymentCreatedInstalledMerchantsEventInput.md)
 - [InvoiceManualPaymentCreatedMerchantEventInput](InvoiceManualPaymentCreatedMerchantEventInput.md)
 - [InvoiceManualPaymentListResponseInput](InvoiceManualPaymentListResponseInput.md)
@@ -102,4 +97,9 @@
 - [InvoiceScheduleAmountSpecificationPreviousAttributesInput](InvoiceScheduleAmountSpecificationPreviousAttributesInput.md)
 - [InvoiceScheduleAmountSpecificationRemainingBalanceInput](InvoiceScheduleAmountSpecificationRemainingBalanceInput.md)
 - [InvoiceScheduleAmountSpecificationRemainingBalancePreviousAttributesInput](InvoiceScheduleAmountSpecificationRemainingBalancePreviousAttributesInput.md)
+- [InvoiceScheduleAmountSpecificationRemainingBalanceRequestInput](InvoiceScheduleAmountSpecificationRemainingBalanceRequestInput.md)
+- [InvoiceScheduleAmountSpecificationRequestInput](InvoiceScheduleAmountSpecificationRequestInput.md)
+- [InvoiceScheduleDueInput](InvoiceScheduleDueInput.md)
+- [InvoiceScheduleDueAtIssueInput](InvoiceScheduleDueAtIssueInput.md)
+- [InvoiceScheduleDueAtIssuePreviousAttributesInput](InvoiceScheduleDueAtIssuePreviousAttributesInput.md)
 

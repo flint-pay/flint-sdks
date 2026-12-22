@@ -1,15 +1,13 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
 import type { RequestOptions } from '../declarations/types-67.js';
-import type { SignedWebhookEndpointDelivery, SignedWebhookEndpointDeliveryResponse } from '../declarations/types-75.js';
+import type { SignedWebhookEndpointDelivery, SignedWebhookEndpointDeliveryResponse } from '../declarations/types-74.js';
 import type {
     WebhookEndpoint,
     WebhookEndpointListResponse,
     WebhookEndpointResponse,
     WebhookEndpointWithSecret,
-    WebhookEndpointWithSecretResponse
-} from '../declarations/types-85.js';
-import type {
+    WebhookEndpointWithSecretResponse,
     WebhookEndpointsCreateParams,
     WebhookEndpointsCreateTestEventParams,
     WebhookEndpointsDeleteParams,
@@ -18,8 +16,9 @@ import type {
     WebhookEndpointsRotateSecretParams,
     WebhookEndpointsSignDeliveryParams,
     WebhookEndpointsUpdateParams
-} from '../declarations/types-86.js';
-import type { WebhookTestEvent, WebhookTestEventResponse, _SdkWithoutIdempotency } from '../declarations/types-87.js';
+} from '../declarations/types-85.js';
+import type { WebhookTestEvent, WebhookTestEventResponse } from '../declarations/types-86.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -36,31 +35,29 @@ export type {
 } from '../runtime.js';
 export type {
     WebhookEndpointsCreateParams,
+    WebhookEndpointWithSecret,
+    WebhookEndpointWithSecretResponse,
     WebhookEndpointsCreateTestEventParams,
     WebhookEndpointsDeleteParams,
+    WebhookEndpoint,
+    WebhookEndpointResponse,
     WebhookEndpointsGetParams,
     WebhookEndpointsListParams,
+    WebhookEndpointListResponse,
     WebhookEndpointsRotateSecretParams,
     WebhookEndpointsSignDeliveryParams,
     WebhookEndpointsUpdateParams,
-    WebhookSigningMethodInput
-} from '../declarations/types-86.js';
-export type { RequestOptions } from '../declarations/types-67.js';
-export type {
-    WebhookEndpointWithSecret,
-    WebhookEndpointWithSecretResponse,
-    WebhookEndpoint,
-    WebhookEndpointResponse,
-    WebhookEndpointListResponse,
     UpdateWebhookEndpointRequestInput
 } from '../declarations/types-85.js';
-export type { WebhookTestEvent, WebhookTestEventResponse, _SdkWithoutIdempotency } from '../declarations/types-87.js';
+export type { RequestOptions } from '../declarations/types-67.js';
+export type { WebhookTestEvent, WebhookTestEventResponse, WebhookSigningMethodInput } from '../declarations/types-86.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type {
     SignedWebhookEndpointDelivery,
     SignedWebhookEndpointDeliveryResponse,
     SignWebhookEndpointDeliveryRequestInput,
     SignWebhookEndpointDeliveryRequest
-} from '../declarations/types-75.js';
+} from '../declarations/types-74.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreateWebhookEndpointRequestInput, Credentials, CreateWebhookTestEventRequestInput } from '../declarations/types-16.js';
 export type { AuthMode } from '../declarations/types-1.js';
@@ -96,12 +93,11 @@ export interface WebhookEndpointsResource {
     /**
  * Creates a synthetic test webhook event for one active webhook endpoint. For an ordinary
  * endpoint, returns the HTTP delivery attempt. For a flint listen endpoint, publishes to the
- * webhook event stream and returns the event ID and delivery_method: listener_stream. Safe to
- * retry with the same idempotency key. Partner-source endpoints are global configuration. Changes
- * to them or their events and deliveries require a live-mode credential or a Dashboard session,
- * including test events and endpoints subscribed only to test installed-merchant events. Test
- * credentials fail with `FORBIDDEN` and reason `live_mode_required`, including on idempotent
- * replay.
+ * webhook event stream and returns only the event ID, with no delivery attempt. Safe to retry with
+ * the same idempotency key. Partner-source endpoints are global configuration. Changes to them or
+ * their events and deliveries require a live-mode credential or a Dashboard session, including
+ * test events and endpoints subscribed only to test installed-merchant events. Test credentials
+ * fail with `FORBIDDEN` and reason `live_mode_required`, including on idempotent replay.
  *
  * `POST /v1/webhook-endpoints/{webhook_endpoint_id}/test-events`
  * @param webhook_endpoint_id Flint webhook endpoint ID. Must be a valid ID with prefix whep_.

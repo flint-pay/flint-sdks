@@ -1,11 +1,7 @@
 [Model index](../MODELS.md)
 
-# CreateSubscriptionLineItemRequestInput to CustomerEmailPreferencesInput
+# CreateSubscriptionPlanRequestInput to CustomerImportEntryRequestInput
 
-- [CreateSubscriptionLineItemRequestInput](CreateSubscriptionLineItemRequestInput.md)
-- [CreateSubscriptionLineItemRequestBundleInput](CreateSubscriptionLineItemRequestBundleInput.md)
-- [CreateSubscriptionLineItemRequestVariantInput](CreateSubscriptionLineItemRequestVariantInput.md)
-- [CreateSubscriptionOfferRequestInput](CreateSubscriptionOfferRequestInput.md)
 - [CreateSubscriptionPlanRequestInput](CreateSubscriptionPlanRequestInput.md)
 - [CreateSubscriptionPreviewRequestInput](CreateSubscriptionPreviewRequestInput.md)
 - [CreateSubscriptionPreviewRequestCreateInput](CreateSubscriptionPreviewRequestCreateInput.md)
@@ -102,4 +98,8 @@
 - [CustomerEmailDeliverySettingsInput](CustomerEmailDeliverySettingsInput.md)
 - [CustomerEmailDeliverySettingsRequestInput](CustomerEmailDeliverySettingsRequestInput.md)
 - [CustomerEmailPreferencesInput](CustomerEmailPreferencesInput.md)
+- [CustomerEmailPreferencesResponseInput](CustomerEmailPreferencesResponseInput.md)
+- [CustomerEmailPreferencesUpdatedInstalledMerchantsEventInput](CustomerEmailPreferencesUpdatedInstalledMerchantsEventInput.md)
+- [CustomerEmailPreferencesUpdatedMerchantEventInput](CustomerEmailPreferencesUpdatedMerchantEventInput.md)
+- [CustomerImportEntryRequestInput](CustomerImportEntryRequestInput.md)
 

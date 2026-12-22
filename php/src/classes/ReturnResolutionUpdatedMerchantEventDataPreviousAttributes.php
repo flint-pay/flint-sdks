@@ -18,7 +18,6 @@ namespace Flint;
  * @property-read ReturnActorPreviousAttributes|null $created_by
  * @property-read MoneyValuePreviousAttributes|null $credit_adjustment_money
  * @property-read MoneyValuePreviousAttributes|null $deduction_money
- * @property-read MoneyValuePreviousAttributes|null $dispute_covered_money
  * @property-read list<ReturnResolutionExecutionBlockerPreviousAttributes>|null $execution_blockers
  * @property-read string|null $external_reference_id
  * @property-read string|null $failure_code
@@ -48,7 +47,7 @@ namespace Flint;
  * @property-read int|null $version
  * Presence-aware response; omitted optional fields return null. */
 final class ReturnResolutionUpdatedMerchantEventDataPreviousAttributes extends Model {
-    /** @param array{'action_reason'?: mixed, 'action_required_by'?: mixed, 'adjustments'?: mixed, 'buyer_payment_amount_money'?: mixed, 'buyer_refund_amount_money'?: mixed, 'canceled_at'?: mixed, 'canceled_by'?: mixed, 'cancellation_reason'?: mixed, 'cancellation_reason_message'?: mixed, 'confirmed_at'?: mixed, 'confirmed_by'?: mixed, 'corrects_return_resolution_id'?: mixed, 'created_at'?: mixed, 'created_by'?: mixed, 'credit_adjustment_money'?: mixed, 'deduction_money'?: mixed, 'dispute_covered_money'?: mixed, 'execution_blockers'?: mixed, 'external_reference_id'?: mixed, 'failure_code'?: mixed, 'failure_message'?: mixed, 'fulfilled_at'?: mixed, 'gift_card_refund_destination'?: mixed, 'line_items'?: mixed, 'metadata'?: mixed, 'payment_intent_ids'?: mixed, 'payment_intents'?: mixed, 'pricing_basis'?: mixed, 'refund_ids'?: mixed, 'refunds'?: mixed, 'replacement_line_items'?: mixed, 'replacement_order'?: mixed, 'replacement_order_id'?: mixed, 'replacement_total_money'?: mixed, 'resolution_type'?: mixed, 'return_id'?: mixed, 'return_policy_id'?: mixed, 'return_policy_revision_id'?: mixed, 'return_resolution_id'?: mixed, 'returned_total_money'?: mixed, 'status'?: mixed, 'supported_actions'?: mixed, 'updated_at'?: mixed, 'version'?: mixed, ...}|object $values */
+    /** @param array{'action_reason'?: mixed, 'action_required_by'?: mixed, 'adjustments'?: mixed, 'buyer_payment_amount_money'?: mixed, 'buyer_refund_amount_money'?: mixed, 'canceled_at'?: mixed, 'canceled_by'?: mixed, 'cancellation_reason'?: mixed, 'cancellation_reason_message'?: mixed, 'confirmed_at'?: mixed, 'confirmed_by'?: mixed, 'corrects_return_resolution_id'?: mixed, 'created_at'?: mixed, 'created_by'?: mixed, 'credit_adjustment_money'?: mixed, 'deduction_money'?: mixed, 'execution_blockers'?: mixed, 'external_reference_id'?: mixed, 'failure_code'?: mixed, 'failure_message'?: mixed, 'fulfilled_at'?: mixed, 'gift_card_refund_destination'?: mixed, 'line_items'?: mixed, 'metadata'?: mixed, 'payment_intent_ids'?: mixed, 'payment_intents'?: mixed, 'pricing_basis'?: mixed, 'refund_ids'?: mixed, 'refunds'?: mixed, 'replacement_line_items'?: mixed, 'replacement_order'?: mixed, 'replacement_order_id'?: mixed, 'replacement_total_money'?: mixed, 'resolution_type'?: mixed, 'return_id'?: mixed, 'return_policy_id'?: mixed, 'return_policy_revision_id'?: mixed, 'return_resolution_id'?: mixed, 'returned_total_money'?: mixed, 'status'?: mixed, 'supported_actions'?: mixed, 'updated_at'?: mixed, 'version'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ReturnResolutionUpdatedMerchantEventDataPreviousAttributes')); }
     /** Why a requires_action resolution is waiting. buyer_payment means the buyer must pay the exchange balance; manual_release means the merchant must release the resolution. Value enum: "buyer_payment", "manual_release". anyOf[1] (Value): string. Why a requires_action resolution is waiting. buyer_payment means the buyer must pay the exchange balance; manual_release means the merchant must release the resolution. Value enum: "buyer_payment", "manual_release". anyOf[2] (Value): null.
      * @return string|null
@@ -130,11 +129,6 @@ final class ReturnResolutionUpdatedMerchantEventDataPreviousAttributes extends M
      */
     public function getDeductionMoney(): MoneyValuePreviousAttributes|null { return $this->get('deduction_money'); }
     public function hasDeductionMoney(): bool { return $this->has('deduction_money'); }
-    /** Refund entitlement already covered by a lost dispute or bank return. Null until execution. anyOf[1] (Value): {@see MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     * @return MoneyValuePreviousAttributes|null
-     */
-    public function getDisputeCoveredMoney(): MoneyValuePreviousAttributes|null { return $this->get('dispute_covered_money'); }
-    public function hasDisputeCoveredMoney(): bool { return $this->has('dispute_covered_money'); }
     /** What a confirmed resolution is still waiting for. Empty when nothing is. anyOf[1] (Value): Array of {@see ReturnResolutionExecutionBlockerPreviousAttributes}. What a confirmed resolution is still waiting for. Empty when nothing is. anyOf[1][] (Value): {@see ReturnResolutionExecutionBlockerPreviousAttributes}. anyOf[2] (Value): null.
      * @return list<ReturnResolutionExecutionBlockerPreviousAttributes>|null
      */

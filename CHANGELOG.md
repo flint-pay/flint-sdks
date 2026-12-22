@@ -1,5 +1,16 @@
 # Changelog
 
+## 9.0.0-beta.2
+
+Node and PHP target API date `2026-12-14` with Flint commit `450fa6dc5d0148d1b89f53a58be55a4b84d905fa`. Install this prerelease from npm `next` or request `9.0.0-beta.2` in Composer. It carries only the current field names, so follow the [beta.2 migration notes](MIGRATION.md#changes-in-900-beta2) before upgrading from 8.0.0 or beta.1.
+
+- **Breaking:** response models drop the fields the API removed or renamed in December 2026, such as `refundable.gross_money` (now `subtotal_money`) on order lines and `billing_hold.detected_at` (now `started_at`) on subscriptions. Fields that beta.1 made optional while both shapes were live are required again where the API always sends them.
+- **Breaking:** request models take only the current names, such as `scopes`, `gift_card_id`, `requested_variant_id` and `payment_source`. The API refuses the old names.
+- **Breaking:** `paymentIntents.blockAttemptSignals` is removed. Add values to a risk list with `riskLists.createItems` instead.
+- `giftCards.lookup` returns a card in any status, including frozen, closed and pending cards, and no longer takes `include_inactive`. A frozen card can carry a positive `available_money`. Before you accept a card, check that `status` is `active` and `available_money.amount` is positive.
+- Shipped packages list their contents in `items`, which has no fixed entry limit. `pack_fulfillment_items` is removed.
+- `OrderHandoverReply` stays the type of an order's `handover`, and replies recorded before 8.0.0 still decode. In PHP, keep using `getType()`.
+
 ## 9.0.0-beta.1
 
 Node and PHP send Flint API version `2026-12-14`. This prerelease reads both

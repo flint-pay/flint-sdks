@@ -1,21 +1,21 @@
-import { d9403 as c0, d9404 as c1, d9405 as c4 } from '../descriptors/data/426.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
-import { d8688 as c2 } from '../descriptors/data/386.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
-import { d8552 as c3 } from '../descriptors/data/376.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
-import { d9406 as c5, d9407 as c6 } from '../descriptors/data/427.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
-import { d11613 as c7 } from '../descriptors/data/560.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
-import { d1773 as c8 } from '../descriptors/data/89.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
-import { d11620 as c9, d11621 as c10, d11622 as c11, d11623 as c12, d11624 as c13 } from '../descriptors/data/561.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
-import { d11534 as c14, d11535 as c15, d11537 as c16, d11538 as c24, d11539 as c25, d11540 as c26, d11541 as c27, d11542 as c28, d11543 as c29 } from '../descriptors/data/555.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
-import { d11468 as c17, d11471 as c19, d11472 as c20, d11473 as c21 } from '../descriptors/data/551.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
-import { d9516 as c18 } from '../descriptors/data/433.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
-import { d11629 as c22, d11630 as c23 } from '../descriptors/data/562.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
-import { d11544 as c30, d11545 as c31, d11546 as c33, d11547 as c34 } from '../descriptors/data/556.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
-import { d9895 as c32 } from '../descriptors/data/456.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
-import { d1773 as d1773 } from '../descriptors/data/89.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
+import { d9387 as c0, d9388 as c1, d9389 as c4, d9390 as c5, d9391 as c6 } from '../descriptors/data/425.js?sdk=6bd22e863c97dc007cdfffc88e81d1f1d904059d5c3528fc7f5d382223c84843';
+import { d8673 as c2 } from '../descriptors/data/385.js?sdk=6bd22e863c97dc007cdfffc88e81d1f1d904059d5c3528fc7f5d382223c84843';
+import { d8537 as c3 } from '../descriptors/data/375.js?sdk=6bd22e863c97dc007cdfffc88e81d1f1d904059d5c3528fc7f5d382223c84843';
+import { d9392 as c7 } from '../descriptors/data/426.js?sdk=6bd22e863c97dc007cdfffc88e81d1f1d904059d5c3528fc7f5d382223c84843';
+import { d11590 as c8 } from '../descriptors/data/557.js?sdk=6bd22e863c97dc007cdfffc88e81d1f1d904059d5c3528fc7f5d382223c84843';
+import { d1769 as c9 } from '../descriptors/data/89.js?sdk=6bd22e863c97dc007cdfffc88e81d1f1d904059d5c3528fc7f5d382223c84843';
+import { d11597 as c10, d11598 as c11 } from '../descriptors/data/558.js?sdk=6bd22e863c97dc007cdfffc88e81d1f1d904059d5c3528fc7f5d382223c84843';
+import { d11599 as c12, d11600 as c13, d11601 as c14, d11606 as c22, d11607 as c23 } from '../descriptors/data/559.js?sdk=6bd22e863c97dc007cdfffc88e81d1f1d904059d5c3528fc7f5d382223c84843';
+import { d11512 as c15, d11514 as c16 } from '../descriptors/data/552.js?sdk=6bd22e863c97dc007cdfffc88e81d1f1d904059d5c3528fc7f5d382223c84843';
+import { d11446 as c17, d11449 as c19, d11450 as c20, d11451 as c21 } from '../descriptors/data/548.js?sdk=6bd22e863c97dc007cdfffc88e81d1f1d904059d5c3528fc7f5d382223c84843';
+import { d9501 as c18 } from '../descriptors/data/432.js?sdk=6bd22e863c97dc007cdfffc88e81d1f1d904059d5c3528fc7f5d382223c84843';
+import { d11515 as c24, d11516 as c25, d11517 as c26, d11518 as c27, d11519 as c28, d11520 as c29, d11521 as c30, d11522 as c31, d11523 as c33, d11524 as c34 } from '../descriptors/data/553.js?sdk=6bd22e863c97dc007cdfffc88e81d1f1d904059d5c3528fc7f5d382223c84843';
+import { d9874 as c32 } from '../descriptors/data/455.js?sdk=6bd22e863c97dc007cdfffc88e81d1f1d904059d5c3528fc7f5d382223c84843';
+import { d1769 as d1769 } from '../descriptors/data/89.js?sdk=6bd22e863c97dc007cdfffc88e81d1f1d904059d5c3528fc7f5d382223c84843';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d1773;
+const read = d1769;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["LineItemFulfillmentOriginRequestModel"]:c0(),["LineItemFulfillmentRequestModel"]:c1(),["MetadataRequest"]:c2(),["MoneyValue"]:c3(),["OrderDraftLineItemTaxCalculationRequestModel"]:c4(),["OrderDraftTaxComponentRequestModel"]:c5(),["OrderDraftTaxJurisdictionRequestModel"]:c6(),["ProcessExistingReturnLineItemRequest"]:c7(),["ProcessExistingReturnRequest"]:c8(),["ReturnProcessDecision"]:c9(),["ReturnProcessDispositionRequest"]:c10(),["ReturnProcessInspectionRequest"]:c11(),["ReturnProcessReceiptRequest"]:c12(),["ReturnProcessResolutionRequest"]:c13(),["ReturnReplacementLineItemRequest"]:c14(),["ReturnReplacementTaxRequest"]:c15(),["ReturnResolutionAdjustmentRequest"]:c16(),["ReturnSourceSystemRequest"]:c17(),["SharedCodec223"]:c18(),["SharedCodec2957"]:c19(),["SharedCodec2958"]:c20(),["SharedCodec2959"]:c21(),["SharedCodec2983"]:c22(),["SharedCodec2984"]:c23(),["SharedCodec3057"]:c24(),["SharedCodec3058"]:c25(),["SharedCodec3059"]:c26(),["SharedCodec3060"]:c27(),["SharedCodec3061"]:c28(),["SharedCodec3063"]:c29(),["SharedCodec3064"]:c30(),["SharedCodec3065"]:c31(),["SharedCodec513"]:c32(),["SharedCodec628"]:c33(),["SharedCodec629"]:c34()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["LineItemFulfillmentOriginRequestModel"]:c0(),["LineItemFulfillmentRequestModel"]:c1(),["MetadataRequest"]:c2(),["MoneyValue"]:c3(),["OrderDraftLineItemTaxCalculationRequestModel"]:c4(),["OrderDraftLineItemTaxRequestModel"]:c5(),["OrderDraftTaxComponentRequestModel"]:c6(),["OrderDraftTaxJurisdictionRequestModel"]:c7(),["ProcessExistingReturnLineItemRequest"]:c8(),["ProcessExistingReturnRequest"]:c9(),["ReturnProcessDecision"]:c10(),["ReturnProcessDispositionRequest"]:c11(),["ReturnProcessInspectionRequest"]:c12(),["ReturnProcessReceiptRequest"]:c13(),["ReturnProcessResolutionRequest"]:c14(),["ReturnReplacementLineItemRequest"]:c15(),["ReturnResolutionAdjustmentRequest"]:c16(),["ReturnSourceSystemRequest"]:c17(),["SharedCodec220"]:c18(),["SharedCodec2955"]:c19(),["SharedCodec2956"]:c20(),["SharedCodec2957"]:c21(),["SharedCodec2981"]:c22(),["SharedCodec2982"]:c23(),["SharedCodec3053"]:c24(),["SharedCodec3054"]:c25(),["SharedCodec3055"]:c26(),["SharedCodec3056"]:c27(),["SharedCodec3057"]:c28(),["SharedCodec3059"]:c29(),["SharedCodec3060"]:c30(),["SharedCodec3061"]:c31(),["SharedCodec511"]:c32(),["SharedCodec626"]:c33(),["SharedCodec627"]:c34()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makeProcessExistingReturnRequest(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

@@ -8,13 +8,13 @@ namespace Flint;
  * @property-read string $name
  * @property-read int $quantity
  * @property-read string $sku
- * @property-read ReturnReplacementTaxRequestInput|array<array-key, mixed>|\stdClass $tax
+ * @property-read OrderDraftLineItemTaxRequestModelInput|array<array-key, mixed>|\stdClass $tax
  * @property-read string $type
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $unit_price_money
  * @property-read string $variant_id
  * Presence-aware input; omitted fields throw when accessed. */
 final class ReturnReplacementLineItemInputCustomInput extends Model {
-    /** @param array{'bundle_id'?: string, 'description'?: string, 'fulfillment': LineItemFulfillmentRequestModelInput|array<array-key, mixed>|\stdClass, 'name': string, 'quantity': int, 'sku'?: string, 'tax'?: ReturnReplacementTaxRequestInput|array<array-key, mixed>|\stdClass, 'type': string, 'unit_price_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'variant_id'?: string}|object $values */
+    /** @param array{'bundle_id'?: string, 'description'?: string, 'fulfillment': LineItemFulfillmentRequestModelInput|array<array-key, mixed>|\stdClass, 'name': string, 'quantity': int, 'sku'?: string, 'tax'?: OrderDraftLineItemTaxRequestModelInput|array<array-key, mixed>|\stdClass, 'type': string, 'unit_price_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'variant_id'?: string}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ReturnReplacementLineItemInputCustomInput')); }
     /** ID of the bundle to send. Used when `type` is `bundle`. minLength: 1. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
      * @return string
@@ -52,8 +52,8 @@ final class ReturnReplacementLineItemInputCustomInput extends Model {
      */
     public function getSku(): string { return $this->get('sku'); }
     public function hasSku(): bool { return $this->has('sku'); }
-    /** Tax inputs for this replacement. Omit on a proposed line edit to keep its tax inputs. Automatic tax accepts taxability and category for custom merchandise. External tax can reuse an unambiguous original calculation for matching returned merchandise at the original destination. Tax inputs for replacement merchandise. Only merchants can supply these inputs.
-     * @return ReturnReplacementTaxRequestInput|array<array-key, mixed>|\stdClass
+    /** Tax inputs for this replacement, in the same shape as a draft order line's tax. Only merchants can supply them. Omit on a proposed line edit to keep its tax inputs. With automatic tax, custom merchandise accepts taxable (default true) and line_item_tax_category (default: the order's default category); catalog merchandise uses its catalog taxability. With external tax, send calculation; an unambiguous original calculation for matching returned merchandise at the original destination is reused when you omit it. Tax settings you supply for a draft order line item: its tax category, whether it is taxable, and an optional tax calculation.
+     * @return OrderDraftLineItemTaxRequestModelInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When tax is omitted; use hasTax() or valueOrDefault().
      */
     public function getTax(): mixed { return $this->get('tax'); }

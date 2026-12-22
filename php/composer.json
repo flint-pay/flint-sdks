@@ -35,5 +35,5 @@
     "psr/simple-cache": "Optional PSR-16 JWKS cache"
   },
   "type": "library",
-  "version": "9.0.0-beta.1"
+  "version": "9.0.0-beta.2"
 }

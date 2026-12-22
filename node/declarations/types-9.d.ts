@@ -1,10 +1,7 @@
-import type { PaymentSourceCredential, PaymentSourceCredentialInput } from './types-59.js';
-import type { PaymentIntentWithAction } from './types-57.js';
-import type { ResponseMeta } from './types-68.js';
-import type { GetReturnResolutionResponse } from './types-30.js';
 import type { AddressRequest, AddressRequestInput, APIKeyWithSecret } from './types-0.js';
 import type { SellerTaxAttestationRequest, SellerTaxAttestationRequestInput } from './types-73.js';
 import type { InventoryProvenanceRequest, InventoryProvenanceRequestInput } from './types-35.js';
+import type { ResponseMeta } from './types-68.js';
 import type { ImageRequest, ImageRequestInput } from './types-33.js';
 import type { MetadataMap, MetadataRequestInput } from './types-48.js';
 import type { MoneyValue, MoneyValueInput } from './types-49.js';
@@ -41,192 +38,15 @@ import type {
     CheckoutSubscriptionTermsRequest,
     CheckoutSubscriptionTermsRequestInput
 } from './types-8.js';
-import type { CustomFieldRequest, CustomFieldRequestInput } from './types-17.js';
+import type {
+    CustomFieldRequest,
+    CustomFieldRequestInput,
+    CreditNoteLineItemRequest,
+    CreditNoteLineItemRequestInput
+} from './types-17.js';
 import type { LegalSettings } from './types-41.js';
 import type { PlatformFeeRequest, PlatformFeeRuleRequest, PlatformFeeRequestInput, PlatformFeeRuleRequestInput } from './types-61.js';
 import type { ThemeConfig, ThemeConfigRequestInput } from './types-81.js';
-/** The request body for: Confirm payment intent. */
-export type ConfirmPaymentIntentRequest = ({
-    /**
-     * How to complete the authentication step. Flint's API returns a Stripe client secret only for
-     * client_action_type stripe. A url action opens in a redirect, popup, or iframe; Stripe's
-     * authentication page receives what it needs to run the challenge, including the client secret
-     * for hosted 3DS2. If a payment is confirmed with a payment method Flint didn't approve, Flint
-     * doesn't count the charge, returns it to the buyer, and the payment intent ends canceled with
-     * cancellation_reason payment_returned. The Stripe secret can also confirm the payment with
-     * another card, so use it only with handleNextAction. Reader credentials do not support url;
-     * omit client_action_type or send stripe for reader payments. Defaults to url for a new
-     * confirmation; omission on a continuation keeps the existing type. Default: "url". Value
-     * enum: "url", "stripe".
-     */
-    "client_action_type"?: "url" | "stripe" | (string & {});
-    /**
-     * Optional expected version of this resource. A stale value returns 409 VERSION_CONFLICT with
-     * the current version. Retrieve the resource and rebuild the request before retrying. Format:
-     * uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Where Flint sends the buyer after a redirect or authentication step, adding only
-     * payment_intent_id for a payment, or payment_method_id for a setup. The completion message
-     * uses type flint.payment_action.completed and exactly that one subject key. Without it, the
-     * step ends on a Flint page that tells the parent or opener the step completed. Accepts an
-     * absolute HTTPS URL or an app return URL with a custom scheme other than http, javascript,
-     * data, file, blob, or about. Cannot contain credentials, a query, or a fragment. Query
-     * strings are deliberately excluded so credentials and provider state cannot cross Flint's
-     * payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts HTTP loopback URLs. With a
-     * checkout credential on order pay, omit payment_return_url; checkout sessions use their own
-     * configured return URL. minLength: 1. maxLength: 2048.
-     */
-    "payment_return_url"?: string;
-    /**
-     * Credential to confirm this payment. Omit it to continue with the attached source: confirm
-     * requires_confirmation, or refresh requires_action without starting another payment. Required
-     * when no source is attached. The credential you provide to pay an order: a payment source
-     * token, a saved payment method ID, or a Stripe confirmation token.
-     */
-    "payment_source"?: PaymentSourceCredential;
-    /**
-     * Saves the card this confirmation collects for the standalone payment intent's customer or
-     * the owning order's customer, with usage off_session, so you can charge it later without the
-     * buyer: subscriptions, automatic invoices, or the customer's default. Send true only when the
-     * buyer agreed to that on your page. Requires customer_id on the standalone payment intent or
-     * owning order (otherwise configuration_required names that resource), a card, Apple Pay, or
-     * Google Pay credential in payment_source.stripe.confirmation_token (created with
-     * setup_future_usage off_session) or payment_source.stripe.payment_method, and
-     * payments.payment_methods.write. Flint saves the card once the payment is approved, sends
-     * payment_method.activated, and sets payment_source.card.payment_method_id. If the bank asks
-     * the buyer to authenticate, current_payment_action carries it; that one authentication also
-     * covers the saved card. A continuation keeps the original save choice. Checkout credentials
-     * cannot send this field, even as false. To save a card with order pay, send
-     * save_payment_method on POST /v1/orders/{order_id}/pay, which supports merchant off_session
-     * saves and checkout on_session saves; the credential determines which rules apply. Default:
-     * false.
-     */
-    "save_payment_method"?: boolean;
-    /** The wording the buyer agreed to when saving this card. Send only when save_payment_method is true, using an API key or partner token with payments.payment_methods.write, or a Dashboard session. Flint trims surrounding whitespace and stores the remaining text exactly. The trimmed wording must contain 1 to 1,000 characters and cannot contain a null character. Checkout supplies its own wording and cannot send this field. minLength: 1. pattern: ^[\t-\r    -
-    
-       ]*[^\x00\t-\r    -
-    
-       ]([^\x00]{0,998}[^\x00\t-\r    -
-    
-       ])?[\t-\r    -
-    
-       ]*$. */
-    "save_payment_method_consent_text"?: string;
-});
-/** The request body for: Confirm payment intent. */
-export type ConfirmPaymentIntentRequestInput = ({
-    /**
-     * The buyer's IP address, for risk screening, when your server pays on the buyer's behalf.
-     * Write-only. minLength: 1. maxLength: 64.
-     */
-    "buyer_ip_address"?: string;
-    /**
-     * How to complete the authentication step. Flint's API returns a Stripe client secret only for
-     * client_action_type stripe. A url action opens in a redirect, popup, or iframe; Stripe's
-     * authentication page receives what it needs to run the challenge, including the client secret
-     * for hosted 3DS2. If a payment is confirmed with a payment method Flint didn't approve, Flint
-     * doesn't count the charge, returns it to the buyer, and the payment intent ends canceled with
-     * cancellation_reason payment_returned. The Stripe secret can also confirm the payment with
-     * another card, so use it only with handleNextAction. Reader credentials do not support url;
-     * omit client_action_type or send stripe for reader payments. Defaults to url for a new
-     * confirmation; omission on a continuation keeps the existing type. Default: "url". Value
-     * enum: "url", "stripe".
-     */
-    "client_action_type"?: "url" | "stripe";
-    /**
-     * Optional expected version of this resource. A stale value returns 409 VERSION_CONFLICT with
-     * the current version. Retrieve the resource and rebuild the request before retrying. Format:
-     * uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Where Flint sends the buyer after a redirect or authentication step, adding only
-     * payment_intent_id for a payment, or payment_method_id for a setup. The completion message
-     * uses type flint.payment_action.completed and exactly that one subject key. Without it, the
-     * step ends on a Flint page that tells the parent or opener the step completed. Accepts an
-     * absolute HTTPS URL or an app return URL with a custom scheme other than http, javascript,
-     * data, file, blob, or about. Cannot contain credentials, a query, or a fragment. Query
-     * strings are deliberately excluded so credentials and provider state cannot cross Flint's
-     * payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts HTTP loopback URLs. With a
-     * checkout credential on order pay, omit payment_return_url; checkout sessions use their own
-     * configured return URL. minLength: 1. maxLength: 2048.
-     */
-    "payment_return_url"?: string;
-    /**
-     * Credential to confirm this payment. Omit it to continue with the attached source: confirm
-     * requires_confirmation, or refresh requires_action without starting another payment. Required
-     * when no source is attached. The credential you provide to pay an order: a payment source
-     * token, a saved payment method ID, or a Stripe confirmation token.
-     */
-    "payment_source"?: PaymentSourceCredentialInput;
-    /**
-     * Saves the card this confirmation collects for the standalone payment intent's customer or
-     * the owning order's customer, with usage off_session, so you can charge it later without the
-     * buyer: subscriptions, automatic invoices, or the customer's default. Send true only when the
-     * buyer agreed to that on your page. Requires customer_id on the standalone payment intent or
-     * owning order (otherwise configuration_required names that resource), a card, Apple Pay, or
-     * Google Pay credential in payment_source.stripe.confirmation_token (created with
-     * setup_future_usage off_session) or payment_source.stripe.payment_method, and
-     * payments.payment_methods.write. Flint saves the card once the payment is approved, sends
-     * payment_method.activated, and sets payment_source.card.payment_method_id. If the bank asks
-     * the buyer to authenticate, current_payment_action carries it; that one authentication also
-     * covers the saved card. A continuation keeps the original save choice. Checkout credentials
-     * cannot send this field, even as false. To save a card with order pay, send
-     * save_payment_method on POST /v1/orders/{order_id}/pay, which supports merchant off_session
-     * saves and checkout on_session saves; the credential determines which rules apply. Default:
-     * false.
-     */
-    "save_payment_method"?: boolean;
-    /** The wording the buyer agreed to when saving this card. Send only when save_payment_method is true, using an API key or partner token with payments.payment_methods.write, or a Dashboard session. Flint trims surrounding whitespace and stores the remaining text exactly. The trimmed wording must contain 1 to 1,000 characters and cannot contain a null character. Checkout supplies its own wording and cannot send this field. minLength: 1. pattern: ^[\t-\r    -
-    
-       ]*[^\x00\t-\r    -
-    
-       ]([^\x00]{0,998}[^\x00\t-\r    -
-    
-       ])?[\t-\r    -
-    
-       ]*$. */
-    "save_payment_method_consent_text"?: string;
-});
-/** A response containing `PaymentIntentWithAction` data. */
-export type ConfirmPaymentIntentResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. One payment from a
-     * buyer, standalone or as a leg of an order. amount_money is the amount requested. Once the
-     * payment is authorized, authorized_money equals amount_money (on a payment intent canceled
-     * with cancellation_reason payment_returned, the authorization Flint released) and splits into
-     * captured_money (collected), capturable_money (still on hold), and released_money (returned
-     * without being charged), so authorized_money equals the sum of those three whenever the
-     * capture is at most the authorization. An overcapture (see request_overcapture) has
-     * capturable_money and released_money zero and captured_money above authorized_money.
-     * Reconcile revenue from captured_money.
-     */
-    "data": PaymentIntentWithAction;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** The request body for: Confirm return resolution. */
-export type ConfirmReturnResolutionRequestInput = {
-    /**
-     * Version last read from the resource returned in `data` (the primary resource for a result
-     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
-     * the operation and fields being changed. Format: int64. minimum: 1.
-     */
-    "expected_version"?: number;
-};
-export type ConfirmReturnResolutionResponse = GetReturnResolutionResponse;
 /** The request body for: Connect automatic tax. */
 export type ConnectTaxConnectionRequest = {
     /**
@@ -5646,4 +5466,99 @@ export type CreateCreditNoteAllocationRequest = {
      * int64. minimum: 1.
      */
     "expected_credit_note_version"?: number;
+};
+/** The request body for: Allocate credit note. */
+export type CreateCreditNoteAllocationRequestInput = {
+    /**
+     * Credit to apply, no more than the credit note's available_money or the invoice's outstanding
+     * balance. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "amount_money": MoneyValueInput;
+    /**
+     * Credit note version last read. Optional; a stale version returns VERSION_CONFLICT. Format:
+     * int64. minimum: 1.
+     */
+    "expected_credit_note_version"?: number;
+};
+/** The request body for: Create credit note. */
+export type CreateCreditNoteRequest = {
+    /**
+     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
+     * 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * The invoice to correct. It has to be past draft and not voided. minLength: 1. Example:
+     * "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
+     */
+    "invoice_id": string;
+    /**
+     * Initial draft corrections. Omit or send [] to create an empty draft. Null is not accepted.
+     * [] (Value): {@link CreditNoteLineItemRequest}. A credit note line you supply when creating
+     * or updating a credit note: the invoice line item it credits and how much, or an existing
+     * line to keep.
+     */
+    "line_items"?: Array<CreditNoteLineItemRequest>;
+    /** Free text shown on the credit note, up to 4096 characters. minLength: 1. maxLength: 4096. */
+    "memo"?: string;
+    /**
+     * Why the invoice is being corrected: returned_goods, order_adjustment, billing_error,
+     * goodwill, or other. Shown on the credit note document. Value enum: "returned_goods",
+     * "order_adjustment", "billing_error", "goodwill", "other".
+     */
+    "reason": "returned_goods" | "order_adjustment" | "billing_error" | "goodwill" | "other" | (string & {});
+};
+/** The request body for: Create credit note. */
+export type CreateCreditNoteRequestInput = {
+    /**
+     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
+     * 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * The invoice to correct. It has to be past draft and not voided. minLength: 1. Example:
+     * "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
+     */
+    "invoice_id": string;
+    /**
+     * Initial draft corrections. Omit or send [] to create an empty draft. Null is not accepted.
+     * [] (Value): {@link CreditNoteLineItemRequestInput}. A credit note line you supply when
+     * creating or updating a credit note: the invoice line item it credits and how much, or an
+     * existing line to keep.
+     */
+    "line_items"?: Array<CreditNoteLineItemRequestInput>;
+    /** Free text shown on the credit note, up to 4096 characters. minLength: 1. maxLength: 4096. */
+    "memo"?: string;
+    /**
+     * Why the invoice is being corrected: returned_goods, order_adjustment, billing_error,
+     * goodwill, or other. Shown on the credit note document. Value enum: "returned_goods",
+     * "order_adjustment", "billing_error", "goodwill", "other".
+     */
+    "reason": "returned_goods" | "order_adjustment" | "billing_error" | "goodwill" | "other";
+};
+/** The request body for: Create a custom domain. */
+export type CreateCustomDomainRequest = {
+    /**
+     * Hostname to configure, such as checkout.example.com or account.example.com. minLength: 1.
+     * maxLength: 253.
+     */
+    "hostname": string;
+    /**
+     * Whether the hostname serves checkout pages or the customer account Flint hosts. Value enum:
+     * "checkout", "customer_account".
+     */
+    "type": "checkout" | "customer_account" | (string & {});
+};
+/** The request body for: Create a custom domain. */
+export type CreateCustomDomainRequestInput = {
+    /**
+     * Hostname to configure, such as checkout.example.com or account.example.com. minLength: 1.
+     * maxLength: 253.
+     */
+    "hostname": string;
+    /**
+     * Whether the hostname serves checkout pages or the customer account Flint hosts. Value enum:
+     * "checkout", "customer_account".
+     */
+    "type": "checkout" | "customer_account";
 };

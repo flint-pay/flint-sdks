@@ -1,6 +1,6 @@
 [Model index](../MODELS.md)
 
-# AcceptFulfillmentRequestInput to BuyerCheckoutProblemResourceInput
+# AcceptFulfillmentRequestInput to BuyerCheckoutSessionLaunchInput
 
 - [AcceptFulfillmentRequestInput](AcceptFulfillmentRequestInput.md)
 - [AcceptPartnerAppPlatformTermsRequestInput](AcceptPartnerAppPlatformTermsRequestInput.md)
@@ -77,8 +77,6 @@
 - [BalanceUpdatedMerchantEventInput](BalanceUpdatedMerchantEventInput.md)
 - [BillingContactInput](BillingContactInput.md)
 - [BillingContactPreviousAttributesInput](BillingContactPreviousAttributesInput.md)
-- [BlockFailedAttemptSignalsResponseInput](BlockFailedAttemptSignalsResponseInput.md)
-- [BlockFailedAttemptSignalsResultInput](BlockFailedAttemptSignalsResultInput.md)
 - [BrandingSettingsInput](BrandingSettingsInput.md)
 - [BrandingSettingsRequestInput](BrandingSettingsRequestInput.md)
 - [BundleInput](BundleInput.md)
@@ -102,4 +100,6 @@
 - [BuyerCapabilitiesInput](BuyerCapabilitiesInput.md)
 - [BuyerCapabilitiesRequestInput](BuyerCapabilitiesRequestInput.md)
 - [BuyerCheckoutProblemResourceInput](BuyerCheckoutProblemResourceInput.md)
+- [BuyerCheckoutSessionInput](BuyerCheckoutSessionInput.md)
+- [BuyerCheckoutSessionLaunchInput](BuyerCheckoutSessionLaunchInput.md)
 

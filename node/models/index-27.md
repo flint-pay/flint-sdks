@@ -1,15 +1,7 @@
 [Model index](../MODELS.md)
 
-# OrderDeliveryDestinationRecipientRequestInput to OrderPartiallyPaidMerchantEvent
+# OrderDiscountPreviousAttributes to OrderPaymentIntentSelection
 
-- [OrderDeliveryDestinationRecipientRequestInput](OrderDeliveryDestinationRecipientRequestInput.md)
-- [OrderDeliveryDestinationRequest](OrderDeliveryDestinationRequest.md)
-- [OrderDeliveryDestinationRequestInput](OrderDeliveryDestinationRequestInput.md)
-- [OrderDeliveryRequest](OrderDeliveryRequest.md)
-- [OrderDeliveryRequestInput](OrderDeliveryRequestInput.md)
-- [OrderDeliverySummary](OrderDeliverySummary.md)
-- [OrderDeliverySummaryPreviousAttributes](OrderDeliverySummaryPreviousAttributes.md)
-- [OrderDiscount](OrderDiscount.md)
 - [OrderDiscountPreviousAttributes](OrderDiscountPreviousAttributes.md)
 - [OrderDraftLineItemInventoryDemandRequest](OrderDraftLineItemInventoryDemandRequest.md)
 - [OrderDraftLineItemInventoryDemandRequestInput](OrderDraftLineItemInventoryDemandRequestInput.md)
@@ -102,4 +94,12 @@
 - [OrderPaidMerchantEvent](OrderPaidMerchantEvent.md)
 - [OrderPartiallyPaidInstalledMerchantsEvent](OrderPartiallyPaidInstalledMerchantsEvent.md)
 - [OrderPartiallyPaidMerchantEvent](OrderPartiallyPaidMerchantEvent.md)
+- [OrderPartiallyRefundedInstalledMerchantsEvent](OrderPartiallyRefundedInstalledMerchantsEvent.md)
+- [OrderPartiallyRefundedMerchantEvent](OrderPartiallyRefundedMerchantEvent.md)
+- [OrderPaymentAttempt](OrderPaymentAttempt.md)
+- [OrderPaymentAttemptListResponse](OrderPaymentAttemptListResponse.md)
+- [OrderPaymentAttemptPaymentMethodSave](OrderPaymentAttemptPaymentMethodSave.md)
+- [OrderPaymentAttemptPaymentMethodSavePreviousAttributes](OrderPaymentAttemptPaymentMethodSavePreviousAttributes.md)
+- [OrderPaymentAttemptResponse](OrderPaymentAttemptResponse.md)
+- [OrderPaymentIntentSelection](OrderPaymentIntentSelection.md)
 

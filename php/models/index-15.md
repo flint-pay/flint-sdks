@@ -1,12 +1,7 @@
 [Model index](../MODELS.md)
 
-# GiftCardFundingSourcePreviousAttributesInput to ImportEntryResourceInput
+# GiftCardImportAllowanceInput to ImportProductInputOptionedInput
 
-- [GiftCardFundingSourcePreviousAttributesInput](GiftCardFundingSourcePreviousAttributesInput.md)
-- [GiftCardFundingSourceRequestInput](GiftCardFundingSourceRequestInput.md)
-- [GiftCardFundingSourceStoreCreditInput](GiftCardFundingSourceStoreCreditInput.md)
-- [GiftCardFundingSourceStoreCreditPreviousAttributesInput](GiftCardFundingSourceStoreCreditPreviousAttributesInput.md)
-- [GiftCardFundingSourceStoreCreditRequestInput](GiftCardFundingSourceStoreCreditRequestInput.md)
 - [GiftCardImportAllowanceInput](GiftCardImportAllowanceInput.md)
 - [GiftCardImportAllowanceCanceledEventInput](GiftCardImportAllowanceCanceledEventInput.md)
 - [GiftCardImportAllowanceCreatedEventInput](GiftCardImportAllowanceCreatedEventInput.md)
@@ -102,4 +97,9 @@
 - [ImportEntryRejectionDetailInput](ImportEntryRejectionDetailInput.md)
 - [ImportEntryRemovalInput](ImportEntryRemovalInput.md)
 - [ImportEntryResourceInput](ImportEntryResourceInput.md)
+- [ImportGiftCardFundingInput](ImportGiftCardFundingInput.md)
+- [ImportGiftCardRequestInput](ImportGiftCardRequestInput.md)
+- [ImportListResponseInput](ImportListResponseInput.md)
+- [ImportOpeningStockRequestInput](ImportOpeningStockRequestInput.md)
+- [ImportProductInputOptionedInput](ImportProductInputOptionedInput.md)
 

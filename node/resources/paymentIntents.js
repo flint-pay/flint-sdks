@@ -5,28 +5,16 @@ export function defaultCredentials() { return configuredDefaultCredentials({"env
 export function workloadIdentityCredentials(options) { return configuredWorkloadIdentityCredentials({"environment":{"apiKey":"FLINT_API_KEY","token":"FLINT_ACCESS_TOKEN"},"mode":"merchant","scheme":"BearerAuth","workloadIdentity":{"credentialParameter":"workload_identity_id","envPrefix":"FLINT","tokenPath":"/v1/oauth/token"}}, options, "https://api.withflintpay.com" ?? undefined); }
 import { runtimeFromPlan, modelFromCodec, isKnownCodec, verifyWebhookFromPlan, verifyWebhookAsyncFromPlan } from '../runtime.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
-import r0 from '../descriptors/resources/paymentIntents.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
+import r0 from '../descriptors/resources/paymentIntents.js?sdk=6bd22e863c97dc007cdfffc88e81d1f1d904059d5c3528fc7f5d382223c84843';
 import { DescriptorSource } from '../descriptor-source.js';
-import settings from '../descriptors/settings.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
+import settings from '../descriptors/settings.js?sdk=6bd22e863c97dc007cdfffc88e81d1f1d904059d5c3528fc7f5d382223c84843';
 
-const _sdkDescriptors = new DescriptorSource(settings, {["blockPaymentIntentAttemptSignals"]:r0,["cancelPaymentIntent"]:r0,["capturePaymentIntent"]:r0,["confirmPaymentIntent"]:r0,["createPaymentIntent"]:r0,["getPaymentIntent"]:r0,["listPaymentIntentActivities"]:r0,["listPaymentIntents"]:r0,["sendPaymentIntentReceipt"]:r0,["updatePaymentIntent"]:r0});
+const _sdkDescriptors = new DescriptorSource(settings, {["cancelPaymentIntent"]:r0,["capturePaymentIntent"]:r0,["confirmPaymentIntent"]:r0,["createPaymentIntent"]:r0,["getPaymentIntent"]:r0,["listPaymentIntentActivities"]:r0,["listPaymentIntents"]:r0,["sendPaymentIntentReceipt"]:r0,["updatePaymentIntent"]:r0});
 export class Client {
 #runtime;
 constructor(options = {}) {
 this.#runtime = runtimeFromPlan(_sdkDescriptors, options);
 this.paymentIntents = Object.freeze({
-      blockAttemptSignals: async (payment_intent_id, payment_attempt_id, params, options) => this.#runtime.request("blockPaymentIntentAttemptSignals", _sdkRequestInput([
-  "payment_intent_id",
-  "payment_attempt_id"
-], [payment_intent_id, payment_attempt_id], [
-  "Flint-Merchant-Id",
-  "Flint-Mode",
-  "Flint-Sandbox-Id"
-], false, false, params, [
-  "Idempotency-Key",
-  "Flint-Version",
-  "X-Request-Id"
-]), options).then(result => _sdkPayload(result, ["data"], (result, path) => this.#runtime.decodePayload("blockPaymentIntentAttemptSignals", result, path))),
       cancel: async (payment_intent_id, params, options) => this.#runtime.request("cancelPaymentIntent", _sdkRequestInput([
   "payment_intent_id"
 ], [payment_intent_id], [
@@ -135,7 +123,7 @@ this.paymentIntents = Object.freeze({
   "has_failed_attempts",
   "payment_link_id",
   "shop_id",
-  "decline_code",
+  "failure_code",
   "card_fingerprint",
   "buyer_ip_address",
   "card_last4",
@@ -163,8 +151,7 @@ this.paymentIntents = Object.freeze({
   "expand",
   "Flint-Merchant-Id",
   "Flint-Mode",
-  "Flint-Sandbox-Id",
-  "failure_code"
+  "Flint-Sandbox-Id"
 ], false, false, params, [
   "Flint-Version",
   "X-Request-Id"
@@ -181,7 +168,7 @@ this.paymentIntents = Object.freeze({
   "has_failed_attempts",
   "payment_link_id",
   "shop_id",
-  "decline_code",
+  "failure_code",
   "card_fingerprint",
   "buyer_ip_address",
   "card_last4",
@@ -209,8 +196,7 @@ this.paymentIntents = Object.freeze({
   "expand",
   "Flint-Merchant-Id",
   "Flint-Mode",
-  "Flint-Sandbox-Id",
-  "failure_code"
+  "Flint-Sandbox-Id"
 ], false, false, params, [
   "Flint-Version",
   "X-Request-Id"
@@ -227,7 +213,7 @@ this.paymentIntents = Object.freeze({
   "has_failed_attempts",
   "payment_link_id",
   "shop_id",
-  "decline_code",
+  "failure_code",
   "card_fingerprint",
   "buyer_ip_address",
   "card_last4",
@@ -255,8 +241,7 @@ this.paymentIntents = Object.freeze({
   "expand",
   "Flint-Merchant-Id",
   "Flint-Mode",
-  "Flint-Sandbox-Id",
-  "failure_code"
+  "Flint-Sandbox-Id"
 ], false, false, params, [
   "Flint-Version",
   "X-Request-Id"
@@ -304,7 +289,6 @@ export { makePaymentSourceCredentialReader } from '../models/PaymentSourceCreden
 export { makePaymentSourceCredentialStripeConfirmationToken } from '../models/PaymentSourceCredentialStripeConfirmationToken.js';
 export { makePaymentSourceCredentialStripePaymentMethod } from '../models/PaymentSourceCredentialStripePaymentMethod.js';
 export { makePaymentSplitRequest } from '../models/PaymentSplitRequest.js';
-export { makePlatformFeeMoney } from '../models/PlatformFeeMoney.js';
 export { makePlatformFeeRequest } from '../models/PlatformFeeRequest.js';
 export { makeReaderPaymentSourceTip } from '../models/ReaderPaymentSourceTip.js';
 export { makeSendPaymentIntentReceiptRequest } from '../models/SendPaymentIntentReceiptRequest.js';

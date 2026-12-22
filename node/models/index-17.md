@@ -1,12 +1,7 @@
 [Model index](../MODELS.md)
 
-# ErrorEnvelope to GetReturnPolicyResponse
+# ErrorResourceReferencePreviousAttributes to GiftCard
 
-- [ErrorEnvelope](ErrorEnvelope.md)
-- [ErrorObject](ErrorObject.md)
-- [ErrorRemediation](ErrorRemediation.md)
-- [ErrorRemediationPreviousAttributes](ErrorRemediationPreviousAttributes.md)
-- [ErrorResourceReference](ErrorResourceReference.md)
 - [ErrorResourceReferencePreviousAttributes](ErrorResourceReferencePreviousAttributes.md)
 - [ExpandedCustomerSummary](ExpandedCustomerSummary.md)
 - [ExpandedCustomerSummaryPreviousAttributes](ExpandedCustomerSummaryPreviousAttributes.md)
@@ -33,7 +28,6 @@
 - [ExpandedSubscriptionSummary](ExpandedSubscriptionSummary.md)
 - [ExpandedSubscriptionSummaryPreviousAttributes](ExpandedSubscriptionSummaryPreviousAttributes.md)
 - [FailedPaymentAttempt](FailedPaymentAttempt.md)
-- [FailedPaymentAttemptPreviousAttributes](FailedPaymentAttemptPreviousAttributes.md)
 - [FailFulfillmentRequest](FailFulfillmentRequest.md)
 - [FailFulfillmentRequestInput](FailFulfillmentRequestInput.md)
 - [File](File.md)
@@ -102,4 +96,10 @@
 - [GetReturnInspectionResponse](GetReturnInspectionResponse.md)
 - [GetReturnLineItemResponse](GetReturnLineItemResponse.md)
 - [GetReturnPolicyResponse](GetReturnPolicyResponse.md)
+- [GetReturnPolicyRevisionResponse](GetReturnPolicyRevisionResponse.md)
+- [GetReturnReasonResponse](GetReturnReasonResponse.md)
+- [GetReturnReceiptResponse](GetReturnReceiptResponse.md)
+- [GetReturnResolutionResponse](GetReturnResolutionResponse.md)
+- [GetReturnResponse](GetReturnResponse.md)
+- [GiftCard](GiftCard.md)
 

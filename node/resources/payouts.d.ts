@@ -1,7 +1,14 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { Payout, PayoutListResponse, PayoutResponse, PayoutsCancelParams, PayoutsCreateParams } from '../declarations/types-60.js';
-import type { PayoutsGetParams, PayoutsListParams } from '../declarations/types-61.js';
+import type {
+    Payout,
+    PayoutListResponse,
+    PayoutResponse,
+    PayoutsCancelParams,
+    PayoutsCreateParams,
+    PayoutsGetParams,
+    PayoutsListParams
+} from '../declarations/types-60.js';
 import type { RequestOptions } from '../declarations/types-67.js';
 import type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
@@ -23,12 +30,13 @@ export type {
     Payout,
     PayoutResponse,
     PayoutsCreateParams,
+    PayoutsGetParams,
+    PayoutsListParams,
     PayoutListResponse,
     PayoutTraceID
 } from '../declarations/types-60.js';
 export type { RequestOptions } from '../declarations/types-67.js';
 export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-87.js';
-export type { PayoutsGetParams, PayoutsListParams } from '../declarations/types-61.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CancelPayoutRequestInput } from '../declarations/types-5.js';
 export type { AuthMode } from '../declarations/types-1.js';
@@ -38,8 +46,8 @@ export type { ResourceReference, ResponseMeta, ResponseWarning } from '../declar
 export type { MetadataMap, MetadataRequestInput } from '../declarations/types-48.js';
 export type { ExpandedPayoutSummary, ExpandedPayoutDestinationSummary } from '../declarations/types-28.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
-export type { CreatePayoutRequestInput } from '../declarations/types-14.js';
-export { makeCancelPayoutRequest } from '../declarations/types-88.js';
+export type { CreatePayoutRequestInput } from '../declarations/types-13.js';
+export { makeCancelPayoutRequest } from '../declarations/types-87.js';
 export { makeCreatePayoutRequest } from '../declarations/types-91.js';
 export { makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
 export interface PayoutsResource {

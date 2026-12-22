@@ -1,14 +1,16 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { PaymentMethod, PaymentMethodListResponse, PaymentMethodResponse } from '../declarations/types-58.js';
 import type {
+    PaymentMethod,
+    PaymentMethodListResponse,
+    PaymentMethodResponse,
     PaymentMethodWithSetup,
     PaymentMethodsCreateParams,
     PaymentMethodsDeleteParams,
     PaymentMethodsGetParams,
     PaymentMethodsListParams,
     PaymentMethodsSimulateParams
-} from '../declarations/types-59.js';
+} from '../declarations/types-58.js';
 import type { RequestOptions } from '../declarations/types-67.js';
 import type { SavePaymentMethodResponse } from '../declarations/types-73.js';
 import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
@@ -30,16 +32,19 @@ export type {
     PaymentMethodsCreateParams,
     PaymentMethodWithSetup,
     PaymentMethodsDeleteParams,
+    PaymentMethod,
+    PaymentMethodResponse,
     PaymentMethodsGetParams,
     PaymentMethodsListParams,
+    PaymentMethodListResponse,
     PaymentMethodsSimulateParams,
-    PaymentSourceCredentialStripePaymentMethodInput
-} from '../declarations/types-59.js';
+    PaymentMethodConsent
+} from '../declarations/types-58.js';
 export type { RequestOptions } from '../declarations/types-67.js';
 export type { SavePaymentMethodResponse, SavePaymentMethodRequestInput } from '../declarations/types-73.js';
-export type { PaymentMethod, PaymentMethodResponse, PaymentMethodListResponse, PaymentMethodConsent } from '../declarations/types-58.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { ClientOptions } from '../declarations/types-8.js';
+export type { PaymentSourceCredentialStripePaymentMethodInput } from '../declarations/types-59.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
 export type {
@@ -60,7 +65,7 @@ export { makeSavePaymentMethodRequest, makeSimulatePaymentMethodRequest } from '
 export interface PaymentMethodsResource {
     /**
  * Gets Stripe.js collection configuration or saves a card collected on the connected account. Send
- * stripe_payment_method after collection to confirm the setup. Complete issuer authentication if
+ * payment_source after collection to confirm the setup. Complete issuer authentication if
  * client_setup carries a handle_next_action action. A declined card returns status failed with the
  * failure in last_payment_error.
  *

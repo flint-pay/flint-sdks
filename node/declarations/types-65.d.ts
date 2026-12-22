@@ -1,23 +1,17 @@
-import type {
-    PublicCatalogModifierInputCatalog,
-    PublicCatalogModifierInputText,
-    PublicCatalogModifierInputCatalogInput,
-    PublicCatalogModifierInputTextInput
-} from './types-64.js';
-import type { TextModifierRequest, ThemeConfig, TextModifierConfigRequest } from './types-81.js';
-import type { CatalogSalePrice, CheckoutCustomTextConfig } from './types-6.js';
+import type { CheckoutMerchantSupport } from './types-7.js';
+import type { CheckoutTheme } from './types-8.js';
 import type { Image } from './types-33.js';
+import type { PaymentLinkSubscriptionPreview } from './types-58.js';
+import type { PublicPaymentLink, PublicCatalogOption, PublicCatalogVariant } from './types-64.js';
+import type { BundleComponentVariantSummary } from './types-1.js';
+import type { CatalogSalePrice } from './types-6.js';
 import type { InventoryAvailability } from './types-34.js';
 import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-49.js';
 import type { SelectedProductOption } from './types-73.js';
-import type { CheckoutPaymentConfig, CheckoutMerchantSupport } from './types-7.js';
-import type { LegalSettings } from './types-41.js';
-import type { PaymentLinkCustomField, PaymentLinkEventConfig, PaymentLinkLineItem } from './types-57.js';
-import type { ResponseMeta } from './types-68.js';
-import type { CheckoutTheme } from './types-8.js';
-import type { PaymentLinkSubscriptionPreview } from './types-58.js';
-import type { BundleComponentVariantSummary } from './types-1.js';
+import type { TextModifierConfigRequest } from './types-81.js';
 import type { ProductPriceRange } from './types-62.js';
+import type { ResponseMeta } from './types-68.js';
+import type { LegalSettings } from './types-41.js';
 import type { ReturnPolicyRevisionRequest, ReturnPolicyRevisionRequestInput } from './types-70.js';
 import type { GetReturnPolicyResponse } from './types-30.js';
 import type { MetadataMap, MerchantWebhookEnvelope } from './types-48.js';
@@ -28,320 +22,7 @@ import type { DisputesAcceptParams } from './types-28.js';
 import type { CreateReaderRequestInput } from './types-14.js';
 import type { SimulateReaderRequestInput } from './types-75.js';
 import type { UpdateReaderRequestInput } from './types-84.js';
-/** A buyer's modifier choice for one line of a checkout started without an API key. */
-export type PublicCatalogModifierRequest = ({
-    /**
-     * ID of the modifier option the buyer chose. Required for `type: catalog`; omit for `type:
-     * text`. minLength: 1. Example: "mod_01KEZF7C00SAWDZBQJX5H0XW1S".
-     */
-    "modifier_id"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "quantity"?: number;
-    /**
-     * The text the buyer entered for a text modifier group. Required for `type: text`; omit for
-     * `type: catalog`. The text a buyer entered for a text modifier group.
-     */
-    "text"?: TextModifierRequest;
-    /** Selects a catalog modifier or a text modifier. Value enum: "catalog", "text". */
-    "type": "catalog" | "text" | (string & {});
-})
-    & ((Exclude<PublicCatalogModifierInputCatalog & object, readonly unknown[]>)
-    | (Exclude<PublicCatalogModifierInputText & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-/** A buyer's modifier choice for one line of a checkout started without an API key. */
-export type PublicCatalogModifierRequestInput = ({
-    /**
-     * ID of the modifier option the buyer chose. Required for `type: catalog`; omit for `type:
-     * text`. minLength: 1. Example: "mod_01KEZF7C00SAWDZBQJX5H0XW1S".
-     */
-    "modifier_id"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "quantity"?: number;
-    /**
-     * The text the buyer entered for a text modifier group. Required for `type: text`; omit for
-     * `type: catalog`. The text a buyer entered for a text modifier group.
-     */
-    "text"?: PublicCatalogTextModifierRequestInput;
-    /** Selects a catalog modifier or a text modifier. Value enum: "catalog", "text". */
-    "type": "catalog" | "text";
-})
-    & ((Exclude<PublicCatalogModifierInputCatalogInput & object, readonly unknown[]>)
-    | (Exclude<PublicCatalogModifierInputTextInput & object, readonly unknown[]>));
-/** An active product option, with the values its available variants use. */
-export type PublicCatalogOption = {
-    /** Product option name, such as Size or Color. */
-    "name": string;
-    /** ID of the product option. Example: "opt_01KEZF7C008R5Q9BG9B4B4KQH8". */
-    "option_id": string;
-    /**
-     * Values used by at least one available variant, in product option value position order. []
-     * (Value): {@link PublicCatalogOptionValue}. A product option value used by an available
-     * variant.
-     */
-    "values": Array<PublicCatalogOptionValue>;
-};
-/** A product option value used by an available variant. */
-export type PublicCatalogOptionValue = {
-    /** ID of the product option value. Example: "optv_01KEZF7C0078SVZ1T7PVRXQK7F". */
-    "option_value_id": string;
-    /** Product option value shown to the buyer, such as M or Blue. */
-    "value": string;
-};
-/** The text a buyer entered for a text modifier group. */
-export type PublicCatalogTextModifierRequestInput = {
-    /**
-     * ID of the text modifier group the buyer answered. minLength: 1. Example:
-     * "mg_01KEZF7C00XKJJATARG7KDBYM9".
-     */
-    "modifier_group_id": string;
-    /** The text the buyer entered. minLength: 1. */
-    "value": string;
-};
-/**
- * A variant that can be sold now, with its current price, options, image, modifiers, and advisory
- * stock state.
- */
-export type PublicCatalogVariant = {
-    /**
-     * Modifier groups available for this variant's effective modifier set. Omitted when the
-     * variant has none. [] (Value): {@link PublicResolvedModifierGroup}. A modifier group as
-     * resolved for a payment link line item, with its selection limits, display flags, and options
-     * or text settings.
-     */
-    "available_modifiers"?: Array<PublicResolvedModifierGroup>;
-    /**
-     * Current catalog reference unit price for sale display. Null when no variant compare-at price
-     * is set. Does not affect the amount charged. anyOf[1] (Value): {@link MoneyValue}. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code. anyOf[2] (Value):
-     * null.
-     */
-    "compare_at_price_money": ((MoneyValue) | (null));
-    /**
-     * Effective primary variant image, inherited from the product when the variant has none.
-     * Omitted when neither has an image. An image with its URL, size, and alt text.
-     */
-    "image"?: Image;
-    /**
-     * Current stock in purchase units for this variant. Use `is_sold_out` to check the line's
-     * minimum quantity. Routed inventory and license key stock for one order line, computed at
-     * read time. Reads hold no stock.
-     */
-    "inventory_availability"?: InventoryAvailability;
-    /**
-     * True when tracked inventory or the license key pool cannot supply the starting quantity.
-     * Uses the minimum quantity when the buyer can adjust the quantity. For a tracked variant that
-     * needs a delivery quote, the configured inventory routing source must supply that quantity
-     * for at least one offered delivery method. For a variant that needs no quote, stock alone
-     * decides. Shipping can use remaining backorder capacity. Pickup requires physical stock.
-     * Availability is advisory. Reads and checkout resolution do not hold stock.
-     */
-    "is_sold_out": boolean;
-    /** Order line name for this variant: the product name plus the variant label. */
-    "name": string;
-    /**
-     * Identifier of the product the offered variant belongs to. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id": string;
-    /**
-     * Default quantity breaks for this variant. Use the largest `minimum_quantity` at or below the
-     * quantity on the order line. An empty array uses the base price. [] (Value): {@link
-     * QuantityPriceBreak}. A net unit price that applies when one catalog line reaches
-     * minimum_quantity.
-     */
-    "quantity_price_breaks": Array<QuantityPriceBreak>;
-    /**
-     * Pre-tax price previews for current automatic promotions that apply to this line on its own,
-     * before modifiers and other cart adjustments. Omitted when there is no preview. Checkout
-     * evaluates eligibility and totals for the full order. [] (Value): {@link CatalogSalePrice}.
-     * Pre-tax price previews for current automatic promotions that apply to this line on its own,
-     * before modifiers and other cart adjustments. Omitted when there is no preview. Checkout
-     * evaluates eligibility and totals for the full order.
-     */
-    "sale_prices"?: Array<CatalogSalePrice>;
-    /**
-     * The variant's product option values, in product option position order. Empty when the
-     * product has no options. [] (Value): {@link SelectedProductOption}. An option and value
-     * chosen for a product variant, such as size Large.
-     */
-    "selected_options": Array<SelectedProductOption>;
-    /**
-     * Current catalog base unit price. Monetary amount represented as integer minor units plus an
-     * ISO 4217 currency code.
-     */
-    "unit_price_money": MoneyValue;
-    /** ID of the offered product variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". */
-    "variant_id": string;
-};
-/** A temporary link for downloading a generated report. */
-export type PublicDownload = {
-    /**
-     * When the download stops working: 24 hours after the report succeeded. The report keeps
-     * status succeeded and this download object afterward; create a new report to get the file
-     * again. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "expires_at": string;
-    /**
-     * Identifier of this download, the last segment of url. pattern: ^rdl_[0-9A-HJKMNP-TV-Z]{26}$.
-     * Example: "rdl_01KEZF7C003GGGDW1N5QT46JDZ".
-     */
-    "report_download_id": string;
-    /**
-     * Flint API URL for the file, not the file itself. Call it with the same API key; Flint
-     * answers 307 with a redirect to a private file URL that works for a few minutes. Request url
-     * again each time you need the file.
-     */
-    "url": string;
-};
-export type PublicDownloadPreviousAttributes = {
-    /**
-     * When the download stops working: 24 hours after the report succeeded. The report keeps
-     * status succeeded and this download object afterward; create a new report to get the file
-     * again. anyOf[1] (Value): string. When the download stops working: 24 hours after the report
-     * succeeded. The report keeps status succeeded and this download object afterward; create a
-     * new report to get the file again. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * anyOf[2] (Value): null.
-     */
-    "expires_at"?: ((string) | (null));
-    /**
-     * Identifier of this download, the last segment of url. anyOf[1] (Value): string. Identifier
-     * of this download, the last segment of url. pattern: ^rdl_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "rdl_01KEZF7C003GGGDW1N5QT46JDZ". anyOf[2] (Value): null.
-     */
-    "report_download_id"?: ((string) | (null));
-    /**
-     * Flint API URL for the file, not the file itself. Call it with the same API key; Flint
-     * answers 307 with a redirect to a private file URL that works for a few minutes. Request url
-     * again each time you need the file. anyOf[1] (Value): string. Flint API URL for the file, not
-     * the file itself. Call it with the same API key; Flint answers 307 with a redirect to a
-     * private file URL that works for a few minutes. Request url again each time you need the
-     * file. anyOf[2] (Value): null.
-     */
-    "url"?: ((string) | (null));
-};
-/**
- * The buyer-facing view of a payment link, with its line items, custom fields, legal and payment
- * settings, and status.
- */
-export type PublicPaymentLink = {
-    /** Number of paid checkout sessions started from this link. Format: int32. */
-    "completed_count": number;
-    /**
-     * Questions buyers answer before paying. Answers are recorded on the order and checkout
-     * session in `custom_field_answers`. [] (Value): {@link PaymentLinkCustomField}. A custom
-     * field on a payment link that collects an answer from the buyer.
-     */
-    "custom_fields"?: Array<PaymentLinkCustomField>;
-    /**
-     * Custom text for checkouts started from this link. Custom text shown in checkout: an order
-     * summary message and a shipping address label.
-     */
-    "custom_text"?: CheckoutCustomTextConfig;
-    /** Text about what the link sells, returned to buyers when they open it. */
-    "description"?: string;
-    /**
-     * Largest amount a buyer can give on a donation link. Must be greater than zero and greater
-     * than or equal to donation_min_amount_money. Omit on create for no maximum. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "donation_max_amount_money"?: MoneyValue;
-    /**
-     * Smallest amount a buyer can give on a donation link. Monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code.
-     */
-    "donation_min_amount_money"?: MoneyValue;
-    /**
-     * Amounts a donation link offers as one-tap choices. Use the same currency for all suggested
-     * amounts and both bounds. [] (Value): {@link MoneyValue}. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code.
-     */
-    "donation_suggested_amount_money_options"?: Array<MoneyValue>;
-    /**
-     * Event details for an `event` link: when and where it takes place and how many tickets it
-     * sells. Event settings on an event payment link, such as its date, venue, ticket limit, and
-     * ticket emails.
-     */
-    "event_config"?: PaymentLinkEventConfig;
-    /** Image shown to buyers with the link. An image with its URL, size, and alt text. */
-    "image"?: Image;
-    /** Message to show the buyer when the link is inactive. */
-    "inactive_message"?: string;
-    /**
-     * The terms and policy links checkouts started from this link show the buyer. Legal settings
-     * for a checkout: whether buyers must accept terms, and links to the terms, refund policy,
-     * shipping policy, and contract.
-     */
-    "legal"?: LegalSettings;
-    /**
-     * What the link sells. [] (Value): {@link PaymentLinkLineItem}. A line item on a payment link.
-     */
-    "line_items"?: Array<PaymentLinkLineItem>;
-    /**
-     * Most payments the link accepts, counted by `completed_count`. Absent means no limit. Once
-     * the limit is reached, resolving the link fails with a request error. It can't be set below
-     * `completed_count`. Format: int32.
-     */
-    "max_completions"?: number;
-    /** Name of the payment link. */
-    "name": string;
-    /** ID of the payment link. Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM". */
-    "payment_link_id": string;
-    /** What kind of link this is. Value enum: "standard", "donation", "event". */
-    "payment_link_type"?: "standard" | "donation" | "event" | (string & {});
-    /**
-     * Payment options for checkouts started from this link. Payment settings for a checkout: the
-     * enabled payment options and a note shown with payment.
-     */
-    "payments"?: CheckoutPaymentConfig;
-    /**
-     * RFC3339 timestamp after which the link stops starting checkouts and resolve fails with
-     * `ACTION_NOT_ALLOWED` and reason `not_offered`. Unset means sales do not end on their own,
-     * except that an event link without sales_end_at stops selling at event_config.event_at. A
-     * checkout opened before the end can still start payment for up to 15 minutes after it.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "sales_end_at"?: string;
-    /**
-     * RFC3339 timestamp when buyers can first start a checkout from this link. Stored to
-     * nanosecond precision. Before it, resolve fails with ACTION_NOT_ALLOWED and reason
-     * sales_not_started. Must be earlier than the link’s sales end, including the event start when
-     * no explicit end is set. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "sales_start_at"?: string;
-    /** Whether the link can start new checkouts. Value enum: "active", "inactive". */
-    "status": "active" | "inactive" | (string & {});
-    /** ID of the subscription plan the link sells. Example: "plan_01KEZF7C004CY5ZR33XST2AASV". */
-    "subscription_plan_id"?: string;
-    /**
-     * The title and colors for checkouts started from this link, over your branding settings.
-     * Colors and title applied to a payment link's checkout page.
-     */
-    "theme"?: ThemeConfig;
-    /**
-     * Current version of this resource's owned state. Send it as `expected_version` when changing
-     * the resource to reject a stale write. Format: int64.
-     */
-    "version": number;
-};
-/** A response containing `PublicPaymentLinkResult` data. */
-export type PublicPaymentLinkResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. The result of resolving
-     * a public payment link: the link, merchant branding, availability, resolved line items, and a
-     * resolution context for starting checkout.
-     */
-    "data": PublicPaymentLinkResult;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
+import type { InventoryProvenanceRequest } from './types-35.js';
 /**
  * The result of resolving a public payment link: the link, merchant branding, availability,
  * resolved line items, and a resolution context for starting checkout.
@@ -362,8 +43,6 @@ export type PublicPaymentLinkResult = {
      * from the session or link theme or the merchant's branding settings.
      */
     "checkout_theme"?: CheckoutTheme;
-    /** True before the payment link’s scheduled sales start. Omitted otherwise. */
-    "is_before_sales_start"?: boolean;
     /**
      * True when the link's sales end has passed: payment_link.sales_end_at, or
      * event_config.event_at for an event link without sales_end_at. Resolve then fails with
@@ -421,15 +100,11 @@ export type PublicPaymentLinkResult = {
      */
     "resolved_line_items"?: Array<PublicResolvedLineItemInfo>;
     /**
-     * When to reread this page for the next scheduled automatic line promotion start or end.
-     * Omitted when no change is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * When the sale prices in this response expire, at the next scheduled automatic line promotion
+     * start or end. Read the page again at that time. Omitted when no change is scheduled. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z".
      */
     "sale_prices_expires_at"?: string;
-    /**
-     * When to reread this page for the next scheduled automatic line promotion start or end.
-     * Omitted when no change is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "sale_prices_refresh_at"?: string;
     /**
      * Whether Flint's hosted pages show the Powered by Flint mark for this merchant. `false` when
      * the merchant's agreement with Flint removes it.
@@ -918,15 +593,11 @@ export type PublicShopResult = {
     /** Resolution context expiry. Format: date-time. Example: "2026-08-02T16:00:00Z". */
     "resolution_context_expires_at": string;
     /**
-     * When to reread this page for the next scheduled automatic line promotion start or end.
-     * Omitted when no change is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * When the sale prices in this response expire, at the next scheduled automatic line promotion
+     * start or end. Read the page again at that time. Omitted when no change is scheduled. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z".
      */
     "sale_prices_expires_at"?: string;
-    /**
-     * When to reread this page for the next scheduled automatic line promotion start or end.
-     * Omitted when no change is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "sale_prices_refresh_at"?: string;
     /** Shop details. Buyer-facing shop. */
     "shop": PublicShop;
     /** Whether the hosted shop shows the Flint mark. */
@@ -3293,4 +2964,1160 @@ export type ReadinessMerchantAccountSessionPreviousAttributes = {
         | "statement_descriptor"
         | (string & {})>)
         | (null));
+};
+/** An optional payment processor recommendation and the actions available to complete it. */
+export type ReadinessRecommendation = {
+    /**
+     * Actions to complete this recommendation. Empty when no action is available. On
+     * merchant-owned accounts, the merchant uses the provider dashboard. On Flint-owned accounts,
+     * follow the action to create a merchant account session or complete verification in the Flint
+     * Dashboard. A session for `additional_account_information` collects current and future
+     * requirements without targeting specific fields. [] (Value): {@link ReadinessAction}. A step
+     * to advance readiness or complete a recommendation, with the party who takes it (`owner`) and
+     * any required fields.
+     */
+    "next_actions": Array<ReadinessAction>;
+    /**
+     * Flint requirement code. `identity_verification` means the person responsible for the account
+     * can verify their identity with the payment processor. New codes can appear. Treat an unknown
+     * code as `additional_account_information`. Value enum: "additional_account_information",
+     * "business_address", "business_description", "business_directors", "business_executives",
+     * "business_name", "business_owners", "business_phone", "business_support_email",
+     * "business_support_phone", "business_support_url", "business_tax_id",
+     * "business_verification_document", "business_website", "identity_verification",
+     * "merchant_category_code", "owner_address", "owner_additional_identity_document",
+     * "owner_date_of_birth", "owner_first_name", "owner_identity_document", "owner_last_name",
+     * "owner_tax_id_last_four", "payout_destination", "payout_destination_ownership_document",
+     * "representative_address", "representative_additional_identity_document",
+     * "representative_date_of_birth", "representative_email", "representative_first_name",
+     * "representative_identity_document", "representative_last_name", "representative_phone",
+     * "representative_tax_id", "representative_tax_id_last_four", "terms_acceptance",
+     * "statement_descriptor".
+     */
+    "requirement": "additional_account_information"
+        | "business_address"
+        | "business_description"
+        | "business_directors"
+        | "business_executives"
+        | "business_name"
+        | "business_owners"
+        | "business_phone"
+        | "business_support_email"
+        | "business_support_phone"
+        | "business_support_url"
+        | "business_tax_id"
+        | "business_verification_document"
+        | "business_website"
+        | "identity_verification"
+        | "merchant_category_code"
+        | "owner_address"
+        | "owner_additional_identity_document"
+        | "owner_date_of_birth"
+        | "owner_first_name"
+        | "owner_identity_document"
+        | "owner_last_name"
+        | "owner_tax_id_last_four"
+        | "payout_destination"
+        | "payout_destination_ownership_document"
+        | "representative_address"
+        | "representative_additional_identity_document"
+        | "representative_date_of_birth"
+        | "representative_email"
+        | "representative_first_name"
+        | "representative_identity_document"
+        | "representative_last_name"
+        | "representative_phone"
+        | "representative_tax_id"
+        | "representative_tax_id_last_four"
+        | "terms_acceptance"
+        | "statement_descriptor"
+        | (string & {});
+};
+export type ReadinessRecommendationPreviousAttributes = {
+    /**
+     * Actions to complete this recommendation. Empty when no action is available. On
+     * merchant-owned accounts, the merchant uses the provider dashboard. On Flint-owned accounts,
+     * follow the action to create a merchant account session or complete verification in the Flint
+     * Dashboard. A session for `additional_account_information` collects current and future
+     * requirements without targeting specific fields. anyOf[1] (Value): Array of {@link
+     * ReadinessActionPreviousAttributes}. Actions to complete this recommendation. Empty when no
+     * action is available. On merchant-owned accounts, the merchant uses the provider dashboard.
+     * On Flint-owned accounts, follow the action to create a merchant account session or complete
+     * verification in the Flint Dashboard. A session for `additional_account_information` collects
+     * current and future requirements without targeting specific fields. anyOf[1][] (Value):
+     * {@link ReadinessActionPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "next_actions"?: ((Array<ReadinessActionPreviousAttributes>) | (null));
+    /**
+     * Flint requirement code. `identity_verification` means the person responsible for the account
+     * can verify their identity with the payment processor. New codes can appear. Treat an unknown
+     * code as `additional_account_information`. Value enum: "additional_account_information",
+     * "business_address", "business_description", "business_directors", "business_executives",
+     * "business_name", "business_owners", "business_phone", "business_support_email",
+     * "business_support_phone", "business_support_url", "business_tax_id",
+     * "business_verification_document", "business_website", "identity_verification",
+     * "merchant_category_code", "owner_address", "owner_additional_identity_document",
+     * "owner_date_of_birth", "owner_first_name", "owner_identity_document", "owner_last_name",
+     * "owner_tax_id_last_four", "payout_destination", "payout_destination_ownership_document",
+     * "representative_address", "representative_additional_identity_document",
+     * "representative_date_of_birth", "representative_email", "representative_first_name",
+     * "representative_identity_document", "representative_last_name", "representative_phone",
+     * "representative_tax_id", "representative_tax_id_last_four", "terms_acceptance",
+     * "statement_descriptor". anyOf[1] (Value): string. Flint requirement code.
+     * `identity_verification` means the person responsible for the account can verify their
+     * identity with the payment processor. New codes can appear. Treat an unknown code as
+     * `additional_account_information`. Value enum: "additional_account_information",
+     * "business_address", "business_description", "business_directors", "business_executives",
+     * "business_name", "business_owners", "business_phone", "business_support_email",
+     * "business_support_phone", "business_support_url", "business_tax_id",
+     * "business_verification_document", "business_website", "identity_verification",
+     * "merchant_category_code", "owner_address", "owner_additional_identity_document",
+     * "owner_date_of_birth", "owner_first_name", "owner_identity_document", "owner_last_name",
+     * "owner_tax_id_last_four", "payout_destination", "payout_destination_ownership_document",
+     * "representative_address", "representative_additional_identity_document",
+     * "representative_date_of_birth", "representative_email", "representative_first_name",
+     * "representative_identity_document", "representative_last_name", "representative_phone",
+     * "representative_tax_id", "representative_tax_id_last_four", "terms_acceptance",
+     * "statement_descriptor". anyOf[2] (Value): null.
+     */
+    "requirement"?: (("additional_account_information"
+        | "business_address"
+        | "business_description"
+        | "business_directors"
+        | "business_executives"
+        | "business_name"
+        | "business_owners"
+        | "business_phone"
+        | "business_support_email"
+        | "business_support_phone"
+        | "business_support_url"
+        | "business_tax_id"
+        | "business_verification_document"
+        | "business_website"
+        | "identity_verification"
+        | "merchant_category_code"
+        | "owner_address"
+        | "owner_additional_identity_document"
+        | "owner_date_of_birth"
+        | "owner_first_name"
+        | "owner_identity_document"
+        | "owner_last_name"
+        | "owner_tax_id_last_four"
+        | "payout_destination"
+        | "payout_destination_ownership_document"
+        | "representative_address"
+        | "representative_additional_identity_document"
+        | "representative_date_of_birth"
+        | "representative_email"
+        | "representative_first_name"
+        | "representative_identity_document"
+        | "representative_last_name"
+        | "representative_phone"
+        | "representative_tax_id"
+        | "representative_tax_id_last_four"
+        | "terms_acceptance"
+        | "statement_descriptor"
+        | (string & {}))
+        | (null));
+};
+/** A verification failure with a suggested correction. */
+export type ReadinessRequirementError = {
+    /**
+     * Flint verification failure code. New codes may be added; use message and resolution for
+     * unknown codes. Value enum: "statement_descriptor_mismatch", "statement_descriptor_rejected",
+     * "tax_id_mismatch", "identity_mismatch", "document_unreadable", "document_expired",
+     * "document_mismatch", "document_rejected", "invalid_value", "terms_reacceptance_required",
+     * "profile_field_rejected", "verification_failed".
+     */
+    "code": "statement_descriptor_mismatch"
+        | "statement_descriptor_rejected"
+        | "tax_id_mismatch"
+        | "identity_mismatch"
+        | "document_unreadable"
+        | "document_expired"
+        | "document_mismatch"
+        | "document_rejected"
+        | "invalid_value"
+        | "terms_reacceptance_required"
+        | "profile_field_rejected"
+        | "verification_failed"
+        | (string & {});
+    /** What could not be verified. */
+    "message": string;
+    /**
+     * Flint requirement codes. New codes can appear; treat an unknown code as
+     * additional_account_information. Value enum: "additional_account_information",
+     * "business_address", "business_description", "business_directors", "business_executives",
+     * "business_name", "business_owners", "business_phone", "business_support_email",
+     * "business_support_phone", "business_support_url", "business_tax_id",
+     * "business_verification_document", "business_website", "identity_verification",
+     * "merchant_category_code", "owner_address", "owner_additional_identity_document",
+     * "owner_date_of_birth", "owner_first_name", "owner_identity_document", "owner_last_name",
+     * "owner_tax_id_last_four", "payout_destination", "payout_destination_ownership_document",
+     * "representative_address", "representative_additional_identity_document",
+     * "representative_date_of_birth", "representative_email", "representative_first_name",
+     * "representative_identity_document", "representative_last_name", "representative_phone",
+     * "representative_tax_id", "representative_tax_id_last_four", "terms_acceptance",
+     * "statement_descriptor".
+     */
+    "requirement": "additional_account_information"
+        | "business_address"
+        | "business_description"
+        | "business_directors"
+        | "business_executives"
+        | "business_name"
+        | "business_owners"
+        | "business_phone"
+        | "business_support_email"
+        | "business_support_phone"
+        | "business_support_url"
+        | "business_tax_id"
+        | "business_verification_document"
+        | "business_website"
+        | "identity_verification"
+        | "merchant_category_code"
+        | "owner_address"
+        | "owner_additional_identity_document"
+        | "owner_date_of_birth"
+        | "owner_first_name"
+        | "owner_identity_document"
+        | "owner_last_name"
+        | "owner_tax_id_last_four"
+        | "payout_destination"
+        | "payout_destination_ownership_document"
+        | "representative_address"
+        | "representative_additional_identity_document"
+        | "representative_date_of_birth"
+        | "representative_email"
+        | "representative_first_name"
+        | "representative_identity_document"
+        | "representative_last_name"
+        | "representative_phone"
+        | "representative_tax_id"
+        | "representative_tax_id_last_four"
+        | "terms_acceptance"
+        | "statement_descriptor"
+        | (string & {});
+    /** What the merchant should do to resolve the requirement. */
+    "resolution": string;
+};
+export type ReadinessRequirementErrorPreviousAttributes = {
+    /**
+     * Flint verification failure code. New codes may be added; use message and resolution for
+     * unknown codes. Value enum: "statement_descriptor_mismatch", "statement_descriptor_rejected",
+     * "tax_id_mismatch", "identity_mismatch", "document_unreadable", "document_expired",
+     * "document_mismatch", "document_rejected", "invalid_value", "terms_reacceptance_required",
+     * "profile_field_rejected", "verification_failed". anyOf[1] (Value): string. Flint
+     * verification failure code. New codes may be added; use message and resolution for unknown
+     * codes. Value enum: "statement_descriptor_mismatch", "statement_descriptor_rejected",
+     * "tax_id_mismatch", "identity_mismatch", "document_unreadable", "document_expired",
+     * "document_mismatch", "document_rejected", "invalid_value", "terms_reacceptance_required",
+     * "profile_field_rejected", "verification_failed". anyOf[2] (Value): null.
+     */
+    "code"?: (("statement_descriptor_mismatch"
+        | "statement_descriptor_rejected"
+        | "tax_id_mismatch"
+        | "identity_mismatch"
+        | "document_unreadable"
+        | "document_expired"
+        | "document_mismatch"
+        | "document_rejected"
+        | "invalid_value"
+        | "terms_reacceptance_required"
+        | "profile_field_rejected"
+        | "verification_failed"
+        | (string & {}))
+        | (null));
+    /**
+     * What could not be verified. anyOf[1] (Value): string. What could not be verified. anyOf[2]
+     * (Value): null.
+     */
+    "message"?: ((string) | (null));
+    /**
+     * Flint requirement codes. New codes can appear; treat an unknown code as
+     * additional_account_information. Value enum: "additional_account_information",
+     * "business_address", "business_description", "business_directors", "business_executives",
+     * "business_name", "business_owners", "business_phone", "business_support_email",
+     * "business_support_phone", "business_support_url", "business_tax_id",
+     * "business_verification_document", "business_website", "identity_verification",
+     * "merchant_category_code", "owner_address", "owner_additional_identity_document",
+     * "owner_date_of_birth", "owner_first_name", "owner_identity_document", "owner_last_name",
+     * "owner_tax_id_last_four", "payout_destination", "payout_destination_ownership_document",
+     * "representative_address", "representative_additional_identity_document",
+     * "representative_date_of_birth", "representative_email", "representative_first_name",
+     * "representative_identity_document", "representative_last_name", "representative_phone",
+     * "representative_tax_id", "representative_tax_id_last_four", "terms_acceptance",
+     * "statement_descriptor". anyOf[1] (Value): string. Flint requirement codes. New codes can
+     * appear; treat an unknown code as additional_account_information. Value enum:
+     * "additional_account_information", "business_address", "business_description",
+     * "business_directors", "business_executives", "business_name", "business_owners",
+     * "business_phone", "business_support_email", "business_support_phone",
+     * "business_support_url", "business_tax_id", "business_verification_document",
+     * "business_website", "identity_verification", "merchant_category_code", "owner_address",
+     * "owner_additional_identity_document", "owner_date_of_birth", "owner_first_name",
+     * "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
+     * "payout_destination", "payout_destination_ownership_document", "representative_address",
+     * "representative_additional_identity_document", "representative_date_of_birth",
+     * "representative_email", "representative_first_name", "representative_identity_document",
+     * "representative_last_name", "representative_phone", "representative_tax_id",
+     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor". anyOf[2]
+     * (Value): null.
+     */
+    "requirement"?: (("additional_account_information"
+        | "business_address"
+        | "business_description"
+        | "business_directors"
+        | "business_executives"
+        | "business_name"
+        | "business_owners"
+        | "business_phone"
+        | "business_support_email"
+        | "business_support_phone"
+        | "business_support_url"
+        | "business_tax_id"
+        | "business_verification_document"
+        | "business_website"
+        | "identity_verification"
+        | "merchant_category_code"
+        | "owner_address"
+        | "owner_additional_identity_document"
+        | "owner_date_of_birth"
+        | "owner_first_name"
+        | "owner_identity_document"
+        | "owner_last_name"
+        | "owner_tax_id_last_four"
+        | "payout_destination"
+        | "payout_destination_ownership_document"
+        | "representative_address"
+        | "representative_additional_identity_document"
+        | "representative_date_of_birth"
+        | "representative_email"
+        | "representative_first_name"
+        | "representative_identity_document"
+        | "representative_last_name"
+        | "representative_phone"
+        | "representative_tax_id"
+        | "representative_tax_id_last_four"
+        | "terms_acceptance"
+        | "statement_descriptor"
+        | (string & {}))
+        | (null));
+    /**
+     * What the merchant should do to resolve the requirement. anyOf[1] (Value): string. What the
+     * merchant should do to resolve the requirement. anyOf[2] (Value): null.
+     */
+    "resolution"?: ((string) | (null));
+};
+/**
+ * Account information requirements for a merchant, grouped as currently due, eventually due, past
+ * due, and pending verification.
+ */
+export type ReadinessRequirements = {
+    /**
+     * Flint requirement codes the payment processor needs to keep payments and payouts running.
+     * Requirements it only recommends are in `readiness.recommendations`. New codes can appear.
+     * Treat an unknown code as additional_account_information. [] enum:
+     * "additional_account_information", "business_address", "business_description",
+     * "business_directors", "business_executives", "business_name", "business_owners",
+     * "business_phone", "business_support_email", "business_support_phone",
+     * "business_support_url", "business_tax_id", "business_verification_document",
+     * "business_website", "identity_verification", "merchant_category_code", "owner_address",
+     * "owner_additional_identity_document", "owner_date_of_birth", "owner_first_name",
+     * "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
+     * "payout_destination", "payout_destination_ownership_document", "representative_address",
+     * "representative_additional_identity_document", "representative_date_of_birth",
+     * "representative_email", "representative_first_name", "representative_identity_document",
+     * "representative_last_name", "representative_phone", "representative_tax_id",
+     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor". [] (Value):
+     * string. Value enum: "additional_account_information", "business_address",
+     * "business_description", "business_directors", "business_executives", "business_name",
+     * "business_owners", "business_phone", "business_support_email", "business_support_phone",
+     * "business_support_url", "business_tax_id", "business_verification_document",
+     * "business_website", "identity_verification", "merchant_category_code", "owner_address",
+     * "owner_additional_identity_document", "owner_date_of_birth", "owner_first_name",
+     * "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
+     * "payout_destination", "payout_destination_ownership_document", "representative_address",
+     * "representative_additional_identity_document", "representative_date_of_birth",
+     * "representative_email", "representative_first_name", "representative_identity_document",
+     * "representative_last_name", "representative_phone", "representative_tax_id",
+     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor".
+     */
+    "currently_due": Array<"additional_account_information"
+        | "business_address"
+        | "business_description"
+        | "business_directors"
+        | "business_executives"
+        | "business_name"
+        | "business_owners"
+        | "business_phone"
+        | "business_support_email"
+        | "business_support_phone"
+        | "business_support_url"
+        | "business_tax_id"
+        | "business_verification_document"
+        | "business_website"
+        | "identity_verification"
+        | "merchant_category_code"
+        | "owner_address"
+        | "owner_additional_identity_document"
+        | "owner_date_of_birth"
+        | "owner_first_name"
+        | "owner_identity_document"
+        | "owner_last_name"
+        | "owner_tax_id_last_four"
+        | "payout_destination"
+        | "payout_destination_ownership_document"
+        | "representative_address"
+        | "representative_additional_identity_document"
+        | "representative_date_of_birth"
+        | "representative_email"
+        | "representative_first_name"
+        | "representative_identity_document"
+        | "representative_last_name"
+        | "representative_phone"
+        | "representative_tax_id"
+        | "representative_tax_id_last_four"
+        | "terms_acceptance"
+        | "statement_descriptor"
+        | (string & {})>;
+    /**
+     * Why the account is disabled. Omitted when it isn't. Value enum:
+     * "account_attention_required", "account_paused", "account_rejected",
+     * "account_requirements_due", "account_under_review", "requirements_past_due",
+     * "requirements_pending_verification".
+     */
+    "disabled_reason"?: "account_attention_required"
+        | "account_paused"
+        | "account_rejected"
+        | "account_requirements_due"
+        | "account_under_review"
+        | "requirements_past_due"
+        | "requirements_pending_verification"
+        | (string & {});
+    /**
+     * Time by which the merchant must submit currently due requirements to keep payments and
+     * payouts running, as an RFC 3339 UTC timestamp. Omitted when no submission deadline is set.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "due_at"?: string;
+    /**
+     * Verification failures and how to resolve them. Empty when no failures are reported. Ordered
+     * by past-due requirements, then currently due, then other requirements; unique by requirement
+     * and code. A failure can name a requirement outside the due lists. [] (Value): {@link
+     * ReadinessRequirementError}. A verification failure with a suggested correction.
+     */
+    "errors": Array<ReadinessRequirementError>;
+    /**
+     * Flint requirement codes the payment processor needs to keep payments and payouts running.
+     * Requirements it only recommends are in `readiness.recommendations`. New codes can appear.
+     * Treat an unknown code as additional_account_information. [] enum:
+     * "additional_account_information", "business_address", "business_description",
+     * "business_directors", "business_executives", "business_name", "business_owners",
+     * "business_phone", "business_support_email", "business_support_phone",
+     * "business_support_url", "business_tax_id", "business_verification_document",
+     * "business_website", "identity_verification", "merchant_category_code", "owner_address",
+     * "owner_additional_identity_document", "owner_date_of_birth", "owner_first_name",
+     * "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
+     * "payout_destination", "payout_destination_ownership_document", "representative_address",
+     * "representative_additional_identity_document", "representative_date_of_birth",
+     * "representative_email", "representative_first_name", "representative_identity_document",
+     * "representative_last_name", "representative_phone", "representative_tax_id",
+     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor". [] (Value):
+     * string. Value enum: "additional_account_information", "business_address",
+     * "business_description", "business_directors", "business_executives", "business_name",
+     * "business_owners", "business_phone", "business_support_email", "business_support_phone",
+     * "business_support_url", "business_tax_id", "business_verification_document",
+     * "business_website", "identity_verification", "merchant_category_code", "owner_address",
+     * "owner_additional_identity_document", "owner_date_of_birth", "owner_first_name",
+     * "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
+     * "payout_destination", "payout_destination_ownership_document", "representative_address",
+     * "representative_additional_identity_document", "representative_date_of_birth",
+     * "representative_email", "representative_first_name", "representative_identity_document",
+     * "representative_last_name", "representative_phone", "representative_tax_id",
+     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor".
+     */
+    "eventually_due": Array<"additional_account_information"
+        | "business_address"
+        | "business_description"
+        | "business_directors"
+        | "business_executives"
+        | "business_name"
+        | "business_owners"
+        | "business_phone"
+        | "business_support_email"
+        | "business_support_phone"
+        | "business_support_url"
+        | "business_tax_id"
+        | "business_verification_document"
+        | "business_website"
+        | "identity_verification"
+        | "merchant_category_code"
+        | "owner_address"
+        | "owner_additional_identity_document"
+        | "owner_date_of_birth"
+        | "owner_first_name"
+        | "owner_identity_document"
+        | "owner_last_name"
+        | "owner_tax_id_last_four"
+        | "payout_destination"
+        | "payout_destination_ownership_document"
+        | "representative_address"
+        | "representative_additional_identity_document"
+        | "representative_date_of_birth"
+        | "representative_email"
+        | "representative_first_name"
+        | "representative_identity_document"
+        | "representative_last_name"
+        | "representative_phone"
+        | "representative_tax_id"
+        | "representative_tax_id_last_four"
+        | "terms_acceptance"
+        | "statement_descriptor"
+        | (string & {})>;
+    /**
+     * Flint requirement codes the payment processor needs to keep payments and payouts running.
+     * Requirements it only recommends are in `readiness.recommendations`. New codes can appear.
+     * Treat an unknown code as additional_account_information. [] enum:
+     * "additional_account_information", "business_address", "business_description",
+     * "business_directors", "business_executives", "business_name", "business_owners",
+     * "business_phone", "business_support_email", "business_support_phone",
+     * "business_support_url", "business_tax_id", "business_verification_document",
+     * "business_website", "identity_verification", "merchant_category_code", "owner_address",
+     * "owner_additional_identity_document", "owner_date_of_birth", "owner_first_name",
+     * "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
+     * "payout_destination", "payout_destination_ownership_document", "representative_address",
+     * "representative_additional_identity_document", "representative_date_of_birth",
+     * "representative_email", "representative_first_name", "representative_identity_document",
+     * "representative_last_name", "representative_phone", "representative_tax_id",
+     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor". [] (Value):
+     * string. Value enum: "additional_account_information", "business_address",
+     * "business_description", "business_directors", "business_executives", "business_name",
+     * "business_owners", "business_phone", "business_support_email", "business_support_phone",
+     * "business_support_url", "business_tax_id", "business_verification_document",
+     * "business_website", "identity_verification", "merchant_category_code", "owner_address",
+     * "owner_additional_identity_document", "owner_date_of_birth", "owner_first_name",
+     * "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
+     * "payout_destination", "payout_destination_ownership_document", "representative_address",
+     * "representative_additional_identity_document", "representative_date_of_birth",
+     * "representative_email", "representative_first_name", "representative_identity_document",
+     * "representative_last_name", "representative_phone", "representative_tax_id",
+     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor".
+     */
+    "past_due": Array<"additional_account_information"
+        | "business_address"
+        | "business_description"
+        | "business_directors"
+        | "business_executives"
+        | "business_name"
+        | "business_owners"
+        | "business_phone"
+        | "business_support_email"
+        | "business_support_phone"
+        | "business_support_url"
+        | "business_tax_id"
+        | "business_verification_document"
+        | "business_website"
+        | "identity_verification"
+        | "merchant_category_code"
+        | "owner_address"
+        | "owner_additional_identity_document"
+        | "owner_date_of_birth"
+        | "owner_first_name"
+        | "owner_identity_document"
+        | "owner_last_name"
+        | "owner_tax_id_last_four"
+        | "payout_destination"
+        | "payout_destination_ownership_document"
+        | "representative_address"
+        | "representative_additional_identity_document"
+        | "representative_date_of_birth"
+        | "representative_email"
+        | "representative_first_name"
+        | "representative_identity_document"
+        | "representative_last_name"
+        | "representative_phone"
+        | "representative_tax_id"
+        | "representative_tax_id_last_four"
+        | "terms_acceptance"
+        | "statement_descriptor"
+        | (string & {})>;
+    /**
+     * Flint requirement codes the payment processor needs to keep payments and payouts running.
+     * Requirements it only recommends are in `readiness.recommendations`. New codes can appear.
+     * Treat an unknown code as additional_account_information. [] enum:
+     * "additional_account_information", "business_address", "business_description",
+     * "business_directors", "business_executives", "business_name", "business_owners",
+     * "business_phone", "business_support_email", "business_support_phone",
+     * "business_support_url", "business_tax_id", "business_verification_document",
+     * "business_website", "identity_verification", "merchant_category_code", "owner_address",
+     * "owner_additional_identity_document", "owner_date_of_birth", "owner_first_name",
+     * "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
+     * "payout_destination", "payout_destination_ownership_document", "representative_address",
+     * "representative_additional_identity_document", "representative_date_of_birth",
+     * "representative_email", "representative_first_name", "representative_identity_document",
+     * "representative_last_name", "representative_phone", "representative_tax_id",
+     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor". [] (Value):
+     * string. Value enum: "additional_account_information", "business_address",
+     * "business_description", "business_directors", "business_executives", "business_name",
+     * "business_owners", "business_phone", "business_support_email", "business_support_phone",
+     * "business_support_url", "business_tax_id", "business_verification_document",
+     * "business_website", "identity_verification", "merchant_category_code", "owner_address",
+     * "owner_additional_identity_document", "owner_date_of_birth", "owner_first_name",
+     * "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
+     * "payout_destination", "payout_destination_ownership_document", "representative_address",
+     * "representative_additional_identity_document", "representative_date_of_birth",
+     * "representative_email", "representative_first_name", "representative_identity_document",
+     * "representative_last_name", "representative_phone", "representative_tax_id",
+     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor".
+     */
+    "pending_verification": Array<"additional_account_information"
+        | "business_address"
+        | "business_description"
+        | "business_directors"
+        | "business_executives"
+        | "business_name"
+        | "business_owners"
+        | "business_phone"
+        | "business_support_email"
+        | "business_support_phone"
+        | "business_support_url"
+        | "business_tax_id"
+        | "business_verification_document"
+        | "business_website"
+        | "identity_verification"
+        | "merchant_category_code"
+        | "owner_address"
+        | "owner_additional_identity_document"
+        | "owner_date_of_birth"
+        | "owner_first_name"
+        | "owner_identity_document"
+        | "owner_last_name"
+        | "owner_tax_id_last_four"
+        | "payout_destination"
+        | "payout_destination_ownership_document"
+        | "representative_address"
+        | "representative_additional_identity_document"
+        | "representative_date_of_birth"
+        | "representative_email"
+        | "representative_first_name"
+        | "representative_identity_document"
+        | "representative_last_name"
+        | "representative_phone"
+        | "representative_tax_id"
+        | "representative_tax_id_last_four"
+        | "terms_acceptance"
+        | "statement_descriptor"
+        | (string & {})>;
+    /**
+     * Who rejected the account. Present only when `disabled_reason` is `account_rejected`. Value
+     * enum: "flint", "payment_processor".
+     */
+    "rejected_by"?: "flint" | "payment_processor" | (string & {});
+    /**
+     * Flint requirement codes the payment processor will start requiring on `upcoming_due_at`.
+     * Submit them before then; after that they move to `currently_due` or `past_due`. Empty when
+     * nothing is scheduled. New codes can appear; treat an unknown code as
+     * additional_account_information. [] (Value): string.
+     */
+    "upcoming_due": Array<string>;
+    /**
+     * Time at which the `upcoming_due` requirements start to apply, as an RFC 3339 UTC timestamp.
+     * Omitted when none are scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "upcoming_due_at"?: string;
+};
+export type ReadinessRequirementsPreviousAttributes = {
+    /**
+     * Flint requirement codes the payment processor needs to keep payments and payouts running.
+     * Requirements it only recommends are in `readiness.recommendations`. New codes can appear.
+     * Treat an unknown code as additional_account_information. [] enum:
+     * "additional_account_information", "business_address", "business_description",
+     * "business_directors", "business_executives", "business_name", "business_owners",
+     * "business_phone", "business_support_email", "business_support_phone",
+     * "business_support_url", "business_tax_id", "business_verification_document",
+     * "business_website", "identity_verification", "merchant_category_code", "owner_address",
+     * "owner_additional_identity_document", "owner_date_of_birth", "owner_first_name",
+     * "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
+     * "payout_destination", "payout_destination_ownership_document", "representative_address",
+     * "representative_additional_identity_document", "representative_date_of_birth",
+     * "representative_email", "representative_first_name", "representative_identity_document",
+     * "representative_last_name", "representative_phone", "representative_tax_id",
+     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor". anyOf[1]
+     * (Value): Array of string. Flint requirement codes the payment processor needs to keep
+     * payments and payouts running. Requirements it only recommends are in
+     * `readiness.recommendations`. New codes can appear. Treat an unknown code as
+     * additional_account_information. [] enum: "additional_account_information",
+     * "business_address", "business_description", "business_directors", "business_executives",
+     * "business_name", "business_owners", "business_phone", "business_support_email",
+     * "business_support_phone", "business_support_url", "business_tax_id",
+     * "business_verification_document", "business_website", "identity_verification",
+     * "merchant_category_code", "owner_address", "owner_additional_identity_document",
+     * "owner_date_of_birth", "owner_first_name", "owner_identity_document", "owner_last_name",
+     * "owner_tax_id_last_four", "payout_destination", "payout_destination_ownership_document",
+     * "representative_address", "representative_additional_identity_document",
+     * "representative_date_of_birth", "representative_email", "representative_first_name",
+     * "representative_identity_document", "representative_last_name", "representative_phone",
+     * "representative_tax_id", "representative_tax_id_last_four", "terms_acceptance",
+     * "statement_descriptor". anyOf[1][] (Value): string. Value enum:
+     * "additional_account_information", "business_address", "business_description",
+     * "business_directors", "business_executives", "business_name", "business_owners",
+     * "business_phone", "business_support_email", "business_support_phone",
+     * "business_support_url", "business_tax_id", "business_verification_document",
+     * "business_website", "identity_verification", "merchant_category_code", "owner_address",
+     * "owner_additional_identity_document", "owner_date_of_birth", "owner_first_name",
+     * "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
+     * "payout_destination", "payout_destination_ownership_document", "representative_address",
+     * "representative_additional_identity_document", "representative_date_of_birth",
+     * "representative_email", "representative_first_name", "representative_identity_document",
+     * "representative_last_name", "representative_phone", "representative_tax_id",
+     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor". anyOf[2]
+     * (Value): null.
+     */
+    "currently_due"?: ((Array<"additional_account_information"
+        | "business_address"
+        | "business_description"
+        | "business_directors"
+        | "business_executives"
+        | "business_name"
+        | "business_owners"
+        | "business_phone"
+        | "business_support_email"
+        | "business_support_phone"
+        | "business_support_url"
+        | "business_tax_id"
+        | "business_verification_document"
+        | "business_website"
+        | "identity_verification"
+        | "merchant_category_code"
+        | "owner_address"
+        | "owner_additional_identity_document"
+        | "owner_date_of_birth"
+        | "owner_first_name"
+        | "owner_identity_document"
+        | "owner_last_name"
+        | "owner_tax_id_last_four"
+        | "payout_destination"
+        | "payout_destination_ownership_document"
+        | "representative_address"
+        | "representative_additional_identity_document"
+        | "representative_date_of_birth"
+        | "representative_email"
+        | "representative_first_name"
+        | "representative_identity_document"
+        | "representative_last_name"
+        | "representative_phone"
+        | "representative_tax_id"
+        | "representative_tax_id_last_four"
+        | "terms_acceptance"
+        | "statement_descriptor"
+        | (string & {})>)
+        | (null));
+    /**
+     * Why the account is disabled. Omitted when it isn't. Value enum:
+     * "account_attention_required", "account_paused", "account_rejected",
+     * "account_requirements_due", "account_under_review", "requirements_past_due",
+     * "requirements_pending_verification". anyOf[1] (Value): string. Why the account is disabled.
+     * Omitted when it isn't. Value enum: "account_attention_required", "account_paused",
+     * "account_rejected", "account_requirements_due", "account_under_review",
+     * "requirements_past_due", "requirements_pending_verification". anyOf[2] (Value): null.
+     */
+    "disabled_reason"?: (("account_attention_required"
+        | "account_paused"
+        | "account_rejected"
+        | "account_requirements_due"
+        | "account_under_review"
+        | "requirements_past_due"
+        | "requirements_pending_verification"
+        | (string & {}))
+        | (null));
+    /**
+     * Time by which the merchant must submit currently due requirements to keep payments and
+     * payouts running, as an RFC 3339 UTC timestamp. Omitted when no submission deadline is set.
+     * anyOf[1] (Value): string. Time by which the merchant must submit currently due requirements
+     * to keep payments and payouts running, as an RFC 3339 UTC timestamp. Omitted when no
+     * submission deadline is set. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2]
+     * (Value): null.
+     */
+    "due_at"?: ((string) | (null));
+    /**
+     * Verification failures and how to resolve them. Empty when no failures are reported. Ordered
+     * by past-due requirements, then currently due, then other requirements; unique by requirement
+     * and code. A failure can name a requirement outside the due lists. anyOf[1] (Value): Array of
+     * {@link ReadinessRequirementErrorPreviousAttributes}. Verification failures and how to
+     * resolve them. Empty when no failures are reported. Ordered by past-due requirements, then
+     * currently due, then other requirements; unique by requirement and code. A failure can name a
+     * requirement outside the due lists. anyOf[1][] (Value): {@link
+     * ReadinessRequirementErrorPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "errors"?: ((Array<ReadinessRequirementErrorPreviousAttributes>) | (null));
+    /**
+     * Flint requirement codes the payment processor needs to keep payments and payouts running.
+     * Requirements it only recommends are in `readiness.recommendations`. New codes can appear.
+     * Treat an unknown code as additional_account_information. [] enum:
+     * "additional_account_information", "business_address", "business_description",
+     * "business_directors", "business_executives", "business_name", "business_owners",
+     * "business_phone", "business_support_email", "business_support_phone",
+     * "business_support_url", "business_tax_id", "business_verification_document",
+     * "business_website", "identity_verification", "merchant_category_code", "owner_address",
+     * "owner_additional_identity_document", "owner_date_of_birth", "owner_first_name",
+     * "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
+     * "payout_destination", "payout_destination_ownership_document", "representative_address",
+     * "representative_additional_identity_document", "representative_date_of_birth",
+     * "representative_email", "representative_first_name", "representative_identity_document",
+     * "representative_last_name", "representative_phone", "representative_tax_id",
+     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor". anyOf[1]
+     * (Value): Array of string. Flint requirement codes the payment processor needs to keep
+     * payments and payouts running. Requirements it only recommends are in
+     * `readiness.recommendations`. New codes can appear. Treat an unknown code as
+     * additional_account_information. [] enum: "additional_account_information",
+     * "business_address", "business_description", "business_directors", "business_executives",
+     * "business_name", "business_owners", "business_phone", "business_support_email",
+     * "business_support_phone", "business_support_url", "business_tax_id",
+     * "business_verification_document", "business_website", "identity_verification",
+     * "merchant_category_code", "owner_address", "owner_additional_identity_document",
+     * "owner_date_of_birth", "owner_first_name", "owner_identity_document", "owner_last_name",
+     * "owner_tax_id_last_four", "payout_destination", "payout_destination_ownership_document",
+     * "representative_address", "representative_additional_identity_document",
+     * "representative_date_of_birth", "representative_email", "representative_first_name",
+     * "representative_identity_document", "representative_last_name", "representative_phone",
+     * "representative_tax_id", "representative_tax_id_last_four", "terms_acceptance",
+     * "statement_descriptor". anyOf[1][] (Value): string. Value enum:
+     * "additional_account_information", "business_address", "business_description",
+     * "business_directors", "business_executives", "business_name", "business_owners",
+     * "business_phone", "business_support_email", "business_support_phone",
+     * "business_support_url", "business_tax_id", "business_verification_document",
+     * "business_website", "identity_verification", "merchant_category_code", "owner_address",
+     * "owner_additional_identity_document", "owner_date_of_birth", "owner_first_name",
+     * "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
+     * "payout_destination", "payout_destination_ownership_document", "representative_address",
+     * "representative_additional_identity_document", "representative_date_of_birth",
+     * "representative_email", "representative_first_name", "representative_identity_document",
+     * "representative_last_name", "representative_phone", "representative_tax_id",
+     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor". anyOf[2]
+     * (Value): null.
+     */
+    "eventually_due"?: ((Array<"additional_account_information"
+        | "business_address"
+        | "business_description"
+        | "business_directors"
+        | "business_executives"
+        | "business_name"
+        | "business_owners"
+        | "business_phone"
+        | "business_support_email"
+        | "business_support_phone"
+        | "business_support_url"
+        | "business_tax_id"
+        | "business_verification_document"
+        | "business_website"
+        | "identity_verification"
+        | "merchant_category_code"
+        | "owner_address"
+        | "owner_additional_identity_document"
+        | "owner_date_of_birth"
+        | "owner_first_name"
+        | "owner_identity_document"
+        | "owner_last_name"
+        | "owner_tax_id_last_four"
+        | "payout_destination"
+        | "payout_destination_ownership_document"
+        | "representative_address"
+        | "representative_additional_identity_document"
+        | "representative_date_of_birth"
+        | "representative_email"
+        | "representative_first_name"
+        | "representative_identity_document"
+        | "representative_last_name"
+        | "representative_phone"
+        | "representative_tax_id"
+        | "representative_tax_id_last_four"
+        | "terms_acceptance"
+        | "statement_descriptor"
+        | (string & {})>)
+        | (null));
+    /**
+     * Flint requirement codes the payment processor needs to keep payments and payouts running.
+     * Requirements it only recommends are in `readiness.recommendations`. New codes can appear.
+     * Treat an unknown code as additional_account_information. [] enum:
+     * "additional_account_information", "business_address", "business_description",
+     * "business_directors", "business_executives", "business_name", "business_owners",
+     * "business_phone", "business_support_email", "business_support_phone",
+     * "business_support_url", "business_tax_id", "business_verification_document",
+     * "business_website", "identity_verification", "merchant_category_code", "owner_address",
+     * "owner_additional_identity_document", "owner_date_of_birth", "owner_first_name",
+     * "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
+     * "payout_destination", "payout_destination_ownership_document", "representative_address",
+     * "representative_additional_identity_document", "representative_date_of_birth",
+     * "representative_email", "representative_first_name", "representative_identity_document",
+     * "representative_last_name", "representative_phone", "representative_tax_id",
+     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor". anyOf[1]
+     * (Value): Array of string. Flint requirement codes the payment processor needs to keep
+     * payments and payouts running. Requirements it only recommends are in
+     * `readiness.recommendations`. New codes can appear. Treat an unknown code as
+     * additional_account_information. [] enum: "additional_account_information",
+     * "business_address", "business_description", "business_directors", "business_executives",
+     * "business_name", "business_owners", "business_phone", "business_support_email",
+     * "business_support_phone", "business_support_url", "business_tax_id",
+     * "business_verification_document", "business_website", "identity_verification",
+     * "merchant_category_code", "owner_address", "owner_additional_identity_document",
+     * "owner_date_of_birth", "owner_first_name", "owner_identity_document", "owner_last_name",
+     * "owner_tax_id_last_four", "payout_destination", "payout_destination_ownership_document",
+     * "representative_address", "representative_additional_identity_document",
+     * "representative_date_of_birth", "representative_email", "representative_first_name",
+     * "representative_identity_document", "representative_last_name", "representative_phone",
+     * "representative_tax_id", "representative_tax_id_last_four", "terms_acceptance",
+     * "statement_descriptor". anyOf[1][] (Value): string. Value enum:
+     * "additional_account_information", "business_address", "business_description",
+     * "business_directors", "business_executives", "business_name", "business_owners",
+     * "business_phone", "business_support_email", "business_support_phone",
+     * "business_support_url", "business_tax_id", "business_verification_document",
+     * "business_website", "identity_verification", "merchant_category_code", "owner_address",
+     * "owner_additional_identity_document", "owner_date_of_birth", "owner_first_name",
+     * "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
+     * "payout_destination", "payout_destination_ownership_document", "representative_address",
+     * "representative_additional_identity_document", "representative_date_of_birth",
+     * "representative_email", "representative_first_name", "representative_identity_document",
+     * "representative_last_name", "representative_phone", "representative_tax_id",
+     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor". anyOf[2]
+     * (Value): null.
+     */
+    "past_due"?: ((Array<"additional_account_information"
+        | "business_address"
+        | "business_description"
+        | "business_directors"
+        | "business_executives"
+        | "business_name"
+        | "business_owners"
+        | "business_phone"
+        | "business_support_email"
+        | "business_support_phone"
+        | "business_support_url"
+        | "business_tax_id"
+        | "business_verification_document"
+        | "business_website"
+        | "identity_verification"
+        | "merchant_category_code"
+        | "owner_address"
+        | "owner_additional_identity_document"
+        | "owner_date_of_birth"
+        | "owner_first_name"
+        | "owner_identity_document"
+        | "owner_last_name"
+        | "owner_tax_id_last_four"
+        | "payout_destination"
+        | "payout_destination_ownership_document"
+        | "representative_address"
+        | "representative_additional_identity_document"
+        | "representative_date_of_birth"
+        | "representative_email"
+        | "representative_first_name"
+        | "representative_identity_document"
+        | "representative_last_name"
+        | "representative_phone"
+        | "representative_tax_id"
+        | "representative_tax_id_last_four"
+        | "terms_acceptance"
+        | "statement_descriptor"
+        | (string & {})>)
+        | (null));
+    /**
+     * Flint requirement codes the payment processor needs to keep payments and payouts running.
+     * Requirements it only recommends are in `readiness.recommendations`. New codes can appear.
+     * Treat an unknown code as additional_account_information. [] enum:
+     * "additional_account_information", "business_address", "business_description",
+     * "business_directors", "business_executives", "business_name", "business_owners",
+     * "business_phone", "business_support_email", "business_support_phone",
+     * "business_support_url", "business_tax_id", "business_verification_document",
+     * "business_website", "identity_verification", "merchant_category_code", "owner_address",
+     * "owner_additional_identity_document", "owner_date_of_birth", "owner_first_name",
+     * "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
+     * "payout_destination", "payout_destination_ownership_document", "representative_address",
+     * "representative_additional_identity_document", "representative_date_of_birth",
+     * "representative_email", "representative_first_name", "representative_identity_document",
+     * "representative_last_name", "representative_phone", "representative_tax_id",
+     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor". anyOf[1]
+     * (Value): Array of string. Flint requirement codes the payment processor needs to keep
+     * payments and payouts running. Requirements it only recommends are in
+     * `readiness.recommendations`. New codes can appear. Treat an unknown code as
+     * additional_account_information. [] enum: "additional_account_information",
+     * "business_address", "business_description", "business_directors", "business_executives",
+     * "business_name", "business_owners", "business_phone", "business_support_email",
+     * "business_support_phone", "business_support_url", "business_tax_id",
+     * "business_verification_document", "business_website", "identity_verification",
+     * "merchant_category_code", "owner_address", "owner_additional_identity_document",
+     * "owner_date_of_birth", "owner_first_name", "owner_identity_document", "owner_last_name",
+     * "owner_tax_id_last_four", "payout_destination", "payout_destination_ownership_document",
+     * "representative_address", "representative_additional_identity_document",
+     * "representative_date_of_birth", "representative_email", "representative_first_name",
+     * "representative_identity_document", "representative_last_name", "representative_phone",
+     * "representative_tax_id", "representative_tax_id_last_four", "terms_acceptance",
+     * "statement_descriptor". anyOf[1][] (Value): string. Value enum:
+     * "additional_account_information", "business_address", "business_description",
+     * "business_directors", "business_executives", "business_name", "business_owners",
+     * "business_phone", "business_support_email", "business_support_phone",
+     * "business_support_url", "business_tax_id", "business_verification_document",
+     * "business_website", "identity_verification", "merchant_category_code", "owner_address",
+     * "owner_additional_identity_document", "owner_date_of_birth", "owner_first_name",
+     * "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
+     * "payout_destination", "payout_destination_ownership_document", "representative_address",
+     * "representative_additional_identity_document", "representative_date_of_birth",
+     * "representative_email", "representative_first_name", "representative_identity_document",
+     * "representative_last_name", "representative_phone", "representative_tax_id",
+     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor". anyOf[2]
+     * (Value): null.
+     */
+    "pending_verification"?: ((Array<"additional_account_information"
+        | "business_address"
+        | "business_description"
+        | "business_directors"
+        | "business_executives"
+        | "business_name"
+        | "business_owners"
+        | "business_phone"
+        | "business_support_email"
+        | "business_support_phone"
+        | "business_support_url"
+        | "business_tax_id"
+        | "business_verification_document"
+        | "business_website"
+        | "identity_verification"
+        | "merchant_category_code"
+        | "owner_address"
+        | "owner_additional_identity_document"
+        | "owner_date_of_birth"
+        | "owner_first_name"
+        | "owner_identity_document"
+        | "owner_last_name"
+        | "owner_tax_id_last_four"
+        | "payout_destination"
+        | "payout_destination_ownership_document"
+        | "representative_address"
+        | "representative_additional_identity_document"
+        | "representative_date_of_birth"
+        | "representative_email"
+        | "representative_first_name"
+        | "representative_identity_document"
+        | "representative_last_name"
+        | "representative_phone"
+        | "representative_tax_id"
+        | "representative_tax_id_last_four"
+        | "terms_acceptance"
+        | "statement_descriptor"
+        | (string & {})>)
+        | (null));
+    /**
+     * Who rejected the account. Present only when `disabled_reason` is `account_rejected`. Value
+     * enum: "flint", "payment_processor". anyOf[1] (Value): string. Who rejected the account.
+     * Present only when `disabled_reason` is `account_rejected`. Value enum: "flint",
+     * "payment_processor". anyOf[2] (Value): null.
+     */
+    "rejected_by"?: (("flint" | "payment_processor" | (string & {})) | (null));
+    /**
+     * Flint requirement codes the payment processor will start requiring on `upcoming_due_at`.
+     * Submit them before then; after that they move to `currently_due` or `past_due`. Empty when
+     * nothing is scheduled. New codes can appear; treat an unknown code as
+     * additional_account_information. anyOf[1] (Value): Array of string. Flint requirement codes
+     * the payment processor will start requiring on `upcoming_due_at`. Submit them before then;
+     * after that they move to `currently_due` or `past_due`. Empty when nothing is scheduled. New
+     * codes can appear; treat an unknown code as additional_account_information. anyOf[1][]
+     * (Value): string. anyOf[2] (Value): null.
+     */
+    "upcoming_due"?: ((Array<string>) | (null));
+    /**
+     * Time at which the `upcoming_due` requirements start to apply, as an RFC 3339 UTC timestamp.
+     * Omitted when none are scheduled. anyOf[1] (Value): string. Time at which the `upcoming_due`
+     * requirements start to apply, as an RFC 3339 UTC timestamp. Omitted when none are scheduled.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "upcoming_due_at"?: ((string) | (null));
+};
+/** Merchant-provided text on payment receipt emails and PDFs. */
+export type ReceiptSettings = {
+    /**
+     * Merchant-provided plain text on payment receipt emails and PDFs. Null when no text is set.
+     * maxLength: 500.
+     */
+    "footer_text": string | null;
+};
+/**
+ * Changes to the merchant-provided text on payment receipt emails and PDFs. Send null for
+ * footer_text to remove it. minProperties: 1.
+ */
+export type ReceiptSettingsPatch = {
+    /**
+     * Optional merchant-provided plain text shown on payment receipt emails and PDFs, including
+     * manual resends and downloads. Up to 500 Unicode code points. Send null to remove the text.
+     * Omit to keep it. Flint does not verify the statement or assert nonprofit status. minLength:
+     * 1. maxLength: 500.
+     */
+    "footer_text"?: string | null;
+};
+/**
+ * Changes to the merchant-provided text on payment receipt emails and PDFs. Send null for
+ * footer_text to remove it. minProperties: 1.
+ */
+export type ReceiptSettingsPatchInput = ReceiptSettingsPatch;
+/**
+ * Adds in-transit stock to the destination location. Optional condition targets split the received
+ * quantity by condition.
+ */
+export type ReceiveInventoryTransferRequest = {
+    /** Transfer version the caller last read. Format: uint64. minimum: 1. */
+    "expected_version"?: number;
+    /**
+     * Transfer lines this action changes, each with a cumulative target. 1 to 100 lines. minItems:
+     * 1. maxItems: 100. [] (Value): object. [].inventory_transfer_line_id (Required): string.
+     * Transfer line this action changes. minLength: 1. Example:
+     * "invtrln_01KEZF7C00CK297J6QVV5J0PFV". [].target_received_damaged_quantity (Optional):
+     * integer. Cumulative received quantity classified as damaged. Whole-number quantity;
+     * fractional quantities are not supported. Format: int64. minimum: 0.
+     * [].target_received_quality_control_quantity (Optional): integer. Cumulative received
+     * quantity classified for quality control. Whole-number quantity; fractional quantities are
+     * not supported. Format: int64. minimum: 0. [].target_received_quantity (Required): integer.
+     * Cumulative quantity that should have been received at the destination. Whole-number
+     * quantity; fractional quantities are not supported. Format: int64. minimum: 0.
+     * [].target_received_quarantined_quantity (Optional): integer. Cumulative received quantity
+     * classified as quarantined. Whole-number quantity; fractional quantities are not supported.
+     * Format: int64. minimum: 0. [].target_received_sellable_quantity (Optional): integer.
+     * Cumulative received quantity classified as sellable. Whole-number quantity; fractional
+     * quantities are not supported. Format: int64. minimum: 0.
+     */
+    "lines": Array<({
+        /**
+         * Transfer line this action changes. minLength: 1. Example:
+         * "invtrln_01KEZF7C00CK297J6QVV5J0PFV".
+         */
+        "inventory_transfer_line_id": string;
+        /**
+         * Cumulative received quantity classified as damaged. Whole-number quantity; fractional
+         * quantities are not supported. Format: int64. minimum: 0.
+         */
+        "target_received_damaged_quantity"?: number;
+        /**
+         * Cumulative received quantity classified for quality control. Whole-number quantity;
+         * fractional quantities are not supported. Format: int64. minimum: 0.
+         */
+        "target_received_quality_control_quantity"?: number;
+        /**
+         * Cumulative quantity that should have been received at the destination. Whole-number
+         * quantity; fractional quantities are not supported. Format: int64. minimum: 0.
+         */
+        "target_received_quantity": number;
+        /**
+         * Cumulative received quantity classified as quarantined. Whole-number quantity;
+         * fractional quantities are not supported. Format: int64. minimum: 0.
+         */
+        "target_received_quarantined_quantity"?: number;
+        /**
+         * Cumulative received quantity classified as sellable. Whole-number quantity; fractional
+         * quantities are not supported. Format: int64. minimum: 0.
+         */
+        "target_received_sellable_quantity"?: number;
+    })>;
+    /**
+     * When and where the stock moved. Optional; when omitted, the movements record the time Flint
+     * received the command as occurred_at and a null source_system. Where and when an inventory
+     * event happened: the source system, external actor, and time.
+     */
+    "provenance"?: InventoryProvenanceRequest;
 };

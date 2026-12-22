@@ -1,7 +1,7 @@
-import { d2071 as c0 } from '../descriptors/data/104.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
-import { d2071 as d2071 } from '../descriptors/data/104.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
+import { d2065 as c0 } from '../descriptors/data/104.js?sdk=6bd22e863c97dc007cdfffc88e81d1f1d904059d5c3528fc7f5d382223c84843';
+import { d2065 as d2065 } from '../descriptors/data/104.js?sdk=6bd22e863c97dc007cdfffc88e81d1f1d904059d5c3528fc7f5d382223c84843';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d2071;
+const read = d2065;
 let prepared;
 function codec() { return prepared ??= preparedCodec(read(), {["SendOrderReceiptRequest"]:c0()}); }
 export { codec as _validate };

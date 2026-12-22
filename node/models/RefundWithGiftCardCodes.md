@@ -11,7 +11,6 @@ Money returned against a collected payment.
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `amount_money` | Required | [MoneyValue](../models/MoneyValue.md#moneyvalue) | Total refunded across all tenders, including `refunded_tip_money`. Monetary amount represented as integer minor units plus an ISO 4217 currency code. `amount_money`: [field definitions](../models/BuyerRefund.md#buyerrefundamount_money). |
-| `canceled_shipment_fulfillment_ids` | Optional | Array of string | Canceled shipment fulfillment IDs on a fully refunded subscription renewal with reason out_of_stock. Present when the caller can read the order and shipment cancellations have been recorded. Read the order for later changes. Items: Example: `"ful_01KEZF7C00F24WVSTTWR1FQX5T"`. |
 | `charge_allocations` | Optional | Array of [RefundChargeAllocation](../models/RefundChargeAllocation.md#refundchargeallocation) | Money returned for each order charge, including subtotal, discount, and tax, combined across payment refunds. |
 | `claimed_credit_note_ids` | Optional | Array of string | Credit notes whose balances the direct refund claimed. Omitted when the refund was issued through a credit note. Items: Example: `"cn_01KEZF7C00N1TRRCVDNY8S471H"`. |
 | `created_at` | Required | string | RFC3339 timestamp. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |

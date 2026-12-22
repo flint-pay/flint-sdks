@@ -1,4 +1,3 @@
-import type { MoneyValuePreviousAttributes, MoneyValue, MoneyValueInput } from './types-49.js';
 import type {
     DeliveryWindowRequest,
     DeliveryWindowResourcePreviousAttributes,
@@ -35,7 +34,8 @@ import type {
     DeliveryMethodOriginSelectorRequest,
     DeliveryMethodOriginSelectorRequestInput,
     DeliveryMethodOriginSelectorPreviousAttributes,
-    DeliveryMethodOriginSelectorPickupLocationCollection
+    DeliveryMethodOriginSelectorPickupLocationCollection,
+    DeliveryMethodOriginSelectorInputAllocatedOriginGroupLocationsInput
 } from './types-22.js';
 import type {
     DeliveryRecipientRequirement,
@@ -51,152 +51,6 @@ import type {
     DeliveryPricingStrategyRequestInput,
     DeliveryPricingStrategyPreviousAttributes
 } from './types-23.js';
-export type DeliveryExternalPricingStrategyPreviousAttributes = {
-    /**
-     * ID of the delivery rate callback that supplies the price. anyOf[1] (Value): string. ID of
-     * the delivery rate callback that supplies the price. Example:
-     * "dcb_01KEZF7C00Q4GZ7YPQ60GC4HV1". anyOf[2] (Value): null.
-     */
-    "delivery_rate_callback_id"?: ((string) | (null));
-    /**
-     * ID of the rate callback revision the method uses. anyOf[1] (Value): string. ID of the rate
-     * callback revision the method uses. Example: "dcbr_01KEZF7C003QAPFXXMCHC59T5J". anyOf[2]
-     * (Value): null.
-     */
-    "delivery_rate_callback_revision_id"?: ((string) | (null));
-    /**
-     * Maximum delivery fee by ISO currency code. Each key must equal the Money object's currency.
-     * anyOf[1] (Value): Map of {@link MoneyValuePreviousAttributes}. anyOf[1].* (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "maximum_fee_currency_options"?: ((Record<string, MoneyValuePreviousAttributes>) | (null));
-    /**
-     * Minimum delivery fee by ISO currency code. Each key must equal the Money object's currency.
-     * anyOf[1] (Value): Map of {@link MoneyValuePreviousAttributes}. anyOf[1].* (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "minimum_fee_currency_options"?: ((Record<string, MoneyValuePreviousAttributes>) | (null));
-    /**
-     * Whether delivery previews call the rate callback. Previews call it only when this setting
-     * and the callback's `preview_enabled` setting are both `true`. anyOf[1] (Value): boolean.
-     * Whether delivery previews call the rate callback. Previews call it only when this setting
-     * and the callback's `preview_enabled` setting are both `true`. anyOf[2] (Value): null.
-     */
-    "preview_enabled"?: ((boolean) | (null));
-};
-/** A fixed delivery price, by currency. */
-export type DeliveryFixedPricingStrategy = {
-    /**
-     * Price by ISO 4217 currency code. Each key must equal the currency of its Money value. *
-     * (Value): {@link MoneyValue}. Monetary amount represented as integer minor units plus an ISO
-     * 4217 currency code.
-     */
-    "currency_options": Record<string, MoneyValue>;
-};
-export type DeliveryFixedPricingStrategyPreviousAttributes = {
-    /**
-     * Price by ISO 4217 currency code. Each key must equal the currency of its Money value.
-     * anyOf[1] (Value): Map of {@link MoneyValuePreviousAttributes}. anyOf[1].* (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "currency_options"?: ((Record<string, MoneyValuePreviousAttributes>) | (null));
-};
-/** A fixed delivery price by currency, supplied for a delivery method. */
-export type DeliveryFixedPricingStrategyRequestInput = {
-    /**
-     * Price by ISO 4217 currency code. Each key must equal the currency of its Money value. *
-     * (Value): {@link MoneyValueInput}. Monetary amount represented as integer minor units plus an
-     * ISO 4217 currency code.
-     */
-    "currency_options": Record<string, MoneyValueInput>;
-};
-/**
- * Details of a local delivery fulfillment: courier, timing window, instructions, and tracking.
- * Some fields are omitted for credentials that don't act for the verified customer.
- */
-export type DeliveryFulfillmentDetails = {
-    /** Carrier responsible for the local delivery. */
-    "carrier"?: string;
-    /**
-     * Time at which the courier collected the order. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "courier_pickup_at"?: string;
-    /**
-     * Width of the promised courier pickup window, from 0 to 86400 seconds. Format: int64.
-     * minimum: 0. maximum: 86400.
-     */
-    "courier_pickup_window_duration_seconds"?: number;
-    /** Delivery network or merchant fleet provider handling the job. maxLength: 255. */
-    "courier_provider_name"?: string;
-    /** Buyer-safe support number for the courier or merchant fleet. maxLength: 30. */
-    "courier_support_phone"?: string;
-    /**
-     * When the items were delivered, in RFC3339 format. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "delivered_at"?: string;
-    /**
-     * Time by which the order should be delivered. Passing it does not change status or emit an
-     * event automatically; the merchant decides how to follow up. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "delivery_due_at"?: string;
-    /**
-     * When the delivery was dispatched, in RFC3339 format. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "dispatched_at"?: string;
-    /**
-     * Driver-facing notes for the final handoff. Omitted for a checkout session credential that
-     * doesn't act for the customer the buyer verified. maxLength: 2048.
-     */
-    "dropoff_notes"?: string;
-    /**
-     * Stable delivery job ID owned by the courier or merchant dispatch system. maxLength: 255.
-     * Example: "warehouse-1842".
-     */
-    "external_delivery_id"?: string;
-    /**
-     * Omitted for a checkout session credential that doesn't act for the customer the buyer
-     * verified.
-     */
-    "instructions"?: string;
-    /**
-     * Whether the buyer requested a no-contact handoff. Omitted for a checkout session credential
-     * that doesn't act for the customer the buyer verified.
-     */
-    "no_contact"?: boolean;
-    /**
-     * Expected preparation time before courier pickup, from 0 to 86400 seconds. Format: int64.
-     * minimum: 0. maximum: 86400.
-     */
-    "prep_time_duration_seconds"?: number;
-    /**
-     * Time at which the order became ready for courier pickup. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "ready_at"?: string;
-    /** Delivery service area assigned to this fulfillment. Example: "boston-north". */
-    "service_area_id"?: string;
-    /** Timezone used to display the local delivery window. Uses an IANA time zone name. */
-    "timezone"?: string;
-    /**
-     * Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. Omitted for a
-     * checkout session credential that doesn't act for the customer the buyer verified.
-     */
-    "tracking_url"?: string;
-    /**
-     * End of the promised delivery window, in RFC3339 format. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "window_end_at"?: string;
-    /**
-     * Start of the promised delivery window, in RFC3339 format. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "window_start_at"?: string;
-};
 export type DeliveryFulfillmentDetailsPreviousAttributes = {
     /**
      * Carrier responsible for the local delivery. anyOf[1] (Value): string. Carrier responsible
@@ -2514,8 +2368,8 @@ export type DeliveryMethod = {
     /** Current method lifecycle status. Value enum: "active", "inactive", "archived". */
     "status": "active" | "inactive" | "archived" | (string & {});
     /**
-     * How many subscriptions use this method, by status. Delivery usage counts by stored status,
-     * with separate subsets for active subscriptions that are canceling or on billing hold.
+     * How many subscriptions use this method, by status. Delivery usage counts by stored status.
+     * active includes subscriptions scheduled to cancel or on a billing hold.
      */
     "subscription_counts": SubscriptionCounts;
     /** Delivery mode this method offers. Value enum: "shipment", "local_delivery", "pickup". */
@@ -2663,12 +2517,12 @@ export type DeliveryMethodActivatedInstalledMerchantsEvent = (Exclude<PartnerWeb
      * group is recommended. Null never recommends the method. Format: int32. object.status
      * (Required): string. Current method lifecycle status. Value enum: "active", "inactive",
      * "archived". object.subscription_counts (Required): {@link SubscriptionCounts}. How many
-     * subscriptions use this method, by status. Delivery usage counts by stored status, with
-     * separate subsets for active subscriptions that are canceling or on billing hold. object.type
-     * (Required): string. Delivery mode this method offers. Value enum: "shipment",
-     * "local_delivery", "pickup". object.updated_at (Required): string. Time the method last
-     * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version (Required):
-     * integer. Optimistic-concurrency version for method writes. Format: uint64. minimum: 1.
+     * subscriptions use this method, by status. Delivery usage counts by stored status. active
+     * includes subscriptions scheduled to cancel or on a billing hold. object.type (Required):
+     * string. Delivery mode this method offers. Value enum: "shipment", "local_delivery",
+     * "pickup". object.updated_at (Required): string. Time the method last changed. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.version (Required): integer.
+     * Optimistic-concurrency version for method writes. Format: uint64. minimum: 1.
      * previous_attributes (Optional): object. Previous values of changed top-level fields in
      * data.object, at this delivery's API version. Nested changes include the whole previous
      * top-level value. A value is null when the field was absent before the change. Omitted when
@@ -2779,8 +2633,8 @@ export type DeliveryMethodActivatedInstalledMerchantsEvent = (Exclude<PartnerWeb
          * recommended. Null never recommends the method. Format: int32. status (Required): string.
          * Current method lifecycle status. Value enum: "active", "inactive", "archived".
          * subscription_counts (Required): {@link SubscriptionCounts}. How many subscriptions use
-         * this method, by status. Delivery usage counts by stored status, with separate subsets
-         * for active subscriptions that are canceling or on billing hold. type (Required): string.
+         * this method, by status. Delivery usage counts by stored status. active includes
+         * subscriptions scheduled to cancel or on a billing hold. type (Required): string.
          * Delivery mode this method offers. Value enum: "shipment", "local_delivery", "pickup".
          * updated_at (Required): string. Time the method last changed. Format: date-time. Example:
          * "2026-08-02T16:00:00Z". version (Required): integer. Optimistic-concurrency version for
@@ -2840,8 +2694,7 @@ export type DeliveryMethodActivatedInstalledMerchantsEvent = (Exclude<PartnerWeb
             "status": "active" | "inactive" | "archived" | (string & {});
             /**
              * How many subscriptions use this method, by status. Delivery usage counts by stored
-             * status, with separate subsets for active subscriptions that are canceling or on
-             * billing hold.
+             * status. active includes subscriptions scheduled to cancel or on a billing hold.
              */
             "subscription_counts": SubscriptionCounts;
             /**
@@ -3106,12 +2959,12 @@ export type DeliveryMethodActivatedMerchantEvent = (Exclude<MerchantWebhookEnvel
      * group is recommended. Null never recommends the method. Format: int32. object.status
      * (Required): string. Current method lifecycle status. Value enum: "active", "inactive",
      * "archived". object.subscription_counts (Required): {@link SubscriptionCounts}. How many
-     * subscriptions use this method, by status. Delivery usage counts by stored status, with
-     * separate subsets for active subscriptions that are canceling or on billing hold. object.type
-     * (Required): string. Delivery mode this method offers. Value enum: "shipment",
-     * "local_delivery", "pickup". object.updated_at (Required): string. Time the method last
-     * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version (Required):
-     * integer. Optimistic-concurrency version for method writes. Format: uint64. minimum: 1.
+     * subscriptions use this method, by status. Delivery usage counts by stored status. active
+     * includes subscriptions scheduled to cancel or on a billing hold. object.type (Required):
+     * string. Delivery mode this method offers. Value enum: "shipment", "local_delivery",
+     * "pickup". object.updated_at (Required): string. Time the method last changed. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.version (Required): integer.
+     * Optimistic-concurrency version for method writes. Format: uint64. minimum: 1.
      * previous_attributes (Optional): object. Previous values of changed top-level fields in
      * data.object, at this delivery's API version. Nested changes include the whole previous
      * top-level value. A value is null when the field was absent before the change. Omitted when
@@ -3222,8 +3075,8 @@ export type DeliveryMethodActivatedMerchantEvent = (Exclude<MerchantWebhookEnvel
          * recommended. Null never recommends the method. Format: int32. status (Required): string.
          * Current method lifecycle status. Value enum: "active", "inactive", "archived".
          * subscription_counts (Required): {@link SubscriptionCounts}. How many subscriptions use
-         * this method, by status. Delivery usage counts by stored status, with separate subsets
-         * for active subscriptions that are canceling or on billing hold. type (Required): string.
+         * this method, by status. Delivery usage counts by stored status. active includes
+         * subscriptions scheduled to cancel or on a billing hold. type (Required): string.
          * Delivery mode this method offers. Value enum: "shipment", "local_delivery", "pickup".
          * updated_at (Required): string. Time the method last changed. Format: date-time. Example:
          * "2026-08-02T16:00:00Z". version (Required): integer. Optimistic-concurrency version for
@@ -3283,8 +3136,7 @@ export type DeliveryMethodActivatedMerchantEvent = (Exclude<MerchantWebhookEnvel
             "status": "active" | "inactive" | "archived" | (string & {});
             /**
              * How many subscriptions use this method, by status. Delivery usage counts by stored
-             * status, with separate subsets for active subscriptions that are canceling or on
-             * billing hold.
+             * status. active includes subscriptions scheduled to cancel or on a billing hold.
              */
             "subscription_counts": SubscriptionCounts;
             /**
@@ -3617,12 +3469,12 @@ export type DeliveryMethodArchivedInstalledMerchantsEvent = (Exclude<PartnerWebh
      * group is recommended. Null never recommends the method. Format: int32. object.status
      * (Required): string. Current method lifecycle status. Value enum: "active", "inactive",
      * "archived". object.subscription_counts (Required): {@link SubscriptionCounts}. How many
-     * subscriptions use this method, by status. Delivery usage counts by stored status, with
-     * separate subsets for active subscriptions that are canceling or on billing hold. object.type
-     * (Required): string. Delivery mode this method offers. Value enum: "shipment",
-     * "local_delivery", "pickup". object.updated_at (Required): string. Time the method last
-     * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version (Required):
-     * integer. Optimistic-concurrency version for method writes. Format: uint64. minimum: 1.
+     * subscriptions use this method, by status. Delivery usage counts by stored status. active
+     * includes subscriptions scheduled to cancel or on a billing hold. object.type (Required):
+     * string. Delivery mode this method offers. Value enum: "shipment", "local_delivery",
+     * "pickup". object.updated_at (Required): string. Time the method last changed. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.version (Required): integer.
+     * Optimistic-concurrency version for method writes. Format: uint64. minimum: 1.
      * previous_attributes (Optional): object. Previous values of changed top-level fields in
      * data.object, at this delivery's API version. Nested changes include the whole previous
      * top-level value. A value is null when the field was absent before the change. Omitted when
@@ -3733,8 +3585,8 @@ export type DeliveryMethodArchivedInstalledMerchantsEvent = (Exclude<PartnerWebh
          * recommended. Null never recommends the method. Format: int32. status (Required): string.
          * Current method lifecycle status. Value enum: "active", "inactive", "archived".
          * subscription_counts (Required): {@link SubscriptionCounts}. How many subscriptions use
-         * this method, by status. Delivery usage counts by stored status, with separate subsets
-         * for active subscriptions that are canceling or on billing hold. type (Required): string.
+         * this method, by status. Delivery usage counts by stored status. active includes
+         * subscriptions scheduled to cancel or on a billing hold. type (Required): string.
          * Delivery mode this method offers. Value enum: "shipment", "local_delivery", "pickup".
          * updated_at (Required): string. Time the method last changed. Format: date-time. Example:
          * "2026-08-02T16:00:00Z". version (Required): integer. Optimistic-concurrency version for
@@ -3794,8 +3646,7 @@ export type DeliveryMethodArchivedInstalledMerchantsEvent = (Exclude<PartnerWebh
             "status": "active" | "inactive" | "archived" | (string & {});
             /**
              * How many subscriptions use this method, by status. Delivery usage counts by stored
-             * status, with separate subsets for active subscriptions that are canceling or on
-             * billing hold.
+             * status. active includes subscriptions scheduled to cancel or on a billing hold.
              */
             "subscription_counts": SubscriptionCounts;
             /**
@@ -4060,12 +3911,12 @@ export type DeliveryMethodArchivedMerchantEvent = (Exclude<MerchantWebhookEnvelo
      * group is recommended. Null never recommends the method. Format: int32. object.status
      * (Required): string. Current method lifecycle status. Value enum: "active", "inactive",
      * "archived". object.subscription_counts (Required): {@link SubscriptionCounts}. How many
-     * subscriptions use this method, by status. Delivery usage counts by stored status, with
-     * separate subsets for active subscriptions that are canceling or on billing hold. object.type
-     * (Required): string. Delivery mode this method offers. Value enum: "shipment",
-     * "local_delivery", "pickup". object.updated_at (Required): string. Time the method last
-     * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version (Required):
-     * integer. Optimistic-concurrency version for method writes. Format: uint64. minimum: 1.
+     * subscriptions use this method, by status. Delivery usage counts by stored status. active
+     * includes subscriptions scheduled to cancel or on a billing hold. object.type (Required):
+     * string. Delivery mode this method offers. Value enum: "shipment", "local_delivery",
+     * "pickup". object.updated_at (Required): string. Time the method last changed. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.version (Required): integer.
+     * Optimistic-concurrency version for method writes. Format: uint64. minimum: 1.
      * previous_attributes (Optional): object. Previous values of changed top-level fields in
      * data.object, at this delivery's API version. Nested changes include the whole previous
      * top-level value. A value is null when the field was absent before the change. Omitted when
@@ -4176,8 +4027,8 @@ export type DeliveryMethodArchivedMerchantEvent = (Exclude<MerchantWebhookEnvelo
          * recommended. Null never recommends the method. Format: int32. status (Required): string.
          * Current method lifecycle status. Value enum: "active", "inactive", "archived".
          * subscription_counts (Required): {@link SubscriptionCounts}. How many subscriptions use
-         * this method, by status. Delivery usage counts by stored status, with separate subsets
-         * for active subscriptions that are canceling or on billing hold. type (Required): string.
+         * this method, by status. Delivery usage counts by stored status. active includes
+         * subscriptions scheduled to cancel or on a billing hold. type (Required): string.
          * Delivery mode this method offers. Value enum: "shipment", "local_delivery", "pickup".
          * updated_at (Required): string. Time the method last changed. Format: date-time. Example:
          * "2026-08-02T16:00:00Z". version (Required): integer. Optimistic-concurrency version for
@@ -4237,8 +4088,7 @@ export type DeliveryMethodArchivedMerchantEvent = (Exclude<MerchantWebhookEnvelo
             "status": "active" | "inactive" | "archived" | (string & {});
             /**
              * How many subscriptions use this method, by status. Delivery usage counts by stored
-             * status, with separate subsets for active subscriptions that are canceling or on
-             * billing hold.
+             * status. active includes subscriptions scheduled to cancel or on a billing hold.
              */
             "subscription_counts": SubscriptionCounts;
             /**
@@ -6534,12 +6384,12 @@ export type DeliveryMethodCreatedInstalledMerchantsEvent = (Exclude<PartnerWebho
      * group is recommended. Null never recommends the method. Format: int32. object.status
      * (Required): string. Current method lifecycle status. Value enum: "active", "inactive",
      * "archived". object.subscription_counts (Required): {@link SubscriptionCounts}. How many
-     * subscriptions use this method, by status. Delivery usage counts by stored status, with
-     * separate subsets for active subscriptions that are canceling or on billing hold. object.type
-     * (Required): string. Delivery mode this method offers. Value enum: "shipment",
-     * "local_delivery", "pickup". object.updated_at (Required): string. Time the method last
-     * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version (Required):
-     * integer. Optimistic-concurrency version for method writes. Format: uint64. minimum: 1.
+     * subscriptions use this method, by status. Delivery usage counts by stored status. active
+     * includes subscriptions scheduled to cancel or on a billing hold. object.type (Required):
+     * string. Delivery mode this method offers. Value enum: "shipment", "local_delivery",
+     * "pickup". object.updated_at (Required): string. Time the method last changed. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.version (Required): integer.
+     * Optimistic-concurrency version for method writes. Format: uint64. minimum: 1.
      */
     "data"?: {
         /**
@@ -6572,8 +6422,8 @@ export type DeliveryMethodCreatedInstalledMerchantsEvent = (Exclude<PartnerWebho
          * recommended. Null never recommends the method. Format: int32. status (Required): string.
          * Current method lifecycle status. Value enum: "active", "inactive", "archived".
          * subscription_counts (Required): {@link SubscriptionCounts}. How many subscriptions use
-         * this method, by status. Delivery usage counts by stored status, with separate subsets
-         * for active subscriptions that are canceling or on billing hold. type (Required): string.
+         * this method, by status. Delivery usage counts by stored status. active includes
+         * subscriptions scheduled to cancel or on a billing hold. type (Required): string.
          * Delivery mode this method offers. Value enum: "shipment", "local_delivery", "pickup".
          * updated_at (Required): string. Time the method last changed. Format: date-time. Example:
          * "2026-08-02T16:00:00Z". version (Required): integer. Optimistic-concurrency version for
@@ -6633,8 +6483,7 @@ export type DeliveryMethodCreatedInstalledMerchantsEvent = (Exclude<PartnerWebho
             "status": "active" | "inactive" | "archived" | (string & {});
             /**
              * How many subscriptions use this method, by status. Delivery usage counts by stored
-             * status, with separate subsets for active subscriptions that are canceling or on
-             * billing hold.
+             * status. active includes subscriptions scheduled to cancel or on a billing hold.
              */
             "subscription_counts": SubscriptionCounts;
             /**
@@ -6723,12 +6572,12 @@ export type DeliveryMethodCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelop
      * group is recommended. Null never recommends the method. Format: int32. object.status
      * (Required): string. Current method lifecycle status. Value enum: "active", "inactive",
      * "archived". object.subscription_counts (Required): {@link SubscriptionCounts}. How many
-     * subscriptions use this method, by status. Delivery usage counts by stored status, with
-     * separate subsets for active subscriptions that are canceling or on billing hold. object.type
-     * (Required): string. Delivery mode this method offers. Value enum: "shipment",
-     * "local_delivery", "pickup". object.updated_at (Required): string. Time the method last
-     * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version (Required):
-     * integer. Optimistic-concurrency version for method writes. Format: uint64. minimum: 1.
+     * subscriptions use this method, by status. Delivery usage counts by stored status. active
+     * includes subscriptions scheduled to cancel or on a billing hold. object.type (Required):
+     * string. Delivery mode this method offers. Value enum: "shipment", "local_delivery",
+     * "pickup". object.updated_at (Required): string. Time the method last changed. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.version (Required): integer.
+     * Optimistic-concurrency version for method writes. Format: uint64. minimum: 1.
      */
     "data"?: {
         /**
@@ -6761,8 +6610,8 @@ export type DeliveryMethodCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelop
          * recommended. Null never recommends the method. Format: int32. status (Required): string.
          * Current method lifecycle status. Value enum: "active", "inactive", "archived".
          * subscription_counts (Required): {@link SubscriptionCounts}. How many subscriptions use
-         * this method, by status. Delivery usage counts by stored status, with separate subsets
-         * for active subscriptions that are canceling or on billing hold. type (Required): string.
+         * this method, by status. Delivery usage counts by stored status. active includes
+         * subscriptions scheduled to cancel or on a billing hold. type (Required): string.
          * Delivery mode this method offers. Value enum: "shipment", "local_delivery", "pickup".
          * updated_at (Required): string. Time the method last changed. Format: date-time. Example:
          * "2026-08-02T16:00:00Z". version (Required): integer. Optimistic-concurrency version for
@@ -6822,8 +6671,7 @@ export type DeliveryMethodCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelop
             "status": "active" | "inactive" | "archived" | (string & {});
             /**
              * How many subscriptions use this method, by status. Delivery usage counts by stored
-             * status, with separate subsets for active subscriptions that are canceling or on
-             * billing hold.
+             * status. active includes subscriptions scheduled to cancel or on a billing hold.
              */
             "subscription_counts": SubscriptionCounts;
             /**
@@ -6980,12 +6828,12 @@ export type DeliveryMethodDeactivatedInstalledMerchantsEvent = (Exclude<PartnerW
      * group is recommended. Null never recommends the method. Format: int32. object.status
      * (Required): string. Current method lifecycle status. Value enum: "active", "inactive",
      * "archived". object.subscription_counts (Required): {@link SubscriptionCounts}. How many
-     * subscriptions use this method, by status. Delivery usage counts by stored status, with
-     * separate subsets for active subscriptions that are canceling or on billing hold. object.type
-     * (Required): string. Delivery mode this method offers. Value enum: "shipment",
-     * "local_delivery", "pickup". object.updated_at (Required): string. Time the method last
-     * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version (Required):
-     * integer. Optimistic-concurrency version for method writes. Format: uint64. minimum: 1.
+     * subscriptions use this method, by status. Delivery usage counts by stored status. active
+     * includes subscriptions scheduled to cancel or on a billing hold. object.type (Required):
+     * string. Delivery mode this method offers. Value enum: "shipment", "local_delivery",
+     * "pickup". object.updated_at (Required): string. Time the method last changed. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.version (Required): integer.
+     * Optimistic-concurrency version for method writes. Format: uint64. minimum: 1.
      * previous_attributes (Optional): object. Previous values of changed top-level fields in
      * data.object, at this delivery's API version. Nested changes include the whole previous
      * top-level value. A value is null when the field was absent before the change. Omitted when
@@ -7096,8 +6944,8 @@ export type DeliveryMethodDeactivatedInstalledMerchantsEvent = (Exclude<PartnerW
          * recommended. Null never recommends the method. Format: int32. status (Required): string.
          * Current method lifecycle status. Value enum: "active", "inactive", "archived".
          * subscription_counts (Required): {@link SubscriptionCounts}. How many subscriptions use
-         * this method, by status. Delivery usage counts by stored status, with separate subsets
-         * for active subscriptions that are canceling or on billing hold. type (Required): string.
+         * this method, by status. Delivery usage counts by stored status. active includes
+         * subscriptions scheduled to cancel or on a billing hold. type (Required): string.
          * Delivery mode this method offers. Value enum: "shipment", "local_delivery", "pickup".
          * updated_at (Required): string. Time the method last changed. Format: date-time. Example:
          * "2026-08-02T16:00:00Z". version (Required): integer. Optimistic-concurrency version for
@@ -7157,8 +7005,7 @@ export type DeliveryMethodDeactivatedInstalledMerchantsEvent = (Exclude<PartnerW
             "status": "active" | "inactive" | "archived" | (string & {});
             /**
              * How many subscriptions use this method, by status. Delivery usage counts by stored
-             * status, with separate subsets for active subscriptions that are canceling or on
-             * billing hold.
+             * status. active includes subscriptions scheduled to cancel or on a billing hold.
              */
             "subscription_counts": SubscriptionCounts;
             /**
@@ -7423,12 +7270,12 @@ export type DeliveryMethodDeactivatedMerchantEvent = (Exclude<MerchantWebhookEnv
      * group is recommended. Null never recommends the method. Format: int32. object.status
      * (Required): string. Current method lifecycle status. Value enum: "active", "inactive",
      * "archived". object.subscription_counts (Required): {@link SubscriptionCounts}. How many
-     * subscriptions use this method, by status. Delivery usage counts by stored status, with
-     * separate subsets for active subscriptions that are canceling or on billing hold. object.type
-     * (Required): string. Delivery mode this method offers. Value enum: "shipment",
-     * "local_delivery", "pickup". object.updated_at (Required): string. Time the method last
-     * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version (Required):
-     * integer. Optimistic-concurrency version for method writes. Format: uint64. minimum: 1.
+     * subscriptions use this method, by status. Delivery usage counts by stored status. active
+     * includes subscriptions scheduled to cancel or on a billing hold. object.type (Required):
+     * string. Delivery mode this method offers. Value enum: "shipment", "local_delivery",
+     * "pickup". object.updated_at (Required): string. Time the method last changed. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.version (Required): integer.
+     * Optimistic-concurrency version for method writes. Format: uint64. minimum: 1.
      * previous_attributes (Optional): object. Previous values of changed top-level fields in
      * data.object, at this delivery's API version. Nested changes include the whole previous
      * top-level value. A value is null when the field was absent before the change. Omitted when
@@ -7539,8 +7386,8 @@ export type DeliveryMethodDeactivatedMerchantEvent = (Exclude<MerchantWebhookEnv
          * recommended. Null never recommends the method. Format: int32. status (Required): string.
          * Current method lifecycle status. Value enum: "active", "inactive", "archived".
          * subscription_counts (Required): {@link SubscriptionCounts}. How many subscriptions use
-         * this method, by status. Delivery usage counts by stored status, with separate subsets
-         * for active subscriptions that are canceling or on billing hold. type (Required): string.
+         * this method, by status. Delivery usage counts by stored status. active includes
+         * subscriptions scheduled to cancel or on a billing hold. type (Required): string.
          * Delivery mode this method offers. Value enum: "shipment", "local_delivery", "pickup".
          * updated_at (Required): string. Time the method last changed. Format: date-time. Example:
          * "2026-08-02T16:00:00Z". version (Required): integer. Optimistic-concurrency version for
@@ -7600,8 +7447,7 @@ export type DeliveryMethodDeactivatedMerchantEvent = (Exclude<MerchantWebhookEnv
             "status": "active" | "inactive" | "archived" | (string & {});
             /**
              * How many subscriptions use this method, by status. Delivery usage counts by stored
-             * status, with separate subsets for active subscriptions that are canceling or on
-             * billing hold.
+             * status. active includes subscriptions scheduled to cancel or on a billing hold.
              */
             "subscription_counts": SubscriptionCounts;
             /**
@@ -8021,4 +7867,145 @@ export type DeliveryMethodOriginSelectorFixedLocationPreviousAttributes = ({
      * starts. Value enum: "fixed_location". anyOf[2] (Value): null.
      */
     "type"?: ((unknown) | (null) | (unknown));
+});
+/** The `allocated_origin_group` variant of `DeliveryMethodOriginSelectorInput`. */
+export type DeliveryMethodOriginSelectorInputAllocatedOriginGroup = ({
+    /**
+     * Named delivery location set to reuse. Send either delivery_location_set_id or inline
+     * location_ids, never both. The set may contain at most 25 Locations for
+     * allocated_origin_group or 1,000 for pickup_location_collection. minLength: 1. Example:
+     * "dls_01KEZF7C00C4WWN7RYTRF55C4H".
+     */
+    "delivery_location_set_id"?: string;
+    /**
+     * ID of the Location delivery starts from. Required for `fixed_location` and not allowed
+     * otherwise. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_id"?: string;
+    /**
+     * Inline Location IDs for a set managed by this delivery method. Send either location_ids or
+     * delivery_location_set_id, never both. Use 1 to 25 unique Locations for
+     * allocated_origin_group or 1 to 1,000 for pickup_location_collection. Reads return these
+     * Location IDs without exposing the managed set. [] (Value): string. minLength: 1. Example:
+     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_ids"?: Array<string>;
+    /** Where delivery starts. Value enum: "allocated_origin_group". */
+    "type": "allocated_origin_group" | (string & {});
+})
+    & (({
+    /**
+     * IDs of the Locations in the group. minItems: 1. maxItems: 25. uniqueItems: true. [] (Value):
+     * string. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_ids"?: Array<string>;
+    /** Where delivery starts. Value enum: "allocated_origin_group". */
+    "type": unknown;
+})
+    & ((Exclude<DeliveryMethodOriginSelectorInputAllocatedOriginGroupDeliveryLocationSet & object, readonly unknown[]>)
+    | (Exclude<DeliveryMethodOriginSelectorInputAllocatedOriginGroupLocations & object, readonly unknown[]>)
+    | (Record<string, unknown>)));
+/** The Delivery location set selector for a allocated_origin_group delivery origin. */
+export type DeliveryMethodOriginSelectorInputAllocatedOriginGroupDeliveryLocationSet = ({
+    /**
+     * ID of the delivery location set that names the Locations in the group. minLength: 1.
+     * Example: "dls_01KEZF7C00C4WWN7RYTRF55C4H".
+     */
+    "delivery_location_set_id": string;
+    /**
+     * ID of the Location delivery starts from. Required for `fixed_location` and not allowed
+     * otherwise. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_id"?: string;
+    /**
+     * IDs of the Locations in the group. minItems: 1. maxItems: 25. uniqueItems: true. [] (Value):
+     * string. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_ids"?: Array<string>;
+    /** Where delivery starts. Value enum: "allocated_origin_group". */
+    "type": "allocated_origin_group" | (string & {});
+});
+/** The Delivery location set selector for a allocated_origin_group delivery origin. */
+export type DeliveryMethodOriginSelectorInputAllocatedOriginGroupDeliveryLocationSetInput = ({
+    /**
+     * ID of the delivery location set that names the Locations in the group. minLength: 1.
+     * Example: "dls_01KEZF7C00C4WWN7RYTRF55C4H".
+     */
+    "delivery_location_set_id": string;
+    /**
+     * ID of the Location delivery starts from. Required for `fixed_location` and not allowed
+     * otherwise. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_id"?: string;
+    /**
+     * IDs of the Locations in the group. minItems: 1. maxItems: 25. uniqueItems: true. [] (Value):
+     * string. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_ids"?: Array<string>;
+    /** Where delivery starts. Value enum: "allocated_origin_group". */
+    "type": "allocated_origin_group";
+})
+    & (({
+    "location_id"?: never;
+}) & ({
+    "location_ids"?: never;
+}));
+/** The `allocated_origin_group` variant of `DeliveryMethodOriginSelectorInput`. */
+export type DeliveryMethodOriginSelectorInputAllocatedOriginGroupInput = ({
+    /**
+     * Named delivery location set to reuse. Send either delivery_location_set_id or inline
+     * location_ids, never both. The set may contain at most 25 Locations for
+     * allocated_origin_group or 1,000 for pickup_location_collection. minLength: 1. Example:
+     * "dls_01KEZF7C00C4WWN7RYTRF55C4H".
+     */
+    "delivery_location_set_id"?: string;
+    /**
+     * ID of the Location delivery starts from. Required for `fixed_location` and not allowed
+     * otherwise. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_id"?: string;
+    /**
+     * Inline Location IDs for a set managed by this delivery method. Send either location_ids or
+     * delivery_location_set_id, never both. Use 1 to 25 unique Locations for
+     * allocated_origin_group or 1 to 1,000 for pickup_location_collection. Reads return these
+     * Location IDs without exposing the managed set. [] (Value): string. minLength: 1. Example:
+     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_ids"?: Array<string>;
+    /** Where delivery starts. Value enum: "allocated_origin_group". */
+    "type": "allocated_origin_group";
+})
+    & (({
+    /**
+     * IDs of the Locations in the group. minItems: 1. maxItems: 25. uniqueItems: true. [] (Value):
+     * string. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_ids"?: Array<string>;
+    /** Where delivery starts. Value enum: "allocated_origin_group". */
+    "type": ("allocated_origin_group") & ("allocated_origin_group");
+})
+    & ((Exclude<DeliveryMethodOriginSelectorInputAllocatedOriginGroupDeliveryLocationSetInput & object, readonly unknown[]>)
+    | (Exclude<DeliveryMethodOriginSelectorInputAllocatedOriginGroupLocationsInput & object, readonly unknown[]>))
+    & ({
+    "location_id"?: never;
+}));
+/** The Locations selector for a allocated_origin_group delivery origin. */
+export type DeliveryMethodOriginSelectorInputAllocatedOriginGroupLocations = ({
+    /**
+     * ID of the delivery location set that names the Locations in the group. minLength: 1.
+     * Example: "dls_01KEZF7C00C4WWN7RYTRF55C4H".
+     */
+    "delivery_location_set_id"?: string;
+    /**
+     * ID of the Location delivery starts from. Required for `fixed_location` and not allowed
+     * otherwise. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_id"?: string;
+    /**
+     * IDs of the Locations in the group. minItems: 1. maxItems: 25. uniqueItems: true. [] (Value):
+     * string. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_ids": Array<string>;
+    /** Where delivery starts. Value enum: "allocated_origin_group". */
+    "type": "allocated_origin_group" | (string & {});
 });

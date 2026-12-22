@@ -1,11 +1,7 @@
 [Model index](../MODELS.md)
 
-# CreateCustomerRequestInput to CreateNotificationContactConflictErrorEnvelopeInput
+# CreateDeliveryFulfillmentDetailsInput to CreateOrderDiscountLoyaltyRewardInput
 
-- [CreateCustomerRequestInput](CreateCustomerRequestInput.md)
-- [CreateCustomerSessionRequestInput](CreateCustomerSessionRequestInput.md)
-- [CreateCustomerTaxExemptionRequestInput](CreateCustomerTaxExemptionRequestInput.md)
-- [CreateCustomerVerificationRequestInput](CreateCustomerVerificationRequestInput.md)
 - [CreateDeliveryFulfillmentDetailsInput](CreateDeliveryFulfillmentDetailsInput.md)
 - [CreateDeliveryLocationSetRequestInput](CreateDeliveryLocationSetRequestInput.md)
 - [CreateDeliveryMethodRequestInput](CreateDeliveryMethodRequestInput.md)
@@ -102,4 +98,8 @@
 - [CreateModifierSetGroupRequestInput](CreateModifierSetGroupRequestInput.md)
 - [CreateModifierSetRequestInput](CreateModifierSetRequestInput.md)
 - [CreateNotificationContactConflictErrorEnvelopeInput](CreateNotificationContactConflictErrorEnvelopeInput.md)
+- [CreateNotificationContactRequestInput](CreateNotificationContactRequestInput.md)
+- [CreateOnboardingAccessLinkRequestInput](CreateOnboardingAccessLinkRequestInput.md)
+- [CreateOrderDiscountInput](CreateOrderDiscountInput.md)
+- [CreateOrderDiscountLoyaltyRewardInput](CreateOrderDiscountLoyaltyRewardInput.md)
 

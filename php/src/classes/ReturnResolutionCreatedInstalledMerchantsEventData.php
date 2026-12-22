@@ -14,7 +14,7 @@ final class ReturnResolutionCreatedInstalledMerchantsEventData extends Model {
      */
     public function getActor(): ?ReturnActor { return $this->get('actor'); }
     public function hasActor(): bool { return $this->has('actor'); }
-    /** The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The return resolution snapshot, without expansions.
+    /** The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit these fields: `dispute_covered_money`.
      * @return ReturnResolutionCreatedInstalledMerchantsEventDataObject
      */
     public function getObject(): ReturnResolutionCreatedInstalledMerchantsEventDataObject { return $this->get('object'); }

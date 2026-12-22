@@ -1,1 +1,1 @@
-{"shared":"CheckoutProblemResource","dependencies":["CheckoutProblemResource","ErrorRemediation","NextAction","ReadinessMerchantAccountSession","ResourceReference","ResourceType","SharedCodec2040","SharedCodec2100","SharedCodec2795","SharedCodec5"]}
+{"shared":"CheckoutProblemResource","dependencies":["CheckoutProblemResource","ErrorRemediation","NextAction","ReadinessMerchantAccountSession","ResourceReference","ResourceType","SharedCodec2036","SharedCodec2096","SharedCodec2793","SharedCodec5"]}

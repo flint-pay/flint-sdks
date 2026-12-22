@@ -1,12 +1,7 @@
 [Model index](../MODELS.md)
 
-# FailFulfillmentRequestInput to GiftCardFundingSourceImportRequestInput
+# FraudWarningCreatedInstalledMerchantsEventInput to GiftCardFundingSourceStoreCreditRequestInput
 
-- [FailFulfillmentRequestInput](FailFulfillmentRequestInput.md)
-- [FileInput](FileInput.md)
-- [FileResponseInput](FileResponseInput.md)
-- [FileUploadInput](FileUploadInput.md)
-- [FraudWarningInput](FraudWarningInput.md)
 - [FraudWarningCreatedInstalledMerchantsEventInput](FraudWarningCreatedInstalledMerchantsEventInput.md)
 - [FraudWarningCreatedMerchantEventInput](FraudWarningCreatedMerchantEventInput.md)
 - [FraudWarningListResponseInput](FraudWarningListResponseInput.md)
@@ -102,4 +97,9 @@
 - [GiftCardFundingSourceImportInput](GiftCardFundingSourceImportInput.md)
 - [GiftCardFundingSourceImportPreviousAttributesInput](GiftCardFundingSourceImportPreviousAttributesInput.md)
 - [GiftCardFundingSourceImportRequestInput](GiftCardFundingSourceImportRequestInput.md)
+- [GiftCardFundingSourcePreviousAttributesInput](GiftCardFundingSourcePreviousAttributesInput.md)
+- [GiftCardFundingSourceRequestInput](GiftCardFundingSourceRequestInput.md)
+- [GiftCardFundingSourceStoreCreditInput](GiftCardFundingSourceStoreCreditInput.md)
+- [GiftCardFundingSourceStoreCreditPreviousAttributesInput](GiftCardFundingSourceStoreCreditPreviousAttributesInput.md)
+- [GiftCardFundingSourceStoreCreditRequestInput](GiftCardFundingSourceStoreCreditRequestInput.md)
 

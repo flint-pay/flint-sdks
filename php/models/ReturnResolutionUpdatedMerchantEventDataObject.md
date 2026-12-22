@@ -4,7 +4,7 @@
 
 The affected public resource without expansions, client authority fields, or fields computed for an individual caller.
 
-The return resolution snapshot, without expansions.
+The resource snapshot, without expansions. Webhooks omit these fields: `dispute_covered_money`.
 
 Response model.
 

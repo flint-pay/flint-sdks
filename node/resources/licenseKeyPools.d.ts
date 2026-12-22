@@ -1,9 +1,7 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
+import type { LicenseKeyPool, LicenseKeyPoolAdditions, LicenseKeyPoolAdditionsResponse } from '../declarations/types-41.js';
 import type {
-    LicenseKeyPool,
-    LicenseKeyPoolAdditions,
-    LicenseKeyPoolAdditionsResponse,
     LicenseKeyPoolKey,
     LicenseKeyPoolKeyListResponse,
     LicenseKeyPoolListResponse,
@@ -37,11 +35,8 @@ export type {
 } from '../runtime.js';
 export type {
     LicenseKeyPoolsCreateParams,
-    LicenseKeyPool,
     LicenseKeyPoolResponse,
     LicenseKeyPoolsCreateKeysParams,
-    LicenseKeyPoolAdditions,
-    LicenseKeyPoolAdditionsResponse,
     LicenseKeyPoolsDeleteParams,
     LicenseKeyPoolsGetParams,
     LicenseKeyPoolsListKeysParams,
@@ -57,6 +52,7 @@ export type {
     LicenseKeyPoolKeyRemoval
 } from '../declarations/types-42.js';
 export type { RequestOptions, RemoveLicenseKeyPoolKeysRequestInput } from '../declarations/types-67.js';
+export type { LicenseKeyPool, LicenseKeyPoolAdditions, LicenseKeyPoolAdditionsResponse } from '../declarations/types-41.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreateLicenseKeyPoolRequestInput, CreateLicenseKeyPoolKeysRequestInput } from '../declarations/types-12.js';

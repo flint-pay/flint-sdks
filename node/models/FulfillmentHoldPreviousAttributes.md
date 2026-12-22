@@ -14,7 +14,7 @@
 | `display_reason` | Optional | string or null | Explanation of the hold suitable for display to the merchant. `display_reason`: [declared alternatives](../models/FulfillmentHoldPreviousAttributes.md#fulfillmentholdpreviousattributesdisplay_reason). |
 | `held_by` | Optional | string or null | Actor that placed the fulfillment on hold. `held_by`: [declared alternatives](../models/FulfillmentHoldPreviousAttributes.md#fulfillmentholdpreviousattributesheld_by). |
 | `initiated_by` | Optional | string or null | Who placed this hold: merchant for the merchant or its integration, or flint for a Flint payment hold. Values: `"merchant"`, `"flint"`. `initiated_by`: [declared alternatives](../models/FulfillmentHoldPreviousAttributes.md#fulfillmentholdpreviousattributesinitiated_by). |
-| `previous_status` | Optional | string or null | Status before this hold. Never on_hold or terminal. The release_hold action restores this status. Values: `"pending"`, `"accepted"`, `"in_progress"`, `"ready"`, `"scheduled"`, `"preparing"`, `"picked"`, `"packed"`, `"dispatched"`. `previous_status`: [declared alternatives](../models/FulfillmentHoldPreviousAttributes.md#fulfillmentholdpreviousattributesprevious_status). |
+| `previous_status` | Optional | string or null | Status before this hold. Never on_hold or terminal. Releasing this status hold restores the previous status. Release a separate refund hold afterward if needed. Values: `"pending"`, `"accepted"`, `"in_progress"`, `"ready"`, `"scheduled"`, `"preparing"`, `"picked"`, `"packed"`, `"dispatched"`. `previous_status`: [declared alternatives](../models/FulfillmentHoldPreviousAttributes.md#fulfillmentholdpreviousattributesprevious_status). |
 | `reason` | Optional | string or null | Machine-readable reason fulfillment work is paused. Values: `"payment_review"`, `"inventory_issue"`, `"address_issue"`, `"customer_request"`, `"provider_issue"`, `"scheduling_issue"`, `"fraud_review"`, `"other"`. `reason`: [declared alternatives](../models/FulfillmentHoldPreviousAttributes.md#fulfillmentholdpreviousattributesreason). |
 | `reason_notes` | Optional | string or null | Additional notes explaining the hold. `reason_notes`: [declared alternatives](../models/FulfillmentHoldPreviousAttributes.md#fulfillmentholdpreviousattributesreason_notes). |
 
@@ -78,15 +78,15 @@ anyOf variant 2.
 
 ### FulfillmentHoldPreviousAttributes.previous_status variant 1
 
-anyOf variant 1: Status before this hold. Never on_hold or terminal. The release_hold action restores this status..
+anyOf variant 1: Status before this hold. Never on_hold or terminal. Releasing this status hold restores the previous status. Release a separate refund hold afterward if needed..
 
-- Value shape: string. Status before this hold. Never on_hold or terminal. The release_hold action restores this status. Values: `"pending"`, `"accepted"`, `"in_progress"`, `"ready"`, `"scheduled"`, `"preparing"`, `"picked"`, `"packed"`, `"dispatched"`.
+- Value shape: string. Status before this hold. Never on_hold or terminal. Releasing this status hold restores the previous status. Release a separate refund hold afterward if needed. Values: `"pending"`, `"accepted"`, `"in_progress"`, `"ready"`, `"scheduled"`, `"preparing"`, `"picked"`, `"packed"`, `"dispatched"`.
 
 ### FulfillmentHoldPreviousAttributes.previous_status variant 2
 
 anyOf variant 2.
 
-- Value shape: null. Status before this hold. Never on_hold or terminal. The release_hold action restores this status. 
+- Value shape: null. Status before this hold. Never on_hold or terminal. Releasing this status hold restores the previous status. Release a separate refund hold afterward if needed. 
 
 ### FulfillmentHoldPreviousAttributes.reason
 

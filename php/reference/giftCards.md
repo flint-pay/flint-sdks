@@ -98,7 +98,7 @@ Body model: [CashOutGiftCardRequestInput](../models/CashOutGiftCardRequestInput.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `amount_money` | Required | [MoneyValueInput](../models/DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemVariantGiftCardPurchaseFaceValueMoney.md#deliverypreviewresponsedatadeliveryoptionslineitemsitemvariantgiftcardpurchasefacevaluemoney) | Amount of cash you paid the buyer outside Flint, taken off the gift card's balance. Above zero, in the card's currency, and not more than the card's unreserved value. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
+| `amount_money` | Required | [MoneyValueInput](../models/CreateReturnPreviewResponseDataEligibilityResolutionRefundShortfallMoney.md#createreturnpreviewresponsedataeligibilityresolutionrefundshortfallmoney) | Amount of cash you paid the buyer outside Flint, taken off the gift card's balance. Above zero, in the card's currency, and not more than the card's unreserved value. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
 | `cash_out_reference` | Required | string | Your reference for the cash you paid the buyer outside Flint, such as a receipt number. Required; 1 to 255 characters. The value is preserved exactly as sent. minLength: `1`. maxLength: `255`. |
 | `expected_version` | Optional | integer | The gift card version last read. The command changes this card only when its current version matches. Format: `int64`. minimum: `1`. |
 
@@ -476,7 +476,7 @@ $result = $client->giftCards->list([], new RequestOptions());
 
 ### giftCards.lookup
 
-Evaluates a full bearer code in a request body. Codes match without case; spaces and hyphens are ignored. Lookup never reserves funds. By default it finds only active cards. Check available_money before offering the card as tender. Unknown and other-merchant codes return the same error. Set include_inactive to true to find the merchant's card in any status.
+Finds the merchant's card by its full code in any status. Matching ignores case, spaces, and hyphens. Lookup never reserves funds. Before offering the card as tender, check that status is active and available_money.amount is positive. Unknown and other-merchant codes return the same error.
 
 `POST /v1/gift-cards/lookup`
 
@@ -495,7 +495,9 @@ Body model: [LookupGiftCardRequestInput](../models/LookupGiftCardRequestInput.md
 
 #### giftCards.lookup body fields
 
-Field definitions: [shared fields](../models/LookupGiftCardRequestInput.md#lookupgiftcardrequestinput).
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `code` | Required | string | The gift card's code. Case, spaces and hyphens are ignored. minLength: `1`. |
 
 #### Response
 

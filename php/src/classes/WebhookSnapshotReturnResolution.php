@@ -18,7 +18,7 @@ namespace Flint;
  * @property-read ReturnActor $created_by
  * @property-read MoneyValue $credit_adjustment_money
  * @property-read MoneyValue $deduction_money
- * @property-read MoneyValue|null $dispute_covered_money
+ * @property-read ?MoneyValue $dispute_covered_money
  * @property-read list<ReturnResolutionExecutionBlocker> $execution_blockers
  * @property-read ?string $external_reference_id
  * @property-read ?string $failure_code
@@ -130,10 +130,10 @@ final class WebhookSnapshotReturnResolution extends Model {
      */
     public function getDeductionMoney(): MoneyValue { return $this->get('deduction_money'); }
     public function hasDeductionMoney(): bool { return $this->has('deduction_money'); }
-    /** Refund entitlement already covered by a lost dispute or bank return. Null until execution. anyOf[1] (Value): {@see MoneyValue}. Monetary amount represented as integer minor units plus an ISO 4217 currency code. anyOf[2] (Value): null.
-     * @return MoneyValue|null
+    /** Share of the original-payment refund entitlement already returned to the buyer through a verified lost chargeback or bank return. Returned on merchant GET, list, and Return expansion reads when coverage can be evaluated. Zero when no verified loss covers the refund. Before the first Refund, it can change without a new resolution version or event. Omitted from writes and webhooks. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * @return ?MoneyValue
      */
-    public function getDisputeCoveredMoney(): MoneyValue|null { return $this->get('dispute_covered_money'); }
+    public function getDisputeCoveredMoney(): ?MoneyValue { return $this->get('dispute_covered_money'); }
     public function hasDisputeCoveredMoney(): bool { return $this->has('dispute_covered_money'); }
     /** What a confirmed resolution is still waiting for. Empty when nothing is. [] (Value): {@see ReturnResolutionExecutionBlocker}. Work that must complete before a Return resolution can finish.
      * @return list<ReturnResolutionExecutionBlocker>

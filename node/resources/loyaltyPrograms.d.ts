@@ -35,13 +35,9 @@ export type {
     LoyaltyProgramsListParams,
     LoyaltyProgramListResponse,
     LoyaltyProgramsUpdateParams,
-    LoyaltyOrderEarningRuleCreateRequestInput,
-    LoyaltyItemEarningRuleCreateRequestInput,
     LoyaltyPointsNameRequestInput,
-    LoyaltyOrderEarningRule,
     LoyaltyPointsName,
-    LoyaltyOrderEarningRuleUpdateRequestInput,
-    LoyaltyItemEarningRuleUpdateRequestInput
+    LoyaltyOrderEarningRuleUpdateRequestInput
 } from '../declarations/types-44.js';
 export type { RequestOptions } from '../declarations/types-67.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
@@ -50,11 +46,15 @@ export type { CreateLoyaltyProgramRequestInput } from '../declarations/types-12.
 export type {
     LoyaltyEarningRuleCreateRequestInput,
     LoyaltyEarningScheduleRequestInput,
+    LoyaltyOrderEarningRuleCreateRequestInput,
+    LoyaltyItemEarningRuleCreateRequestInput,
     LoyaltyEnrollmentEarningRuleCreateRequestInput,
     LoyaltyEarningRule,
+    LoyaltyOrderEarningRule,
     LoyaltyItemEarningRule,
     LoyaltyEnrollmentEarningRule,
     LoyaltyEarningRuleUpdateRequestInput,
+    LoyaltyItemEarningRuleUpdateRequestInput,
     LoyaltyEnrollmentEarningRuleUpdateRequestInput,
     LoyaltyAccountsDeleteParams
 } from '../declarations/types-43.js';
@@ -89,7 +89,9 @@ export {
     makeLoyaltyEnrollmentEarningRuleUpdateRequest,
     makeLoyaltyItemEarningRuleCreateRequest,
     makeLoyaltyItemEarningRuleUpdateRequest,
-    makeLoyaltyOrderEarningRuleCreateRequest,
+    makeLoyaltyOrderEarningRuleCreateRequest
+} from '../declarations/types-95.js';
+export {
     makeLoyaltyOrderEarningRuleUpdateRequest,
     makeLoyaltyPointsNameRequest,
     makeLoyaltySpendEarningRuleCreateRequest,

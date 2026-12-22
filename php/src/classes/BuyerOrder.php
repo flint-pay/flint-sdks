@@ -4,7 +4,7 @@ namespace Flint;
 /**
  * @property-read ?BuyerOrderPaymentAttempt $active_payment_attempt
  * @property-read ?OrderAuthorizationAmounts $authorization_amounts
- * @property-read ?list<OrderGiftCardSelection> $available_store_credit
+ * @property-read ?list<\stdClass> $available_store_credit
  * @property-read list<BuyerAction> $buyer_actions
  * @property-read ?CheckoutBuyerContact $buyer_contact
  * @property-read ?string $buyer_note
@@ -23,7 +23,7 @@ namespace Flint;
  * @property-read ?OrderGiftCardEstimate $gift_card_estimate
  * @property-read list<OrderGiftCardSettlement> $gift_card_settlements
  * @property-read bool $gift_card_tender_enabled
- * @property-read list<OrderGiftCardSelection> $gift_cards
+ * @property-read list<\stdClass> $gift_cards
  * @property-read string|null $governing_delivery_selection_id
  * @property-read ?bool $has_unshipped_quantity
  * @property-read string|null $invoice_id
@@ -75,11 +75,11 @@ final class BuyerOrder extends Model {
     public function getAuthorizationAmounts(): ?OrderAuthorizationAmounts { return $this->get('authorization_amounts'); }
     public function hasAuthorizationAmounts(): bool { return $this->has('authorization_amounts'); }
     /** Spendable cards linked to the customer authorized to use store credit in this checkout. Available with the headless checkout token for a merchant-named customer or a credential issued by checkout email confirmation. Omitted when no credit is available. [] (Value): {@see OrderGiftCardSelection}. A gift card available to pay an order, with its available balance and the last four characters of its code.
-     * @return ?list<OrderGiftCardSelection>
+     * @return ?list<\stdClass>
      */
     public function getAvailableStoreCredit(): ?array { return $this->get('available_store_credit'); }
     public function hasAvailableStoreCredit(): bool { return $this->has('available_store_credit'); }
-    /** What the buyer can do with the order, in this order: start_return, then resend_receipt. A buyer's read through a customer session on /v1/me, a checkout credential on GET /v1/orders/{order_id}, or Flint's buyer account lists both every time. Merchant order responses omit this field. A list of orders leaves start_return out, since only a read of one order checks return eligibility. start_return is due when the last open return window ends. [] (Value): {@see BuyerAction}. One thing a buyer can do with an order, subscription, invoice or return they read through /v1/me. Show the actions with is_required as what needs the buyer's attention, and the first available action as the primary action on the resource's page in your account.
+    /** What the buyer can do with the order, in this order: start_return, then resend_receipt. A buyer's read through a customer session on /v1/me, or Flint's buyer account, lists both every time. Order and delivery selection responses omit this field, including for checkout credentials. A list of orders leaves start_return out, since only a read of one order checks return eligibility. start_return is due when the last open return window ends. [] (Value): {@see BuyerAction}. One thing a buyer can do with an order, subscription, invoice or return they read through /v1/me. Show the actions with is_required as what needs the buyer's attention, and the first available action as the primary action on the resource's page in your account.
      * @return list<BuyerAction>
      */
     public function getBuyerActions(): array { return $this->get('buyer_actions'); }
@@ -170,7 +170,7 @@ final class BuyerOrder extends Model {
     public function getGiftCardTenderEnabled(): bool { return $this->get('gift_card_tender_enabled'); }
     public function hasGiftCardTenderEnabled(): bool { return $this->has('gift_card_tender_enabled'); }
     /** Gift cards available to pay the order, with each card's available balance. [] (Value): {@see OrderGiftCardSelection}. A gift card available to pay an order, with its available balance and the last four characters of its code.
-     * @return list<OrderGiftCardSelection>
+     * @return list<\stdClass>
      */
     public function getGiftCards(): array { return $this->get('gift_cards'); }
     public function hasGiftCards(): bool { return $this->has('gift_cards'); }

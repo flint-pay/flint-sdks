@@ -1,15 +1,7 @@
 [Model index](../MODELS.md)
 
-# RememberedBuyerResponseInput to ReturnInspectionAcceptanceDecidedMerchantEventInput
+# ReportInput to ReturnInspectionSupersededMerchantEventInput
 
-- [RememberedBuyerResponseInput](RememberedBuyerResponseInput.md)
-- [RememberedBuyerTokenRequestInput](RememberedBuyerTokenRequestInput.md)
-- [RemoveDiscountsRequestInput](RemoveDiscountsRequestInput.md)
-- [RemoveLicenseKeyPoolKeysRequestInput](RemoveLicenseKeyPoolKeysRequestInput.md)
-- [RemoveSubscriptionPromotionsRequestInput](RemoveSubscriptionPromotionsRequestInput.md)
-- [RenewSubscriptionRequestInput](RenewSubscriptionRequestInput.md)
-- [ReopenReturnRequestInput](ReopenReturnRequestInput.md)
-- [ReopenReturnResponseInput](ReopenReturnResponseInput.md)
 - [ReportInput](ReportInput.md)
 - [ReportFailedInput](ReportFailedInput.md)
 - [ReportFailedEventInput](ReportFailedEventInput.md)
@@ -102,4 +94,12 @@
 - [ReturnInspectionInput](ReturnInspectionInput.md)
 - [ReturnInspectionAcceptanceDecidedInstalledMerchantsEventInput](ReturnInspectionAcceptanceDecidedInstalledMerchantsEventInput.md)
 - [ReturnInspectionAcceptanceDecidedMerchantEventInput](ReturnInspectionAcceptanceDecidedMerchantEventInput.md)
+- [ReturnInspectionCreatedInstalledMerchantsEventInput](ReturnInspectionCreatedInstalledMerchantsEventInput.md)
+- [ReturnInspectionCreatedMerchantEventInput](ReturnInspectionCreatedMerchantEventInput.md)
+- [ReturnInspectionLineItemInput](ReturnInspectionLineItemInput.md)
+- [ReturnInspectionLineItemPreviousAttributesInput](ReturnInspectionLineItemPreviousAttributesInput.md)
+- [ReturnInspectionLineItemRequestInput](ReturnInspectionLineItemRequestInput.md)
+- [ReturnInspectionPreviousAttributesInput](ReturnInspectionPreviousAttributesInput.md)
+- [ReturnInspectionSupersededInstalledMerchantsEventInput](ReturnInspectionSupersededInstalledMerchantsEventInput.md)
+- [ReturnInspectionSupersededMerchantEventInput](ReturnInspectionSupersededMerchantEventInput.md)
 

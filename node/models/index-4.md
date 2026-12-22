@@ -1,9 +1,7 @@
 [Model index](../MODELS.md)
 
-# BuyerSubscriptionScheduledPlanChange to CheckoutGiftCardChallengePreviousAttributes
+# BuyerTicket to CheckoutLicenseKey
 
-- [BuyerSubscriptionScheduledPlanChange](BuyerSubscriptionScheduledPlanChange.md)
-- [BuyerSubscriptionServiceLocation](BuyerSubscriptionServiceLocation.md)
 - [BuyerTicket](BuyerTicket.md)
 - [BuyerTicketEvent](BuyerTicketEvent.md)
 - [BuyerTicketListResponse](BuyerTicketListResponse.md)
@@ -78,7 +76,6 @@
 - [ChangeSubscriptionQuantityRequestInput](ChangeSubscriptionQuantityRequestInput.md)
 - [CheckInTicketRequest](CheckInTicketRequest.md)
 - [CheckInTicketRequestInput](CheckInTicketRequestInput.md)
-- [CheckoutBillingContact](CheckoutBillingContact.md)
 - [CheckoutBuyerContact](CheckoutBuyerContact.md)
 - [CheckoutBuyerContactPreviousAttributes](CheckoutBuyerContactPreviousAttributes.md)
 - [CheckoutBuyerContactRequest](CheckoutBuyerContactRequest.md)
@@ -102,4 +99,7 @@
 - [CheckoutDerivedDeliveryResourcePreviousAttributes](CheckoutDerivedDeliveryResourcePreviousAttributes.md)
 - [CheckoutGiftCardChallenge](CheckoutGiftCardChallenge.md)
 - [CheckoutGiftCardChallengePreviousAttributes](CheckoutGiftCardChallengePreviousAttributes.md)
+- [CheckoutLegalConfigPreviousAttributes](CheckoutLegalConfigPreviousAttributes.md)
+- [CheckoutLegalConfigRequestInput](CheckoutLegalConfigRequestInput.md)
+- [CheckoutLicenseKey](CheckoutLicenseKey.md)
 

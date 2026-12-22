@@ -1,318 +1,17 @@
-import type { InputValue } from '../runtime.js';
-import type { PaymentClientAction, PaymentClientActionPreviousAttributes } from './types-56.js';
+import type {
+    PendingPaymentActionPaymentIntentSubjectPreviousAttributes,
+    PendingPaymentActionSetupPaymentSourceSubjectPreviousAttributes
+} from './types-60.js';
 import type { Address, AddressPreviousAttributes } from './types-0.js';
 import type { MoneyValue, MoneyValueInput, MoneyValuePreviousAttributes } from './types-49.js';
 import type { ResponseMeta, ResourceReference } from './types-68.js';
+import type { InputValue } from '../runtime.js';
 import type { MerchantWebhookEnvelope, MetadataMap } from './types-48.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
-import type { QuantityPriceBreak } from './types-65.js';
-export type PayoutsGetParams = {
-    /**
-     * Include related objects in the response. Supported expansions: original_payout,
-     * payout_destination, reversed_by_payout. Expansion requires money_movement.payouts.read plus
-     * the read scope for each expanded resource. Limits: at most 10 unique expand paths per
-     * request. [] enum: "original_payout", "payout_destination", "reversed_by_payout". Value enum:
-     * "original_payout", "payout_destination", "reversed_by_payout". anyOf[1] (Value): Array of
-     * string. [] enum: "original_payout", "payout_destination", "reversed_by_payout". anyOf[1][]
-     * (Value): string. Value enum: "original_payout", "payout_destination", "reversed_by_payout".
-     * anyOf[2] (Value): string. Value enum: "original_payout", "payout_destination",
-     * "reversed_by_payout".
-     */
-    "expand"?: InputValue<("original_payout" | "payout_destination" | "reversed_by_payout")
-        | readonly ("original_payout" | "payout_destination" | "reversed_by_payout")[]>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type PayoutsListParams = {
-    /**
-     * Filter by the original Idempotency-Key within the authenticated merchant and environment.
-     * Matching is exact and case-sensitive. Returns current authorized payouts, not the recorded
-     * response. Partner app installs cannot create payouts. A match can show `idempotency_key:
-     * null` when that request sent no key, Flint created the resource, the reader isn't the caller
-     * that created it (another app install, a buyer, or the merchant reading an app's or buyer's
-     * record), or the caller that created an older record is unknown. minLength: 1. maxLength:
-     * 255. pattern: ^[^\x00\r\n]*[^\x00\t\n\v\f\r ][^\x00\r\n]*$.
-     */
-    "idempotency_key"?: InputValue<string>;
-    /** ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". */
-    "currency"?: InputValue<string>;
-    /**
-     * Include related objects in the response. Supported expansions: original_payout,
-     * payout_destination, reversed_by_payout. Include the requested related resources using scoped
-     * batch reads for this page. Each relationship requires its existing target read scopes.
-     * Expansion changes the representation without changing pagination tokens. Limits: at most 10
-     * unique expand paths per request. [] enum: "original_payout", "payout_destination",
-     * "reversed_by_payout". Value enum: "original_payout", "payout_destination",
-     * "reversed_by_payout". anyOf[1] (Value): Array of string. [] enum: "original_payout",
-     * "payout_destination", "reversed_by_payout". anyOf[1][] (Value): string. Value enum:
-     * "original_payout", "payout_destination", "reversed_by_payout". anyOf[2] (Value): string.
-     * Value enum: "original_payout", "payout_destination", "reversed_by_payout".
-     */
-    "expand"?: InputValue<("original_payout" | "payout_destination" | "reversed_by_payout")
-        | readonly ("original_payout" | "payout_destination" | "reversed_by_payout")[]>;
-    /**
-     * Filter recorded payouts by method. Flint sends only standard payouts. Values are trimmed and
-     * deduplicated in first-seen order; empty or unknown entries are rejected. Values within this
-     * filter are ORed; separate filters are ANDed. [] enum: "standard", "instant", "other". Value
-     * enum: "standard", "instant", "other". anyOf[1] (Value): Array of string. minItems: 1. []
-     * enum: "standard", "instant", "other". anyOf[1][] (Value): string. Value enum: "standard",
-     * "instant", "other". anyOf[2] (Value): string. Value enum: "standard", "instant", "other".
-     */
-    "method"?: InputValue<("standard" | "instant" | "other") | readonly ("standard" | "instant" | "other")[]>;
-    /**
-     * Filter by money movement direction. Omit it to list both directions. Values are trimmed and
-     * deduplicated in first-seen order; empty or unknown entries are rejected. Values within this
-     * filter are ORed; separate filters are ANDed. [] enum: "outbound", "inbound". Value enum:
-     * "outbound", "inbound". anyOf[1] (Value): Array of string. minItems: 1. [] enum: "outbound",
-     * "inbound". anyOf[1][] (Value): string. Value enum: "outbound", "inbound". anyOf[2] (Value):
-     * string. Value enum: "outbound", "inbound".
-     */
-    "direction"?: InputValue<("outbound" | "inbound") | readonly ("outbound" | "inbound")[]>;
-    /**
-     * Optional Flint balance source type filter. Values are trimmed and deduplicated in first-seen
-     * order; empty or unknown entries are rejected. Values within this filter are ORed; separate
-     * filters are ANDed. [] enum: "card", "bank_account". Value enum: "card", "bank_account".
-     * anyOf[1] (Value): Array of string. minItems: 1. [] enum: "card", "bank_account". anyOf[1][]
-     * (Value): string. Value enum: "card", "bank_account". anyOf[2] (Value): string. Value enum:
-     * "card", "bank_account".
-     */
-    "balance_source_type"?: InputValue<("card" | "bank_account") | readonly ("card" | "bank_account")[]>;
-    /**
-     * Optional payout destination ID filter. pattern: ^pdest_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "pdest_01KEZF7C00M55HZDZXZP6YVE6B".
-     */
-    "payout_destination_id"?: InputValue<string>;
-    /**
-     * Exact-match filter on the caller-owned external reference ID. minLength: 1. maxLength: 255.
-     * Example: "warehouse-1842".
-     */
-    "external_reference_id"?: InputValue<string>;
-    /**
-     * Search across payout ID, external reference ID, description, statement descriptor, and bank
-     * trace number (trace_id.value). Text fields match any part of the value, and %, _ and \ are
-     * ordinary characters, not wildcards. IDs match from the start and need the type prefix, such
-     * as po_01.
-     */
-    "query"?: InputValue<string>;
-    /**
-     * Inclusive lower bound on amount_money.amount. Requires currency. Format: int64. minimum: 1.
-     * Example: 500.
-     */
-    "min_amount"?: InputValue<number>;
-    /**
-     * Inclusive upper bound on amount_money.amount. Requires currency. Format: int64. minimum: 1.
-     * Example: 500.
-     */
-    "max_amount"?: InputValue<number>;
-    /**
-     * Optional payout status filter. Values are trimmed and deduplicated in first-seen order;
-     * empty or unknown entries are rejected. Values within this filter are ORed; separate filters
-     * are ANDed. [] enum: "pending", "in_transit", "succeeded", "failed", "canceled". Value enum:
-     * "pending", "in_transit", "succeeded", "failed", "canceled". anyOf[1] (Value): Array of
-     * string. minItems: 1. [] enum: "pending", "in_transit", "succeeded", "failed", "canceled".
-     * anyOf[1][] (Value): string. Value enum: "pending", "in_transit", "succeeded", "failed",
-     * "canceled". anyOf[2] (Value): string. Value enum: "pending", "in_transit", "succeeded",
-     * "failed", "canceled".
-     */
-    "status"?: InputValue<("pending" | "in_transit" | "succeeded" | "failed" | "canceled")
-        | readonly ("pending" | "in_transit" | "succeeded" | "failed" | "canceled")[]>;
-    /** Inclusive lower bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "created_after"?: InputValue<string | globalThis.Date>;
-    /** Exclusive upper bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "created_before"?: InputValue<string | globalThis.Date>;
-    /**
-     * Inclusive lower bound on arrival_date at midnight UTC. Use YYYY-MM-DD. Format: date.
-     * Example: "2026-08-02".
-     */
-    "arrival_date_from"?: InputValue<string>;
-    /**
-     * Exclusive upper bound on arrival_date at midnight UTC. Use YYYY-MM-DD. Format: date.
-     * Example: "2026-08-02".
-     */
-    "arrival_date_to"?: InputValue<string>;
-    /**
-     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
-     * 100. Default: 20.
-     */
-    "page_size"?: InputValue<number>;
-    /**
-     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
-     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
-     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
-     * invalid, expired, or mismatched token returns a validation error.
-     */
-    "page_token"?: InputValue<string>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-/**
- * Client-side action required before continuing a payment. Resume an order through PayOrder with
- * order_payment_attempt_id, or continue a standalone PaymentIntent through its confirm endpoint
- * without a replacement credential.
- */
-export type PendingPaymentAction = {
-    /**
-     * Product-level action type. payment_authentication applies to a payment leg;
-     * payment_method_authentication applies to saving a future-billing payment method.
-     * card_presentment means present the card on the Tap to Pay reader in your app. Value enum:
-     * "payment_authentication", "payment_method_authentication", "card_presentment".
-     */
-    "action_type": "payment_authentication" | "payment_method_authentication" | "card_presentment" | (string & {});
-    /**
-     * How to finish this step before continuing through Flint. Flint's API returns a Stripe client
-     * secret only for client_action_type stripe. The url branch carries a bearer URL; Stripe's
-     * authentication page receives what it needs to run the challenge. How to finish a payment
-     * step. Flint's API returns a Stripe client secret only for client_action_type stripe. With
-     * url, Stripe's authentication page receives what it needs to run the challenge, including the
-     * client secret for hosted 3DS2. If a payment is confirmed with a payment method Flint didn't
-     * approve, Flint doesn't count the charge, returns it to the buyer, and the payment intent
-     * ends canceled with cancellation_reason payment_returned.
-     */
-    "client_action": PaymentClientAction;
-    /**
-     * When this step stops working. For a standalone payment intent, 12 hours after the step was
-     * created; for an order payment, when its attempt is canceled. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "expires_at": string;
-    /**
-     * Stable Flint action ID. Use this to deduplicate a repeated action projection while resuming
-     * an attempt. Example: "pendact_01KEZF7C00SVMRXWKVZX6R9822".
-     */
-    "pending_action_id": string;
-    /**
-     * The attempt subject that requires client action. Exactly one of payment_intent or
-     * setup_payment_source is present. Typed subject for a pending order payment action. Exactly
-     * one subject is present.
-     */
-    "subject": PendingPaymentActionSubject;
-};
-/** The payment intent that needs buyer authentication in a pending payment action. */
-export type PendingPaymentActionPaymentIntentSubject = {
-    /**
-     * ID of the payment intent that needs the buyer's action. Example:
-     * "pi_01KEZF7C00G8H9D509YEV22P7R".
-     */
-    "payment_intent_id": string;
-};
-export type PendingPaymentActionPaymentIntentSubjectPreviousAttributes = {
-    /**
-     * ID of the payment intent that needs the buyer's action. anyOf[1] (Value): string. ID of the
-     * payment intent that needs the buyer's action. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
-     * anyOf[2] (Value): null.
-     */
-    "payment_intent_id"?: ((string) | (null));
-};
-export type PendingPaymentActionPreviousAttributes = {
-    /**
-     * Product-level action type. payment_authentication applies to a payment leg;
-     * payment_method_authentication applies to saving a future-billing payment method.
-     * card_presentment means present the card on the Tap to Pay reader in your app. Value enum:
-     * "payment_authentication", "payment_method_authentication", "card_presentment". anyOf[1]
-     * (Value): string. Product-level action type. payment_authentication applies to a payment leg;
-     * payment_method_authentication applies to saving a future-billing payment method.
-     * card_presentment means present the card on the Tap to Pay reader in your app. Value enum:
-     * "payment_authentication", "payment_method_authentication", "card_presentment". anyOf[2]
-     * (Value): null.
-     */
-    "action_type"?: (("payment_authentication" | "payment_method_authentication" | "card_presentment" | (string & {}))
-        | (null));
-    /**
-     * How to finish this step before continuing through Flint. Flint's API returns a Stripe client
-     * secret only for client_action_type stripe. The url branch carries a bearer URL; Stripe's
-     * authentication page receives what it needs to run the challenge. anyOf[1] (Value): {@link
-     * PaymentClientActionPreviousAttributes}. How to finish a payment step. Flint's API returns a
-     * Stripe client secret only for client_action_type stripe. With url, Stripe's authentication
-     * page receives what it needs to run the challenge, including the client secret for hosted
-     * 3DS2. If a payment is confirmed with a payment method Flint didn't approve, Flint doesn't
-     * count the charge, returns it to the buyer, and the payment intent ends canceled with
-     * cancellation_reason payment_returned. anyOf[2] (Value): null.
-     */
-    "client_action"?: ((PaymentClientActionPreviousAttributes) | (null) | (unknown));
-    /**
-     * When this step stops working. For a standalone payment intent, 12 hours after the step was
-     * created; for an order payment, when its attempt is canceled. anyOf[1] (Value): string. When
-     * this step stops working. For a standalone payment intent, 12 hours after the step was
-     * created; for an order payment, when its attempt is canceled. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "expires_at"?: ((string) | (null));
-    /**
-     * Stable Flint action ID. Use this to deduplicate a repeated action projection while resuming
-     * an attempt. anyOf[1] (Value): string. Stable Flint action ID. Use this to deduplicate a
-     * repeated action projection while resuming an attempt. Example:
-     * "pendact_01KEZF7C00SVMRXWKVZX6R9822". anyOf[2] (Value): null.
-     */
-    "pending_action_id"?: ((string) | (null));
-    /**
-     * The attempt subject that requires client action. Exactly one of payment_intent or
-     * setup_payment_source is present. anyOf[1] (Value): {@link
-     * PendingPaymentActionSubjectPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "subject"?: ((PendingPaymentActionSubjectPreviousAttributes) | (null));
-};
-/** The payment method setup that needs buyer authentication in a pending payment action. */
-export type PendingPaymentActionSetupPaymentSourceSubject = {
-    /**
-     * ID of the payment method being saved, which needs the buyer's authentication first. Example:
-     * "pm_01KEZF7C0034B248TXXE4NXYFZ".
-     */
-    "payment_method_id": string;
-};
-export type PendingPaymentActionSetupPaymentSourceSubjectPreviousAttributes = {
-    /**
-     * ID of the payment method being saved, which needs the buyer's authentication first. anyOf[1]
-     * (Value): string. ID of the payment method being saved, which needs the buyer's
-     * authentication first. Example: "pm_01KEZF7C0034B248TXXE4NXYFZ". anyOf[2] (Value): null.
-     */
-    "payment_method_id"?: ((string) | (null));
-};
-/** Typed subject for a pending order payment action. Exactly one subject is present. */
-export type PendingPaymentActionSubject = {
-    /**
-     * PaymentIntent that requires buyer authentication or card presentment. It can be a standalone
-     * intent or an order-owned payment leg. The payment intent that needs buyer authentication in
-     * a pending payment action.
-     */
-    "payment_intent"?: PendingPaymentActionPaymentIntentSubject;
-    /**
-     * Future-billing payment method setup that requires buyer authentication. The payment method
-     * setup that needs buyer authentication in a pending payment action.
-     */
-    "setup_payment_source"?: PendingPaymentActionSetupPaymentSourceSubject;
-};
+import type { QuantityPriceBreak, QuantityPriceBreakRequestInput } from './types-65.js';
+import type { CreatePriceListRequestInput } from './types-14.js';
+import type { CreatePriceListPricesRequestInput } from './types-13.js';
+import type { LoyaltyAccountsDeleteParams } from './types-43.js';
 export type PendingPaymentActionSubjectPreviousAttributes = {
     /**
      * PaymentIntent that requires buyer authentication or card presentment. It can be a standalone
@@ -1133,19 +832,6 @@ export type PlatformFeeListResponse = {
      */
     "request_id": string;
 };
-/** A positive platform fee in integer minor units plus an ISO 4217 currency code. */
-export type PlatformFeeMoneyInput = {
-    /**
-     * Fee in the currency's minor unit, at least 1. Use an integer string (decimal digits), not a
-     * floating-point number. Format: int64. minimum: 1.
-     */
-    "amount": `${bigint}` | bigint;
-    /**
-     * ISO 4217 currency code for this amount. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-     * Example: "USD".
-     */
-    "currency": string;
-};
 /**
  * A payout from your partner app's platform fee balance to your merchant balance. Owned by the
  * merchant that owns the partner app.
@@ -1379,8 +1065,8 @@ export type PlatformFeePayoutsListParams = {
 export type PlatformFeeRequest = {
     /**
      * The fee, at least 1 minor unit, in the payment's currency. A fixed amount: compute any
-     * percentage yourself. Omit platform_fee when creating a payment without a fee. A positive
-     * platform fee in integer minor units plus an ISO 4217 currency code.
+     * percentage yourself. Omit platform_fee when creating a payment without a fee. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code.
      */
     "amount_money": MoneyValue;
 };
@@ -1391,10 +1077,10 @@ export type PlatformFeeRequest = {
 export type PlatformFeeRequestInput = {
     /**
      * The fee, at least 1 minor unit, in the payment's currency. A fixed amount: compute any
-     * percentage yourself. Omit platform_fee when creating a payment without a fee. A positive
-     * platform fee in integer minor units plus an ISO 4217 currency code.
+     * percentage yourself. Omit platform_fee when creating a payment without a fee. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code.
      */
-    "amount_money": PlatformFeeMoneyInput;
+    "amount_money": MoneyValueInput;
 };
 /** A response containing `PlatformFee` data. */
 export type PlatformFeeResponse = {
@@ -3254,3 +2940,920 @@ export type PriceListPriceListResponse = {
      */
     "request_id": string;
 };
+/** A variant price to add to a price list. */
+export type PriceListPriceRequest = {
+    /**
+     * Complete quantity schedule, up to 10 breaks. Omit or send [] for no quantity breaks. Each
+     * price must be lower than the preceding one. maxItems: 10. [] (Value): {@link
+     * QuantityPriceBreak}. A net unit price that applies when one catalog line reaches
+     * minimum_quantity.
+     */
+    "quantity_price_breaks"?: Array<QuantityPriceBreak>;
+    /**
+     * Base net unit price in the price list's currency. Use zero for a free line. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "unit_price_money": MoneyValue;
+    /**
+     * Product variant to price. Bundles and gift cards are refused. minLength: 1. pattern:
+     * ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id": string;
+};
+/** A variant price to add to a price list. */
+export type PriceListPriceRequestInput = {
+    /**
+     * Complete quantity schedule, up to 10 breaks. Omit or send [] for no quantity breaks. Each
+     * price must be lower than the preceding one. maxItems: 10. [] (Value): {@link
+     * QuantityPriceBreakRequestInput}. A net unit price that applies when one catalog line reaches
+     * minimum_quantity.
+     */
+    "quantity_price_breaks"?: Array<QuantityPriceBreakRequestInput>;
+    /**
+     * Base net unit price in the price list's currency. Use zero for a free line. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "unit_price_money": MoneyValueInput;
+    /**
+     * Product variant to price. Bundles and gift cards are refused. minLength: 1. pattern:
+     * ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id": string;
+};
+/** A response containing `PriceListPrice` data. */
+export type PriceListPriceResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. One variant's base net
+     * unit price and quantity schedule within a price list.
+     */
+    "data": PriceListPrice;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** A response containing `PriceList` data. */
+export type PriceListResourceResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. A merchant-only set of
+     * variant prices for individual customers or customer segments.
+     */
+    "data": PriceList;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+export type PriceListUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "archived_at": string | null;
+            "created_at": string;
+            "currency": string;
+            "customer_segments": Array<string>;
+            "external_reference_id": string | null;
+            "merchant_id": string;
+            "metadata": MetadataMap;
+            "name": string;
+            "price_count": number;
+            "price_list_id": string;
+            "status": "active" | "inactive" | "archived" | (string & {});
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "archived_at"?: ((string) | (null));
+            "created_at"?: ((string) | (null));
+            "currency"?: ((string) | (null));
+            "customer_segments"?: ((Array<string>) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "merchant_id"?: ((string) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "name"?: ((string) | (null));
+            "price_count"?: ((number) | (null));
+            "price_list_id"?: ((string) | (null));
+            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "price_list.updated";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "archived_at": string | null;
+            "created_at": string;
+            "currency": string;
+            "customer_segments": Array<string>;
+            "external_reference_id": string | null;
+            "merchant_id": string;
+            "metadata": MetadataMap;
+            "name": string;
+            "price_count": number;
+            "price_list_id": string;
+            "status": "active" | "inactive" | "archived" | (string & {});
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "archived_at"?: ((string) | (null));
+            "created_at"?: ((string) | (null));
+            "currency"?: ((string) | (null));
+            "customer_segments"?: ((Array<string>) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "merchant_id"?: ((string) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "name"?: ((string) | (null));
+            "price_count"?: ((number) | (null));
+            "price_list_id"?: ((string) | (null));
+            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "price_list.updated";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "price_list.updated";
+});
+/**
+ * The `price_list.updated` webhook payload for the `installed_merchants` event source. Fields
+ * shared by partner webhook payloads.
+ */
+export type PriceListUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.archived_at (Required): string or null. When this price list was
+     * soft-deleted, as an RFC3339 timestamp. Null when it has not been archived. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.created_at (Required): string. When this
+     * price list was created, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". object.currency (Required): string. Immutable currency of every
+     * price in this list. Currently USD. Uses ISO 4217 currency codes. minLength: 3. maxLength: 3.
+     * pattern: ^[A-Z]{3}$. Example: "USD". object.customer_segments (Required): Array of string.
+     * Customer.segment labels assigned to this list. Empty when no segments are assigned.
+     * maxItems: 20. uniqueItems: true. object.customer_segments[] (Value): string.
+     * object.external_reference_id (Required): string or null. Caller-owned identifier for this
+     * resource in an external system. `null` when unset. minLength: 1. maxLength: 255. Example:
+     * "warehouse-1842". object.merchant_id (Required): string. Identifier of the merchant that
+     * owns this price list. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.metadata (Required):
+     * {@link MetadataMap}. Caller-owned metadata stored on this price list. Caller-owned key-value
+     * data stored on a resource. Keys starting with flint_ are reserved for Flint and are not
+     * returned. Writes follow the limits on MetadataInput and MetadataPatchInput; maps written
+     * before those limits may not satisfy them. object.name (Required): string. Name used to
+     * identify this price list. object.price_count (Required): integer. Number of variant prices
+     * in the list. Format: int64. minimum: 0. maximum: 10000. object.price_list_id (Required):
+     * string. Stable identifier of this price list. pattern: ^prl_[0-9A-HJKMNP-TV-Z]{26}$.
+     * Example: "prl_01KEZF7C00EH39P59GN3XMGS2Q". object.status (Required): string. Availability or
+     * retirement state. Derived as archived when archived_at is set; otherwise active or inactive.
+     * Value enum: "active", "inactive", "archived". object.updated_at (Required): string. When
+     * this price list or its prices last changed, as an RFC3339 timestamp. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z". object.version (Required): integer. Aggregate version,
+     * increased once for a request that changes the list or its prices. No-op writes preserve it.
+     * Format: uint64. minimum: 1. previous_attributes (Optional): object. Previous values of
+     * changed top-level fields in data.object, at this delivery's API version. Nested changes
+     * include the whole previous top-level value. A value is null when the field was absent before
+     * the change. Omitted when Flint did not record the previous state, including synthetic test
+     * events. previous_attributes.archived_at (Optional): string or null. When this price list was
+     * soft-deleted, as an RFC3339 timestamp. Null when it has not been archived.
+     * previous_attributes.archived_at.anyOf[1] (Value): string. When this price list was
+     * soft-deleted, as an RFC3339 timestamp. Null when it has not been archived. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.archived_at.anyOf[2]
+     * (Value): null. previous_attributes.created_at (Optional): string or null. When this price
+     * list was created, as an RFC3339 timestamp. previous_attributes.created_at.anyOf[1] (Value):
+     * string. When this price list was created, as an RFC3339 timestamp. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value): null.
+     * previous_attributes.currency (Optional): string or null. Immutable currency of every price
+     * in this list. Currently USD. Uses ISO 4217 currency codes.
+     * previous_attributes.currency.anyOf[1] (Value): string. Immutable currency of every price in
+     * this list. Currently USD. Uses ISO 4217 currency codes. minLength: 3. maxLength: 3. pattern:
+     * ^[A-Z]{3}$. Example: "USD". previous_attributes.currency.anyOf[2] (Value): null.
+     * previous_attributes.customer_segments (Optional): Array of string or null. Customer.segment
+     * labels assigned to this list. Empty when no segments are assigned.
+     * previous_attributes.customer_segments.anyOf[1] (Value): Array of string. Customer.segment
+     * labels assigned to this list. Empty when no segments are assigned. maxItems: 20.
+     * uniqueItems: true. previous_attributes.customer_segments.anyOf[1][] (Value): string.
+     * previous_attributes.customer_segments.anyOf[2] (Value): null.
+     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
+     * identifier for this resource in an external system. `null` when unset.
+     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
+     * for this resource in an external system. `null` when unset. minLength: 1. maxLength: 255.
+     * Example: "warehouse-1842". previous_attributes.external_reference_id.anyOf[2] (Value): null.
+     * previous_attributes.merchant_id (Optional): string or null. Identifier of the merchant that
+     * owns this price list. previous_attributes.merchant_id.anyOf[1] (Value): string. Identifier
+     * of the merchant that owns this price list. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
+     * (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this price list.
+     * previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
+     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.name (Optional):
+     * string or null. Name used to identify this price list. previous_attributes.name.anyOf[1]
+     * (Value): string. Name used to identify this price list. previous_attributes.name.anyOf[2]
+     * (Value): null. previous_attributes.price_count (Optional): integer or null. Number of
+     * variant prices in the list. previous_attributes.price_count.anyOf[1] (Value): integer.
+     * Number of variant prices in the list. Format: int64. minimum: 0. maximum: 10000.
+     * previous_attributes.price_count.anyOf[2] (Value): null. previous_attributes.price_list_id
+     * (Optional): string or null. Stable identifier of this price list.
+     * previous_attributes.price_list_id.anyOf[1] (Value): string. Stable identifier of this price
+     * list. pattern: ^prl_[0-9A-HJKMNP-TV-Z]{26}$. Example: "prl_01KEZF7C00EH39P59GN3XMGS2Q".
+     * previous_attributes.price_list_id.anyOf[2] (Value): null. previous_attributes.status
+     * (Optional): string or null. Availability or retirement state. Derived as archived when
+     * archived_at is set; otherwise active or inactive. Value enum: "active", "inactive",
+     * "archived". previous_attributes.status.anyOf[1] (Value): string. Availability or retirement
+     * state. Derived as archived when archived_at is set; otherwise active or inactive. Value
+     * enum: "active", "inactive", "archived". previous_attributes.status.anyOf[2] (Value): null.
+     * previous_attributes.updated_at (Optional): string or null. When this price list or its
+     * prices last changed, as an RFC3339 timestamp. previous_attributes.updated_at.anyOf[1]
+     * (Value): string. When this price list or its prices last changed, as an RFC3339 timestamp.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2]
+     * (Value): null. previous_attributes.version (Optional): integer or null. Aggregate version,
+     * increased once for a request that changes the list or its prices. No-op writes preserve it.
+     * previous_attributes.version.anyOf[1] (Value): integer. Aggregate version, increased once for
+     * a request that changes the list or its prices. No-op writes preserve it. Format: uint64.
+     * minimum: 1. previous_attributes.version.anyOf[2] (Value): null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * archived_at (Required): string or null. When this price list was soft-deleted, as an
+         * RFC3339 timestamp. Null when it has not been archived. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". created_at (Required): string. When this price list was created,
+         * as an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". currency
+         * (Required): string. Immutable currency of every price in this list. Currently USD. Uses
+         * ISO 4217 currency codes. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example:
+         * "USD". customer_segments (Required): Array of string. Customer.segment labels assigned
+         * to this list. Empty when no segments are assigned. maxItems: 20. uniqueItems: true.
+         * customer_segments[] (Value): string. external_reference_id (Required): string or null.
+         * Caller-owned identifier for this resource in an external system. `null` when unset.
+         * minLength: 1. maxLength: 255. Example: "warehouse-1842". merchant_id (Required): string.
+         * Identifier of the merchant that owns this price list. Example:
+         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Required): {@link MetadataMap}. Caller-owned
+         * metadata stored on this price list. Caller-owned key-value data stored on a resource.
+         * Keys starting with flint_ are reserved for Flint and are not returned. Writes follow the
+         * limits on MetadataInput and MetadataPatchInput; maps written before those limits may not
+         * satisfy them. name (Required): string. Name used to identify this price list.
+         * price_count (Required): integer. Number of variant prices in the list. Format: int64.
+         * minimum: 0. maximum: 10000. price_list_id (Required): string. Stable identifier of this
+         * price list. pattern: ^prl_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+         * "prl_01KEZF7C00EH39P59GN3XMGS2Q". status (Required): string. Availability or retirement
+         * state. Derived as archived when archived_at is set; otherwise active or inactive. Value
+         * enum: "active", "inactive", "archived". updated_at (Required): string. When this price
+         * list or its prices last changed, as an RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". version (Required): integer. Aggregate version, increased once
+         * for a request that changes the list or its prices. No-op writes preserve it. Format:
+         * uint64. minimum: 1.
+         */
+        "object": {
+            /**
+             * When this price list was soft-deleted, as an RFC3339 timestamp. Null when it has not
+             * been archived. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             */
+            "archived_at": string | null;
+            /**
+             * When this price list was created, as an RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z".
+             */
+            "created_at": string;
+            /**
+             * Immutable currency of every price in this list. Currently USD. Uses ISO 4217
+             * currency codes. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+             */
+            "currency": string;
+            /**
+             * Customer.segment labels assigned to this list. Empty when no segments are assigned.
+             * maxItems: 20. uniqueItems: true. [] (Value): string.
+             */
+            "customer_segments": Array<string>;
+            /**
+             * Caller-owned identifier for this resource in an external system. `null` when unset.
+             * minLength: 1. maxLength: 255. Example: "warehouse-1842".
+             */
+            "external_reference_id": string | null;
+            /**
+             * Identifier of the merchant that owns this price list. Example:
+             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+             */
+            "merchant_id": string;
+            /**
+             * Caller-owned metadata stored on this price list. Caller-owned key-value data stored
+             * on a resource. Keys starting with flint_ are reserved for Flint and are not
+             * returned. Writes follow the limits on MetadataInput and MetadataPatchInput; maps
+             * written before those limits may not satisfy them.
+             */
+            "metadata": MetadataMap;
+            /** Name used to identify this price list. */
+            "name": string;
+            /** Number of variant prices in the list. Format: int64. minimum: 0. maximum: 10000. */
+            "price_count": number;
+            /**
+             * Stable identifier of this price list. pattern: ^prl_[0-9A-HJKMNP-TV-Z]{26}$.
+             * Example: "prl_01KEZF7C00EH39P59GN3XMGS2Q".
+             */
+            "price_list_id": string;
+            /**
+             * Availability or retirement state. Derived as archived when archived_at is set;
+             * otherwise active or inactive. Value enum: "active", "inactive", "archived".
+             */
+            "status": "active" | "inactive" | "archived" | (string & {});
+            /**
+             * When this price list or its prices last changed, as an RFC3339 timestamp. Format:
+             * date-time. Example: "2026-08-02T16:00:00Z".
+             */
+            "updated_at": string;
+            /**
+             * Aggregate version, increased once for a request that changes the list or its prices.
+             * No-op writes preserve it. Format: uint64. minimum: 1.
+             */
+            "version": number;
+        };
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. archived_at (Optional): string or null. When
+         * this price list was soft-deleted, as an RFC3339 timestamp. Null when it has not been
+         * archived. archived_at.anyOf[1] (Value): string. When this price list was soft-deleted,
+         * as an RFC3339 timestamp. Null when it has not been archived. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". archived_at.anyOf[2] (Value): null. created_at (Optional):
+         * string or null. When this price list was created, as an RFC3339 timestamp.
+         * created_at.anyOf[1] (Value): string. When this price list was created, as an RFC3339
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". created_at.anyOf[2]
+         * (Value): null. currency (Optional): string or null. Immutable currency of every price in
+         * this list. Currently USD. Uses ISO 4217 currency codes. currency.anyOf[1] (Value):
+         * string. Immutable currency of every price in this list. Currently USD. Uses ISO 4217
+         * currency codes. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+         * currency.anyOf[2] (Value): null. customer_segments (Optional): Array of string or null.
+         * Customer.segment labels assigned to this list. Empty when no segments are assigned.
+         * customer_segments.anyOf[1] (Value): Array of string. Customer.segment labels assigned to
+         * this list. Empty when no segments are assigned. maxItems: 20. uniqueItems: true.
+         * customer_segments.anyOf[1][] (Value): string. customer_segments.anyOf[2] (Value): null.
+         * external_reference_id (Optional): string or null. Caller-owned identifier for this
+         * resource in an external system. `null` when unset. external_reference_id.anyOf[1]
+         * (Value): string. Caller-owned identifier for this resource in an external system. `null`
+         * when unset. minLength: 1. maxLength: 255. Example: "warehouse-1842".
+         * external_reference_id.anyOf[2] (Value): null. merchant_id (Optional): string or null.
+         * Identifier of the merchant that owns this price list. merchant_id.anyOf[1] (Value):
+         * string. Identifier of the merchant that owns this price list. Example:
+         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. metadata
+         * (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this price
+         * list. metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null.
+         * name (Optional): string or null. Name used to identify this price list. name.anyOf[1]
+         * (Value): string. Name used to identify this price list. name.anyOf[2] (Value): null.
+         * price_count (Optional): integer or null. Number of variant prices in the list.
+         * price_count.anyOf[1] (Value): integer. Number of variant prices in the list. Format:
+         * int64. minimum: 0. maximum: 10000. price_count.anyOf[2] (Value): null. price_list_id
+         * (Optional): string or null. Stable identifier of this price list. price_list_id.anyOf[1]
+         * (Value): string. Stable identifier of this price list. pattern:
+         * ^prl_[0-9A-HJKMNP-TV-Z]{26}$. Example: "prl_01KEZF7C00EH39P59GN3XMGS2Q".
+         * price_list_id.anyOf[2] (Value): null. status (Optional): string or null. Availability or
+         * retirement state. Derived as archived when archived_at is set; otherwise active or
+         * inactive. Value enum: "active", "inactive", "archived". status.anyOf[1] (Value): string.
+         * Availability or retirement state. Derived as archived when archived_at is set; otherwise
+         * active or inactive. Value enum: "active", "inactive", "archived". status.anyOf[2]
+         * (Value): null. updated_at (Optional): string or null. When this price list or its prices
+         * last changed, as an RFC3339 timestamp. updated_at.anyOf[1] (Value): string. When this
+         * price list or its prices last changed, as an RFC3339 timestamp. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version (Optional):
+         * integer or null. Aggregate version, increased once for a request that changes the list
+         * or its prices. No-op writes preserve it. version.anyOf[1] (Value): integer. Aggregate
+         * version, increased once for a request that changes the list or its prices. No-op writes
+         * preserve it. Format: uint64. minimum: 1. version.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * When this price list was soft-deleted, as an RFC3339 timestamp. Null when it has not
+             * been archived. anyOf[1] (Value): string. When this price list was soft-deleted, as
+             * an RFC3339 timestamp. Null when it has not been archived. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "archived_at"?: ((string) | (null));
+            /**
+             * When this price list was created, as an RFC3339 timestamp. anyOf[1] (Value): string.
+             * When this price list was created, as an RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * Immutable currency of every price in this list. Currently USD. Uses ISO 4217
+             * currency codes. anyOf[1] (Value): string. Immutable currency of every price in this
+             * list. Currently USD. Uses ISO 4217 currency codes. minLength: 3. maxLength: 3.
+             * pattern: ^[A-Z]{3}$. Example: "USD". anyOf[2] (Value): null.
+             */
+            "currency"?: ((string) | (null));
+            /**
+             * Customer.segment labels assigned to this list. Empty when no segments are assigned.
+             * anyOf[1] (Value): Array of string. Customer.segment labels assigned to this list.
+             * Empty when no segments are assigned. maxItems: 20. uniqueItems: true. anyOf[1][]
+             * (Value): string. anyOf[2] (Value): null.
+             */
+            "customer_segments"?: ((Array<string>) | (null));
+            /**
+             * Caller-owned identifier for this resource in an external system. `null` when unset.
+             * anyOf[1] (Value): string. Caller-owned identifier for this resource in an external
+             * system. `null` when unset. minLength: 1. maxLength: 255. Example: "warehouse-1842".
+             * anyOf[2] (Value): null.
+             */
+            "external_reference_id"?: ((string) | (null));
+            /**
+             * Identifier of the merchant that owns this price list. anyOf[1] (Value): string.
+             * Identifier of the merchant that owns this price list. Example:
+             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
+             */
+            "merchant_id"?: ((string) | (null));
+            /**
+             * Caller-owned metadata stored on this price list. anyOf[1] (Value): {@link
+             * MetadataMap}. anyOf[2] (Value): null.
+             */
+            "metadata"?: ((MetadataMap) | (null));
+            /**
+             * Name used to identify this price list. anyOf[1] (Value): string. Name used to
+             * identify this price list. anyOf[2] (Value): null.
+             */
+            "name"?: ((string) | (null));
+            /**
+             * Number of variant prices in the list. anyOf[1] (Value): integer. Number of variant
+             * prices in the list. Format: int64. minimum: 0. maximum: 10000. anyOf[2] (Value):
+             * null.
+             */
+            "price_count"?: ((number) | (null));
+            /**
+             * Stable identifier of this price list. anyOf[1] (Value): string. Stable identifier of
+             * this price list. pattern: ^prl_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+             * "prl_01KEZF7C00EH39P59GN3XMGS2Q". anyOf[2] (Value): null.
+             */
+            "price_list_id"?: ((string) | (null));
+            /**
+             * Availability or retirement state. Derived as archived when archived_at is set;
+             * otherwise active or inactive. Value enum: "active", "inactive", "archived". anyOf[1]
+             * (Value): string. Availability or retirement state. Derived as archived when
+             * archived_at is set; otherwise active or inactive. Value enum: "active", "inactive",
+             * "archived". anyOf[2] (Value): null.
+             */
+            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+            /**
+             * When this price list or its prices last changed, as an RFC3339 timestamp. anyOf[1]
+             * (Value): string. When this price list or its prices last changed, as an RFC3339
+             * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value):
+             * null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * Aggregate version, increased once for a request that changes the list or its prices.
+             * No-op writes preserve it. anyOf[1] (Value): integer. Aggregate version, increased
+             * once for a request that changes the list or its prices. No-op writes preserve it.
+             * Format: uint64. minimum: 1. anyOf[2] (Value): null.
+             */
+            "version"?: ((number) | (null));
+        });
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "price_list.updated". */
+    "event_type"?: "price_list.updated";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});
+/**
+ * The `price_list.updated` webhook payload for the `merchant` event source. Fields shared by
+ * merchant webhook payloads.
+ */
+export type PriceListUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.archived_at (Required): string or null. When this price list was
+     * soft-deleted, as an RFC3339 timestamp. Null when it has not been archived. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.created_at (Required): string. When this
+     * price list was created, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". object.currency (Required): string. Immutable currency of every
+     * price in this list. Currently USD. Uses ISO 4217 currency codes. minLength: 3. maxLength: 3.
+     * pattern: ^[A-Z]{3}$. Example: "USD". object.customer_segments (Required): Array of string.
+     * Customer.segment labels assigned to this list. Empty when no segments are assigned.
+     * maxItems: 20. uniqueItems: true. object.customer_segments[] (Value): string.
+     * object.external_reference_id (Required): string or null. Caller-owned identifier for this
+     * resource in an external system. `null` when unset. minLength: 1. maxLength: 255. Example:
+     * "warehouse-1842". object.merchant_id (Required): string. Identifier of the merchant that
+     * owns this price list. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.metadata (Required):
+     * {@link MetadataMap}. Caller-owned metadata stored on this price list. Caller-owned key-value
+     * data stored on a resource. Keys starting with flint_ are reserved for Flint and are not
+     * returned. Writes follow the limits on MetadataInput and MetadataPatchInput; maps written
+     * before those limits may not satisfy them. object.name (Required): string. Name used to
+     * identify this price list. object.price_count (Required): integer. Number of variant prices
+     * in the list. Format: int64. minimum: 0. maximum: 10000. object.price_list_id (Required):
+     * string. Stable identifier of this price list. pattern: ^prl_[0-9A-HJKMNP-TV-Z]{26}$.
+     * Example: "prl_01KEZF7C00EH39P59GN3XMGS2Q". object.status (Required): string. Availability or
+     * retirement state. Derived as archived when archived_at is set; otherwise active or inactive.
+     * Value enum: "active", "inactive", "archived". object.updated_at (Required): string. When
+     * this price list or its prices last changed, as an RFC3339 timestamp. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z". object.version (Required): integer. Aggregate version,
+     * increased once for a request that changes the list or its prices. No-op writes preserve it.
+     * Format: uint64. minimum: 1. previous_attributes (Optional): object. Previous values of
+     * changed top-level fields in data.object, at this delivery's API version. Nested changes
+     * include the whole previous top-level value. A value is null when the field was absent before
+     * the change. Omitted when Flint did not record the previous state, including synthetic test
+     * events. previous_attributes.archived_at (Optional): string or null. When this price list was
+     * soft-deleted, as an RFC3339 timestamp. Null when it has not been archived.
+     * previous_attributes.archived_at.anyOf[1] (Value): string. When this price list was
+     * soft-deleted, as an RFC3339 timestamp. Null when it has not been archived. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.archived_at.anyOf[2]
+     * (Value): null. previous_attributes.created_at (Optional): string or null. When this price
+     * list was created, as an RFC3339 timestamp. previous_attributes.created_at.anyOf[1] (Value):
+     * string. When this price list was created, as an RFC3339 timestamp. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value): null.
+     * previous_attributes.currency (Optional): string or null. Immutable currency of every price
+     * in this list. Currently USD. Uses ISO 4217 currency codes.
+     * previous_attributes.currency.anyOf[1] (Value): string. Immutable currency of every price in
+     * this list. Currently USD. Uses ISO 4217 currency codes. minLength: 3. maxLength: 3. pattern:
+     * ^[A-Z]{3}$. Example: "USD". previous_attributes.currency.anyOf[2] (Value): null.
+     * previous_attributes.customer_segments (Optional): Array of string or null. Customer.segment
+     * labels assigned to this list. Empty when no segments are assigned.
+     * previous_attributes.customer_segments.anyOf[1] (Value): Array of string. Customer.segment
+     * labels assigned to this list. Empty when no segments are assigned. maxItems: 20.
+     * uniqueItems: true. previous_attributes.customer_segments.anyOf[1][] (Value): string.
+     * previous_attributes.customer_segments.anyOf[2] (Value): null.
+     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
+     * identifier for this resource in an external system. `null` when unset.
+     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
+     * for this resource in an external system. `null` when unset. minLength: 1. maxLength: 255.
+     * Example: "warehouse-1842". previous_attributes.external_reference_id.anyOf[2] (Value): null.
+     * previous_attributes.merchant_id (Optional): string or null. Identifier of the merchant that
+     * owns this price list. previous_attributes.merchant_id.anyOf[1] (Value): string. Identifier
+     * of the merchant that owns this price list. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
+     * (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this price list.
+     * previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
+     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.name (Optional):
+     * string or null. Name used to identify this price list. previous_attributes.name.anyOf[1]
+     * (Value): string. Name used to identify this price list. previous_attributes.name.anyOf[2]
+     * (Value): null. previous_attributes.price_count (Optional): integer or null. Number of
+     * variant prices in the list. previous_attributes.price_count.anyOf[1] (Value): integer.
+     * Number of variant prices in the list. Format: int64. minimum: 0. maximum: 10000.
+     * previous_attributes.price_count.anyOf[2] (Value): null. previous_attributes.price_list_id
+     * (Optional): string or null. Stable identifier of this price list.
+     * previous_attributes.price_list_id.anyOf[1] (Value): string. Stable identifier of this price
+     * list. pattern: ^prl_[0-9A-HJKMNP-TV-Z]{26}$. Example: "prl_01KEZF7C00EH39P59GN3XMGS2Q".
+     * previous_attributes.price_list_id.anyOf[2] (Value): null. previous_attributes.status
+     * (Optional): string or null. Availability or retirement state. Derived as archived when
+     * archived_at is set; otherwise active or inactive. Value enum: "active", "inactive",
+     * "archived". previous_attributes.status.anyOf[1] (Value): string. Availability or retirement
+     * state. Derived as archived when archived_at is set; otherwise active or inactive. Value
+     * enum: "active", "inactive", "archived". previous_attributes.status.anyOf[2] (Value): null.
+     * previous_attributes.updated_at (Optional): string or null. When this price list or its
+     * prices last changed, as an RFC3339 timestamp. previous_attributes.updated_at.anyOf[1]
+     * (Value): string. When this price list or its prices last changed, as an RFC3339 timestamp.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2]
+     * (Value): null. previous_attributes.version (Optional): integer or null. Aggregate version,
+     * increased once for a request that changes the list or its prices. No-op writes preserve it.
+     * previous_attributes.version.anyOf[1] (Value): integer. Aggregate version, increased once for
+     * a request that changes the list or its prices. No-op writes preserve it. Format: uint64.
+     * minimum: 1. previous_attributes.version.anyOf[2] (Value): null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * archived_at (Required): string or null. When this price list was soft-deleted, as an
+         * RFC3339 timestamp. Null when it has not been archived. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". created_at (Required): string. When this price list was created,
+         * as an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". currency
+         * (Required): string. Immutable currency of every price in this list. Currently USD. Uses
+         * ISO 4217 currency codes. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example:
+         * "USD". customer_segments (Required): Array of string. Customer.segment labels assigned
+         * to this list. Empty when no segments are assigned. maxItems: 20. uniqueItems: true.
+         * customer_segments[] (Value): string. external_reference_id (Required): string or null.
+         * Caller-owned identifier for this resource in an external system. `null` when unset.
+         * minLength: 1. maxLength: 255. Example: "warehouse-1842". merchant_id (Required): string.
+         * Identifier of the merchant that owns this price list. Example:
+         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Required): {@link MetadataMap}. Caller-owned
+         * metadata stored on this price list. Caller-owned key-value data stored on a resource.
+         * Keys starting with flint_ are reserved for Flint and are not returned. Writes follow the
+         * limits on MetadataInput and MetadataPatchInput; maps written before those limits may not
+         * satisfy them. name (Required): string. Name used to identify this price list.
+         * price_count (Required): integer. Number of variant prices in the list. Format: int64.
+         * minimum: 0. maximum: 10000. price_list_id (Required): string. Stable identifier of this
+         * price list. pattern: ^prl_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+         * "prl_01KEZF7C00EH39P59GN3XMGS2Q". status (Required): string. Availability or retirement
+         * state. Derived as archived when archived_at is set; otherwise active or inactive. Value
+         * enum: "active", "inactive", "archived". updated_at (Required): string. When this price
+         * list or its prices last changed, as an RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". version (Required): integer. Aggregate version, increased once
+         * for a request that changes the list or its prices. No-op writes preserve it. Format:
+         * uint64. minimum: 1.
+         */
+        "object": {
+            /**
+             * When this price list was soft-deleted, as an RFC3339 timestamp. Null when it has not
+             * been archived. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             */
+            "archived_at": string | null;
+            /**
+             * When this price list was created, as an RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z".
+             */
+            "created_at": string;
+            /**
+             * Immutable currency of every price in this list. Currently USD. Uses ISO 4217
+             * currency codes. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+             */
+            "currency": string;
+            /**
+             * Customer.segment labels assigned to this list. Empty when no segments are assigned.
+             * maxItems: 20. uniqueItems: true. [] (Value): string.
+             */
+            "customer_segments": Array<string>;
+            /**
+             * Caller-owned identifier for this resource in an external system. `null` when unset.
+             * minLength: 1. maxLength: 255. Example: "warehouse-1842".
+             */
+            "external_reference_id": string | null;
+            /**
+             * Identifier of the merchant that owns this price list. Example:
+             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+             */
+            "merchant_id": string;
+            /**
+             * Caller-owned metadata stored on this price list. Caller-owned key-value data stored
+             * on a resource. Keys starting with flint_ are reserved for Flint and are not
+             * returned. Writes follow the limits on MetadataInput and MetadataPatchInput; maps
+             * written before those limits may not satisfy them.
+             */
+            "metadata": MetadataMap;
+            /** Name used to identify this price list. */
+            "name": string;
+            /** Number of variant prices in the list. Format: int64. minimum: 0. maximum: 10000. */
+            "price_count": number;
+            /**
+             * Stable identifier of this price list. pattern: ^prl_[0-9A-HJKMNP-TV-Z]{26}$.
+             * Example: "prl_01KEZF7C00EH39P59GN3XMGS2Q".
+             */
+            "price_list_id": string;
+            /**
+             * Availability or retirement state. Derived as archived when archived_at is set;
+             * otherwise active or inactive. Value enum: "active", "inactive", "archived".
+             */
+            "status": "active" | "inactive" | "archived" | (string & {});
+            /**
+             * When this price list or its prices last changed, as an RFC3339 timestamp. Format:
+             * date-time. Example: "2026-08-02T16:00:00Z".
+             */
+            "updated_at": string;
+            /**
+             * Aggregate version, increased once for a request that changes the list or its prices.
+             * No-op writes preserve it. Format: uint64. minimum: 1.
+             */
+            "version": number;
+        };
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. archived_at (Optional): string or null. When
+         * this price list was soft-deleted, as an RFC3339 timestamp. Null when it has not been
+         * archived. archived_at.anyOf[1] (Value): string. When this price list was soft-deleted,
+         * as an RFC3339 timestamp. Null when it has not been archived. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". archived_at.anyOf[2] (Value): null. created_at (Optional):
+         * string or null. When this price list was created, as an RFC3339 timestamp.
+         * created_at.anyOf[1] (Value): string. When this price list was created, as an RFC3339
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". created_at.anyOf[2]
+         * (Value): null. currency (Optional): string or null. Immutable currency of every price in
+         * this list. Currently USD. Uses ISO 4217 currency codes. currency.anyOf[1] (Value):
+         * string. Immutable currency of every price in this list. Currently USD. Uses ISO 4217
+         * currency codes. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+         * currency.anyOf[2] (Value): null. customer_segments (Optional): Array of string or null.
+         * Customer.segment labels assigned to this list. Empty when no segments are assigned.
+         * customer_segments.anyOf[1] (Value): Array of string. Customer.segment labels assigned to
+         * this list. Empty when no segments are assigned. maxItems: 20. uniqueItems: true.
+         * customer_segments.anyOf[1][] (Value): string. customer_segments.anyOf[2] (Value): null.
+         * external_reference_id (Optional): string or null. Caller-owned identifier for this
+         * resource in an external system. `null` when unset. external_reference_id.anyOf[1]
+         * (Value): string. Caller-owned identifier for this resource in an external system. `null`
+         * when unset. minLength: 1. maxLength: 255. Example: "warehouse-1842".
+         * external_reference_id.anyOf[2] (Value): null. merchant_id (Optional): string or null.
+         * Identifier of the merchant that owns this price list. merchant_id.anyOf[1] (Value):
+         * string. Identifier of the merchant that owns this price list. Example:
+         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. metadata
+         * (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this price
+         * list. metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null.
+         * name (Optional): string or null. Name used to identify this price list. name.anyOf[1]
+         * (Value): string. Name used to identify this price list. name.anyOf[2] (Value): null.
+         * price_count (Optional): integer or null. Number of variant prices in the list.
+         * price_count.anyOf[1] (Value): integer. Number of variant prices in the list. Format:
+         * int64. minimum: 0. maximum: 10000. price_count.anyOf[2] (Value): null. price_list_id
+         * (Optional): string or null. Stable identifier of this price list. price_list_id.anyOf[1]
+         * (Value): string. Stable identifier of this price list. pattern:
+         * ^prl_[0-9A-HJKMNP-TV-Z]{26}$. Example: "prl_01KEZF7C00EH39P59GN3XMGS2Q".
+         * price_list_id.anyOf[2] (Value): null. status (Optional): string or null. Availability or
+         * retirement state. Derived as archived when archived_at is set; otherwise active or
+         * inactive. Value enum: "active", "inactive", "archived". status.anyOf[1] (Value): string.
+         * Availability or retirement state. Derived as archived when archived_at is set; otherwise
+         * active or inactive. Value enum: "active", "inactive", "archived". status.anyOf[2]
+         * (Value): null. updated_at (Optional): string or null. When this price list or its prices
+         * last changed, as an RFC3339 timestamp. updated_at.anyOf[1] (Value): string. When this
+         * price list or its prices last changed, as an RFC3339 timestamp. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version (Optional):
+         * integer or null. Aggregate version, increased once for a request that changes the list
+         * or its prices. No-op writes preserve it. version.anyOf[1] (Value): integer. Aggregate
+         * version, increased once for a request that changes the list or its prices. No-op writes
+         * preserve it. Format: uint64. minimum: 1. version.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * When this price list was soft-deleted, as an RFC3339 timestamp. Null when it has not
+             * been archived. anyOf[1] (Value): string. When this price list was soft-deleted, as
+             * an RFC3339 timestamp. Null when it has not been archived. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "archived_at"?: ((string) | (null));
+            /**
+             * When this price list was created, as an RFC3339 timestamp. anyOf[1] (Value): string.
+             * When this price list was created, as an RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * Immutable currency of every price in this list. Currently USD. Uses ISO 4217
+             * currency codes. anyOf[1] (Value): string. Immutable currency of every price in this
+             * list. Currently USD. Uses ISO 4217 currency codes. minLength: 3. maxLength: 3.
+             * pattern: ^[A-Z]{3}$. Example: "USD". anyOf[2] (Value): null.
+             */
+            "currency"?: ((string) | (null));
+            /**
+             * Customer.segment labels assigned to this list. Empty when no segments are assigned.
+             * anyOf[1] (Value): Array of string. Customer.segment labels assigned to this list.
+             * Empty when no segments are assigned. maxItems: 20. uniqueItems: true. anyOf[1][]
+             * (Value): string. anyOf[2] (Value): null.
+             */
+            "customer_segments"?: ((Array<string>) | (null));
+            /**
+             * Caller-owned identifier for this resource in an external system. `null` when unset.
+             * anyOf[1] (Value): string. Caller-owned identifier for this resource in an external
+             * system. `null` when unset. minLength: 1. maxLength: 255. Example: "warehouse-1842".
+             * anyOf[2] (Value): null.
+             */
+            "external_reference_id"?: ((string) | (null));
+            /**
+             * Identifier of the merchant that owns this price list. anyOf[1] (Value): string.
+             * Identifier of the merchant that owns this price list. Example:
+             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
+             */
+            "merchant_id"?: ((string) | (null));
+            /**
+             * Caller-owned metadata stored on this price list. anyOf[1] (Value): {@link
+             * MetadataMap}. anyOf[2] (Value): null.
+             */
+            "metadata"?: ((MetadataMap) | (null));
+            /**
+             * Name used to identify this price list. anyOf[1] (Value): string. Name used to
+             * identify this price list. anyOf[2] (Value): null.
+             */
+            "name"?: ((string) | (null));
+            /**
+             * Number of variant prices in the list. anyOf[1] (Value): integer. Number of variant
+             * prices in the list. Format: int64. minimum: 0. maximum: 10000. anyOf[2] (Value):
+             * null.
+             */
+            "price_count"?: ((number) | (null));
+            /**
+             * Stable identifier of this price list. anyOf[1] (Value): string. Stable identifier of
+             * this price list. pattern: ^prl_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+             * "prl_01KEZF7C00EH39P59GN3XMGS2Q". anyOf[2] (Value): null.
+             */
+            "price_list_id"?: ((string) | (null));
+            /**
+             * Availability or retirement state. Derived as archived when archived_at is set;
+             * otherwise active or inactive. Value enum: "active", "inactive", "archived". anyOf[1]
+             * (Value): string. Availability or retirement state. Derived as archived when
+             * archived_at is set; otherwise active or inactive. Value enum: "active", "inactive",
+             * "archived". anyOf[2] (Value): null.
+             */
+            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+            /**
+             * When this price list or its prices last changed, as an RFC3339 timestamp. anyOf[1]
+             * (Value): string. When this price list or its prices last changed, as an RFC3339
+             * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value):
+             * null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * Aggregate version, increased once for a request that changes the list or its prices.
+             * No-op writes preserve it. anyOf[1] (Value): integer. Aggregate version, increased
+             * once for a request that changes the list or its prices. No-op writes preserve it.
+             * Format: uint64. minimum: 1. anyOf[2] (Value): null.
+             */
+            "version"?: ((number) | (null));
+        });
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "price_list.updated". */
+    "event_type"?: "price_list.updated";
+});
+export type PriceListsCreateParams = (InputValue<CreatePriceListRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type PriceListsCreatePricesParams = (InputValue<CreatePriceListPricesRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type PriceListsDeleteParams = LoyaltyAccountsDeleteParams;

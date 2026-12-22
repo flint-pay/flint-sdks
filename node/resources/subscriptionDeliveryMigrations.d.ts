@@ -49,7 +49,7 @@ export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declar
 export type { NextAction, MoneyValue } from '../declarations/types-49.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type { DisputesAcceptParams } from '../declarations/types-28.js';
-export { makeCreateSubscriptionDeliveryMigrationRequest } from '../declarations/types-92.js';
+export { makeCreateSubscriptionDeliveryMigrationRequest } from '../declarations/types-91.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
 export interface SubscriptionDeliveryMigrationsResource {
     /**

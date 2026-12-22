@@ -4,7 +4,7 @@
 
 ### paymentMethods.create
 
-Gets Stripe.js collection configuration or saves a card collected on the connected account. Send stripe_payment_method after collection to confirm the setup. Complete issuer authentication if client_setup carries a handle_next_action action. A declined card returns status failed with the failure in last_payment_error.
+Gets Stripe.js collection configuration or saves a card collected on the connected account. Send payment_source after collection to confirm the setup. Complete issuer authentication if client_setup carries a handle_next_action action. A declined card returns status failed with the failure in last_payment_error.
 
 `POST /v1/payment-methods`
 
@@ -26,9 +26,8 @@ Body model: [SavePaymentMethodRequestInput](../models/SavePaymentMethodRequestIn
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `customer_id` | Required | string | The customer to save the payment method for. minLength: `1`. |
-| `payment_source` | Optional | [PaymentSourceCredentialStripePaymentMethodInput](../models/PaymentSourceCredentialStripePaymentMethodInput.md#paymentsourcecredentialstripepaymentmethodinput) | The `stripe_payment_method` variant of `PaymentSourceCredential`. |
+| `payment_source` | Optional | [PaymentSourceCredentialStripePaymentMethodInput](../models/PaymentSourceCredentialStripePaymentMethodInput.md#paymentsourcecredentialstripepaymentmethodinput) | A card collected on the merchant's Stripe account. Send credential_type stripe_payment_method and the ID returned by stripe.createPaymentMethod in stripe.payment_method. Flint refuses Stripe test aliases such as pm_card_visa on this route, including in a sandbox. Omit to get Stripe.js collection configuration. The `stripe_payment_method` variant of `PaymentSourceCredential`. |
 | `return_url` | Optional | string | HTTPS URL to return the buyer to after issuer authentication. minLength: `1`. |
-| `stripe_payment_method` | Optional | string | A card PaymentMethod collected on the merchant's Stripe account. Omit to prepare the Stripe.js collection configuration. minLength: `1`. |
 | `type` | Optional | string | Kind of payment method to save. card is the only value and the default. Values: `"card"`. |
 
 #### Response

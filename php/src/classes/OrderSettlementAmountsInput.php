@@ -9,7 +9,6 @@ namespace Flint;
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $overpaid_money
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $pending_refund_money
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $released_money
- * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $remaining_refundable_money
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $removed_money
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $settled_tip_money
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $subscription_credit_refundable_money
@@ -19,7 +18,7 @@ namespace Flint;
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $written_off_money
  * Presence-aware input; omitted fields throw when accessed. */
 final class OrderSettlementAmountsInput extends Model {
-    /** @param array{'dispute_lost_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'disputed_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'exchange_refundable_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'net_collected_money': SignedMoneyInput|array<array-key, mixed>|\stdClass, 'overpaid_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'pending_refund_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'released_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'remaining_refundable_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'removed_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'settled_tip_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'subscription_credit_refundable_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'outstanding_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'paid_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'refunded_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'written_off_money': MoneyValueInput|array<array-key, mixed>|\stdClass, ...}|object $values */
+    /** @param array{'dispute_lost_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'disputed_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'exchange_refundable_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'net_collected_money': SignedMoneyInput|array<array-key, mixed>|\stdClass, 'overpaid_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'pending_refund_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'released_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'removed_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'settled_tip_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'subscription_credit_refundable_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'outstanding_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'paid_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'refunded_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'written_off_money': MoneyValueInput|array<array-key, mixed>|\stdClass, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('OrderSettlementAmountsInput')); }
     /** Principal lost to chargebacks on counted order payments. A later win removes that dispute from this amount. Excludes dispute fees and does not reopen outstanding_money. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValueInput|array<array-key, mixed>|\stdClass
@@ -63,12 +62,6 @@ final class OrderSettlementAmountsInput extends Model {
      */
     public function getReleasedMoney(): mixed { return $this->get('released_money'); }
     public function hasReleasedMoney(): bool { return $this->has('released_money'); }
-    /** Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     * @return MoneyValueInput|array<array-key, mixed>|\stdClass
-     * @throws SdkError When remaining_refundable_money is omitted; use hasRemainingRefundableMoney() or valueOrDefault().
-     */
-    public function getRemainingRefundableMoney(): mixed { return $this->get('remaining_refundable_money'); }
-    public function hasRemainingRefundableMoney(): bool { return $this->has('remaining_refundable_money'); }
     /** Value order edits removed from the order, which it no longer owes: removed units' value plus each edit's charge_refunds[].amount_money, whether that value was refunded or applied to lines the edit added. This reduces outstanding_money without changing paid_money or refunded_money. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValueInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When removed_money is omitted; use hasRemovedMoney() or valueOrDefault().

@@ -4,13 +4,8 @@ import type { CreateReturnReceiptResponse } from '../declarations/types-15.js';
 import type { GetReturnReceiptResponse } from '../declarations/types-30.js';
 import type { ListReturnReceiptsResponse } from '../declarations/types-43.js';
 import type { RequestOptions } from '../declarations/types-67.js';
-import type { ReturnReceipt } from '../declarations/types-70.js';
-import type {
-    ReturnReceiptsCreateParams,
-    ReturnReceiptsGetParams,
-    ReturnReceiptsListParams,
-    ReturnReceiptsVerifyLineItemParams
-} from '../declarations/types-71.js';
+import type { ReturnReceipt, ReturnReceiptsCreateParams, ReturnReceiptsGetParams } from '../declarations/types-70.js';
+import type { ReturnReceiptsListParams, ReturnReceiptsVerifyLineItemParams } from '../declarations/types-71.js';
 import type { VerifyReturnReceiptLineItemResponse } from '../declarations/types-85.js';
 import type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
@@ -29,35 +24,32 @@ export type {
 } from '../runtime.js';
 export type {
     ReturnReceiptsCreateParams,
-    ReturnReceiptsGetParams,
-    ReturnReceiptsListParams,
-    ReturnReceiptsVerifyLineItemParams,
-    ReturnReceiptLineItemRequestInput
-} from '../declarations/types-71.js';
-export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-87.js';
-export type { RequestOptions } from '../declarations/types-67.js';
-export type {
     ReturnReceipt,
+    ReturnReceiptsGetParams,
+    ReturnReceiptLineItemRequestInput,
     ReturnReceiptLineItemInputMatchedInput,
     ReturnReceiptLineItemInputUnverifiedInput,
     ReturnReceiptLineItemInputExcessInput,
     ReturnReceiptLineItem
 } from '../declarations/types-70.js';
+export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-87.js';
+export type { RequestOptions } from '../declarations/types-67.js';
 export type { CreateReturnReceiptResponse, CreateReturnReceiptRequestInput } from '../declarations/types-15.js';
 export type { GetReturnReceiptResponse } from '../declarations/types-30.js';
-export type { ListReturnReceiptsResponse } from '../declarations/types-43.js';
-export type { VerifyReturnReceiptLineItemResponse, VerifyReturnReceiptLineItemRequestInput } from '../declarations/types-85.js';
-export type { ClientOptions } from '../declarations/types-8.js';
 export type {
+    ReturnReceiptsListParams,
+    ReturnReceiptsVerifyLineItemParams,
     ReturnUnverifiedItemInput,
     ReturnSourceSystemRequestInput,
     ReturnUnverifiedItem,
     ReturnSourceSystem
-} from '../declarations/types-72.js';
+} from '../declarations/types-71.js';
+export type { ListReturnReceiptsResponse } from '../declarations/types-43.js';
+export type { VerifyReturnReceiptLineItemResponse, VerifyReturnReceiptLineItemRequestInput } from '../declarations/types-85.js';
+export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
-export type { ReturnDisposition } from '../declarations/types-69.js';
-export type { ReturnActor, ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
+export type { ReturnDisposition, ReturnActor, ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { MetadataMap } from '../declarations/types-48.js';
 export type { NextAction, MoneyValue } from '../declarations/types-49.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
@@ -68,10 +60,9 @@ export {
     makeReturnReceiptLineItemInputExcess,
     makeReturnReceiptLineItemInputMatched,
     makeReturnReceiptLineItemInputUnverified,
-    makeReturnReceiptLineItemRequest,
-    makeReturnSourceSystemRequest,
-    makeReturnUnverifiedItem
-} from '../declarations/types-100.js';
+    makeReturnReceiptLineItemRequest
+} from '../declarations/types-99.js';
+export { makeReturnSourceSystemRequest, makeReturnUnverifiedItem } from '../declarations/types-100.js';
 export { makeVerifyReturnReceiptLineItemRequest } from '../declarations/types-103.js';
 export interface ReturnReceiptsResource {
     /**

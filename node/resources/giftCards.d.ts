@@ -13,9 +13,12 @@ import type {
     GiftCardsCreateParams,
     GiftCardsFreezeParams,
     GiftCardsGetParams,
-    GiftCardsListParams
+    GiftCardsListParams,
+    GiftCardsLookupParams,
+    GiftCardsRotateCodeParams,
+    GiftCardsUnfreezeParams,
+    GiftCardsUpdateParams
 } from '../declarations/types-32.js';
-import type { GiftCardsLookupParams, GiftCardsRotateCodeParams, GiftCardsUnfreezeParams, GiftCardsUpdateParams } from '../declarations/types-33.js';
 import type { RequestOptions } from '../declarations/types-67.js';
 import type { RotateGiftCardCodeResult, RotateGiftCardCodeResultResponse } from '../declarations/types-73.js';
 import type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-87.js';
@@ -42,6 +45,10 @@ export type {
     GiftCardsFreezeParams,
     GiftCardsGetParams,
     GiftCardsListParams,
+    GiftCardsLookupParams,
+    GiftCardsRotateCodeParams,
+    GiftCardsUnfreezeParams,
+    GiftCardsUpdateParams,
     GiftCardPurchaseRefundValueHold,
     GiftCardPurchaseRefundAllocation,
     GiftCardPurchaseRefundRecovery,
@@ -66,23 +73,23 @@ export type {
     GiftCardFundingLossResolution,
     GiftCardFundingSource,
     GiftCardFundingSourceExternalPayment,
+    GiftCardFundingSourceFlintPayment,
+    GiftCardFundingSourceFlintManualPayment,
     GiftCardFundingSourceAdjustment,
+    GiftCardFundingSourceExternalPaymentRequestInput,
+    GiftCardFundingSourceFlintManualPaymentRequestInput,
     GiftCardFundingSourceAdjustmentRequestInput
 } from '../declarations/types-30.js';
 export type { CreateGiftCardResult, CreateGiftCardResultResponse, CreateGiftCardRequestInput } from '../declarations/types-11.js';
 export type {
     GiftCardListResponse,
     GiftCardLoad,
-    GiftCardFundingSourceFlintPayment,
-    GiftCardFundingSourceFlintManualPayment,
     GiftCardFundingSourceImport,
     GiftCardFundingSourceGiftCardRefund,
     GiftCardFundingSourceGiftCardPurchaseRefundRecovery,
     GiftCardFundingSourceStoreCredit,
     GiftCardFundingSourceRequestInput,
-    GiftCardFundingSourceExternalPaymentRequestInput,
     GiftCardFundingSourceFlintPaymentRequestInput,
-    GiftCardFundingSourceFlintManualPaymentRequestInput,
     GiftCardFundingSourceImportRequestInput,
     GiftCardFundingSourceGiftCardRefundRequestInput,
     GiftCardFundingSourceGiftCardPurchaseRefundRecoveryRequestInput,
@@ -94,29 +101,22 @@ export type {
     GiftCardNotificationDeliveryEvent,
     GiftCardNotificationRecipient
 } from '../declarations/types-31.js';
-export type {
-    GiftCardsLookupParams,
-    GiftCardsRotateCodeParams,
-    GiftCardsUnfreezeParams,
-    GiftCardsUpdateParams,
-    InitialGiftCardFundingInput
-} from '../declarations/types-33.js';
 export type { RotateGiftCardCodeResult, RotateGiftCardCodeResultResponse, RotateGiftCardCodeRequestInput } from '../declarations/types-73.js';
 export type { ClientOptions, CloseGiftCardRequestInput, CloseGiftCardRequest } from '../declarations/types-8.js';
-export type { SignedMoneyRequestInput } from '../declarations/types-75.js';
+export type { SignedMoneyRequestInput } from '../declarations/types-74.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
 export type { MoneyValue, NextAction, MoneyValueInput } from '../declarations/types-49.js';
 export type { ResourceReference, ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
+export type { InitialGiftCardFundingInput } from '../declarations/types-33.js';
 export type { FreezeGiftCardRequestInput } from '../declarations/types-29.js';
 export type { LookupGiftCardRequestInput, LookupGiftCardRequest } from '../declarations/types-43.js';
-export type { UnfreezeGiftCardRequestInput, UpdateGiftCardRequest } from '../declarations/types-82.js';
-export type { UpdateGiftCardRequestInput } from '../declarations/types-83.js';
+export type { UnfreezeGiftCardRequestInput, UpdateGiftCardRequestInput, UpdateGiftCardRequest } from '../declarations/types-82.js';
 export type { DisputesAcceptParams } from '../declarations/types-28.js';
 export { makeAdjustGiftCardBalanceRequest } from '../declarations/types-87.js';
 export { makeCashOutGiftCardRequest, makeCloseGiftCardRequest } from '../declarations/types-88.js';
-export { makeCreateGiftCardRequest } from '../declarations/types-90.js';
+export { makeCreateGiftCardRequest } from '../declarations/types-89.js';
 export {
     makeFreezeGiftCardRequest,
     makeGiftCardFundingSourceAdjustmentRequest,
@@ -131,10 +131,10 @@ export {
     makeGiftCardNotificationRecipient,
     makeInitialGiftCardFunding
 } from '../declarations/types-94.js';
-export { makeLookupGiftCardRequest, makeMoneyValue } from '../declarations/types-96.js';
+export { makeLookupGiftCardRequest } from '../declarations/types-95.js';
+export { makeMoneyValue } from '../declarations/types-96.js';
 export { makeRotateGiftCardCodeRequest, makeSignedMoneyRequest } from '../declarations/types-100.js';
-export { makeUnfreezeGiftCardRequest } from '../declarations/types-101.js';
-export { makeUpdateGiftCardRequest } from '../declarations/types-102.js';
+export { makeUnfreezeGiftCardRequest, makeUpdateGiftCardRequest } from '../declarations/types-101.js';
 export interface GiftCardsResource {
     /**
  * Posts a relative correction with a typed reason and separate administrative authority.
@@ -260,10 +260,10 @@ export interface GiftCardsResource {
      */
     listItems(params?: GiftCardsListParams, options?: _SdkWithoutIdempotency<RequestOptions<"merchant">>): AsyncGenerator<GiftCard>;
     /**
- * Evaluates a full bearer code in a request body. Codes match without case; spaces and hyphens are
- * ignored. Lookup never reserves funds. By default it finds only active cards. Check
- * available_money before offering the card as tender. Unknown and other-merchant codes return the
- * same error. Set include_inactive to true to find the merchant's card in any status.
+ * Finds the merchant's card by its full code in any status. Matching ignores case, spaces, and
+ * hyphens. Lookup never reserves funds. Before offering the card as tender, check that status is
+ * active and available_money.amount is positive. Unknown and other-merchant codes return the same
+ * error.
  *
  * `POST /v1/gift-cards/lookup`
  * @see https://developers.withflintpay.com/docs/api/gift-cards#lookupGiftCard

@@ -1,1 +1,1 @@
-{"shared":"CreateShipmentRequestOutbound","dependencies":["CreatePackageItemRequest","CreateShipmentRequestOutbound","DimensionsRequest","MetadataRequest","PackageCreateRequest","ReturnShipmentLineItemAllocationRequest","SharedCodec1385","SharedCodec1386","SharedCodec579","WeightRequest"]}
+{"shared":"CreateShipmentRequestOutbound","dependencies":["CreatePackageItemRequest","CreateShipmentRequestOutbound","DimensionsRequest","MetadataRequest","PackageCreateRequest","ReturnShipmentLineItemAllocationRequest","SharedCodec1381","SharedCodec1382","SharedCodec577","WeightRequest"]}

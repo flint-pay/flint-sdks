@@ -1,6 +1,6 @@
 [Model index](../MODELS.md)
 
-# AcceptFulfillmentRequestInput to BundleComponentPreviousAttributes
+# AcceptFulfillmentRequestInput to BundleComponentVariantSummaryPreviousAttributes
 
 - [AcceptFulfillmentRequestInput](AcceptFulfillmentRequestInput.md)
 - [AcceptPartnerAppPlatformTermsRequest](AcceptPartnerAppPlatformTermsRequest.md)
@@ -91,8 +91,6 @@
 - [BalanceUpdatedMerchantEvent](BalanceUpdatedMerchantEvent.md)
 - [BillingContact](BillingContact.md)
 - [BillingContactPreviousAttributes](BillingContactPreviousAttributes.md)
-- [BlockFailedAttemptSignalsResponse](BlockFailedAttemptSignalsResponse.md)
-- [BlockFailedAttemptSignalsResult](BlockFailedAttemptSignalsResult.md)
 - [BrandingSettings](BrandingSettings.md)
 - [BrandingSettingsRequest](BrandingSettingsRequest.md)
 - [BrandingSettingsRequestInput](BrandingSettingsRequestInput.md)
@@ -102,4 +100,6 @@
 - [BundleComponent](BundleComponent.md)
 - [BundleComponentListResponse](BundleComponentListResponse.md)
 - [BundleComponentPreviousAttributes](BundleComponentPreviousAttributes.md)
+- [BundleComponentVariantSummary](BundleComponentVariantSummary.md)
+- [BundleComponentVariantSummaryPreviousAttributes](BundleComponentVariantSummaryPreviousAttributes.md)
 

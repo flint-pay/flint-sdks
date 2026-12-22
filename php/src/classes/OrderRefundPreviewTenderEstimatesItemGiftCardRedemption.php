@@ -16,7 +16,7 @@ final class OrderRefundPreviewTenderEstimatesItemGiftCardRedemption extends Mode
      */
     public function getAmountMoney(): OrderRefundPreviewTenderEstimatesItemGiftCardRedemptionAmountMoney { return $this->get('amount_money'); }
     public function hasAmountMoney(): bool { return $this->has('amount_money'); }
-    /** Where this share would go. Present on resolution previews. Value enum: "original", "new_gift_card".
+    /** Where this share would go. Present on return resolution previews. Value enum: "original", "new_gift_card".
      * @return ?string
      */
     public function getDestination(): ?string { return $this->get('destination'); }

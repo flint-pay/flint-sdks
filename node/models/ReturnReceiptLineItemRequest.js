@@ -1,10 +1,10 @@
-import { d11563 as c0, d11564 as c2, d11565 as c3, d11566 as c4, d11567 as c5, d11568 as c6, d11569 as c7 } from '../descriptors/data/557.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
-import { d11579 as c1 } from '../descriptors/data/558.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
-import { d11563 as d11563 } from '../descriptors/data/557.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
+import { d11540 as c0, d11541 as c2, d11542 as c3, d11543 as c4, d11544 as c5, d11545 as c6, d11546 as c7 } from '../descriptors/data/554.js?sdk=6bd22e863c97dc007cdfffc88e81d1f1d904059d5c3528fc7f5d382223c84843';
+import { d11556 as c1 } from '../descriptors/data/555.js?sdk=6bd22e863c97dc007cdfffc88e81d1f1d904059d5c3528fc7f5d382223c84843';
+import { d11540 as d11540 } from '../descriptors/data/554.js?sdk=6bd22e863c97dc007cdfffc88e81d1f1d904059d5c3528fc7f5d382223c84843';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d11563;
+const read = d11540;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["ReturnReceiptLineItemRequest"]:c0(),["ReturnUnverifiedItem"]:c1(),["SharedCodec3036"]:c2(),["SharedCodec3037"]:c3(),["SharedCodec3038"]:c4(),["SharedCodec3043"]:c5(),["SharedCodec3044"]:c6(),["SharedCodec3045"]:c7()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["ReturnReceiptLineItemRequest"]:c0(),["ReturnUnverifiedItem"]:c1(),["SharedCodec3034"]:c2(),["SharedCodec3035"]:c3(),["SharedCodec3036"]:c4(),["SharedCodec3041"]:c5(),["SharedCodec3042"]:c6(),["SharedCodec3043"]:c7()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makeReturnReceiptLineItemRequest(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

@@ -3,12 +3,11 @@ declare(strict_types=1);
 namespace Flint;
 /**
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $amount_money
- * @property-read string $partner_app_id
  * @property-read string $platform_fee_id
  * @property-read string $type
  * Presence-aware input; omitted fields throw when accessed. */
 final class BalanceTransactionFeeDetailInput extends Model {
-    /** @param array{'amount_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'partner_app_id'?: string, 'platform_fee_id'?: string, 'type': string, ...}|object $values */
+    /** @param array{'amount_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'platform_fee_id'?: string, 'type': string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('BalanceTransactionFeeDetailInput')); }
     /** This source's share of the payment's original fee_money, in the same currency. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValueInput|array<array-key, mixed>|\stdClass
@@ -16,13 +15,7 @@ final class BalanceTransactionFeeDetailInput extends Model {
      */
     public function getAmountMoney(): mixed { return $this->get('amount_money'); }
     public function hasAmountMoney(): bool { return $this->has('amount_money'); }
-    /** The partner app that charged the platform fee. Present for platform_fee. Example: "papp_01KEZF7C00Y8VMXYZ1GNPP3WHV".
-     * @return string
-     * @throws SdkError When partner_app_id is omitted; use hasPartnerAppId() or valueOrDefault().
-     */
-    public function getPartnerAppId(): string { return $this->get('partner_app_id'); }
-    public function hasPartnerAppId(): bool { return $this->has('partner_app_id'); }
-    /** The platform fee charged on this payment. Present for platform_fee. Example: "pfee_01KEZF7C00JHAZN19B3MMW0R3A".
+    /** The platform fee charged on this payment. Present for platform_fee. The platform fee's partner_app_id names the partner app that charged it. Example: "pfee_01KEZF7C00JHAZN19B3MMW0R3A".
      * @return string
      * @throws SdkError When platform_fee_id is omitted; use hasPlatformFeeId() or valueOrDefault().
      */

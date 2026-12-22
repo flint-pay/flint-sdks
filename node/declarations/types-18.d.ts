@@ -1,12 +1,12 @@
-import type { CustomerAccessLink, Customer } from './types-17.js';
-import type { ResponseMeta, ReturnActor, ResolveCustomerDeletionRequestInput } from './types-68.js';
 import type { BuyerCapabilities, BuyerCapabilitiesRequestInput } from './types-2.js';
+import type { CustomerAccountPresentation, CustomerAccountPresentationRequestInput, Customer } from './types-17.js';
 import type { Address } from './types-0.js';
+import type { ResponseMeta, ReturnActor } from './types-68.js';
 import type { ExpandedPaymentMethodSummary, ErrorResourceReference, ErrorResourceReferencePreviousAttributes } from './types-28.js';
 import type { MarketingConsent } from './types-45.js';
 import type { MerchantWebhookEnvelope, MetadataMap } from './types-48.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
-import type { TaxIdentity } from './types-81.js';
+import type { TaxIdentity } from './types-80.js';
 import type { InputValue } from '../runtime.js';
 import type {
     CreateCustomerDeletionRequestInput,
@@ -14,144 +14,11 @@ import type {
     CreateCustomerRequestInput,
     CreateCustomerSessionRequestInput
 } from './types-10.js';
+import type { ResolveCustomerDeletionRequestInput } from './types-67.js';
 import type { ImportEntryRejection, ImportEntryRejectionInput } from './types-33.js';
 import type { MoneyValue, MoneyValuePreviousAttributes } from './types-49.js';
 import type { RefreshCustomerSessionRequestInput } from './types-66.js';
-import type { CustomerTaxExemptionCoverageStates } from './types-19.js';
-/**
- * The result of creating a customer access link. A link delivery returns the single-use sign-in
- * link. An email delivery confirms Flint queued the message and gives a masked recipient address.
- */
-export type CustomerAccessLinkEmailed = ({
-    /** Whether the credential was returned or emailed. Value enum: "email". */
-    "delivery": "email" | (string & {});
-    /** When a returned link expires. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "expires_at"?: string;
-    /**
-     * What the returned or emailed link opens. New purposes may be added. Value enum:
-     * "customer_account", "payment_method_setup".
-     */
-    "purpose": "customer_account" | "payment_method_setup" | (string & {});
-    /**
-     * Masked customer address receiving the account link. No credential is returned with email
-     * delivery.
-     */
-    "recipient_email": string;
-    /** The return_url from the request. Null when the request omitted it. */
-    "return_url": string | null;
-    /**
-     * True when Flint accepted the email into its durable delivery queue. Provider delivery runs
-     * asynchronously. Value enum: true.
-     */
-    "sent": boolean;
-    /**
-     * The single-use bearer URL, present only with link delivery. Returned only to the credential
-     * that created it, and omitted when another credential replays the request. Format: uri.
-     * Example: "https://example.com/receipt".
-     */
-    "url"?: string;
-})
-    & (({
-    /** Value enum: "email". */
-    "delivery": unknown;
-    /**
-     * What the returned or emailed link opens. New purposes may be added. Value enum:
-     * "customer_account", "payment_method_setup".
-     */
-    "purpose": "customer_account" | "payment_method_setup" | (string & {});
-    /**
-     * True when Flint accepted the email into its durable delivery queue. Provider delivery runs
-     * asynchronously. Value enum: true.
-     */
-    "sent": boolean;
-    /**
-     * Masked customer address receiving the account link. No credential is returned with email
-     * delivery.
-     */
-    "recipient_email": string;
-}));
-/** A response containing `CustomerAccessLink` data. */
-export type CustomerAccessLinkResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. The result of creating a
-     * customer access link. A link delivery returns the single-use sign-in link. An email delivery
-     * confirms Flint queued the message and gives a masked recipient address.
-     */
-    "data": CustomerAccessLink;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/**
- * The result of creating a customer access link. A link delivery returns the single-use sign-in
- * link. An email delivery confirms Flint queued the message and gives a masked recipient address.
- */
-export type CustomerAccessLinkReturned = ({
-    /** Whether the credential was returned or emailed. Value enum: "link". */
-    "delivery": "link" | (string & {});
-    /** When a returned link expires. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "expires_at": string;
-    /**
-     * What the returned or emailed link opens. New purposes may be added. Value enum:
-     * "customer_account", "payment_method_setup".
-     */
-    "purpose": "customer_account" | "payment_method_setup" | (string & {});
-    /**
-     * Masked customer address receiving the account link. No credential is returned with email
-     * delivery.
-     */
-    "recipient_email"?: string;
-    /** The return_url from the request. Null when the request omitted it. */
-    "return_url": string | null;
-    /**
-     * True when Flint accepted the email into its durable delivery queue. Provider delivery runs
-     * asynchronously. Value enum: true.
-     */
-    "sent"?: boolean;
-    /**
-     * The single-use bearer URL, present only with link delivery. Returned only to the credential
-     * that created it, and omitted when another credential replays the request. Format: uri.
-     * Example: "https://example.com/receipt".
-     */
-    "url"?: string;
-})
-    & (({
-    /** Value enum: "link". */
-    "delivery": unknown;
-    /** When a returned link expires. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "expires_at": string;
-    /**
-     * What the returned or emailed link opens. New purposes may be added. Value enum:
-     * "customer_account", "payment_method_setup".
-     */
-    "purpose": "customer_account" | "payment_method_setup" | (string & {});
-    /** The return_url from the request. Null when the request omitted it. */
-    "return_url": string | null;
-}));
-/**
- * How the Flint-hosted customer account is presented. The account's hostname is a custom domain;
- * manage it with /v1/custom-domains. Send null to clear a value.
- */
-export type CustomerAccountPresentation = {
-    /**
-     * Name shown at the top of the Flint-hosted customer account, up to 100 characters. `null`
-     * when none is set, so the account shows your business name. Send null to clear it. minLength:
-     * 1.
-     */
-    "account_name"?: string | null;
-};
-/**
- * How the Flint-hosted customer account is presented. The account's hostname is a custom domain;
- * manage it with /v1/custom-domains. Send null to clear a value.
- */
-export type CustomerAccountPresentationRequestInput = CustomerAccountPresentation;
+import type { CustomerTaxExemptionCoverageStatesRequestInput } from './types-19.js';
 /**
  * Route templates for a merchant-hosted customer account: email preferences, invoice, order,
  * return, and subscription pages. Send null to clear one.
@@ -3620,11 +3487,6 @@ export type CustomerResponse = {
  * requests. Explicit capabilities or access-link resource grants narrow that authority.
  */
 export type CustomerSession = {
-    /**
-     * Granted operation capabilities. Default sessions report the full capability catalog. Refresh
-     * never widens an explicit grant. [] (Value): string.
-     */
-    "capabilities"?: Array<string>;
     /** When the session was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
     "created_at": string;
     /** ID of the customer the session acts as. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". */
@@ -3647,18 +3509,18 @@ export type CustomerSession = {
      */
     "revoked_at"?: string;
     /**
-     * Granted operation scopes. Default sessions report the full scope catalog. Refresh never
-     * widens an explicit grant. uniqueItems: true. [] enum: "account.read", "account.manage",
+     * Granted operation scopes. Default sessions report every scope. Refresh never widens an
+     * explicit grant. [] enum: "account.read", "account.manage", "account.delete", "orders.read",
+     * "returns.read", "returns.create", "subscriptions.read", "subscriptions.manage",
+     * "payments.create", "payment_methods.read", "payment_methods.manage", "addresses.read",
+     * "addresses.manage", "gift_cards.read", "gift_cards.manage", "license_keys.read",
+     * "license_keys.manage". [] (Value): string. Value enum: "account.read", "account.manage",
      * "account.delete", "orders.read", "returns.read", "returns.create", "subscriptions.read",
      * "subscriptions.manage", "payments.create", "payment_methods.read", "payment_methods.manage",
      * "addresses.read", "addresses.manage", "gift_cards.read", "gift_cards.manage",
-     * "license_keys.read", "license_keys.manage". [] (Value): string. Value enum: "account.read",
-     * "account.manage", "account.delete", "orders.read", "returns.read", "returns.create",
-     * "subscriptions.read", "subscriptions.manage", "payments.create", "payment_methods.read",
-     * "payment_methods.manage", "addresses.read", "addresses.manage", "gift_cards.read",
-     * "gift_cards.manage", "license_keys.read", "license_keys.manage".
+     * "license_keys.read", "license_keys.manage".
      */
-    "scopes"?: Array<"account.read"
+    "scopes": Array<"account.read"
         | "account.manage"
         | "account.delete"
         | "orders.read"
@@ -4128,4 +3990,482 @@ export type CustomerTaxExemptionCoverageAllStatesPreviousAttributes = ({
      * (Value): null.
      */
     "type"?: (("all_states" | (string & {})) | (null));
+});
+/**
+ * Replaced as a whole: send every field you want to keep. Covers all US states or an explicit list
+ * of US states and DC.
+ */
+export type CustomerTaxExemptionCoverageAllStatesRequestInput = ({
+    /**
+     * Country covered by this exemption. Only US is accepted. Uses ISO 3166-1 alpha-2 country
+     * codes. minLength: 2. maxLength: 2. pattern: ^[A-Z]{2}$. Value enum: "US".
+     */
+    "country": "US";
+    /**
+     * US postal state codes or DC. Required for states and forbidden for all_states. minItems: 1.
+     * maxItems: 60. uniqueItems: true. [] enum: "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE",
+     * "DC", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI",
+     * "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR",
+     * "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY". [] (Value):
+     * string. Value enum: "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL", "GA", "HI",
+     * "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT",
+     * "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD",
+     * "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY".
+     */
+    "states"?: Array<"AL"
+        | "AK"
+        | "AZ"
+        | "AR"
+        | "CA"
+        | "CO"
+        | "CT"
+        | "DE"
+        | "DC"
+        | "FL"
+        | "GA"
+        | "HI"
+        | "ID"
+        | "IL"
+        | "IN"
+        | "IA"
+        | "KS"
+        | "KY"
+        | "LA"
+        | "ME"
+        | "MD"
+        | "MA"
+        | "MI"
+        | "MN"
+        | "MS"
+        | "MO"
+        | "MT"
+        | "NE"
+        | "NV"
+        | "NH"
+        | "NJ"
+        | "NM"
+        | "NY"
+        | "NC"
+        | "ND"
+        | "OH"
+        | "OK"
+        | "OR"
+        | "PA"
+        | "RI"
+        | "SC"
+        | "SD"
+        | "TN"
+        | "TX"
+        | "UT"
+        | "VT"
+        | "VA"
+        | "WA"
+        | "WV"
+        | "WI"
+        | "WY">;
+    /** Choose all_states or states explicitly. Value enum: "all_states". */
+    "type": "all_states";
+})
+    & (({
+    /** Value enum: "all_states". */
+    "type"?: "all_states";
+}) & ({
+    "states"?: never;
+}));
+export type CustomerTaxExemptionCoveragePreviousAttributes = ({
+    /**
+     * Country covered by this exemption. Only US is accepted. Uses ISO 3166-1 alpha-2 country
+     * codes. Value enum: "US". anyOf[1] (Value): string. Country covered by this exemption. Only
+     * US is accepted. Uses ISO 3166-1 alpha-2 country codes. minLength: 2. maxLength: 2. pattern:
+     * ^[A-Z]{2}$. Example: "US". Value enum: "US". anyOf[2] (Value): null.
+     */
+    "country"?: (("US" | (string & {})) | (null));
+    /**
+     * US postal state codes or DC. Required for states and forbidden for all_states. [] enum:
+     * "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL", "GA", "HI", "ID", "IL", "IN",
+     * "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH",
+     * "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT",
+     * "VT", "VA", "WA", "WV", "WI", "WY". anyOf[1] (Value): Array of string. US postal state codes
+     * or DC. Required for states and forbidden for all_states. minItems: 1. maxItems: 60.
+     * uniqueItems: true. [] enum: "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL",
+     * "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS",
+     * "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI",
+     * "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY". anyOf[1][] (Value):
+     * string. Value enum: "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL", "GA", "HI",
+     * "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT",
+     * "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD",
+     * "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY". anyOf[2] (Value): null.
+     */
+    "states"?: ((Array<"AL"
+        | "AK"
+        | "AZ"
+        | "AR"
+        | "CA"
+        | "CO"
+        | "CT"
+        | "DE"
+        | "DC"
+        | "FL"
+        | "GA"
+        | "HI"
+        | "ID"
+        | "IL"
+        | "IN"
+        | "IA"
+        | "KS"
+        | "KY"
+        | "LA"
+        | "ME"
+        | "MD"
+        | "MA"
+        | "MI"
+        | "MN"
+        | "MS"
+        | "MO"
+        | "MT"
+        | "NE"
+        | "NV"
+        | "NH"
+        | "NJ"
+        | "NM"
+        | "NY"
+        | "NC"
+        | "ND"
+        | "OH"
+        | "OK"
+        | "OR"
+        | "PA"
+        | "RI"
+        | "SC"
+        | "SD"
+        | "TN"
+        | "TX"
+        | "UT"
+        | "VT"
+        | "VA"
+        | "WA"
+        | "WV"
+        | "WI"
+        | "WY"
+        | (string & {})>)
+        | (null));
+    /**
+     * Choose all_states or states explicitly. Value enum: "all_states", "states". anyOf[1]
+     * (Value): string. Choose all_states or states explicitly. Value enum: "all_states", "states".
+     * anyOf[2] (Value): null.
+     */
+    "type"?: (("all_states" | "states" | (string & {})) | (null));
+})
+    & (((Exclude<CustomerTaxExemptionCoverageAllStatesPreviousAttributes & object, readonly unknown[]>)
+    | (Exclude<CustomerTaxExemptionCoverageStatesPreviousAttributes & object, readonly unknown[]>)
+    | (Record<string, unknown>)));
+/**
+ * Replaced as a whole: send every field you want to keep. Covers all US states or an explicit list
+ * of US states and DC.
+ */
+export type CustomerTaxExemptionCoverageRequestInput = ({
+    /**
+     * Country covered by this exemption. Only US is accepted. Uses ISO 3166-1 alpha-2 country
+     * codes. minLength: 2. maxLength: 2. pattern: ^[A-Z]{2}$. Value enum: "US".
+     */
+    "country": "US";
+    /**
+     * US postal state codes or DC. Required for states and forbidden for all_states. minItems: 1.
+     * maxItems: 60. uniqueItems: true. [] enum: "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE",
+     * "DC", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI",
+     * "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR",
+     * "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY". [] (Value):
+     * string. Value enum: "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL", "GA", "HI",
+     * "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT",
+     * "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD",
+     * "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY".
+     */
+    "states"?: Array<"AL"
+        | "AK"
+        | "AZ"
+        | "AR"
+        | "CA"
+        | "CO"
+        | "CT"
+        | "DE"
+        | "DC"
+        | "FL"
+        | "GA"
+        | "HI"
+        | "ID"
+        | "IL"
+        | "IN"
+        | "IA"
+        | "KS"
+        | "KY"
+        | "LA"
+        | "ME"
+        | "MD"
+        | "MA"
+        | "MI"
+        | "MN"
+        | "MS"
+        | "MO"
+        | "MT"
+        | "NE"
+        | "NV"
+        | "NH"
+        | "NJ"
+        | "NM"
+        | "NY"
+        | "NC"
+        | "ND"
+        | "OH"
+        | "OK"
+        | "OR"
+        | "PA"
+        | "RI"
+        | "SC"
+        | "SD"
+        | "TN"
+        | "TX"
+        | "UT"
+        | "VT"
+        | "VA"
+        | "WA"
+        | "WV"
+        | "WI"
+        | "WY">;
+    /** Choose all_states or states explicitly. Value enum: "all_states", "states". */
+    "type": "all_states" | "states";
+})
+    & ((Exclude<CustomerTaxExemptionCoverageAllStatesRequestInput & object, readonly unknown[]>)
+    | (Exclude<CustomerTaxExemptionCoverageStatesRequestInput & object, readonly unknown[]>));
+/**
+ * Replaced as a whole: send every field you want to keep. Covers all US states or an explicit list
+ * of US states and DC.
+ */
+export type CustomerTaxExemptionCoverageStates = ({
+    /**
+     * Country covered by this exemption. Only US is accepted. Uses ISO 3166-1 alpha-2 country
+     * codes. minLength: 2. maxLength: 2. pattern: ^[A-Z]{2}$. Example: "US". Value enum: "US".
+     */
+    "country": "US" | (string & {});
+    /**
+     * US postal state codes or DC. Required for states and forbidden for all_states. minItems: 1.
+     * maxItems: 60. uniqueItems: true. [] enum: "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE",
+     * "DC", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI",
+     * "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR",
+     * "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY". [] (Value):
+     * string. Value enum: "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL", "GA", "HI",
+     * "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT",
+     * "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD",
+     * "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY".
+     */
+    "states": Array<"AL"
+        | "AK"
+        | "AZ"
+        | "AR"
+        | "CA"
+        | "CO"
+        | "CT"
+        | "DE"
+        | "DC"
+        | "FL"
+        | "GA"
+        | "HI"
+        | "ID"
+        | "IL"
+        | "IN"
+        | "IA"
+        | "KS"
+        | "KY"
+        | "LA"
+        | "ME"
+        | "MD"
+        | "MA"
+        | "MI"
+        | "MN"
+        | "MS"
+        | "MO"
+        | "MT"
+        | "NE"
+        | "NV"
+        | "NH"
+        | "NJ"
+        | "NM"
+        | "NY"
+        | "NC"
+        | "ND"
+        | "OH"
+        | "OK"
+        | "OR"
+        | "PA"
+        | "RI"
+        | "SC"
+        | "SD"
+        | "TN"
+        | "TX"
+        | "UT"
+        | "VT"
+        | "VA"
+        | "WA"
+        | "WV"
+        | "WI"
+        | "WY"
+        | (string & {})>;
+    /** Choose all_states or states explicitly. Value enum: "states". */
+    "type": "states" | (string & {});
+})
+    & ({
+    /** Value enum: "states". */
+    "type"?: "states" | (string & {});
+    /**
+     * US postal state codes or DC. Required for states and forbidden for all_states. minItems: 1.
+     * maxItems: 60. uniqueItems: true. [] enum: "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE",
+     * "DC", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI",
+     * "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR",
+     * "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY". [] (Value):
+     * string. Value enum: "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL", "GA", "HI",
+     * "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT",
+     * "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD",
+     * "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY".
+     */
+    "states": Array<"AL"
+        | "AK"
+        | "AZ"
+        | "AR"
+        | "CA"
+        | "CO"
+        | "CT"
+        | "DE"
+        | "DC"
+        | "FL"
+        | "GA"
+        | "HI"
+        | "ID"
+        | "IL"
+        | "IN"
+        | "IA"
+        | "KS"
+        | "KY"
+        | "LA"
+        | "ME"
+        | "MD"
+        | "MA"
+        | "MI"
+        | "MN"
+        | "MS"
+        | "MO"
+        | "MT"
+        | "NE"
+        | "NV"
+        | "NH"
+        | "NJ"
+        | "NM"
+        | "NY"
+        | "NC"
+        | "ND"
+        | "OH"
+        | "OK"
+        | "OR"
+        | "PA"
+        | "RI"
+        | "SC"
+        | "SD"
+        | "TN"
+        | "TX"
+        | "UT"
+        | "VT"
+        | "VA"
+        | "WA"
+        | "WV"
+        | "WI"
+        | "WY"
+        | (string & {})>;
+});
+export type CustomerTaxExemptionCoverageStatesPreviousAttributes = ({
+    /**
+     * Country covered by this exemption. Only US is accepted. Uses ISO 3166-1 alpha-2 country
+     * codes. Value enum: "US". anyOf[1] (Value): string. Country covered by this exemption. Only
+     * US is accepted. Uses ISO 3166-1 alpha-2 country codes. minLength: 2. maxLength: 2. pattern:
+     * ^[A-Z]{2}$. Example: "US". Value enum: "US". anyOf[2] (Value): null.
+     */
+    "country"?: (("US" | (string & {})) | (null));
+    /**
+     * US postal state codes or DC. Required for states and forbidden for all_states. [] enum:
+     * "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL", "GA", "HI", "ID", "IL", "IN",
+     * "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH",
+     * "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT",
+     * "VT", "VA", "WA", "WV", "WI", "WY". anyOf[1] (Value): Array of string. US postal state codes
+     * or DC. Required for states and forbidden for all_states. minItems: 1. maxItems: 60.
+     * uniqueItems: true. [] enum: "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL",
+     * "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS",
+     * "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI",
+     * "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY". anyOf[1][] (Value):
+     * string. Value enum: "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL", "GA", "HI",
+     * "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT",
+     * "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD",
+     * "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY". anyOf[2] (Value): null.
+     */
+    "states"?: ((Array<"AL"
+        | "AK"
+        | "AZ"
+        | "AR"
+        | "CA"
+        | "CO"
+        | "CT"
+        | "DE"
+        | "DC"
+        | "FL"
+        | "GA"
+        | "HI"
+        | "ID"
+        | "IL"
+        | "IN"
+        | "IA"
+        | "KS"
+        | "KY"
+        | "LA"
+        | "ME"
+        | "MD"
+        | "MA"
+        | "MI"
+        | "MN"
+        | "MS"
+        | "MO"
+        | "MT"
+        | "NE"
+        | "NV"
+        | "NH"
+        | "NJ"
+        | "NM"
+        | "NY"
+        | "NC"
+        | "ND"
+        | "OH"
+        | "OK"
+        | "OR"
+        | "PA"
+        | "RI"
+        | "SC"
+        | "SD"
+        | "TN"
+        | "TX"
+        | "UT"
+        | "VT"
+        | "VA"
+        | "WA"
+        | "WV"
+        | "WI"
+        | "WY"
+        | (string & {})>)
+        | (null));
+    /**
+     * Choose all_states or states explicitly. Value enum: "states". anyOf[1] (Value): string.
+     * Choose all_states or states explicitly. Value enum: "states". anyOf[2] (Value): null.
+     */
+    "type"?: (("states" | (string & {})) | (null));
+})
+    & ({
+    /**
+     * Value enum: "states". anyOf[1] (Value): string. Value enum: "states". anyOf[2] (Value):
+     * null.
+     */
+    "type"?: (("states" | (string & {})) | (null));
 });

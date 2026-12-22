@@ -19,7 +19,7 @@ A top-level child of a license key representing one of the buyer's installations
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `buyer_actions` | Required | Array of [BuyerAction](../models/BuyerAction.md#buyeraction) | Whether the buyer can release this activation. `buyer_actions[]`: [field definitions](../models/OrderResponse.md#orderresponsedatabuyer_actions). |
+| `buyer_actions` | Required | Array of [BuyerAction](../models/BuyerAction.md#buyeraction) | Whether the buyer can release this activation. `buyer_actions[]`: [field definitions](../models/BuyerReturnResponse.md#buyerreturnresponsedatabuyer_actions). |
 | `created_at` | Required | string | When the activation was created. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `last_validated_at` | Required | string or null | When the activation was last checked, updated at most once an hour. Null when the activation has never been checked. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `license_key_activation_id` | Required | string | The activation ID. Example: `"lka_01KEZF7C00NZEZVCZW3SRDMHTZ"`. |
@@ -32,7 +32,7 @@ A top-level child of a license key representing one of the buyer's installations
 
 ### BuyerLicenseKeyActivationListResponse.data[].buyer_actions[]
 
-Field definitions: [OrderResponse.data.buyer_actions[]](../models/OrderResponse.md#orderresponsedatabuyer_actions).
+Field definitions: [BuyerReturnResponse.data.buyer_actions[]](../models/BuyerReturnResponse.md#buyerreturnresponsedatabuyer_actions).
 
 ### BuyerLicenseKeyActivationListResponse.meta
 

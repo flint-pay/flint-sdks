@@ -41,6 +41,7 @@ export type {
     InventoryCountsListParams,
     InventoryCountListResponse,
     InventoryCountsUpdateParams,
+    InventoryLevel,
     InventoryItem,
     InventoryCountLine,
     InventoryCountObservationProvenance,
@@ -53,7 +54,6 @@ export type { ClientOptions } from '../declarations/types-8.js';
 export type { ApplyInventoryCountRequestInput } from '../declarations/types-0.js';
 export type { AuthMode, BackorderPolicy } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
-export type { InventoryLevel } from '../declarations/types-35.js';
 export type { MetadataMap } from '../declarations/types-48.js';
 export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { NextAction, MoneyValue } from '../declarations/types-49.js';
@@ -61,12 +61,12 @@ export type { ReadinessMerchantAccountSession } from '../declarations/types-65.j
 export type { CancelInventoryCountRequestInput } from '../declarations/types-5.js';
 export type { CreateInventoryCountRequestInput, CreateInventoryCountRequest } from '../declarations/types-11.js';
 export type { InventorySourceSystem, InventorySourceSystemRequestInput } from '../declarations/types-36.js';
-export type { UpdateInventoryCountRequestInput } from '../declarations/types-83.js';
+export type { UpdateInventoryCountRequestInput } from '../declarations/types-82.js';
 export type { DisputesAcceptParams } from '../declarations/types-28.js';
-export { makeApplyInventoryCountRequest } from '../declarations/types-87.js';
-export { makeCancelInventoryCountRequest } from '../declarations/types-88.js';
+export { makeApplyInventoryCountRequest, makeCancelInventoryCountRequest } from '../declarations/types-87.js';
 export { makeCreateInventoryCountRequest } from '../declarations/types-90.js';
-export { makeInventoryCountObservationRequest, makeInventorySourceSystemRequest } from '../declarations/types-95.js';
+export { makeInventoryCountObservationRequest } from '../declarations/types-94.js';
+export { makeInventorySourceSystemRequest } from '../declarations/types-95.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
 export { makeUpdateInventoryCountRequest } from '../declarations/types-102.js';
 export interface InventoryCountsResource {

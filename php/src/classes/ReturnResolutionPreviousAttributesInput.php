@@ -146,7 +146,7 @@ final class ReturnResolutionPreviousAttributesInput extends Model {
      */
     public function getDeductionMoney(): mixed { return $this->get('deduction_money'); }
     public function hasDeductionMoney(): bool { return $this->has('deduction_money'); }
-    /** Refund entitlement already covered by a lost dispute or bank return. Null until execution. anyOf[1] (Value): {@see MoneyValuePreviousAttributesInput}. anyOf[2] (Value): null.
+    /** Share of the original-payment refund entitlement already returned to the buyer through a verified lost chargeback or bank return. Returned on merchant GET, list, and Return expansion reads when coverage can be evaluated. Zero when no verified loss covers the refund. Before the first Refund, it can change without a new resolution version or event. Omitted from writes and webhooks. anyOf[1] (Value): {@see MoneyValuePreviousAttributesInput}. anyOf[2] (Value): null.
      * @return MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null
      * @throws SdkError When dispute_covered_money is omitted; use hasDisputeCoveredMoney() or valueOrDefault().
      */

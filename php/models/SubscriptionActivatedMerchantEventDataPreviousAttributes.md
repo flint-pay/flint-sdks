@@ -9,7 +9,7 @@ Response model.
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `billing_anchor_day` | Optional | integer or null | UTC day of the month used for monthly and yearly billing. Applies only to Flint-owned schedules. `billing_anchor_day`: [declared alternatives](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributesbilling_anchor_day). |
-| `billing_hold` | Optional | [SubscriptionBillingHoldPreviousAttributes](../models/SubscriptionBillingHoldPreviousAttributes.md#subscriptionbillingholdpreviousattributes) or null | Why billing is delayed, with the first detection time. Flint retries automatically without starting payment recovery. Cleared when billing succeeds, the schedule is replaced, the subscription is paused or canceled, or a card decline starts payment recovery. Customer-session responses use a separate billing_hold shape with a buyer-safe reason. `billing_hold`: [declared alternatives](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributesbilling_hold). |
+| `billing_hold` | Optional | [SubscriptionBillingHoldPreviousAttributes](../models/SubscriptionBillingHoldPreviousAttributes.md#subscriptionbillingholdpreviousattributes) or null | Why billing is delayed, and since when. Not a card decline: payment recovery hasn't started. When Flint retries on its own, next_retry_at holds the time. A short automatic retry after a temporary issue is not a billing hold: the subscription keeps its status, with next_retry_at set. Cleared when billing succeeds, the schedule is replaced, the subscription is paused or canceled, or a card decline starts payment recovery. Customer-session responses use a separate billing_hold shape with a buyer-safe reason. `billing_hold`: [declared alternatives](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributesbilling_hold). |
 | `billing_interval` | Optional | string or null | How often the subscription bills now. Read with billing_interval_count: monthly with a count of 3 bills quarterly. A change applies from the next renewal that has not been paid; next_billing_at does not move. Values: `"daily"`, `"weekly"`, `"monthly"`, `"yearly"`. `billing_interval`: [declared alternatives](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributesbilling_interval). |
 | `billing_interval_count` | Optional | integer or null | Number of billing_interval units between charges. Changes with billing_interval. `billing_interval_count`: [declared alternatives](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributesbilling_interval_count). |
 | `billing_interval_options` | Optional | Array of [SubscriptionIntervalOptionPreviousAttributes](../models/SubscriptionIntervalOptionPreviousAttributes.md#subscriptionintervaloptionpreviousattributes) or null | Billing interval and count pairs the subscription can switch to. For a subscription on a plan, they follow the plan's current billing_interval_options. A subscription that came from an offer keeps the pairs the offer had at signup. Prices of lines that ship are per delivery. Each option charges for all deliveries in its period. Changing the interval does not change the per-delivery price. `billing_interval_options`: [declared alternatives](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributesbilling_interval_options). |
@@ -39,7 +39,6 @@ Response model.
 | `expires_at` | Optional | string or null | Projected end under the current schedule and committed plan changes, including an earlier scheduled cancellation. A date limit preserves already-paid entitlement without requiring a future charge schedule. A reached cycle limit uses the last paid period end, or current_period_end_at when no paid history exists; that fallback includes any skip or pause extension. A cycle limit with cycles left needs a future charge schedule unless a known scheduled cancellation determines the end. Paid deliveries extend the end to the last paid delivery when it is later. An indefinite pause with paid deliveries owed makes the end unknown. Null when the end cannot be determined or the subscription is canceled. `expires_at`: [declared alternatives](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributesexpires_at). |
 | `external_reference_id` | Optional | string or null | Caller-owned identifier for this resource in an external system. `external_reference_id`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesexternal_reference_id). |
 | `gift_recipient` | Optional | [SubscriptionGiftRecipientPreviousAttributes](../models/SubscriptionGiftRecipientPreviousAttributes.md#subscriptiongiftrecipientpreviousattributes) or null | Who receives the gift, when this is a gift subscription. customer_id stays the purchaser. Flint clears it when the subscription ends and when the purchaser's data is erased. Null when the subscription isn't a gift. `gift_recipient`: [declared alternatives](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributesgift_recipient). |
-| `has_replacement_renewal_card` | Optional | boolean or null | Present and true when a positive renewal balance remains and the latest failed payment used a different saved card from the one currently bound. `has_replacement_renewal_card`: [declared alternatives](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributeshas_replacement_renewal_card). |
 | `idempotency_key` | Optional | string or null | The Idempotency-Key of the request that created this resource. `null` when that request sent no key, Flint created the resource, the reader isn't the caller that created it (another app install, a buyer, or the merchant reading an app's or buyer's record), or the caller that created an older record is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including replayed responses and webhook events, can return `null`. To find a key that a replay returns as `null`, read the resource. Buyer sessions on routes shared with merchants get `null`. `/v1/me` responses do not include this field. `idempotency_key`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesactive_payment_attempt-variant-1idempotency_key). |
 | `inventory_wait` | Optional | [SubscriptionInventoryWaitPreviousAttributes](../models/SubscriptionInventoryWaitPreviousAttributes.md#subscriptioninventorywaitpreviousattributes) or null | Renewal or prepaid delivery waiting for stock. Buyers receive only started_at. `inventory_wait`: [declared alternatives](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributesinventory_wait). |
 | `is_awaiting_billing_schedule` | Optional | boolean or null | True while an active or trialing subscription on an external billing schedule has no next billing date. `is_awaiting_billing_schedule`: [declared alternatives](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributesis_awaiting_billing_schedule). |
@@ -50,7 +49,7 @@ Response model.
 | `missed_billing_at` | Optional | string or null | The billing date whose payment failed, as an RFC3339 timestamp. Present only while status is past_due. `missed_billing_at`: [declared alternatives](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributesmissed_billing_at). |
 | `next_billing_at` | Optional | string or null | When Flint next starts a scheduled renewal charge, as an RFC3339 timestamp. Present only while a trialing or active subscription has a billing date and isn't set to cancel at the end of its period. Absent when no renewal is scheduled: a subscription in its final billing cycle ends at expires_at, a paused subscription resumes at scheduled_resume_at, a past_due one reports the failed billing date in missed_billing_at and retries at next_retry_at, an incomplete one retries at next_retry_at, a scheduled start begins at starts_at, one set to cancel ends at scheduled_cancel_at, and an external schedule awaiting a date reports is_awaiting_billing_schedule. `next_billing_at`: [declared alternatives](../models/ExpandedSubscriptionSummaryPreviousAttributes.md#expandedsubscriptionsummarypreviousattributesnext_billing_at). |
 | `next_delivery_at` | Optional | string or null | When the next prepaid delivery order is due, shifted by a timed pause. Null when the subscription has an indefinite pause, no delivery is scheduled, or the subscription is canceled. `next_delivery_at`: [declared alternatives](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributesnext_delivery_at). |
-| `next_retry_at` | Optional | string or null | Recorded automatic payment retry time. Null when no retry time is available. `next_retry_at`: [declared alternatives](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributesnext_retry_at). |
+| `next_retry_at` | Optional | string or null | When Flint next retries billing automatically: a failed payment's retry, a first payment's retry, a short retry after a temporary issue, or a retry after a Flint review or restriction (see billing_hold). Null when no automatic retry is scheduled. `next_retry_at`: [declared alternatives](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributesnext_retry_at). |
 | `open_renewal_order_id` | Optional | string or null | ID of the latest paid subscription order whose shipment has not been dispatched, including a signup order created by subscription billing. The order keeps its committed delivery destination after preference changes and cancellation. Absent when no such order exists. `open_renewal_order_id`: [declared alternatives](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributesopen_renewal_order_id). |
 | `outstanding_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Unpaid balance of the failed renewal order, including tax, shipping and discounts, after payments and credits. Present only while status is past_due and a positive balance remains. |
 | `pause_reason` | Optional | string or null | Why the subscription is paused: merchant for a pause made with your API key or dashboard, buyer for the buyer's own pause, delivery_action_required for a pause during or after a delivery hold, and payment_failed when renewal payment retries ran out and your dunning settings pause the subscription. Omitted when the subscription is not paused. Values: `"buyer"`, `"delivery_action_required"`, `"merchant"`, `"payment_failed"`. `pause_reason`: [declared alternatives](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributespause_reason). |
@@ -102,73 +101,43 @@ anyOf variant 2.
 
 ### SubscriptionActivatedMerchantEventDataPreviousAttributes.billing_hold
 
-Why billing is delayed, with the first detection time. Flint retries automatically without starting payment recovery. Cleared when billing succeeds, the schedule is replaced, the subscription is paused or canceled, or a card decline starts payment recovery. Customer-session responses use a separate billing_hold shape with a buyer-safe reason.
+Why billing is delayed, and since when. Not a card decline: payment recovery hasn't started. When Flint retries on its own, next_retry_at holds the time. A short automatic retry after a temporary issue is not a billing hold: the subscription keeps its status, with next_retry_at set. Cleared when billing succeeds, the schedule is replaced, the subscription is paused or canceled, or a card decline starts payment recovery. Customer-session responses use a separate billing_hold shape with a buyer-safe reason.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `detected_at` | Conditional | string or null | When Flint first detected this billing hold. `detected_at`: [declared alternatives](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributesbilling_hold-variant-1detected_at). |
-| `reason` | Conditional | string or null | Why subscription billing cannot proceed. Treat unrecognized values as other. Values: [7 declared values](#subscriptionactivatedmerchanteventdatapreviousattributesbilling_hold-reason-values). `reason`: [declared alternatives](../models/SubscriptionBillingHoldPreviousAttributes.md#subscriptionbillingholdpreviousattributesreason). |
-| `retry_at` | Conditional | string or null | When Flint next plans to retry a temporary billing issue, when scheduled. This is not a card decline retry. `retry_at`: [declared alternatives](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributesbilling_hold-variant-1retry_at). |
-| `started_at` | Conditional | string or null | When Flint first detected this billing hold. `started_at`: [declared alternatives](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributesbilling_hold-variant-1detected_at). |
-
-#### SubscriptionActivatedMerchantEventDataPreviousAttributes.billing_hold reason values
-
-- `"configuration"`
-- `"retrying"`
-- `"platform_review"`
-- `"flint_restriction"`
-- `"payment_account_disconnected"`
-- `"automatic_tax_destination_unsupported"`
-- `"other"`
+| `reason` | Conditional | string or null | Why subscription billing cannot proceed. Treat unrecognized values as other. Values: `"configuration"`, `"platform_review"`, `"flint_restriction"`, `"payment_account_disconnected"`, `"automatic_tax_destination_unsupported"`, `"other"`. `reason`: [declared alternatives](../models/SubscriptionBillingHoldPreviousAttributes.md#subscriptionbillingholdpreviousattributesreason). |
+| `started_at` | Conditional | string or null | When this billing hold started. `started_at`: [declared alternatives](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributesbilling_hold-variant-1started_at). |
 
 ### SubscriptionActivatedMerchantEventDataPreviousAttributes.billing_hold variant 1
 
 anyOf SubscriptionBillingHoldPreviousAttributes.
 
-- Optional: `detected_at`, `reason`, `retry_at`, `started_at`.
+- Optional: `reason`, `started_at`.
 
 ### SubscriptionActivatedMerchantEventDataPreviousAttributes.billing_hold variant 2
 
 anyOf variant 2.
 
-- Undeclared: `detected_at`, `reason`, `retry_at`, `started_at`.
-- Value shape: null. Why billing is delayed, with the first detection time. Flint retries automatically without starting payment recovery. Cleared when billing succeeds, the schedule is replaced, the subscription is paused or canceled, or a card decline starts payment recovery. Customer-session responses use a separate billing_hold shape with a buyer-safe reason. 
-
-### SubscriptionActivatedMerchantEventDataPreviousAttributes.billing_hold variant 1.detected_at
-
-### SubscriptionActivatedMerchantEventDataPreviousAttributes.billing_hold variant 1.detected_at variant 1
-
-anyOf variant 1: When Flint first detected this billing hold..
-
-- Value shape: string. When Flint first detected this billing hold. When Flint first detected this billing hold. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. 
-
-### SubscriptionActivatedMerchantEventDataPreviousAttributes.billing_hold variant 1.detected_at variant 2
-
-anyOf variant 2.
-
-- Value shape: null. When Flint first detected this billing hold. 
+- Undeclared: `reason`, `started_at`.
+- Value shape: null. Why billing is delayed, and since when. Not a card decline: payment recovery hasn't started. When Flint retries on its own, next_retry_at holds the time. A short automatic retry after a temporary issue is not a billing hold: the subscription keeps its status, with next_retry_at set. Cleared when billing succeeds, the schedule is replaced, the subscription is paused or canceled, or a card decline starts payment recovery. Customer-session responses use a separate billing_hold shape with a buyer-safe reason. 
 
 ### SubscriptionActivatedMerchantEventDataPreviousAttributes.billing_hold variant 1.reason
 
 Declared alternatives: [SubscriptionBillingHoldPreviousAttributes.reason](../models/SubscriptionBillingHoldPreviousAttributes.md#subscriptionbillingholdpreviousattributesreason).
 
-### SubscriptionActivatedMerchantEventDataPreviousAttributes.billing_hold variant 1.retry_at
+### SubscriptionActivatedMerchantEventDataPreviousAttributes.billing_hold variant 1.started_at
 
-### SubscriptionActivatedMerchantEventDataPreviousAttributes.billing_hold variant 1.retry_at variant 1
+### SubscriptionActivatedMerchantEventDataPreviousAttributes.billing_hold variant 1.started_at variant 1
 
-anyOf variant 1: When Flint next plans to retry a temporary billing issue, when scheduled. This is not a card decline retry..
+anyOf variant 1: When this billing hold started..
 
-- Value shape: string. When Flint next plans to retry a temporary billing issue, when scheduled. This is not a card decline retry. When Flint next plans to retry a temporary billing issue, when scheduled. This is not a card decline retry. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. 
+- Value shape: string. When this billing hold started. When this billing hold started. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. 
 
-### SubscriptionActivatedMerchantEventDataPreviousAttributes.billing_hold variant 1.retry_at variant 2
+### SubscriptionActivatedMerchantEventDataPreviousAttributes.billing_hold variant 1.started_at variant 2
 
 anyOf variant 2.
 
-- Value shape: null. When Flint next plans to retry a temporary billing issue, when scheduled. This is not a card decline retry. 
-
-### SubscriptionActivatedMerchantEventDataPreviousAttributes.billing_hold variant 1.started_at
-
-Declared alternatives: [SubscriptionActivatedMerchantEventDataPreviousAttributes.billing_hold variant 1.detected_at](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributesbilling_hold-variant-1detected_at).
+- Value shape: null. When this billing hold started. 
 
 ### SubscriptionActivatedMerchantEventDataPreviousAttributes.billing_interval
 
@@ -675,20 +644,6 @@ Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attrib
 
 Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.subscription_terms variant 1.gift_recipient variant 1.sender_name](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributessubscription_terms-variant-1gift_recipient-variant-1sender_name).
 
-### SubscriptionActivatedMerchantEventDataPreviousAttributes.has_replacement_renewal_card
-
-### SubscriptionActivatedMerchantEventDataPreviousAttributes.has_replacement_renewal_card variant 1
-
-anyOf variant 1: Present and true when a positive renewal balance remains and the latest failed payment used a different saved card from the one currently bound..
-
-- Value shape: boolean. Present and true when a positive renewal balance remains and the latest failed payment used a different saved card from the one currently bound. 
-
-### SubscriptionActivatedMerchantEventDataPreviousAttributes.has_replacement_renewal_card variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Present and true when a positive renewal balance remains and the latest failed payment used a different saved card from the one currently bound. 
-
 ### SubscriptionActivatedMerchantEventDataPreviousAttributes.idempotency_key
 
 Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.active_payment_attempt variant 1.idempotency_key](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesactive_payment_attempt-variant-1idempotency_key).
@@ -855,15 +810,15 @@ anyOf variant 2.
 
 ### SubscriptionActivatedMerchantEventDataPreviousAttributes.next_retry_at variant 1
 
-anyOf variant 1: Recorded automatic payment retry time. Null when no retry time is available..
+anyOf variant 1: When Flint next retries billing automatically: a failed payment's retry, a first payment's retry, a short retry after a temporary issue, or a retry after a Flint review or restriction (see billing_hold). Null when no automatic retry is scheduled..
 
-- Value shape: string. Recorded automatic payment retry time. Null when no retry time is available. Recorded automatic payment retry time. Null when no retry time is available. Format: `date-time`. 
+- Value shape: string. When Flint next retries billing automatically: a failed payment's retry, a first payment's retry, a short retry after a temporary issue, or a retry after a Flint review or restriction (see billing_hold). Null when no automatic retry is scheduled. When Flint next retries billing automatically: a failed payment's retry, a first payment's retry, a short retry after a temporary issue, or a retry after a Flint review or restriction (see billing_hold). Null when no automatic retry is scheduled. Format: `date-time`. 
 
 ### SubscriptionActivatedMerchantEventDataPreviousAttributes.next_retry_at variant 2
 
 anyOf variant 2.
 
-- Value shape: null. Recorded automatic payment retry time. Null when no retry time is available. 
+- Value shape: null. When Flint next retries billing automatically: a failed payment's retry, a first payment's retry, a short retry after a temporary issue, or a retry after a Flint review or restriction (see billing_hold). Null when no automatic retry is scheduled. 
 
 ### SubscriptionActivatedMerchantEventDataPreviousAttributes.open_renewal_order_id
 

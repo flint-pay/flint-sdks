@@ -1,1 +1,1 @@
-{"shared":"FailedPaymentAttempt","dependencies":["FailedPaymentAttempt","PaymentSourceCardPresentDetails","PaymentSourceCardSummary","SharedCodec177"]}
+{"shared":"FailedPaymentAttempt","dependencies":["FailedPaymentAttempt","PaymentSourceCardPresentDetails","PaymentSourceCardSummary","SharedCodec174"]}

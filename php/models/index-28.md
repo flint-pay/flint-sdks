@@ -1,15 +1,7 @@
 [Model index](../MODELS.md)
 
-# ProductVariantResponseInput to PublicShopListingSummaryInput
+# PromotionApplicationMethodInput to QuantityPriceBreakPreviousAttributesInput
 
-- [ProductVariantResponseInput](ProductVariantResponseInput.md)
-- [ProductVariantSelectedOptionRequestInput](ProductVariantSelectedOptionRequestInput.md)
-- [ProductVariantUpdatedInstalledMerchantsEventInput](ProductVariantUpdatedInstalledMerchantsEventInput.md)
-- [ProductVariantUpdatedMerchantEventInput](ProductVariantUpdatedMerchantEventInput.md)
-- [PromotionInput](PromotionInput.md)
-- [PromotionAmountOffMethodInput](PromotionAmountOffMethodInput.md)
-- [PromotionAmountOffMethodPreviousAttributesInput](PromotionAmountOffMethodPreviousAttributesInput.md)
-- [PromotionAmountOffMethodRequestInput](PromotionAmountOffMethodRequestInput.md)
 - [PromotionApplicationMethodInput](PromotionApplicationMethodInput.md)
 - [PromotionApplicationMethodPatchInput](PromotionApplicationMethodPatchInput.md)
 - [PromotionApplicationMethodPreviousAttributesInput](PromotionApplicationMethodPreviousAttributesInput.md)
@@ -102,4 +94,12 @@
 - [PublicShopListingInput](PublicShopListingInput.md)
 - [PublicShopListingResponseInput](PublicShopListingResponseInput.md)
 - [PublicShopListingSummaryInput](PublicShopListingSummaryInput.md)
+- [PublicShopResponseInput](PublicShopResponseInput.md)
+- [PublicShopResultInput](PublicShopResultInput.md)
+- [PublishReturnPolicyRevisionRequestInput](PublishReturnPolicyRevisionRequestInput.md)
+- [PublishReturnPolicyRevisionResponseInput](PublishReturnPolicyRevisionResponseInput.md)
+- [PurchasedGiftCardInput](PurchasedGiftCardInput.md)
+- [PurchasedGiftCardPreviousAttributesInput](PurchasedGiftCardPreviousAttributesInput.md)
+- [QuantityPriceBreakInput](QuantityPriceBreakInput.md)
+- [QuantityPriceBreakPreviousAttributesInput](QuantityPriceBreakPreviousAttributesInput.md)
 

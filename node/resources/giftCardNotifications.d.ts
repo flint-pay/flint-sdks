@@ -5,9 +5,10 @@ import type {
     GiftCardNotificationListResponse,
     GiftCardNotificationResponse,
     GiftCardNotificationsCancelParams,
-    GiftCardNotificationsCreateParams
+    GiftCardNotificationsCreateParams,
+    GiftCardNotificationsGetParams,
+    GiftCardNotificationsListParams
 } from '../declarations/types-31.js';
-import type { GiftCardNotificationsGetParams, GiftCardNotificationsListParams } from '../declarations/types-32.js';
 import type { RequestOptions } from '../declarations/types-67.js';
 import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
@@ -29,6 +30,8 @@ export type {
     GiftCardNotification,
     GiftCardNotificationResponse,
     GiftCardNotificationsCreateParams,
+    GiftCardNotificationsGetParams,
+    GiftCardNotificationsListParams,
     GiftCardNotificationListResponse,
     GiftCardNotificationDelivery,
     GiftCardNotificationDeliveryAttempt,
@@ -37,7 +40,6 @@ export type {
     GiftCardNotificationRecipientInput
 } from '../declarations/types-31.js';
 export type { RequestOptions } from '../declarations/types-67.js';
-export type { GiftCardNotificationsGetParams, GiftCardNotificationsListParams } from '../declarations/types-32.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CancelGiftCardNotificationRequestInput } from '../declarations/types-5.js';
@@ -48,8 +50,8 @@ export type { NextAction, MoneyValue } from '../declarations/types-49.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type { CreateGiftCardNotificationRequestInput } from '../declarations/types-11.js';
 export type { DisputesAcceptParams } from '../declarations/types-28.js';
-export { makeCancelGiftCardNotificationRequest } from '../declarations/types-88.js';
-export { makeCreateGiftCardNotificationRequest } from '../declarations/types-90.js';
+export { makeCancelGiftCardNotificationRequest } from '../declarations/types-87.js';
+export { makeCreateGiftCardNotificationRequest } from '../declarations/types-89.js';
 export { makeGiftCardNotificationRecipient } from '../declarations/types-94.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
 export interface GiftCardNotificationsResource {

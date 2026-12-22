@@ -23,12 +23,12 @@ export type {
     DemoSessionsResetParams,
     DemoSessionAPIKey
 } from '../declarations/types-27.js';
-export type { RequestOptions } from '../declarations/types-67.js';
+export type { RequestOptions, ResetDemoSessionRequestInput } from '../declarations/types-67.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreateDemoSessionRequestInput } from '../declarations/types-10.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
-export type { ResponseMeta, ResponseWarning, ResourceReference, ResetDemoSessionRequestInput } from '../declarations/types-68.js';
+export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { NextAction, MoneyValue } from '../declarations/types-49.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export { makeCreateDemoSessionRequest } from '../declarations/types-89.js';

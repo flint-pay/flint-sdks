@@ -34,7 +34,7 @@ final class FulfillmentsReleaseHoldInput extends Model {
      */
     public function getFlintSandboxId(): string { return $this->get('Flint-Sandbox-Id'); }
     public function hasFlintSandboxId(): bool { return $this->has('Flint-Sandbox-Id'); }
-    /** Releases a merchant hold and restores the previous fulfillment status. An active payment hold must lift first. Schedules and progress timestamps are preserved and no buyer notification is sent. Example: {"expected_version":4,"occurred_at":"2026-05-13T11:00:00Z"}.
+    /** For an on_hold fulfillment, releases the status hold and restores active_hold.previous_status. Otherwise, releases a refund hold for the refunded units currently assigned to the fulfillment and leaves its status unchanged. New refunds can place another hold. Use expected_version to approve the quantities you reviewed. An active payment hold must lift first. Schedules and progress timestamps are preserved and no buyer notification is sent. Example: {"expected_version":4,"occurred_at":"2026-05-13T11:00:00Z"}.
      * @return array{'expected_version'?: int, 'occurred_at'?: string|\DateTimeInterface, 'reason_message'?: string}|object
      * @throws SdkError When body is omitted; use hasBody() or valueOrDefault().
      */

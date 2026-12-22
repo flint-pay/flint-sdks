@@ -2,7 +2,7 @@
 
 ## SubscriptionCounts
 
-Delivery usage counts by stored status, with separate subsets for active subscriptions that are canceling or on billing hold.
+Delivery usage counts by stored status. active includes subscriptions scheduled to cancel or on a billing hold.
 
 Response model.
 

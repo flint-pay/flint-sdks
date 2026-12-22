@@ -79,7 +79,7 @@ Resource, collection, or operation result returned by this request. One payment 
 | `status` | Required | string | Lifecycle status. requires_payment_method covers both a new payment intent and one whose last attempt failed, so read last_payment_error with it. succeeded, canceled, and expired are final. Refunds and disputes never change status. Values: `"requires_payment_method"`, `"requires_confirmation"`, `"requires_action"`, `"processing"`, `"requires_capture"`, `"canceled"`, `"succeeded"`, `"expired"`. |
 | `subscription_id` | Optional | string | The subscription whose billing charged this payment: its first charge, a renewal, a retry or a setup fee. Not set for the checkout payment that created a subscription. Example: `"sub_01KEZF7C00BVRE8YDBXQB74BBM"`. |
 | `support_reference` | Required | string | Opaque payment reference to share with merchant support. Do not parse its format. |
-| `supported_actions` | Required | Array of string | Verbs this payment intent accepts now, each a POST to /v1/payment-intents/{payment_intent_id}/{action}. The list includes stored order facts and can change without a payment intent version change. Order legs list confirm when a single leg can pay the order or an open attempt can continue it. Several unpaid legs, selected gift cards, or automatic tax with a leg below the balance require pay_order instead. Invoice payments list only cancel. An unused first-period subscription payment lists cancel once the subscription is canceled. Order edit payments list confirm while awaiting payment details or action. A listed action can still be refused due to an open risk review, an order payment attempt, a closed order, or the merchant account. A managed_by_owner refusal names the owner and its command in remediation.next_actions. The merchant list is credential-independent. Checkout credentials receive that list filtered to confirm and cancel on their own session's intents, never capture. Customer sessions omit this field. New actions may be added. Items values: `"confirm"`, `"capture"`, `"cancel"`. |
+| `supported_actions` | Required | Array of string | Verbs this payment intent accepts now, each a POST to /v1/payment-intents/{payment_intent_id}/{action}. The list includes stored order facts and can change without a payment intent version change. During a merchant review that pauses captures, live responses omit capture. Order legs list confirm when a single leg can pay the order or an open attempt can continue it. Several unpaid legs, selected gift cards, or automatic tax with a leg below the balance require pay_order instead. Invoice payments list only cancel. An unused first-period subscription payment lists cancel once the subscription is canceled. Order edit payments list confirm while awaiting payment details or action. A listed action can still be refused due to an open risk review, an order payment attempt, a closed order, or the merchant account. A managed_by_owner refusal names the owner and its command in remediation.next_actions. The merchant list is credential-independent. Checkout credentials receive that list filtered to confirm and cancel on their own session's intents, never capture. Customer sessions omit this field. New actions may be added. Items values: `"confirm"`, `"capture"`, `"cancel"`. |
 | `tip_money` | Optional | [MoneyValue](../models/MoneyValue.md#moneyvalue) or null | Portion of amount_money that is a tip. Uses amount_money's currency and is at most amount_money. `null` when no tip is set, and for an order payment until its payment attempt has moved past requires_payment_method and requires_confirmation. An order payment without a tip can return an amount of 0 instead. |
 | `transaction_purpose` | Optional | string | Why a bank debit is taken. Set only when payment_options includes ach_debit, and fixed once the payment intent exists. Values: `"goods"`, `"services"`, `"other"`. |
 | `updated_at` | Optional | string | RFC3339 timestamp. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
@@ -138,20 +138,15 @@ Merchant-only evidence from one failed payment attempt. Fields absent from the o
 | --- | --- | --- | --- |
 | `buyer_email` | Optional | string | Email used for risk evaluation at admission. |
 | `buyer_ip_address` | Optional | string | Canonical buyer IP stored at admission. API-key relays must supply a trusted buyer_ip_address. |
-| `card` | Optional | [PaymentSourceCardSummary](../models/PaymentSourceCardSummary.md#paymentsourcecardsummary) | Display details for a card payment source: brand, last four digits, issuing country, funding type, and payment method ID. `card`: [field definitions](../models/PaymentIntentResponse.md#paymentintentresponsedatafailed_attemptscard). |
-| `card_brand` | Optional | string | Card brand recorded before authorization, when available. |
-| `card_country` | Optional | string | Card issuing country, when provided by the processor. Not the buyer IP's country. |
+| `card` | Optional | [PaymentSourceCardSummary](../models/PaymentSourceCardSummary.md#paymentsourcecardsummary) | The card recorded before authorization: brand, last four digits and issuing country, when available. funding is always null. Absent when nothing about the card was recorded. Display details for a card payment source: brand, last four digits, issuing country, funding type, and payment method ID. `card`: [field definitions](../models/PaymentIntentResponse.md#paymentintentresponsedatafailed_attemptscard). |
 | `card_fingerprint` | Optional | string | Merchant/environment-scoped fingerprint used by risk card-fingerprint lists. Never a raw provider fingerprint. |
-| `card_last4` | Optional | string | Last four card digits recorded before authorization. Not a unique card identity. |
 | `created_at` | Required | string | UTC time the attempt was created. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
-| `decline_code` | Optional | string | Stable decline code recorded for this attempt, from the same vocabulary as last_payment_error.code. merchant_not_accepting_payments means Flint returned the payment because your account couldn't accept payments when it completed; the buyer's payment method was fine, so it is no reason to block the buyer. |
-| `failure_code` | Optional | string | Decline reason for a failed payment, from the same vocabulary as the payment's last_payment_error.code. Unrecognized provider reasons are payment_failed. Values: [30 declared values](ErrorDetailInput.md#errordetailinput-failure_code-values). |
+| `failure_code` | Required | string | Why this attempt failed, from the same vocabulary as last_payment_error.code. Unrecognized provider reasons are payment_failed. merchant_not_accepting_payments means Flint returned the payment because your account couldn't accept payments when it completed; the buyer's payment method was fine, so it is no reason to block the buyer. Values: [30 declared values](ErrorDetailInput.md#errordetailinput-failure_code-values). |
 | `payment_attempt_id` | Required | string | Identity of the failed attempt. Example: `"pia_01KEZF7C00CGGHWWR7KPCGNJRM"`. |
-| `shop_id` | Optional | string | Shop that created the order, when present. Example: `"shop_01KEZF7C005VQBPV4FZHDZPAHE"`. |
 
 ### PaymentIntentResponse.data.failed_attempts[].card
 
-Display details for a card payment source: brand, last four digits, issuing country, funding type, and payment method ID.
+The card recorded before authorization: brand, last four digits and issuing country, when available. funding is always null. Absent when nothing about the card was recorded. Display details for a card payment source: brand, last four digits, issuing country, funding type, and payment method ID.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
@@ -273,7 +268,6 @@ Risk assessment. Always present with merchant credentials. `null` when the payme
 | `outcome` | Conditional | string or null | What the risk evaluation decided about the payment intent's latest payment attempt. `null` when the evaluation has no outcome to report, such as when the attempt was canceled. Values: `"authorized"`, `"manual_review"`, `"blocked"`, `"issuer_declined"`, `"invalid"`, `null`. |
 | `outcome_reason` | Conditional | string or null | Why the evaluation reached its outcome. `null` when the evaluation has no reason to report, such as an authorized payment that raised no flags. Values: `"highest_risk"`, `"elevated_risk"`, `"low_authorization_probability"`, `"risk_rule"`, `"risk_policy"`, `null`. |
 | `payment_review_id` | Conditional | string | The payment review opened for the attempt. Present only when the outcome is manual_review. Example: `"rev_01KEZF7C00BVBQ00XDFNKB1EF6"`. |
-| `processor_dashboard_url` | Conditional | string | Opens the payment in the merchant's own processor dashboard, where they can inspect the rule that blocked it. |
 | `score` | Conditional | integer | Fraud score from the card processor's screening, from 0 to 99. Higher means riskier. Absent when no score is available, which isn't a score of 0. Format: `int32`. minimum: `0`. maximum: `99`. |
 | `statement` | Conditional | string | A plain-language summary of the evaluation. |
 
@@ -282,13 +276,13 @@ Risk assessment. Always present with merchant credentials. `null` when the payme
 anyOf PaymentRisk: The risk assessment for a payment intent, with its risk level, score, outcome, and any matched rule or review..
 
 - Required: `evaluated_at`, `level`, `statement`.
-- Optional: `matched_risk_rule_id`, `outcome`, `outcome_reason`, `payment_review_id`, `processor_dashboard_url`, `score`.
+- Optional: `matched_risk_rule_id`, `outcome`, `outcome_reason`, `payment_review_id`, `score`.
 
 ### PaymentIntentResponse.data.risk variant 2
 
 anyOf variant 2.
 
-- Undeclared: `evaluated_at`, `level`, `matched_risk_rule_id`, `outcome`, `outcome_reason`, `payment_review_id`, `processor_dashboard_url`, `score`, `statement`.
+- Undeclared: `evaluated_at`, `level`, `matched_risk_rule_id`, `outcome`, `outcome_reason`, `payment_review_id`, `score`, `statement`.
 - Value shape: null. Risk assessment. Always present with merchant credentials. `null` when the payment intent's latest payment attempt has no completed risk assessment, such as before its first confirmation. Omitted with the checkout credential. 
 
 ### PaymentIntentResponse.data.splits[]

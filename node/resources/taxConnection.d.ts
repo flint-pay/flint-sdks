@@ -49,19 +49,14 @@ export type {
     TaxConnectionDisclosurePreviousAttributes,
     TaxConnectionSellerAttestation,
     TaxConnectionSellerAttestationPreviousAttributes,
-    TaxCountryCoverage
-} from '../declarations/types-80.js';
-export type { RequestOptions } from '../declarations/types-67.js';
-export type {
-    TaxRegistration,
-    TaxRegistrationResponse,
-    TaxRegistrationListResponse,
-    TaxSettings,
+    TaxCountryCoverage,
     TaxDefaultCalculation,
     TaxIdentity,
     TaxDisclosureStatement,
     TaxDisclosureStatementPreviousAttributes
-} from '../declarations/types-81.js';
+} from '../declarations/types-80.js';
+export type { RequestOptions } from '../declarations/types-67.js';
+export type { TaxRegistration, TaxRegistrationResponse, TaxRegistrationListResponse, TaxSettings } from '../declarations/types-81.js';
 export type {
     DisconnectTaxConnectionResult,
     DisconnectTaxConnectionResponse,
@@ -71,41 +66,35 @@ export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { ClientOptions, CheckoutSettings } from '../declarations/types-8.js';
 export type { ConnectTaxConnectionRequestInput } from '../declarations/types-9.js';
 export type { AddressRequestInput, Address, AddressRequest } from '../declarations/types-0.js';
-export type { SellerTaxAttestationRequestInput, SellerTaxAttestationRequest } from '../declarations/types-73.js';
+export type { SellerTaxAttestationRequestInput, Settings, SellerTaxAttestationRequest } from '../declarations/types-73.js';
 export type { AuthMode, BrandingSettings, AutomaticShipmentCompletionSettings } from '../declarations/types-1.js';
 export type { Credentials, CreateTaxRegistrationRequestInput } from '../declarations/types-16.js';
 export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { NextAction, MoneyValue } from '../declarations/types-49.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
-export type { Settings } from '../declarations/types-74.js';
+export type { ReadinessMerchantAccountSession, ReceiptSettings } from '../declarations/types-65.js';
 export type {
     CheckoutDefaultDeliveryMethods,
     CheckoutDefaultDeliveryMethodsAllActive,
     CheckoutDefaultDeliveryMethodsListed
 } from '../declarations/types-6.js';
 export type { CheckoutRecoveryEmailSettings, CheckoutSavedPaymentDetailsSettings } from '../declarations/types-7.js';
-export type {
-    CustomerAccountSettings,
-    CustomerAccountPresentation,
-    CustomerAccountRouteTemplates,
-    CustomerEmailDeliverySettings
-} from '../declarations/types-18.js';
+export type { CustomerAccountSettings, CustomerAccountRouteTemplates, CustomerEmailDeliverySettings } from '../declarations/types-18.js';
 export type { BuyerCapabilities } from '../declarations/types-2.js';
 export type { BuyerPauseCapability } from '../declarations/types-3.js';
 export type { BuyerRetentionOffer, BuyerSkipCapability } from '../declarations/types-4.js';
-export type { FulfillmentSettings } from '../declarations/types-30.js';
+export type { CustomerAccountPresentation } from '../declarations/types-17.js';
+export type { FulfillmentSettings } from '../declarations/types-29.js';
 export type { InventorySettings, InventoryRoutingSource } from '../declarations/types-36.js';
 export type { InventoryOriginPolicy } from '../declarations/types-35.js';
-export type { InvoiceSettings, InvoiceReminderPolicy, InvoiceReminderRule } from '../declarations/types-40.js';
+export type { InvoiceSettings, InvoiceReminderRule } from '../declarations/types-40.js';
 export type { InvoiceAutopayRetryPolicy } from '../declarations/types-37.js';
-export type { InvoicePaymentPolicy, InvoicePaymentOptionLimit } from '../declarations/types-39.js';
+export type { InvoicePaymentPolicy, InvoicePaymentOptionLimit, InvoiceReminderPolicy } from '../declarations/types-39.js';
 export type { LegalSettings } from '../declarations/types-41.js';
 export type { MetadataMap } from '../declarations/types-48.js';
 export type { PaymentLimitSettings } from '../declarations/types-57.js';
 export type { PaymentSettings } from '../declarations/types-59.js';
 export type { StatementDescriptorStatus } from '../declarations/types-75.js';
 export type { PromotionSettings } from '../declarations/types-64.js';
-export type { ReceiptSettings } from '../declarations/types-66.js';
 export type { SubscriptionSettings } from '../declarations/types-79.js';
 export type { DocumentTaxID } from '../declarations/types-28.js';
 export type { TippingSettings } from '../declarations/types-82.js';

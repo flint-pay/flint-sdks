@@ -1,14 +1,7 @@
 [Model index](../MODELS.md)
 
-# MoneyMovementListMetaInput to OrderGiftCardSelectionPreviousAttributesInput
+# NotificationContactResponseInput to OrderHandoverInputPickupInput
 
-- [MoneyMovementListMetaInput](MoneyMovementListMetaInput.md)
-- [MoneyValueInput](MoneyValueInput.md)
-- [MoneyValuePreviousAttributesInput](MoneyValuePreviousAttributesInput.md)
-- [NextActionInput](NextActionInput.md)
-- [NextActionPreviousAttributesInput](NextActionPreviousAttributesInput.md)
-- [NotificationContactInput](NotificationContactInput.md)
-- [NotificationContactListResponseInput](NotificationContactListResponseInput.md)
 - [NotificationContactResponseInput](NotificationContactResponseInput.md)
 - [OAuthRevokeRequestInput](OAuthRevokeRequestInput.md)
 - [OAuthTokenRequestInput](OAuthTokenRequestInput.md)
@@ -102,4 +95,11 @@
 - [OrderGiftCardEstimatePreviousAttributesInput](OrderGiftCardEstimatePreviousAttributesInput.md)
 - [OrderGiftCardSelectionInput](OrderGiftCardSelectionInput.md)
 - [OrderGiftCardSelectionPreviousAttributesInput](OrderGiftCardSelectionPreviousAttributesInput.md)
+- [OrderGiftCardSettlementInput](OrderGiftCardSettlementInput.md)
+- [OrderGiftCardSettlementPreviousAttributesInput](OrderGiftCardSettlementPreviousAttributesInput.md)
+- [OrderHandoverInput](OrderHandoverInput.md)
+- [OrderHandoverCarryOutInput](OrderHandoverCarryOutInput.md)
+- [OrderHandoverCarryOutPreviousAttributesInput](OrderHandoverCarryOutPreviousAttributesInput.md)
+- [OrderHandoverInputCarryOutInput](OrderHandoverInputCarryOutInput.md)
+- [OrderHandoverInputPickupInput](OrderHandoverInputPickupInput.md)
 

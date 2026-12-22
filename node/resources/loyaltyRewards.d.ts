@@ -1,9 +1,7 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { LoyaltyReward, LoyaltyRewardListResponse } from '../declarations/types-44.js';
+import type { LoyaltyReward, LoyaltyRewardListResponse, LoyaltyRewardResponse, LoyaltyRewardsCreateParams } from '../declarations/types-44.js';
 import type {
-    LoyaltyRewardResponse,
-    LoyaltyRewardsCreateParams,
     LoyaltyRewardsDeleteParams,
     LoyaltyRewardsGetParams,
     LoyaltyRewardsListParams,
@@ -27,15 +25,8 @@ export type {
 } from '../runtime.js';
 export type {
     LoyaltyRewardsCreateParams,
-    LoyaltyRewardResponse,
-    LoyaltyRewardsDeleteParams,
-    LoyaltyRewardsGetParams,
-    LoyaltyRewardsListParams,
-    LoyaltyRewardsUpdateParams
-} from '../declarations/types-45.js';
-export type { RequestOptions } from '../declarations/types-67.js';
-export type {
     LoyaltyReward,
+    LoyaltyRewardResponse,
     LoyaltyRewardListResponse,
     LoyaltyRewardDiscountRequestInput,
     LoyaltyRewardApplicationMethodRequestInput,
@@ -48,6 +39,13 @@ export type {
     LoyaltyRewardAmountOffMethod,
     LoyaltyRewardBuyXGetYMethod
 } from '../declarations/types-44.js';
+export type { RequestOptions } from '../declarations/types-67.js';
+export type {
+    LoyaltyRewardsDeleteParams,
+    LoyaltyRewardsGetParams,
+    LoyaltyRewardsListParams,
+    LoyaltyRewardsUpdateParams
+} from '../declarations/types-45.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreateLoyaltyRewardRequestInput } from '../declarations/types-12.js';

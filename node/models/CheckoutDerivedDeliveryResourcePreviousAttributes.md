@@ -17,7 +17,6 @@
 | `evaluation_status` | Optional | string or null | How completely Flint evaluated the candidate delivery methods. Values: `"complete"`, `"incomplete"`, `"degraded"`, `"requires_explicit_quote"`. `evaluation_status`: [declared alternatives](../models/CheckoutDerivedDeliveryResourcePreviousAttributes.md#checkoutderiveddeliveryresourcepreviousattributesevaluation_status). |
 | `expires_at` | Optional | string or null | RFC3339 timestamp. `expires_at`: [declared alternatives](../models/ApiKeyRevokedEvent.md#apikeyrevokedeventdataprevious_attributescreated_at). |
 | `input_requirements` | Optional | Array of [DeliveryInputRequirementPreviousAttributes](../models/DeliveryInputRequirementPreviousAttributes.md#deliveryinputrequirementpreviousattributes) or null | Inputs the checkout's delivery methods need. Once the checkout has a delivery quote, these are the quote's input_requirements. Before that, they come from the methods alone and name no choice group: the fields in each method's quote_input_fields, and each recipient field a method requires. `input_requirements`: [declared alternatives](../models/CheckoutDerivedDeliveryResourcePreviousAttributes.md#checkoutderiveddeliveryresourcepreviousattributesinput_requirements). |
-| `inventory_unavailable` | Optional | boolean or null | True when a required delivery group has no option and a candidate lacks the requested stock. `inventory_unavailable`: [declared alternatives](../models/CheckoutDerivedDeliveryResourcePreviousAttributes.md#checkoutderiveddeliveryresourcepreviousattributesinventory_unavailable). |
 | `merchant_diagnostics` | Optional | Array of [DeliveryMerchantDiagnosticPreviousAttributes](../models/DeliveryMerchantDiagnosticPreviousAttributes.md#deliverymerchantdiagnosticpreviousattributes) or null | Always present with an API key or dashboard credential. `merchant_diagnostics`: [declared alternatives](../models/CheckoutDerivedDeliveryResourcePreviousAttributes.md#checkoutderiveddeliveryresourcepreviousattributesmerchant_diagnostics). |
 
 #### CheckoutDerivedDeliveryResourcePreviousAttributes buyer_reasons [] values
@@ -28,9 +27,9 @@
 - `"country_not_served"`
 - `"outside_delivery_area"`
 - `"no_pickup_location_nearby"`
+- `"out_of_stock"`
 - `"unavailable_for_these_items"`
 - `"temporarily_unavailable"`
-- `"out_of_stock"`
 
 ### CheckoutDerivedDeliveryResourcePreviousAttributes.buyer_reasons
 
@@ -38,7 +37,7 @@
 
 anyOf variant 1: Buyer-safe reasons a choice group has no available option. Groups with an available option contribute no reasons. Merchant configuration details are never included..
 
-- Value shape: Array of string. Buyer-safe reasons a choice group has no available option. Groups with an available option contribute no reasons. Merchant configuration details are never included. Items values: `"address_required"`, `"address_incomplete"`, `"address_needs_review"`, `"country_not_served"`, `"outside_delivery_area"`, `"no_pickup_location_nearby"`, `"unavailable_for_these_items"`, `"temporarily_unavailable"`, `"out_of_stock"`.
+- Value shape: Array of string. Buyer-safe reasons a choice group has no available option. Groups with an available option contribute no reasons. Merchant configuration details are never included. Items values: `"address_required"`, `"address_incomplete"`, `"address_needs_review"`, `"country_not_served"`, `"outside_delivery_area"`, `"no_pickup_location_nearby"`, `"out_of_stock"`, `"unavailable_for_these_items"`, `"temporarily_unavailable"`.
 
 ### CheckoutDerivedDeliveryResourcePreviousAttributes.buyer_reasons variant 2
 
@@ -119,20 +118,6 @@ anyOf variant 1: Inputs the checkout's delivery methods need. Once the checkout 
 anyOf variant 2.
 
 - Value shape: null. Inputs the checkout's delivery methods need. Once the checkout has a delivery quote, these are the quote's input_requirements. Before that, they come from the methods alone and name no choice group: the fields in each method's quote_input_fields, and each recipient field a method requires. 
-
-### CheckoutDerivedDeliveryResourcePreviousAttributes.inventory_unavailable
-
-### CheckoutDerivedDeliveryResourcePreviousAttributes.inventory_unavailable variant 1
-
-anyOf variant 1: True when a required delivery group has no option and a candidate lacks the requested stock..
-
-- Value shape: boolean. True when a required delivery group has no option and a candidate lacks the requested stock. 
-
-### CheckoutDerivedDeliveryResourcePreviousAttributes.inventory_unavailable variant 2
-
-anyOf variant 2.
-
-- Value shape: null. True when a required delivery group has no option and a candidate lacks the requested stock. 
 
 ### CheckoutDerivedDeliveryResourcePreviousAttributes.merchant_diagnostics
 

@@ -1,1 +1,1 @@
-{"shared":"TaxConnection","dependencies":["SharedCodec3303","SharedCodec3304","SharedCodec91","SharedCodec92","TaxConnection","TaxConnectionDisclosure","TaxCountryCoverage","TaxDisclosureStatement"]}
+{"shared":"TaxConnection","dependencies":["SharedCodec3300","SharedCodec3301","SharedCodec88","SharedCodec89","TaxConnection","TaxConnectionDisclosure","TaxCountryCoverage","TaxDisclosureStatement"]}

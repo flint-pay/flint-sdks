@@ -8,6 +8,6 @@ Response model.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `address` | Required | [Address](../models/Address.md#address) or null | Billing address from the payment credential. Null when unavailable. |
-| `name` | Required | string or null | Billing name from the payment credential. Empty when unavailable. |
+| `address` | Required | [Address](../models/Address.md#address) or null | Billing address from the payment credential. Null when unavailable, such as an ACH bank debit, which records only the account holder's name. |
+| `name` | Required | string or null | Billing name from the payment credential. Null when unavailable, such as a credential that records only an address. |
 

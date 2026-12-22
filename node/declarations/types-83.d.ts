@@ -1,34 +1,5 @@
-import type { UpdateGiftCardRequest } from './types-82.js';
+import type { InvoiceLateFeePolicyRequestInput, InvoiceOrderDiscount, InvoiceOrderDiscountInput } from './types-38.js';
 import type {
-    InventoryAllocationConfigurationValue,
-    InventoryAllocationPolicyConfigurationRequestInput,
-    InventoryCountObservationRequest,
-    InventoryCountObservationRequestInput,
-    InventoryBackorderPolicyRequest,
-    InventoryBackorderPolicyRequestInput
-} from './types-34.js';
-import type {
-    MetadataPatchRequest,
-    MetadataPatchRequestInput,
-    ModifierRequest,
-    ModifierRequestInput,
-    ModifierSetGroupRequest,
-    ModifierSetGroupRequestInput
-} from './types-48.js';
-import type {
-    InventorySourceSystemRequest,
-    InventorySourceSystemRequestInput,
-    InventoryRoutingSourceRequest,
-    InventoryRoutingSourceRequestInput
-} from './types-36.js';
-import type {
-    InvoiceLateFeePolicy,
-    InvoiceLateFeePolicyRequestInput,
-    InvoiceOrderDiscount,
-    InvoiceOrderDiscountInput
-} from './types-38.js';
-import type {
-    InvoicePaymentTermCalculation,
     InvoicePaymentTermCalculationRequestInput,
     InvoicePaymentDueRequest,
     InvoicePaymentDueRequestInput
@@ -43,6 +14,14 @@ import type { OrderTaxRequest, OrderTaxRequestInput, OrderTaxUpdateRequest, Orde
 import type { AddressRequest, AddressRequestInput } from './types-0.js';
 import type { InvoiceCollectionRequest, InvoiceCollectionRequestInput } from './types-37.js';
 import type { InvoiceScheduleEntryWrite, InvoiceScheduleEntryWriteInput } from './types-40.js';
+import type {
+    MetadataPatchRequest,
+    MetadataPatchRequestInput,
+    ModifierRequest,
+    ModifierRequestInput,
+    ModifierSetGroupRequest,
+    ModifierSetGroupRequestInput
+} from './types-48.js';
 import type { PlatformFeeRuleRequest, PlatformFeeRuleRequestInput, PlatformFeeCap, PlatformFeeCapRequestInput } from './types-61.js';
 import type { GiftCardPurchaseRecipientPatchRequest, GiftCardPurchaseRecipientPatchRequestInput } from './types-32.js';
 import type { LineItemFulfillmentRequest, LineItemFulfillmentRequestModelInput } from './types-42.js';
@@ -77,13 +56,14 @@ import type {
     LoyaltyRewardDiscountRequestInput
 } from './types-44.js';
 import type { MarketingConsentWithdrawalRequest, MarketingConsentWithdrawalRequestInput } from './types-45.js';
-import type { SubscriptionDeliveryRequest, SubscriptionDeliveryRequestInput } from './types-77.js';
+import type { SubscriptionDeliveryRequest, SubscriptionDeliveryRequestInput } from './types-76.js';
 import type { ImageRequest, ImageRequestInput } from './types-33.js';
 import type { TextModifierConfigPatchRequest, TextModifierConfigPatchRequestInput } from './types-81.js';
+import type { InventoryRoutingSourceRequest, InventoryRoutingSourceRequestInput } from './types-36.js';
 import type { Dimensions, DimensionsRequestInput } from './types-27.js';
-import type { Weight, WeightRequestInput } from './types-87.js';
+import type { Weight, WeightRequestInput } from './types-86.js';
+import type { PartnerAppPaymentSplits } from './types-54.js';
 import type {
-    PartnerAppPaymentSplits,
     PartnerAppPermissionManifestEntry,
     PartnerAppPlatformProfile,
     PartnerAppPaymentSplitsRequestInput,
@@ -118,415 +98,7 @@ import type {
     PaymentLinkRedirectsPatchRequestInput,
     PaymentLinkThemePatchRequestInput
 } from './types-58.js';
-/** The request body for: Update a gift card. minProperties: 1. */
-export type UpdateGiftCardRequestInput = UpdateGiftCardRequest;
-/** The request body for: Update inventory allocation policy. minProperties: 1. */
-export type UpdateInventoryAllocationPolicyRequest = ({
-    /**
-     * Requires expected_version. Routing rules for an inventory allocation policy: ranked groups
-     * of Locations, whether demand can be split, and how many Locations one assignment may use.
-     */
-    "configuration"?: InventoryAllocationConfigurationValue;
-    /** Required when any of these fields is present: configuration. Format: uint64. minimum: 1. */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to a caller-owned metadata map.
-     * Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes the
-     * key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequest) | (null));
-    /**
-     * Merchant-facing policy name. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name"?: string;
-    /**
-     * New status for the allocation policy. Omit it to leave the status unchanged. Value enum:
-     * "active", "inactive".
-     */
-    "status"?: "active" | "inactive" | (string & {});
-});
-/** The request body for: Update inventory allocation policy. minProperties: 1. */
-export type UpdateInventoryAllocationPolicyRequestInput = ({
-    /**
-     * Requires expected_version. Routing rules for an inventory allocation policy: ranked groups
-     * of Locations, whether demand can be split, and how many Locations one assignment may use.
-     */
-    "configuration"?: InventoryAllocationPolicyConfigurationRequestInput;
-    /** Required when any of these fields is present: configuration. Format: uint64. minimum: 1. */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequestInput}. Changes to a caller-owned metadata
-     * map. Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes
-     * the key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequestInput) | (null));
-    /**
-     * Merchant-facing policy name. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name"?: string;
-    /**
-     * New status for the allocation policy. Omit it to leave the status unchanged. Value enum:
-     * "active", "inactive".
-     */
-    "status"?: "active" | "inactive";
-});
-/** The request body for: Update inventory count. minProperties: 1. */
-export type UpdateInventoryCountRequest = ({
-    /**
-     * Version last read from the resource returned in `data` (the primary resource for a result
-     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
-     * the operation and fields being changed. Format: uint64. minimum: 1.
-     */
-    "expected_version": number;
-    /**
-     * Your identifier for the actor who recorded the event. Don't put secrets in this field.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_actor_id"?: string;
-    /**
-     * Complete replacement containing every count item exactly once. Every physical version must
-     * match current stock or the entire save is refused. Recount affected items before submitting
-     * fresh fences. minItems: 1. maxItems: 100. [] (Value): {@link
-     * InventoryCountObservationRequest}. A counted quantity for one item in an inventory count,
-     * with the physical version it was read at.
-     */
-    "observations": Array<InventoryCountObservationRequest>;
-    /**
-     * When the event occurred, at most 5 minutes in the future. Required when source_system.type
-     * is pos, wms, erp, or other. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "occurred_at"?: string;
-    /**
-     * System the change came from, such as a point-of-sale or warehouse system. The source system
-     * you report for an inventory event, such as manual, pos, wms, erp, or other, with your
-     * identifier when it applies.
-     */
-    "source_system"?: InventorySourceSystemRequest;
-});
-/** The request body for: Update inventory count. minProperties: 1. */
-export type UpdateInventoryCountRequestInput = ({
-    /**
-     * Version last read from the resource returned in `data` (the primary resource for a result
-     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
-     * the operation and fields being changed. Format: uint64. minimum: 1.
-     */
-    "expected_version": number;
-    /**
-     * Your identifier for the actor who recorded the event. Don't put secrets in this field.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_actor_id"?: string;
-    /**
-     * Complete replacement containing every count item exactly once. Every physical version must
-     * match current stock or the entire save is refused. Recount affected items before submitting
-     * fresh fences. minItems: 1. maxItems: 100. [] (Value): {@link
-     * InventoryCountObservationRequestInput}. A counted quantity for one item in an inventory
-     * count, with the physical version it was read at.
-     */
-    "observations": Array<InventoryCountObservationRequestInput>;
-    /**
-     * When the event occurred, at most 5 minutes in the future. Required when source_system.type
-     * is pos, wms, erp, or other. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "occurred_at"?: string | globalThis.Date;
-    /**
-     * System the change came from, such as a point-of-sale or warehouse system. The source system
-     * you report for an inventory event, such as manual, pos, wms, erp, or other, with your
-     * identifier when it applies.
-     */
-    "source_system"?: InventorySourceSystemRequestInput;
-});
-/** The request body for: Update inventory item. minProperties: 1. */
-export type UpdateInventoryItemRequest = {
-    /**
-     * Backorder settings to apply to this inventory item. Patch object: fields you send are
-     * applied, fields you omit are unchanged. minProperties: 1.
-     */
-    "backorder"?: InventoryBackorderPolicyRequest;
-    /** Send null to clear it. minLength: 1. */
-    "barcode"?: string | null;
-    /**
-     * Version last read from the resource returned in `data` (the primary resource for a result
-     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
-     * the operation and fields being changed. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to a caller-owned metadata map.
-     * Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes the
-     * key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequest) | (null));
-    /**
-     * Merchant-facing inventory item name. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1.
-     */
-    "name"?: string;
-    /** Send null to clear it. minLength: 1. */
-    "sku"?: string | null;
-    /**
-     * New status for the inventory item. Omit it to leave the status unchanged. Value enum:
-     * "active", "inactive".
-     */
-    "status"?: "active" | "inactive" | (string & {});
-};
-/** The request body for: Update inventory item. minProperties: 1. */
-export type UpdateInventoryItemRequestInput = {
-    /**
-     * Backorder settings to apply to this inventory item. Patch object: fields you send are
-     * applied, fields you omit are unchanged. minProperties: 1.
-     */
-    "backorder"?: InventoryBackorderPolicyRequestInput;
-    /** Send null to clear it. minLength: 1. */
-    "barcode"?: string | null;
-    /**
-     * Version last read from the resource returned in `data` (the primary resource for a result
-     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
-     * the operation and fields being changed. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequestInput}. Changes to a caller-owned metadata
-     * map. Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes
-     * the key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequestInput) | (null));
-    /**
-     * Merchant-facing inventory item name. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1.
-     */
-    "name"?: string;
-    /** Send null to clear it. minLength: 1. */
-    "sku"?: string | null;
-    /**
-     * New status for the inventory item. Omit it to leave the status unchanged. Value enum:
-     * "active", "inactive".
-     */
-    "status"?: "active" | "inactive";
-};
-/** The request body for: Update inventory level. minProperties: 1. */
-export type UpdateInventoryLevelRequest = {
-    /** Format: int64. minimum: 1. */
-    "expected_version"?: number;
-    /**
-     * Whole-number quantity; fractional quantities are not supported. Format: int64. minimum: 0.
-     */
-    "safety_stock_quantity": number;
-};
-/** The request body for: Update inventory level. minProperties: 1. */
-export type UpdateInventoryLevelRequestInput = UpdateInventoryLevelRequest;
-/** The request body for: Update inventory reservation. minProperties: 1. */
-export type UpdateInventoryReservationRequest = {
-    /**
-     * Version last read from the resource returned in `data` (the primary resource for a result
-     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
-     * the operation and fields being changed. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * New hold deadline: after now and at most 24 hours from now. It can be earlier or later than
-     * the current deadline. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "expires_at": string;
-};
-/** The request body for: Update inventory reservation. minProperties: 1. */
-export type UpdateInventoryReservationRequestInput = {
-    /**
-     * Version last read from the resource returned in `data` (the primary resource for a result
-     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
-     * the operation and fields being changed. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * New hold deadline: after now and at most 24 hours from now. It can be earlier or later than
-     * the current deadline. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "expires_at": string | globalThis.Date;
-};
-/** The request body for: Update inventory transfer. minProperties: 1. */
-export type UpdateInventoryTransferRequest = ({
-    /** Required when any of these fields is present: lines. Format: uint64. minimum: 1. */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Replace the transfer's owned lines collection atomically. Lines have no lifecycle outside
-     * this transfer. Include every line to keep, with its inventory_transfer_line_id; omit it to
-     * remove it. Lines with departed or canceled quantity must remain. Requires expected_version
-     * when present. minItems: 1. maxItems: 100. [] (Value): object. [].condition (Optional):
-     * string. Condition of the units being moved. Default: "sellable". Value enum: "sellable",
-     * "quality_control", "damaged", "quarantined". [].inventory_item_id (Required): string. ID of
-     * the inventory item to move. minLength: 1. Example: "invi_01KEZF7C00A6YEM25MTHW2MPZY".
-     * [].inventory_transfer_line_id (Optional): string. Existing line in this transfer. Omit to
-     * add a line. minLength: 1. Example: "invtrln_01KEZF7C00CK297J6QVV5J0PFV".
-     * [].requested_quantity (Required): integer. Units to move from the origin. Format: int64.
-     * minimum: 1.
-     */
-    "lines"?: Array<{
-        /**
-         * Condition of the units being moved. Default: "sellable". Value enum: "sellable",
-         * "quality_control", "damaged", "quarantined".
-         */
-        "condition"?: "sellable" | "quality_control" | "damaged" | "quarantined" | (string & {});
-        /**
-         * ID of the inventory item to move. minLength: 1. Example:
-         * "invi_01KEZF7C00A6YEM25MTHW2MPZY".
-         */
-        "inventory_item_id": string;
-        /**
-         * Existing line in this transfer. Omit to add a line. minLength: 1. Example:
-         * "invtrln_01KEZF7C00CK297J6QVV5J0PFV".
-         */
-        "inventory_transfer_line_id"?: string;
-        /** Units to move from the origin. Format: int64. minimum: 1. */
-        "requested_quantity": number;
-    }>;
-    /** Send null to clear it. minLength: 1. */
-    "note"?: string | null;
-});
-/** The request body for: Update inventory transfer. minProperties: 1. */
-export type UpdateInventoryTransferRequestInput = ({
-    /** Required when any of these fields is present: lines. Format: uint64. minimum: 1. */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Replace the transfer's owned lines collection atomically. Lines have no lifecycle outside
-     * this transfer. Include every line to keep, with its inventory_transfer_line_id; omit it to
-     * remove it. Lines with departed or canceled quantity must remain. Requires expected_version
-     * when present. minItems: 1. maxItems: 100. [] (Value): object. [].condition (Optional):
-     * string. Condition of the units being moved. Default: "sellable". Value enum: "sellable",
-     * "quality_control", "damaged", "quarantined". [].inventory_item_id (Required): string. ID of
-     * the inventory item to move. minLength: 1. Example: "invi_01KEZF7C00A6YEM25MTHW2MPZY".
-     * [].inventory_transfer_line_id (Optional): string. Existing line in this transfer. Omit to
-     * add a line. minLength: 1. Example: "invtrln_01KEZF7C00CK297J6QVV5J0PFV".
-     * [].requested_quantity (Required): integer. Units to move from the origin. Format: int64.
-     * minimum: 1.
-     */
-    "lines"?: Array<{
-        /**
-         * Condition of the units being moved. Default: "sellable". Value enum: "sellable",
-         * "quality_control", "damaged", "quarantined".
-         */
-        "condition"?: "sellable" | "quality_control" | "damaged" | "quarantined";
-        /**
-         * ID of the inventory item to move. minLength: 1. Example:
-         * "invi_01KEZF7C00A6YEM25MTHW2MPZY".
-         */
-        "inventory_item_id": string;
-        /**
-         * Existing line in this transfer. Omit to add a line. minLength: 1. Example:
-         * "invtrln_01KEZF7C00CK297J6QVV5J0PFV".
-         */
-        "inventory_transfer_line_id"?: string;
-        /** Units to move from the origin. Format: int64. minimum: 1. */
-        "requested_quantity": number;
-    }>;
-    /** Send null to clear it. minLength: 1. */
-    "note"?: string | null;
-});
-/** The request body for: Update invoice payment term. minProperties: 1. */
-export type UpdateInvoicePaymentTermRequest = {
-    /**
-     * Rule used to calculate the invoice's due date when it is issued. Required on create; omit it
-     * on update to preserve the current rule. How an invoice due date is calculated from payment
-     * terms, such as on receipt, net days, or a day of the month.
-     */
-    "calculation"?: InvoicePaymentTermCalculation;
-    /** Optional version last read by the caller. Format: uint32. minimum: 1. */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * One-time late fee policy for unpaid invoices using this term. Omit it to use no late fee on
-     * create or preserve the current policy on update; send null on update to remove it. anyOf[1]
-     * (Value): {@link InvoiceLateFeePolicy}. A late fee for overdue invoices: a fixed amount or a
-     * percentage, a grace period in days, and whether Flint applies it automatically. anyOf[2]
-     * (Value): null.
-     */
-    "late_fee_policy"?: ((InvoiceLateFeePolicy) | (null) | (unknown));
-    /**
-     * Name of the payment term shown on invoices. Required on create; omit it on update to
-     * preserve the current name. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name"?: string;
-};
+import type { QuantityPriceBreak, QuantityPriceBreakRequestInput } from './types-65.js';
 /** The request body for: Update invoice payment term. minProperties: 1. */
 export type UpdateInvoicePaymentTermRequestInput = {
     /**
@@ -4084,11 +3656,6 @@ export type UpdatePaymentLinkRequest = ({
      */
     "name"?: string;
     /**
-     * Whether to email existing ticket holders when event_at, timezone, or venue changes. Defaults
-     * to true for each update. Unchanged event details send no notice.
-     */
-    "notify_ticket_holders"?: boolean;
-    /**
      * Payment options for checkouts started from this link. Changes to a payment link's payment
      * settings. Send null on the payment note to clear it.
      */
@@ -4331,11 +3898,6 @@ export type UpdatePaymentLinkRequestInput = ({
      */
     "name"?: string;
     /**
-     * Whether to email existing ticket holders when event_at, timezone, or venue changes. Defaults
-     * to true for each update. Unchanged event details send no notice.
-     */
-    "notify_ticket_holders"?: boolean;
-    /**
      * Payment options for checkouts started from this link. Changes to a payment link's payment
      * settings. Send null on the payment note to clear it.
      */
@@ -4448,3 +4010,677 @@ export type UpdatePayoutDestinationRequest = {
      */
     "metadata"?: ((MetadataPatchRequest) | (null));
 };
+/** The request body for: Update payout destination metadata. minProperties: 1. */
+export type UpdatePayoutDestinationRequestInput = {
+    /**
+     * Version last read from the resource returned in `data` (the primary resource for a result
+     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
+     * the operation and fields being changed. Format: uint64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
+     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
+     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
+     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
+     * API. anyOf[1] (Value): {@link MetadataPatchRequestInput}. Changes to a caller-owned metadata
+     * map. Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes
+     * the key, and an empty object makes no change; send null for the whole field to clear all
+     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
+     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
+     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
+     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
+     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
+     * (Value): null.
+     */
+    "metadata"?: ((MetadataPatchRequestInput) | (null));
+};
+/** The request body for: Update payout settings. minProperties: 1. */
+export type UpdatePayoutSettingsRequest = ({
+    /**
+     * Makes each listed destination the default for its currency, keyed by currency code.
+     * Currencies you leave out keep their default. Each destination must be `active` and in that
+     * currency. A currency's default can't be removed, only replaced, so values can't be null.
+     * Requires expected_version. maxProperties: 20. * (Value): string. minLength: 1. pattern:
+     * ^pdest_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "default_payout_destinations"?: Record<string, string>;
+    /**
+     * Days, 0 through 31, a payment stays pending before its funds become available, in place of
+     * the account's default. Send null to go back to the default. Format: int32.
+     */
+    "delay_days_override"?: number | null;
+    /**
+     * Expected version of the payout settings. Required when sending default_payout_destinations,
+     * minimum_balance_currency_options, monthly_payout_days, or weekly_payout_days, including
+     * empty collections and supported null clears. A stale value returns 409 VERSION_CONFLICT;
+     * retrieve the settings and rebuild the request before retrying. Format: uint64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * When Flint sends available funds: daily, weekly on weekly_payout_days, monthly on
+     * monthly_payout_days, or manual, which sends nothing until you create a payout. weekly and
+     * monthly need their day list in the same request. Value enum: "manual", "daily", "weekly",
+     * "monthly".
+     */
+    "interval"?: "manual" | "daily" | "weekly" | "monthly" | (string & {});
+    /**
+     * Amount to keep in your balance instead of paying it out, keyed by uppercase ISO 4217
+     * currency code, such as USD. Each value's currency must match its key and its amount can't be
+     * negative. Set a currency to null to remove its minimum. * (Value): {@link MoneyValue} or
+     * null. *.anyOf[1] (Value): {@link MoneyValue}. Monetary amount represented as integer minor
+     * units plus an ISO 4217 currency code. *.anyOf[2] (Value): null.
+     */
+    "minimum_balance_currency_options"?: Record<string, ((MoneyValue) | (null))>;
+    /**
+     * Days of the month, 1 through 31, on which monthly payouts are sent. Send it with interval
+     * monthly; it is rejected with any other interval. [] (Value): integer. Format: int32.
+     */
+    "monthly_payout_days"?: Array<number>;
+    /**
+     * Text shown on your bank statement for payouts, 22 characters or fewer. Send null to clear
+     * it. minLength: 1.
+     */
+    "statement_descriptor"?: string | null;
+    /**
+     * Weekdays on which weekly payouts are sent, monday through friday. Send it with interval
+     * weekly; it is rejected with any other interval. [] enum: "monday", "tuesday", "wednesday",
+     * "thursday", "friday". [] (Value): string. Value enum: "monday", "tuesday", "wednesday",
+     * "thursday", "friday".
+     */
+    "weekly_payout_days"?: Array<"monday" | "tuesday" | "wednesday" | "thursday" | "friday" | (string & {})>;
+});
+/** The request body for: Update payout settings. minProperties: 1. */
+export type UpdatePayoutSettingsRequestInput = ({
+    /**
+     * Makes each listed destination the default for its currency, keyed by currency code.
+     * Currencies you leave out keep their default. Each destination must be `active` and in that
+     * currency. A currency's default can't be removed, only replaced, so values can't be null.
+     * Requires expected_version. maxProperties: 20. * (Value): string. minLength: 1. pattern:
+     * ^pdest_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "default_payout_destinations"?: Record<string, string>;
+    /**
+     * Days, 0 through 31, a payment stays pending before its funds become available, in place of
+     * the account's default. Send null to go back to the default. Format: int32.
+     */
+    "delay_days_override"?: number | null;
+    /**
+     * Expected version of the payout settings. Required when sending default_payout_destinations,
+     * minimum_balance_currency_options, monthly_payout_days, or weekly_payout_days, including
+     * empty collections and supported null clears. A stale value returns 409 VERSION_CONFLICT;
+     * retrieve the settings and rebuild the request before retrying. Format: uint64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * When Flint sends available funds: daily, weekly on weekly_payout_days, monthly on
+     * monthly_payout_days, or manual, which sends nothing until you create a payout. weekly and
+     * monthly need their day list in the same request. Value enum: "manual", "daily", "weekly",
+     * "monthly".
+     */
+    "interval"?: "manual" | "daily" | "weekly" | "monthly";
+    /**
+     * Amount to keep in your balance instead of paying it out, keyed by uppercase ISO 4217
+     * currency code, such as USD. Each value's currency must match its key and its amount can't be
+     * negative. Set a currency to null to remove its minimum. * (Value): {@link MoneyValueInput}
+     * or null. *.anyOf[1] (Value): {@link MoneyValueInput}. Monetary amount represented as integer
+     * minor units plus an ISO 4217 currency code. *.anyOf[2] (Value): null.
+     */
+    "minimum_balance_currency_options"?: Record<string, ((MoneyValueInput) | (null))>;
+    /**
+     * Days of the month, 1 through 31, on which monthly payouts are sent. Send it with interval
+     * monthly; it is rejected with any other interval. [] (Value): integer. Format: int32.
+     */
+    "monthly_payout_days"?: Array<number>;
+    /**
+     * Text shown on your bank statement for payouts, 22 characters or fewer. Send null to clear
+     * it. minLength: 1.
+     */
+    "statement_descriptor"?: string | null;
+    /**
+     * Weekdays on which weekly payouts are sent, monday through friday. Send it with interval
+     * weekly; it is rejected with any other interval. [] enum: "monday", "tuesday", "wednesday",
+     * "thursday", "friday". [] (Value): string. Value enum: "monday", "tuesday", "wednesday",
+     * "thursday", "friday".
+     */
+    "weekly_payout_days"?: Array<"monday" | "tuesday" | "wednesday" | "thursday" | "friday">;
+});
+/**
+ * Pickup fulfillment fields to change when updating a fulfillment, such as location, pickup
+ * window, and curbside details. Send null to clear a field.
+ */
+export type UpdatePickupFulfillmentDetails = {
+    /**
+     * Address where the buyer collects the order. anyOf[1] (Value): {@link AddressRequest}. A
+     * complete postal address. State and postal_code are required for US addresses and optional
+     * for other countries. Send null or omit line2, state, and postal_code when the address has
+     * none. anyOf[2] (Value): null.
+     */
+    "address"?: ((AddressRequest) | (null));
+    /**
+     * Instructions specific to curbside handoff. Send null to clear it. minLength: 1. maxLength:
+     * 2048.
+     */
+    "curbside_instructions"?: string | null;
+    /**
+     * Buyer-reported arrival time for curbside or counter pickup. Send null to clear it. Format:
+     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     */
+    "customer_arrived_at"?: string | null;
+    /**
+     * Pickup instructions for the buyer, such as where to go on arrival. Send null to clear it.
+     * minLength: 1.
+     */
+    "instructions"?: string | null;
+    /**
+     * Name of the store or place where the buyer collects the order. Send null to clear it.
+     * minLength: 1.
+     */
+    "location_name"?: string | null;
+    /**
+     * RFC3339 timestamp. Send null to clear it. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "picked_up_at"?: string | null;
+    /**
+     * Time by which the buyer should collect the order. Passing it does not change status or emit
+     * an event automatically; the merchant decides how to follow up. Send null to clear it.
+     * Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     */
+    "pickup_due_at"?: string | null;
+    /**
+     * Width of the promised pickup window, from 0 to 86400 seconds. Format: int64. minimum: 0.
+     * maximum: 86400.
+     */
+    "pickup_window_duration_seconds"?: number | null;
+    /**
+     * Expected preparation time for restaurant and made-to-order pickup, from 0 to 86400 seconds.
+     * Format: int64. minimum: 0. maximum: 86400.
+     */
+    "prep_time_duration_seconds"?: number | null;
+    /**
+     * RFC3339 timestamp. Send null to clear it. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "ready_at"?: string | null;
+    /** Uses an IANA time zone name. minLength: 1. */
+    "timezone"?: string;
+    /**
+     * Buyer vehicle description used for curbside handoff. Send null to clear it. minLength: 1.
+     * maxLength: 500.
+     */
+    "vehicle_description"?: string | null;
+    /**
+     * RFC3339 timestamp. Send null to clear it. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "window_end_at"?: string | null;
+    /**
+     * RFC3339 timestamp. Send null to clear it. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "window_start_at"?: string | null;
+};
+/**
+ * Pickup fulfillment fields to change when updating a fulfillment, such as location, pickup
+ * window, and curbside details. Send null to clear a field.
+ */
+export type UpdatePickupFulfillmentDetailsInput = {
+    /**
+     * Address where the buyer collects the order. anyOf[1] (Value): {@link AddressRequestInput}. A
+     * complete postal address. State and postal_code are required for US addresses and optional
+     * for other countries. Send null or omit line2, state, and postal_code when the address has
+     * none. anyOf[2] (Value): null.
+     */
+    "address"?: ((AddressRequestInput) | (null));
+    /**
+     * Instructions specific to curbside handoff. Send null to clear it. minLength: 1. maxLength:
+     * 2048.
+     */
+    "curbside_instructions"?: string | null;
+    /**
+     * Buyer-reported arrival time for curbside or counter pickup. Send null to clear it. Format:
+     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     */
+    "customer_arrived_at"?: string | globalThis.Date | null;
+    /**
+     * Pickup instructions for the buyer, such as where to go on arrival. Send null to clear it.
+     * minLength: 1.
+     */
+    "instructions"?: string | null;
+    /**
+     * Name of the store or place where the buyer collects the order. Send null to clear it.
+     * minLength: 1.
+     */
+    "location_name"?: string | null;
+    /**
+     * RFC3339 timestamp. Send null to clear it. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "picked_up_at"?: string | globalThis.Date | null;
+    /**
+     * Time by which the buyer should collect the order. Passing it does not change status or emit
+     * an event automatically; the merchant decides how to follow up. Send null to clear it.
+     * Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     */
+    "pickup_due_at"?: string | globalThis.Date | null;
+    /**
+     * Width of the promised pickup window, from 0 to 86400 seconds. Format: int64. minimum: 0.
+     * maximum: 86400.
+     */
+    "pickup_window_duration_seconds"?: number | null;
+    /**
+     * Expected preparation time for restaurant and made-to-order pickup, from 0 to 86400 seconds.
+     * Format: int64. minimum: 0. maximum: 86400.
+     */
+    "prep_time_duration_seconds"?: number | null;
+    /**
+     * RFC3339 timestamp. Send null to clear it. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "ready_at"?: string | globalThis.Date | null;
+    /** Uses an IANA time zone name. minLength: 1. */
+    "timezone"?: string;
+    /**
+     * Buyer vehicle description used for curbside handoff. Send null to clear it. minLength: 1.
+     * maxLength: 500.
+     */
+    "vehicle_description"?: string | null;
+    /**
+     * RFC3339 timestamp. Send null to clear it. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "window_end_at"?: string | globalThis.Date | null;
+    /**
+     * RFC3339 timestamp. Send null to clear it. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "window_start_at"?: string | globalThis.Date | null;
+};
+/** Change one price or its quantity schedule. Omitted fields remain unchanged. minProperties: 1. */
+export type UpdatePriceListPriceRequest = ({
+    /**
+     * Version of this child price last read. Required when quantity_price_breaks is present. A
+     * mismatch returns VERSION_CONFLICT. Format: uint64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * Replace the complete quantity schedule. Omit to preserve it; send [] to clear it. The
+     * resulting complete schedule must remain valid. Include expected_version whenever
+     * quantity_price_breaks is supplied. maxItems: 10. [] (Value): {@link QuantityPriceBreak}. A
+     * net unit price that applies when one catalog line reaches minimum_quantity.
+     */
+    "quantity_price_breaks"?: Array<QuantityPriceBreak>;
+    /**
+     * New base net unit price in the list's currency. Use zero for a free line. The resulting
+     * complete schedule must remain valid. Monetary amount represented as integer minor units plus
+     * an ISO 4217 currency code.
+     */
+    "unit_price_money"?: MoneyValue;
+});
+/** Change one price or its quantity schedule. Omitted fields remain unchanged. minProperties: 1. */
+export type UpdatePriceListPriceRequestInput = ({
+    /**
+     * Version of this child price last read. Required when quantity_price_breaks is present. A
+     * mismatch returns VERSION_CONFLICT. Format: uint64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * Replace the complete quantity schedule. Omit to preserve it; send [] to clear it. The
+     * resulting complete schedule must remain valid. Include expected_version whenever
+     * quantity_price_breaks is supplied. maxItems: 10. [] (Value): {@link
+     * QuantityPriceBreakRequestInput}. A net unit price that applies when one catalog line reaches
+     * minimum_quantity.
+     */
+    "quantity_price_breaks"?: Array<QuantityPriceBreakRequestInput>;
+    /**
+     * New base net unit price in the list's currency. Use zero for a free line. The resulting
+     * complete schedule must remain valid. Monetary amount represented as integer minor units plus
+     * an ISO 4217 currency code.
+     */
+    "unit_price_money"?: MoneyValueInput;
+});
+/**
+ * Fields to change on an unarchived price list. Omitted fields remain unchanged. minProperties: 1.
+ */
+export type UpdatePriceListRequest = ({
+    /**
+     * Complete set of Customer.segment labels to assign, at most 20. Each label can belong to only
+     * one unarchived list, including inactive lists. On PATCH, omission preserves the set and []
+     * clears it. Include expected_version whenever customer_segments is supplied. maxItems: 20.
+     * uniqueItems: true. [] (Value): string. minLength: 1.
+     */
+    "customer_segments"?: Array<string>;
+    /**
+     * Aggregate version last read. Required when customer_segments is present. A mismatch returns
+     * VERSION_CONFLICT without changing the list. Format: uint64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * Caller-owned identifier for this resource in an external system. Omit to keep it unchanged;
+     * send null to clear it. minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string | null;
+    /**
+     * Metadata patch. Omit to keep metadata unchanged; send null to clear all metadata. anyOf[1]
+     * (Value): {@link MetadataPatchRequest}. Changes to a caller-owned metadata map. Omit the
+     * field to leave metadata unchanged. Each key sets a value, a null value deletes the key, and
+     * an empty object makes no change; send null for the whole field to clear all caller-owned
+     * metadata. The resulting map is limited the same way as MetadataInput: Up to 50 key-value
+     * pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and
+     * keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is
+     * allowed, so the number of operations is not itself the stored-map limit. Values can't be
+     * empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2] (Value): null.
+     */
+    "metadata"?: ((MetadataPatchRequest) | (null));
+    /**
+     * Name used to identify the price list. Surrounding whitespace is trimmed before length
+     * validation. A supplied value cannot be blank; use null where clearing is supported.
+     * minLength: 1. maxLength: 100.
+     */
+    "name"?: string;
+    /**
+     * Set active or inactive. To archive a price list, use DELETE /v1/price-lists/{price_list_id}.
+     * Value enum: "active", "inactive".
+     */
+    "status"?: "active" | "inactive" | (string & {});
+});
+/**
+ * Fields to change on an unarchived price list. Omitted fields remain unchanged. minProperties: 1.
+ */
+export type UpdatePriceListRequestInput = ({
+    /**
+     * Complete set of Customer.segment labels to assign, at most 20. Each label can belong to only
+     * one unarchived list, including inactive lists. On PATCH, omission preserves the set and []
+     * clears it. Include expected_version whenever customer_segments is supplied. maxItems: 20.
+     * uniqueItems: true. [] (Value): string. minLength: 1.
+     */
+    "customer_segments"?: Array<string>;
+    /**
+     * Aggregate version last read. Required when customer_segments is present. A mismatch returns
+     * VERSION_CONFLICT without changing the list. Format: uint64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * Caller-owned identifier for this resource in an external system. Omit to keep it unchanged;
+     * send null to clear it. minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string | null;
+    /**
+     * Metadata patch. Omit to keep metadata unchanged; send null to clear all metadata. anyOf[1]
+     * (Value): {@link MetadataPatchRequestInput}. Changes to a caller-owned metadata map. Omit the
+     * field to leave metadata unchanged. Each key sets a value, a null value deletes the key, and
+     * an empty object makes no change; send null for the whole field to clear all caller-owned
+     * metadata. The resulting map is limited the same way as MetadataInput: Up to 50 key-value
+     * pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and
+     * keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is
+     * allowed, so the number of operations is not itself the stored-map limit. Values can't be
+     * empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2] (Value): null.
+     */
+    "metadata"?: ((MetadataPatchRequestInput) | (null));
+    /**
+     * Name used to identify the price list. Surrounding whitespace is trimmed before length
+     * validation. A supplied value cannot be blank; use null where clearing is supported.
+     * minLength: 1. maxLength: 100.
+     */
+    "name"?: string;
+    /**
+     * Set active or inactive. To archive a price list, use DELETE /v1/price-lists/{price_list_id}.
+     * Value enum: "active", "inactive".
+     */
+    "status"?: "active" | "inactive";
+});
+/**
+ * A product option to keep or add when updating a product, with its name, position, status, and
+ * values.
+ */
+export type UpdateProductOptionRequest = {
+    /**
+     * Value of this option given to every active variant that has no active value for it after
+     * this request, such as when you add an option to a product that already has active variants.
+     * It must match one of this option's active `values`, ignoring case and surrounding
+     * whitespace. Flint keeps the selection on each variant and updates names that still match the
+     * previous option values or the default name. minLength: 1. maxLength: 255.
+     */
+    "existing_variant_value"?: string;
+    /**
+     * Complete caller-owned metadata for this option. Retained options are replaced as members of
+     * the options array, so omitting metadata, sending null, or sending {} clears it. A
+     * null-valued key is omitted from the replacement. Values can't be empty strings. Keys
+     * starting with flint_ are reserved and cannot be written through the public API. * (Value):
+     * string or null. minLength: 1.
+     */
+    "metadata"?: Record<string, string | null> | null;
+    /**
+     * Option name, such as Size or Color. Surrounding whitespace is trimmed before length
+     * validation. A supplied value cannot be blank; use null where clearing is supported.
+     * minLength: 1. maxLength: 255.
+     */
+    "name": string;
+    /**
+     * Identifier of an existing option to retain. Omit it to create a new option. minLength: 1.
+     * pattern: ^opt_[0-9A-HJKMNP-TV-Z]{26}$. Example: "opt_01KEZF7C008R5Q9BG9B4B4KQH8".
+     */
+    "option_id"?: string;
+    /**
+     * Display order among the product's options, starting at zero. Defaults to the option's array
+     * index when omitted. Format: int32. minimum: 0.
+     */
+    "position"?: number;
+    /**
+     * Whether the option is active or inactive. Active variants must select an active value for
+     * every active option. Value enum: "active", "inactive".
+     */
+    "status"?: "active" | "inactive" | (string & {});
+    /**
+     * Values offered for this option, such as Small, Medium, and Large for Size. [] (Value):
+     * {@link UpdateProductOptionValueRequest}. A value to keep or add on a product option when
+     * updating a product, with its position and status.
+     */
+    "values"?: Array<UpdateProductOptionValueRequest>;
+};
+/**
+ * A product option to keep or add when updating a product, with its name, position, status, and
+ * values.
+ */
+export type UpdateProductOptionRequestInput = {
+    /**
+     * Value of this option given to every active variant that has no active value for it after
+     * this request, such as when you add an option to a product that already has active variants.
+     * It must match one of this option's active `values`, ignoring case and surrounding
+     * whitespace. Flint keeps the selection on each variant and updates names that still match the
+     * previous option values or the default name. minLength: 1. maxLength: 255.
+     */
+    "existing_variant_value"?: string;
+    /**
+     * Complete caller-owned metadata for this option. Retained options are replaced as members of
+     * the options array, so omitting metadata, sending null, or sending {} clears it. A
+     * null-valued key is omitted from the replacement. Values can't be empty strings. Keys
+     * starting with flint_ are reserved and cannot be written through the public API. * (Value):
+     * string or null. minLength: 1.
+     */
+    "metadata"?: Record<string, string | null> | null;
+    /**
+     * Option name, such as Size or Color. Surrounding whitespace is trimmed before length
+     * validation. A supplied value cannot be blank; use null where clearing is supported.
+     * minLength: 1. maxLength: 255.
+     */
+    "name": string;
+    /**
+     * Identifier of an existing option to retain. Omit it to create a new option. minLength: 1.
+     * pattern: ^opt_[0-9A-HJKMNP-TV-Z]{26}$. Example: "opt_01KEZF7C008R5Q9BG9B4B4KQH8".
+     */
+    "option_id"?: string;
+    /**
+     * Display order among the product's options, starting at zero. Defaults to the option's array
+     * index when omitted. Format: int32. minimum: 0.
+     */
+    "position"?: number;
+    /**
+     * Whether the option is active or inactive. Active variants must select an active value for
+     * every active option. Value enum: "active", "inactive".
+     */
+    "status"?: "active" | "inactive";
+    /**
+     * Values offered for this option, such as Small, Medium, and Large for Size. [] (Value):
+     * {@link UpdateProductOptionValueRequestInput}. A value to keep or add on a product option
+     * when updating a product, with its position and status.
+     */
+    "values"?: Array<UpdateProductOptionValueRequestInput>;
+};
+/**
+ * A value to keep or add on a product option when updating a product, with its position and
+ * status.
+ */
+export type UpdateProductOptionValueRequest = {
+    /**
+     * Complete caller-owned metadata for this option value. Retained option values are replaced as
+     * members of the options array, so omitting metadata, sending null, or sending {} clears it. A
+     * null-valued key is omitted from the replacement. Values can't be empty strings. Keys
+     * starting with flint_ are reserved and cannot be written through the public API. * (Value):
+     * string or null. minLength: 1.
+     */
+    "metadata"?: Record<string, string | null> | null;
+    /**
+     * Identifier of an existing option value to retain. Omit it to create a new value. minLength:
+     * 1. pattern: ^optv_[0-9A-HJKMNP-TV-Z]{26}$. Example: "optv_01KEZF7C0078SVZ1T7PVRXQK7F".
+     */
+    "option_value_id"?: string;
+    /**
+     * Display order among the option's values, starting at zero. Defaults to the value's array
+     * index when omitted. Format: int32. minimum: 0.
+     */
+    "position"?: number;
+    /**
+     * Whether the value is active or inactive. Active variants cannot newly select an inactive
+     * value. Value enum: "active", "inactive".
+     */
+    "status"?: "active" | "inactive" | (string & {});
+    /** Option value shown to buyers, such as Medium. minLength: 1. maxLength: 255. */
+    "value": string;
+};
+/**
+ * A value to keep or add on a product option when updating a product, with its position and
+ * status.
+ */
+export type UpdateProductOptionValueRequestInput = {
+    /**
+     * Complete caller-owned metadata for this option value. Retained option values are replaced as
+     * members of the options array, so omitting metadata, sending null, or sending {} clears it. A
+     * null-valued key is omitted from the replacement. Values can't be empty strings. Keys
+     * starting with flint_ are reserved and cannot be written through the public API. * (Value):
+     * string or null. minLength: 1.
+     */
+    "metadata"?: Record<string, string | null> | null;
+    /**
+     * Identifier of an existing option value to retain. Omit it to create a new value. minLength:
+     * 1. pattern: ^optv_[0-9A-HJKMNP-TV-Z]{26}$. Example: "optv_01KEZF7C0078SVZ1T7PVRXQK7F".
+     */
+    "option_value_id"?: string;
+    /**
+     * Display order among the option's values, starting at zero. Defaults to the value's array
+     * index when omitted. Format: int32. minimum: 0.
+     */
+    "position"?: number;
+    /**
+     * Whether the value is active or inactive. Active variants cannot newly select an inactive
+     * value. Value enum: "active", "inactive".
+     */
+    "status"?: "active" | "inactive";
+    /** Option value shown to buyers, such as Medium. minLength: 1. maxLength: 255. */
+    "value": string;
+};
+/**
+ * Send only fields to change. Omitted fields keep their stored values. null clears nullable
+ * fields; null on any other field returns 400 INVALID_REQUEST with details[0].code INVALID_VALUE.
+ * Metadata merges by key, with at most 50 keys after merging. minProperties: 1.
+ */
+export type UpdateProductRequest = ({
+    /**
+     * Relationship set of category handles that must already exist. Each handle has 1 to 100
+     * characters (Unicode code points). Unknown handles return RESOURCE_NOT_FOUND. Replaces the
+     * whole set when present; send [] to clear it. On PATCH, omission leaves it unchanged. Does
+     * not require expected_version. maxItems: 100. uniqueItems: true. [] (Value): string.
+     * minLength: 1. maxLength: 100. pattern: ^[a-z0-9]+(-[a-z0-9]+)*$.
+     */
+    "category_handles"?: Array<string>;
+    /** Send null to clear it. minLength: 1. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". */
+    "default_variant_id"?: string | null;
+    /** Send null to clear it. minLength: 1. maxLength: 2048. */
+    "description"?: string | null;
+    /**
+     * Resource version last read by the caller. Required when options or images is present.
+     * Format: uint64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * Caller-owned identifier for this resource in an external system. Send null to clear it.
+     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string | null;
+    /**
+     * The complete desired gallery in display order. The first image is primary. Send [] to clear
+     * the gallery. minItems: 0. maxItems: 8. [] (Value): {@link ImageRequest}. An image you supply
+     * by `source_url`, with optional `alt` text and external reference.
+     */
+    "images"?: Array<ImageRequest>;
+    /**
+     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
+     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
+     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
+     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
+     * API. This operation also limits the metadata object you send, before merging: at most 50
+     * keys, counting null deletions, each key 1 to 256 Unicode code points, and at most 32768
+     * UTF-8 bytes of keys plus values. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to
+     * a caller-owned metadata map. Omit the field to leave metadata unchanged. Each key sets a
+     * value, a null value deletes the key, and an empty object makes no change; send null for the
+     * whole field to clear all caller-owned metadata. The resulting map is limited the same way as
+     * MetadataInput: Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points, values are 1
+     * to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8 bytes. Deleting
+     * a key that does not exist is allowed, so the number of operations is not itself the
+     * stored-map limit. Values can't be empty strings, and keys starting with flint_ are reserved
+     * for Flint. maxProperties: 50. Changes to a caller-owned metadata map. Omit the field to
+     * leave metadata unchanged. Each key sets a value, a null value deletes the key, and an empty
+     * object makes no change; send null for the whole field to clear all caller-owned metadata.
+     * The resulting map is limited the same way as MetadataInput: Up to 50 key-value pairs. Keys
+     * are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys plus
+     * values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is allowed, so
+     * the number of operations is not itself the stored-map limit. Values can't be empty strings,
+     * and keys starting with flint_ are reserved for Flint. anyOf[1].* (Value): string or null.
+     * minLength: 1. maxLength: 4096. anyOf[2] (Value): null.
+     */
+    "metadata"?: (((Exclude<MetadataPatchRequest & object, readonly unknown[]>)) | (null) | (unknown));
+    /**
+     * Attached modifier set. Send null on update to remove it. minLength: 1. Example:
+     * "ms_01KEZF7C007EWZVVFAWVJJM8NR".
+     */
+    "modifier_set_id"?: string | null;
+    /**
+     * Product name shown to buyers. Surrounding whitespace is trimmed before length validation. A
+     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
+     * maxLength: 255.
+     */
+    "name"?: string;
+    /**
+     * Replaces all product options and values atomically. Include existing option_id and
+     * option_value_id values to retain members. Omitted members are archived. Generated names on
+     * active variants follow changes to their option values or order. Null is not accepted. []
+     * (Value): {@link UpdateProductOptionRequest}. A product option to keep or add when updating a
+     * product, with its name, position, status, and values.
+     */
+    "options"?: Array<UpdateProductOptionRequest>;
+    /**
+     * Kind of goods or service this product represents. Changing to digital fills unset
+     * line_item_tax_category on non-archived variants with digital_goods. Changing away clears
+     * categories Flint recorded as set by the type change. Explicit categories are preserved and
+     * category changes advance variant versions. Returns 409 ACTION_NOT_ALLOWED with reason
+     * mixed_tax_treatment and blocking_resources if a containing bundle would become mixed. Value
+     * enum: "physical", "service", "fee", "digital", "gift_card".
+     */
+    "product_type"?: "physical" | "service" | "fee" | "digital" | "gift_card" | (string & {});
+    /**
+     * Whether the product is active or inactive. An inactive product's variants cannot be sold.
+     * Value enum: "active", "inactive".
+     */
+    "status"?: "active" | "inactive" | (string & {});
+});

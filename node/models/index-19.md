@@ -1,13 +1,7 @@
 [Model index](../MODELS.md)
 
-# GiftCardPurchaseSnapshotPreviousAttributes to InventoryCountLine
+# GiftCardRedemptionResult to InventoryCountObservationRequestInput
 
-- [GiftCardPurchaseSnapshotPreviousAttributes](GiftCardPurchaseSnapshotPreviousAttributes.md)
-- [GiftCardRedemption](GiftCardRedemption.md)
-- [GiftCardRedemptionCreatedInstalledMerchantsEvent](GiftCardRedemptionCreatedInstalledMerchantsEvent.md)
-- [GiftCardRedemptionCreatedMerchantEvent](GiftCardRedemptionCreatedMerchantEvent.md)
-- [GiftCardRedemptionListResponse](GiftCardRedemptionListResponse.md)
-- [GiftCardRedemptionResponse](GiftCardRedemptionResponse.md)
 - [GiftCardRedemptionResult](GiftCardRedemptionResult.md)
 - [GiftCardRedemptionResultResponse](GiftCardRedemptionResultResponse.md)
 - [GiftCardRedemptionUpdatedInstalledMerchantsEvent](GiftCardRedemptionUpdatedInstalledMerchantsEvent.md)
@@ -102,4 +96,10 @@
 - [InventoryCountAppliedInstalledMerchantsEvent](InventoryCountAppliedInstalledMerchantsEvent.md)
 - [InventoryCountAppliedMerchantEvent](InventoryCountAppliedMerchantEvent.md)
 - [InventoryCountLine](InventoryCountLine.md)
+- [InventoryCountLinePreviousAttributes](InventoryCountLinePreviousAttributes.md)
+- [InventoryCountListResponse](InventoryCountListResponse.md)
+- [InventoryCountObservationProvenance](InventoryCountObservationProvenance.md)
+- [InventoryCountObservationProvenancePreviousAttributes](InventoryCountObservationProvenancePreviousAttributes.md)
+- [InventoryCountObservationRequest](InventoryCountObservationRequest.md)
+- [InventoryCountObservationRequestInput](InventoryCountObservationRequestInput.md)
 

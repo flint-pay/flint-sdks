@@ -1,14 +1,7 @@
 [Model index](../MODELS.md)
 
-# ListReturnActivitiesResponseInput to MarketingConsentInput
+# ListReturnReceiptsResponseInput to MarkFulfillmentPickedRequestInput
 
-- [ListReturnActivitiesResponseInput](ListReturnActivitiesResponseInput.md)
-- [ListReturnDispositionsResponseInput](ListReturnDispositionsResponseInput.md)
-- [ListReturnInspectionsResponseInput](ListReturnInspectionsResponseInput.md)
-- [ListReturnLineItemsResponseInput](ListReturnLineItemsResponseInput.md)
-- [ListReturnPoliciesResponseInput](ListReturnPoliciesResponseInput.md)
-- [ListReturnPolicyRevisionsResponseInput](ListReturnPolicyRevisionsResponseInput.md)
-- [ListReturnReasonsResponseInput](ListReturnReasonsResponseInput.md)
 - [ListReturnReceiptsResponseInput](ListReturnReceiptsResponseInput.md)
 - [ListReturnResolutionsResponseInput](ListReturnResolutionsResponseInput.md)
 - [ListReturnsResponseInput](ListReturnsResponseInput.md)
@@ -102,4 +95,11 @@
 - [LoyaltyTransactionResponseInput](LoyaltyTransactionResponseInput.md)
 - [ManualDiscountRequestInput](ManualDiscountRequestInput.md)
 - [MarketingConsentInput](MarketingConsentInput.md)
+- [MarketingConsentGrantRequestInput](MarketingConsentGrantRequestInput.md)
+- [MarketingConsentPreviousAttributesInput](MarketingConsentPreviousAttributesInput.md)
+- [MarketingConsentRequestInput](MarketingConsentRequestInput.md)
+- [MarketingConsentWithdrawalRequestInput](MarketingConsentWithdrawalRequestInput.md)
+- [MarkFulfillmentNoShowRequestInput](MarkFulfillmentNoShowRequestInput.md)
+- [MarkFulfillmentPackedRequestInput](MarkFulfillmentPackedRequestInput.md)
+- [MarkFulfillmentPickedRequestInput](MarkFulfillmentPickedRequestInput.md)
 

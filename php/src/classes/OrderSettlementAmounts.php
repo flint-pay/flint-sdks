@@ -9,7 +9,6 @@ namespace Flint;
  * @property-read MoneyValue $overpaid_money
  * @property-read ?MoneyValue $pending_refund_money
  * @property-read MoneyValue $released_money
- * @property-read ?MoneyValue $remaining_refundable_money
  * @property-read MoneyValue $removed_money
  * @property-read MoneyValue $settled_tip_money
  * @property-read ?MoneyValue $subscription_credit_refundable_money
@@ -19,7 +18,7 @@ namespace Flint;
  * @property-read MoneyValue $written_off_money
  * Presence-aware response; omitted optional fields return null. */
 final class OrderSettlementAmounts extends Model {
-    /** @param array{'dispute_lost_money': mixed, 'disputed_money': mixed, 'exchange_refundable_money'?: mixed, 'net_collected_money': mixed, 'overpaid_money': mixed, 'pending_refund_money'?: mixed, 'released_money': mixed, 'remaining_refundable_money'?: mixed, 'removed_money': mixed, 'settled_tip_money': mixed, 'subscription_credit_refundable_money'?: mixed, 'outstanding_money': mixed, 'paid_money': mixed, 'refunded_money': mixed, 'written_off_money': mixed, ...}|object $values */
+    /** @param array{'dispute_lost_money': mixed, 'disputed_money': mixed, 'exchange_refundable_money'?: mixed, 'net_collected_money': mixed, 'overpaid_money': mixed, 'pending_refund_money'?: mixed, 'released_money': mixed, 'removed_money': mixed, 'settled_tip_money': mixed, 'subscription_credit_refundable_money'?: mixed, 'outstanding_money': mixed, 'paid_money': mixed, 'refunded_money': mixed, 'written_off_money': mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('OrderSettlementAmounts')); }
     /** Principal lost to chargebacks on counted order payments. A later win removes that dispute from this amount. Excludes dispute fees and does not reopen outstanding_money. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValue
@@ -56,11 +55,6 @@ final class OrderSettlementAmounts extends Model {
      */
     public function getReleasedMoney(): MoneyValue { return $this->get('released_money'); }
     public function hasReleasedMoney(): bool { return $this->has('released_money'); }
-    /** Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     * @return ?MoneyValue
-     */
-    public function getRemainingRefundableMoney(): ?MoneyValue { return $this->get('remaining_refundable_money'); }
-    public function hasRemainingRefundableMoney(): bool { return $this->has('remaining_refundable_money'); }
     /** Value order edits removed from the order, which it no longer owes: removed units' value plus each edit's charge_refunds[].amount_money, whether that value was refunded or applied to lines the edit added. This reduces outstanding_money without changing paid_money or refunded_money. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValue
      */

@@ -5,7 +5,6 @@ namespace Flint;
  * @property-read string $code
  * @property-read int $expected_version
  * @property-read string $gift_card_id
- * @property-read string $store_credit_id
  * Presence-aware input; omitted fields throw when accessed. */
 final class OrdersApplyGiftCardParams extends Model {
     /** @param mixed $values */
@@ -28,12 +27,6 @@ final class OrdersApplyGiftCardParams extends Model {
      */
     public function getGiftCardId(): string { return $this->get('gift_card_id'); }
     public function hasGiftCardId(): bool { return $this->has('gift_card_id'); }
-    /** ID of a card in available_store_credit. Use the headless checkout token for the customer you attached to the order, or the credential issued by checkout email confirmation. Send either this field or code. minLength: 1. pattern: ^gc_[0-9A-HJKMNP-TV-Z]{26}$. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
-     * @return string
-     * @throws SdkError When store_credit_id is omitted; use hasStoreCreditId() or valueOrDefault().
-     */
-    public function getStoreCreditId(): string { return $this->get('store_credit_id'); }
-    public function hasStoreCreditId(): bool { return $this->has('store_credit_id'); }
     /** Single-use proof from the checkout's gift card challenge. Needed only after GIFT_CARD_CHALLENGE_REQUIRED. While a challenge is required, every code needs a new proof, for up to an hour after the failures that triggered it. Ignored for API keys.
      * @return string
      * @throws SdkError When Flint-Gift-Card-Challenge is omitted; use hasFlintGiftCardChallenge() or valueOrDefault().

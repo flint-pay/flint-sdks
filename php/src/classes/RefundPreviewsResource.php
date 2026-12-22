@@ -3,7 +3,7 @@ declare(strict_types=1);
 namespace Flint;
 final class RefundPreviewsResource {
     public function __construct(private readonly Runtime $runtime) {}
-    /** Estimates how much an order refund would return to the original payment and gift cards, and how much each selected line contributes. Send an order_id and refund_type amount or targets, with the matching fields. This estimate holds no refundable balance.
+    /** Estimates how much an order refund would return to each original payment intent and gift card, and how much each selected line contributes. Send an order_id and refund_type amount or targets, with the matching fields. This estimate holds no refundable balance.
      * @param RefundPreviewsCreateParams|array<array-key, mixed>|Model $params Flat body fields and query/header parameters; path arguments follow URL order.
      * @return OrderRefundPreview
      */

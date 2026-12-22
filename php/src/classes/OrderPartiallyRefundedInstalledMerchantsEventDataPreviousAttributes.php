@@ -4,12 +4,10 @@ namespace Flint;
 /**
  * @property-read string|null $active_payment_review_id
  * @property-read OrderAuthorizationAmountsPreviousAttributes|null $authorization_amounts
- * @property-read list<OrderGiftCardSelectionPreviousAttributes>|null $available_store_credit
  * @property-read BillingContactPreviousAttributes|null $billing_contact
  * @property-read CheckoutBuyerContactPreviousAttributes|null $buyer_contact
  * @property-read string|null $buyer_note
  * @property-read list<OrderChargePreviousAttributes>|null $charges
- * @property-read CheckoutBillingContactPreviousAttributes|null $checkout_billing_contact
  * @property-read list<string>|null $checkout_session_ids
  * @property-read string|null $client_reference
  * @property-read string|null $closed_at
@@ -30,7 +28,7 @@ namespace Flint;
  * @property-read OrderGiftCardEstimatePreviousAttributes|null $gift_card_estimate
  * @property-read list<OrderGiftCardSettlementPreviousAttributes>|null $gift_card_settlements
  * @property-read bool|null $gift_card_tender_enabled
- * @property-read list<OrderGiftCardSelectionPreviousAttributes>|null $gift_cards
+ * @property-read list<\stdClass>|null $gift_cards
  * @property-read string|null $governing_delivery_selection_id
  * @property-read mixed $handover
  * @property-read bool|null $has_unshipped_quantity
@@ -79,7 +77,7 @@ namespace Flint;
  * @property-read int|null $version
  * Presence-aware response; omitted optional fields return null. */
 final class OrderPartiallyRefundedInstalledMerchantsEventDataPreviousAttributes extends Model {
-    /** @param array{'active_payment_review_id'?: mixed, 'authorization_amounts'?: mixed, 'available_store_credit'?: mixed, 'billing_contact'?: mixed, 'buyer_contact'?: mixed, 'buyer_note'?: mixed, 'charges'?: mixed, 'checkout_billing_contact'?: mixed, 'checkout_session_ids'?: mixed, 'client_reference'?: mixed, 'closed_at'?: mixed, 'closed_reason'?: mixed, 'closed_reason_message'?: mixed, 'created_at'?: mixed, 'custom_field_answers'?: mixed, 'customer'?: mixed, 'customer_id'?: mixed, 'deferred_promotions'?: mixed, 'delivery'?: mixed, 'delivery_destination'?: mixed, 'discounts'?: mixed, 'dispute_status'?: mixed, 'external_reference_id'?: mixed, 'fulfillment_status'?: mixed, 'fulfillments'?: mixed, 'gift_card_estimate'?: mixed, 'gift_card_settlements'?: mixed, 'gift_card_tender_enabled'?: mixed, 'gift_cards'?: mixed, 'governing_delivery_selection_id'?: mixed, 'handover'?: mixed, 'has_unshipped_quantity'?: mixed, 'internal_note'?: mixed, 'inventory_exception_reason'?: mixed, 'inventory_exception_resolution_message'?: mixed, 'inventory_exception_status'?: mixed, 'inventory_reservation_id'?: mixed, 'inventory_routing_source'?: mixed, 'invoice_id'?: mixed, 'is_on_payment_terms'?: mixed, 'line_items'?: mixed, 'merchant_id'?: mixed, 'metadata'?: mixed, 'order_id'?: mixed, 'order_number'?: mixed, 'origin'?: mixed, 'paid_at'?: mixed, 'payment_intent_ids'?: mixed, 'payment_intents'?: mixed, 'payment_link_id'?: mixed, 'payment_status'?: mixed, 'pending_order_edit_id'?: mixed, 'placed_on_account_at'?: mixed, 'prepayment_order_id'?: mixed, 'pricing_amounts'?: mixed, 'refund_ids'?: mixed, 'refund_status'?: mixed, 'return_credit_settlements'?: mixed, 'return_resolution_id'?: mixed, 'settlement_amounts'?: mixed, 'shop_id'?: mixed, 'status'?: mixed, 'subscription'?: mixed, 'subscription_cycle'?: mixed, 'subscription_delivery_changed_at'?: mixed, 'subscription_delivery_number'?: mixed, 'subscription_id'?: mixed, 'subscription_plan'?: mixed, 'subscription_plan_id'?: mixed, 'supported_actions'?: mixed, 'tax'?: mixed, 'ticketed_event'?: mixed, 'tips'?: mixed, 'updated_at'?: mixed, 'version'?: mixed, ...}|object $values */
+    /** @param array{'active_payment_review_id'?: mixed, 'authorization_amounts'?: mixed, 'billing_contact'?: mixed, 'buyer_contact'?: mixed, 'buyer_note'?: mixed, 'charges'?: mixed, 'checkout_session_ids'?: mixed, 'client_reference'?: mixed, 'closed_at'?: mixed, 'closed_reason'?: mixed, 'closed_reason_message'?: mixed, 'created_at'?: mixed, 'custom_field_answers'?: mixed, 'customer'?: mixed, 'customer_id'?: mixed, 'deferred_promotions'?: mixed, 'delivery'?: mixed, 'delivery_destination'?: mixed, 'discounts'?: mixed, 'dispute_status'?: mixed, 'external_reference_id'?: mixed, 'fulfillment_status'?: mixed, 'fulfillments'?: mixed, 'gift_card_estimate'?: mixed, 'gift_card_settlements'?: mixed, 'gift_card_tender_enabled'?: mixed, 'gift_cards'?: mixed, 'governing_delivery_selection_id'?: mixed, 'handover'?: mixed, 'has_unshipped_quantity'?: mixed, 'internal_note'?: mixed, 'inventory_exception_reason'?: mixed, 'inventory_exception_resolution_message'?: mixed, 'inventory_exception_status'?: mixed, 'inventory_reservation_id'?: mixed, 'inventory_routing_source'?: mixed, 'invoice_id'?: mixed, 'is_on_payment_terms'?: mixed, 'line_items'?: mixed, 'merchant_id'?: mixed, 'metadata'?: mixed, 'order_id'?: mixed, 'order_number'?: mixed, 'origin'?: mixed, 'paid_at'?: mixed, 'payment_intent_ids'?: mixed, 'payment_intents'?: mixed, 'payment_link_id'?: mixed, 'payment_status'?: mixed, 'pending_order_edit_id'?: mixed, 'placed_on_account_at'?: mixed, 'prepayment_order_id'?: mixed, 'pricing_amounts'?: mixed, 'refund_ids'?: mixed, 'refund_status'?: mixed, 'return_credit_settlements'?: mixed, 'return_resolution_id'?: mixed, 'settlement_amounts'?: mixed, 'shop_id'?: mixed, 'status'?: mixed, 'subscription'?: mixed, 'subscription_cycle'?: mixed, 'subscription_delivery_changed_at'?: mixed, 'subscription_delivery_number'?: mixed, 'subscription_id'?: mixed, 'subscription_plan'?: mixed, 'subscription_plan_id'?: mixed, 'supported_actions'?: mixed, 'tax'?: mixed, 'ticketed_event'?: mixed, 'tips'?: mixed, 'updated_at'?: mixed, 'version'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('OrderPartiallyRefundedInstalledMerchantsEventDataPreviousAttributes')); }
     /** The earliest open or resolving payment review on this order's counted payments. `null` when no review is open or resolving. List reviews with GET /v1/payment-reviews?order_id=&status=open. Omitted for buyer credentials. Always present with merchant credentials. anyOf[1] (Value): string. The earliest open or resolving payment review on this order's counted payments. `null` when no review is open or resolving. List reviews with GET /v1/payment-reviews?order_id=&status=open. Omitted for buyer credentials. Always present with merchant credentials. anyOf[2] (Value): null.
      * @return string|null
@@ -91,12 +89,7 @@ final class OrderPartiallyRefundedInstalledMerchantsEventDataPreviousAttributes 
      */
     public function getAuthorizationAmounts(): OrderAuthorizationAmountsPreviousAttributes|null { return $this->get('authorization_amounts'); }
     public function hasAuthorizationAmounts(): bool { return $this->has('authorization_amounts'); }
-    /** Spendable cards linked to the customer authorized to use store credit in this checkout. Available with the headless checkout token for a merchant-named customer or a credential issued by checkout email confirmation. Omitted when no credit is available. anyOf[1] (Value): Array of {@see OrderGiftCardSelectionPreviousAttributes}. Spendable cards linked to the customer authorized to use store credit in this checkout. Available with the headless checkout token for a merchant-named customer or a credential issued by checkout email confirmation. Omitted when no credit is available. anyOf[1][] (Value): {@see OrderGiftCardSelectionPreviousAttributes}. anyOf[2] (Value): null.
-     * @return list<OrderGiftCardSelectionPreviousAttributes>|null
-     */
-    public function getAvailableStoreCredit(): array|null { return $this->get('available_store_credit'); }
-    public function hasAvailableStoreCredit(): bool { return $this->has('available_store_credit'); }
-    /** Read the order after payment settles for billing details supplied by its Checkout or embedded payment credential. Omitted for buyer credentials and when no billing details were recorded. anyOf[1] (Value): {@see BillingContactPreviousAttributes}. anyOf[2] (Value): null.
+    /** Billing name and address from the payment credential used in Checkout or an embedded order payment. Read the order after payment settles. Omitted for buyer credentials and when no billing details were recorded. anyOf[1] (Value): {@see BillingContactPreviousAttributes}. anyOf[2] (Value): null.
      * @return BillingContactPreviousAttributes|null
      */
     public function getBillingContact(): BillingContactPreviousAttributes|null { return $this->get('billing_contact'); }
@@ -116,11 +109,6 @@ final class OrderPartiallyRefundedInstalledMerchantsEventDataPreviousAttributes 
      */
     public function getCharges(): array|null { return $this->get('charges'); }
     public function hasCharges(): bool { return $this->has('charges'); }
-    /** Read the order after payment settles for billing details supplied by its Checkout or embedded payment credential. Omitted for buyer credentials and when no billing details were recorded. anyOf[1] (Value): {@see CheckoutBillingContactPreviousAttributes}. anyOf[2] (Value): null.
-     * @return CheckoutBillingContactPreviousAttributes|null
-     */
-    public function getCheckoutBillingContact(): CheckoutBillingContactPreviousAttributes|null { return $this->get('checkout_billing_contact'); }
-    public function hasCheckoutBillingContact(): bool { return $this->has('checkout_billing_contact'); }
     /** IDs of the checkout sessions opened for this order. anyOf[1] (Value): Array of string. IDs of the checkout sessions opened for this order. anyOf[1][] (Value): string. anyOf[2] (Value): null.
      * @return list<string>|null
      */
@@ -222,7 +210,7 @@ final class OrderPartiallyRefundedInstalledMerchantsEventDataPreviousAttributes 
     public function getGiftCardTenderEnabled(): bool|null { return $this->get('gift_card_tender_enabled'); }
     public function hasGiftCardTenderEnabled(): bool { return $this->has('gift_card_tender_enabled'); }
     /** Gift cards available to pay the order, with each card's available balance. anyOf[1] (Value): Array of {@see OrderGiftCardSelectionPreviousAttributes}. Gift cards available to pay the order, with each card's available balance. anyOf[1][] (Value): {@see OrderGiftCardSelectionPreviousAttributes}. anyOf[2] (Value): null.
-     * @return list<OrderGiftCardSelectionPreviousAttributes>|null
+     * @return list<\stdClass>|null
      */
     public function getGiftCards(): array|null { return $this->get('gift_cards'); }
     public function hasGiftCards(): bool { return $this->has('gift_cards'); }

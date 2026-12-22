@@ -1,14 +1,7 @@
 [Model index](../MODELS.md)
 
-# PaymentMethodArchivedInstalledMerchantsEventInput to PayoutSettingsUpdatedInstalledMerchantsEventInput
+# PaymentMethodDomainResponseInput to PayoutUpdatedMerchantEventInput
 
-- [PaymentMethodArchivedInstalledMerchantsEventInput](PaymentMethodArchivedInstalledMerchantsEventInput.md)
-- [PaymentMethodArchivedMerchantEventInput](PaymentMethodArchivedMerchantEventInput.md)
-- [PaymentMethodConsentInput](PaymentMethodConsentInput.md)
-- [PaymentMethodConsentPreviousAttributesInput](PaymentMethodConsentPreviousAttributesInput.md)
-- [PaymentMethodDomainInput](PaymentMethodDomainInput.md)
-- [PaymentMethodDomainListResponseInput](PaymentMethodDomainListResponseInput.md)
-- [PaymentMethodDomainPaymentOptionStatusInput](PaymentMethodDomainPaymentOptionStatusInput.md)
 - [PaymentMethodDomainResponseInput](PaymentMethodDomainResponseInput.md)
 - [PaymentMethodFailedInstalledMerchantsEventInput](PaymentMethodFailedInstalledMerchantsEventInput.md)
 - [PaymentMethodFailedMerchantEventInput](PaymentMethodFailedMerchantEventInput.md)
@@ -102,4 +95,11 @@
 - [PayoutSettingsAutomaticIntervalChangeInput](PayoutSettingsAutomaticIntervalChangeInput.md)
 - [PayoutSettingsResponseInput](PayoutSettingsResponseInput.md)
 - [PayoutSettingsUpdatedInstalledMerchantsEventInput](PayoutSettingsUpdatedInstalledMerchantsEventInput.md)
+- [PayoutSettingsUpdatedMerchantEventInput](PayoutSettingsUpdatedMerchantEventInput.md)
+- [PayoutSucceededInstalledMerchantsEventInput](PayoutSucceededInstalledMerchantsEventInput.md)
+- [PayoutSucceededMerchantEventInput](PayoutSucceededMerchantEventInput.md)
+- [PayoutTraceIDInput](PayoutTraceIDInput.md)
+- [PayoutTraceIDPreviousAttributesInput](PayoutTraceIDPreviousAttributesInput.md)
+- [PayoutUpdatedInstalledMerchantsEventInput](PayoutUpdatedInstalledMerchantsEventInput.md)
+- [PayoutUpdatedMerchantEventInput](PayoutUpdatedMerchantEventInput.md)
 

@@ -20,7 +20,7 @@ The request body for: Preview subscription.
 | `billing_interval` | Conditional | string | Send with billing_interval_count to choose a target plan option. Omit both to keep the current interval if the target offers that pair, otherwise use the target plan's default interval and count. Values: `"daily"`, `"weekly"`, `"monthly"`, `"yearly"`. |
 | `billing_interval_count` | Conditional | integer | Required when billing_interval is sent; billing_interval is required when this field is sent. minimum: `1`. maximum: `365`. |
 | `subscription_plan_id` | Conditional | string | The target subscription plan. minLength: `1`. pattern: `^plan_[0-9A-HJKMNP-TV-Z]{26}$`. Example: `"plan_01KEZF7C004CY5ZR33XST2AASV"`. |
-| `billing_starts` | Conditional | string | When the quantity change is billed. Previews price only prorated_now; period_end changes are billed at the next renewal. Values: `"prorated_now"`, `"next_renewal"`, `"period_end"`. |
+| `billing_starts` | Conditional | string | When the quantity change is billed. Previews price only prorated_now; period_end changes are billed at the next renewal. Values: `"prorated_now"`. |
 
 ### CreateMeSubscriptionPreviewRequest variant 1: `mode` = `"delivery_options"`
 
@@ -53,7 +53,7 @@ oneOf with mode: "plan_change": The `plan_change` variant of `CreateMeSubscripti
 - Constraints for `mode`: The subscription change to preview. Values: `"plan_change"`.
 - Constraints for `subscription_id`: The buyer's subscription to preview a plan change for.
 
-### CreateMeSubscriptionPreviewRequest variant 4: `mode` = `"quantity_change"`
+### CreateMeSubscriptionPreviewRequest variant 4: `billing_starts` = `"prorated_now"`, `mode` = `"quantity_change"`
 
 oneOf with mode: "quantity_change": The `quantity_change` variant of `CreateMeSubscriptionPreviewRequest`..
 

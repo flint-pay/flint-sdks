@@ -2,7 +2,7 @@
 
 ## SubscriptionBillingHold
 
-Why subscription billing is delayed, with the time Flint first detected it. A billing hold does not mean the card was declined.
+Why subscription billing is delayed, and since when. A billing hold does not mean the card was declined. When Flint will retry on its own, the time is in the subscription's next_retry_at.
 
 
 
@@ -10,18 +10,6 @@ Why subscription billing is delayed, with the time Flint first detected it. A bi
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `detected_at` | Optional | string | When Flint first detected this billing hold. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
-| `reason` | Required | string | Why subscription billing cannot proceed. Treat unrecognized values as other. Values: [7 declared values](#subscriptionbillinghold-reason-values). |
-| `retry_at` | Optional | string | When Flint next plans to retry a temporary billing issue, when scheduled. This is not a card decline retry. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
-| `started_at` | Optional | string | When Flint first detected this billing hold. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
-
-#### SubscriptionBillingHold reason values
-
-- `"configuration"`
-- `"retrying"`
-- `"platform_review"`
-- `"flint_restriction"`
-- `"payment_account_disconnected"`
-- `"automatic_tax_destination_unsupported"`
-- `"other"`
+| `reason` | Required | string | Why subscription billing cannot proceed. Treat unrecognized values as other. Values: `"configuration"`, `"platform_review"`, `"flint_restriction"`, `"payment_account_disconnected"`, `"automatic_tax_destination_unsupported"`, `"other"`. |
+| `started_at` | Required | string | When this billing hold started. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 

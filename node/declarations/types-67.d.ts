@@ -1,17 +1,4 @@
-import type { MoneyValueInput, MoneyValue, MoneyValuePreviousAttributes } from './types-49.js';
-import type { OrderGiftCardAllocationPreviousAttributes } from './types-51.js';
-import type {
-    RefundTenderAllocationInputGiftCardRedemption,
-    RefundChargeAllocation,
-    RefundChargeAllocationPreviousAttributes,
-    RefundLineItemAllocation,
-    RefundLineItemAllocationPreviousAttributes,
-    RefundTaxBreakdownRefund,
-    RefundTaxBreakdownRefundPreviousAttributes,
-    RefundTenderAllocation,
-    Refund,
-    RefundGiftCardCode
-} from './types-66.js';
+import type { MoneyValuePreviousAttributes, MoneyValue } from './types-49.js';
 import type {
     ExpandedCustomerSummary,
     ExpandedCustomerSummaryPreviousAttributes,
@@ -23,588 +10,35 @@ import type {
 import type { MerchantWebhookEnvelope, MetadataMap } from './types-48.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { PaymentRefund, PaymentRefundPreviousAttributes } from './types-59.js';
+import type {
+    RefundChargeAllocation,
+    RefundChargeAllocationPreviousAttributes,
+    RefundLineItemAllocation,
+    RefundLineItemAllocationPreviousAttributes,
+    RefundTaxBreakdownRefund,
+    RefundTaxBreakdownRefundPreviousAttributes,
+    RefundTenderAllocation,
+    RefundTenderAllocationPreviousAttributes,
+    RefundUnissuedGiftCardRecovery,
+    Refund,
+    RefundGiftCardCode
+} from './types-66.js';
 import type { InputValue, RequestOptions as RuntimeRequestOptions, CredentialProvider } from '../runtime.js';
 import type { CreateRefundRequestInput, CreateReportRequestInput } from './types-14.js';
 import type { UpdateRefundRequestInput } from './types-84.js';
 import type { GetReturnResolutionResponse, GetReturnResponse } from './types-30.js';
 import type { ResponseMeta } from './types-68.js';
 import type { ConfigurationVersionRequestInput } from './types-8.js';
-import type { PublicDownload, PublicDownloadPreviousAttributes } from './types-65.js';
+import type {
+    PublicDownload,
+    PublicDownloadPreviousAttributes,
+    PublicCatalogModifierRequest,
+    PublicCatalogModifierRequestInput
+} from './types-64.js';
 import type { InventoryProvenanceRequest, InventoryProvenanceRequestInput } from './types-35.js';
 import type { AuthMode } from './types-1.js';
 import type { Credentials } from './types-16.js';
-/** The `gift_card_redemption` variant of `RefundTenderAllocationInput`. */
-export type RefundTenderAllocationInputGiftCardRedemptionInput = ({
-    /**
-     * Amount to refund to this tender. Above zero. For a gift card redemption it is in USD.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code. amount
-     * (Required): integer string. Use an integer string (decimal digits), not a floating-point
-     * number. Format: int64. minimum: 1. Amount in the currency's minor unit, such as cents for
-     * USD. Use an integer string (decimal digits), not a floating-point number. Format: int64.
-     * minimum: 0. currency (Required): string. Three-letter uppercase ISO 4217 currency code for
-     * this amount, such as USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-     */
-    "amount_money": ({
-        /**
-         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
-         * minimum: 1.
-         */
-        "amount"?: `${bigint}` | bigint;
-    })
-        & (Exclude<MoneyValueInput & object, readonly unknown[]>);
-    /**
-     * Where this allocation is refunded. original returns value to the tender that paid;
-     * new_gift_card issues new Flint gift cards. Payment intent store credit requires a succeeded
-     * USD card, Apple Pay, Google Pay, or Link payment that belongs to an order, with no open
-     * inquiry, open chargeback, or lost chargeback. Affirm, ACH debit, other payment options,
-     * non-USD payments, and payments without an order return INVALID_REQUEST with a NOT_ALLOWED
-     * detail. Inquiries and chargebacks use the dispute refusal for store credit. Gift card
-     * redemption destinations are unaffected by the payment restrictions. Default: "original".
-     * Value enum: "original", "new_gift_card".
-     */
-    "destination"?: "original" | "new_gift_card";
-    /**
-     * The captured redemption to refund. Required for tender_type gift_card_redemption. minLength:
-     * 1. pattern: ^gcr_[0-9A-HJKMNP-TV-Z]{26}$. Example: "gcr_01KEZF7C002YD2G2J734RRZTWT".
-     */
-    "gift_card_redemption_id": string;
-    /**
-     * The succeeded payment intent to refund. Required for tender_type payment_intent. minLength:
-     * 1. pattern: ^pi_[0-9A-HJKMNP-TV-Z]{26}$. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
-     */
-    "payment_intent_id"?: string;
-    /** Which kind of original tender to refund. Value enum: "gift_card_redemption". */
-    "tender_type": "gift_card_redemption";
-})
-    & (({
-    /**
-     * Amount to refund to this tender. Above zero. For a gift card redemption it is in USD.
-     * currency (Optional): any. Uses ISO 4217 currency codes. Value enum: "USD".
-     */
-    "amount_money"?: null
-        | boolean
-        | number
-        | string
-        | unknown[]
-        | ({
-        /** Uses ISO 4217 currency codes. Value enum: "USD". */
-        "currency"?: ("USD") & ("USD");
-    });
-    /** Which kind of original tender to refund. Value enum: "gift_card_redemption". */
-    "tender_type"?: ("gift_card_redemption") & ("gift_card_redemption");
-    /**
-     * The captured redemption to refund. Required for tender_type gift_card_redemption. minLength:
-     * 1. pattern: ^gcr_[0-9A-HJKMNP-TV-Z]{26}$. Example: "gcr_01KEZF7C002YD2G2J734RRZTWT".
-     */
-    "gift_card_redemption_id": string;
-})
-    & ({
-    "payment_intent_id"?: never;
-}));
-/** The `payment_intent` variant of `RefundTenderAllocationInput`. */
-export type RefundTenderAllocationInputPaymentIntent = ({
-    /**
-     * Amount to refund to this tender. Above zero. For a gift card redemption it is in USD.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code. amount
-     * (Required): integer string. Use an integer string (decimal digits), not a floating-point
-     * number. Format: int64. minimum: 1. Amount in the currency's minor unit, such as cents for
-     * USD. Use an integer string (decimal digits), not a floating-point number. Format: int64.
-     * minimum: 0. currency (Required): string. Three-letter uppercase ISO 4217 currency code for
-     * this amount, such as USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-     */
-    "amount_money": ({
-        /**
-         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
-         * minimum: 1.
-         */
-        "amount"?: `${bigint}`;
-    })
-        & (Exclude<MoneyValue & object, readonly unknown[]>);
-    /**
-     * Where this allocation is refunded. original returns value to the tender that paid;
-     * new_gift_card issues new Flint gift cards. Payment intent store credit requires a succeeded
-     * USD card, Apple Pay, Google Pay, or Link payment that belongs to an order, with no open
-     * inquiry, open chargeback, or lost chargeback. Affirm, ACH debit, other payment options,
-     * non-USD payments, and payments without an order return INVALID_REQUEST with a NOT_ALLOWED
-     * detail. Inquiries and chargebacks use the dispute refusal for store credit. Gift card
-     * redemption destinations are unaffected by the payment restrictions. Default: "original".
-     * Value enum: "original", "new_gift_card".
-     */
-    "destination"?: "original" | "new_gift_card" | (string & {});
-    /**
-     * The captured redemption to refund. Required for tender_type gift_card_redemption. minLength:
-     * 1. pattern: ^gcr_[0-9A-HJKMNP-TV-Z]{26}$. Example: "gcr_01KEZF7C002YD2G2J734RRZTWT".
-     */
-    "gift_card_redemption_id"?: string;
-    /**
-     * The succeeded payment intent to refund. Required for tender_type payment_intent. minLength:
-     * 1. pattern: ^pi_[0-9A-HJKMNP-TV-Z]{26}$. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
-     */
-    "payment_intent_id": string;
-    /** Which kind of original tender to refund. Value enum: "payment_intent". */
-    "tender_type": "payment_intent" | (string & {});
-})
-    & (({
-    /** Which kind of original tender to refund. Value enum: "payment_intent". */
-    "tender_type"?: unknown;
-    /**
-     * The succeeded payment intent to refund. Required for tender_type payment_intent. minLength:
-     * 1. pattern: ^pi_[0-9A-HJKMNP-TV-Z]{26}$. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
-     */
-    "payment_intent_id": string;
-}));
-/** The `payment_intent` variant of `RefundTenderAllocationInput`. */
-export type RefundTenderAllocationInputPaymentIntentInput = ({
-    /**
-     * Amount to refund to this tender. Above zero. For a gift card redemption it is in USD.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code. amount
-     * (Required): integer string. Use an integer string (decimal digits), not a floating-point
-     * number. Format: int64. minimum: 1. Amount in the currency's minor unit, such as cents for
-     * USD. Use an integer string (decimal digits), not a floating-point number. Format: int64.
-     * minimum: 0. currency (Required): string. Three-letter uppercase ISO 4217 currency code for
-     * this amount, such as USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-     */
-    "amount_money": ({
-        /**
-         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
-         * minimum: 1.
-         */
-        "amount"?: `${bigint}` | bigint;
-    })
-        & (Exclude<MoneyValueInput & object, readonly unknown[]>);
-    /**
-     * Where this allocation is refunded. original returns value to the tender that paid;
-     * new_gift_card issues new Flint gift cards. Payment intent store credit requires a succeeded
-     * USD card, Apple Pay, Google Pay, or Link payment that belongs to an order, with no open
-     * inquiry, open chargeback, or lost chargeback. Affirm, ACH debit, other payment options,
-     * non-USD payments, and payments without an order return INVALID_REQUEST with a NOT_ALLOWED
-     * detail. Inquiries and chargebacks use the dispute refusal for store credit. Gift card
-     * redemption destinations are unaffected by the payment restrictions. Default: "original".
-     * Value enum: "original", "new_gift_card".
-     */
-    "destination"?: "original" | "new_gift_card";
-    /**
-     * The captured redemption to refund. Required for tender_type gift_card_redemption. minLength:
-     * 1. pattern: ^gcr_[0-9A-HJKMNP-TV-Z]{26}$. Example: "gcr_01KEZF7C002YD2G2J734RRZTWT".
-     */
-    "gift_card_redemption_id"?: string;
-    /**
-     * The succeeded payment intent to refund. Required for tender_type payment_intent. minLength:
-     * 1. pattern: ^pi_[0-9A-HJKMNP-TV-Z]{26}$. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
-     */
-    "payment_intent_id": string;
-    /** Which kind of original tender to refund. Value enum: "payment_intent". */
-    "tender_type": "payment_intent";
-})
-    & (({
-    /** Which kind of original tender to refund. Value enum: "payment_intent". */
-    "tender_type"?: ("payment_intent") & ("payment_intent");
-    /**
-     * The succeeded payment intent to refund. Required for tender_type payment_intent. minLength:
-     * 1. pattern: ^pi_[0-9A-HJKMNP-TV-Z]{26}$. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
-     */
-    "payment_intent_id": string;
-})
-    & ({
-    "gift_card_redemption_id"?: never;
-}));
-export type RefundTenderAllocationPreviousAttributes = {
-    /**
-     * Amount of the refund that went to this tender, including `refunded_tip_money`. anyOf[1]
-     * (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Where this allocation is refunded. original returns value to the tender that paid;
-     * new_gift_card issues new Flint gift cards. Payment intent store credit requires a succeeded
-     * USD card, Apple Pay, Google Pay, or Link payment that belongs to an order, with no open
-     * inquiry, open chargeback, or lost chargeback. Affirm, ACH debit, other payment options,
-     * non-USD payments, and payments without an order return INVALID_REQUEST with a NOT_ALLOWED
-     * detail. Inquiries and chargebacks use the dispute refusal for store credit. Gift card
-     * redemption destinations are unaffected by the payment restrictions. Value enum: "original",
-     * "new_gift_card". anyOf[1] (Value): string. Where this allocation is refunded. original
-     * returns value to the tender that paid; new_gift_card issues new Flint gift cards. Payment
-     * intent store credit requires a succeeded USD card, Apple Pay, Google Pay, or Link payment
-     * that belongs to an order, with no open inquiry, open chargeback, or lost chargeback. Affirm,
-     * ACH debit, other payment options, non-USD payments, and payments without an order return
-     * INVALID_REQUEST with a NOT_ALLOWED detail. Inquiries and chargebacks use the dispute refusal
-     * for store credit. Gift card redemption destinations are unaffected by the payment
-     * restrictions. Default: "original". Value enum: "original", "new_gift_card". anyOf[2]
-     * (Value): null.
-     */
-    "destination"?: (("original" | "new_gift_card" | (string & {})) | (null));
-    /**
-     * The gift cards that received this allocation's value, with the amount each received. Absent
-     * when the value went back to a payment. anyOf[1] (Value): Array of {@link
-     * OrderGiftCardAllocationPreviousAttributes}. The gift cards that received this allocation's
-     * value, with the amount each received. Absent when the value went back to a payment.
-     * anyOf[1][] (Value): {@link OrderGiftCardAllocationPreviousAttributes}. anyOf[2] (Value):
-     * null.
-     */
-    "destination_cards"?: ((Array<OrderGiftCardAllocationPreviousAttributes>) | (null));
-    /**
-     * Why a refund failed or a payment refund was canceled. Check the remaining refundable amount
-     * before retrying a failed or canceled refund. An active dispute blocks refunds on its
-     * payment. If the buyer won, their bank returned the disputed money. A payment_returned refund
-     * that failed with refund_abandoned can't be retried through Flint: the money is in your
-     * balance. Flint hasn't repaid the buyer. Repay them another way if you haven't already. Fix
-     * the cause, then create a new refund with a new idempotency key. Unknown provider values are
-     * returned as refund_failed. Value enum: "expired_or_canceled_card", "lost_or_stolen_card",
-     * "insufficient_funds", "insufficient_available_balance", "declined", "merchant_request",
-     * "payment_disputed", "already_refunded", "amount_exceeds_refundable", "refund_abandoned",
-     * "payment_refund_failed", "payment_refund_not_attempted", "refund_failed". anyOf[1] (Value):
-     * string. Why a refund failed or a payment refund was canceled. Check the remaining refundable
-     * amount before retrying a failed or canceled refund. An active dispute blocks refunds on its
-     * payment. If the buyer won, their bank returned the disputed money. A payment_returned refund
-     * that failed with refund_abandoned can't be retried through Flint: the money is in your
-     * balance. Flint hasn't repaid the buyer. Repay them another way if you haven't already. Fix
-     * the cause, then create a new refund with a new idempotency key. Unknown provider values are
-     * returned as refund_failed. Value enum: "expired_or_canceled_card", "lost_or_stolen_card",
-     * "insufficient_funds", "insufficient_available_balance", "declined", "merchant_request",
-     * "payment_disputed", "already_refunded", "amount_exceeds_refundable", "refund_abandoned",
-     * "payment_refund_failed", "payment_refund_not_attempted", "refund_failed". anyOf[2] (Value):
-     * null.
-     */
-    "failure_reason"?: (("expired_or_canceled_card"
-        | "lost_or_stolen_card"
-        | "insufficient_funds"
-        | "insufficient_available_balance"
-        | "declined"
-        | "merchant_request"
-        | "payment_disputed"
-        | "already_refunded"
-        | "amount_exceeds_refundable"
-        | "refund_abandoned"
-        | "payment_refund_failed"
-        | "payment_refund_not_attempted"
-        | "refund_failed"
-        | (string & {}))
-        | (null));
-    /**
-     * The gift card whose redemption this allocation refunded. Present when `tender_type` is
-     * `gift_card_redemption`. anyOf[1] (Value): string. The gift card whose redemption this
-     * allocation refunded. Present when `tender_type` is `gift_card_redemption`. Example:
-     * "gc_01KEZF7C00RT1618WYBM1Y94CG". anyOf[2] (Value): null.
-     */
-    "gift_card_id"?: ((string) | (null));
-    /**
-     * The gift card redemption this allocation refunded. Present when `tender_type` is
-     * `gift_card_redemption`. anyOf[1] (Value): string. The gift card redemption this allocation
-     * refunded. Present when `tender_type` is `gift_card_redemption`. Example:
-     * "gcr_01KEZF7C002YD2G2J734RRZTWT". anyOf[2] (Value): null.
-     */
-    "gift_card_redemption_id"?: ((string) | (null));
-    /**
-     * The payment this allocation refunded. Present when `tender_type` is `payment_intent`.
-     * anyOf[1] (Value): string. The payment this allocation refunded. Present when `tender_type`
-     * is `payment_intent`. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". anyOf[2] (Value): null.
-     */
-    "payment_intent_id"?: ((string) | (null));
-    /**
-     * Unique identifier for this tender allocation, prefixed `rta_`. anyOf[1] (Value): string.
-     * Unique identifier for this tender allocation, prefixed `rta_`. Example:
-     * "rta_01KEZF7C00KQJTFKK6C47RSMB8". anyOf[2] (Value): null.
-     */
-    "refund_allocation_id"?: ((string) | (null));
-    /**
-     * Share of this allocation's `amount_money` that refunds tips. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "refunded_tip_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Status of this payment refund or tender allocation. A succeeded refund can still fail after
-     * a bank rejection. Parent status transitions send refund.succeeded,
-     * refund.partially_succeeded, or refund.failed; other public changes send refund.updated.
-     * Value enum: "pending", "requires_action", "succeeded", "failed", "canceled". anyOf[1]
-     * (Value): string. Status of this payment refund or tender allocation. A succeeded refund can
-     * still fail after a bank rejection. Parent status transitions send refund.succeeded,
-     * refund.partially_succeeded, or refund.failed; other public changes send refund.updated.
-     * Value enum: "pending", "requires_action", "succeeded", "failed", "canceled". anyOf[2]
-     * (Value): null.
-     */
-    "status"?: (("pending" | "requires_action" | "succeeded" | "failed" | "canceled" | (string & {})) | (null));
-    /**
-     * When this tender's `status` first became `succeeded`. Gift card credit and store credit
-     * (`destination` `new_gift_card`) succeed when the refund is created. A `payment_intent`
-     * tender with `destination` `original` has the same value as its `payment_refunds` entry;
-     * store credit has no `payment_refunds` entry. Tax reports use it as `refund_succeeded_at` on
-     * the rows for this tender. Present only while `status` is `succeeded`. anyOf[1] (Value):
-     * string. When this tender's `status` first became `succeeded`. Gift card credit and store
-     * credit (`destination` `new_gift_card`) succeed when the refund is created. A
-     * `payment_intent` tender with `destination` `original` has the same value as its
-     * `payment_refunds` entry; store credit has no `payment_refunds` entry. Tax reports use it as
-     * `refund_succeeded_at` on the rows for this tender. Present only while `status` is
-     * `succeeded`. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "succeeded_at"?: ((string) | (null));
-    /**
-     * Which kind of original tender this allocation refunded. Value enum: "payment_intent",
-     * "gift_card_redemption". anyOf[1] (Value): string. Which kind of original tender this
-     * allocation refunded. Value enum: "payment_intent", "gift_card_redemption". anyOf[2] (Value):
-     * null.
-     */
-    "tender_type"?: (("payment_intent" | "gift_card_redemption" | (string & {})) | (null));
-};
-/**
- * Where part of a refund goes: back to a payment intent or to a gift card redemption, with the
- * amount.
- */
-export type RefundTenderAllocationRequest = ({
-    /**
-     * Amount to refund to this tender. Above zero. For a gift card redemption it is in USD.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code. amount
-     * (Required): integer string. Use an integer string (decimal digits), not a floating-point
-     * number. Format: int64. minimum: 1. Amount in the currency's minor unit, such as cents for
-     * USD. Use an integer string (decimal digits), not a floating-point number. Format: int64.
-     * minimum: 0. currency (Required): string. Three-letter uppercase ISO 4217 currency code for
-     * this amount, such as USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-     */
-    "amount_money": ({
-        /**
-         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
-         * minimum: 1.
-         */
-        "amount"?: `${bigint}`;
-    })
-        & (Exclude<MoneyValue & object, readonly unknown[]>);
-    /**
-     * Where this allocation is refunded. original returns value to the tender that paid;
-     * new_gift_card issues new Flint gift cards. Payment intent store credit requires a succeeded
-     * USD card, Apple Pay, Google Pay, or Link payment that belongs to an order, with no open
-     * inquiry, open chargeback, or lost chargeback. Affirm, ACH debit, other payment options,
-     * non-USD payments, and payments without an order return INVALID_REQUEST with a NOT_ALLOWED
-     * detail. Inquiries and chargebacks use the dispute refusal for store credit. Gift card
-     * redemption destinations are unaffected by the payment restrictions. Default: "original".
-     * Value enum: "original", "new_gift_card".
-     */
-    "destination"?: "original" | "new_gift_card" | (string & {});
-    /**
-     * The captured redemption to refund. Required for tender_type gift_card_redemption. minLength:
-     * 1. pattern: ^gcr_[0-9A-HJKMNP-TV-Z]{26}$. Example: "gcr_01KEZF7C002YD2G2J734RRZTWT".
-     */
-    "gift_card_redemption_id"?: string;
-    /**
-     * The succeeded payment intent to refund. Required for tender_type payment_intent. minLength:
-     * 1. pattern: ^pi_[0-9A-HJKMNP-TV-Z]{26}$. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
-     */
-    "payment_intent_id"?: string;
-    /**
-     * Which kind of original tender to refund. Value enum: "payment_intent",
-     * "gift_card_redemption".
-     */
-    "tender_type": "payment_intent" | "gift_card_redemption" | (string & {});
-})
-    & ((Exclude<RefundTenderAllocationInputPaymentIntent & object, readonly unknown[]>)
-    | (Exclude<RefundTenderAllocationInputGiftCardRedemption & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-/**
- * Where part of a refund goes: back to a payment intent or to a gift card redemption, with the
- * amount.
- */
-export type RefundTenderAllocationRequestInput = ({
-    /**
-     * Amount to refund to this tender. Above zero. For a gift card redemption it is in USD.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code. amount
-     * (Required): integer string. Use an integer string (decimal digits), not a floating-point
-     * number. Format: int64. minimum: 1. Amount in the currency's minor unit, such as cents for
-     * USD. Use an integer string (decimal digits), not a floating-point number. Format: int64.
-     * minimum: 0. currency (Required): string. Three-letter uppercase ISO 4217 currency code for
-     * this amount, such as USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-     */
-    "amount_money": ({
-        /**
-         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
-         * minimum: 1.
-         */
-        "amount"?: `${bigint}` | bigint;
-    })
-        & (Exclude<MoneyValueInput & object, readonly unknown[]>);
-    /**
-     * Where this allocation is refunded. original returns value to the tender that paid;
-     * new_gift_card issues new Flint gift cards. Payment intent store credit requires a succeeded
-     * USD card, Apple Pay, Google Pay, or Link payment that belongs to an order, with no open
-     * inquiry, open chargeback, or lost chargeback. Affirm, ACH debit, other payment options,
-     * non-USD payments, and payments without an order return INVALID_REQUEST with a NOT_ALLOWED
-     * detail. Inquiries and chargebacks use the dispute refusal for store credit. Gift card
-     * redemption destinations are unaffected by the payment restrictions. Default: "original".
-     * Value enum: "original", "new_gift_card".
-     */
-    "destination"?: "original" | "new_gift_card";
-    /**
-     * The captured redemption to refund. Required for tender_type gift_card_redemption. minLength:
-     * 1. pattern: ^gcr_[0-9A-HJKMNP-TV-Z]{26}$. Example: "gcr_01KEZF7C002YD2G2J734RRZTWT".
-     */
-    "gift_card_redemption_id"?: string;
-    /**
-     * The succeeded payment intent to refund. Required for tender_type payment_intent. minLength:
-     * 1. pattern: ^pi_[0-9A-HJKMNP-TV-Z]{26}$. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
-     */
-    "payment_intent_id"?: string;
-    /**
-     * Which kind of original tender to refund. Value enum: "payment_intent",
-     * "gift_card_redemption".
-     */
-    "tender_type": "payment_intent" | "gift_card_redemption";
-})
-    & ((Exclude<RefundTenderAllocationInputPaymentIntentInput & object, readonly unknown[]>)
-    | (Exclude<RefundTenderAllocationInputGiftCardRedemptionInput & object, readonly unknown[]>));
-/** One original tender and its estimated share of a return refund. */
-export type RefundTenderEstimate = ({
-    /**
-     * Estimated amount returned to this destination. Monetary amount represented as integer minor
-     * units plus an ISO 4217 currency code.
-     */
-    "amount_money": MoneyValue;
-    /**
-     * Where this share would go. Present on resolution previews. Value enum: "original",
-     * "new_gift_card".
-     */
-    "destination"?: "original" | "new_gift_card" | (string & {});
-    /**
-     * Original gift card. Present for gift_card_redemption tenders. Example:
-     * "gc_01KEZF7C00RT1618WYBM1Y94CG".
-     */
-    "gift_card_id"?: string;
-    /**
-     * Original payment intent. Present for payment_intent tenders. Example:
-     * "pi_01KEZF7C00G8H9D509YEV22P7R".
-     */
-    "payment_intent_id"?: string;
-    /**
-     * Original tender that funds this share of the estimate. Value enum: "payment_intent",
-     * "gift_card_redemption".
-     */
-    "tender_type": "payment_intent" | "gift_card_redemption" | (string & {});
-})
-    & ((Exclude<RefundTenderEstimatePaymentIntent & object, readonly unknown[]>)
-    | (Exclude<RefundTenderEstimateGiftCardRedemption & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-/** One original tender and its estimated share of a return refund. */
-export type RefundTenderEstimateGiftCardRedemption = ({
-    /**
-     * Estimated amount returned to this destination. Monetary amount represented as integer minor
-     * units plus an ISO 4217 currency code.
-     */
-    "amount_money": MoneyValue;
-    /**
-     * Where this share would go. Present on resolution previews. Value enum: "original",
-     * "new_gift_card".
-     */
-    "destination"?: "original" | "new_gift_card" | (string & {});
-    /**
-     * Original gift card. Present for gift_card_redemption tenders. Example:
-     * "gc_01KEZF7C00RT1618WYBM1Y94CG".
-     */
-    "gift_card_id": string;
-    /**
-     * Original payment intent. Present for payment_intent tenders. Example:
-     * "pi_01KEZF7C00G8H9D509YEV22P7R".
-     */
-    "payment_intent_id"?: string;
-    /**
-     * Original tender that funds this share of the estimate. Value enum: "gift_card_redemption".
-     */
-    "tender_type": "gift_card_redemption" | (string & {});
-})
-    & (({
-    /**
-     * Original tender that funds this share of the estimate. Value enum: "gift_card_redemption".
-     */
-    "tender_type": unknown;
-    /**
-     * Original gift card. Present for gift_card_redemption tenders. Example:
-     * "gc_01KEZF7C00RT1618WYBM1Y94CG".
-     */
-    "gift_card_id": string;
-    /**
-     * Estimated amount returned to this destination. Monetary amount represented as integer minor
-     * units plus an ISO 4217 currency code.
-     */
-    "amount_money": MoneyValue;
-}));
-/** One original tender and its estimated share of a return refund. */
-export type RefundTenderEstimatePaymentIntent = ({
-    /**
-     * Estimated amount returned to this destination. Monetary amount represented as integer minor
-     * units plus an ISO 4217 currency code.
-     */
-    "amount_money": MoneyValue;
-    /**
-     * Where this share would go. Present on resolution previews. Value enum: "original",
-     * "new_gift_card".
-     */
-    "destination"?: "original" | "new_gift_card" | (string & {});
-    /**
-     * Original gift card. Present for gift_card_redemption tenders. Example:
-     * "gc_01KEZF7C00RT1618WYBM1Y94CG".
-     */
-    "gift_card_id"?: string;
-    /**
-     * Original payment intent. Present for payment_intent tenders. Example:
-     * "pi_01KEZF7C00G8H9D509YEV22P7R".
-     */
-    "payment_intent_id": string;
-    /** Original tender that funds this share of the estimate. Value enum: "payment_intent". */
-    "tender_type": "payment_intent" | (string & {});
-})
-    & (({
-    /** Original tender that funds this share of the estimate. Value enum: "payment_intent". */
-    "tender_type": unknown;
-    /**
-     * Original payment intent. Present for payment_intent tenders. Example:
-     * "pi_01KEZF7C00G8H9D509YEV22P7R".
-     */
-    "payment_intent_id": string;
-    /**
-     * Estimated amount returned to this destination. Monetary amount represented as integer minor
-     * units plus an ISO 4217 currency code.
-     */
-    "amount_money": MoneyValue;
-}));
-/**
- * Details of a gift card purchase refunded before the card was issued, including the amounts
- * recovered.
- */
-export type RefundUnissuedGiftCardRecovery = {
-    /** The order the gift card was sold on. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
-    "order_id": string;
-    /**
-     * The gift card line item the cash paid for. Name it in a `line_items` entry of the new
-     * refund. Example: "li_01KEZF7C008YPRCK7VDKTGWR31".
-     */
-    "order_line_item_id": string;
-    /**
-     * The payment the returned cash belongs to. Name it in the new refund. Example:
-     * "pi_01KEZF7C00G8H9D509YEV22P7R".
-     */
-    "payment_intent_id": string;
-    /**
-     * ID of the gift card purchase refund allocation whose cash came back after it failed.
-     * Example: "gcpra_01KEZF7C00HJZ2YP6AENMZK5KA".
-     */
-    "purchase_refund_allocation_id": string;
-    /**
-     * Cash that came back and funded no gift card. Monetary amount represented as integer minor
-     * units plus an ISO 4217 currency code.
-     */
-    "returned_amount_money": MoneyValue;
-    /**
-     * ID of the settlement allocation this entry draws on. Entries that share one describe the
-     * same pool, so their amounts aren't additive. Example: "opsa_01KEZF7C00MB3NB1V0AM09SX8T".
-     */
-    "settlement_allocation_id": string;
-    /**
-     * Cash on the whole settlement allocation that pending refunds hold. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "source_pending_amount_money": MoneyValue;
-    /**
-     * Cash left on the whole settlement allocation, including cash that pending refunds hold.
-     * Subtract `source_pending_amount_money` to find what you can refund now. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "source_remaining_amount_money": MoneyValue;
-};
+import type { CreateDemoSessionRequestInput } from './types-10.js';
 export type RefundUnissuedGiftCardRecoveryPreviousAttributes = {
     /**
      * The order the gift card was sold on. anyOf[1] (Value): string. The order the gift card was
@@ -4273,13 +3707,6 @@ export type RefundWithGiftCardCodes = ({
      */
     "amount_money": MoneyValue;
     /**
-     * Canceled shipment fulfillment IDs on a fully refunded subscription renewal with reason
-     * out_of_stock. Present when the caller can read the order and shipment cancellations have
-     * been recorded. Read the order for later changes. [] (Value): string. Example:
-     * "ful_01KEZF7C00F24WVSTTWR1FQX5T".
-     */
-    "canceled_shipment_fulfillment_ids"?: Array<string>;
-    /**
      * Money returned for each order charge, including subtotal, discount, and tax, combined across
      * payment refunds. [] (Value): {@link RefundChargeAllocation}. Money returned for one order
      * charge, including subtotal, discount, and tax.
@@ -4560,13 +3987,6 @@ export type RefundWithGiftCardCodes = ({
     & (Exclude<Refund & object, readonly unknown[]>)
     & ({
     /**
-     * Canceled shipment fulfillment IDs on a fully refunded subscription renewal with reason
-     * out_of_stock. Present when the caller can read the order and shipment cancellations have
-     * been recorded. Read the order for later changes. [] (Value): string. Example:
-     * "ful_01KEZF7C00F24WVSTTWR1FQX5T".
-     */
-    "canceled_shipment_fulfillment_ids"?: Array<string>;
-    /**
      * New gift card codes recovered only within 24 hours of the original command and only while
      * each code remains current. Omitted after the recovery window and never returned by ordinary
      * refund reads or events. [] (Value): {@link RefundGiftCardCode}. The code of a gift card
@@ -4840,9 +4260,11 @@ export type RefundsUpdateParams = (InputValue<UpdateRefundRequestInput>)
     "Flint-Sandbox-Id"?: InputValue<string>;
 };
 /**
- * Releases a merchant hold and restores the previous fulfillment status. An active payment hold
- * must lift first. Schedules and progress timestamps are preserved and no buyer notification is
- * sent.
+ * For an on_hold fulfillment, releases the status hold and restores active_hold.previous_status.
+ * Otherwise, releases a refund hold for the refunded units currently assigned to the fulfillment
+ * and leaves its status unchanged. New refunds can place another hold. Use expected_version to
+ * approve the quantities you reviewed. An active payment hold must lift first. Schedules and
+ * progress timestamps are preserved and no buyer notification is sent.
  */
 export type ReleaseFulfillmentHoldRequest = {
     /** Resource version the caller last read. Format: uint64. minimum: 1. */
@@ -4860,9 +4282,11 @@ export type ReleaseFulfillmentHoldRequest = {
     "reason_message"?: string;
 };
 /**
- * Releases a merchant hold and restores the previous fulfillment status. An active payment hold
- * must lift first. Schedules and progress timestamps are preserved and no buyer notification is
- * sent.
+ * For an on_hold fulfillment, releases the status hold and restores active_hold.previous_status.
+ * Otherwise, releases a refund hold for the refunded units currently assigned to the fulfillment
+ * and leaves its status unchanged. New refunds can place another hold. Use expected_version to
+ * approve the quantities you reviewed. An active payment hold must lift first. Schedules and
+ * progress timestamps are preserved and no buyer notification is sent.
  */
 export type ReleaseFulfillmentHoldRequestInput = {
     /** Resource version the caller last read. Format: uint64. minimum: 1. */
@@ -6321,3 +5745,100 @@ export type RequestOptions<M extends AuthMode = AuthMode> = Omit<RuntimeRequestO
         credentials?: Credentials[K];
     };
 }[M]);
+/** The request body for: Resend a license key. */
+export type ResendLicenseKeyRequestInput = {};
+/** The request body for: Resend webhook delivery. */
+export type ResendWebhookDeliveryRequest = {
+    /** Your note explaining this action. minLength: 1. maxLength: 500. */
+    "reason_message"?: string;
+};
+/** The request body for: Resend webhook delivery. */
+export type ResendWebhookDeliveryRequestInput = ResendWebhookDeliveryRequest;
+/** The request body for: Reset demo session. */
+export type ResetDemoSessionRequest = {
+    /**
+     * Omit to use quickstart. An explicit empty or unsupported template is invalid. Default:
+     * "quickstart". Value enum: "quickstart".
+     */
+    "template"?: "quickstart" | (string & {});
+};
+/** The request body for: Reset demo session. */
+export type ResetDemoSessionRequestInput = CreateDemoSessionRequestInput;
+/** The request body for: Resolve a customer deletion request. */
+export type ResolveCustomerDeletionRequest = {
+    /**
+     * When decision is approve, cancel every non-canceled subscription immediately before erasure.
+     * Defaults to false. Saved on first approval; omit on retries or send the original value.
+     */
+    "cancel_subscriptions"?: boolean;
+    /**
+     * Whether to erase the customer's personal data or keep the customer as is. Value enum:
+     * "approve", "reject".
+     */
+    "decision": "approve" | "reject" | (string & {});
+    /**
+     * Optional plain-text explanation visible to the buyer. Only allowed when decision is reject.
+     * Trimmed before storage; must contain 1 to 500 characters after trimming. `null` is not
+     * allowed. Reasons are erased if the customer is later deleted. minLength: 1.
+     */
+    "decision_reason"?: string;
+    /**
+     * When decision is approve, archive active and pending saved payment methods before erasure.
+     * Defaults to false. Subscriptions are canceled first when both options are selected. Saved on
+     * first approval; omit on retries or send the original value.
+     */
+    "remove_payment_methods"?: boolean;
+};
+/** The request body for: Resolve a customer deletion request. */
+export type ResolveCustomerDeletionRequestInput = {
+    /**
+     * When decision is approve, cancel every non-canceled subscription immediately before erasure.
+     * Defaults to false. Saved on first approval; omit on retries or send the original value.
+     */
+    "cancel_subscriptions"?: boolean;
+    /**
+     * Whether to erase the customer's personal data or keep the customer as is. Value enum:
+     * "approve", "reject".
+     */
+    "decision": "approve" | "reject";
+    /**
+     * Optional plain-text explanation visible to the buyer. Only allowed when decision is reject.
+     * Trimmed before storage; must contain 1 to 500 characters after trimming. `null` is not
+     * allowed. Reasons are erased if the customer is later deleted. minLength: 1.
+     */
+    "decision_reason"?: string;
+    /**
+     * When decision is approve, archive active and pending saved payment methods before erasure.
+     * Defaults to false. Subscriptions are canceled first when both options are selected. Saved on
+     * first approval; omit on retries or send the original value.
+     */
+    "remove_payment_methods"?: boolean;
+};
+/** The request body for: Resolve order inventory exception. */
+export type ResolveOrderInventoryExceptionRequestInput = {
+    /**
+     * Your note explaining this action. Leading and trailing whitespace is removed; the remaining
+     * note can contain at most 500 characters. minLength: 1.
+     */
+    "reason_message"?: string;
+};
+/** The modifier selections for one payment link line item when resolving a payment link. */
+export type ResolvePaymentLinkLineItemModifiers = {
+    /**
+     * The buyer's modifier selections for the line item. Required, and `null` is not accepted.
+     * Send an empty array when the buyer chose none. [] (Value): {@link
+     * PublicCatalogModifierRequest}. A buyer's modifier choice for one line of a checkout started
+     * without an API key.
+     */
+    "modifiers"?: Array<PublicCatalogModifierRequest>;
+};
+/** The modifier selections for one payment link line item when resolving a payment link. */
+export type ResolvePaymentLinkLineItemModifiersInput = {
+    /**
+     * The buyer's modifier selections for the line item. Required, and `null` is not accepted.
+     * Send an empty array when the buyer chose none. [] (Value): {@link
+     * PublicCatalogModifierRequestInput}. A buyer's modifier choice for one line of a checkout
+     * started without an API key.
+     */
+    "modifiers"?: Array<PublicCatalogModifierRequestInput>;
+};

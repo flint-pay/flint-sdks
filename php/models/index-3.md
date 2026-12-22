@@ -1,9 +1,7 @@
 [Model index](../MODELS.md)
 
-# BuyerPaymentIntentListResponseInput to CancelPayoutRequestInput
+# BuyerPaymentMethodInput to CancelReturnDispositionResponseInput
 
-- [BuyerPaymentIntentListResponseInput](BuyerPaymentIntentListResponseInput.md)
-- [BuyerPaymentIntentResponseInput](BuyerPaymentIntentResponseInput.md)
 - [BuyerPaymentMethodInput](BuyerPaymentMethodInput.md)
 - [BuyerPaymentMethodListResponseInput](BuyerPaymentMethodListResponseInput.md)
 - [BuyerPaymentMethodResponseInput](BuyerPaymentMethodResponseInput.md)
@@ -102,4 +100,6 @@
 - [CancelOrderPaymentAttemptResultInput](CancelOrderPaymentAttemptResultInput.md)
 - [CancelPaymentIntentRequestInput](CancelPaymentIntentRequestInput.md)
 - [CancelPayoutRequestInput](CancelPayoutRequestInput.md)
+- [CancelReturnDispositionRequestInput](CancelReturnDispositionRequestInput.md)
+- [CancelReturnDispositionResponseInput](CancelReturnDispositionResponseInput.md)
 
