@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# DeliveryFulfillmentDetailsPreviousAttributes to PaymentSplitCanceledEventData
+# WebhookSnapshotFulfillmentLineItemPreviousAttributes to PaymentSplitReversalPreviousAttributes
 
+- [WebhookSnapshotFulfillmentLineItemPreviousAttributes](WebhookSnapshotFulfillmentLineItemPreviousAttributes.md)
 - [DeliveryFulfillmentDetailsPreviousAttributes](DeliveryFulfillmentDetailsPreviousAttributes.md)
 - [FulfillmentOutcomePreviousAttributes](FulfillmentOutcomePreviousAttributes.md)
 - [ExpandedPackageSummaryPreviousAttributes](ExpandedPackageSummaryPreviousAttributes.md)
@@ -14,6 +15,7 @@
 - [OrderGiftCardAllocationPreviousAttributes](OrderGiftCardAllocationPreviousAttributes.md)
 - [OrderGiftCardEstimatePreviousAttributes](OrderGiftCardEstimatePreviousAttributes.md)
 - [OrderGiftCardSettlementPreviousAttributes](OrderGiftCardSettlementPreviousAttributes.md)
+- [OrderGiftCardSelectionPreviousAttributes](OrderGiftCardSelectionPreviousAttributes.md)
 - [InventoryRoutingSourcePreviousAttributes](InventoryRoutingSourcePreviousAttributes.md)
 - [BundleComponentVariantSummaryPreviousAttributes](BundleComponentVariantSummaryPreviousAttributes.md)
 - [BundleComponentPreviousAttributes](BundleComponentPreviousAttributes.md)
@@ -100,6 +102,4 @@
 - [PartnerAppUpdatedEventRequest](PartnerAppUpdatedEventRequest.md)
 - [PaymentSplitCanceledEventDataObject](PaymentSplitCanceledEventDataObject.md)
 - [PaymentSplitReversalPreviousAttributes](PaymentSplitReversalPreviousAttributes.md)
-- [PaymentSplitCanceledEventDataPreviousAttributes](PaymentSplitCanceledEventDataPreviousAttributes.md)
-- [PaymentSplitCanceledEventData](PaymentSplitCanceledEventData.md)
 

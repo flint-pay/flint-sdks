@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# InventoryReceipt to BuyerReturnPreviewResponseDataEligibilityEligibilitySelectionLineItemsLineItemsItem
+# InventoryReceiptLine to BuyerReturnPreviewResponseDataEligibilityEligibilitySelectionAllRemainingFulfilled
 
+- [InventoryReceiptLine](InventoryReceiptLine.md)
 - [InventoryReceipt](InventoryReceipt.md)
 - [InventoryReceiptResult](InventoryReceiptResult.md)
 - [InvoiceManualPayment](InvoiceManualPayment.md)
@@ -101,5 +102,4 @@
 - [BuyerReturnRefundEstimate](BuyerReturnRefundEstimate.md)
 - [BuyerReturnPreviewResponseDataEligibilityEligibilitySelectionAllRemainingFulfilledLineItemsItem](BuyerReturnPreviewResponseDataEligibilityEligibilitySelectionAllRemainingFulfilledLineItemsItem.md)
 - [BuyerReturnPreviewResponseDataEligibilityEligibilitySelectionAllRemainingFulfilled](BuyerReturnPreviewResponseDataEligibilityEligibilitySelectionAllRemainingFulfilled.md)
-- [BuyerReturnPreviewResponseDataEligibilityEligibilitySelectionLineItemsLineItemsItem](BuyerReturnPreviewResponseDataEligibilityEligibilitySelectionLineItemsLineItemsItem.md)
 

@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# BalanceReservePolicyFixed to ReadinessMerchantAccountSessionPreviousAttributes
+# BalanceReservePolicyFixedAmountMoney to PaymentAttemptGiftCardRedemptionPreviousAttributes
 
+- [BalanceReservePolicyFixedAmountMoney](BalanceReservePolicyFixedAmountMoney.md)
 - [BalanceReservePolicyFixed](BalanceReservePolicyFixed.md)
 - [BalanceReservePolicyRollingAmountMoney](BalanceReservePolicyRollingAmountMoney.md)
 - [BalanceReservePolicyRolling](BalanceReservePolicyRolling.md)
@@ -101,5 +102,4 @@
 - [CheckoutSessionPlacedEventDataObject](CheckoutSessionPlacedEventDataObject.md)
 - [MoneyValuePreviousAttributes](MoneyValuePreviousAttributes.md)
 - [PaymentAttemptGiftCardRedemptionPreviousAttributes](PaymentAttemptGiftCardRedemptionPreviousAttributes.md)
-- [ReadinessMerchantAccountSessionPreviousAttributes](ReadinessMerchantAccountSessionPreviousAttributes.md)
 

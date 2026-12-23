@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# ReturnShipmentLineItemAllocation to RefundWithGiftCardCodesLineItemAllocationsItemAdjustmentsItemRemainingMoney
+# OrderEditPreview to RefundWithGiftCardCodesLineItemAllocationsItemAdjustmentsItemRefundedMoney
 
+- [OrderEditPreview](OrderEditPreview.md)
 - [ReturnShipmentLineItemAllocation](ReturnShipmentLineItemAllocation.md)
 - [Package](Package.md)
 - [PackageItem](PackageItem.md)
@@ -101,5 +102,4 @@
 - [RefundWithGiftCardCodesLineItemAllocationsItemAdjustmentsItemAmountMoney](RefundWithGiftCardCodesLineItemAllocationsItemAdjustmentsItemAmountMoney.md)
 - [RefundWithGiftCardCodesLineItemAllocationsItemAdjustmentsItemReason](RefundWithGiftCardCodesLineItemAllocationsItemAdjustmentsItemReason.md)
 - [RefundWithGiftCardCodesLineItemAllocationsItemAdjustmentsItemRefundedMoney](RefundWithGiftCardCodesLineItemAllocationsItemAdjustmentsItemRefundedMoney.md)
-- [RefundWithGiftCardCodesLineItemAllocationsItemAdjustmentsItemRemainingMoney](RefundWithGiftCardCodesLineItemAllocationsItemAdjustmentsItemRemainingMoney.md)
 

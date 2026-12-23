@@ -73,7 +73,7 @@ final class ShopUpdatedInstalledMerchantsEventDataObject extends Model {
      */
     public function getExternalReferenceId(): string|null { return $this->get('external_reference_id'); }
     public function hasExternalReferenceId(): bool { return $this->has('external_reference_id'); }
-    /** Readable address. Null when a handle has not been assigned.
+    /** The current live shop handle. Null when the shop uses its ID in the address.
      * @return string|null
      */
     public function getHandle(): string|null { return $this->get('handle'); }
@@ -158,7 +158,7 @@ final class ShopUpdatedInstalledMerchantsEventDataObject extends Model {
      */
     public function getUpdatedAt(): string { return $this->get('updated_at'); }
     public function hasUpdatedAt(): bool { return $this->has('updated_at'); }
-    /** The hosted shop address. Live shops use the merchant's healthy custom checkout hostname when available.
+    /** The hosted address at /shop/{handle} or /shop/{shop_id}. Live shops use the merchant's healthy custom checkout hostname when available.
      * @return string
      */
     public function getUrl(): string { return $this->get('url'); }

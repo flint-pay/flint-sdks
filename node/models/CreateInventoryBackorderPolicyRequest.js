@@ -1,7 +1,7 @@
-import { d9904 as c0, d9905 as c1 } from '../descriptors/data/456.js?sdk=6bd22e863c97dc007cdfffc88e81d1f1d904059d5c3528fc7f5d382223c84843';
-import { d9904 as d9904 } from '../descriptors/data/456.js?sdk=6bd22e863c97dc007cdfffc88e81d1f1d904059d5c3528fc7f5d382223c84843';
+import { d9902 as c0, d9903 as c1 } from '../descriptors/data/455.js?sdk=f8a1395fb0776474dd2170888d750d905fc77cfa15ee13aff70881317c000e9c';
+import { d9902 as d9902 } from '../descriptors/data/455.js?sdk=f8a1395fb0776474dd2170888d750d905fc77cfa15ee13aff70881317c000e9c';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d9904;
+const read = d9902;
 let prepared;
 function codec() { return prepared ??= preparedCodec(read(), {["CreateInventoryBackorderPolicyRequest"]:c0(),["InventoryBackorderPolicyRequest"]:c1()}); }
 export { codec as _validate };

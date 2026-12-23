@@ -43,6 +43,8 @@ const cases = [
   { label: "payment recorded before 8.0.0", operation: "payOrder", status: 200, reply: beforeStable(example("payOrder", 200)) },
   { label: "checkout session recorded before 8.0.0", operation: "createCheckoutSession", status: 200,
     reply: edited(example("createCheckoutSession", 200), ({ data }) => { delete data.completion_outcome; delete data.subscription_ids; }) },
+  { label: "settings recorded before home_shop_id", operation: "updateSettings", status: 200,
+    reply: edited(example("updateSettings", 200), ({ data }) => { delete data.checkout.home_shop_id; }) },
   { label: "carry-out handover without a type", operation: "getOrder", status: 200, handover: { type: null, location: "loc_01KEZF7C00CMHRRYA3MV996JB2" },
     reply: edited(example("getOrder", 200), ({ data }) => { data.handover = { location_id: "loc_01KEZF7C00CMHRRYA3MV996JB2" }; }) },
   { label: "carry-out handover", operation: "getOrder", status: 200, handover: { type: "carry_out", location: "loc_01KEZF7C00CMHRRYA3MV996JB2" },

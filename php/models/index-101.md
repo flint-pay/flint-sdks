@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# PromotionArchivedInstalledMerchantsEventDataPreviousAttributes to ReaderConnectivityPreviousAttributes
+# PromotionArchivedInstalledMerchantsEventDataObjectApplicationMethodBuyXGetY to PromotionCodeUpdatedInstalledMerchantsEvent
 
+- [PromotionArchivedInstalledMerchantsEventDataObjectApplicationMethodBuyXGetY](PromotionArchivedInstalledMerchantsEventDataObjectApplicationMethodBuyXGetY.md)
+- [PromotionArchivedInstalledMerchantsEventDataObject](PromotionArchivedInstalledMerchantsEventDataObject.md)
 - [PromotionArchivedInstalledMerchantsEventDataPreviousAttributes](PromotionArchivedInstalledMerchantsEventDataPreviousAttributes.md)
 - [PromotionArchivedInstalledMerchantsEventData](PromotionArchivedInstalledMerchantsEventData.md)
 - [PromotionArchivedInstalledMerchantsEventSource](PromotionArchivedInstalledMerchantsEventSource.md)
@@ -100,6 +102,4 @@
 - [PromotionCodeUpdatedInstalledMerchantsEventData](PromotionCodeUpdatedInstalledMerchantsEventData.md)
 - [PromotionCodeUpdatedInstalledMerchantsEventSource](PromotionCodeUpdatedInstalledMerchantsEventSource.md)
 - [PromotionCodeUpdatedInstalledMerchantsEvent](PromotionCodeUpdatedInstalledMerchantsEvent.md)
-- [ReaderArchivedMerchantEventDataObject](ReaderArchivedMerchantEventDataObject.md)
-- [ReaderConnectivityPreviousAttributes](ReaderConnectivityPreviousAttributes.md)
 

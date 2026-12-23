@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# InvoiceDeliveryAttemptSentMerchantEventRequest to LicenseKeyDisabledInstalledMerchantsEventDataObject
+# InvoiceDeliveryAttemptSentMerchantEventDataPreviousAttributes to LicenseKeyDisabledMerchantEventRequest
 
+- [InvoiceDeliveryAttemptSentMerchantEventDataPreviousAttributes](InvoiceDeliveryAttemptSentMerchantEventDataPreviousAttributes.md)
+- [InvoiceDeliveryAttemptSentMerchantEventData](InvoiceDeliveryAttemptSentMerchantEventData.md)
 - [InvoiceDeliveryAttemptSentMerchantEventRequest](InvoiceDeliveryAttemptSentMerchantEventRequest.md)
 - [InvoiceDeliveryAttemptSentMerchantEvent](InvoiceDeliveryAttemptSentMerchantEvent.md)
 - [InvoiceDeliveryAttemptSentInstalledMerchantsEventDataObject](InvoiceDeliveryAttemptSentInstalledMerchantsEventDataObject.md)
@@ -100,6 +102,4 @@
 - [LicenseKeyDisabledMerchantEventDataPreviousAttributes](LicenseKeyDisabledMerchantEventDataPreviousAttributes.md)
 - [LicenseKeyDisabledMerchantEventData](LicenseKeyDisabledMerchantEventData.md)
 - [LicenseKeyDisabledMerchantEventRequest](LicenseKeyDisabledMerchantEventRequest.md)
-- [LicenseKeyDisabledMerchantEvent](LicenseKeyDisabledMerchantEvent.md)
-- [LicenseKeyDisabledInstalledMerchantsEventDataObject](LicenseKeyDisabledInstalledMerchantsEventDataObject.md)
 

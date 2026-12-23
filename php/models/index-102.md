@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# ReaderArchivedMerchantEventDataPreviousAttributes to ReturnLineItemValuePreviousAttributes
+# ReaderArchivedMerchantEventDataObject to FulfillmentPreviousAttributes
 
+- [ReaderArchivedMerchantEventDataObject](ReaderArchivedMerchantEventDataObject.md)
+- [ReaderConnectivityPreviousAttributes](ReaderConnectivityPreviousAttributes.md)
 - [ReaderArchivedMerchantEventDataPreviousAttributes](ReaderArchivedMerchantEventDataPreviousAttributes.md)
 - [ReaderArchivedMerchantEventData](ReaderArchivedMerchantEventData.md)
 - [ReaderArchivedMerchantEventRequest](ReaderArchivedMerchantEventRequest.md)
@@ -100,6 +102,4 @@
 - [ReturnLineItemEligibilityPreviousAttributes](ReturnLineItemEligibilityPreviousAttributes.md)
 - [FulfillmentLineItemPreviousAttributes](FulfillmentLineItemPreviousAttributes.md)
 - [FulfillmentPreviousAttributes](FulfillmentPreviousAttributes.md)
-- [ReturnReasonPreviousAttributes](ReturnReasonPreviousAttributes.md)
-- [ReturnLineItemValuePreviousAttributes](ReturnLineItemValuePreviousAttributes.md)
 

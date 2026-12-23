@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# DeliveryRateCallbackUpdatedMerchantEventRequest to DisputeLostMerchantEvent
+# DeliveryRateCallbackUpdatedMerchantEventDataPreviousAttributes to DisputeLostMerchantEventData
 
+- [DeliveryRateCallbackUpdatedMerchantEventDataPreviousAttributes](DeliveryRateCallbackUpdatedMerchantEventDataPreviousAttributes.md)
+- [DeliveryRateCallbackUpdatedMerchantEventData](DeliveryRateCallbackUpdatedMerchantEventData.md)
 - [DeliveryRateCallbackUpdatedMerchantEventRequest](DeliveryRateCallbackUpdatedMerchantEventRequest.md)
 - [DeliveryRateCallbackUpdatedMerchantEvent](DeliveryRateCallbackUpdatedMerchantEvent.md)
 - [DeliveryRateCallbackUpdatedInstalledMerchantsEventDataObject](DeliveryRateCallbackUpdatedInstalledMerchantsEventDataObject.md)
@@ -100,6 +102,4 @@
 - [DisputeLostMerchantEventDataObject](DisputeLostMerchantEventDataObject.md)
 - [DisputeLostMerchantEventDataPreviousAttributes](DisputeLostMerchantEventDataPreviousAttributes.md)
 - [DisputeLostMerchantEventData](DisputeLostMerchantEventData.md)
-- [DisputeLostMerchantEventRequest](DisputeLostMerchantEventRequest.md)
-- [DisputeLostMerchantEvent](DisputeLostMerchantEvent.md)
 

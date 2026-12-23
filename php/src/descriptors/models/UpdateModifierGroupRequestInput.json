@@ -1,1 +1,1 @@
-{"shared":"UpdateModifierGroupRequest","dependencies":["MetadataRequest","ModifierRequest","MoneyValue","SharedCodec3356","SharedCodec3357","SharedCodec3358","SharedCodec3412","SharedCodec3420","SharedCodec3421","UpdateModifierGroupRequest"]}
+{"shared":"UpdateModifierGroupRequest","dependencies":["MetadataRequest","ModifierRequest","MoneyValue","SharedCodec3355","SharedCodec3356","SharedCodec3357","SharedCodec3411","SharedCodec3419","SharedCodec3420","UpdateModifierGroupRequest"]}

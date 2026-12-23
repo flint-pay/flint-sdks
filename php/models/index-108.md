@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# SubscriptionPaymentRetryCreatedMerchantEventRequest to TicketVoidedInstalledMerchantsEvent
+# SubscriptionPaymentRetryCreatedMerchantEventDataObject to TicketVoidedInstalledMerchantsEvent
 
+- [SubscriptionPaymentRetryCreatedMerchantEventDataObject](SubscriptionPaymentRetryCreatedMerchantEventDataObject.md)
+- [SubscriptionPaymentRetryCreatedMerchantEventData](SubscriptionPaymentRetryCreatedMerchantEventData.md)
 - [SubscriptionPaymentRetryCreatedMerchantEventRequest](SubscriptionPaymentRetryCreatedMerchantEventRequest.md)
 - [SubscriptionPaymentRetryCreatedMerchantEvent](SubscriptionPaymentRetryCreatedMerchantEvent.md)
 - [SubscriptionPaymentRetryCreatedInstalledMerchantsEventDataObject](SubscriptionPaymentRetryCreatedInstalledMerchantsEventDataObject.md)

@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# LoyaltyAccountArchivedInstalledMerchantsEventSource to LoyaltyRewardUpdatedMerchantEventDataPreviousAttributes
+# LoyaltyAccountArchivedInstalledMerchantsEventDataPreviousAttributes to LoyaltyRewardCreatedInstalledMerchantsEvent
 
+- [LoyaltyAccountArchivedInstalledMerchantsEventDataPreviousAttributes](LoyaltyAccountArchivedInstalledMerchantsEventDataPreviousAttributes.md)
+- [LoyaltyAccountArchivedInstalledMerchantsEventData](LoyaltyAccountArchivedInstalledMerchantsEventData.md)
 - [LoyaltyAccountArchivedInstalledMerchantsEventSource](LoyaltyAccountArchivedInstalledMerchantsEventSource.md)
 - [LoyaltyAccountArchivedInstalledMerchantsEvent](LoyaltyAccountArchivedInstalledMerchantsEvent.md)
 - [LoyaltyAccountCreatedMerchantEventDataObject](LoyaltyAccountCreatedMerchantEventDataObject.md)
@@ -100,6 +102,4 @@
 - [LoyaltyRewardCreatedInstalledMerchantsEventData](LoyaltyRewardCreatedInstalledMerchantsEventData.md)
 - [LoyaltyRewardCreatedInstalledMerchantsEventSource](LoyaltyRewardCreatedInstalledMerchantsEventSource.md)
 - [LoyaltyRewardCreatedInstalledMerchantsEvent](LoyaltyRewardCreatedInstalledMerchantsEvent.md)
-- [LoyaltyRewardUpdatedMerchantEventDataObject](LoyaltyRewardUpdatedMerchantEventDataObject.md)
-- [LoyaltyRewardUpdatedMerchantEventDataPreviousAttributes](LoyaltyRewardUpdatedMerchantEventDataPreviousAttributes.md)
 

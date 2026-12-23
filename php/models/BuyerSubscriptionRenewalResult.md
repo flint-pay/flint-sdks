@@ -28,7 +28,7 @@ Field definitions: [OrderResponse.data.authorization_amounts](../models/OrderRes
 
 ### BuyerSubscriptionRenewalResult.order.available_store_credit[]
 
-Declared alternatives: [OrderResponse.data.available_store_credit[]](../models/OrderResponse.md#orderresponsedataavailable_store_credit).
+Field definitions: [OrderResponse.data.available_store_credit[]](../models/OrderResponse.md#orderresponsedataavailable_store_credit).
 
 ### BuyerSubscriptionRenewalResult.order.buyer_actions[]
 
@@ -68,7 +68,7 @@ Field definitions: [OrderResponse.data.gift_card_settlements[]](../models/OrderR
 
 ### BuyerSubscriptionRenewalResult.order.gift_cards[]
 
-Declared alternatives: [OrderResponse.data.available_store_credit[]](../models/OrderResponse.md#orderresponsedataavailable_store_credit).
+Field definitions: [OrderResponse.data.available_store_credit[]](../models/OrderResponse.md#orderresponsedataavailable_store_credit).
 
 ### BuyerSubscriptionRenewalResult.order.line_items[]
 

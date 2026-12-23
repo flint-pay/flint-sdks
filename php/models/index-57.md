@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# BuyerReturnPreviewResponseDataEligibilityEligibilitySelectionLineItems to OrderEditPreview
+# BuyerReturnPreviewResponseDataEligibilityEligibilitySelectionLineItemsLineItemsItem to OrderEditRemoval
 
+- [BuyerReturnPreviewResponseDataEligibilityEligibilitySelectionLineItemsLineItemsItem](BuyerReturnPreviewResponseDataEligibilityEligibilitySelectionLineItemsLineItemsItem.md)
 - [BuyerReturnPreviewResponseDataEligibilityEligibilitySelectionLineItems](BuyerReturnPreviewResponseDataEligibilityEligibilitySelectionLineItems.md)
 - [BuyerReturnPreviewResponseDataEligibilityEligibility](BuyerReturnPreviewResponseDataEligibilityEligibility.md)
 - [BuyerReturnPreviewResponseDataEligibilityResolutionAdjustmentsItemAppliedAmountMoney](BuyerReturnPreviewResponseDataEligibilityResolutionAdjustmentsItemAppliedAmountMoney.md)
@@ -101,5 +102,4 @@
 - [CreateOrderEditResult](CreateOrderEditResult.md)
 - [OrderEditPreviewAddition](OrderEditPreviewAddition.md)
 - [OrderEditRemoval](OrderEditRemoval.md)
-- [OrderEditPreview](OrderEditPreview.md)
 

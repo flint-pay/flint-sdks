@@ -14,6 +14,7 @@
 | `background_color` | Optional | string or null | Page background color from branding settings, as a six-digit hex value such as `#ffffff`. `background_color`: [declared alternatives](../models/CheckoutThemePreviousAttributes.md#checkoutthemepreviousattributesbackground_color). |
 | `corner_radius` | Optional | integer or null | Corner radius in pixels from branding settings, from 0 to 32. 0 is a square corner. `corner_radius`: [declared alternatives](../models/CheckoutThemePreviousAttributes.md#checkoutthemepreviousattributescorner_radius). |
 | `font_family` | Optional | string or null | Font family from branding settings. New values may be added. Values: `"instrument_sans"`, `"system_sans"`, `"system_serif"`, `"monospace"`. `font_family`: [declared alternatives](../models/CheckoutThemePreviousAttributes.md#checkoutthemepreviousattributesfont_family). |
+| `header_style` | Optional | string or null | Header style from branding settings. Returned on checkout sessions and public payment links and shops. Omitted for icon_and_name. A checkout session keeps the style it took at creation. Public payment links and shops use the current setting. Values: `"icon_and_name"`, `"logo"`. `header_style`: [declared alternatives](../models/CheckoutThemePreviousAttributes.md#checkoutthemepreviousattributesheader_style). |
 | `primary_color` | Optional | string or null | Primary color, from the session or link theme, or from branding settings. `primary_color`: [declared alternatives](../models/CheckoutThemePreviousAttributes.md#checkoutthemepreviousattributesprimary_color). |
 | `text_color` | Optional | string or null | Text color from branding settings, as a six-digit hex value. `text_color`: [declared alternatives](../models/CheckoutThemePreviousAttributes.md#checkoutthemepreviousattributestext_color). |
 | `title` | Optional | string or null | Title shown in place of the merchant's business name. `title`: [declared alternatives](../models/CheckoutThemePreviousAttributes.md#checkoutthemepreviousattributestitle). |
@@ -73,6 +74,20 @@ anyOf variant 1: Font family from branding settings. New values may be added..
 anyOf variant 2.
 
 - Value shape: null. Font family from branding settings. New values may be added. 
+
+### CheckoutThemePreviousAttributes.header_style
+
+### CheckoutThemePreviousAttributes.header_style variant 1
+
+anyOf variant 1: Header style from branding settings. Returned on checkout sessions and public payment links and shops. Omitted for icon_and_name. A checkout session keeps the style it took at creation. Public payment links and shops use the current setting..
+
+- Value shape: string. Header style from branding settings. Returned on checkout sessions and public payment links and shops. Omitted for icon_and_name. A checkout session keeps the style it took at creation. Public payment links and shops use the current setting. Values: `"icon_and_name"`, `"logo"`.
+
+### CheckoutThemePreviousAttributes.header_style variant 2
+
+anyOf variant 2.
+
+- Value shape: null. Header style from branding settings. Returned on checkout sessions and public payment links and shops. Omitted for icon_and_name. A checkout session keeps the style it took at creation. Public payment links and shops use the current setting. 
 
 ### CheckoutThemePreviousAttributes.primary_color
 

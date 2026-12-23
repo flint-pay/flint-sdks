@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# LoyaltyRewardUpdatedMerchantEventData to ModifierSetUpdatedMerchantEvent
+# LoyaltyRewardUpdatedMerchantEventDataObject to ModifierSetUpdatedMerchantEventData
 
+- [LoyaltyRewardUpdatedMerchantEventDataObject](LoyaltyRewardUpdatedMerchantEventDataObject.md)
+- [LoyaltyRewardUpdatedMerchantEventDataPreviousAttributes](LoyaltyRewardUpdatedMerchantEventDataPreviousAttributes.md)
 - [LoyaltyRewardUpdatedMerchantEventData](LoyaltyRewardUpdatedMerchantEventData.md)
 - [LoyaltyRewardUpdatedMerchantEventRequest](LoyaltyRewardUpdatedMerchantEventRequest.md)
 - [LoyaltyRewardUpdatedMerchantEvent](LoyaltyRewardUpdatedMerchantEvent.md)
@@ -100,6 +102,4 @@
 - [ModifierSetUpdatedMerchantEventDataObject](ModifierSetUpdatedMerchantEventDataObject.md)
 - [ModifierSetUpdatedMerchantEventDataPreviousAttributes](ModifierSetUpdatedMerchantEventDataPreviousAttributes.md)
 - [ModifierSetUpdatedMerchantEventData](ModifierSetUpdatedMerchantEventData.md)
-- [ModifierSetUpdatedMerchantEventRequest](ModifierSetUpdatedMerchantEventRequest.md)
-- [ModifierSetUpdatedMerchantEvent](ModifierSetUpdatedMerchantEvent.md)
 

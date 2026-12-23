@@ -150,12 +150,12 @@ export type Payout = {
      */
     "idempotency_key": string | null;
     /**
-     * What started the payout. Inbound payouts are always platform initiated. An outbound payout
-     * imported from your processor follows the processor: scheduled when it sent the payout
-     * automatically, otherwise manual. Only scheduled outbound payouts list their balance
-     * transactions through GET /v1/balance-transactions?payout_id=; other payouts return 409 with
-     * reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
-     * "scheduled", "platform", "other".
+     * What started the payout. Flint-sent outbound payouts and all inbound payouts are platform
+     * initiated. Outbound payouts started outside Flint are scheduled if sent automatically and
+     * manual otherwise. Only scheduled outbound payouts list their balance transactions through
+     * GET /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
+     * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
+     * "other".
      */
     "initiated_by": "manual" | "scheduled" | "platform" | "other" | (string & {});
     /** Merchant whose balance the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
@@ -242,9 +242,8 @@ export type Payout = {
      */
     "status": "pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {});
     /**
-     * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is pending
-     * unless it was scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
-     * [] (Value): string. Value enum: "cancel".
+     * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer cancel.
+     * [] enum: "cancel". [] (Value): string. Value enum: "cancel".
      */
     "supported_actions": Array<"cancel" | (string & {})>;
     /**
@@ -538,11 +537,11 @@ export type PayoutCanceledInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
      * created an older record is unknown. Filter its list with `idempotency_key` to find it.
      * Recorded payloads, including replayed responses and webhook events, can return `null`. To
      * find a key that a replay returns as `null`, read the resource. object.initiated_by
-     * (Required): string. What started the payout. Inbound payouts are always platform initiated.
-     * An outbound payout imported from your processor follows the processor: scheduled when it
-     * sent the payout automatically, otherwise manual. Only scheduled outbound payouts list their
-     * balance transactions through GET /v1/balance-transactions?payout_id=; other payouts return
-     * 409 with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
+     * (Required): string. What started the payout. Flint-sent outbound payouts and all inbound
+     * payouts are platform initiated. Outbound payouts started outside Flint are scheduled if sent
+     * automatically and manual otherwise. Only scheduled outbound payouts list their balance
+     * transactions through GET /v1/balance-transactions?payout_id=. Other payouts return 409 with
+     * reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
      * "scheduled", "platform", "other". object.merchant_id (Required): string. Merchant whose
      * balance the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.metadata
      * (Optional): {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys
@@ -598,14 +597,13 @@ export type PayoutCanceledInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
      * succeeded payout can still become failed if the bank returns the transfer, and canceled
      * means a manual payout was canceled while pending. Value enum: "pending", "in_transit",
      * "succeeded", "failed", "canceled". object.supported_actions (Required): Array of string.
-     * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is pending
-     * unless it was scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
-     * object.supported_actions[] (Value): string. Value enum: "cancel". object.trace_id
-     * (Optional): {@link PayoutTraceID}. The bank's trace number for the transfer, which your bank
-     * can use to locate it. Its status says whether the number is pending, available, or
-     * unsupported, and value holds the number when Flint has it. Absent when Flint has no trace
-     * information. A payout's bank trace ID, with whether it is pending, available, or
-     * unsupported. object.updated_at (Required): string. When the payout last changed. Format:
+     * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer cancel.
+     * [] enum: "cancel". object.supported_actions[] (Value): string. Value enum: "cancel".
+     * object.trace_id (Optional): {@link PayoutTraceID}. The bank's trace number for the transfer,
+     * which your bank can use to locate it. Its status says whether the number is pending,
+     * available, or unsupported, and value holds the number when Flint has it. Absent when Flint
+     * has no trace information. A payout's bank trace ID, with whether it is pending, available,
+     * or unsupported. object.updated_at (Required): string. When the payout last changed. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes (Optional): object. Previous
      * values of changed top-level fields in data.object, at this delivery's API version. Nested
      * changes include the whole previous top-level value. A value is null when the field was
@@ -698,16 +696,16 @@ export type PayoutCanceledInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
      * replayed responses and webhook events, can return `null`. To find a key that a replay
      * returns as `null`, read the resource. previous_attributes.idempotency_key.anyOf[2] (Value):
      * null. previous_attributes.initiated_by (Optional): string or null. What started the payout.
-     * Inbound payouts are always platform initiated. An outbound payout imported from your
-     * processor follows the processor: scheduled when it sent the payout automatically, otherwise
-     * manual. Only scheduled outbound payouts list their balance transactions through GET
-     * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+     * Flint-sent outbound payouts and all inbound payouts are platform initiated. Outbound payouts
+     * started outside Flint are scheduled if sent automatically and manual otherwise. Only
+     * scheduled outbound payouts list their balance transactions through GET
+     * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
      * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
      * "other". previous_attributes.initiated_by.anyOf[1] (Value): string. What started the payout.
-     * Inbound payouts are always platform initiated. An outbound payout imported from your
-     * processor follows the processor: scheduled when it sent the payout automatically, otherwise
-     * manual. Only scheduled outbound payouts list their balance transactions through GET
-     * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+     * Flint-sent outbound payouts and all inbound payouts are platform initiated. Outbound payouts
+     * started outside Flint are scheduled if sent automatically and manual otherwise. Only
+     * scheduled outbound payouts list their balance transactions through GET
+     * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
      * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
      * "other". previous_attributes.initiated_by.anyOf[2] (Value): null.
      * previous_attributes.merchant_id (Optional): string or null. Merchant whose balance the
@@ -798,11 +796,9 @@ export type PayoutCanceledInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
      * means a manual payout was canceled while pending. Value enum: "pending", "in_transit",
      * "succeeded", "failed", "canceled". previous_attributes.status.anyOf[2] (Value): null.
      * previous_attributes.supported_actions (Optional): Array of string or null. Lifecycle actions
-     * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
-     * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * Flint accepts now. Only pending manual outbound payouts can offer cancel. [] enum: "cancel".
      * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
-     * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
-     * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * Flint accepts now. Only pending manual outbound payouts can offer cancel. [] enum: "cancel".
      * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "cancel".
      * previous_attributes.supported_actions.anyOf[2] (Value): null. previous_attributes.trace_id
      * (Optional): {@link PayoutTraceIDPreviousAttributes} or null. The bank's trace number for the
@@ -860,15 +856,15 @@ export type PayoutCanceledInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
          * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
          * including replayed responses and webhook events, can return `null`. To find a key that a
          * replay returns as `null`, read the resource. initiated_by (Required): string. What
-         * started the payout. Inbound payouts are always platform initiated. An outbound payout
-         * imported from your processor follows the processor: scheduled when it sent the payout
-         * automatically, otherwise manual. Only scheduled outbound payouts list their balance
-         * transactions through GET /v1/balance-transactions?payout_id=; other payouts return 409
-         * with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
-         * "scheduled", "platform", "other". merchant_id (Required): string. Merchant whose balance
-         * the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional):
-         * {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting
-         * with flint_ are reserved for Flint, are not returned, and cannot be written through the
+         * started the payout. Flint-sent outbound payouts and all inbound payouts are platform
+         * initiated. Outbound payouts started outside Flint are scheduled if sent automatically
+         * and manual otherwise. Only scheduled outbound payouts list their balance transactions
+         * through GET /v1/balance-transactions?payout_id=. Other payouts return 409 with reason
+         * not_itemized. Unmapped sources are returned as other. Value enum: "manual", "scheduled",
+         * "platform", "other". merchant_id (Required): string. Merchant whose balance the payout
+         * changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional): {@link
+         * MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting with
+         * flint_ are reserved for Flint, are not returned, and cannot be written through the
          * public API. Caller-owned key-value data stored on a resource. Keys starting with flint_
          * are reserved for Flint and are not returned. Writes follow the limits on MetadataInput
          * and MetadataPatchInput; maps written before those limits may not satisfy them. method
@@ -920,15 +916,14 @@ export type PayoutCanceledInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
          * then succeeded or failed. A succeeded payout can still become failed if the bank returns
          * the transfer, and canceled means a manual payout was canceled while pending. Value enum:
          * "pending", "in_transit", "succeeded", "failed", "canceled". supported_actions
-         * (Required): Array of string. Lifecycle actions Flint accepts now. cancel is offered
-         * while an outbound payout is pending unless it was scheduled automatically. Inbound
-         * payouts offer no actions. [] enum: "cancel". supported_actions[] (Value): string. Value
-         * enum: "cancel". trace_id (Optional): {@link PayoutTraceID}. The bank's trace number for
-         * the transfer, which your bank can use to locate it. Its status says whether the number
-         * is pending, available, or unsupported, and value holds the number when Flint has it.
-         * Absent when Flint has no trace information. A payout's bank trace ID, with whether it is
-         * pending, available, or unsupported. updated_at (Required): string. When the payout last
-         * changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * (Required): Array of string. Lifecycle actions Flint accepts now. Only pending manual
+         * outbound payouts can offer cancel. [] enum: "cancel". supported_actions[] (Value):
+         * string. Value enum: "cancel". trace_id (Optional): {@link PayoutTraceID}. The bank's
+         * trace number for the transfer, which your bank can use to locate it. Its status says
+         * whether the number is pending, available, or unsupported, and value holds the number
+         * when Flint has it. Absent when Flint has no trace information. A payout's bank trace ID,
+         * with whether it is pending, available, or unsupported. updated_at (Required): string.
+         * When the payout last changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
          */
         "object": {
             /**
@@ -1029,12 +1024,12 @@ export type PayoutCanceledInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
              */
             "idempotency_key"?: string | null;
             /**
-             * What started the payout. Inbound payouts are always platform initiated. An outbound
-             * payout imported from your processor follows the processor: scheduled when it sent
-             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
-             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
-             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
-             * Value enum: "manual", "scheduled", "platform", "other".
+             * What started the payout. Flint-sent outbound payouts and all inbound payouts are
+             * platform initiated. Outbound payouts started outside Flint are scheduled if sent
+             * automatically and manual otherwise. Only scheduled outbound payouts list their
+             * balance transactions through GET /v1/balance-transactions?payout_id=. Other payouts
+             * return 409 with reason not_itemized. Unmapped sources are returned as other. Value
+             * enum: "manual", "scheduled", "platform", "other".
              */
             "initiated_by": "manual" | "scheduled" | "platform" | "other" | (string & {});
             /**
@@ -1129,9 +1124,8 @@ export type PayoutCanceledInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
              */
             "status": "pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {});
             /**
-             * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
-             * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
-             * enum: "cancel". [] (Value): string. Value enum: "cancel".
+             * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+             * cancel. [] enum: "cancel". [] (Value): string. Value enum: "cancel".
              */
             "supported_actions": Array<"cancel" | (string & {})>;
             /**
@@ -1226,17 +1220,17 @@ export type PayoutCanceledInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
          * an older record is unknown. Filter its list with `idempotency_key` to find it. Recorded
          * payloads, including replayed responses and webhook events, can return `null`. To find a
          * key that a replay returns as `null`, read the resource. idempotency_key.anyOf[2]
-         * (Value): null. initiated_by (Optional): string or null. What started the payout. Inbound
-         * payouts are always platform initiated. An outbound payout imported from your processor
-         * follows the processor: scheduled when it sent the payout automatically, otherwise
-         * manual. Only scheduled outbound payouts list their balance transactions through GET
-         * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+         * (Value): null. initiated_by (Optional): string or null. What started the payout.
+         * Flint-sent outbound payouts and all inbound payouts are platform initiated. Outbound
+         * payouts started outside Flint are scheduled if sent automatically and manual otherwise.
+         * Only scheduled outbound payouts list their balance transactions through GET
+         * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
          * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
-         * "other". initiated_by.anyOf[1] (Value): string. What started the payout. Inbound payouts
-         * are always platform initiated. An outbound payout imported from your processor follows
-         * the processor: scheduled when it sent the payout automatically, otherwise manual. Only
+         * "other". initiated_by.anyOf[1] (Value): string. What started the payout. Flint-sent
+         * outbound payouts and all inbound payouts are platform initiated. Outbound payouts
+         * started outside Flint are scheduled if sent automatically and manual otherwise. Only
          * scheduled outbound payouts list their balance transactions through GET
-         * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+         * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
          * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
          * "other". initiated_by.anyOf[2] (Value): null. merchant_id (Optional): string or null.
          * Merchant whose balance the payout changes. merchant_id.anyOf[1] (Value): string.
@@ -1317,13 +1311,11 @@ export type PayoutCanceledInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
          * the bank returns the transfer, and canceled means a manual payout was canceled while
          * pending. Value enum: "pending", "in_transit", "succeeded", "failed", "canceled".
          * status.anyOf[2] (Value): null. supported_actions (Optional): Array of string or null.
-         * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
-         * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
-         * enum: "cancel". supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
-         * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
-         * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
-         * supported_actions.anyOf[1][] (Value): string. Value enum: "cancel".
-         * supported_actions.anyOf[2] (Value): null. trace_id (Optional): {@link
+         * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+         * cancel. [] enum: "cancel". supported_actions.anyOf[1] (Value): Array of string.
+         * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+         * cancel. [] enum: "cancel". supported_actions.anyOf[1][] (Value): string. Value enum:
+         * "cancel". supported_actions.anyOf[2] (Value): null. trace_id (Optional): {@link
          * PayoutTraceIDPreviousAttributes} or null. The bank's trace number for the transfer,
          * which your bank can use to locate it. Its status says whether the number is pending,
          * available, or unsupported, and value holds the number when Flint has it. Absent when
@@ -1468,18 +1460,18 @@ export type PayoutCanceledInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
              */
             "idempotency_key"?: ((string) | (null));
             /**
-             * What started the payout. Inbound payouts are always platform initiated. An outbound
-             * payout imported from your processor follows the processor: scheduled when it sent
-             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
-             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
-             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
-             * Value enum: "manual", "scheduled", "platform", "other". anyOf[1] (Value): string.
-             * What started the payout. Inbound payouts are always platform initiated. An outbound
-             * payout imported from your processor follows the processor: scheduled when it sent
-             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
-             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
-             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
-             * Value enum: "manual", "scheduled", "platform", "other". anyOf[2] (Value): null.
+             * What started the payout. Flint-sent outbound payouts and all inbound payouts are
+             * platform initiated. Outbound payouts started outside Flint are scheduled if sent
+             * automatically and manual otherwise. Only scheduled outbound payouts list their
+             * balance transactions through GET /v1/balance-transactions?payout_id=. Other payouts
+             * return 409 with reason not_itemized. Unmapped sources are returned as other. Value
+             * enum: "manual", "scheduled", "platform", "other". anyOf[1] (Value): string. What
+             * started the payout. Flint-sent outbound payouts and all inbound payouts are platform
+             * initiated. Outbound payouts started outside Flint are scheduled if sent
+             * automatically and manual otherwise. Only scheduled outbound payouts list their
+             * balance transactions through GET /v1/balance-transactions?payout_id=. Other payouts
+             * return 409 with reason not_itemized. Unmapped sources are returned as other. Value
+             * enum: "manual", "scheduled", "platform", "other". anyOf[2] (Value): null.
              */
             "initiated_by"?: (("manual" | "scheduled" | "platform" | "other" | (string & {})) | (null));
             /**
@@ -1596,12 +1588,10 @@ export type PayoutCanceledInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
              */
             "status"?: (("pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {})) | (null));
             /**
-             * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
-             * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
-             * enum: "cancel". anyOf[1] (Value): Array of string. Lifecycle actions Flint accepts
-             * now. cancel is offered while an outbound payout is pending unless it was scheduled
-             * automatically. Inbound payouts offer no actions. [] enum: "cancel". anyOf[1][]
-             * (Value): string. Value enum: "cancel". anyOf[2] (Value): null.
+             * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+             * cancel. [] enum: "cancel". anyOf[1] (Value): Array of string. Lifecycle actions
+             * Flint accepts now. Only pending manual outbound payouts can offer cancel. [] enum:
+             * "cancel". anyOf[1][] (Value): string. Value enum: "cancel". anyOf[2] (Value): null.
              */
             "supported_actions"?: ((Array<"cancel" | (string & {})>) | (null));
             /**
@@ -1706,11 +1696,11 @@ export type PayoutCanceledMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
      * created an older record is unknown. Filter its list with `idempotency_key` to find it.
      * Recorded payloads, including replayed responses and webhook events, can return `null`. To
      * find a key that a replay returns as `null`, read the resource. object.initiated_by
-     * (Required): string. What started the payout. Inbound payouts are always platform initiated.
-     * An outbound payout imported from your processor follows the processor: scheduled when it
-     * sent the payout automatically, otherwise manual. Only scheduled outbound payouts list their
-     * balance transactions through GET /v1/balance-transactions?payout_id=; other payouts return
-     * 409 with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
+     * (Required): string. What started the payout. Flint-sent outbound payouts and all inbound
+     * payouts are platform initiated. Outbound payouts started outside Flint are scheduled if sent
+     * automatically and manual otherwise. Only scheduled outbound payouts list their balance
+     * transactions through GET /v1/balance-transactions?payout_id=. Other payouts return 409 with
+     * reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
      * "scheduled", "platform", "other". object.merchant_id (Required): string. Merchant whose
      * balance the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.metadata
      * (Optional): {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys
@@ -1766,14 +1756,13 @@ export type PayoutCanceledMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
      * succeeded payout can still become failed if the bank returns the transfer, and canceled
      * means a manual payout was canceled while pending. Value enum: "pending", "in_transit",
      * "succeeded", "failed", "canceled". object.supported_actions (Required): Array of string.
-     * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is pending
-     * unless it was scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
-     * object.supported_actions[] (Value): string. Value enum: "cancel". object.trace_id
-     * (Optional): {@link PayoutTraceID}. The bank's trace number for the transfer, which your bank
-     * can use to locate it. Its status says whether the number is pending, available, or
-     * unsupported, and value holds the number when Flint has it. Absent when Flint has no trace
-     * information. A payout's bank trace ID, with whether it is pending, available, or
-     * unsupported. object.updated_at (Required): string. When the payout last changed. Format:
+     * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer cancel.
+     * [] enum: "cancel". object.supported_actions[] (Value): string. Value enum: "cancel".
+     * object.trace_id (Optional): {@link PayoutTraceID}. The bank's trace number for the transfer,
+     * which your bank can use to locate it. Its status says whether the number is pending,
+     * available, or unsupported, and value holds the number when Flint has it. Absent when Flint
+     * has no trace information. A payout's bank trace ID, with whether it is pending, available,
+     * or unsupported. object.updated_at (Required): string. When the payout last changed. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes (Optional): object. Previous
      * values of changed top-level fields in data.object, at this delivery's API version. Nested
      * changes include the whole previous top-level value. A value is null when the field was
@@ -1866,16 +1855,16 @@ export type PayoutCanceledMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
      * replayed responses and webhook events, can return `null`. To find a key that a replay
      * returns as `null`, read the resource. previous_attributes.idempotency_key.anyOf[2] (Value):
      * null. previous_attributes.initiated_by (Optional): string or null. What started the payout.
-     * Inbound payouts are always platform initiated. An outbound payout imported from your
-     * processor follows the processor: scheduled when it sent the payout automatically, otherwise
-     * manual. Only scheduled outbound payouts list their balance transactions through GET
-     * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+     * Flint-sent outbound payouts and all inbound payouts are platform initiated. Outbound payouts
+     * started outside Flint are scheduled if sent automatically and manual otherwise. Only
+     * scheduled outbound payouts list their balance transactions through GET
+     * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
      * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
      * "other". previous_attributes.initiated_by.anyOf[1] (Value): string. What started the payout.
-     * Inbound payouts are always platform initiated. An outbound payout imported from your
-     * processor follows the processor: scheduled when it sent the payout automatically, otherwise
-     * manual. Only scheduled outbound payouts list their balance transactions through GET
-     * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+     * Flint-sent outbound payouts and all inbound payouts are platform initiated. Outbound payouts
+     * started outside Flint are scheduled if sent automatically and manual otherwise. Only
+     * scheduled outbound payouts list their balance transactions through GET
+     * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
      * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
      * "other". previous_attributes.initiated_by.anyOf[2] (Value): null.
      * previous_attributes.merchant_id (Optional): string or null. Merchant whose balance the
@@ -1966,11 +1955,9 @@ export type PayoutCanceledMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
      * means a manual payout was canceled while pending. Value enum: "pending", "in_transit",
      * "succeeded", "failed", "canceled". previous_attributes.status.anyOf[2] (Value): null.
      * previous_attributes.supported_actions (Optional): Array of string or null. Lifecycle actions
-     * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
-     * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * Flint accepts now. Only pending manual outbound payouts can offer cancel. [] enum: "cancel".
      * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
-     * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
-     * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * Flint accepts now. Only pending manual outbound payouts can offer cancel. [] enum: "cancel".
      * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "cancel".
      * previous_attributes.supported_actions.anyOf[2] (Value): null. previous_attributes.trace_id
      * (Optional): {@link PayoutTraceIDPreviousAttributes} or null. The bank's trace number for the
@@ -2028,15 +2015,15 @@ export type PayoutCanceledMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
          * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
          * including replayed responses and webhook events, can return `null`. To find a key that a
          * replay returns as `null`, read the resource. initiated_by (Required): string. What
-         * started the payout. Inbound payouts are always platform initiated. An outbound payout
-         * imported from your processor follows the processor: scheduled when it sent the payout
-         * automatically, otherwise manual. Only scheduled outbound payouts list their balance
-         * transactions through GET /v1/balance-transactions?payout_id=; other payouts return 409
-         * with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
-         * "scheduled", "platform", "other". merchant_id (Required): string. Merchant whose balance
-         * the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional):
-         * {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting
-         * with flint_ are reserved for Flint, are not returned, and cannot be written through the
+         * started the payout. Flint-sent outbound payouts and all inbound payouts are platform
+         * initiated. Outbound payouts started outside Flint are scheduled if sent automatically
+         * and manual otherwise. Only scheduled outbound payouts list their balance transactions
+         * through GET /v1/balance-transactions?payout_id=. Other payouts return 409 with reason
+         * not_itemized. Unmapped sources are returned as other. Value enum: "manual", "scheduled",
+         * "platform", "other". merchant_id (Required): string. Merchant whose balance the payout
+         * changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional): {@link
+         * MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting with
+         * flint_ are reserved for Flint, are not returned, and cannot be written through the
          * public API. Caller-owned key-value data stored on a resource. Keys starting with flint_
          * are reserved for Flint and are not returned. Writes follow the limits on MetadataInput
          * and MetadataPatchInput; maps written before those limits may not satisfy them. method
@@ -2088,15 +2075,14 @@ export type PayoutCanceledMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
          * then succeeded or failed. A succeeded payout can still become failed if the bank returns
          * the transfer, and canceled means a manual payout was canceled while pending. Value enum:
          * "pending", "in_transit", "succeeded", "failed", "canceled". supported_actions
-         * (Required): Array of string. Lifecycle actions Flint accepts now. cancel is offered
-         * while an outbound payout is pending unless it was scheduled automatically. Inbound
-         * payouts offer no actions. [] enum: "cancel". supported_actions[] (Value): string. Value
-         * enum: "cancel". trace_id (Optional): {@link PayoutTraceID}. The bank's trace number for
-         * the transfer, which your bank can use to locate it. Its status says whether the number
-         * is pending, available, or unsupported, and value holds the number when Flint has it.
-         * Absent when Flint has no trace information. A payout's bank trace ID, with whether it is
-         * pending, available, or unsupported. updated_at (Required): string. When the payout last
-         * changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * (Required): Array of string. Lifecycle actions Flint accepts now. Only pending manual
+         * outbound payouts can offer cancel. [] enum: "cancel". supported_actions[] (Value):
+         * string. Value enum: "cancel". trace_id (Optional): {@link PayoutTraceID}. The bank's
+         * trace number for the transfer, which your bank can use to locate it. Its status says
+         * whether the number is pending, available, or unsupported, and value holds the number
+         * when Flint has it. Absent when Flint has no trace information. A payout's bank trace ID,
+         * with whether it is pending, available, or unsupported. updated_at (Required): string.
+         * When the payout last changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
          */
         "object": {
             /**
@@ -2197,12 +2183,12 @@ export type PayoutCanceledMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
              */
             "idempotency_key"?: string | null;
             /**
-             * What started the payout. Inbound payouts are always platform initiated. An outbound
-             * payout imported from your processor follows the processor: scheduled when it sent
-             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
-             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
-             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
-             * Value enum: "manual", "scheduled", "platform", "other".
+             * What started the payout. Flint-sent outbound payouts and all inbound payouts are
+             * platform initiated. Outbound payouts started outside Flint are scheduled if sent
+             * automatically and manual otherwise. Only scheduled outbound payouts list their
+             * balance transactions through GET /v1/balance-transactions?payout_id=. Other payouts
+             * return 409 with reason not_itemized. Unmapped sources are returned as other. Value
+             * enum: "manual", "scheduled", "platform", "other".
              */
             "initiated_by": "manual" | "scheduled" | "platform" | "other" | (string & {});
             /**
@@ -2297,9 +2283,8 @@ export type PayoutCanceledMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
              */
             "status": "pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {});
             /**
-             * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
-             * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
-             * enum: "cancel". [] (Value): string. Value enum: "cancel".
+             * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+             * cancel. [] enum: "cancel". [] (Value): string. Value enum: "cancel".
              */
             "supported_actions": Array<"cancel" | (string & {})>;
             /**
@@ -2394,17 +2379,17 @@ export type PayoutCanceledMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
          * an older record is unknown. Filter its list with `idempotency_key` to find it. Recorded
          * payloads, including replayed responses and webhook events, can return `null`. To find a
          * key that a replay returns as `null`, read the resource. idempotency_key.anyOf[2]
-         * (Value): null. initiated_by (Optional): string or null. What started the payout. Inbound
-         * payouts are always platform initiated. An outbound payout imported from your processor
-         * follows the processor: scheduled when it sent the payout automatically, otherwise
-         * manual. Only scheduled outbound payouts list their balance transactions through GET
-         * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+         * (Value): null. initiated_by (Optional): string or null. What started the payout.
+         * Flint-sent outbound payouts and all inbound payouts are platform initiated. Outbound
+         * payouts started outside Flint are scheduled if sent automatically and manual otherwise.
+         * Only scheduled outbound payouts list their balance transactions through GET
+         * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
          * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
-         * "other". initiated_by.anyOf[1] (Value): string. What started the payout. Inbound payouts
-         * are always platform initiated. An outbound payout imported from your processor follows
-         * the processor: scheduled when it sent the payout automatically, otherwise manual. Only
+         * "other". initiated_by.anyOf[1] (Value): string. What started the payout. Flint-sent
+         * outbound payouts and all inbound payouts are platform initiated. Outbound payouts
+         * started outside Flint are scheduled if sent automatically and manual otherwise. Only
          * scheduled outbound payouts list their balance transactions through GET
-         * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+         * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
          * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
          * "other". initiated_by.anyOf[2] (Value): null. merchant_id (Optional): string or null.
          * Merchant whose balance the payout changes. merchant_id.anyOf[1] (Value): string.
@@ -2485,13 +2470,11 @@ export type PayoutCanceledMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
          * the bank returns the transfer, and canceled means a manual payout was canceled while
          * pending. Value enum: "pending", "in_transit", "succeeded", "failed", "canceled".
          * status.anyOf[2] (Value): null. supported_actions (Optional): Array of string or null.
-         * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
-         * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
-         * enum: "cancel". supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
-         * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
-         * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
-         * supported_actions.anyOf[1][] (Value): string. Value enum: "cancel".
-         * supported_actions.anyOf[2] (Value): null. trace_id (Optional): {@link
+         * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+         * cancel. [] enum: "cancel". supported_actions.anyOf[1] (Value): Array of string.
+         * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+         * cancel. [] enum: "cancel". supported_actions.anyOf[1][] (Value): string. Value enum:
+         * "cancel". supported_actions.anyOf[2] (Value): null. trace_id (Optional): {@link
          * PayoutTraceIDPreviousAttributes} or null. The bank's trace number for the transfer,
          * which your bank can use to locate it. Its status says whether the number is pending,
          * available, or unsupported, and value holds the number when Flint has it. Absent when
@@ -2636,18 +2619,18 @@ export type PayoutCanceledMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
              */
             "idempotency_key"?: ((string) | (null));
             /**
-             * What started the payout. Inbound payouts are always platform initiated. An outbound
-             * payout imported from your processor follows the processor: scheduled when it sent
-             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
-             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
-             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
-             * Value enum: "manual", "scheduled", "platform", "other". anyOf[1] (Value): string.
-             * What started the payout. Inbound payouts are always platform initiated. An outbound
-             * payout imported from your processor follows the processor: scheduled when it sent
-             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
-             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
-             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
-             * Value enum: "manual", "scheduled", "platform", "other". anyOf[2] (Value): null.
+             * What started the payout. Flint-sent outbound payouts and all inbound payouts are
+             * platform initiated. Outbound payouts started outside Flint are scheduled if sent
+             * automatically and manual otherwise. Only scheduled outbound payouts list their
+             * balance transactions through GET /v1/balance-transactions?payout_id=. Other payouts
+             * return 409 with reason not_itemized. Unmapped sources are returned as other. Value
+             * enum: "manual", "scheduled", "platform", "other". anyOf[1] (Value): string. What
+             * started the payout. Flint-sent outbound payouts and all inbound payouts are platform
+             * initiated. Outbound payouts started outside Flint are scheduled if sent
+             * automatically and manual otherwise. Only scheduled outbound payouts list their
+             * balance transactions through GET /v1/balance-transactions?payout_id=. Other payouts
+             * return 409 with reason not_itemized. Unmapped sources are returned as other. Value
+             * enum: "manual", "scheduled", "platform", "other". anyOf[2] (Value): null.
              */
             "initiated_by"?: (("manual" | "scheduled" | "platform" | "other" | (string & {})) | (null));
             /**
@@ -2764,12 +2747,10 @@ export type PayoutCanceledMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
              */
             "status"?: (("pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {})) | (null));
             /**
-             * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
-             * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
-             * enum: "cancel". anyOf[1] (Value): Array of string. Lifecycle actions Flint accepts
-             * now. cancel is offered while an outbound payout is pending unless it was scheduled
-             * automatically. Inbound payouts offer no actions. [] enum: "cancel". anyOf[1][]
-             * (Value): string. Value enum: "cancel". anyOf[2] (Value): null.
+             * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+             * cancel. [] enum: "cancel". anyOf[1] (Value): Array of string. Lifecycle actions
+             * Flint accepts now. Only pending manual outbound payouts can offer cancel. [] enum:
+             * "cancel". anyOf[1][] (Value): string. Value enum: "cancel". anyOf[2] (Value): null.
              */
             "supported_actions"?: ((Array<"cancel" | (string & {})>) | (null));
             /**
@@ -2964,11 +2945,11 @@ export type PayoutCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
      * created an older record is unknown. Filter its list with `idempotency_key` to find it.
      * Recorded payloads, including replayed responses and webhook events, can return `null`. To
      * find a key that a replay returns as `null`, read the resource. object.initiated_by
-     * (Required): string. What started the payout. Inbound payouts are always platform initiated.
-     * An outbound payout imported from your processor follows the processor: scheduled when it
-     * sent the payout automatically, otherwise manual. Only scheduled outbound payouts list their
-     * balance transactions through GET /v1/balance-transactions?payout_id=; other payouts return
-     * 409 with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
+     * (Required): string. What started the payout. Flint-sent outbound payouts and all inbound
+     * payouts are platform initiated. Outbound payouts started outside Flint are scheduled if sent
+     * automatically and manual otherwise. Only scheduled outbound payouts list their balance
+     * transactions through GET /v1/balance-transactions?payout_id=. Other payouts return 409 with
+     * reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
      * "scheduled", "platform", "other". object.merchant_id (Required): string. Merchant whose
      * balance the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.metadata
      * (Optional): {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys
@@ -3024,14 +3005,13 @@ export type PayoutCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
      * succeeded payout can still become failed if the bank returns the transfer, and canceled
      * means a manual payout was canceled while pending. Value enum: "pending", "in_transit",
      * "succeeded", "failed", "canceled". object.supported_actions (Required): Array of string.
-     * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is pending
-     * unless it was scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
-     * object.supported_actions[] (Value): string. Value enum: "cancel". object.trace_id
-     * (Optional): {@link PayoutTraceID}. The bank's trace number for the transfer, which your bank
-     * can use to locate it. Its status says whether the number is pending, available, or
-     * unsupported, and value holds the number when Flint has it. Absent when Flint has no trace
-     * information. A payout's bank trace ID, with whether it is pending, available, or
-     * unsupported. object.updated_at (Required): string. When the payout last changed. Format:
+     * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer cancel.
+     * [] enum: "cancel". object.supported_actions[] (Value): string. Value enum: "cancel".
+     * object.trace_id (Optional): {@link PayoutTraceID}. The bank's trace number for the transfer,
+     * which your bank can use to locate it. Its status says whether the number is pending,
+     * available, or unsupported, and value holds the number when Flint has it. Absent when Flint
+     * has no trace information. A payout's bank trace ID, with whether it is pending, available,
+     * or unsupported. object.updated_at (Required): string. When the payout last changed. Format:
      * date-time. Example: "2026-08-02T16:00:00Z".
      */
     "data"?: {
@@ -3079,15 +3059,15 @@ export type PayoutCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
          * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
          * including replayed responses and webhook events, can return `null`. To find a key that a
          * replay returns as `null`, read the resource. initiated_by (Required): string. What
-         * started the payout. Inbound payouts are always platform initiated. An outbound payout
-         * imported from your processor follows the processor: scheduled when it sent the payout
-         * automatically, otherwise manual. Only scheduled outbound payouts list their balance
-         * transactions through GET /v1/balance-transactions?payout_id=; other payouts return 409
-         * with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
-         * "scheduled", "platform", "other". merchant_id (Required): string. Merchant whose balance
-         * the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional):
-         * {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting
-         * with flint_ are reserved for Flint, are not returned, and cannot be written through the
+         * started the payout. Flint-sent outbound payouts and all inbound payouts are platform
+         * initiated. Outbound payouts started outside Flint are scheduled if sent automatically
+         * and manual otherwise. Only scheduled outbound payouts list their balance transactions
+         * through GET /v1/balance-transactions?payout_id=. Other payouts return 409 with reason
+         * not_itemized. Unmapped sources are returned as other. Value enum: "manual", "scheduled",
+         * "platform", "other". merchant_id (Required): string. Merchant whose balance the payout
+         * changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional): {@link
+         * MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting with
+         * flint_ are reserved for Flint, are not returned, and cannot be written through the
          * public API. Caller-owned key-value data stored on a resource. Keys starting with flint_
          * are reserved for Flint and are not returned. Writes follow the limits on MetadataInput
          * and MetadataPatchInput; maps written before those limits may not satisfy them. method
@@ -3139,15 +3119,14 @@ export type PayoutCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
          * then succeeded or failed. A succeeded payout can still become failed if the bank returns
          * the transfer, and canceled means a manual payout was canceled while pending. Value enum:
          * "pending", "in_transit", "succeeded", "failed", "canceled". supported_actions
-         * (Required): Array of string. Lifecycle actions Flint accepts now. cancel is offered
-         * while an outbound payout is pending unless it was scheduled automatically. Inbound
-         * payouts offer no actions. [] enum: "cancel". supported_actions[] (Value): string. Value
-         * enum: "cancel". trace_id (Optional): {@link PayoutTraceID}. The bank's trace number for
-         * the transfer, which your bank can use to locate it. Its status says whether the number
-         * is pending, available, or unsupported, and value holds the number when Flint has it.
-         * Absent when Flint has no trace information. A payout's bank trace ID, with whether it is
-         * pending, available, or unsupported. updated_at (Required): string. When the payout last
-         * changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * (Required): Array of string. Lifecycle actions Flint accepts now. Only pending manual
+         * outbound payouts can offer cancel. [] enum: "cancel". supported_actions[] (Value):
+         * string. Value enum: "cancel". trace_id (Optional): {@link PayoutTraceID}. The bank's
+         * trace number for the transfer, which your bank can use to locate it. Its status says
+         * whether the number is pending, available, or unsupported, and value holds the number
+         * when Flint has it. Absent when Flint has no trace information. A payout's bank trace ID,
+         * with whether it is pending, available, or unsupported. updated_at (Required): string.
+         * When the payout last changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
          */
         "object": {
             /**
@@ -3248,12 +3227,12 @@ export type PayoutCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
              */
             "idempotency_key"?: string | null;
             /**
-             * What started the payout. Inbound payouts are always platform initiated. An outbound
-             * payout imported from your processor follows the processor: scheduled when it sent
-             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
-             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
-             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
-             * Value enum: "manual", "scheduled", "platform", "other".
+             * What started the payout. Flint-sent outbound payouts and all inbound payouts are
+             * platform initiated. Outbound payouts started outside Flint are scheduled if sent
+             * automatically and manual otherwise. Only scheduled outbound payouts list their
+             * balance transactions through GET /v1/balance-transactions?payout_id=. Other payouts
+             * return 409 with reason not_itemized. Unmapped sources are returned as other. Value
+             * enum: "manual", "scheduled", "platform", "other".
              */
             "initiated_by": "manual" | "scheduled" | "platform" | "other" | (string & {});
             /**
@@ -3348,9 +3327,8 @@ export type PayoutCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
              */
             "status": "pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {});
             /**
-             * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
-             * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
-             * enum: "cancel". [] (Value): string. Value enum: "cancel".
+             * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+             * cancel. [] enum: "cancel". [] (Value): string. Value enum: "cancel".
              */
             "supported_actions": Array<"cancel" | (string & {})>;
             /**
@@ -3452,11 +3430,11 @@ export type PayoutCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
      * created an older record is unknown. Filter its list with `idempotency_key` to find it.
      * Recorded payloads, including replayed responses and webhook events, can return `null`. To
      * find a key that a replay returns as `null`, read the resource. object.initiated_by
-     * (Required): string. What started the payout. Inbound payouts are always platform initiated.
-     * An outbound payout imported from your processor follows the processor: scheduled when it
-     * sent the payout automatically, otherwise manual. Only scheduled outbound payouts list their
-     * balance transactions through GET /v1/balance-transactions?payout_id=; other payouts return
-     * 409 with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
+     * (Required): string. What started the payout. Flint-sent outbound payouts and all inbound
+     * payouts are platform initiated. Outbound payouts started outside Flint are scheduled if sent
+     * automatically and manual otherwise. Only scheduled outbound payouts list their balance
+     * transactions through GET /v1/balance-transactions?payout_id=. Other payouts return 409 with
+     * reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
      * "scheduled", "platform", "other". object.merchant_id (Required): string. Merchant whose
      * balance the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.metadata
      * (Optional): {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys
@@ -3512,14 +3490,13 @@ export type PayoutCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
      * succeeded payout can still become failed if the bank returns the transfer, and canceled
      * means a manual payout was canceled while pending. Value enum: "pending", "in_transit",
      * "succeeded", "failed", "canceled". object.supported_actions (Required): Array of string.
-     * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is pending
-     * unless it was scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
-     * object.supported_actions[] (Value): string. Value enum: "cancel". object.trace_id
-     * (Optional): {@link PayoutTraceID}. The bank's trace number for the transfer, which your bank
-     * can use to locate it. Its status says whether the number is pending, available, or
-     * unsupported, and value holds the number when Flint has it. Absent when Flint has no trace
-     * information. A payout's bank trace ID, with whether it is pending, available, or
-     * unsupported. object.updated_at (Required): string. When the payout last changed. Format:
+     * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer cancel.
+     * [] enum: "cancel". object.supported_actions[] (Value): string. Value enum: "cancel".
+     * object.trace_id (Optional): {@link PayoutTraceID}. The bank's trace number for the transfer,
+     * which your bank can use to locate it. Its status says whether the number is pending,
+     * available, or unsupported, and value holds the number when Flint has it. Absent when Flint
+     * has no trace information. A payout's bank trace ID, with whether it is pending, available,
+     * or unsupported. object.updated_at (Required): string. When the payout last changed. Format:
      * date-time. Example: "2026-08-02T16:00:00Z".
      */
     "data"?: {
@@ -3567,15 +3544,15 @@ export type PayoutCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
          * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
          * including replayed responses and webhook events, can return `null`. To find a key that a
          * replay returns as `null`, read the resource. initiated_by (Required): string. What
-         * started the payout. Inbound payouts are always platform initiated. An outbound payout
-         * imported from your processor follows the processor: scheduled when it sent the payout
-         * automatically, otherwise manual. Only scheduled outbound payouts list their balance
-         * transactions through GET /v1/balance-transactions?payout_id=; other payouts return 409
-         * with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
-         * "scheduled", "platform", "other". merchant_id (Required): string. Merchant whose balance
-         * the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional):
-         * {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting
-         * with flint_ are reserved for Flint, are not returned, and cannot be written through the
+         * started the payout. Flint-sent outbound payouts and all inbound payouts are platform
+         * initiated. Outbound payouts started outside Flint are scheduled if sent automatically
+         * and manual otherwise. Only scheduled outbound payouts list their balance transactions
+         * through GET /v1/balance-transactions?payout_id=. Other payouts return 409 with reason
+         * not_itemized. Unmapped sources are returned as other. Value enum: "manual", "scheduled",
+         * "platform", "other". merchant_id (Required): string. Merchant whose balance the payout
+         * changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional): {@link
+         * MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting with
+         * flint_ are reserved for Flint, are not returned, and cannot be written through the
          * public API. Caller-owned key-value data stored on a resource. Keys starting with flint_
          * are reserved for Flint and are not returned. Writes follow the limits on MetadataInput
          * and MetadataPatchInput; maps written before those limits may not satisfy them. method
@@ -3627,15 +3604,14 @@ export type PayoutCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
          * then succeeded or failed. A succeeded payout can still become failed if the bank returns
          * the transfer, and canceled means a manual payout was canceled while pending. Value enum:
          * "pending", "in_transit", "succeeded", "failed", "canceled". supported_actions
-         * (Required): Array of string. Lifecycle actions Flint accepts now. cancel is offered
-         * while an outbound payout is pending unless it was scheduled automatically. Inbound
-         * payouts offer no actions. [] enum: "cancel". supported_actions[] (Value): string. Value
-         * enum: "cancel". trace_id (Optional): {@link PayoutTraceID}. The bank's trace number for
-         * the transfer, which your bank can use to locate it. Its status says whether the number
-         * is pending, available, or unsupported, and value holds the number when Flint has it.
-         * Absent when Flint has no trace information. A payout's bank trace ID, with whether it is
-         * pending, available, or unsupported. updated_at (Required): string. When the payout last
-         * changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * (Required): Array of string. Lifecycle actions Flint accepts now. Only pending manual
+         * outbound payouts can offer cancel. [] enum: "cancel". supported_actions[] (Value):
+         * string. Value enum: "cancel". trace_id (Optional): {@link PayoutTraceID}. The bank's
+         * trace number for the transfer, which your bank can use to locate it. Its status says
+         * whether the number is pending, available, or unsupported, and value holds the number
+         * when Flint has it. Absent when Flint has no trace information. A payout's bank trace ID,
+         * with whether it is pending, available, or unsupported. updated_at (Required): string.
+         * When the payout last changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
          */
         "object": {
             /**
@@ -3736,12 +3712,12 @@ export type PayoutCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
              */
             "idempotency_key"?: string | null;
             /**
-             * What started the payout. Inbound payouts are always platform initiated. An outbound
-             * payout imported from your processor follows the processor: scheduled when it sent
-             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
-             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
-             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
-             * Value enum: "manual", "scheduled", "platform", "other".
+             * What started the payout. Flint-sent outbound payouts and all inbound payouts are
+             * platform initiated. Outbound payouts started outside Flint are scheduled if sent
+             * automatically and manual otherwise. Only scheduled outbound payouts list their
+             * balance transactions through GET /v1/balance-transactions?payout_id=. Other payouts
+             * return 409 with reason not_itemized. Unmapped sources are returned as other. Value
+             * enum: "manual", "scheduled", "platform", "other".
              */
             "initiated_by": "manual" | "scheduled" | "platform" | "other" | (string & {});
             /**
@@ -3836,9 +3812,8 @@ export type PayoutCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
              */
             "status": "pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {});
             /**
-             * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
-             * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
-             * enum: "cancel". [] (Value): string. Value enum: "cancel".
+             * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+             * cancel. [] enum: "cancel". [] (Value): string. Value enum: "cancel".
              */
             "supported_actions": Array<"cancel" | (string & {})>;
             /**
@@ -8197,11 +8172,11 @@ export type PayoutFailedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelop
      * created an older record is unknown. Filter its list with `idempotency_key` to find it.
      * Recorded payloads, including replayed responses and webhook events, can return `null`. To
      * find a key that a replay returns as `null`, read the resource. object.initiated_by
-     * (Required): string. What started the payout. Inbound payouts are always platform initiated.
-     * An outbound payout imported from your processor follows the processor: scheduled when it
-     * sent the payout automatically, otherwise manual. Only scheduled outbound payouts list their
-     * balance transactions through GET /v1/balance-transactions?payout_id=; other payouts return
-     * 409 with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
+     * (Required): string. What started the payout. Flint-sent outbound payouts and all inbound
+     * payouts are platform initiated. Outbound payouts started outside Flint are scheduled if sent
+     * automatically and manual otherwise. Only scheduled outbound payouts list their balance
+     * transactions through GET /v1/balance-transactions?payout_id=. Other payouts return 409 with
+     * reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
      * "scheduled", "platform", "other". object.merchant_id (Required): string. Merchant whose
      * balance the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.metadata
      * (Optional): {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys
@@ -8257,14 +8232,13 @@ export type PayoutFailedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelop
      * succeeded payout can still become failed if the bank returns the transfer, and canceled
      * means a manual payout was canceled while pending. Value enum: "pending", "in_transit",
      * "succeeded", "failed", "canceled". object.supported_actions (Required): Array of string.
-     * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is pending
-     * unless it was scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
-     * object.supported_actions[] (Value): string. Value enum: "cancel". object.trace_id
-     * (Optional): {@link PayoutTraceID}. The bank's trace number for the transfer, which your bank
-     * can use to locate it. Its status says whether the number is pending, available, or
-     * unsupported, and value holds the number when Flint has it. Absent when Flint has no trace
-     * information. A payout's bank trace ID, with whether it is pending, available, or
-     * unsupported. object.updated_at (Required): string. When the payout last changed. Format:
+     * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer cancel.
+     * [] enum: "cancel". object.supported_actions[] (Value): string. Value enum: "cancel".
+     * object.trace_id (Optional): {@link PayoutTraceID}. The bank's trace number for the transfer,
+     * which your bank can use to locate it. Its status says whether the number is pending,
+     * available, or unsupported, and value holds the number when Flint has it. Absent when Flint
+     * has no trace information. A payout's bank trace ID, with whether it is pending, available,
+     * or unsupported. object.updated_at (Required): string. When the payout last changed. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes (Optional): object. Previous
      * values of changed top-level fields in data.object, at this delivery's API version. Nested
      * changes include the whole previous top-level value. A value is null when the field was
@@ -8357,16 +8331,16 @@ export type PayoutFailedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelop
      * replayed responses and webhook events, can return `null`. To find a key that a replay
      * returns as `null`, read the resource. previous_attributes.idempotency_key.anyOf[2] (Value):
      * null. previous_attributes.initiated_by (Optional): string or null. What started the payout.
-     * Inbound payouts are always platform initiated. An outbound payout imported from your
-     * processor follows the processor: scheduled when it sent the payout automatically, otherwise
-     * manual. Only scheduled outbound payouts list their balance transactions through GET
-     * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+     * Flint-sent outbound payouts and all inbound payouts are platform initiated. Outbound payouts
+     * started outside Flint are scheduled if sent automatically and manual otherwise. Only
+     * scheduled outbound payouts list their balance transactions through GET
+     * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
      * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
      * "other". previous_attributes.initiated_by.anyOf[1] (Value): string. What started the payout.
-     * Inbound payouts are always platform initiated. An outbound payout imported from your
-     * processor follows the processor: scheduled when it sent the payout automatically, otherwise
-     * manual. Only scheduled outbound payouts list their balance transactions through GET
-     * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+     * Flint-sent outbound payouts and all inbound payouts are platform initiated. Outbound payouts
+     * started outside Flint are scheduled if sent automatically and manual otherwise. Only
+     * scheduled outbound payouts list their balance transactions through GET
+     * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
      * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
      * "other". previous_attributes.initiated_by.anyOf[2] (Value): null.
      * previous_attributes.merchant_id (Optional): string or null. Merchant whose balance the
@@ -8457,11 +8431,9 @@ export type PayoutFailedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelop
      * means a manual payout was canceled while pending. Value enum: "pending", "in_transit",
      * "succeeded", "failed", "canceled". previous_attributes.status.anyOf[2] (Value): null.
      * previous_attributes.supported_actions (Optional): Array of string or null. Lifecycle actions
-     * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
-     * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * Flint accepts now. Only pending manual outbound payouts can offer cancel. [] enum: "cancel".
      * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
-     * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
-     * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * Flint accepts now. Only pending manual outbound payouts can offer cancel. [] enum: "cancel".
      * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "cancel".
      * previous_attributes.supported_actions.anyOf[2] (Value): null. previous_attributes.trace_id
      * (Optional): {@link PayoutTraceIDPreviousAttributes} or null. The bank's trace number for the
@@ -8519,15 +8491,15 @@ export type PayoutFailedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelop
          * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
          * including replayed responses and webhook events, can return `null`. To find a key that a
          * replay returns as `null`, read the resource. initiated_by (Required): string. What
-         * started the payout. Inbound payouts are always platform initiated. An outbound payout
-         * imported from your processor follows the processor: scheduled when it sent the payout
-         * automatically, otherwise manual. Only scheduled outbound payouts list their balance
-         * transactions through GET /v1/balance-transactions?payout_id=; other payouts return 409
-         * with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
-         * "scheduled", "platform", "other". merchant_id (Required): string. Merchant whose balance
-         * the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional):
-         * {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting
-         * with flint_ are reserved for Flint, are not returned, and cannot be written through the
+         * started the payout. Flint-sent outbound payouts and all inbound payouts are platform
+         * initiated. Outbound payouts started outside Flint are scheduled if sent automatically
+         * and manual otherwise. Only scheduled outbound payouts list their balance transactions
+         * through GET /v1/balance-transactions?payout_id=. Other payouts return 409 with reason
+         * not_itemized. Unmapped sources are returned as other. Value enum: "manual", "scheduled",
+         * "platform", "other". merchant_id (Required): string. Merchant whose balance the payout
+         * changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional): {@link
+         * MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting with
+         * flint_ are reserved for Flint, are not returned, and cannot be written through the
          * public API. Caller-owned key-value data stored on a resource. Keys starting with flint_
          * are reserved for Flint and are not returned. Writes follow the limits on MetadataInput
          * and MetadataPatchInput; maps written before those limits may not satisfy them. method
@@ -8579,15 +8551,14 @@ export type PayoutFailedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelop
          * then succeeded or failed. A succeeded payout can still become failed if the bank returns
          * the transfer, and canceled means a manual payout was canceled while pending. Value enum:
          * "pending", "in_transit", "succeeded", "failed", "canceled". supported_actions
-         * (Required): Array of string. Lifecycle actions Flint accepts now. cancel is offered
-         * while an outbound payout is pending unless it was scheduled automatically. Inbound
-         * payouts offer no actions. [] enum: "cancel". supported_actions[] (Value): string. Value
-         * enum: "cancel". trace_id (Optional): {@link PayoutTraceID}. The bank's trace number for
-         * the transfer, which your bank can use to locate it. Its status says whether the number
-         * is pending, available, or unsupported, and value holds the number when Flint has it.
-         * Absent when Flint has no trace information. A payout's bank trace ID, with whether it is
-         * pending, available, or unsupported. updated_at (Required): string. When the payout last
-         * changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * (Required): Array of string. Lifecycle actions Flint accepts now. Only pending manual
+         * outbound payouts can offer cancel. [] enum: "cancel". supported_actions[] (Value):
+         * string. Value enum: "cancel". trace_id (Optional): {@link PayoutTraceID}. The bank's
+         * trace number for the transfer, which your bank can use to locate it. Its status says
+         * whether the number is pending, available, or unsupported, and value holds the number
+         * when Flint has it. Absent when Flint has no trace information. A payout's bank trace ID,
+         * with whether it is pending, available, or unsupported. updated_at (Required): string.
+         * When the payout last changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
          */
         "object": {
             /**
@@ -8688,12 +8659,12 @@ export type PayoutFailedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelop
              */
             "idempotency_key"?: string | null;
             /**
-             * What started the payout. Inbound payouts are always platform initiated. An outbound
-             * payout imported from your processor follows the processor: scheduled when it sent
-             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
-             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
-             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
-             * Value enum: "manual", "scheduled", "platform", "other".
+             * What started the payout. Flint-sent outbound payouts and all inbound payouts are
+             * platform initiated. Outbound payouts started outside Flint are scheduled if sent
+             * automatically and manual otherwise. Only scheduled outbound payouts list their
+             * balance transactions through GET /v1/balance-transactions?payout_id=. Other payouts
+             * return 409 with reason not_itemized. Unmapped sources are returned as other. Value
+             * enum: "manual", "scheduled", "platform", "other".
              */
             "initiated_by": "manual" | "scheduled" | "platform" | "other" | (string & {});
             /**
@@ -8788,9 +8759,8 @@ export type PayoutFailedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelop
              */
             "status": "pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {});
             /**
-             * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
-             * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
-             * enum: "cancel". [] (Value): string. Value enum: "cancel".
+             * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+             * cancel. [] enum: "cancel". [] (Value): string. Value enum: "cancel".
              */
             "supported_actions": Array<"cancel" | (string & {})>;
             /**
@@ -8885,17 +8855,17 @@ export type PayoutFailedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelop
          * an older record is unknown. Filter its list with `idempotency_key` to find it. Recorded
          * payloads, including replayed responses and webhook events, can return `null`. To find a
          * key that a replay returns as `null`, read the resource. idempotency_key.anyOf[2]
-         * (Value): null. initiated_by (Optional): string or null. What started the payout. Inbound
-         * payouts are always platform initiated. An outbound payout imported from your processor
-         * follows the processor: scheduled when it sent the payout automatically, otherwise
-         * manual. Only scheduled outbound payouts list their balance transactions through GET
-         * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+         * (Value): null. initiated_by (Optional): string or null. What started the payout.
+         * Flint-sent outbound payouts and all inbound payouts are platform initiated. Outbound
+         * payouts started outside Flint are scheduled if sent automatically and manual otherwise.
+         * Only scheduled outbound payouts list their balance transactions through GET
+         * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
          * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
-         * "other". initiated_by.anyOf[1] (Value): string. What started the payout. Inbound payouts
-         * are always platform initiated. An outbound payout imported from your processor follows
-         * the processor: scheduled when it sent the payout automatically, otherwise manual. Only
+         * "other". initiated_by.anyOf[1] (Value): string. What started the payout. Flint-sent
+         * outbound payouts and all inbound payouts are platform initiated. Outbound payouts
+         * started outside Flint are scheduled if sent automatically and manual otherwise. Only
          * scheduled outbound payouts list their balance transactions through GET
-         * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+         * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
          * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
          * "other". initiated_by.anyOf[2] (Value): null. merchant_id (Optional): string or null.
          * Merchant whose balance the payout changes. merchant_id.anyOf[1] (Value): string.
@@ -8976,13 +8946,11 @@ export type PayoutFailedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelop
          * the bank returns the transfer, and canceled means a manual payout was canceled while
          * pending. Value enum: "pending", "in_transit", "succeeded", "failed", "canceled".
          * status.anyOf[2] (Value): null. supported_actions (Optional): Array of string or null.
-         * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
-         * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
-         * enum: "cancel". supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
-         * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
-         * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
-         * supported_actions.anyOf[1][] (Value): string. Value enum: "cancel".
-         * supported_actions.anyOf[2] (Value): null. trace_id (Optional): {@link
+         * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+         * cancel. [] enum: "cancel". supported_actions.anyOf[1] (Value): Array of string.
+         * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+         * cancel. [] enum: "cancel". supported_actions.anyOf[1][] (Value): string. Value enum:
+         * "cancel". supported_actions.anyOf[2] (Value): null. trace_id (Optional): {@link
          * PayoutTraceIDPreviousAttributes} or null. The bank's trace number for the transfer,
          * which your bank can use to locate it. Its status says whether the number is pending,
          * available, or unsupported, and value holds the number when Flint has it. Absent when
@@ -9127,18 +9095,18 @@ export type PayoutFailedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelop
              */
             "idempotency_key"?: ((string) | (null));
             /**
-             * What started the payout. Inbound payouts are always platform initiated. An outbound
-             * payout imported from your processor follows the processor: scheduled when it sent
-             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
-             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
-             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
-             * Value enum: "manual", "scheduled", "platform", "other". anyOf[1] (Value): string.
-             * What started the payout. Inbound payouts are always platform initiated. An outbound
-             * payout imported from your processor follows the processor: scheduled when it sent
-             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
-             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
-             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
-             * Value enum: "manual", "scheduled", "platform", "other". anyOf[2] (Value): null.
+             * What started the payout. Flint-sent outbound payouts and all inbound payouts are
+             * platform initiated. Outbound payouts started outside Flint are scheduled if sent
+             * automatically and manual otherwise. Only scheduled outbound payouts list their
+             * balance transactions through GET /v1/balance-transactions?payout_id=. Other payouts
+             * return 409 with reason not_itemized. Unmapped sources are returned as other. Value
+             * enum: "manual", "scheduled", "platform", "other". anyOf[1] (Value): string. What
+             * started the payout. Flint-sent outbound payouts and all inbound payouts are platform
+             * initiated. Outbound payouts started outside Flint are scheduled if sent
+             * automatically and manual otherwise. Only scheduled outbound payouts list their
+             * balance transactions through GET /v1/balance-transactions?payout_id=. Other payouts
+             * return 409 with reason not_itemized. Unmapped sources are returned as other. Value
+             * enum: "manual", "scheduled", "platform", "other". anyOf[2] (Value): null.
              */
             "initiated_by"?: (("manual" | "scheduled" | "platform" | "other" | (string & {})) | (null));
             /**
@@ -9255,12 +9223,10 @@ export type PayoutFailedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelop
              */
             "status"?: (("pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {})) | (null));
             /**
-             * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
-             * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
-             * enum: "cancel". anyOf[1] (Value): Array of string. Lifecycle actions Flint accepts
-             * now. cancel is offered while an outbound payout is pending unless it was scheduled
-             * automatically. Inbound payouts offer no actions. [] enum: "cancel". anyOf[1][]
-             * (Value): string. Value enum: "cancel". anyOf[2] (Value): null.
+             * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+             * cancel. [] enum: "cancel". anyOf[1] (Value): Array of string. Lifecycle actions
+             * Flint accepts now. Only pending manual outbound payouts can offer cancel. [] enum:
+             * "cancel". anyOf[1][] (Value): string. Value enum: "cancel". anyOf[2] (Value): null.
              */
             "supported_actions"?: ((Array<"cancel" | (string & {})>) | (null));
             /**
@@ -9365,11 +9331,11 @@ export type PayoutFailedMerchantEvent = (Exclude<MerchantWebhookEnvelope & objec
      * created an older record is unknown. Filter its list with `idempotency_key` to find it.
      * Recorded payloads, including replayed responses and webhook events, can return `null`. To
      * find a key that a replay returns as `null`, read the resource. object.initiated_by
-     * (Required): string. What started the payout. Inbound payouts are always platform initiated.
-     * An outbound payout imported from your processor follows the processor: scheduled when it
-     * sent the payout automatically, otherwise manual. Only scheduled outbound payouts list their
-     * balance transactions through GET /v1/balance-transactions?payout_id=; other payouts return
-     * 409 with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
+     * (Required): string. What started the payout. Flint-sent outbound payouts and all inbound
+     * payouts are platform initiated. Outbound payouts started outside Flint are scheduled if sent
+     * automatically and manual otherwise. Only scheduled outbound payouts list their balance
+     * transactions through GET /v1/balance-transactions?payout_id=. Other payouts return 409 with
+     * reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
      * "scheduled", "platform", "other". object.merchant_id (Required): string. Merchant whose
      * balance the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.metadata
      * (Optional): {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys
@@ -9425,14 +9391,13 @@ export type PayoutFailedMerchantEvent = (Exclude<MerchantWebhookEnvelope & objec
      * succeeded payout can still become failed if the bank returns the transfer, and canceled
      * means a manual payout was canceled while pending. Value enum: "pending", "in_transit",
      * "succeeded", "failed", "canceled". object.supported_actions (Required): Array of string.
-     * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is pending
-     * unless it was scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
-     * object.supported_actions[] (Value): string. Value enum: "cancel". object.trace_id
-     * (Optional): {@link PayoutTraceID}. The bank's trace number for the transfer, which your bank
-     * can use to locate it. Its status says whether the number is pending, available, or
-     * unsupported, and value holds the number when Flint has it. Absent when Flint has no trace
-     * information. A payout's bank trace ID, with whether it is pending, available, or
-     * unsupported. object.updated_at (Required): string. When the payout last changed. Format:
+     * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer cancel.
+     * [] enum: "cancel". object.supported_actions[] (Value): string. Value enum: "cancel".
+     * object.trace_id (Optional): {@link PayoutTraceID}. The bank's trace number for the transfer,
+     * which your bank can use to locate it. Its status says whether the number is pending,
+     * available, or unsupported, and value holds the number when Flint has it. Absent when Flint
+     * has no trace information. A payout's bank trace ID, with whether it is pending, available,
+     * or unsupported. object.updated_at (Required): string. When the payout last changed. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes (Optional): object. Previous
      * values of changed top-level fields in data.object, at this delivery's API version. Nested
      * changes include the whole previous top-level value. A value is null when the field was
@@ -9525,16 +9490,16 @@ export type PayoutFailedMerchantEvent = (Exclude<MerchantWebhookEnvelope & objec
      * replayed responses and webhook events, can return `null`. To find a key that a replay
      * returns as `null`, read the resource. previous_attributes.idempotency_key.anyOf[2] (Value):
      * null. previous_attributes.initiated_by (Optional): string or null. What started the payout.
-     * Inbound payouts are always platform initiated. An outbound payout imported from your
-     * processor follows the processor: scheduled when it sent the payout automatically, otherwise
-     * manual. Only scheduled outbound payouts list their balance transactions through GET
-     * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+     * Flint-sent outbound payouts and all inbound payouts are platform initiated. Outbound payouts
+     * started outside Flint are scheduled if sent automatically and manual otherwise. Only
+     * scheduled outbound payouts list their balance transactions through GET
+     * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
      * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
      * "other". previous_attributes.initiated_by.anyOf[1] (Value): string. What started the payout.
-     * Inbound payouts are always platform initiated. An outbound payout imported from your
-     * processor follows the processor: scheduled when it sent the payout automatically, otherwise
-     * manual. Only scheduled outbound payouts list their balance transactions through GET
-     * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+     * Flint-sent outbound payouts and all inbound payouts are platform initiated. Outbound payouts
+     * started outside Flint are scheduled if sent automatically and manual otherwise. Only
+     * scheduled outbound payouts list their balance transactions through GET
+     * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
      * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
      * "other". previous_attributes.initiated_by.anyOf[2] (Value): null.
      * previous_attributes.merchant_id (Optional): string or null. Merchant whose balance the
@@ -9625,11 +9590,9 @@ export type PayoutFailedMerchantEvent = (Exclude<MerchantWebhookEnvelope & objec
      * means a manual payout was canceled while pending. Value enum: "pending", "in_transit",
      * "succeeded", "failed", "canceled". previous_attributes.status.anyOf[2] (Value): null.
      * previous_attributes.supported_actions (Optional): Array of string or null. Lifecycle actions
-     * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
-     * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * Flint accepts now. Only pending manual outbound payouts can offer cancel. [] enum: "cancel".
      * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
-     * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
-     * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * Flint accepts now. Only pending manual outbound payouts can offer cancel. [] enum: "cancel".
      * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "cancel".
      * previous_attributes.supported_actions.anyOf[2] (Value): null. previous_attributes.trace_id
      * (Optional): {@link PayoutTraceIDPreviousAttributes} or null. The bank's trace number for the
@@ -9687,15 +9650,15 @@ export type PayoutFailedMerchantEvent = (Exclude<MerchantWebhookEnvelope & objec
          * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
          * including replayed responses and webhook events, can return `null`. To find a key that a
          * replay returns as `null`, read the resource. initiated_by (Required): string. What
-         * started the payout. Inbound payouts are always platform initiated. An outbound payout
-         * imported from your processor follows the processor: scheduled when it sent the payout
-         * automatically, otherwise manual. Only scheduled outbound payouts list their balance
-         * transactions through GET /v1/balance-transactions?payout_id=; other payouts return 409
-         * with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
-         * "scheduled", "platform", "other". merchant_id (Required): string. Merchant whose balance
-         * the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional):
-         * {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting
-         * with flint_ are reserved for Flint, are not returned, and cannot be written through the
+         * started the payout. Flint-sent outbound payouts and all inbound payouts are platform
+         * initiated. Outbound payouts started outside Flint are scheduled if sent automatically
+         * and manual otherwise. Only scheduled outbound payouts list their balance transactions
+         * through GET /v1/balance-transactions?payout_id=. Other payouts return 409 with reason
+         * not_itemized. Unmapped sources are returned as other. Value enum: "manual", "scheduled",
+         * "platform", "other". merchant_id (Required): string. Merchant whose balance the payout
+         * changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional): {@link
+         * MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting with
+         * flint_ are reserved for Flint, are not returned, and cannot be written through the
          * public API. Caller-owned key-value data stored on a resource. Keys starting with flint_
          * are reserved for Flint and are not returned. Writes follow the limits on MetadataInput
          * and MetadataPatchInput; maps written before those limits may not satisfy them. method
@@ -9747,15 +9710,14 @@ export type PayoutFailedMerchantEvent = (Exclude<MerchantWebhookEnvelope & objec
          * then succeeded or failed. A succeeded payout can still become failed if the bank returns
          * the transfer, and canceled means a manual payout was canceled while pending. Value enum:
          * "pending", "in_transit", "succeeded", "failed", "canceled". supported_actions
-         * (Required): Array of string. Lifecycle actions Flint accepts now. cancel is offered
-         * while an outbound payout is pending unless it was scheduled automatically. Inbound
-         * payouts offer no actions. [] enum: "cancel". supported_actions[] (Value): string. Value
-         * enum: "cancel". trace_id (Optional): {@link PayoutTraceID}. The bank's trace number for
-         * the transfer, which your bank can use to locate it. Its status says whether the number
-         * is pending, available, or unsupported, and value holds the number when Flint has it.
-         * Absent when Flint has no trace information. A payout's bank trace ID, with whether it is
-         * pending, available, or unsupported. updated_at (Required): string. When the payout last
-         * changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * (Required): Array of string. Lifecycle actions Flint accepts now. Only pending manual
+         * outbound payouts can offer cancel. [] enum: "cancel". supported_actions[] (Value):
+         * string. Value enum: "cancel". trace_id (Optional): {@link PayoutTraceID}. The bank's
+         * trace number for the transfer, which your bank can use to locate it. Its status says
+         * whether the number is pending, available, or unsupported, and value holds the number
+         * when Flint has it. Absent when Flint has no trace information. A payout's bank trace ID,
+         * with whether it is pending, available, or unsupported. updated_at (Required): string.
+         * When the payout last changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
          */
         "object": {
             /**
@@ -9856,12 +9818,12 @@ export type PayoutFailedMerchantEvent = (Exclude<MerchantWebhookEnvelope & objec
              */
             "idempotency_key"?: string | null;
             /**
-             * What started the payout. Inbound payouts are always platform initiated. An outbound
-             * payout imported from your processor follows the processor: scheduled when it sent
-             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
-             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
-             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
-             * Value enum: "manual", "scheduled", "platform", "other".
+             * What started the payout. Flint-sent outbound payouts and all inbound payouts are
+             * platform initiated. Outbound payouts started outside Flint are scheduled if sent
+             * automatically and manual otherwise. Only scheduled outbound payouts list their
+             * balance transactions through GET /v1/balance-transactions?payout_id=. Other payouts
+             * return 409 with reason not_itemized. Unmapped sources are returned as other. Value
+             * enum: "manual", "scheduled", "platform", "other".
              */
             "initiated_by": "manual" | "scheduled" | "platform" | "other" | (string & {});
             /**
@@ -9956,9 +9918,8 @@ export type PayoutFailedMerchantEvent = (Exclude<MerchantWebhookEnvelope & objec
              */
             "status": "pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {});
             /**
-             * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
-             * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
-             * enum: "cancel". [] (Value): string. Value enum: "cancel".
+             * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+             * cancel. [] enum: "cancel". [] (Value): string. Value enum: "cancel".
              */
             "supported_actions": Array<"cancel" | (string & {})>;
             /**
@@ -10053,17 +10014,17 @@ export type PayoutFailedMerchantEvent = (Exclude<MerchantWebhookEnvelope & objec
          * an older record is unknown. Filter its list with `idempotency_key` to find it. Recorded
          * payloads, including replayed responses and webhook events, can return `null`. To find a
          * key that a replay returns as `null`, read the resource. idempotency_key.anyOf[2]
-         * (Value): null. initiated_by (Optional): string or null. What started the payout. Inbound
-         * payouts are always platform initiated. An outbound payout imported from your processor
-         * follows the processor: scheduled when it sent the payout automatically, otherwise
-         * manual. Only scheduled outbound payouts list their balance transactions through GET
-         * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+         * (Value): null. initiated_by (Optional): string or null. What started the payout.
+         * Flint-sent outbound payouts and all inbound payouts are platform initiated. Outbound
+         * payouts started outside Flint are scheduled if sent automatically and manual otherwise.
+         * Only scheduled outbound payouts list their balance transactions through GET
+         * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
          * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
-         * "other". initiated_by.anyOf[1] (Value): string. What started the payout. Inbound payouts
-         * are always platform initiated. An outbound payout imported from your processor follows
-         * the processor: scheduled when it sent the payout automatically, otherwise manual. Only
+         * "other". initiated_by.anyOf[1] (Value): string. What started the payout. Flint-sent
+         * outbound payouts and all inbound payouts are platform initiated. Outbound payouts
+         * started outside Flint are scheduled if sent automatically and manual otherwise. Only
          * scheduled outbound payouts list their balance transactions through GET
-         * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+         * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
          * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
          * "other". initiated_by.anyOf[2] (Value): null. merchant_id (Optional): string or null.
          * Merchant whose balance the payout changes. merchant_id.anyOf[1] (Value): string.
@@ -10144,13 +10105,11 @@ export type PayoutFailedMerchantEvent = (Exclude<MerchantWebhookEnvelope & objec
          * the bank returns the transfer, and canceled means a manual payout was canceled while
          * pending. Value enum: "pending", "in_transit", "succeeded", "failed", "canceled".
          * status.anyOf[2] (Value): null. supported_actions (Optional): Array of string or null.
-         * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
-         * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
-         * enum: "cancel". supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
-         * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
-         * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
-         * supported_actions.anyOf[1][] (Value): string. Value enum: "cancel".
-         * supported_actions.anyOf[2] (Value): null. trace_id (Optional): {@link
+         * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+         * cancel. [] enum: "cancel". supported_actions.anyOf[1] (Value): Array of string.
+         * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+         * cancel. [] enum: "cancel". supported_actions.anyOf[1][] (Value): string. Value enum:
+         * "cancel". supported_actions.anyOf[2] (Value): null. trace_id (Optional): {@link
          * PayoutTraceIDPreviousAttributes} or null. The bank's trace number for the transfer,
          * which your bank can use to locate it. Its status says whether the number is pending,
          * available, or unsupported, and value holds the number when Flint has it. Absent when
@@ -10295,18 +10254,18 @@ export type PayoutFailedMerchantEvent = (Exclude<MerchantWebhookEnvelope & objec
              */
             "idempotency_key"?: ((string) | (null));
             /**
-             * What started the payout. Inbound payouts are always platform initiated. An outbound
-             * payout imported from your processor follows the processor: scheduled when it sent
-             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
-             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
-             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
-             * Value enum: "manual", "scheduled", "platform", "other". anyOf[1] (Value): string.
-             * What started the payout. Inbound payouts are always platform initiated. An outbound
-             * payout imported from your processor follows the processor: scheduled when it sent
-             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
-             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
-             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
-             * Value enum: "manual", "scheduled", "platform", "other". anyOf[2] (Value): null.
+             * What started the payout. Flint-sent outbound payouts and all inbound payouts are
+             * platform initiated. Outbound payouts started outside Flint are scheduled if sent
+             * automatically and manual otherwise. Only scheduled outbound payouts list their
+             * balance transactions through GET /v1/balance-transactions?payout_id=. Other payouts
+             * return 409 with reason not_itemized. Unmapped sources are returned as other. Value
+             * enum: "manual", "scheduled", "platform", "other". anyOf[1] (Value): string. What
+             * started the payout. Flint-sent outbound payouts and all inbound payouts are platform
+             * initiated. Outbound payouts started outside Flint are scheduled if sent
+             * automatically and manual otherwise. Only scheduled outbound payouts list their
+             * balance transactions through GET /v1/balance-transactions?payout_id=. Other payouts
+             * return 409 with reason not_itemized. Unmapped sources are returned as other. Value
+             * enum: "manual", "scheduled", "platform", "other". anyOf[2] (Value): null.
              */
             "initiated_by"?: (("manual" | "scheduled" | "platform" | "other" | (string & {})) | (null));
             /**
@@ -10423,12 +10382,10 @@ export type PayoutFailedMerchantEvent = (Exclude<MerchantWebhookEnvelope & objec
              */
             "status"?: (("pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {})) | (null));
             /**
-             * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
-             * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
-             * enum: "cancel". anyOf[1] (Value): Array of string. Lifecycle actions Flint accepts
-             * now. cancel is offered while an outbound payout is pending unless it was scheduled
-             * automatically. Inbound payouts offer no actions. [] enum: "cancel". anyOf[1][]
-             * (Value): string. Value enum: "cancel". anyOf[2] (Value): null.
+             * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+             * cancel. [] enum: "cancel". anyOf[1] (Value): Array of string. Lifecycle actions
+             * Flint accepts now. Only pending manual outbound payouts can offer cancel. [] enum:
+             * "cancel". anyOf[1][] (Value): string. Value enum: "cancel". anyOf[2] (Value): null.
              */
             "supported_actions"?: ((Array<"cancel" | (string & {})>) | (null));
             /**
@@ -10772,11 +10729,11 @@ export type PayoutReversedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
      * created an older record is unknown. Filter its list with `idempotency_key` to find it.
      * Recorded payloads, including replayed responses and webhook events, can return `null`. To
      * find a key that a replay returns as `null`, read the resource. object.initiated_by
-     * (Required): string. What started the payout. Inbound payouts are always platform initiated.
-     * An outbound payout imported from your processor follows the processor: scheduled when it
-     * sent the payout automatically, otherwise manual. Only scheduled outbound payouts list their
-     * balance transactions through GET /v1/balance-transactions?payout_id=; other payouts return
-     * 409 with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
+     * (Required): string. What started the payout. Flint-sent outbound payouts and all inbound
+     * payouts are platform initiated. Outbound payouts started outside Flint are scheduled if sent
+     * automatically and manual otherwise. Only scheduled outbound payouts list their balance
+     * transactions through GET /v1/balance-transactions?payout_id=. Other payouts return 409 with
+     * reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
      * "scheduled", "platform", "other". object.merchant_id (Required): string. Merchant whose
      * balance the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.metadata
      * (Optional): {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys
@@ -10832,14 +10789,13 @@ export type PayoutReversedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
      * succeeded payout can still become failed if the bank returns the transfer, and canceled
      * means a manual payout was canceled while pending. Value enum: "pending", "in_transit",
      * "succeeded", "failed", "canceled". object.supported_actions (Required): Array of string.
-     * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is pending
-     * unless it was scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
-     * object.supported_actions[] (Value): string. Value enum: "cancel". object.trace_id
-     * (Optional): {@link PayoutTraceID}. The bank's trace number for the transfer, which your bank
-     * can use to locate it. Its status says whether the number is pending, available, or
-     * unsupported, and value holds the number when Flint has it. Absent when Flint has no trace
-     * information. A payout's bank trace ID, with whether it is pending, available, or
-     * unsupported. object.updated_at (Required): string. When the payout last changed. Format:
+     * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer cancel.
+     * [] enum: "cancel". object.supported_actions[] (Value): string. Value enum: "cancel".
+     * object.trace_id (Optional): {@link PayoutTraceID}. The bank's trace number for the transfer,
+     * which your bank can use to locate it. Its status says whether the number is pending,
+     * available, or unsupported, and value holds the number when Flint has it. Absent when Flint
+     * has no trace information. A payout's bank trace ID, with whether it is pending, available,
+     * or unsupported. object.updated_at (Required): string. When the payout last changed. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes (Optional): object. Previous
      * values of changed top-level fields in data.object, at this delivery's API version. Nested
      * changes include the whole previous top-level value. A value is null when the field was
@@ -10932,16 +10888,16 @@ export type PayoutReversedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
      * replayed responses and webhook events, can return `null`. To find a key that a replay
      * returns as `null`, read the resource. previous_attributes.idempotency_key.anyOf[2] (Value):
      * null. previous_attributes.initiated_by (Optional): string or null. What started the payout.
-     * Inbound payouts are always platform initiated. An outbound payout imported from your
-     * processor follows the processor: scheduled when it sent the payout automatically, otherwise
-     * manual. Only scheduled outbound payouts list their balance transactions through GET
-     * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+     * Flint-sent outbound payouts and all inbound payouts are platform initiated. Outbound payouts
+     * started outside Flint are scheduled if sent automatically and manual otherwise. Only
+     * scheduled outbound payouts list their balance transactions through GET
+     * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
      * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
      * "other". previous_attributes.initiated_by.anyOf[1] (Value): string. What started the payout.
-     * Inbound payouts are always platform initiated. An outbound payout imported from your
-     * processor follows the processor: scheduled when it sent the payout automatically, otherwise
-     * manual. Only scheduled outbound payouts list their balance transactions through GET
-     * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+     * Flint-sent outbound payouts and all inbound payouts are platform initiated. Outbound payouts
+     * started outside Flint are scheduled if sent automatically and manual otherwise. Only
+     * scheduled outbound payouts list their balance transactions through GET
+     * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
      * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
      * "other". previous_attributes.initiated_by.anyOf[2] (Value): null.
      * previous_attributes.merchant_id (Optional): string or null. Merchant whose balance the
@@ -11032,11 +10988,9 @@ export type PayoutReversedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
      * means a manual payout was canceled while pending. Value enum: "pending", "in_transit",
      * "succeeded", "failed", "canceled". previous_attributes.status.anyOf[2] (Value): null.
      * previous_attributes.supported_actions (Optional): Array of string or null. Lifecycle actions
-     * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
-     * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * Flint accepts now. Only pending manual outbound payouts can offer cancel. [] enum: "cancel".
      * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
-     * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
-     * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * Flint accepts now. Only pending manual outbound payouts can offer cancel. [] enum: "cancel".
      * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "cancel".
      * previous_attributes.supported_actions.anyOf[2] (Value): null. previous_attributes.trace_id
      * (Optional): {@link PayoutTraceIDPreviousAttributes} or null. The bank's trace number for the
@@ -11094,15 +11048,15 @@ export type PayoutReversedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
          * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
          * including replayed responses and webhook events, can return `null`. To find a key that a
          * replay returns as `null`, read the resource. initiated_by (Required): string. What
-         * started the payout. Inbound payouts are always platform initiated. An outbound payout
-         * imported from your processor follows the processor: scheduled when it sent the payout
-         * automatically, otherwise manual. Only scheduled outbound payouts list their balance
-         * transactions through GET /v1/balance-transactions?payout_id=; other payouts return 409
-         * with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
-         * "scheduled", "platform", "other". merchant_id (Required): string. Merchant whose balance
-         * the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional):
-         * {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting
-         * with flint_ are reserved for Flint, are not returned, and cannot be written through the
+         * started the payout. Flint-sent outbound payouts and all inbound payouts are platform
+         * initiated. Outbound payouts started outside Flint are scheduled if sent automatically
+         * and manual otherwise. Only scheduled outbound payouts list their balance transactions
+         * through GET /v1/balance-transactions?payout_id=. Other payouts return 409 with reason
+         * not_itemized. Unmapped sources are returned as other. Value enum: "manual", "scheduled",
+         * "platform", "other". merchant_id (Required): string. Merchant whose balance the payout
+         * changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional): {@link
+         * MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting with
+         * flint_ are reserved for Flint, are not returned, and cannot be written through the
          * public API. Caller-owned key-value data stored on a resource. Keys starting with flint_
          * are reserved for Flint and are not returned. Writes follow the limits on MetadataInput
          * and MetadataPatchInput; maps written before those limits may not satisfy them. method
@@ -11154,15 +11108,14 @@ export type PayoutReversedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
          * then succeeded or failed. A succeeded payout can still become failed if the bank returns
          * the transfer, and canceled means a manual payout was canceled while pending. Value enum:
          * "pending", "in_transit", "succeeded", "failed", "canceled". supported_actions
-         * (Required): Array of string. Lifecycle actions Flint accepts now. cancel is offered
-         * while an outbound payout is pending unless it was scheduled automatically. Inbound
-         * payouts offer no actions. [] enum: "cancel". supported_actions[] (Value): string. Value
-         * enum: "cancel". trace_id (Optional): {@link PayoutTraceID}. The bank's trace number for
-         * the transfer, which your bank can use to locate it. Its status says whether the number
-         * is pending, available, or unsupported, and value holds the number when Flint has it.
-         * Absent when Flint has no trace information. A payout's bank trace ID, with whether it is
-         * pending, available, or unsupported. updated_at (Required): string. When the payout last
-         * changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * (Required): Array of string. Lifecycle actions Flint accepts now. Only pending manual
+         * outbound payouts can offer cancel. [] enum: "cancel". supported_actions[] (Value):
+         * string. Value enum: "cancel". trace_id (Optional): {@link PayoutTraceID}. The bank's
+         * trace number for the transfer, which your bank can use to locate it. Its status says
+         * whether the number is pending, available, or unsupported, and value holds the number
+         * when Flint has it. Absent when Flint has no trace information. A payout's bank trace ID,
+         * with whether it is pending, available, or unsupported. updated_at (Required): string.
+         * When the payout last changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
          */
         "object": {
             /**
@@ -11263,12 +11216,12 @@ export type PayoutReversedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
              */
             "idempotency_key"?: string | null;
             /**
-             * What started the payout. Inbound payouts are always platform initiated. An outbound
-             * payout imported from your processor follows the processor: scheduled when it sent
-             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
-             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
-             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
-             * Value enum: "manual", "scheduled", "platform", "other".
+             * What started the payout. Flint-sent outbound payouts and all inbound payouts are
+             * platform initiated. Outbound payouts started outside Flint are scheduled if sent
+             * automatically and manual otherwise. Only scheduled outbound payouts list their
+             * balance transactions through GET /v1/balance-transactions?payout_id=. Other payouts
+             * return 409 with reason not_itemized. Unmapped sources are returned as other. Value
+             * enum: "manual", "scheduled", "platform", "other".
              */
             "initiated_by": "manual" | "scheduled" | "platform" | "other" | (string & {});
             /**
@@ -11363,9 +11316,8 @@ export type PayoutReversedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
              */
             "status": "pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {});
             /**
-             * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
-             * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
-             * enum: "cancel". [] (Value): string. Value enum: "cancel".
+             * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+             * cancel. [] enum: "cancel". [] (Value): string. Value enum: "cancel".
              */
             "supported_actions": Array<"cancel" | (string & {})>;
             /**
@@ -11460,17 +11412,17 @@ export type PayoutReversedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
          * an older record is unknown. Filter its list with `idempotency_key` to find it. Recorded
          * payloads, including replayed responses and webhook events, can return `null`. To find a
          * key that a replay returns as `null`, read the resource. idempotency_key.anyOf[2]
-         * (Value): null. initiated_by (Optional): string or null. What started the payout. Inbound
-         * payouts are always platform initiated. An outbound payout imported from your processor
-         * follows the processor: scheduled when it sent the payout automatically, otherwise
-         * manual. Only scheduled outbound payouts list their balance transactions through GET
-         * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+         * (Value): null. initiated_by (Optional): string or null. What started the payout.
+         * Flint-sent outbound payouts and all inbound payouts are platform initiated. Outbound
+         * payouts started outside Flint are scheduled if sent automatically and manual otherwise.
+         * Only scheduled outbound payouts list their balance transactions through GET
+         * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
          * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
-         * "other". initiated_by.anyOf[1] (Value): string. What started the payout. Inbound payouts
-         * are always platform initiated. An outbound payout imported from your processor follows
-         * the processor: scheduled when it sent the payout automatically, otherwise manual. Only
+         * "other". initiated_by.anyOf[1] (Value): string. What started the payout. Flint-sent
+         * outbound payouts and all inbound payouts are platform initiated. Outbound payouts
+         * started outside Flint are scheduled if sent automatically and manual otherwise. Only
          * scheduled outbound payouts list their balance transactions through GET
-         * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+         * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
          * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
          * "other". initiated_by.anyOf[2] (Value): null. merchant_id (Optional): string or null.
          * Merchant whose balance the payout changes. merchant_id.anyOf[1] (Value): string.
@@ -11551,13 +11503,11 @@ export type PayoutReversedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
          * the bank returns the transfer, and canceled means a manual payout was canceled while
          * pending. Value enum: "pending", "in_transit", "succeeded", "failed", "canceled".
          * status.anyOf[2] (Value): null. supported_actions (Optional): Array of string or null.
-         * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
-         * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
-         * enum: "cancel". supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
-         * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
-         * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
-         * supported_actions.anyOf[1][] (Value): string. Value enum: "cancel".
-         * supported_actions.anyOf[2] (Value): null. trace_id (Optional): {@link
+         * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+         * cancel. [] enum: "cancel". supported_actions.anyOf[1] (Value): Array of string.
+         * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+         * cancel. [] enum: "cancel". supported_actions.anyOf[1][] (Value): string. Value enum:
+         * "cancel". supported_actions.anyOf[2] (Value): null. trace_id (Optional): {@link
          * PayoutTraceIDPreviousAttributes} or null. The bank's trace number for the transfer,
          * which your bank can use to locate it. Its status says whether the number is pending,
          * available, or unsupported, and value holds the number when Flint has it. Absent when
@@ -11702,18 +11652,18 @@ export type PayoutReversedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
              */
             "idempotency_key"?: ((string) | (null));
             /**
-             * What started the payout. Inbound payouts are always platform initiated. An outbound
-             * payout imported from your processor follows the processor: scheduled when it sent
-             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
-             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
-             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
-             * Value enum: "manual", "scheduled", "platform", "other". anyOf[1] (Value): string.
-             * What started the payout. Inbound payouts are always platform initiated. An outbound
-             * payout imported from your processor follows the processor: scheduled when it sent
-             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
-             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
-             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
-             * Value enum: "manual", "scheduled", "platform", "other". anyOf[2] (Value): null.
+             * What started the payout. Flint-sent outbound payouts and all inbound payouts are
+             * platform initiated. Outbound payouts started outside Flint are scheduled if sent
+             * automatically and manual otherwise. Only scheduled outbound payouts list their
+             * balance transactions through GET /v1/balance-transactions?payout_id=. Other payouts
+             * return 409 with reason not_itemized. Unmapped sources are returned as other. Value
+             * enum: "manual", "scheduled", "platform", "other". anyOf[1] (Value): string. What
+             * started the payout. Flint-sent outbound payouts and all inbound payouts are platform
+             * initiated. Outbound payouts started outside Flint are scheduled if sent
+             * automatically and manual otherwise. Only scheduled outbound payouts list their
+             * balance transactions through GET /v1/balance-transactions?payout_id=. Other payouts
+             * return 409 with reason not_itemized. Unmapped sources are returned as other. Value
+             * enum: "manual", "scheduled", "platform", "other". anyOf[2] (Value): null.
              */
             "initiated_by"?: (("manual" | "scheduled" | "platform" | "other" | (string & {})) | (null));
             /**
@@ -11830,12 +11780,10 @@ export type PayoutReversedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
              */
             "status"?: (("pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {})) | (null));
             /**
-             * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
-             * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
-             * enum: "cancel". anyOf[1] (Value): Array of string. Lifecycle actions Flint accepts
-             * now. cancel is offered while an outbound payout is pending unless it was scheduled
-             * automatically. Inbound payouts offer no actions. [] enum: "cancel". anyOf[1][]
-             * (Value): string. Value enum: "cancel". anyOf[2] (Value): null.
+             * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+             * cancel. [] enum: "cancel". anyOf[1] (Value): Array of string. Lifecycle actions
+             * Flint accepts now. Only pending manual outbound payouts can offer cancel. [] enum:
+             * "cancel". anyOf[1][] (Value): string. Value enum: "cancel". anyOf[2] (Value): null.
              */
             "supported_actions"?: ((Array<"cancel" | (string & {})>) | (null));
             /**
@@ -11940,11 +11888,11 @@ export type PayoutReversedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
      * created an older record is unknown. Filter its list with `idempotency_key` to find it.
      * Recorded payloads, including replayed responses and webhook events, can return `null`. To
      * find a key that a replay returns as `null`, read the resource. object.initiated_by
-     * (Required): string. What started the payout. Inbound payouts are always platform initiated.
-     * An outbound payout imported from your processor follows the processor: scheduled when it
-     * sent the payout automatically, otherwise manual. Only scheduled outbound payouts list their
-     * balance transactions through GET /v1/balance-transactions?payout_id=; other payouts return
-     * 409 with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
+     * (Required): string. What started the payout. Flint-sent outbound payouts and all inbound
+     * payouts are platform initiated. Outbound payouts started outside Flint are scheduled if sent
+     * automatically and manual otherwise. Only scheduled outbound payouts list their balance
+     * transactions through GET /v1/balance-transactions?payout_id=. Other payouts return 409 with
+     * reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
      * "scheduled", "platform", "other". object.merchant_id (Required): string. Merchant whose
      * balance the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.metadata
      * (Optional): {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys
@@ -12000,14 +11948,13 @@ export type PayoutReversedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
      * succeeded payout can still become failed if the bank returns the transfer, and canceled
      * means a manual payout was canceled while pending. Value enum: "pending", "in_transit",
      * "succeeded", "failed", "canceled". object.supported_actions (Required): Array of string.
-     * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is pending
-     * unless it was scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
-     * object.supported_actions[] (Value): string. Value enum: "cancel". object.trace_id
-     * (Optional): {@link PayoutTraceID}. The bank's trace number for the transfer, which your bank
-     * can use to locate it. Its status says whether the number is pending, available, or
-     * unsupported, and value holds the number when Flint has it. Absent when Flint has no trace
-     * information. A payout's bank trace ID, with whether it is pending, available, or
-     * unsupported. object.updated_at (Required): string. When the payout last changed. Format:
+     * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer cancel.
+     * [] enum: "cancel". object.supported_actions[] (Value): string. Value enum: "cancel".
+     * object.trace_id (Optional): {@link PayoutTraceID}. The bank's trace number for the transfer,
+     * which your bank can use to locate it. Its status says whether the number is pending,
+     * available, or unsupported, and value holds the number when Flint has it. Absent when Flint
+     * has no trace information. A payout's bank trace ID, with whether it is pending, available,
+     * or unsupported. object.updated_at (Required): string. When the payout last changed. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes (Optional): object. Previous
      * values of changed top-level fields in data.object, at this delivery's API version. Nested
      * changes include the whole previous top-level value. A value is null when the field was
@@ -12100,16 +12047,16 @@ export type PayoutReversedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
      * replayed responses and webhook events, can return `null`. To find a key that a replay
      * returns as `null`, read the resource. previous_attributes.idempotency_key.anyOf[2] (Value):
      * null. previous_attributes.initiated_by (Optional): string or null. What started the payout.
-     * Inbound payouts are always platform initiated. An outbound payout imported from your
-     * processor follows the processor: scheduled when it sent the payout automatically, otherwise
-     * manual. Only scheduled outbound payouts list their balance transactions through GET
-     * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+     * Flint-sent outbound payouts and all inbound payouts are platform initiated. Outbound payouts
+     * started outside Flint are scheduled if sent automatically and manual otherwise. Only
+     * scheduled outbound payouts list their balance transactions through GET
+     * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
      * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
      * "other". previous_attributes.initiated_by.anyOf[1] (Value): string. What started the payout.
-     * Inbound payouts are always platform initiated. An outbound payout imported from your
-     * processor follows the processor: scheduled when it sent the payout automatically, otherwise
-     * manual. Only scheduled outbound payouts list their balance transactions through GET
-     * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+     * Flint-sent outbound payouts and all inbound payouts are platform initiated. Outbound payouts
+     * started outside Flint are scheduled if sent automatically and manual otherwise. Only
+     * scheduled outbound payouts list their balance transactions through GET
+     * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
      * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
      * "other". previous_attributes.initiated_by.anyOf[2] (Value): null.
      * previous_attributes.merchant_id (Optional): string or null. Merchant whose balance the
@@ -12200,11 +12147,9 @@ export type PayoutReversedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
      * means a manual payout was canceled while pending. Value enum: "pending", "in_transit",
      * "succeeded", "failed", "canceled". previous_attributes.status.anyOf[2] (Value): null.
      * previous_attributes.supported_actions (Optional): Array of string or null. Lifecycle actions
-     * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
-     * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * Flint accepts now. Only pending manual outbound payouts can offer cancel. [] enum: "cancel".
      * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
-     * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
-     * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * Flint accepts now. Only pending manual outbound payouts can offer cancel. [] enum: "cancel".
      * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "cancel".
      * previous_attributes.supported_actions.anyOf[2] (Value): null. previous_attributes.trace_id
      * (Optional): {@link PayoutTraceIDPreviousAttributes} or null. The bank's trace number for the
@@ -12262,15 +12207,15 @@ export type PayoutReversedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
          * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
          * including replayed responses and webhook events, can return `null`. To find a key that a
          * replay returns as `null`, read the resource. initiated_by (Required): string. What
-         * started the payout. Inbound payouts are always platform initiated. An outbound payout
-         * imported from your processor follows the processor: scheduled when it sent the payout
-         * automatically, otherwise manual. Only scheduled outbound payouts list their balance
-         * transactions through GET /v1/balance-transactions?payout_id=; other payouts return 409
-         * with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
-         * "scheduled", "platform", "other". merchant_id (Required): string. Merchant whose balance
-         * the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional):
-         * {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting
-         * with flint_ are reserved for Flint, are not returned, and cannot be written through the
+         * started the payout. Flint-sent outbound payouts and all inbound payouts are platform
+         * initiated. Outbound payouts started outside Flint are scheduled if sent automatically
+         * and manual otherwise. Only scheduled outbound payouts list their balance transactions
+         * through GET /v1/balance-transactions?payout_id=. Other payouts return 409 with reason
+         * not_itemized. Unmapped sources are returned as other. Value enum: "manual", "scheduled",
+         * "platform", "other". merchant_id (Required): string. Merchant whose balance the payout
+         * changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional): {@link
+         * MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting with
+         * flint_ are reserved for Flint, are not returned, and cannot be written through the
          * public API. Caller-owned key-value data stored on a resource. Keys starting with flint_
          * are reserved for Flint and are not returned. Writes follow the limits on MetadataInput
          * and MetadataPatchInput; maps written before those limits may not satisfy them. method
@@ -12322,15 +12267,14 @@ export type PayoutReversedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
          * then succeeded or failed. A succeeded payout can still become failed if the bank returns
          * the transfer, and canceled means a manual payout was canceled while pending. Value enum:
          * "pending", "in_transit", "succeeded", "failed", "canceled". supported_actions
-         * (Required): Array of string. Lifecycle actions Flint accepts now. cancel is offered
-         * while an outbound payout is pending unless it was scheduled automatically. Inbound
-         * payouts offer no actions. [] enum: "cancel". supported_actions[] (Value): string. Value
-         * enum: "cancel". trace_id (Optional): {@link PayoutTraceID}. The bank's trace number for
-         * the transfer, which your bank can use to locate it. Its status says whether the number
-         * is pending, available, or unsupported, and value holds the number when Flint has it.
-         * Absent when Flint has no trace information. A payout's bank trace ID, with whether it is
-         * pending, available, or unsupported. updated_at (Required): string. When the payout last
-         * changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * (Required): Array of string. Lifecycle actions Flint accepts now. Only pending manual
+         * outbound payouts can offer cancel. [] enum: "cancel". supported_actions[] (Value):
+         * string. Value enum: "cancel". trace_id (Optional): {@link PayoutTraceID}. The bank's
+         * trace number for the transfer, which your bank can use to locate it. Its status says
+         * whether the number is pending, available, or unsupported, and value holds the number
+         * when Flint has it. Absent when Flint has no trace information. A payout's bank trace ID,
+         * with whether it is pending, available, or unsupported. updated_at (Required): string.
+         * When the payout last changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
          */
         "object": {
             /**
@@ -12431,12 +12375,12 @@ export type PayoutReversedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
              */
             "idempotency_key"?: string | null;
             /**
-             * What started the payout. Inbound payouts are always platform initiated. An outbound
-             * payout imported from your processor follows the processor: scheduled when it sent
-             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
-             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
-             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
-             * Value enum: "manual", "scheduled", "platform", "other".
+             * What started the payout. Flint-sent outbound payouts and all inbound payouts are
+             * platform initiated. Outbound payouts started outside Flint are scheduled if sent
+             * automatically and manual otherwise. Only scheduled outbound payouts list their
+             * balance transactions through GET /v1/balance-transactions?payout_id=. Other payouts
+             * return 409 with reason not_itemized. Unmapped sources are returned as other. Value
+             * enum: "manual", "scheduled", "platform", "other".
              */
             "initiated_by": "manual" | "scheduled" | "platform" | "other" | (string & {});
             /**
@@ -12531,9 +12475,8 @@ export type PayoutReversedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
              */
             "status": "pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {});
             /**
-             * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
-             * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
-             * enum: "cancel". [] (Value): string. Value enum: "cancel".
+             * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+             * cancel. [] enum: "cancel". [] (Value): string. Value enum: "cancel".
              */
             "supported_actions": Array<"cancel" | (string & {})>;
             /**
@@ -12628,17 +12571,17 @@ export type PayoutReversedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
          * an older record is unknown. Filter its list with `idempotency_key` to find it. Recorded
          * payloads, including replayed responses and webhook events, can return `null`. To find a
          * key that a replay returns as `null`, read the resource. idempotency_key.anyOf[2]
-         * (Value): null. initiated_by (Optional): string or null. What started the payout. Inbound
-         * payouts are always platform initiated. An outbound payout imported from your processor
-         * follows the processor: scheduled when it sent the payout automatically, otherwise
-         * manual. Only scheduled outbound payouts list their balance transactions through GET
-         * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+         * (Value): null. initiated_by (Optional): string or null. What started the payout.
+         * Flint-sent outbound payouts and all inbound payouts are platform initiated. Outbound
+         * payouts started outside Flint are scheduled if sent automatically and manual otherwise.
+         * Only scheduled outbound payouts list their balance transactions through GET
+         * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
          * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
-         * "other". initiated_by.anyOf[1] (Value): string. What started the payout. Inbound payouts
-         * are always platform initiated. An outbound payout imported from your processor follows
-         * the processor: scheduled when it sent the payout automatically, otherwise manual. Only
+         * "other". initiated_by.anyOf[1] (Value): string. What started the payout. Flint-sent
+         * outbound payouts and all inbound payouts are platform initiated. Outbound payouts
+         * started outside Flint are scheduled if sent automatically and manual otherwise. Only
          * scheduled outbound payouts list their balance transactions through GET
-         * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+         * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
          * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
          * "other". initiated_by.anyOf[2] (Value): null. merchant_id (Optional): string or null.
          * Merchant whose balance the payout changes. merchant_id.anyOf[1] (Value): string.
@@ -12719,13 +12662,11 @@ export type PayoutReversedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
          * the bank returns the transfer, and canceled means a manual payout was canceled while
          * pending. Value enum: "pending", "in_transit", "succeeded", "failed", "canceled".
          * status.anyOf[2] (Value): null. supported_actions (Optional): Array of string or null.
-         * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
-         * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
-         * enum: "cancel". supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
-         * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
-         * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
-         * supported_actions.anyOf[1][] (Value): string. Value enum: "cancel".
-         * supported_actions.anyOf[2] (Value): null. trace_id (Optional): {@link
+         * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+         * cancel. [] enum: "cancel". supported_actions.anyOf[1] (Value): Array of string.
+         * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+         * cancel. [] enum: "cancel". supported_actions.anyOf[1][] (Value): string. Value enum:
+         * "cancel". supported_actions.anyOf[2] (Value): null. trace_id (Optional): {@link
          * PayoutTraceIDPreviousAttributes} or null. The bank's trace number for the transfer,
          * which your bank can use to locate it. Its status says whether the number is pending,
          * available, or unsupported, and value holds the number when Flint has it. Absent when
@@ -12870,18 +12811,18 @@ export type PayoutReversedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
              */
             "idempotency_key"?: ((string) | (null));
             /**
-             * What started the payout. Inbound payouts are always platform initiated. An outbound
-             * payout imported from your processor follows the processor: scheduled when it sent
-             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
-             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
-             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
-             * Value enum: "manual", "scheduled", "platform", "other". anyOf[1] (Value): string.
-             * What started the payout. Inbound payouts are always platform initiated. An outbound
-             * payout imported from your processor follows the processor: scheduled when it sent
-             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
-             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
-             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
-             * Value enum: "manual", "scheduled", "platform", "other". anyOf[2] (Value): null.
+             * What started the payout. Flint-sent outbound payouts and all inbound payouts are
+             * platform initiated. Outbound payouts started outside Flint are scheduled if sent
+             * automatically and manual otherwise. Only scheduled outbound payouts list their
+             * balance transactions through GET /v1/balance-transactions?payout_id=. Other payouts
+             * return 409 with reason not_itemized. Unmapped sources are returned as other. Value
+             * enum: "manual", "scheduled", "platform", "other". anyOf[1] (Value): string. What
+             * started the payout. Flint-sent outbound payouts and all inbound payouts are platform
+             * initiated. Outbound payouts started outside Flint are scheduled if sent
+             * automatically and manual otherwise. Only scheduled outbound payouts list their
+             * balance transactions through GET /v1/balance-transactions?payout_id=. Other payouts
+             * return 409 with reason not_itemized. Unmapped sources are returned as other. Value
+             * enum: "manual", "scheduled", "platform", "other". anyOf[2] (Value): null.
              */
             "initiated_by"?: (("manual" | "scheduled" | "platform" | "other" | (string & {})) | (null));
             /**
@@ -12998,12 +12939,10 @@ export type PayoutReversedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
              */
             "status"?: (("pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {})) | (null));
             /**
-             * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
-             * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
-             * enum: "cancel". anyOf[1] (Value): Array of string. Lifecycle actions Flint accepts
-             * now. cancel is offered while an outbound payout is pending unless it was scheduled
-             * automatically. Inbound payouts offer no actions. [] enum: "cancel". anyOf[1][]
-             * (Value): string. Value enum: "cancel". anyOf[2] (Value): null.
+             * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+             * cancel. [] enum: "cancel". anyOf[1] (Value): Array of string. Lifecycle actions
+             * Flint accepts now. Only pending manual outbound payouts can offer cancel. [] enum:
+             * "cancel". anyOf[1][] (Value): string. Value enum: "cancel". anyOf[2] (Value): null.
              */
             "supported_actions"?: ((Array<"cancel" | (string & {})>) | (null));
             /**
@@ -14249,11 +14188,11 @@ export type PayoutSucceededInstalledMerchantsEvent = (Exclude<PartnerWebhookEnve
      * created an older record is unknown. Filter its list with `idempotency_key` to find it.
      * Recorded payloads, including replayed responses and webhook events, can return `null`. To
      * find a key that a replay returns as `null`, read the resource. object.initiated_by
-     * (Required): string. What started the payout. Inbound payouts are always platform initiated.
-     * An outbound payout imported from your processor follows the processor: scheduled when it
-     * sent the payout automatically, otherwise manual. Only scheduled outbound payouts list their
-     * balance transactions through GET /v1/balance-transactions?payout_id=; other payouts return
-     * 409 with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
+     * (Required): string. What started the payout. Flint-sent outbound payouts and all inbound
+     * payouts are platform initiated. Outbound payouts started outside Flint are scheduled if sent
+     * automatically and manual otherwise. Only scheduled outbound payouts list their balance
+     * transactions through GET /v1/balance-transactions?payout_id=. Other payouts return 409 with
+     * reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
      * "scheduled", "platform", "other". object.merchant_id (Required): string. Merchant whose
      * balance the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.metadata
      * (Optional): {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys
@@ -14309,14 +14248,13 @@ export type PayoutSucceededInstalledMerchantsEvent = (Exclude<PartnerWebhookEnve
      * succeeded payout can still become failed if the bank returns the transfer, and canceled
      * means a manual payout was canceled while pending. Value enum: "pending", "in_transit",
      * "succeeded", "failed", "canceled". object.supported_actions (Required): Array of string.
-     * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is pending
-     * unless it was scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
-     * object.supported_actions[] (Value): string. Value enum: "cancel". object.trace_id
-     * (Optional): {@link PayoutTraceID}. The bank's trace number for the transfer, which your bank
-     * can use to locate it. Its status says whether the number is pending, available, or
-     * unsupported, and value holds the number when Flint has it. Absent when Flint has no trace
-     * information. A payout's bank trace ID, with whether it is pending, available, or
-     * unsupported. object.updated_at (Required): string. When the payout last changed. Format:
+     * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer cancel.
+     * [] enum: "cancel". object.supported_actions[] (Value): string. Value enum: "cancel".
+     * object.trace_id (Optional): {@link PayoutTraceID}. The bank's trace number for the transfer,
+     * which your bank can use to locate it. Its status says whether the number is pending,
+     * available, or unsupported, and value holds the number when Flint has it. Absent when Flint
+     * has no trace information. A payout's bank trace ID, with whether it is pending, available,
+     * or unsupported. object.updated_at (Required): string. When the payout last changed. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes (Optional): object. Previous
      * values of changed top-level fields in data.object, at this delivery's API version. Nested
      * changes include the whole previous top-level value. A value is null when the field was
@@ -14409,16 +14347,16 @@ export type PayoutSucceededInstalledMerchantsEvent = (Exclude<PartnerWebhookEnve
      * replayed responses and webhook events, can return `null`. To find a key that a replay
      * returns as `null`, read the resource. previous_attributes.idempotency_key.anyOf[2] (Value):
      * null. previous_attributes.initiated_by (Optional): string or null. What started the payout.
-     * Inbound payouts are always platform initiated. An outbound payout imported from your
-     * processor follows the processor: scheduled when it sent the payout automatically, otherwise
-     * manual. Only scheduled outbound payouts list their balance transactions through GET
-     * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+     * Flint-sent outbound payouts and all inbound payouts are platform initiated. Outbound payouts
+     * started outside Flint are scheduled if sent automatically and manual otherwise. Only
+     * scheduled outbound payouts list their balance transactions through GET
+     * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
      * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
      * "other". previous_attributes.initiated_by.anyOf[1] (Value): string. What started the payout.
-     * Inbound payouts are always platform initiated. An outbound payout imported from your
-     * processor follows the processor: scheduled when it sent the payout automatically, otherwise
-     * manual. Only scheduled outbound payouts list their balance transactions through GET
-     * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+     * Flint-sent outbound payouts and all inbound payouts are platform initiated. Outbound payouts
+     * started outside Flint are scheduled if sent automatically and manual otherwise. Only
+     * scheduled outbound payouts list their balance transactions through GET
+     * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
      * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
      * "other". previous_attributes.initiated_by.anyOf[2] (Value): null.
      * previous_attributes.merchant_id (Optional): string or null. Merchant whose balance the
@@ -14509,11 +14447,9 @@ export type PayoutSucceededInstalledMerchantsEvent = (Exclude<PartnerWebhookEnve
      * means a manual payout was canceled while pending. Value enum: "pending", "in_transit",
      * "succeeded", "failed", "canceled". previous_attributes.status.anyOf[2] (Value): null.
      * previous_attributes.supported_actions (Optional): Array of string or null. Lifecycle actions
-     * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
-     * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * Flint accepts now. Only pending manual outbound payouts can offer cancel. [] enum: "cancel".
      * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
-     * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
-     * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * Flint accepts now. Only pending manual outbound payouts can offer cancel. [] enum: "cancel".
      * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "cancel".
      * previous_attributes.supported_actions.anyOf[2] (Value): null. previous_attributes.trace_id
      * (Optional): {@link PayoutTraceIDPreviousAttributes} or null. The bank's trace number for the
@@ -14571,15 +14507,15 @@ export type PayoutSucceededInstalledMerchantsEvent = (Exclude<PartnerWebhookEnve
          * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
          * including replayed responses and webhook events, can return `null`. To find a key that a
          * replay returns as `null`, read the resource. initiated_by (Required): string. What
-         * started the payout. Inbound payouts are always platform initiated. An outbound payout
-         * imported from your processor follows the processor: scheduled when it sent the payout
-         * automatically, otherwise manual. Only scheduled outbound payouts list their balance
-         * transactions through GET /v1/balance-transactions?payout_id=; other payouts return 409
-         * with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
-         * "scheduled", "platform", "other". merchant_id (Required): string. Merchant whose balance
-         * the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional):
-         * {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting
-         * with flint_ are reserved for Flint, are not returned, and cannot be written through the
+         * started the payout. Flint-sent outbound payouts and all inbound payouts are platform
+         * initiated. Outbound payouts started outside Flint are scheduled if sent automatically
+         * and manual otherwise. Only scheduled outbound payouts list their balance transactions
+         * through GET /v1/balance-transactions?payout_id=. Other payouts return 409 with reason
+         * not_itemized. Unmapped sources are returned as other. Value enum: "manual", "scheduled",
+         * "platform", "other". merchant_id (Required): string. Merchant whose balance the payout
+         * changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional): {@link
+         * MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting with
+         * flint_ are reserved for Flint, are not returned, and cannot be written through the
          * public API. Caller-owned key-value data stored on a resource. Keys starting with flint_
          * are reserved for Flint and are not returned. Writes follow the limits on MetadataInput
          * and MetadataPatchInput; maps written before those limits may not satisfy them. method
@@ -14631,15 +14567,14 @@ export type PayoutSucceededInstalledMerchantsEvent = (Exclude<PartnerWebhookEnve
          * then succeeded or failed. A succeeded payout can still become failed if the bank returns
          * the transfer, and canceled means a manual payout was canceled while pending. Value enum:
          * "pending", "in_transit", "succeeded", "failed", "canceled". supported_actions
-         * (Required): Array of string. Lifecycle actions Flint accepts now. cancel is offered
-         * while an outbound payout is pending unless it was scheduled automatically. Inbound
-         * payouts offer no actions. [] enum: "cancel". supported_actions[] (Value): string. Value
-         * enum: "cancel". trace_id (Optional): {@link PayoutTraceID}. The bank's trace number for
-         * the transfer, which your bank can use to locate it. Its status says whether the number
-         * is pending, available, or unsupported, and value holds the number when Flint has it.
-         * Absent when Flint has no trace information. A payout's bank trace ID, with whether it is
-         * pending, available, or unsupported. updated_at (Required): string. When the payout last
-         * changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * (Required): Array of string. Lifecycle actions Flint accepts now. Only pending manual
+         * outbound payouts can offer cancel. [] enum: "cancel". supported_actions[] (Value):
+         * string. Value enum: "cancel". trace_id (Optional): {@link PayoutTraceID}. The bank's
+         * trace number for the transfer, which your bank can use to locate it. Its status says
+         * whether the number is pending, available, or unsupported, and value holds the number
+         * when Flint has it. Absent when Flint has no trace information. A payout's bank trace ID,
+         * with whether it is pending, available, or unsupported. updated_at (Required): string.
+         * When the payout last changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
          */
         "object": {
             /**
@@ -14740,12 +14675,12 @@ export type PayoutSucceededInstalledMerchantsEvent = (Exclude<PartnerWebhookEnve
              */
             "idempotency_key"?: string | null;
             /**
-             * What started the payout. Inbound payouts are always platform initiated. An outbound
-             * payout imported from your processor follows the processor: scheduled when it sent
-             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
-             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
-             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
-             * Value enum: "manual", "scheduled", "platform", "other".
+             * What started the payout. Flint-sent outbound payouts and all inbound payouts are
+             * platform initiated. Outbound payouts started outside Flint are scheduled if sent
+             * automatically and manual otherwise. Only scheduled outbound payouts list their
+             * balance transactions through GET /v1/balance-transactions?payout_id=. Other payouts
+             * return 409 with reason not_itemized. Unmapped sources are returned as other. Value
+             * enum: "manual", "scheduled", "platform", "other".
              */
             "initiated_by": "manual" | "scheduled" | "platform" | "other" | (string & {});
             /**
@@ -14840,9 +14775,8 @@ export type PayoutSucceededInstalledMerchantsEvent = (Exclude<PartnerWebhookEnve
              */
             "status": "pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {});
             /**
-             * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
-             * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
-             * enum: "cancel". [] (Value): string. Value enum: "cancel".
+             * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+             * cancel. [] enum: "cancel". [] (Value): string. Value enum: "cancel".
              */
             "supported_actions": Array<"cancel" | (string & {})>;
             /**
@@ -14937,17 +14871,17 @@ export type PayoutSucceededInstalledMerchantsEvent = (Exclude<PartnerWebhookEnve
          * an older record is unknown. Filter its list with `idempotency_key` to find it. Recorded
          * payloads, including replayed responses and webhook events, can return `null`. To find a
          * key that a replay returns as `null`, read the resource. idempotency_key.anyOf[2]
-         * (Value): null. initiated_by (Optional): string or null. What started the payout. Inbound
-         * payouts are always platform initiated. An outbound payout imported from your processor
-         * follows the processor: scheduled when it sent the payout automatically, otherwise
-         * manual. Only scheduled outbound payouts list their balance transactions through GET
-         * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+         * (Value): null. initiated_by (Optional): string or null. What started the payout.
+         * Flint-sent outbound payouts and all inbound payouts are platform initiated. Outbound
+         * payouts started outside Flint are scheduled if sent automatically and manual otherwise.
+         * Only scheduled outbound payouts list their balance transactions through GET
+         * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
          * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
-         * "other". initiated_by.anyOf[1] (Value): string. What started the payout. Inbound payouts
-         * are always platform initiated. An outbound payout imported from your processor follows
-         * the processor: scheduled when it sent the payout automatically, otherwise manual. Only
+         * "other". initiated_by.anyOf[1] (Value): string. What started the payout. Flint-sent
+         * outbound payouts and all inbound payouts are platform initiated. Outbound payouts
+         * started outside Flint are scheduled if sent automatically and manual otherwise. Only
          * scheduled outbound payouts list their balance transactions through GET
-         * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+         * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
          * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
          * "other". initiated_by.anyOf[2] (Value): null. merchant_id (Optional): string or null.
          * Merchant whose balance the payout changes. merchant_id.anyOf[1] (Value): string.
@@ -15028,13 +14962,11 @@ export type PayoutSucceededInstalledMerchantsEvent = (Exclude<PartnerWebhookEnve
          * the bank returns the transfer, and canceled means a manual payout was canceled while
          * pending. Value enum: "pending", "in_transit", "succeeded", "failed", "canceled".
          * status.anyOf[2] (Value): null. supported_actions (Optional): Array of string or null.
-         * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
-         * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
-         * enum: "cancel". supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
-         * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
-         * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
-         * supported_actions.anyOf[1][] (Value): string. Value enum: "cancel".
-         * supported_actions.anyOf[2] (Value): null. trace_id (Optional): {@link
+         * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+         * cancel. [] enum: "cancel". supported_actions.anyOf[1] (Value): Array of string.
+         * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+         * cancel. [] enum: "cancel". supported_actions.anyOf[1][] (Value): string. Value enum:
+         * "cancel". supported_actions.anyOf[2] (Value): null. trace_id (Optional): {@link
          * PayoutTraceIDPreviousAttributes} or null. The bank's trace number for the transfer,
          * which your bank can use to locate it. Its status says whether the number is pending,
          * available, or unsupported, and value holds the number when Flint has it. Absent when
@@ -15179,18 +15111,18 @@ export type PayoutSucceededInstalledMerchantsEvent = (Exclude<PartnerWebhookEnve
              */
             "idempotency_key"?: ((string) | (null));
             /**
-             * What started the payout. Inbound payouts are always platform initiated. An outbound
-             * payout imported from your processor follows the processor: scheduled when it sent
-             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
-             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
-             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
-             * Value enum: "manual", "scheduled", "platform", "other". anyOf[1] (Value): string.
-             * What started the payout. Inbound payouts are always platform initiated. An outbound
-             * payout imported from your processor follows the processor: scheduled when it sent
-             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
-             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
-             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
-             * Value enum: "manual", "scheduled", "platform", "other". anyOf[2] (Value): null.
+             * What started the payout. Flint-sent outbound payouts and all inbound payouts are
+             * platform initiated. Outbound payouts started outside Flint are scheduled if sent
+             * automatically and manual otherwise. Only scheduled outbound payouts list their
+             * balance transactions through GET /v1/balance-transactions?payout_id=. Other payouts
+             * return 409 with reason not_itemized. Unmapped sources are returned as other. Value
+             * enum: "manual", "scheduled", "platform", "other". anyOf[1] (Value): string. What
+             * started the payout. Flint-sent outbound payouts and all inbound payouts are platform
+             * initiated. Outbound payouts started outside Flint are scheduled if sent
+             * automatically and manual otherwise. Only scheduled outbound payouts list their
+             * balance transactions through GET /v1/balance-transactions?payout_id=. Other payouts
+             * return 409 with reason not_itemized. Unmapped sources are returned as other. Value
+             * enum: "manual", "scheduled", "platform", "other". anyOf[2] (Value): null.
              */
             "initiated_by"?: (("manual" | "scheduled" | "platform" | "other" | (string & {})) | (null));
             /**
@@ -15307,12 +15239,10 @@ export type PayoutSucceededInstalledMerchantsEvent = (Exclude<PartnerWebhookEnve
              */
             "status"?: (("pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {})) | (null));
             /**
-             * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
-             * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
-             * enum: "cancel". anyOf[1] (Value): Array of string. Lifecycle actions Flint accepts
-             * now. cancel is offered while an outbound payout is pending unless it was scheduled
-             * automatically. Inbound payouts offer no actions. [] enum: "cancel". anyOf[1][]
-             * (Value): string. Value enum: "cancel". anyOf[2] (Value): null.
+             * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+             * cancel. [] enum: "cancel". anyOf[1] (Value): Array of string. Lifecycle actions
+             * Flint accepts now. Only pending manual outbound payouts can offer cancel. [] enum:
+             * "cancel". anyOf[1][] (Value): string. Value enum: "cancel". anyOf[2] (Value): null.
              */
             "supported_actions"?: ((Array<"cancel" | (string & {})>) | (null));
             /**
@@ -15417,11 +15347,11 @@ export type PayoutSucceededMerchantEvent = (Exclude<MerchantWebhookEnvelope & ob
      * created an older record is unknown. Filter its list with `idempotency_key` to find it.
      * Recorded payloads, including replayed responses and webhook events, can return `null`. To
      * find a key that a replay returns as `null`, read the resource. object.initiated_by
-     * (Required): string. What started the payout. Inbound payouts are always platform initiated.
-     * An outbound payout imported from your processor follows the processor: scheduled when it
-     * sent the payout automatically, otherwise manual. Only scheduled outbound payouts list their
-     * balance transactions through GET /v1/balance-transactions?payout_id=; other payouts return
-     * 409 with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
+     * (Required): string. What started the payout. Flint-sent outbound payouts and all inbound
+     * payouts are platform initiated. Outbound payouts started outside Flint are scheduled if sent
+     * automatically and manual otherwise. Only scheduled outbound payouts list their balance
+     * transactions through GET /v1/balance-transactions?payout_id=. Other payouts return 409 with
+     * reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
      * "scheduled", "platform", "other". object.merchant_id (Required): string. Merchant whose
      * balance the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.metadata
      * (Optional): {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys
@@ -15477,14 +15407,13 @@ export type PayoutSucceededMerchantEvent = (Exclude<MerchantWebhookEnvelope & ob
      * succeeded payout can still become failed if the bank returns the transfer, and canceled
      * means a manual payout was canceled while pending. Value enum: "pending", "in_transit",
      * "succeeded", "failed", "canceled". object.supported_actions (Required): Array of string.
-     * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is pending
-     * unless it was scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
-     * object.supported_actions[] (Value): string. Value enum: "cancel". object.trace_id
-     * (Optional): {@link PayoutTraceID}. The bank's trace number for the transfer, which your bank
-     * can use to locate it. Its status says whether the number is pending, available, or
-     * unsupported, and value holds the number when Flint has it. Absent when Flint has no trace
-     * information. A payout's bank trace ID, with whether it is pending, available, or
-     * unsupported. object.updated_at (Required): string. When the payout last changed. Format:
+     * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer cancel.
+     * [] enum: "cancel". object.supported_actions[] (Value): string. Value enum: "cancel".
+     * object.trace_id (Optional): {@link PayoutTraceID}. The bank's trace number for the transfer,
+     * which your bank can use to locate it. Its status says whether the number is pending,
+     * available, or unsupported, and value holds the number when Flint has it. Absent when Flint
+     * has no trace information. A payout's bank trace ID, with whether it is pending, available,
+     * or unsupported. object.updated_at (Required): string. When the payout last changed. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes (Optional): object. Previous
      * values of changed top-level fields in data.object, at this delivery's API version. Nested
      * changes include the whole previous top-level value. A value is null when the field was
@@ -15577,16 +15506,16 @@ export type PayoutSucceededMerchantEvent = (Exclude<MerchantWebhookEnvelope & ob
      * replayed responses and webhook events, can return `null`. To find a key that a replay
      * returns as `null`, read the resource. previous_attributes.idempotency_key.anyOf[2] (Value):
      * null. previous_attributes.initiated_by (Optional): string or null. What started the payout.
-     * Inbound payouts are always platform initiated. An outbound payout imported from your
-     * processor follows the processor: scheduled when it sent the payout automatically, otherwise
-     * manual. Only scheduled outbound payouts list their balance transactions through GET
-     * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+     * Flint-sent outbound payouts and all inbound payouts are platform initiated. Outbound payouts
+     * started outside Flint are scheduled if sent automatically and manual otherwise. Only
+     * scheduled outbound payouts list their balance transactions through GET
+     * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
      * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
      * "other". previous_attributes.initiated_by.anyOf[1] (Value): string. What started the payout.
-     * Inbound payouts are always platform initiated. An outbound payout imported from your
-     * processor follows the processor: scheduled when it sent the payout automatically, otherwise
-     * manual. Only scheduled outbound payouts list their balance transactions through GET
-     * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+     * Flint-sent outbound payouts and all inbound payouts are platform initiated. Outbound payouts
+     * started outside Flint are scheduled if sent automatically and manual otherwise. Only
+     * scheduled outbound payouts list their balance transactions through GET
+     * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
      * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
      * "other". previous_attributes.initiated_by.anyOf[2] (Value): null.
      * previous_attributes.merchant_id (Optional): string or null. Merchant whose balance the
@@ -15677,11 +15606,9 @@ export type PayoutSucceededMerchantEvent = (Exclude<MerchantWebhookEnvelope & ob
      * means a manual payout was canceled while pending. Value enum: "pending", "in_transit",
      * "succeeded", "failed", "canceled". previous_attributes.status.anyOf[2] (Value): null.
      * previous_attributes.supported_actions (Optional): Array of string or null. Lifecycle actions
-     * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
-     * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * Flint accepts now. Only pending manual outbound payouts can offer cancel. [] enum: "cancel".
      * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
-     * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
-     * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * Flint accepts now. Only pending manual outbound payouts can offer cancel. [] enum: "cancel".
      * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "cancel".
      * previous_attributes.supported_actions.anyOf[2] (Value): null. previous_attributes.trace_id
      * (Optional): {@link PayoutTraceIDPreviousAttributes} or null. The bank's trace number for the
@@ -15739,15 +15666,15 @@ export type PayoutSucceededMerchantEvent = (Exclude<MerchantWebhookEnvelope & ob
          * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
          * including replayed responses and webhook events, can return `null`. To find a key that a
          * replay returns as `null`, read the resource. initiated_by (Required): string. What
-         * started the payout. Inbound payouts are always platform initiated. An outbound payout
-         * imported from your processor follows the processor: scheduled when it sent the payout
-         * automatically, otherwise manual. Only scheduled outbound payouts list their balance
-         * transactions through GET /v1/balance-transactions?payout_id=; other payouts return 409
-         * with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
-         * "scheduled", "platform", "other". merchant_id (Required): string. Merchant whose balance
-         * the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional):
-         * {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting
-         * with flint_ are reserved for Flint, are not returned, and cannot be written through the
+         * started the payout. Flint-sent outbound payouts and all inbound payouts are platform
+         * initiated. Outbound payouts started outside Flint are scheduled if sent automatically
+         * and manual otherwise. Only scheduled outbound payouts list their balance transactions
+         * through GET /v1/balance-transactions?payout_id=. Other payouts return 409 with reason
+         * not_itemized. Unmapped sources are returned as other. Value enum: "manual", "scheduled",
+         * "platform", "other". merchant_id (Required): string. Merchant whose balance the payout
+         * changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional): {@link
+         * MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting with
+         * flint_ are reserved for Flint, are not returned, and cannot be written through the
          * public API. Caller-owned key-value data stored on a resource. Keys starting with flint_
          * are reserved for Flint and are not returned. Writes follow the limits on MetadataInput
          * and MetadataPatchInput; maps written before those limits may not satisfy them. method
@@ -15799,15 +15726,14 @@ export type PayoutSucceededMerchantEvent = (Exclude<MerchantWebhookEnvelope & ob
          * then succeeded or failed. A succeeded payout can still become failed if the bank returns
          * the transfer, and canceled means a manual payout was canceled while pending. Value enum:
          * "pending", "in_transit", "succeeded", "failed", "canceled". supported_actions
-         * (Required): Array of string. Lifecycle actions Flint accepts now. cancel is offered
-         * while an outbound payout is pending unless it was scheduled automatically. Inbound
-         * payouts offer no actions. [] enum: "cancel". supported_actions[] (Value): string. Value
-         * enum: "cancel". trace_id (Optional): {@link PayoutTraceID}. The bank's trace number for
-         * the transfer, which your bank can use to locate it. Its status says whether the number
-         * is pending, available, or unsupported, and value holds the number when Flint has it.
-         * Absent when Flint has no trace information. A payout's bank trace ID, with whether it is
-         * pending, available, or unsupported. updated_at (Required): string. When the payout last
-         * changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * (Required): Array of string. Lifecycle actions Flint accepts now. Only pending manual
+         * outbound payouts can offer cancel. [] enum: "cancel". supported_actions[] (Value):
+         * string. Value enum: "cancel". trace_id (Optional): {@link PayoutTraceID}. The bank's
+         * trace number for the transfer, which your bank can use to locate it. Its status says
+         * whether the number is pending, available, or unsupported, and value holds the number
+         * when Flint has it. Absent when Flint has no trace information. A payout's bank trace ID,
+         * with whether it is pending, available, or unsupported. updated_at (Required): string.
+         * When the payout last changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
          */
         "object": {
             /**
@@ -15908,12 +15834,12 @@ export type PayoutSucceededMerchantEvent = (Exclude<MerchantWebhookEnvelope & ob
              */
             "idempotency_key"?: string | null;
             /**
-             * What started the payout. Inbound payouts are always platform initiated. An outbound
-             * payout imported from your processor follows the processor: scheduled when it sent
-             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
-             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
-             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
-             * Value enum: "manual", "scheduled", "platform", "other".
+             * What started the payout. Flint-sent outbound payouts and all inbound payouts are
+             * platform initiated. Outbound payouts started outside Flint are scheduled if sent
+             * automatically and manual otherwise. Only scheduled outbound payouts list their
+             * balance transactions through GET /v1/balance-transactions?payout_id=. Other payouts
+             * return 409 with reason not_itemized. Unmapped sources are returned as other. Value
+             * enum: "manual", "scheduled", "platform", "other".
              */
             "initiated_by": "manual" | "scheduled" | "platform" | "other" | (string & {});
             /**
@@ -16008,9 +15934,8 @@ export type PayoutSucceededMerchantEvent = (Exclude<MerchantWebhookEnvelope & ob
              */
             "status": "pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {});
             /**
-             * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
-             * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
-             * enum: "cancel". [] (Value): string. Value enum: "cancel".
+             * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+             * cancel. [] enum: "cancel". [] (Value): string. Value enum: "cancel".
              */
             "supported_actions": Array<"cancel" | (string & {})>;
             /**
@@ -16105,17 +16030,17 @@ export type PayoutSucceededMerchantEvent = (Exclude<MerchantWebhookEnvelope & ob
          * an older record is unknown. Filter its list with `idempotency_key` to find it. Recorded
          * payloads, including replayed responses and webhook events, can return `null`. To find a
          * key that a replay returns as `null`, read the resource. idempotency_key.anyOf[2]
-         * (Value): null. initiated_by (Optional): string or null. What started the payout. Inbound
-         * payouts are always platform initiated. An outbound payout imported from your processor
-         * follows the processor: scheduled when it sent the payout automatically, otherwise
-         * manual. Only scheduled outbound payouts list their balance transactions through GET
-         * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+         * (Value): null. initiated_by (Optional): string or null. What started the payout.
+         * Flint-sent outbound payouts and all inbound payouts are platform initiated. Outbound
+         * payouts started outside Flint are scheduled if sent automatically and manual otherwise.
+         * Only scheduled outbound payouts list their balance transactions through GET
+         * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
          * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
-         * "other". initiated_by.anyOf[1] (Value): string. What started the payout. Inbound payouts
-         * are always platform initiated. An outbound payout imported from your processor follows
-         * the processor: scheduled when it sent the payout automatically, otherwise manual. Only
+         * "other". initiated_by.anyOf[1] (Value): string. What started the payout. Flint-sent
+         * outbound payouts and all inbound payouts are platform initiated. Outbound payouts
+         * started outside Flint are scheduled if sent automatically and manual otherwise. Only
          * scheduled outbound payouts list their balance transactions through GET
-         * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+         * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
          * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
          * "other". initiated_by.anyOf[2] (Value): null. merchant_id (Optional): string or null.
          * Merchant whose balance the payout changes. merchant_id.anyOf[1] (Value): string.
@@ -16196,13 +16121,11 @@ export type PayoutSucceededMerchantEvent = (Exclude<MerchantWebhookEnvelope & ob
          * the bank returns the transfer, and canceled means a manual payout was canceled while
          * pending. Value enum: "pending", "in_transit", "succeeded", "failed", "canceled".
          * status.anyOf[2] (Value): null. supported_actions (Optional): Array of string or null.
-         * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
-         * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
-         * enum: "cancel". supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
-         * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
-         * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
-         * supported_actions.anyOf[1][] (Value): string. Value enum: "cancel".
-         * supported_actions.anyOf[2] (Value): null. trace_id (Optional): {@link
+         * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+         * cancel. [] enum: "cancel". supported_actions.anyOf[1] (Value): Array of string.
+         * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+         * cancel. [] enum: "cancel". supported_actions.anyOf[1][] (Value): string. Value enum:
+         * "cancel". supported_actions.anyOf[2] (Value): null. trace_id (Optional): {@link
          * PayoutTraceIDPreviousAttributes} or null. The bank's trace number for the transfer,
          * which your bank can use to locate it. Its status says whether the number is pending,
          * available, or unsupported, and value holds the number when Flint has it. Absent when
@@ -16347,18 +16270,18 @@ export type PayoutSucceededMerchantEvent = (Exclude<MerchantWebhookEnvelope & ob
              */
             "idempotency_key"?: ((string) | (null));
             /**
-             * What started the payout. Inbound payouts are always platform initiated. An outbound
-             * payout imported from your processor follows the processor: scheduled when it sent
-             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
-             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
-             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
-             * Value enum: "manual", "scheduled", "platform", "other". anyOf[1] (Value): string.
-             * What started the payout. Inbound payouts are always platform initiated. An outbound
-             * payout imported from your processor follows the processor: scheduled when it sent
-             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
-             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
-             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
-             * Value enum: "manual", "scheduled", "platform", "other". anyOf[2] (Value): null.
+             * What started the payout. Flint-sent outbound payouts and all inbound payouts are
+             * platform initiated. Outbound payouts started outside Flint are scheduled if sent
+             * automatically and manual otherwise. Only scheduled outbound payouts list their
+             * balance transactions through GET /v1/balance-transactions?payout_id=. Other payouts
+             * return 409 with reason not_itemized. Unmapped sources are returned as other. Value
+             * enum: "manual", "scheduled", "platform", "other". anyOf[1] (Value): string. What
+             * started the payout. Flint-sent outbound payouts and all inbound payouts are platform
+             * initiated. Outbound payouts started outside Flint are scheduled if sent
+             * automatically and manual otherwise. Only scheduled outbound payouts list their
+             * balance transactions through GET /v1/balance-transactions?payout_id=. Other payouts
+             * return 409 with reason not_itemized. Unmapped sources are returned as other. Value
+             * enum: "manual", "scheduled", "platform", "other". anyOf[2] (Value): null.
              */
             "initiated_by"?: (("manual" | "scheduled" | "platform" | "other" | (string & {})) | (null));
             /**
@@ -16475,12 +16398,10 @@ export type PayoutSucceededMerchantEvent = (Exclude<MerchantWebhookEnvelope & ob
              */
             "status"?: (("pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {})) | (null));
             /**
-             * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
-             * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
-             * enum: "cancel". anyOf[1] (Value): Array of string. Lifecycle actions Flint accepts
-             * now. cancel is offered while an outbound payout is pending unless it was scheduled
-             * automatically. Inbound payouts offer no actions. [] enum: "cancel". anyOf[1][]
-             * (Value): string. Value enum: "cancel". anyOf[2] (Value): null.
+             * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+             * cancel. [] enum: "cancel". anyOf[1] (Value): Array of string. Lifecycle actions
+             * Flint accepts now. Only pending manual outbound payouts can offer cancel. [] enum:
+             * "cancel". anyOf[1][] (Value): string. Value enum: "cancel". anyOf[2] (Value): null.
              */
             "supported_actions"?: ((Array<"cancel" | (string & {})>) | (null));
             /**
@@ -16807,11 +16728,11 @@ export type PayoutUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
      * created an older record is unknown. Filter its list with `idempotency_key` to find it.
      * Recorded payloads, including replayed responses and webhook events, can return `null`. To
      * find a key that a replay returns as `null`, read the resource. object.initiated_by
-     * (Required): string. What started the payout. Inbound payouts are always platform initiated.
-     * An outbound payout imported from your processor follows the processor: scheduled when it
-     * sent the payout automatically, otherwise manual. Only scheduled outbound payouts list their
-     * balance transactions through GET /v1/balance-transactions?payout_id=; other payouts return
-     * 409 with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
+     * (Required): string. What started the payout. Flint-sent outbound payouts and all inbound
+     * payouts are platform initiated. Outbound payouts started outside Flint are scheduled if sent
+     * automatically and manual otherwise. Only scheduled outbound payouts list their balance
+     * transactions through GET /v1/balance-transactions?payout_id=. Other payouts return 409 with
+     * reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
      * "scheduled", "platform", "other". object.merchant_id (Required): string. Merchant whose
      * balance the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.metadata
      * (Optional): {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys
@@ -16867,14 +16788,13 @@ export type PayoutUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
      * succeeded payout can still become failed if the bank returns the transfer, and canceled
      * means a manual payout was canceled while pending. Value enum: "pending", "in_transit",
      * "succeeded", "failed", "canceled". object.supported_actions (Required): Array of string.
-     * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is pending
-     * unless it was scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
-     * object.supported_actions[] (Value): string. Value enum: "cancel". object.trace_id
-     * (Optional): {@link PayoutTraceID}. The bank's trace number for the transfer, which your bank
-     * can use to locate it. Its status says whether the number is pending, available, or
-     * unsupported, and value holds the number when Flint has it. Absent when Flint has no trace
-     * information. A payout's bank trace ID, with whether it is pending, available, or
-     * unsupported. object.updated_at (Required): string. When the payout last changed. Format:
+     * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer cancel.
+     * [] enum: "cancel". object.supported_actions[] (Value): string. Value enum: "cancel".
+     * object.trace_id (Optional): {@link PayoutTraceID}. The bank's trace number for the transfer,
+     * which your bank can use to locate it. Its status says whether the number is pending,
+     * available, or unsupported, and value holds the number when Flint has it. Absent when Flint
+     * has no trace information. A payout's bank trace ID, with whether it is pending, available,
+     * or unsupported. object.updated_at (Required): string. When the payout last changed. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes (Optional): object. Previous
      * values of changed top-level fields in data.object, at this delivery's API version. Nested
      * changes include the whole previous top-level value. A value is null when the field was
@@ -16967,16 +16887,16 @@ export type PayoutUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
      * replayed responses and webhook events, can return `null`. To find a key that a replay
      * returns as `null`, read the resource. previous_attributes.idempotency_key.anyOf[2] (Value):
      * null. previous_attributes.initiated_by (Optional): string or null. What started the payout.
-     * Inbound payouts are always platform initiated. An outbound payout imported from your
-     * processor follows the processor: scheduled when it sent the payout automatically, otherwise
-     * manual. Only scheduled outbound payouts list their balance transactions through GET
-     * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+     * Flint-sent outbound payouts and all inbound payouts are platform initiated. Outbound payouts
+     * started outside Flint are scheduled if sent automatically and manual otherwise. Only
+     * scheduled outbound payouts list their balance transactions through GET
+     * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
      * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
      * "other". previous_attributes.initiated_by.anyOf[1] (Value): string. What started the payout.
-     * Inbound payouts are always platform initiated. An outbound payout imported from your
-     * processor follows the processor: scheduled when it sent the payout automatically, otherwise
-     * manual. Only scheduled outbound payouts list their balance transactions through GET
-     * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+     * Flint-sent outbound payouts and all inbound payouts are platform initiated. Outbound payouts
+     * started outside Flint are scheduled if sent automatically and manual otherwise. Only
+     * scheduled outbound payouts list their balance transactions through GET
+     * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
      * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
      * "other". previous_attributes.initiated_by.anyOf[2] (Value): null.
      * previous_attributes.merchant_id (Optional): string or null. Merchant whose balance the
@@ -17067,11 +16987,9 @@ export type PayoutUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
      * means a manual payout was canceled while pending. Value enum: "pending", "in_transit",
      * "succeeded", "failed", "canceled". previous_attributes.status.anyOf[2] (Value): null.
      * previous_attributes.supported_actions (Optional): Array of string or null. Lifecycle actions
-     * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
-     * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * Flint accepts now. Only pending manual outbound payouts can offer cancel. [] enum: "cancel".
      * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
-     * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
-     * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * Flint accepts now. Only pending manual outbound payouts can offer cancel. [] enum: "cancel".
      * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "cancel".
      * previous_attributes.supported_actions.anyOf[2] (Value): null. previous_attributes.trace_id
      * (Optional): {@link PayoutTraceIDPreviousAttributes} or null. The bank's trace number for the
@@ -17129,15 +17047,15 @@ export type PayoutUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
          * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
          * including replayed responses and webhook events, can return `null`. To find a key that a
          * replay returns as `null`, read the resource. initiated_by (Required): string. What
-         * started the payout. Inbound payouts are always platform initiated. An outbound payout
-         * imported from your processor follows the processor: scheduled when it sent the payout
-         * automatically, otherwise manual. Only scheduled outbound payouts list their balance
-         * transactions through GET /v1/balance-transactions?payout_id=; other payouts return 409
-         * with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
-         * "scheduled", "platform", "other". merchant_id (Required): string. Merchant whose balance
-         * the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional):
-         * {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting
-         * with flint_ are reserved for Flint, are not returned, and cannot be written through the
+         * started the payout. Flint-sent outbound payouts and all inbound payouts are platform
+         * initiated. Outbound payouts started outside Flint are scheduled if sent automatically
+         * and manual otherwise. Only scheduled outbound payouts list their balance transactions
+         * through GET /v1/balance-transactions?payout_id=. Other payouts return 409 with reason
+         * not_itemized. Unmapped sources are returned as other. Value enum: "manual", "scheduled",
+         * "platform", "other". merchant_id (Required): string. Merchant whose balance the payout
+         * changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional): {@link
+         * MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting with
+         * flint_ are reserved for Flint, are not returned, and cannot be written through the
          * public API. Caller-owned key-value data stored on a resource. Keys starting with flint_
          * are reserved for Flint and are not returned. Writes follow the limits on MetadataInput
          * and MetadataPatchInput; maps written before those limits may not satisfy them. method
@@ -17189,15 +17107,14 @@ export type PayoutUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
          * then succeeded or failed. A succeeded payout can still become failed if the bank returns
          * the transfer, and canceled means a manual payout was canceled while pending. Value enum:
          * "pending", "in_transit", "succeeded", "failed", "canceled". supported_actions
-         * (Required): Array of string. Lifecycle actions Flint accepts now. cancel is offered
-         * while an outbound payout is pending unless it was scheduled automatically. Inbound
-         * payouts offer no actions. [] enum: "cancel". supported_actions[] (Value): string. Value
-         * enum: "cancel". trace_id (Optional): {@link PayoutTraceID}. The bank's trace number for
-         * the transfer, which your bank can use to locate it. Its status says whether the number
-         * is pending, available, or unsupported, and value holds the number when Flint has it.
-         * Absent when Flint has no trace information. A payout's bank trace ID, with whether it is
-         * pending, available, or unsupported. updated_at (Required): string. When the payout last
-         * changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * (Required): Array of string. Lifecycle actions Flint accepts now. Only pending manual
+         * outbound payouts can offer cancel. [] enum: "cancel". supported_actions[] (Value):
+         * string. Value enum: "cancel". trace_id (Optional): {@link PayoutTraceID}. The bank's
+         * trace number for the transfer, which your bank can use to locate it. Its status says
+         * whether the number is pending, available, or unsupported, and value holds the number
+         * when Flint has it. Absent when Flint has no trace information. A payout's bank trace ID,
+         * with whether it is pending, available, or unsupported. updated_at (Required): string.
+         * When the payout last changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
          */
         "object": {
             /**
@@ -17298,12 +17215,12 @@ export type PayoutUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
              */
             "idempotency_key"?: string | null;
             /**
-             * What started the payout. Inbound payouts are always platform initiated. An outbound
-             * payout imported from your processor follows the processor: scheduled when it sent
-             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
-             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
-             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
-             * Value enum: "manual", "scheduled", "platform", "other".
+             * What started the payout. Flint-sent outbound payouts and all inbound payouts are
+             * platform initiated. Outbound payouts started outside Flint are scheduled if sent
+             * automatically and manual otherwise. Only scheduled outbound payouts list their
+             * balance transactions through GET /v1/balance-transactions?payout_id=. Other payouts
+             * return 409 with reason not_itemized. Unmapped sources are returned as other. Value
+             * enum: "manual", "scheduled", "platform", "other".
              */
             "initiated_by": "manual" | "scheduled" | "platform" | "other" | (string & {});
             /**
@@ -17398,9 +17315,8 @@ export type PayoutUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
              */
             "status": "pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {});
             /**
-             * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
-             * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
-             * enum: "cancel". [] (Value): string. Value enum: "cancel".
+             * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+             * cancel. [] enum: "cancel". [] (Value): string. Value enum: "cancel".
              */
             "supported_actions": Array<"cancel" | (string & {})>;
             /**
@@ -17495,17 +17411,17 @@ export type PayoutUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
          * an older record is unknown. Filter its list with `idempotency_key` to find it. Recorded
          * payloads, including replayed responses and webhook events, can return `null`. To find a
          * key that a replay returns as `null`, read the resource. idempotency_key.anyOf[2]
-         * (Value): null. initiated_by (Optional): string or null. What started the payout. Inbound
-         * payouts are always platform initiated. An outbound payout imported from your processor
-         * follows the processor: scheduled when it sent the payout automatically, otherwise
-         * manual. Only scheduled outbound payouts list their balance transactions through GET
-         * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+         * (Value): null. initiated_by (Optional): string or null. What started the payout.
+         * Flint-sent outbound payouts and all inbound payouts are platform initiated. Outbound
+         * payouts started outside Flint are scheduled if sent automatically and manual otherwise.
+         * Only scheduled outbound payouts list their balance transactions through GET
+         * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
          * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
-         * "other". initiated_by.anyOf[1] (Value): string. What started the payout. Inbound payouts
-         * are always platform initiated. An outbound payout imported from your processor follows
-         * the processor: scheduled when it sent the payout automatically, otherwise manual. Only
+         * "other". initiated_by.anyOf[1] (Value): string. What started the payout. Flint-sent
+         * outbound payouts and all inbound payouts are platform initiated. Outbound payouts
+         * started outside Flint are scheduled if sent automatically and manual otherwise. Only
          * scheduled outbound payouts list their balance transactions through GET
-         * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+         * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
          * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
          * "other". initiated_by.anyOf[2] (Value): null. merchant_id (Optional): string or null.
          * Merchant whose balance the payout changes. merchant_id.anyOf[1] (Value): string.
@@ -17586,13 +17502,11 @@ export type PayoutUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
          * the bank returns the transfer, and canceled means a manual payout was canceled while
          * pending. Value enum: "pending", "in_transit", "succeeded", "failed", "canceled".
          * status.anyOf[2] (Value): null. supported_actions (Optional): Array of string or null.
-         * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
-         * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
-         * enum: "cancel". supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
-         * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
-         * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
-         * supported_actions.anyOf[1][] (Value): string. Value enum: "cancel".
-         * supported_actions.anyOf[2] (Value): null. trace_id (Optional): {@link
+         * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+         * cancel. [] enum: "cancel". supported_actions.anyOf[1] (Value): Array of string.
+         * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+         * cancel. [] enum: "cancel". supported_actions.anyOf[1][] (Value): string. Value enum:
+         * "cancel". supported_actions.anyOf[2] (Value): null. trace_id (Optional): {@link
          * PayoutTraceIDPreviousAttributes} or null. The bank's trace number for the transfer,
          * which your bank can use to locate it. Its status says whether the number is pending,
          * available, or unsupported, and value holds the number when Flint has it. Absent when
@@ -17737,18 +17651,18 @@ export type PayoutUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
              */
             "idempotency_key"?: ((string) | (null));
             /**
-             * What started the payout. Inbound payouts are always platform initiated. An outbound
-             * payout imported from your processor follows the processor: scheduled when it sent
-             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
-             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
-             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
-             * Value enum: "manual", "scheduled", "platform", "other". anyOf[1] (Value): string.
-             * What started the payout. Inbound payouts are always platform initiated. An outbound
-             * payout imported from your processor follows the processor: scheduled when it sent
-             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
-             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
-             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
-             * Value enum: "manual", "scheduled", "platform", "other". anyOf[2] (Value): null.
+             * What started the payout. Flint-sent outbound payouts and all inbound payouts are
+             * platform initiated. Outbound payouts started outside Flint are scheduled if sent
+             * automatically and manual otherwise. Only scheduled outbound payouts list their
+             * balance transactions through GET /v1/balance-transactions?payout_id=. Other payouts
+             * return 409 with reason not_itemized. Unmapped sources are returned as other. Value
+             * enum: "manual", "scheduled", "platform", "other". anyOf[1] (Value): string. What
+             * started the payout. Flint-sent outbound payouts and all inbound payouts are platform
+             * initiated. Outbound payouts started outside Flint are scheduled if sent
+             * automatically and manual otherwise. Only scheduled outbound payouts list their
+             * balance transactions through GET /v1/balance-transactions?payout_id=. Other payouts
+             * return 409 with reason not_itemized. Unmapped sources are returned as other. Value
+             * enum: "manual", "scheduled", "platform", "other". anyOf[2] (Value): null.
              */
             "initiated_by"?: (("manual" | "scheduled" | "platform" | "other" | (string & {})) | (null));
             /**
@@ -17865,12 +17779,10 @@ export type PayoutUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
              */
             "status"?: (("pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {})) | (null));
             /**
-             * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
-             * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
-             * enum: "cancel". anyOf[1] (Value): Array of string. Lifecycle actions Flint accepts
-             * now. cancel is offered while an outbound payout is pending unless it was scheduled
-             * automatically. Inbound payouts offer no actions. [] enum: "cancel". anyOf[1][]
-             * (Value): string. Value enum: "cancel". anyOf[2] (Value): null.
+             * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+             * cancel. [] enum: "cancel". anyOf[1] (Value): Array of string. Lifecycle actions
+             * Flint accepts now. Only pending manual outbound payouts can offer cancel. [] enum:
+             * "cancel". anyOf[1][] (Value): string. Value enum: "cancel". anyOf[2] (Value): null.
              */
             "supported_actions"?: ((Array<"cancel" | (string & {})>) | (null));
             /**
@@ -17975,11 +17887,11 @@ export type PayoutUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
      * created an older record is unknown. Filter its list with `idempotency_key` to find it.
      * Recorded payloads, including replayed responses and webhook events, can return `null`. To
      * find a key that a replay returns as `null`, read the resource. object.initiated_by
-     * (Required): string. What started the payout. Inbound payouts are always platform initiated.
-     * An outbound payout imported from your processor follows the processor: scheduled when it
-     * sent the payout automatically, otherwise manual. Only scheduled outbound payouts list their
-     * balance transactions through GET /v1/balance-transactions?payout_id=; other payouts return
-     * 409 with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
+     * (Required): string. What started the payout. Flint-sent outbound payouts and all inbound
+     * payouts are platform initiated. Outbound payouts started outside Flint are scheduled if sent
+     * automatically and manual otherwise. Only scheduled outbound payouts list their balance
+     * transactions through GET /v1/balance-transactions?payout_id=. Other payouts return 409 with
+     * reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
      * "scheduled", "platform", "other". object.merchant_id (Required): string. Merchant whose
      * balance the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.metadata
      * (Optional): {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys
@@ -18035,14 +17947,13 @@ export type PayoutUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
      * succeeded payout can still become failed if the bank returns the transfer, and canceled
      * means a manual payout was canceled while pending. Value enum: "pending", "in_transit",
      * "succeeded", "failed", "canceled". object.supported_actions (Required): Array of string.
-     * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is pending
-     * unless it was scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
-     * object.supported_actions[] (Value): string. Value enum: "cancel". object.trace_id
-     * (Optional): {@link PayoutTraceID}. The bank's trace number for the transfer, which your bank
-     * can use to locate it. Its status says whether the number is pending, available, or
-     * unsupported, and value holds the number when Flint has it. Absent when Flint has no trace
-     * information. A payout's bank trace ID, with whether it is pending, available, or
-     * unsupported. object.updated_at (Required): string. When the payout last changed. Format:
+     * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer cancel.
+     * [] enum: "cancel". object.supported_actions[] (Value): string. Value enum: "cancel".
+     * object.trace_id (Optional): {@link PayoutTraceID}. The bank's trace number for the transfer,
+     * which your bank can use to locate it. Its status says whether the number is pending,
+     * available, or unsupported, and value holds the number when Flint has it. Absent when Flint
+     * has no trace information. A payout's bank trace ID, with whether it is pending, available,
+     * or unsupported. object.updated_at (Required): string. When the payout last changed. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes (Optional): object. Previous
      * values of changed top-level fields in data.object, at this delivery's API version. Nested
      * changes include the whole previous top-level value. A value is null when the field was
@@ -18135,16 +18046,16 @@ export type PayoutUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
      * replayed responses and webhook events, can return `null`. To find a key that a replay
      * returns as `null`, read the resource. previous_attributes.idempotency_key.anyOf[2] (Value):
      * null. previous_attributes.initiated_by (Optional): string or null. What started the payout.
-     * Inbound payouts are always platform initiated. An outbound payout imported from your
-     * processor follows the processor: scheduled when it sent the payout automatically, otherwise
-     * manual. Only scheduled outbound payouts list their balance transactions through GET
-     * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+     * Flint-sent outbound payouts and all inbound payouts are platform initiated. Outbound payouts
+     * started outside Flint are scheduled if sent automatically and manual otherwise. Only
+     * scheduled outbound payouts list their balance transactions through GET
+     * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
      * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
      * "other". previous_attributes.initiated_by.anyOf[1] (Value): string. What started the payout.
-     * Inbound payouts are always platform initiated. An outbound payout imported from your
-     * processor follows the processor: scheduled when it sent the payout automatically, otherwise
-     * manual. Only scheduled outbound payouts list their balance transactions through GET
-     * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+     * Flint-sent outbound payouts and all inbound payouts are platform initiated. Outbound payouts
+     * started outside Flint are scheduled if sent automatically and manual otherwise. Only
+     * scheduled outbound payouts list their balance transactions through GET
+     * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
      * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
      * "other". previous_attributes.initiated_by.anyOf[2] (Value): null.
      * previous_attributes.merchant_id (Optional): string or null. Merchant whose balance the
@@ -18235,11 +18146,9 @@ export type PayoutUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
      * means a manual payout was canceled while pending. Value enum: "pending", "in_transit",
      * "succeeded", "failed", "canceled". previous_attributes.status.anyOf[2] (Value): null.
      * previous_attributes.supported_actions (Optional): Array of string or null. Lifecycle actions
-     * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
-     * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * Flint accepts now. Only pending manual outbound payouts can offer cancel. [] enum: "cancel".
      * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
-     * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
-     * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * Flint accepts now. Only pending manual outbound payouts can offer cancel. [] enum: "cancel".
      * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "cancel".
      * previous_attributes.supported_actions.anyOf[2] (Value): null. previous_attributes.trace_id
      * (Optional): {@link PayoutTraceIDPreviousAttributes} or null. The bank's trace number for the
@@ -18297,15 +18206,15 @@ export type PayoutUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
          * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
          * including replayed responses and webhook events, can return `null`. To find a key that a
          * replay returns as `null`, read the resource. initiated_by (Required): string. What
-         * started the payout. Inbound payouts are always platform initiated. An outbound payout
-         * imported from your processor follows the processor: scheduled when it sent the payout
-         * automatically, otherwise manual. Only scheduled outbound payouts list their balance
-         * transactions through GET /v1/balance-transactions?payout_id=; other payouts return 409
-         * with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
-         * "scheduled", "platform", "other". merchant_id (Required): string. Merchant whose balance
-         * the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional):
-         * {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting
-         * with flint_ are reserved for Flint, are not returned, and cannot be written through the
+         * started the payout. Flint-sent outbound payouts and all inbound payouts are platform
+         * initiated. Outbound payouts started outside Flint are scheduled if sent automatically
+         * and manual otherwise. Only scheduled outbound payouts list their balance transactions
+         * through GET /v1/balance-transactions?payout_id=. Other payouts return 409 with reason
+         * not_itemized. Unmapped sources are returned as other. Value enum: "manual", "scheduled",
+         * "platform", "other". merchant_id (Required): string. Merchant whose balance the payout
+         * changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional): {@link
+         * MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting with
+         * flint_ are reserved for Flint, are not returned, and cannot be written through the
          * public API. Caller-owned key-value data stored on a resource. Keys starting with flint_
          * are reserved for Flint and are not returned. Writes follow the limits on MetadataInput
          * and MetadataPatchInput; maps written before those limits may not satisfy them. method
@@ -18357,15 +18266,14 @@ export type PayoutUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
          * then succeeded or failed. A succeeded payout can still become failed if the bank returns
          * the transfer, and canceled means a manual payout was canceled while pending. Value enum:
          * "pending", "in_transit", "succeeded", "failed", "canceled". supported_actions
-         * (Required): Array of string. Lifecycle actions Flint accepts now. cancel is offered
-         * while an outbound payout is pending unless it was scheduled automatically. Inbound
-         * payouts offer no actions. [] enum: "cancel". supported_actions[] (Value): string. Value
-         * enum: "cancel". trace_id (Optional): {@link PayoutTraceID}. The bank's trace number for
-         * the transfer, which your bank can use to locate it. Its status says whether the number
-         * is pending, available, or unsupported, and value holds the number when Flint has it.
-         * Absent when Flint has no trace information. A payout's bank trace ID, with whether it is
-         * pending, available, or unsupported. updated_at (Required): string. When the payout last
-         * changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * (Required): Array of string. Lifecycle actions Flint accepts now. Only pending manual
+         * outbound payouts can offer cancel. [] enum: "cancel". supported_actions[] (Value):
+         * string. Value enum: "cancel". trace_id (Optional): {@link PayoutTraceID}. The bank's
+         * trace number for the transfer, which your bank can use to locate it. Its status says
+         * whether the number is pending, available, or unsupported, and value holds the number
+         * when Flint has it. Absent when Flint has no trace information. A payout's bank trace ID,
+         * with whether it is pending, available, or unsupported. updated_at (Required): string.
+         * When the payout last changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
          */
         "object": {
             /**
@@ -18466,12 +18374,12 @@ export type PayoutUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
              */
             "idempotency_key"?: string | null;
             /**
-             * What started the payout. Inbound payouts are always platform initiated. An outbound
-             * payout imported from your processor follows the processor: scheduled when it sent
-             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
-             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
-             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
-             * Value enum: "manual", "scheduled", "platform", "other".
+             * What started the payout. Flint-sent outbound payouts and all inbound payouts are
+             * platform initiated. Outbound payouts started outside Flint are scheduled if sent
+             * automatically and manual otherwise. Only scheduled outbound payouts list their
+             * balance transactions through GET /v1/balance-transactions?payout_id=. Other payouts
+             * return 409 with reason not_itemized. Unmapped sources are returned as other. Value
+             * enum: "manual", "scheduled", "platform", "other".
              */
             "initiated_by": "manual" | "scheduled" | "platform" | "other" | (string & {});
             /**
@@ -18566,9 +18474,8 @@ export type PayoutUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
              */
             "status": "pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {});
             /**
-             * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
-             * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
-             * enum: "cancel". [] (Value): string. Value enum: "cancel".
+             * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+             * cancel. [] enum: "cancel". [] (Value): string. Value enum: "cancel".
              */
             "supported_actions": Array<"cancel" | (string & {})>;
             /**
@@ -18663,17 +18570,17 @@ export type PayoutUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
          * an older record is unknown. Filter its list with `idempotency_key` to find it. Recorded
          * payloads, including replayed responses and webhook events, can return `null`. To find a
          * key that a replay returns as `null`, read the resource. idempotency_key.anyOf[2]
-         * (Value): null. initiated_by (Optional): string or null. What started the payout. Inbound
-         * payouts are always platform initiated. An outbound payout imported from your processor
-         * follows the processor: scheduled when it sent the payout automatically, otherwise
-         * manual. Only scheduled outbound payouts list their balance transactions through GET
-         * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+         * (Value): null. initiated_by (Optional): string or null. What started the payout.
+         * Flint-sent outbound payouts and all inbound payouts are platform initiated. Outbound
+         * payouts started outside Flint are scheduled if sent automatically and manual otherwise.
+         * Only scheduled outbound payouts list their balance transactions through GET
+         * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
          * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
-         * "other". initiated_by.anyOf[1] (Value): string. What started the payout. Inbound payouts
-         * are always platform initiated. An outbound payout imported from your processor follows
-         * the processor: scheduled when it sent the payout automatically, otherwise manual. Only
+         * "other". initiated_by.anyOf[1] (Value): string. What started the payout. Flint-sent
+         * outbound payouts and all inbound payouts are platform initiated. Outbound payouts
+         * started outside Flint are scheduled if sent automatically and manual otherwise. Only
          * scheduled outbound payouts list their balance transactions through GET
-         * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+         * /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized.
          * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
          * "other". initiated_by.anyOf[2] (Value): null. merchant_id (Optional): string or null.
          * Merchant whose balance the payout changes. merchant_id.anyOf[1] (Value): string.
@@ -18754,13 +18661,11 @@ export type PayoutUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
          * the bank returns the transfer, and canceled means a manual payout was canceled while
          * pending. Value enum: "pending", "in_transit", "succeeded", "failed", "canceled".
          * status.anyOf[2] (Value): null. supported_actions (Optional): Array of string or null.
-         * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
-         * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
-         * enum: "cancel". supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
-         * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
-         * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
-         * supported_actions.anyOf[1][] (Value): string. Value enum: "cancel".
-         * supported_actions.anyOf[2] (Value): null. trace_id (Optional): {@link
+         * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+         * cancel. [] enum: "cancel". supported_actions.anyOf[1] (Value): Array of string.
+         * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+         * cancel. [] enum: "cancel". supported_actions.anyOf[1][] (Value): string. Value enum:
+         * "cancel". supported_actions.anyOf[2] (Value): null. trace_id (Optional): {@link
          * PayoutTraceIDPreviousAttributes} or null. The bank's trace number for the transfer,
          * which your bank can use to locate it. Its status says whether the number is pending,
          * available, or unsupported, and value holds the number when Flint has it. Absent when
@@ -18905,18 +18810,18 @@ export type PayoutUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
              */
             "idempotency_key"?: ((string) | (null));
             /**
-             * What started the payout. Inbound payouts are always platform initiated. An outbound
-             * payout imported from your processor follows the processor: scheduled when it sent
-             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
-             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
-             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
-             * Value enum: "manual", "scheduled", "platform", "other". anyOf[1] (Value): string.
-             * What started the payout. Inbound payouts are always platform initiated. An outbound
-             * payout imported from your processor follows the processor: scheduled when it sent
-             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
-             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
-             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
-             * Value enum: "manual", "scheduled", "platform", "other". anyOf[2] (Value): null.
+             * What started the payout. Flint-sent outbound payouts and all inbound payouts are
+             * platform initiated. Outbound payouts started outside Flint are scheduled if sent
+             * automatically and manual otherwise. Only scheduled outbound payouts list their
+             * balance transactions through GET /v1/balance-transactions?payout_id=. Other payouts
+             * return 409 with reason not_itemized. Unmapped sources are returned as other. Value
+             * enum: "manual", "scheduled", "platform", "other". anyOf[1] (Value): string. What
+             * started the payout. Flint-sent outbound payouts and all inbound payouts are platform
+             * initiated. Outbound payouts started outside Flint are scheduled if sent
+             * automatically and manual otherwise. Only scheduled outbound payouts list their
+             * balance transactions through GET /v1/balance-transactions?payout_id=. Other payouts
+             * return 409 with reason not_itemized. Unmapped sources are returned as other. Value
+             * enum: "manual", "scheduled", "platform", "other". anyOf[2] (Value): null.
              */
             "initiated_by"?: (("manual" | "scheduled" | "platform" | "other" | (string & {})) | (null));
             /**
@@ -19033,12 +18938,10 @@ export type PayoutUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
              */
             "status"?: (("pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {})) | (null));
             /**
-             * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
-             * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
-             * enum: "cancel". anyOf[1] (Value): Array of string. Lifecycle actions Flint accepts
-             * now. cancel is offered while an outbound payout is pending unless it was scheduled
-             * automatically. Inbound payouts offer no actions. [] enum: "cancel". anyOf[1][]
-             * (Value): string. Value enum: "cancel". anyOf[2] (Value): null.
+             * Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer
+             * cancel. [] enum: "cancel". anyOf[1] (Value): Array of string. Lifecycle actions
+             * Flint accepts now. Only pending manual outbound payouts can offer cancel. [] enum:
+             * "cancel". anyOf[1][] (Value): string. Value enum: "cancel". anyOf[2] (Value): null.
              */
             "supported_actions"?: ((Array<"cancel" | (string & {})>) | (null));
             /**

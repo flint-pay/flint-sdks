@@ -1,6 +1,6 @@
-// Replies to idempotent writes and webhook snapshots recorded before 8.0.0 can
-// be served again under their API version. These properties became required
-// after that data was recorded, so responses may leave them out. This is a
+// Flint can serve recorded replies to idempotent writes and webhook snapshots
+// again under their API version. These properties became required after some of
+// that data was recorded, so responses may leave them out. This is a
 // decoding tolerance, not part of the pinned contract: keep it while the
 // service can still return that data.
 const ref = (name) => ({ $ref: `#/components/schemas/${name}` });
@@ -13,7 +13,7 @@ export const retainedResponseFields = {
   CheckoutSession: ["completion_outcome", "subscription_ids", "supported_actions"],
   WebhookCheckoutSession: ["completion_outcome"],
   CheckoutOnAccountTerms: ["po_number"],
-  CheckoutSettings: ["default_delivery_methods"],
+  CheckoutSettings: ["default_delivery_methods", "home_shop_id"],
   Settings: ["checkout"],
   ExpandedOrderSummary: ["placed_on_account_at"],
   BuyerExpandedOrderSummary: ["placed_on_account_at"],

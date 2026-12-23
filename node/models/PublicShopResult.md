@@ -12,7 +12,7 @@ Public shop and resolution context.
 | --- | --- | --- | --- |
 | `categories` | Required | Array of [PublicShopCategory](../models/PublicShopCategory.md#publicshopcategory) | Active categories of the returned listings, sorted by name. |
 | `checkout_start_due_at` | Required | string | Deadline for starting checkout. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
-| `checkout_theme` | Optional | [CheckoutTheme](../models/CheckoutTheme.md#checkouttheme) | Merchant checkout theme. Colors, corner radius, font family, and title that style a checkout, taken from the session or link theme or the merchant's branding settings. |
+| `checkout_theme` | Optional | [CheckoutTheme](../models/CheckoutTheme.md#checkouttheme) | The shop's theme from current merchant branding settings, including when the shop is closed. A logo choice can be the only field in the theme. The default header style alone leaves the theme omitted. Presentation settings for a hosted buyer page, drawn from the merchant's branding and any overrides for that page. |
 | `legal` | Optional | [LegalSettings](../models/LegalSettings.md#legalsettings) | Checkout policy links and terms acceptance settings. Legal settings for a checkout: whether buyers must accept terms, and links to the terms, refund policy, shipping policy, and contract. `legal`: [field definitions](../models/PublicShopResult.md#publicshopresultlegal). |
 | `listings` | Required | Array of [PublicShopListingSummary](../models/PublicShopListingSummary.md#publicshoplistingsummary) | Sellable listings in display order. |
 | `merchant_icon` | Optional | [Image](../models/Image.md#image) | Merchant icon. An image with its URL, size, and alt text. |

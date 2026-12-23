@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# CreateReturnPreviewResponseDataEligibilityResolutionBuyerRefundAmountMoney to Shop
+# CreateReturnPreviewResponseDataEligibilityResolutionBuyerPaymentAmountMoney to Shipment
 
+- [CreateReturnPreviewResponseDataEligibilityResolutionBuyerPaymentAmountMoney](CreateReturnPreviewResponseDataEligibilityResolutionBuyerPaymentAmountMoney.md)
 - [CreateReturnPreviewResponseDataEligibilityResolutionBuyerRefundAmountMoney](CreateReturnPreviewResponseDataEligibilityResolutionBuyerRefundAmountMoney.md)
 - [CreateReturnPreviewResponseDataEligibilityResolutionCreditAdjustmentMoney](CreateReturnPreviewResponseDataEligibilityResolutionCreditAdjustmentMoney.md)
 - [CreateReturnPreviewResponseDataEligibilityResolutionDeductionMoney](CreateReturnPreviewResponseDataEligibilityResolutionDeductionMoney.md)
@@ -101,5 +102,4 @@
 - [Sandbox](Sandbox.md)
 - [CreateDeveloperSandboxResult](CreateDeveloperSandboxResult.md)
 - [Shipment](Shipment.md)
-- [Shop](Shop.md)
 

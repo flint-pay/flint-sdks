@@ -28,7 +28,7 @@ namespace Flint;
  * @property-read ?OrderGiftCardEstimate $gift_card_estimate
  * @property-read list<OrderGiftCardSettlement> $gift_card_settlements
  * @property-read bool $gift_card_tender_enabled
- * @property-read list<\stdClass> $gift_cards
+ * @property-read list<OrderGiftCardSelection> $gift_cards
  * @property-read string|null $governing_delivery_selection_id
  * @property-read mixed $handover
  * @property-read ?bool $has_unshipped_quantity
@@ -210,7 +210,7 @@ final class OrderUpdatedInstalledMerchantsEventDataObject extends Model {
     public function getGiftCardTenderEnabled(): bool { return $this->get('gift_card_tender_enabled'); }
     public function hasGiftCardTenderEnabled(): bool { return $this->has('gift_card_tender_enabled'); }
     /** Gift cards available to pay the order, with each card's available balance. [] (Value): {@see OrderGiftCardSelection}. A gift card available to pay an order, with its available balance and the last four characters of its code.
-     * @return list<\stdClass>
+     * @return list<OrderGiftCardSelection>
      */
     public function getGiftCards(): array { return $this->get('gift_cards'); }
     public function hasGiftCards(): bool { return $this->has('gift_cards'); }

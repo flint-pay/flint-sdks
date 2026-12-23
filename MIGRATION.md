@@ -41,6 +41,7 @@ Removed response fields:
 
 - `Order.buyer_actions`, and `available_store_credit` on webhook orders. Read `available_store_credit` from the order.
 - `refundable` on `BuyerOrderLineItem`, `refundable_money` on `BuyerOrderCharge`, and `refunded_quantity` on `BuyerFulfillmentLineItem`.
+- `failed_attempts` and `failed_attempt_count` on `WebhookPaymentIntent`. Read them with `paymentIntents.get`, using merchant credentials.
 - `can_retry_refunded_signup` and `inventory_availability` on checkout sessions, and `inventory_unavailable` on delivery quotes. Read the `out_of_stock` checkout problem and the `out_of_stock` buyer reason.
 - `has_replacement_renewal_card` on subscriptions. To offer a past-due buyer Pay, read the subscription's `retry_payment` buyer action and `outstanding_money`.
 - `is_before_sales_start` on public payment links. Compare `payment_link.sales_start_at` with the current time.

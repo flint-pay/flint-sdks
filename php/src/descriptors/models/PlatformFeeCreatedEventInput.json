@@ -1,1 +1,1 @@
-{"shared":"PlatformFeeCreatedEvent","dependencies":["MoneyValue","PlatformFee","PlatformFeeCreatedEvent","PlatformFeeRule","ReturnActor","SharedCodec10","SharedCodec11","SharedCodec12","SharedCodec2634","SharedCodec2635","SharedCodec2644","SharedCodec8","SharedCodec9"]}
+{"shared":"PlatformFeeCreatedEvent","dependencies":["MoneyValue","PlatformFee","PlatformFeeCreatedEvent","PlatformFeeRule","ReturnActor","SharedCodec10","SharedCodec11","SharedCodec12","SharedCodec2633","SharedCodec2634","SharedCodec2643","SharedCodec8","SharedCodec9"]}

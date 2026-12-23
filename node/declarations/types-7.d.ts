@@ -1456,11 +1456,11 @@ export type CheckoutSession = {
         | "placed_on_account"
         | (string & {});
     /**
-     * The theme checkout renders with: your branding settings, with the session's `title`,
-     * `primary_color`, and `accent_color` over them. A session sets only those three; the other
-     * fields come from branding settings. Omitted when neither sets a value. Colors, corner
-     * radius, font family, and title that style a checkout, taken from the session or link theme
-     * or the merchant's branding settings.
+     * The theme checkout renders with: your branding settings at creation, with the session's
+     * `title`, `primary_color`, and `accent_color` over them. A session sets only those three. A
+     * logo choice can be the only field in the theme. The default header style alone leaves the
+     * theme omitted. Presentation settings for a hosted buyer page, drawn from the merchant's
+     * branding and any overrides for that page.
      */
     "theme"?: CheckoutTheme;
     /**
@@ -2131,11 +2131,11 @@ export type CheckoutSessionClosedInstalledMerchantsEvent = (Exclude<PartnerWebho
      * "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
      * previous_attributes.terminal_reason.anyOf[2] (Value): null. previous_attributes.theme
      * (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout renders
-     * with: your branding settings, with the session's `title`, `primary_color`, and
-     * `accent_color` over them. A session sets only those three; the other fields come from
-     * branding settings. Omitted when neither sets a value. previous_attributes.theme.anyOf[1]
-     * (Value): {@link CheckoutThemePreviousAttributes}. previous_attributes.theme.anyOf[2]
-     * (Value): null. previous_attributes.tip (Optional): {@link
+     * with: your branding settings at creation, with the session's `title`, `primary_color`, and
+     * `accent_color` over them. A session sets only those three. A logo choice can be the only
+     * field in the theme. The default header style alone leaves the theme omitted.
+     * previous_attributes.theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+     * previous_attributes.theme.anyOf[2] (Value): null. previous_attributes.tip (Optional): {@link
      * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the buyer.
      * previous_attributes.tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}.
      * previous_attributes.tip.anyOf[2] (Value): null. previous_attributes.type (Optional): string
@@ -2532,10 +2532,11 @@ export type CheckoutSessionClosedInstalledMerchantsEvent = (Exclude<PartnerWebho
          * "invoice_paid_elsewhere", "invoice_voided", "invoice_uncollectible",
          * "invoice_balance_changed", "placed_on_account". terminal_reason.anyOf[2] (Value): null.
          * theme (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout
-         * renders with: your branding settings, with the session's `title`, `primary_color`, and
-         * `accent_color` over them. A session sets only those three; the other fields come from
-         * branding settings. Omitted when neither sets a value. theme.anyOf[1] (Value): {@link
-         * CheckoutThemePreviousAttributes}. theme.anyOf[2] (Value): null. tip (Optional): {@link
+         * renders with: your branding settings at creation, with the session's `title`,
+         * `primary_color`, and `accent_color` over them. A session sets only those three. A logo
+         * choice can be the only field in the theme. The default header style alone leaves the
+         * theme omitted. theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+         * theme.anyOf[2] (Value): null. tip (Optional): {@link
          * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the
          * buyer. tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}. tip.anyOf[2]
          * (Value): null. type (Optional): string or null. What the session collects payment for,
@@ -3065,10 +3066,11 @@ export type CheckoutSessionClosedInstalledMerchantsEvent = (Exclude<PartnerWebho
                 | (string & {}))
                 | (null));
             /**
-             * The theme checkout renders with: your branding settings, with the session's `title`,
-             * `primary_color`, and `accent_color` over them. A session sets only those three; the
-             * other fields come from branding settings. Omitted when neither sets a value.
-             * anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
+             * The theme checkout renders with: your branding settings at creation, with the
+             * session's `title`, `primary_color`, and `accent_color` over them. A session sets
+             * only those three. A logo choice can be the only field in the theme. The default
+             * header style alone leaves the theme omitted. anyOf[1] (Value): {@link
+             * CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
              */
             "theme"?: ((CheckoutThemePreviousAttributes) | (null));
             /**
@@ -3559,11 +3561,11 @@ export type CheckoutSessionClosedMerchantEvent = (Exclude<MerchantWebhookEnvelop
      * "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
      * previous_attributes.terminal_reason.anyOf[2] (Value): null. previous_attributes.theme
      * (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout renders
-     * with: your branding settings, with the session's `title`, `primary_color`, and
-     * `accent_color` over them. A session sets only those three; the other fields come from
-     * branding settings. Omitted when neither sets a value. previous_attributes.theme.anyOf[1]
-     * (Value): {@link CheckoutThemePreviousAttributes}. previous_attributes.theme.anyOf[2]
-     * (Value): null. previous_attributes.tip (Optional): {@link
+     * with: your branding settings at creation, with the session's `title`, `primary_color`, and
+     * `accent_color` over them. A session sets only those three. A logo choice can be the only
+     * field in the theme. The default header style alone leaves the theme omitted.
+     * previous_attributes.theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+     * previous_attributes.theme.anyOf[2] (Value): null. previous_attributes.tip (Optional): {@link
      * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the buyer.
      * previous_attributes.tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}.
      * previous_attributes.tip.anyOf[2] (Value): null. previous_attributes.type (Optional): string
@@ -3960,10 +3962,11 @@ export type CheckoutSessionClosedMerchantEvent = (Exclude<MerchantWebhookEnvelop
          * "invoice_paid_elsewhere", "invoice_voided", "invoice_uncollectible",
          * "invoice_balance_changed", "placed_on_account". terminal_reason.anyOf[2] (Value): null.
          * theme (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout
-         * renders with: your branding settings, with the session's `title`, `primary_color`, and
-         * `accent_color` over them. A session sets only those three; the other fields come from
-         * branding settings. Omitted when neither sets a value. theme.anyOf[1] (Value): {@link
-         * CheckoutThemePreviousAttributes}. theme.anyOf[2] (Value): null. tip (Optional): {@link
+         * renders with: your branding settings at creation, with the session's `title`,
+         * `primary_color`, and `accent_color` over them. A session sets only those three. A logo
+         * choice can be the only field in the theme. The default header style alone leaves the
+         * theme omitted. theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+         * theme.anyOf[2] (Value): null. tip (Optional): {@link
          * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the
          * buyer. tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}. tip.anyOf[2]
          * (Value): null. type (Optional): string or null. What the session collects payment for,
@@ -4493,10 +4496,11 @@ export type CheckoutSessionClosedMerchantEvent = (Exclude<MerchantWebhookEnvelop
                 | (string & {}))
                 | (null));
             /**
-             * The theme checkout renders with: your branding settings, with the session's `title`,
-             * `primary_color`, and `accent_color` over them. A session sets only those three; the
-             * other fields come from branding settings. Omitted when neither sets a value.
-             * anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
+             * The theme checkout renders with: your branding settings at creation, with the
+             * session's `title`, `primary_color`, and `accent_color` over them. A session sets
+             * only those three. A logo choice can be the only field in the theme. The default
+             * header style alone leaves the theme omitted. anyOf[1] (Value): {@link
+             * CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
              */
             "theme"?: ((CheckoutThemePreviousAttributes) | (null));
             /**
@@ -5404,11 +5408,11 @@ export type CheckoutSessionExpiredInstalledMerchantsEvent = (Exclude<PartnerWebh
      * "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
      * previous_attributes.terminal_reason.anyOf[2] (Value): null. previous_attributes.theme
      * (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout renders
-     * with: your branding settings, with the session's `title`, `primary_color`, and
-     * `accent_color` over them. A session sets only those three; the other fields come from
-     * branding settings. Omitted when neither sets a value. previous_attributes.theme.anyOf[1]
-     * (Value): {@link CheckoutThemePreviousAttributes}. previous_attributes.theme.anyOf[2]
-     * (Value): null. previous_attributes.tip (Optional): {@link
+     * with: your branding settings at creation, with the session's `title`, `primary_color`, and
+     * `accent_color` over them. A session sets only those three. A logo choice can be the only
+     * field in the theme. The default header style alone leaves the theme omitted.
+     * previous_attributes.theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+     * previous_attributes.theme.anyOf[2] (Value): null. previous_attributes.tip (Optional): {@link
      * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the buyer.
      * previous_attributes.tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}.
      * previous_attributes.tip.anyOf[2] (Value): null. previous_attributes.type (Optional): string
@@ -5805,10 +5809,11 @@ export type CheckoutSessionExpiredInstalledMerchantsEvent = (Exclude<PartnerWebh
          * "invoice_paid_elsewhere", "invoice_voided", "invoice_uncollectible",
          * "invoice_balance_changed", "placed_on_account". terminal_reason.anyOf[2] (Value): null.
          * theme (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout
-         * renders with: your branding settings, with the session's `title`, `primary_color`, and
-         * `accent_color` over them. A session sets only those three; the other fields come from
-         * branding settings. Omitted when neither sets a value. theme.anyOf[1] (Value): {@link
-         * CheckoutThemePreviousAttributes}. theme.anyOf[2] (Value): null. tip (Optional): {@link
+         * renders with: your branding settings at creation, with the session's `title`,
+         * `primary_color`, and `accent_color` over them. A session sets only those three. A logo
+         * choice can be the only field in the theme. The default header style alone leaves the
+         * theme omitted. theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+         * theme.anyOf[2] (Value): null. tip (Optional): {@link
          * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the
          * buyer. tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}. tip.anyOf[2]
          * (Value): null. type (Optional): string or null. What the session collects payment for,
@@ -6338,10 +6343,11 @@ export type CheckoutSessionExpiredInstalledMerchantsEvent = (Exclude<PartnerWebh
                 | (string & {}))
                 | (null));
             /**
-             * The theme checkout renders with: your branding settings, with the session's `title`,
-             * `primary_color`, and `accent_color` over them. A session sets only those three; the
-             * other fields come from branding settings. Omitted when neither sets a value.
-             * anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
+             * The theme checkout renders with: your branding settings at creation, with the
+             * session's `title`, `primary_color`, and `accent_color` over them. A session sets
+             * only those three. A logo choice can be the only field in the theme. The default
+             * header style alone leaves the theme omitted. anyOf[1] (Value): {@link
+             * CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
              */
             "theme"?: ((CheckoutThemePreviousAttributes) | (null));
             /**
@@ -6832,11 +6838,11 @@ export type CheckoutSessionExpiredMerchantEvent = (Exclude<MerchantWebhookEnvelo
      * "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
      * previous_attributes.terminal_reason.anyOf[2] (Value): null. previous_attributes.theme
      * (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout renders
-     * with: your branding settings, with the session's `title`, `primary_color`, and
-     * `accent_color` over them. A session sets only those three; the other fields come from
-     * branding settings. Omitted when neither sets a value. previous_attributes.theme.anyOf[1]
-     * (Value): {@link CheckoutThemePreviousAttributes}. previous_attributes.theme.anyOf[2]
-     * (Value): null. previous_attributes.tip (Optional): {@link
+     * with: your branding settings at creation, with the session's `title`, `primary_color`, and
+     * `accent_color` over them. A session sets only those three. A logo choice can be the only
+     * field in the theme. The default header style alone leaves the theme omitted.
+     * previous_attributes.theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+     * previous_attributes.theme.anyOf[2] (Value): null. previous_attributes.tip (Optional): {@link
      * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the buyer.
      * previous_attributes.tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}.
      * previous_attributes.tip.anyOf[2] (Value): null. previous_attributes.type (Optional): string
@@ -7233,10 +7239,11 @@ export type CheckoutSessionExpiredMerchantEvent = (Exclude<MerchantWebhookEnvelo
          * "invoice_paid_elsewhere", "invoice_voided", "invoice_uncollectible",
          * "invoice_balance_changed", "placed_on_account". terminal_reason.anyOf[2] (Value): null.
          * theme (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout
-         * renders with: your branding settings, with the session's `title`, `primary_color`, and
-         * `accent_color` over them. A session sets only those three; the other fields come from
-         * branding settings. Omitted when neither sets a value. theme.anyOf[1] (Value): {@link
-         * CheckoutThemePreviousAttributes}. theme.anyOf[2] (Value): null. tip (Optional): {@link
+         * renders with: your branding settings at creation, with the session's `title`,
+         * `primary_color`, and `accent_color` over them. A session sets only those three. A logo
+         * choice can be the only field in the theme. The default header style alone leaves the
+         * theme omitted. theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+         * theme.anyOf[2] (Value): null. tip (Optional): {@link
          * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the
          * buyer. tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}. tip.anyOf[2]
          * (Value): null. type (Optional): string or null. What the session collects payment for,
@@ -7766,10 +7773,11 @@ export type CheckoutSessionExpiredMerchantEvent = (Exclude<MerchantWebhookEnvelo
                 | (string & {}))
                 | (null));
             /**
-             * The theme checkout renders with: your branding settings, with the session's `title`,
-             * `primary_color`, and `accent_color` over them. A session sets only those three; the
-             * other fields come from branding settings. Omitted when neither sets a value.
-             * anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
+             * The theme checkout renders with: your branding settings at creation, with the
+             * session's `title`, `primary_color`, and `accent_color` over them. A session sets
+             * only those three. A logo choice can be the only field in the theme. The default
+             * header style alone leaves the theme omitted. anyOf[1] (Value): {@link
+             * CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
              */
             "theme"?: ((CheckoutThemePreviousAttributes) | (null));
             /**
@@ -8414,11 +8422,11 @@ export type CheckoutSessionInvalidatedInstalledMerchantsEvent = (Exclude<Partner
      * "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
      * previous_attributes.terminal_reason.anyOf[2] (Value): null. previous_attributes.theme
      * (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout renders
-     * with: your branding settings, with the session's `title`, `primary_color`, and
-     * `accent_color` over them. A session sets only those three; the other fields come from
-     * branding settings. Omitted when neither sets a value. previous_attributes.theme.anyOf[1]
-     * (Value): {@link CheckoutThemePreviousAttributes}. previous_attributes.theme.anyOf[2]
-     * (Value): null. previous_attributes.tip (Optional): {@link
+     * with: your branding settings at creation, with the session's `title`, `primary_color`, and
+     * `accent_color` over them. A session sets only those three. A logo choice can be the only
+     * field in the theme. The default header style alone leaves the theme omitted.
+     * previous_attributes.theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+     * previous_attributes.theme.anyOf[2] (Value): null. previous_attributes.tip (Optional): {@link
      * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the buyer.
      * previous_attributes.tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}.
      * previous_attributes.tip.anyOf[2] (Value): null. previous_attributes.type (Optional): string
@@ -8815,10 +8823,11 @@ export type CheckoutSessionInvalidatedInstalledMerchantsEvent = (Exclude<Partner
          * "invoice_paid_elsewhere", "invoice_voided", "invoice_uncollectible",
          * "invoice_balance_changed", "placed_on_account". terminal_reason.anyOf[2] (Value): null.
          * theme (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout
-         * renders with: your branding settings, with the session's `title`, `primary_color`, and
-         * `accent_color` over them. A session sets only those three; the other fields come from
-         * branding settings. Omitted when neither sets a value. theme.anyOf[1] (Value): {@link
-         * CheckoutThemePreviousAttributes}. theme.anyOf[2] (Value): null. tip (Optional): {@link
+         * renders with: your branding settings at creation, with the session's `title`,
+         * `primary_color`, and `accent_color` over them. A session sets only those three. A logo
+         * choice can be the only field in the theme. The default header style alone leaves the
+         * theme omitted. theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+         * theme.anyOf[2] (Value): null. tip (Optional): {@link
          * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the
          * buyer. tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}. tip.anyOf[2]
          * (Value): null. type (Optional): string or null. What the session collects payment for,
@@ -9348,10 +9357,11 @@ export type CheckoutSessionInvalidatedInstalledMerchantsEvent = (Exclude<Partner
                 | (string & {}))
                 | (null));
             /**
-             * The theme checkout renders with: your branding settings, with the session's `title`,
-             * `primary_color`, and `accent_color` over them. A session sets only those three; the
-             * other fields come from branding settings. Omitted when neither sets a value.
-             * anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
+             * The theme checkout renders with: your branding settings at creation, with the
+             * session's `title`, `primary_color`, and `accent_color` over them. A session sets
+             * only those three. A logo choice can be the only field in the theme. The default
+             * header style alone leaves the theme omitted. anyOf[1] (Value): {@link
+             * CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
              */
             "theme"?: ((CheckoutThemePreviousAttributes) | (null));
             /**
@@ -9842,11 +9852,11 @@ export type CheckoutSessionInvalidatedMerchantEvent = (Exclude<MerchantWebhookEn
      * "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
      * previous_attributes.terminal_reason.anyOf[2] (Value): null. previous_attributes.theme
      * (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout renders
-     * with: your branding settings, with the session's `title`, `primary_color`, and
-     * `accent_color` over them. A session sets only those three; the other fields come from
-     * branding settings. Omitted when neither sets a value. previous_attributes.theme.anyOf[1]
-     * (Value): {@link CheckoutThemePreviousAttributes}. previous_attributes.theme.anyOf[2]
-     * (Value): null. previous_attributes.tip (Optional): {@link
+     * with: your branding settings at creation, with the session's `title`, `primary_color`, and
+     * `accent_color` over them. A session sets only those three. A logo choice can be the only
+     * field in the theme. The default header style alone leaves the theme omitted.
+     * previous_attributes.theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+     * previous_attributes.theme.anyOf[2] (Value): null. previous_attributes.tip (Optional): {@link
      * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the buyer.
      * previous_attributes.tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}.
      * previous_attributes.tip.anyOf[2] (Value): null. previous_attributes.type (Optional): string
@@ -10243,10 +10253,11 @@ export type CheckoutSessionInvalidatedMerchantEvent = (Exclude<MerchantWebhookEn
          * "invoice_paid_elsewhere", "invoice_voided", "invoice_uncollectible",
          * "invoice_balance_changed", "placed_on_account". terminal_reason.anyOf[2] (Value): null.
          * theme (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout
-         * renders with: your branding settings, with the session's `title`, `primary_color`, and
-         * `accent_color` over them. A session sets only those three; the other fields come from
-         * branding settings. Omitted when neither sets a value. theme.anyOf[1] (Value): {@link
-         * CheckoutThemePreviousAttributes}. theme.anyOf[2] (Value): null. tip (Optional): {@link
+         * renders with: your branding settings at creation, with the session's `title`,
+         * `primary_color`, and `accent_color` over them. A session sets only those three. A logo
+         * choice can be the only field in the theme. The default header style alone leaves the
+         * theme omitted. theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+         * theme.anyOf[2] (Value): null. tip (Optional): {@link
          * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the
          * buyer. tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}. tip.anyOf[2]
          * (Value): null. type (Optional): string or null. What the session collects payment for,
@@ -10776,10 +10787,11 @@ export type CheckoutSessionInvalidatedMerchantEvent = (Exclude<MerchantWebhookEn
                 | (string & {}))
                 | (null));
             /**
-             * The theme checkout renders with: your branding settings, with the session's `title`,
-             * `primary_color`, and `accent_color` over them. A session sets only those three; the
-             * other fields come from branding settings. Omitted when neither sets a value.
-             * anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
+             * The theme checkout renders with: your branding settings at creation, with the
+             * session's `title`, `primary_color`, and `accent_color` over them. A session sets
+             * only those three. A logo choice can be the only field in the theme. The default
+             * header style alone leaves the theme omitted. anyOf[1] (Value): {@link
+             * CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
              */
             "theme"?: ((CheckoutThemePreviousAttributes) | (null));
             /**
@@ -11369,11 +11381,11 @@ export type CheckoutSessionLaunch = ({
         | "placed_on_account"
         | (string & {});
     /**
-     * The theme checkout renders with: your branding settings, with the session's `title`,
-     * `primary_color`, and `accent_color` over them. A session sets only those three; the other
-     * fields come from branding settings. Omitted when neither sets a value. Colors, corner
-     * radius, font family, and title that style a checkout, taken from the session or link theme
-     * or the merchant's branding settings.
+     * The theme checkout renders with: your branding settings at creation, with the session's
+     * `title`, `primary_color`, and `accent_color` over them. A session sets only those three. A
+     * logo choice can be the only field in the theme. The default header style alone leaves the
+     * theme omitted. Presentation settings for a hosted buyer page, drawn from the merchant's
+     * branding and any overrides for that page.
      */
     "theme"?: CheckoutTheme;
     /**
@@ -12078,11 +12090,11 @@ export type CheckoutSessionPaidInstalledMerchantsEvent = (Exclude<PartnerWebhook
      * "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
      * previous_attributes.terminal_reason.anyOf[2] (Value): null. previous_attributes.theme
      * (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout renders
-     * with: your branding settings, with the session's `title`, `primary_color`, and
-     * `accent_color` over them. A session sets only those three; the other fields come from
-     * branding settings. Omitted when neither sets a value. previous_attributes.theme.anyOf[1]
-     * (Value): {@link CheckoutThemePreviousAttributes}. previous_attributes.theme.anyOf[2]
-     * (Value): null. previous_attributes.tip (Optional): {@link
+     * with: your branding settings at creation, with the session's `title`, `primary_color`, and
+     * `accent_color` over them. A session sets only those three. A logo choice can be the only
+     * field in the theme. The default header style alone leaves the theme omitted.
+     * previous_attributes.theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+     * previous_attributes.theme.anyOf[2] (Value): null. previous_attributes.tip (Optional): {@link
      * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the buyer.
      * previous_attributes.tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}.
      * previous_attributes.tip.anyOf[2] (Value): null. previous_attributes.type (Optional): string
@@ -12479,10 +12491,11 @@ export type CheckoutSessionPaidInstalledMerchantsEvent = (Exclude<PartnerWebhook
          * "invoice_paid_elsewhere", "invoice_voided", "invoice_uncollectible",
          * "invoice_balance_changed", "placed_on_account". terminal_reason.anyOf[2] (Value): null.
          * theme (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout
-         * renders with: your branding settings, with the session's `title`, `primary_color`, and
-         * `accent_color` over them. A session sets only those three; the other fields come from
-         * branding settings. Omitted when neither sets a value. theme.anyOf[1] (Value): {@link
-         * CheckoutThemePreviousAttributes}. theme.anyOf[2] (Value): null. tip (Optional): {@link
+         * renders with: your branding settings at creation, with the session's `title`,
+         * `primary_color`, and `accent_color` over them. A session sets only those three. A logo
+         * choice can be the only field in the theme. The default header style alone leaves the
+         * theme omitted. theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+         * theme.anyOf[2] (Value): null. tip (Optional): {@link
          * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the
          * buyer. tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}. tip.anyOf[2]
          * (Value): null. type (Optional): string or null. What the session collects payment for,
@@ -13012,10 +13025,11 @@ export type CheckoutSessionPaidInstalledMerchantsEvent = (Exclude<PartnerWebhook
                 | (string & {}))
                 | (null));
             /**
-             * The theme checkout renders with: your branding settings, with the session's `title`,
-             * `primary_color`, and `accent_color` over them. A session sets only those three; the
-             * other fields come from branding settings. Omitted when neither sets a value.
-             * anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
+             * The theme checkout renders with: your branding settings at creation, with the
+             * session's `title`, `primary_color`, and `accent_color` over them. A session sets
+             * only those three. A logo choice can be the only field in the theme. The default
+             * header style alone leaves the theme omitted. anyOf[1] (Value): {@link
+             * CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
              */
             "theme"?: ((CheckoutThemePreviousAttributes) | (null));
             /**
@@ -13506,11 +13520,11 @@ export type CheckoutSessionPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope 
      * "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
      * previous_attributes.terminal_reason.anyOf[2] (Value): null. previous_attributes.theme
      * (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout renders
-     * with: your branding settings, with the session's `title`, `primary_color`, and
-     * `accent_color` over them. A session sets only those three; the other fields come from
-     * branding settings. Omitted when neither sets a value. previous_attributes.theme.anyOf[1]
-     * (Value): {@link CheckoutThemePreviousAttributes}. previous_attributes.theme.anyOf[2]
-     * (Value): null. previous_attributes.tip (Optional): {@link
+     * with: your branding settings at creation, with the session's `title`, `primary_color`, and
+     * `accent_color` over them. A session sets only those three. A logo choice can be the only
+     * field in the theme. The default header style alone leaves the theme omitted.
+     * previous_attributes.theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+     * previous_attributes.theme.anyOf[2] (Value): null. previous_attributes.tip (Optional): {@link
      * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the buyer.
      * previous_attributes.tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}.
      * previous_attributes.tip.anyOf[2] (Value): null. previous_attributes.type (Optional): string
@@ -13907,10 +13921,11 @@ export type CheckoutSessionPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope 
          * "invoice_paid_elsewhere", "invoice_voided", "invoice_uncollectible",
          * "invoice_balance_changed", "placed_on_account". terminal_reason.anyOf[2] (Value): null.
          * theme (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout
-         * renders with: your branding settings, with the session's `title`, `primary_color`, and
-         * `accent_color` over them. A session sets only those three; the other fields come from
-         * branding settings. Omitted when neither sets a value. theme.anyOf[1] (Value): {@link
-         * CheckoutThemePreviousAttributes}. theme.anyOf[2] (Value): null. tip (Optional): {@link
+         * renders with: your branding settings at creation, with the session's `title`,
+         * `primary_color`, and `accent_color` over them. A session sets only those three. A logo
+         * choice can be the only field in the theme. The default header style alone leaves the
+         * theme omitted. theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+         * theme.anyOf[2] (Value): null. tip (Optional): {@link
          * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the
          * buyer. tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}. tip.anyOf[2]
          * (Value): null. type (Optional): string or null. What the session collects payment for,
@@ -14440,10 +14455,11 @@ export type CheckoutSessionPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope 
                 | (string & {}))
                 | (null));
             /**
-             * The theme checkout renders with: your branding settings, with the session's `title`,
-             * `primary_color`, and `accent_color` over them. A session sets only those three; the
-             * other fields come from branding settings. Omitted when neither sets a value.
-             * anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
+             * The theme checkout renders with: your branding settings at creation, with the
+             * session's `title`, `primary_color`, and `accent_color` over them. A session sets
+             * only those three. A logo choice can be the only field in the theme. The default
+             * header style alone leaves the theme omitted. anyOf[1] (Value): {@link
+             * CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
              */
             "theme"?: ((CheckoutThemePreviousAttributes) | (null));
             /**
@@ -15088,11 +15104,11 @@ export type CheckoutSessionPartiallyPaidInstalledMerchantsEvent = (Exclude<Partn
      * "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
      * previous_attributes.terminal_reason.anyOf[2] (Value): null. previous_attributes.theme
      * (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout renders
-     * with: your branding settings, with the session's `title`, `primary_color`, and
-     * `accent_color` over them. A session sets only those three; the other fields come from
-     * branding settings. Omitted when neither sets a value. previous_attributes.theme.anyOf[1]
-     * (Value): {@link CheckoutThemePreviousAttributes}. previous_attributes.theme.anyOf[2]
-     * (Value): null. previous_attributes.tip (Optional): {@link
+     * with: your branding settings at creation, with the session's `title`, `primary_color`, and
+     * `accent_color` over them. A session sets only those three. A logo choice can be the only
+     * field in the theme. The default header style alone leaves the theme omitted.
+     * previous_attributes.theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+     * previous_attributes.theme.anyOf[2] (Value): null. previous_attributes.tip (Optional): {@link
      * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the buyer.
      * previous_attributes.tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}.
      * previous_attributes.tip.anyOf[2] (Value): null. previous_attributes.type (Optional): string
@@ -15489,10 +15505,11 @@ export type CheckoutSessionPartiallyPaidInstalledMerchantsEvent = (Exclude<Partn
          * "invoice_paid_elsewhere", "invoice_voided", "invoice_uncollectible",
          * "invoice_balance_changed", "placed_on_account". terminal_reason.anyOf[2] (Value): null.
          * theme (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout
-         * renders with: your branding settings, with the session's `title`, `primary_color`, and
-         * `accent_color` over them. A session sets only those three; the other fields come from
-         * branding settings. Omitted when neither sets a value. theme.anyOf[1] (Value): {@link
-         * CheckoutThemePreviousAttributes}. theme.anyOf[2] (Value): null. tip (Optional): {@link
+         * renders with: your branding settings at creation, with the session's `title`,
+         * `primary_color`, and `accent_color` over them. A session sets only those three. A logo
+         * choice can be the only field in the theme. The default header style alone leaves the
+         * theme omitted. theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+         * theme.anyOf[2] (Value): null. tip (Optional): {@link
          * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the
          * buyer. tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}. tip.anyOf[2]
          * (Value): null. type (Optional): string or null. What the session collects payment for,
@@ -16022,10 +16039,11 @@ export type CheckoutSessionPartiallyPaidInstalledMerchantsEvent = (Exclude<Partn
                 | (string & {}))
                 | (null));
             /**
-             * The theme checkout renders with: your branding settings, with the session's `title`,
-             * `primary_color`, and `accent_color` over them. A session sets only those three; the
-             * other fields come from branding settings. Omitted when neither sets a value.
-             * anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
+             * The theme checkout renders with: your branding settings at creation, with the
+             * session's `title`, `primary_color`, and `accent_color` over them. A session sets
+             * only those three. A logo choice can be the only field in the theme. The default
+             * header style alone leaves the theme omitted. anyOf[1] (Value): {@link
+             * CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
              */
             "theme"?: ((CheckoutThemePreviousAttributes) | (null));
             /**
@@ -16516,11 +16534,11 @@ export type CheckoutSessionPartiallyPaidMerchantEvent = (Exclude<MerchantWebhook
      * "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
      * previous_attributes.terminal_reason.anyOf[2] (Value): null. previous_attributes.theme
      * (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout renders
-     * with: your branding settings, with the session's `title`, `primary_color`, and
-     * `accent_color` over them. A session sets only those three; the other fields come from
-     * branding settings. Omitted when neither sets a value. previous_attributes.theme.anyOf[1]
-     * (Value): {@link CheckoutThemePreviousAttributes}. previous_attributes.theme.anyOf[2]
-     * (Value): null. previous_attributes.tip (Optional): {@link
+     * with: your branding settings at creation, with the session's `title`, `primary_color`, and
+     * `accent_color` over them. A session sets only those three. A logo choice can be the only
+     * field in the theme. The default header style alone leaves the theme omitted.
+     * previous_attributes.theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+     * previous_attributes.theme.anyOf[2] (Value): null. previous_attributes.tip (Optional): {@link
      * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the buyer.
      * previous_attributes.tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}.
      * previous_attributes.tip.anyOf[2] (Value): null. previous_attributes.type (Optional): string
@@ -16917,10 +16935,11 @@ export type CheckoutSessionPartiallyPaidMerchantEvent = (Exclude<MerchantWebhook
          * "invoice_paid_elsewhere", "invoice_voided", "invoice_uncollectible",
          * "invoice_balance_changed", "placed_on_account". terminal_reason.anyOf[2] (Value): null.
          * theme (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout
-         * renders with: your branding settings, with the session's `title`, `primary_color`, and
-         * `accent_color` over them. A session sets only those three; the other fields come from
-         * branding settings. Omitted when neither sets a value. theme.anyOf[1] (Value): {@link
-         * CheckoutThemePreviousAttributes}. theme.anyOf[2] (Value): null. tip (Optional): {@link
+         * renders with: your branding settings at creation, with the session's `title`,
+         * `primary_color`, and `accent_color` over them. A session sets only those three. A logo
+         * choice can be the only field in the theme. The default header style alone leaves the
+         * theme omitted. theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+         * theme.anyOf[2] (Value): null. tip (Optional): {@link
          * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the
          * buyer. tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}. tip.anyOf[2]
          * (Value): null. type (Optional): string or null. What the session collects payment for,
@@ -17450,10 +17469,11 @@ export type CheckoutSessionPartiallyPaidMerchantEvent = (Exclude<MerchantWebhook
                 | (string & {}))
                 | (null));
             /**
-             * The theme checkout renders with: your branding settings, with the session's `title`,
-             * `primary_color`, and `accent_color` over them. A session sets only those three; the
-             * other fields come from branding settings. Omitted when neither sets a value.
-             * anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
+             * The theme checkout renders with: your branding settings at creation, with the
+             * session's `title`, `primary_color`, and `accent_color` over them. A session sets
+             * only those three. A logo choice can be the only field in the theme. The default
+             * header style alone leaves the theme omitted. anyOf[1] (Value): {@link
+             * CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
              */
             "theme"?: ((CheckoutThemePreviousAttributes) | (null));
             /**

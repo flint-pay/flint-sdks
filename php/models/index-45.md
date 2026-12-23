@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# ExpandedSubscriptionPlanSummaryLineItemsItemVariantCategoriesItem to Subscription
+# ExpandedSubscriptionPlanSummaryLineItemsItemVariantBundleComponentsItem to SubscriptionUpcomingDeliveryHold
 
+- [ExpandedSubscriptionPlanSummaryLineItemsItemVariantBundleComponentsItem](ExpandedSubscriptionPlanSummaryLineItemsItemVariantBundleComponentsItem.md)
 - [ExpandedSubscriptionPlanSummaryLineItemsItemVariantCategoriesItem](ExpandedSubscriptionPlanSummaryLineItemsItemVariantCategoriesItem.md)
 - [ExpandedSubscriptionPlanSummaryLineItemsItemVariantImage](ExpandedSubscriptionPlanSummaryLineItemsItemVariantImage.md)
 - [ExpandedSubscriptionPlanSummaryLineItemsItemVariantModifiersItemText](ExpandedSubscriptionPlanSummaryLineItemsItemVariantModifiersItemText.md)
@@ -101,5 +102,4 @@
 - [SubscriptionTaxCalculation](SubscriptionTaxCalculation.md)
 - [SubscriptionTax](SubscriptionTax.md)
 - [SubscriptionUpcomingDeliveryHold](SubscriptionUpcomingDeliveryHold.md)
-- [Subscription](Subscription.md)
 

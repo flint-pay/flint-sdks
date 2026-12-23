@@ -23,7 +23,7 @@ final class BalanceUpdatedInstalledMerchantsEventDataObject extends Model {
      */
     public function getAvailableBySourceType(): ?array { return $this->get('available_by_source_type'); }
     public function hasAvailableBySourceType(): bool { return $this->has('available_by_source_type'); }
-    /** Signed amount available for payouts after active payout holds are deducted. Separate from pending_money, reserve_money, and held_money. Signed monetary amount represented as integer minor units plus an ISO 4217 currency code.
+    /** Signed amount available for payouts after active payout holds and funded reserve amounts are deducted. Separate from pending_money, reserve_money, and held_money. Signed monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return SignedMoney
      */
     public function getAvailableMoney(): SignedMoney { return $this->get('available_money'); }
@@ -38,7 +38,7 @@ final class BalanceUpdatedInstalledMerchantsEventDataObject extends Model {
      */
     public function getCurrency(): string { return $this->get('currency'); }
     public function hasCurrency(): bool { return $this->has('currency'); }
-    /** Funds set aside for payouts you created that haven't been debited from your balance yet. They aren't payable and aren't included in `available_money`. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+    /** Funds set aside under active payout holds. These funds are excluded from available_money. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValue
      */
     public function getHeldMoney(): MoneyValue { return $this->get('held_money'); }
@@ -68,7 +68,7 @@ final class BalanceUpdatedInstalledMerchantsEventDataObject extends Model {
      */
     public function getPendingMoney(): SignedMoney { return $this->get('pending_money'); }
     public function hasPendingMoney(): bool { return $this->has('pending_money'); }
-    /** Flint-managed reserve details at observed_at. Omitted when there is no active policy or remaining reserve funds. The Flint-managed reserve for this balance currency.
+    /** Current Flint-managed reserve terms and the funds held from the balance observation. Omitted when there is no active policy or remaining reserve funds. The Flint-managed reserve for this balance currency.
      * @return ?BalanceReserve
      */
     public function getReserve(): ?BalanceReserve { return $this->get('reserve'); }

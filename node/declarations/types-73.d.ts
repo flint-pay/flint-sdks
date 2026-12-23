@@ -1418,8 +1418,7 @@ export type Settings = {
     /**
      * Colors, font, and corner radius of hosted checkout, receipts, and links. Omitted until you
      * save a value in this section; effective settings fill in Flint's defaults. A merchant's
-     * branding settings: colors, corner radius, and font family. Checkout uses them as its default
-     * theme.
+     * branding settings. Checkout uses them as its default theme.
      */
     "branding"?: BrandingSettings;
     /**

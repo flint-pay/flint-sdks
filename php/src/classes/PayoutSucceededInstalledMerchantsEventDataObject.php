@@ -108,7 +108,7 @@ final class PayoutSucceededInstalledMerchantsEventDataObject extends Model {
      */
     public function getIdempotencyKey(): string|null { return $this->get('idempotency_key'); }
     public function hasIdempotencyKey(): bool { return $this->has('idempotency_key'); }
-    /** What started the payout. Inbound payouts are always platform initiated. An outbound payout imported from your processor follows the processor: scheduled when it sent the payout automatically, otherwise manual. Only scheduled outbound payouts list their balance transactions through GET /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform", "other".
+    /** What started the payout. Flint-sent outbound payouts and all inbound payouts are platform initiated. Outbound payouts started outside Flint are scheduled if sent automatically and manual otherwise. Only scheduled outbound payouts list their balance transactions through GET /v1/balance-transactions?payout_id=. Other payouts return 409 with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform", "other".
      * @return string
      */
     public function getInitiatedBy(): string { return $this->get('initiated_by'); }
@@ -183,7 +183,7 @@ final class PayoutSucceededInstalledMerchantsEventDataObject extends Model {
      */
     public function getStatus(): string { return $this->get('status'); }
     public function hasStatus(): bool { return $this->has('status'); }
-    /** Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is pending unless it was scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel". [] (Value): string.  Value enum: "cancel".
+    /** Lifecycle actions Flint accepts now. Only pending manual outbound payouts can offer cancel. [] enum: "cancel". [] (Value): string.  Value enum: "cancel".
      * @return list<string>
      */
     public function getSupportedActions(): array { return $this->get('supported_actions'); }

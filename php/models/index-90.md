@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# LicenseKeyDisabledInstalledMerchantsEventDataPreviousAttributes to LoyaltyAccountArchivedInstalledMerchantsEventData
+# LicenseKeyDisabledMerchantEvent to LoyaltyAccountArchivedInstalledMerchantsEventDataObject
 
+- [LicenseKeyDisabledMerchantEvent](LicenseKeyDisabledMerchantEvent.md)
+- [LicenseKeyDisabledInstalledMerchantsEventDataObject](LicenseKeyDisabledInstalledMerchantsEventDataObject.md)
 - [LicenseKeyDisabledInstalledMerchantsEventDataPreviousAttributes](LicenseKeyDisabledInstalledMerchantsEventDataPreviousAttributes.md)
 - [LicenseKeyDisabledInstalledMerchantsEventData](LicenseKeyDisabledInstalledMerchantsEventData.md)
 - [LicenseKeyDisabledInstalledMerchantsEventSource](LicenseKeyDisabledInstalledMerchantsEventSource.md)
@@ -100,6 +102,4 @@
 - [LoyaltyAccountArchivedMerchantEventRequest](LoyaltyAccountArchivedMerchantEventRequest.md)
 - [LoyaltyAccountArchivedMerchantEvent](LoyaltyAccountArchivedMerchantEvent.md)
 - [LoyaltyAccountArchivedInstalledMerchantsEventDataObject](LoyaltyAccountArchivedInstalledMerchantsEventDataObject.md)
-- [LoyaltyAccountArchivedInstalledMerchantsEventDataPreviousAttributes](LoyaltyAccountArchivedInstalledMerchantsEventDataPreviousAttributes.md)
-- [LoyaltyAccountArchivedInstalledMerchantsEventData](LoyaltyAccountArchivedInstalledMerchantsEventData.md)
 

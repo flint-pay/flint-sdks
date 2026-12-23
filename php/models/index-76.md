@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# DisputeLostInstalledMerchantsEventDataObject to FulfillmentFailedInstalledMerchantsEventDataObject
+# DisputeLostMerchantEventRequest to FulfillmentFailedMerchantEventRequest
 
+- [DisputeLostMerchantEventRequest](DisputeLostMerchantEventRequest.md)
+- [DisputeLostMerchantEvent](DisputeLostMerchantEvent.md)
 - [DisputeLostInstalledMerchantsEventDataObject](DisputeLostInstalledMerchantsEventDataObject.md)
 - [DisputeLostInstalledMerchantsEventDataPreviousAttributes](DisputeLostInstalledMerchantsEventDataPreviousAttributes.md)
 - [DisputeLostInstalledMerchantsEventData](DisputeLostInstalledMerchantsEventData.md)
@@ -100,6 +102,4 @@
 - [FulfillmentFailedMerchantEventDataPreviousAttributes](FulfillmentFailedMerchantEventDataPreviousAttributes.md)
 - [FulfillmentFailedMerchantEventData](FulfillmentFailedMerchantEventData.md)
 - [FulfillmentFailedMerchantEventRequest](FulfillmentFailedMerchantEventRequest.md)
-- [FulfillmentFailedMerchantEvent](FulfillmentFailedMerchantEvent.md)
-- [FulfillmentFailedInstalledMerchantsEventDataObject](FulfillmentFailedInstalledMerchantsEventDataObject.md)
 

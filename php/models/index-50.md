@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# TaxCurrencyConversion to DeliveryMethodConfigurationPricingCalculatedCallerSuppliedMaximumFeeCurrencyOptionsValue
+# InvoiceSnapshotTaxBreakdownsItemFlatAmount to DeliveryMethodConfigurationPricingCalculatedCallback
 
+- [InvoiceSnapshotTaxBreakdownsItemFlatAmount](InvoiceSnapshotTaxBreakdownsItemFlatAmount.md)
 - [TaxCurrencyConversion](TaxCurrencyConversion.md)
 - [InvoiceSnapshot](InvoiceSnapshot.md)
 - [Invoice](Invoice.md)
@@ -101,5 +102,4 @@
 - [DeliveryMethodConfigurationPricingCalculatedCallbackMaximumFeeCurrencyOptionsValue](DeliveryMethodConfigurationPricingCalculatedCallbackMaximumFeeCurrencyOptionsValue.md)
 - [DeliveryMethodConfigurationPricingCalculatedCallbackMinimumFeeCurrencyOptionsValue](DeliveryMethodConfigurationPricingCalculatedCallbackMinimumFeeCurrencyOptionsValue.md)
 - [DeliveryMethodConfigurationPricingCalculatedCallback](DeliveryMethodConfigurationPricingCalculatedCallback.md)
-- [DeliveryMethodConfigurationPricingCalculatedCallerSuppliedMaximumFeeCurrencyOptionsValue](DeliveryMethodConfigurationPricingCalculatedCallerSuppliedMaximumFeeCurrencyOptionsValue.md)
 

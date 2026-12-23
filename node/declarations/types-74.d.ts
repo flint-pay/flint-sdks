@@ -2724,7 +2724,7 @@ export type Shop = {
      * 1. maxLength: 255. Example: "warehouse-1842".
      */
     "external_reference_id": string | null;
-    /** Readable address. Null when a handle has not been assigned. */
+    /** The current live shop handle. Null when the shop uses its ID in the address. */
     "handle": string | null;
     /**
      * Cover image. Null when unset. anyOf[1] (Value): {@link ImageAttachment}. An image attached
@@ -2795,8 +2795,8 @@ export type Shop = {
     /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
     "updated_at": string;
     /**
-     * The hosted shop address. Live shops use the merchant's healthy custom checkout hostname when
-     * available.
+     * The hosted address at /shop/{handle} or /shop/{shop_id}. Live shops use the merchant's
+     * healthy custom checkout hostname when available.
      */
     "url": string;
     /**
@@ -2981,10 +2981,10 @@ export type ShopArchivedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelop
      * null. Shop description. Null when unset. object.external_reference_id (Required): string or
      * null. Caller-owned identifier for this resource in an external system. Null when unset.
      * minLength: 1. maxLength: 255. Example: "warehouse-1842". object.handle (Required): string or
-     * null. Readable address. Null when a handle has not been assigned. object.image (Required):
-     * {@link ImageAttachment} or null. Cover image. Null when unset. object.image.anyOf[1]
-     * (Value): {@link ImageAttachment}. An image attached to a resource, with its display
-     * properties and attachment metadata. object.image.anyOf[2] (Value): null.
+     * null. The current live shop handle. Null when the shop uses its ID in the address.
+     * object.image (Required): {@link ImageAttachment} or null. Cover image. Null when unset.
+     * object.image.anyOf[1] (Value): {@link ImageAttachment}. An image attached to a resource,
+     * with its display properties and attachment metadata. object.image.anyOf[2] (Value): null.
      * object.inactive_message (Required): string or null. Inactive message. Null when unset.
      * object.inventory_routing_source (Required): {@link InventoryRoutingSource} or null. Explicit
      * inventory routing. Null when checkout settings apply.
@@ -3019,19 +3019,20 @@ export type ShopArchivedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelop
      * has no override. Tip settings for a checkout: whether tips are enabled, the percent or fixed
      * amount options, the default tip, and custom tips. object.updated_at (Required): string.
      * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.url
-     * (Required): string. The hosted shop address. Live shops use the merchant's healthy custom
-     * checkout hostname when available. object.version (Required): integer. Persisted version of
-     * this resource's owned state. Expanded resources and external observations can change
-     * independently. Format: uint64. minimum: 1. previous_attributes (Optional): object. Previous
-     * values of changed top-level fields in data.object, at this delivery's API version. Nested
-     * changes include the whole previous top-level value. A value is null when the field was
-     * absent before the change. Omitted when Flint did not record the previous state, including
-     * synthetic test events. previous_attributes.buyer_fields (Optional): {@link
-     * CheckoutBuyerFieldsPreviousAttributes} or null. Buyer information requested at checkout.
-     * Omitted when the shop has no override. previous_attributes.buyer_fields.anyOf[1] (Value):
-     * {@link CheckoutBuyerFieldsPreviousAttributes}. previous_attributes.buyer_fields.anyOf[2]
-     * (Value): null. previous_attributes.checkout_session_expires_in_seconds (Optional): integer
-     * or null. Checkout lifetime in seconds. Null when checkout settings apply.
+     * (Required): string. The hosted address at /shop/{handle} or /shop/{shop_id}. Live shops use
+     * the merchant's healthy custom checkout hostname when available. object.version (Required):
+     * integer. Persisted version of this resource's owned state. Expanded resources and external
+     * observations can change independently. Format: uint64. minimum: 1. previous_attributes
+     * (Optional): object. Previous values of changed top-level fields in data.object, at this
+     * delivery's API version. Nested changes include the whole previous top-level value. A value
+     * is null when the field was absent before the change. Omitted when Flint did not record the
+     * previous state, including synthetic test events. previous_attributes.buyer_fields
+     * (Optional): {@link CheckoutBuyerFieldsPreviousAttributes} or null. Buyer information
+     * requested at checkout. Omitted when the shop has no override.
+     * previous_attributes.buyer_fields.anyOf[1] (Value): {@link
+     * CheckoutBuyerFieldsPreviousAttributes}. previous_attributes.buyer_fields.anyOf[2] (Value):
+     * null. previous_attributes.checkout_session_expires_in_seconds (Optional): integer or null.
+     * Checkout lifetime in seconds. Null when checkout settings apply.
      * previous_attributes.checkout_session_expires_in_seconds.anyOf[1] (Value): integer. Checkout
      * lifetime in seconds. Null when checkout settings apply. Format: int64.
      * previous_attributes.checkout_session_expires_in_seconds.anyOf[2] (Value): null.
@@ -3060,11 +3061,11 @@ export type ShopArchivedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelop
      * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
      * for this resource in an external system. Null when unset. minLength: 1. maxLength: 255.
      * Example: "warehouse-1842". previous_attributes.external_reference_id.anyOf[2] (Value): null.
-     * previous_attributes.handle (Optional): string or null. Readable address. Null when a handle
-     * has not been assigned. previous_attributes.handle.anyOf[1] (Value): string. Readable
-     * address. Null when a handle has not been assigned. previous_attributes.handle.anyOf[2]
-     * (Value): null. previous_attributes.image (Optional): {@link
-     * ImageAttachmentPreviousAttributes} or null. Cover image. Null when unset.
+     * previous_attributes.handle (Optional): string or null. The current live shop handle. Null
+     * when the shop uses its ID in the address. previous_attributes.handle.anyOf[1] (Value):
+     * string. The current live shop handle. Null when the shop uses its ID in the address.
+     * previous_attributes.handle.anyOf[2] (Value): null. previous_attributes.image (Optional):
+     * {@link ImageAttachmentPreviousAttributes} or null. Cover image. Null when unset.
      * previous_attributes.image.anyOf[1] (Value): {@link ImageAttachmentPreviousAttributes}.
      * previous_attributes.image.anyOf[2] (Value): null. previous_attributes.inactive_message
      * (Optional): string or null. Inactive message. Null when unset.
@@ -3121,16 +3122,17 @@ export type ShopArchivedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelop
      * previous_attributes.updated_at (Optional): string or null. RFC3339 timestamp.
      * previous_attributes.updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value):
-     * null. previous_attributes.url (Optional): string or null. The hosted shop address. Live
-     * shops use the merchant's healthy custom checkout hostname when available.
-     * previous_attributes.url.anyOf[1] (Value): string. The hosted shop address. Live shops use
-     * the merchant's healthy custom checkout hostname when available.
-     * previous_attributes.url.anyOf[2] (Value): null. previous_attributes.version (Optional):
-     * integer or null. Persisted version of this resource's owned state. Expanded resources and
-     * external observations can change independently. previous_attributes.version.anyOf[1]
-     * (Value): integer. Persisted version of this resource's owned state. Expanded resources and
-     * external observations can change independently. Format: uint64. minimum: 1.
-     * previous_attributes.version.anyOf[2] (Value): null.
+     * null. previous_attributes.url (Optional): string or null. The hosted address at
+     * /shop/{handle} or /shop/{shop_id}. Live shops use the merchant's healthy custom checkout
+     * hostname when available. previous_attributes.url.anyOf[1] (Value): string. The hosted
+     * address at /shop/{handle} or /shop/{shop_id}. Live shops use the merchant's healthy custom
+     * checkout hostname when available. previous_attributes.url.anyOf[2] (Value): null.
+     * previous_attributes.version (Optional): integer or null. Persisted version of this
+     * resource's owned state. Expanded resources and external observations can change
+     * independently. previous_attributes.version.anyOf[1] (Value): integer. Persisted version of
+     * this resource's owned state. Expanded resources and external observations can change
+     * independently. Format: uint64. minimum: 1. previous_attributes.version.anyOf[2] (Value):
+     * null.
      */
     "data"?: {
         /**
@@ -3158,16 +3160,16 @@ export type ShopArchivedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelop
          * description. Null when unset. external_reference_id (Required): string or null.
          * Caller-owned identifier for this resource in an external system. Null when unset.
          * minLength: 1. maxLength: 255. Example: "warehouse-1842". handle (Required): string or
-         * null. Readable address. Null when a handle has not been assigned. image (Required):
-         * {@link ImageAttachment} or null. Cover image. Null when unset. image.anyOf[1] (Value):
-         * {@link ImageAttachment}. An image attached to a resource, with its display properties
-         * and attachment metadata. image.anyOf[2] (Value): null. inactive_message (Required):
-         * string or null. Inactive message. Null when unset. inventory_routing_source (Required):
-         * {@link InventoryRoutingSource} or null. Explicit inventory routing. Null when checkout
-         * settings apply. inventory_routing_source.anyOf[1] (Value): {@link
-         * InventoryRoutingSource}. Where an order, payment link, or reservation routes inventory
-         * from: a fixed Location, an inventory allocation policy, or one policy revision.
-         * inventory_routing_source.anyOf[2] (Value): null. legal (Optional): {@link
+         * null. The current live shop handle. Null when the shop uses its ID in the address. image
+         * (Required): {@link ImageAttachment} or null. Cover image. Null when unset.
+         * image.anyOf[1] (Value): {@link ImageAttachment}. An image attached to a resource, with
+         * its display properties and attachment metadata. image.anyOf[2] (Value): null.
+         * inactive_message (Required): string or null. Inactive message. Null when unset.
+         * inventory_routing_source (Required): {@link InventoryRoutingSource} or null. Explicit
+         * inventory routing. Null when checkout settings apply. inventory_routing_source.anyOf[1]
+         * (Value): {@link InventoryRoutingSource}. Where an order, payment link, or reservation
+         * routes inventory from: a fixed Location, an inventory allocation policy, or one policy
+         * revision. inventory_routing_source.anyOf[2] (Value): null. legal (Optional): {@link
          * LegalSettings}. Legal policies shown to buyers. Omitted when the shop has no override.
          * Legal settings for a checkout: whether buyers must accept terms, and links to the terms,
          * refund policy, shipping policy, and contract. listing_count (Required): integer. The
@@ -3195,11 +3197,11 @@ export type ShopArchivedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelop
          * options for the shop. Omitted when the shop has no override. Tip settings for a
          * checkout: whether tips are enabled, the percent or fixed amount options, the default
          * tip, and custom tips. updated_at (Required): string. RFC3339 timestamp. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". url (Required): string. The hosted shop
-         * address. Live shops use the merchant's healthy custom checkout hostname when available.
-         * version (Required): integer. Persisted version of this resource's owned state. Expanded
-         * resources and external observations can change independently. Format: uint64. minimum:
-         * 1.
+         * date-time. Example: "2026-08-02T16:00:00Z". url (Required): string. The hosted address
+         * at /shop/{handle} or /shop/{shop_id}. Live shops use the merchant's healthy custom
+         * checkout hostname when available. version (Required): integer. Persisted version of this
+         * resource's owned state. Expanded resources and external observations can change
+         * independently. Format: uint64. minimum: 1.
          */
         "object": {
             /**
@@ -3235,7 +3237,7 @@ export type ShopArchivedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelop
              * minLength: 1. maxLength: 255. Example: "warehouse-1842".
              */
             "external_reference_id": string | null;
-            /** Readable address. Null when a handle has not been assigned. */
+            /** The current live shop handle. Null when the shop uses its ID in the address. */
             "handle": string | null;
             /**
              * Cover image. Null when unset. anyOf[1] (Value): {@link ImageAttachment}. An image
@@ -3312,8 +3314,8 @@ export type ShopArchivedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelop
             /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
             "updated_at": string;
             /**
-             * The hosted shop address. Live shops use the merchant's healthy custom checkout
-             * hostname when available.
+             * The hosted address at /shop/{handle} or /shop/{shop_id}. Live shops use the
+             * merchant's healthy custom checkout hostname when available.
              */
             "url": string;
             /**
@@ -3355,9 +3357,9 @@ export type ShopArchivedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelop
          * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
          * resource in an external system. Null when unset. minLength: 1. maxLength: 255. Example:
          * "warehouse-1842". external_reference_id.anyOf[2] (Value): null. handle (Optional):
-         * string or null. Readable address. Null when a handle has not been assigned.
-         * handle.anyOf[1] (Value): string. Readable address. Null when a handle has not been
-         * assigned. handle.anyOf[2] (Value): null. image (Optional): {@link
+         * string or null. The current live shop handle. Null when the shop uses its ID in the
+         * address. handle.anyOf[1] (Value): string. The current live shop handle. Null when the
+         * shop uses its ID in the address. handle.anyOf[2] (Value): null. image (Optional): {@link
          * ImageAttachmentPreviousAttributes} or null. Cover image. Null when unset. image.anyOf[1]
          * (Value): {@link ImageAttachmentPreviousAttributes}. image.anyOf[2] (Value): null.
          * inactive_message (Optional): string or null. Inactive message. Null when unset.
@@ -3403,14 +3405,15 @@ export type ShopArchivedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelop
          * CheckoutTipConfigPreviousAttributes}. tip.anyOf[2] (Value): null. updated_at (Optional):
          * string or null. RFC3339 timestamp. updated_at.anyOf[1] (Value): string. RFC3339
          * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2]
-         * (Value): null. url (Optional): string or null. The hosted shop address. Live shops use
-         * the merchant's healthy custom checkout hostname when available. url.anyOf[1] (Value):
-         * string. The hosted shop address. Live shops use the merchant's healthy custom checkout
-         * hostname when available. url.anyOf[2] (Value): null. version (Optional): integer or
-         * null. Persisted version of this resource's owned state. Expanded resources and external
-         * observations can change independently. version.anyOf[1] (Value): integer. Persisted
+         * (Value): null. url (Optional): string or null. The hosted address at /shop/{handle} or
+         * /shop/{shop_id}. Live shops use the merchant's healthy custom checkout hostname when
+         * available. url.anyOf[1] (Value): string. The hosted address at /shop/{handle} or
+         * /shop/{shop_id}. Live shops use the merchant's healthy custom checkout hostname when
+         * available. url.anyOf[2] (Value): null. version (Optional): integer or null. Persisted
          * version of this resource's owned state. Expanded resources and external observations can
-         * change independently. Format: uint64. minimum: 1. version.anyOf[2] (Value): null.
+         * change independently. version.anyOf[1] (Value): integer. Persisted version of this
+         * resource's owned state. Expanded resources and external observations can change
+         * independently. Format: uint64. minimum: 1. version.anyOf[2] (Value): null.
          */
         "previous_attributes"?: ({
             [key: string]: unknown;
@@ -3464,9 +3467,9 @@ export type ShopArchivedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelop
              */
             "external_reference_id"?: ((string) | (null));
             /**
-             * Readable address. Null when a handle has not been assigned. anyOf[1] (Value):
-             * string. Readable address. Null when a handle has not been assigned. anyOf[2]
-             * (Value): null.
+             * The current live shop handle. Null when the shop uses its ID in the address.
+             * anyOf[1] (Value): string. The current live shop handle. Null when the shop uses its
+             * ID in the address. anyOf[2] (Value): null.
              */
             "handle"?: ((string) | (null));
             /**
@@ -3554,10 +3557,10 @@ export type ShopArchivedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelop
              */
             "updated_at"?: ((string) | (null));
             /**
-             * The hosted shop address. Live shops use the merchant's healthy custom checkout
-             * hostname when available. anyOf[1] (Value): string. The hosted shop address. Live
-             * shops use the merchant's healthy custom checkout hostname when available. anyOf[2]
-             * (Value): null.
+             * The hosted address at /shop/{handle} or /shop/{shop_id}. Live shops use the
+             * merchant's healthy custom checkout hostname when available. anyOf[1] (Value):
+             * string. The hosted address at /shop/{handle} or /shop/{shop_id}. Live shops use the
+             * merchant's healthy custom checkout hostname when available. anyOf[2] (Value): null.
              */
             "url"?: ((string) | (null));
             /**
@@ -3636,10 +3639,10 @@ export type ShopArchivedMerchantEvent = (Exclude<MerchantWebhookEnvelope & objec
      * null. Shop description. Null when unset. object.external_reference_id (Required): string or
      * null. Caller-owned identifier for this resource in an external system. Null when unset.
      * minLength: 1. maxLength: 255. Example: "warehouse-1842". object.handle (Required): string or
-     * null. Readable address. Null when a handle has not been assigned. object.image (Required):
-     * {@link ImageAttachment} or null. Cover image. Null when unset. object.image.anyOf[1]
-     * (Value): {@link ImageAttachment}. An image attached to a resource, with its display
-     * properties and attachment metadata. object.image.anyOf[2] (Value): null.
+     * null. The current live shop handle. Null when the shop uses its ID in the address.
+     * object.image (Required): {@link ImageAttachment} or null. Cover image. Null when unset.
+     * object.image.anyOf[1] (Value): {@link ImageAttachment}. An image attached to a resource,
+     * with its display properties and attachment metadata. object.image.anyOf[2] (Value): null.
      * object.inactive_message (Required): string or null. Inactive message. Null when unset.
      * object.inventory_routing_source (Required): {@link InventoryRoutingSource} or null. Explicit
      * inventory routing. Null when checkout settings apply.
@@ -3674,19 +3677,20 @@ export type ShopArchivedMerchantEvent = (Exclude<MerchantWebhookEnvelope & objec
      * has no override. Tip settings for a checkout: whether tips are enabled, the percent or fixed
      * amount options, the default tip, and custom tips. object.updated_at (Required): string.
      * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.url
-     * (Required): string. The hosted shop address. Live shops use the merchant's healthy custom
-     * checkout hostname when available. object.version (Required): integer. Persisted version of
-     * this resource's owned state. Expanded resources and external observations can change
-     * independently. Format: uint64. minimum: 1. previous_attributes (Optional): object. Previous
-     * values of changed top-level fields in data.object, at this delivery's API version. Nested
-     * changes include the whole previous top-level value. A value is null when the field was
-     * absent before the change. Omitted when Flint did not record the previous state, including
-     * synthetic test events. previous_attributes.buyer_fields (Optional): {@link
-     * CheckoutBuyerFieldsPreviousAttributes} or null. Buyer information requested at checkout.
-     * Omitted when the shop has no override. previous_attributes.buyer_fields.anyOf[1] (Value):
-     * {@link CheckoutBuyerFieldsPreviousAttributes}. previous_attributes.buyer_fields.anyOf[2]
-     * (Value): null. previous_attributes.checkout_session_expires_in_seconds (Optional): integer
-     * or null. Checkout lifetime in seconds. Null when checkout settings apply.
+     * (Required): string. The hosted address at /shop/{handle} or /shop/{shop_id}. Live shops use
+     * the merchant's healthy custom checkout hostname when available. object.version (Required):
+     * integer. Persisted version of this resource's owned state. Expanded resources and external
+     * observations can change independently. Format: uint64. minimum: 1. previous_attributes
+     * (Optional): object. Previous values of changed top-level fields in data.object, at this
+     * delivery's API version. Nested changes include the whole previous top-level value. A value
+     * is null when the field was absent before the change. Omitted when Flint did not record the
+     * previous state, including synthetic test events. previous_attributes.buyer_fields
+     * (Optional): {@link CheckoutBuyerFieldsPreviousAttributes} or null. Buyer information
+     * requested at checkout. Omitted when the shop has no override.
+     * previous_attributes.buyer_fields.anyOf[1] (Value): {@link
+     * CheckoutBuyerFieldsPreviousAttributes}. previous_attributes.buyer_fields.anyOf[2] (Value):
+     * null. previous_attributes.checkout_session_expires_in_seconds (Optional): integer or null.
+     * Checkout lifetime in seconds. Null when checkout settings apply.
      * previous_attributes.checkout_session_expires_in_seconds.anyOf[1] (Value): integer. Checkout
      * lifetime in seconds. Null when checkout settings apply. Format: int64.
      * previous_attributes.checkout_session_expires_in_seconds.anyOf[2] (Value): null.
@@ -3715,11 +3719,11 @@ export type ShopArchivedMerchantEvent = (Exclude<MerchantWebhookEnvelope & objec
      * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
      * for this resource in an external system. Null when unset. minLength: 1. maxLength: 255.
      * Example: "warehouse-1842". previous_attributes.external_reference_id.anyOf[2] (Value): null.
-     * previous_attributes.handle (Optional): string or null. Readable address. Null when a handle
-     * has not been assigned. previous_attributes.handle.anyOf[1] (Value): string. Readable
-     * address. Null when a handle has not been assigned. previous_attributes.handle.anyOf[2]
-     * (Value): null. previous_attributes.image (Optional): {@link
-     * ImageAttachmentPreviousAttributes} or null. Cover image. Null when unset.
+     * previous_attributes.handle (Optional): string or null. The current live shop handle. Null
+     * when the shop uses its ID in the address. previous_attributes.handle.anyOf[1] (Value):
+     * string. The current live shop handle. Null when the shop uses its ID in the address.
+     * previous_attributes.handle.anyOf[2] (Value): null. previous_attributes.image (Optional):
+     * {@link ImageAttachmentPreviousAttributes} or null. Cover image. Null when unset.
      * previous_attributes.image.anyOf[1] (Value): {@link ImageAttachmentPreviousAttributes}.
      * previous_attributes.image.anyOf[2] (Value): null. previous_attributes.inactive_message
      * (Optional): string or null. Inactive message. Null when unset.
@@ -3776,16 +3780,17 @@ export type ShopArchivedMerchantEvent = (Exclude<MerchantWebhookEnvelope & objec
      * previous_attributes.updated_at (Optional): string or null. RFC3339 timestamp.
      * previous_attributes.updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value):
-     * null. previous_attributes.url (Optional): string or null. The hosted shop address. Live
-     * shops use the merchant's healthy custom checkout hostname when available.
-     * previous_attributes.url.anyOf[1] (Value): string. The hosted shop address. Live shops use
-     * the merchant's healthy custom checkout hostname when available.
-     * previous_attributes.url.anyOf[2] (Value): null. previous_attributes.version (Optional):
-     * integer or null. Persisted version of this resource's owned state. Expanded resources and
-     * external observations can change independently. previous_attributes.version.anyOf[1]
-     * (Value): integer. Persisted version of this resource's owned state. Expanded resources and
-     * external observations can change independently. Format: uint64. minimum: 1.
-     * previous_attributes.version.anyOf[2] (Value): null.
+     * null. previous_attributes.url (Optional): string or null. The hosted address at
+     * /shop/{handle} or /shop/{shop_id}. Live shops use the merchant's healthy custom checkout
+     * hostname when available. previous_attributes.url.anyOf[1] (Value): string. The hosted
+     * address at /shop/{handle} or /shop/{shop_id}. Live shops use the merchant's healthy custom
+     * checkout hostname when available. previous_attributes.url.anyOf[2] (Value): null.
+     * previous_attributes.version (Optional): integer or null. Persisted version of this
+     * resource's owned state. Expanded resources and external observations can change
+     * independently. previous_attributes.version.anyOf[1] (Value): integer. Persisted version of
+     * this resource's owned state. Expanded resources and external observations can change
+     * independently. Format: uint64. minimum: 1. previous_attributes.version.anyOf[2] (Value):
+     * null.
      */
     "data"?: {
         /**
@@ -3813,16 +3818,16 @@ export type ShopArchivedMerchantEvent = (Exclude<MerchantWebhookEnvelope & objec
          * description. Null when unset. external_reference_id (Required): string or null.
          * Caller-owned identifier for this resource in an external system. Null when unset.
          * minLength: 1. maxLength: 255. Example: "warehouse-1842". handle (Required): string or
-         * null. Readable address. Null when a handle has not been assigned. image (Required):
-         * {@link ImageAttachment} or null. Cover image. Null when unset. image.anyOf[1] (Value):
-         * {@link ImageAttachment}. An image attached to a resource, with its display properties
-         * and attachment metadata. image.anyOf[2] (Value): null. inactive_message (Required):
-         * string or null. Inactive message. Null when unset. inventory_routing_source (Required):
-         * {@link InventoryRoutingSource} or null. Explicit inventory routing. Null when checkout
-         * settings apply. inventory_routing_source.anyOf[1] (Value): {@link
-         * InventoryRoutingSource}. Where an order, payment link, or reservation routes inventory
-         * from: a fixed Location, an inventory allocation policy, or one policy revision.
-         * inventory_routing_source.anyOf[2] (Value): null. legal (Optional): {@link
+         * null. The current live shop handle. Null when the shop uses its ID in the address. image
+         * (Required): {@link ImageAttachment} or null. Cover image. Null when unset.
+         * image.anyOf[1] (Value): {@link ImageAttachment}. An image attached to a resource, with
+         * its display properties and attachment metadata. image.anyOf[2] (Value): null.
+         * inactive_message (Required): string or null. Inactive message. Null when unset.
+         * inventory_routing_source (Required): {@link InventoryRoutingSource} or null. Explicit
+         * inventory routing. Null when checkout settings apply. inventory_routing_source.anyOf[1]
+         * (Value): {@link InventoryRoutingSource}. Where an order, payment link, or reservation
+         * routes inventory from: a fixed Location, an inventory allocation policy, or one policy
+         * revision. inventory_routing_source.anyOf[2] (Value): null. legal (Optional): {@link
          * LegalSettings}. Legal policies shown to buyers. Omitted when the shop has no override.
          * Legal settings for a checkout: whether buyers must accept terms, and links to the terms,
          * refund policy, shipping policy, and contract. listing_count (Required): integer. The
@@ -3850,11 +3855,11 @@ export type ShopArchivedMerchantEvent = (Exclude<MerchantWebhookEnvelope & objec
          * options for the shop. Omitted when the shop has no override. Tip settings for a
          * checkout: whether tips are enabled, the percent or fixed amount options, the default
          * tip, and custom tips. updated_at (Required): string. RFC3339 timestamp. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". url (Required): string. The hosted shop
-         * address. Live shops use the merchant's healthy custom checkout hostname when available.
-         * version (Required): integer. Persisted version of this resource's owned state. Expanded
-         * resources and external observations can change independently. Format: uint64. minimum:
-         * 1.
+         * date-time. Example: "2026-08-02T16:00:00Z". url (Required): string. The hosted address
+         * at /shop/{handle} or /shop/{shop_id}. Live shops use the merchant's healthy custom
+         * checkout hostname when available. version (Required): integer. Persisted version of this
+         * resource's owned state. Expanded resources and external observations can change
+         * independently. Format: uint64. minimum: 1.
          */
         "object": {
             /**
@@ -3890,7 +3895,7 @@ export type ShopArchivedMerchantEvent = (Exclude<MerchantWebhookEnvelope & objec
              * minLength: 1. maxLength: 255. Example: "warehouse-1842".
              */
             "external_reference_id": string | null;
-            /** Readable address. Null when a handle has not been assigned. */
+            /** The current live shop handle. Null when the shop uses its ID in the address. */
             "handle": string | null;
             /**
              * Cover image. Null when unset. anyOf[1] (Value): {@link ImageAttachment}. An image
@@ -3967,8 +3972,8 @@ export type ShopArchivedMerchantEvent = (Exclude<MerchantWebhookEnvelope & objec
             /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
             "updated_at": string;
             /**
-             * The hosted shop address. Live shops use the merchant's healthy custom checkout
-             * hostname when available.
+             * The hosted address at /shop/{handle} or /shop/{shop_id}. Live shops use the
+             * merchant's healthy custom checkout hostname when available.
              */
             "url": string;
             /**
@@ -4010,9 +4015,9 @@ export type ShopArchivedMerchantEvent = (Exclude<MerchantWebhookEnvelope & objec
          * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
          * resource in an external system. Null when unset. minLength: 1. maxLength: 255. Example:
          * "warehouse-1842". external_reference_id.anyOf[2] (Value): null. handle (Optional):
-         * string or null. Readable address. Null when a handle has not been assigned.
-         * handle.anyOf[1] (Value): string. Readable address. Null when a handle has not been
-         * assigned. handle.anyOf[2] (Value): null. image (Optional): {@link
+         * string or null. The current live shop handle. Null when the shop uses its ID in the
+         * address. handle.anyOf[1] (Value): string. The current live shop handle. Null when the
+         * shop uses its ID in the address. handle.anyOf[2] (Value): null. image (Optional): {@link
          * ImageAttachmentPreviousAttributes} or null. Cover image. Null when unset. image.anyOf[1]
          * (Value): {@link ImageAttachmentPreviousAttributes}. image.anyOf[2] (Value): null.
          * inactive_message (Optional): string or null. Inactive message. Null when unset.
@@ -4058,14 +4063,15 @@ export type ShopArchivedMerchantEvent = (Exclude<MerchantWebhookEnvelope & objec
          * CheckoutTipConfigPreviousAttributes}. tip.anyOf[2] (Value): null. updated_at (Optional):
          * string or null. RFC3339 timestamp. updated_at.anyOf[1] (Value): string. RFC3339
          * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2]
-         * (Value): null. url (Optional): string or null. The hosted shop address. Live shops use
-         * the merchant's healthy custom checkout hostname when available. url.anyOf[1] (Value):
-         * string. The hosted shop address. Live shops use the merchant's healthy custom checkout
-         * hostname when available. url.anyOf[2] (Value): null. version (Optional): integer or
-         * null. Persisted version of this resource's owned state. Expanded resources and external
-         * observations can change independently. version.anyOf[1] (Value): integer. Persisted
+         * (Value): null. url (Optional): string or null. The hosted address at /shop/{handle} or
+         * /shop/{shop_id}. Live shops use the merchant's healthy custom checkout hostname when
+         * available. url.anyOf[1] (Value): string. The hosted address at /shop/{handle} or
+         * /shop/{shop_id}. Live shops use the merchant's healthy custom checkout hostname when
+         * available. url.anyOf[2] (Value): null. version (Optional): integer or null. Persisted
          * version of this resource's owned state. Expanded resources and external observations can
-         * change independently. Format: uint64. minimum: 1. version.anyOf[2] (Value): null.
+         * change independently. version.anyOf[1] (Value): integer. Persisted version of this
+         * resource's owned state. Expanded resources and external observations can change
+         * independently. Format: uint64. minimum: 1. version.anyOf[2] (Value): null.
          */
         "previous_attributes"?: ({
             [key: string]: unknown;
@@ -4119,9 +4125,9 @@ export type ShopArchivedMerchantEvent = (Exclude<MerchantWebhookEnvelope & objec
              */
             "external_reference_id"?: ((string) | (null));
             /**
-             * Readable address. Null when a handle has not been assigned. anyOf[1] (Value):
-             * string. Readable address. Null when a handle has not been assigned. anyOf[2]
-             * (Value): null.
+             * The current live shop handle. Null when the shop uses its ID in the address.
+             * anyOf[1] (Value): string. The current live shop handle. Null when the shop uses its
+             * ID in the address. anyOf[2] (Value): null.
              */
             "handle"?: ((string) | (null));
             /**
@@ -4209,10 +4215,10 @@ export type ShopArchivedMerchantEvent = (Exclude<MerchantWebhookEnvelope & objec
              */
             "updated_at"?: ((string) | (null));
             /**
-             * The hosted shop address. Live shops use the merchant's healthy custom checkout
-             * hostname when available. anyOf[1] (Value): string. The hosted shop address. Live
-             * shops use the merchant's healthy custom checkout hostname when available. anyOf[2]
-             * (Value): null.
+             * The hosted address at /shop/{handle} or /shop/{shop_id}. Live shops use the
+             * merchant's healthy custom checkout hostname when available. anyOf[1] (Value):
+             * string. The hosted address at /shop/{handle} or /shop/{shop_id}. Live shops use the
+             * merchant's healthy custom checkout hostname when available. anyOf[2] (Value): null.
              */
             "url"?: ((string) | (null));
             /**
@@ -4341,10 +4347,10 @@ export type ShopCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope
      * null. Shop description. Null when unset. object.external_reference_id (Required): string or
      * null. Caller-owned identifier for this resource in an external system. Null when unset.
      * minLength: 1. maxLength: 255. Example: "warehouse-1842". object.handle (Required): string or
-     * null. Readable address. Null when a handle has not been assigned. object.image (Required):
-     * {@link ImageAttachment} or null. Cover image. Null when unset. object.image.anyOf[1]
-     * (Value): {@link ImageAttachment}. An image attached to a resource, with its display
-     * properties and attachment metadata. object.image.anyOf[2] (Value): null.
+     * null. The current live shop handle. Null when the shop uses its ID in the address.
+     * object.image (Required): {@link ImageAttachment} or null. Cover image. Null when unset.
+     * object.image.anyOf[1] (Value): {@link ImageAttachment}. An image attached to a resource,
+     * with its display properties and attachment metadata. object.image.anyOf[2] (Value): null.
      * object.inactive_message (Required): string or null. Inactive message. Null when unset.
      * object.inventory_routing_source (Required): {@link InventoryRoutingSource} or null. Explicit
      * inventory routing. Null when checkout settings apply.
@@ -4379,10 +4385,10 @@ export type ShopCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope
      * has no override. Tip settings for a checkout: whether tips are enabled, the percent or fixed
      * amount options, the default tip, and custom tips. object.updated_at (Required): string.
      * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.url
-     * (Required): string. The hosted shop address. Live shops use the merchant's healthy custom
-     * checkout hostname when available. object.version (Required): integer. Persisted version of
-     * this resource's owned state. Expanded resources and external observations can change
-     * independently. Format: uint64. minimum: 1.
+     * (Required): string. The hosted address at /shop/{handle} or /shop/{shop_id}. Live shops use
+     * the merchant's healthy custom checkout hostname when available. object.version (Required):
+     * integer. Persisted version of this resource's owned state. Expanded resources and external
+     * observations can change independently. Format: uint64. minimum: 1.
      */
     "data"?: {
         /**
@@ -4410,16 +4416,16 @@ export type ShopCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope
          * description. Null when unset. external_reference_id (Required): string or null.
          * Caller-owned identifier for this resource in an external system. Null when unset.
          * minLength: 1. maxLength: 255. Example: "warehouse-1842". handle (Required): string or
-         * null. Readable address. Null when a handle has not been assigned. image (Required):
-         * {@link ImageAttachment} or null. Cover image. Null when unset. image.anyOf[1] (Value):
-         * {@link ImageAttachment}. An image attached to a resource, with its display properties
-         * and attachment metadata. image.anyOf[2] (Value): null. inactive_message (Required):
-         * string or null. Inactive message. Null when unset. inventory_routing_source (Required):
-         * {@link InventoryRoutingSource} or null. Explicit inventory routing. Null when checkout
-         * settings apply. inventory_routing_source.anyOf[1] (Value): {@link
-         * InventoryRoutingSource}. Where an order, payment link, or reservation routes inventory
-         * from: a fixed Location, an inventory allocation policy, or one policy revision.
-         * inventory_routing_source.anyOf[2] (Value): null. legal (Optional): {@link
+         * null. The current live shop handle. Null when the shop uses its ID in the address. image
+         * (Required): {@link ImageAttachment} or null. Cover image. Null when unset.
+         * image.anyOf[1] (Value): {@link ImageAttachment}. An image attached to a resource, with
+         * its display properties and attachment metadata. image.anyOf[2] (Value): null.
+         * inactive_message (Required): string or null. Inactive message. Null when unset.
+         * inventory_routing_source (Required): {@link InventoryRoutingSource} or null. Explicit
+         * inventory routing. Null when checkout settings apply. inventory_routing_source.anyOf[1]
+         * (Value): {@link InventoryRoutingSource}. Where an order, payment link, or reservation
+         * routes inventory from: a fixed Location, an inventory allocation policy, or one policy
+         * revision. inventory_routing_source.anyOf[2] (Value): null. legal (Optional): {@link
          * LegalSettings}. Legal policies shown to buyers. Omitted when the shop has no override.
          * Legal settings for a checkout: whether buyers must accept terms, and links to the terms,
          * refund policy, shipping policy, and contract. listing_count (Required): integer. The
@@ -4447,11 +4453,11 @@ export type ShopCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope
          * options for the shop. Omitted when the shop has no override. Tip settings for a
          * checkout: whether tips are enabled, the percent or fixed amount options, the default
          * tip, and custom tips. updated_at (Required): string. RFC3339 timestamp. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". url (Required): string. The hosted shop
-         * address. Live shops use the merchant's healthy custom checkout hostname when available.
-         * version (Required): integer. Persisted version of this resource's owned state. Expanded
-         * resources and external observations can change independently. Format: uint64. minimum:
-         * 1.
+         * date-time. Example: "2026-08-02T16:00:00Z". url (Required): string. The hosted address
+         * at /shop/{handle} or /shop/{shop_id}. Live shops use the merchant's healthy custom
+         * checkout hostname when available. version (Required): integer. Persisted version of this
+         * resource's owned state. Expanded resources and external observations can change
+         * independently. Format: uint64. minimum: 1.
          */
         "object": {
             /**
@@ -4487,7 +4493,7 @@ export type ShopCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope
              * minLength: 1. maxLength: 255. Example: "warehouse-1842".
              */
             "external_reference_id": string | null;
-            /** Readable address. Null when a handle has not been assigned. */
+            /** The current live shop handle. Null when the shop uses its ID in the address. */
             "handle": string | null;
             /**
              * Cover image. Null when unset. anyOf[1] (Value): {@link ImageAttachment}. An image
@@ -4564,8 +4570,8 @@ export type ShopCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope
             /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
             "updated_at": string;
             /**
-             * The hosted shop address. Live shops use the merchant's healthy custom checkout
-             * hostname when available.
+             * The hosted address at /shop/{handle} or /shop/{shop_id}. Live shops use the
+             * merchant's healthy custom checkout hostname when available.
              */
             "url": string;
             /**
@@ -4642,10 +4648,10 @@ export type ShopCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object
      * null. Shop description. Null when unset. object.external_reference_id (Required): string or
      * null. Caller-owned identifier for this resource in an external system. Null when unset.
      * minLength: 1. maxLength: 255. Example: "warehouse-1842". object.handle (Required): string or
-     * null. Readable address. Null when a handle has not been assigned. object.image (Required):
-     * {@link ImageAttachment} or null. Cover image. Null when unset. object.image.anyOf[1]
-     * (Value): {@link ImageAttachment}. An image attached to a resource, with its display
-     * properties and attachment metadata. object.image.anyOf[2] (Value): null.
+     * null. The current live shop handle. Null when the shop uses its ID in the address.
+     * object.image (Required): {@link ImageAttachment} or null. Cover image. Null when unset.
+     * object.image.anyOf[1] (Value): {@link ImageAttachment}. An image attached to a resource,
+     * with its display properties and attachment metadata. object.image.anyOf[2] (Value): null.
      * object.inactive_message (Required): string or null. Inactive message. Null when unset.
      * object.inventory_routing_source (Required): {@link InventoryRoutingSource} or null. Explicit
      * inventory routing. Null when checkout settings apply.
@@ -4680,10 +4686,10 @@ export type ShopCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object
      * has no override. Tip settings for a checkout: whether tips are enabled, the percent or fixed
      * amount options, the default tip, and custom tips. object.updated_at (Required): string.
      * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.url
-     * (Required): string. The hosted shop address. Live shops use the merchant's healthy custom
-     * checkout hostname when available. object.version (Required): integer. Persisted version of
-     * this resource's owned state. Expanded resources and external observations can change
-     * independently. Format: uint64. minimum: 1.
+     * (Required): string. The hosted address at /shop/{handle} or /shop/{shop_id}. Live shops use
+     * the merchant's healthy custom checkout hostname when available. object.version (Required):
+     * integer. Persisted version of this resource's owned state. Expanded resources and external
+     * observations can change independently. Format: uint64. minimum: 1.
      */
     "data"?: {
         /**
@@ -4711,16 +4717,16 @@ export type ShopCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object
          * description. Null when unset. external_reference_id (Required): string or null.
          * Caller-owned identifier for this resource in an external system. Null when unset.
          * minLength: 1. maxLength: 255. Example: "warehouse-1842". handle (Required): string or
-         * null. Readable address. Null when a handle has not been assigned. image (Required):
-         * {@link ImageAttachment} or null. Cover image. Null when unset. image.anyOf[1] (Value):
-         * {@link ImageAttachment}. An image attached to a resource, with its display properties
-         * and attachment metadata. image.anyOf[2] (Value): null. inactive_message (Required):
-         * string or null. Inactive message. Null when unset. inventory_routing_source (Required):
-         * {@link InventoryRoutingSource} or null. Explicit inventory routing. Null when checkout
-         * settings apply. inventory_routing_source.anyOf[1] (Value): {@link
-         * InventoryRoutingSource}. Where an order, payment link, or reservation routes inventory
-         * from: a fixed Location, an inventory allocation policy, or one policy revision.
-         * inventory_routing_source.anyOf[2] (Value): null. legal (Optional): {@link
+         * null. The current live shop handle. Null when the shop uses its ID in the address. image
+         * (Required): {@link ImageAttachment} or null. Cover image. Null when unset.
+         * image.anyOf[1] (Value): {@link ImageAttachment}. An image attached to a resource, with
+         * its display properties and attachment metadata. image.anyOf[2] (Value): null.
+         * inactive_message (Required): string or null. Inactive message. Null when unset.
+         * inventory_routing_source (Required): {@link InventoryRoutingSource} or null. Explicit
+         * inventory routing. Null when checkout settings apply. inventory_routing_source.anyOf[1]
+         * (Value): {@link InventoryRoutingSource}. Where an order, payment link, or reservation
+         * routes inventory from: a fixed Location, an inventory allocation policy, or one policy
+         * revision. inventory_routing_source.anyOf[2] (Value): null. legal (Optional): {@link
          * LegalSettings}. Legal policies shown to buyers. Omitted when the shop has no override.
          * Legal settings for a checkout: whether buyers must accept terms, and links to the terms,
          * refund policy, shipping policy, and contract. listing_count (Required): integer. The
@@ -4748,11 +4754,11 @@ export type ShopCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object
          * options for the shop. Omitted when the shop has no override. Tip settings for a
          * checkout: whether tips are enabled, the percent or fixed amount options, the default
          * tip, and custom tips. updated_at (Required): string. RFC3339 timestamp. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". url (Required): string. The hosted shop
-         * address. Live shops use the merchant's healthy custom checkout hostname when available.
-         * version (Required): integer. Persisted version of this resource's owned state. Expanded
-         * resources and external observations can change independently. Format: uint64. minimum:
-         * 1.
+         * date-time. Example: "2026-08-02T16:00:00Z". url (Required): string. The hosted address
+         * at /shop/{handle} or /shop/{shop_id}. Live shops use the merchant's healthy custom
+         * checkout hostname when available. version (Required): integer. Persisted version of this
+         * resource's owned state. Expanded resources and external observations can change
+         * independently. Format: uint64. minimum: 1.
          */
         "object": {
             /**
@@ -4788,7 +4794,7 @@ export type ShopCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object
              * minLength: 1. maxLength: 255. Example: "warehouse-1842".
              */
             "external_reference_id": string | null;
-            /** Readable address. Null when a handle has not been assigned. */
+            /** The current live shop handle. Null when the shop uses its ID in the address. */
             "handle": string | null;
             /**
              * Cover image. Null when unset. anyOf[1] (Value): {@link ImageAttachment}. An image
@@ -4865,8 +4871,8 @@ export type ShopCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object
             /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
             "updated_at": string;
             /**
-             * The hosted shop address. Live shops use the merchant's healthy custom checkout
-             * hostname when available.
+             * The hosted address at /shop/{handle} or /shop/{shop_id}. Live shops use the
+             * merchant's healthy custom checkout hostname when available.
              */
             "url": string;
             /**
@@ -5386,10 +5392,10 @@ export type ShopUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope
      * null. Shop description. Null when unset. object.external_reference_id (Required): string or
      * null. Caller-owned identifier for this resource in an external system. Null when unset.
      * minLength: 1. maxLength: 255. Example: "warehouse-1842". object.handle (Required): string or
-     * null. Readable address. Null when a handle has not been assigned. object.image (Required):
-     * {@link ImageAttachment} or null. Cover image. Null when unset. object.image.anyOf[1]
-     * (Value): {@link ImageAttachment}. An image attached to a resource, with its display
-     * properties and attachment metadata. object.image.anyOf[2] (Value): null.
+     * null. The current live shop handle. Null when the shop uses its ID in the address.
+     * object.image (Required): {@link ImageAttachment} or null. Cover image. Null when unset.
+     * object.image.anyOf[1] (Value): {@link ImageAttachment}. An image attached to a resource,
+     * with its display properties and attachment metadata. object.image.anyOf[2] (Value): null.
      * object.inactive_message (Required): string or null. Inactive message. Null when unset.
      * object.inventory_routing_source (Required): {@link InventoryRoutingSource} or null. Explicit
      * inventory routing. Null when checkout settings apply.
@@ -5424,19 +5430,20 @@ export type ShopUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope
      * has no override. Tip settings for a checkout: whether tips are enabled, the percent or fixed
      * amount options, the default tip, and custom tips. object.updated_at (Required): string.
      * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.url
-     * (Required): string. The hosted shop address. Live shops use the merchant's healthy custom
-     * checkout hostname when available. object.version (Required): integer. Persisted version of
-     * this resource's owned state. Expanded resources and external observations can change
-     * independently. Format: uint64. minimum: 1. previous_attributes (Optional): object. Previous
-     * values of changed top-level fields in data.object, at this delivery's API version. Nested
-     * changes include the whole previous top-level value. A value is null when the field was
-     * absent before the change. Omitted when Flint did not record the previous state, including
-     * synthetic test events. previous_attributes.buyer_fields (Optional): {@link
-     * CheckoutBuyerFieldsPreviousAttributes} or null. Buyer information requested at checkout.
-     * Omitted when the shop has no override. previous_attributes.buyer_fields.anyOf[1] (Value):
-     * {@link CheckoutBuyerFieldsPreviousAttributes}. previous_attributes.buyer_fields.anyOf[2]
-     * (Value): null. previous_attributes.checkout_session_expires_in_seconds (Optional): integer
-     * or null. Checkout lifetime in seconds. Null when checkout settings apply.
+     * (Required): string. The hosted address at /shop/{handle} or /shop/{shop_id}. Live shops use
+     * the merchant's healthy custom checkout hostname when available. object.version (Required):
+     * integer. Persisted version of this resource's owned state. Expanded resources and external
+     * observations can change independently. Format: uint64. minimum: 1. previous_attributes
+     * (Optional): object. Previous values of changed top-level fields in data.object, at this
+     * delivery's API version. Nested changes include the whole previous top-level value. A value
+     * is null when the field was absent before the change. Omitted when Flint did not record the
+     * previous state, including synthetic test events. previous_attributes.buyer_fields
+     * (Optional): {@link CheckoutBuyerFieldsPreviousAttributes} or null. Buyer information
+     * requested at checkout. Omitted when the shop has no override.
+     * previous_attributes.buyer_fields.anyOf[1] (Value): {@link
+     * CheckoutBuyerFieldsPreviousAttributes}. previous_attributes.buyer_fields.anyOf[2] (Value):
+     * null. previous_attributes.checkout_session_expires_in_seconds (Optional): integer or null.
+     * Checkout lifetime in seconds. Null when checkout settings apply.
      * previous_attributes.checkout_session_expires_in_seconds.anyOf[1] (Value): integer. Checkout
      * lifetime in seconds. Null when checkout settings apply. Format: int64.
      * previous_attributes.checkout_session_expires_in_seconds.anyOf[2] (Value): null.
@@ -5465,11 +5472,11 @@ export type ShopUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope
      * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
      * for this resource in an external system. Null when unset. minLength: 1. maxLength: 255.
      * Example: "warehouse-1842". previous_attributes.external_reference_id.anyOf[2] (Value): null.
-     * previous_attributes.handle (Optional): string or null. Readable address. Null when a handle
-     * has not been assigned. previous_attributes.handle.anyOf[1] (Value): string. Readable
-     * address. Null when a handle has not been assigned. previous_attributes.handle.anyOf[2]
-     * (Value): null. previous_attributes.image (Optional): {@link
-     * ImageAttachmentPreviousAttributes} or null. Cover image. Null when unset.
+     * previous_attributes.handle (Optional): string or null. The current live shop handle. Null
+     * when the shop uses its ID in the address. previous_attributes.handle.anyOf[1] (Value):
+     * string. The current live shop handle. Null when the shop uses its ID in the address.
+     * previous_attributes.handle.anyOf[2] (Value): null. previous_attributes.image (Optional):
+     * {@link ImageAttachmentPreviousAttributes} or null. Cover image. Null when unset.
      * previous_attributes.image.anyOf[1] (Value): {@link ImageAttachmentPreviousAttributes}.
      * previous_attributes.image.anyOf[2] (Value): null. previous_attributes.inactive_message
      * (Optional): string or null. Inactive message. Null when unset.
@@ -5526,16 +5533,17 @@ export type ShopUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope
      * previous_attributes.updated_at (Optional): string or null. RFC3339 timestamp.
      * previous_attributes.updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value):
-     * null. previous_attributes.url (Optional): string or null. The hosted shop address. Live
-     * shops use the merchant's healthy custom checkout hostname when available.
-     * previous_attributes.url.anyOf[1] (Value): string. The hosted shop address. Live shops use
-     * the merchant's healthy custom checkout hostname when available.
-     * previous_attributes.url.anyOf[2] (Value): null. previous_attributes.version (Optional):
-     * integer or null. Persisted version of this resource's owned state. Expanded resources and
-     * external observations can change independently. previous_attributes.version.anyOf[1]
-     * (Value): integer. Persisted version of this resource's owned state. Expanded resources and
-     * external observations can change independently. Format: uint64. minimum: 1.
-     * previous_attributes.version.anyOf[2] (Value): null.
+     * null. previous_attributes.url (Optional): string or null. The hosted address at
+     * /shop/{handle} or /shop/{shop_id}. Live shops use the merchant's healthy custom checkout
+     * hostname when available. previous_attributes.url.anyOf[1] (Value): string. The hosted
+     * address at /shop/{handle} or /shop/{shop_id}. Live shops use the merchant's healthy custom
+     * checkout hostname when available. previous_attributes.url.anyOf[2] (Value): null.
+     * previous_attributes.version (Optional): integer or null. Persisted version of this
+     * resource's owned state. Expanded resources and external observations can change
+     * independently. previous_attributes.version.anyOf[1] (Value): integer. Persisted version of
+     * this resource's owned state. Expanded resources and external observations can change
+     * independently. Format: uint64. minimum: 1. previous_attributes.version.anyOf[2] (Value):
+     * null.
      */
     "data"?: {
         /**
@@ -5563,16 +5571,16 @@ export type ShopUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope
          * description. Null when unset. external_reference_id (Required): string or null.
          * Caller-owned identifier for this resource in an external system. Null when unset.
          * minLength: 1. maxLength: 255. Example: "warehouse-1842". handle (Required): string or
-         * null. Readable address. Null when a handle has not been assigned. image (Required):
-         * {@link ImageAttachment} or null. Cover image. Null when unset. image.anyOf[1] (Value):
-         * {@link ImageAttachment}. An image attached to a resource, with its display properties
-         * and attachment metadata. image.anyOf[2] (Value): null. inactive_message (Required):
-         * string or null. Inactive message. Null when unset. inventory_routing_source (Required):
-         * {@link InventoryRoutingSource} or null. Explicit inventory routing. Null when checkout
-         * settings apply. inventory_routing_source.anyOf[1] (Value): {@link
-         * InventoryRoutingSource}. Where an order, payment link, or reservation routes inventory
-         * from: a fixed Location, an inventory allocation policy, or one policy revision.
-         * inventory_routing_source.anyOf[2] (Value): null. legal (Optional): {@link
+         * null. The current live shop handle. Null when the shop uses its ID in the address. image
+         * (Required): {@link ImageAttachment} or null. Cover image. Null when unset.
+         * image.anyOf[1] (Value): {@link ImageAttachment}. An image attached to a resource, with
+         * its display properties and attachment metadata. image.anyOf[2] (Value): null.
+         * inactive_message (Required): string or null. Inactive message. Null when unset.
+         * inventory_routing_source (Required): {@link InventoryRoutingSource} or null. Explicit
+         * inventory routing. Null when checkout settings apply. inventory_routing_source.anyOf[1]
+         * (Value): {@link InventoryRoutingSource}. Where an order, payment link, or reservation
+         * routes inventory from: a fixed Location, an inventory allocation policy, or one policy
+         * revision. inventory_routing_source.anyOf[2] (Value): null. legal (Optional): {@link
          * LegalSettings}. Legal policies shown to buyers. Omitted when the shop has no override.
          * Legal settings for a checkout: whether buyers must accept terms, and links to the terms,
          * refund policy, shipping policy, and contract. listing_count (Required): integer. The
@@ -5600,11 +5608,11 @@ export type ShopUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope
          * options for the shop. Omitted when the shop has no override. Tip settings for a
          * checkout: whether tips are enabled, the percent or fixed amount options, the default
          * tip, and custom tips. updated_at (Required): string. RFC3339 timestamp. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". url (Required): string. The hosted shop
-         * address. Live shops use the merchant's healthy custom checkout hostname when available.
-         * version (Required): integer. Persisted version of this resource's owned state. Expanded
-         * resources and external observations can change independently. Format: uint64. minimum:
-         * 1.
+         * date-time. Example: "2026-08-02T16:00:00Z". url (Required): string. The hosted address
+         * at /shop/{handle} or /shop/{shop_id}. Live shops use the merchant's healthy custom
+         * checkout hostname when available. version (Required): integer. Persisted version of this
+         * resource's owned state. Expanded resources and external observations can change
+         * independently. Format: uint64. minimum: 1.
          */
         "object": {
             /**
@@ -5640,7 +5648,7 @@ export type ShopUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope
              * minLength: 1. maxLength: 255. Example: "warehouse-1842".
              */
             "external_reference_id": string | null;
-            /** Readable address. Null when a handle has not been assigned. */
+            /** The current live shop handle. Null when the shop uses its ID in the address. */
             "handle": string | null;
             /**
              * Cover image. Null when unset. anyOf[1] (Value): {@link ImageAttachment}. An image
@@ -5717,8 +5725,8 @@ export type ShopUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope
             /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
             "updated_at": string;
             /**
-             * The hosted shop address. Live shops use the merchant's healthy custom checkout
-             * hostname when available.
+             * The hosted address at /shop/{handle} or /shop/{shop_id}. Live shops use the
+             * merchant's healthy custom checkout hostname when available.
              */
             "url": string;
             /**
@@ -5760,9 +5768,9 @@ export type ShopUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope
          * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
          * resource in an external system. Null when unset. minLength: 1. maxLength: 255. Example:
          * "warehouse-1842". external_reference_id.anyOf[2] (Value): null. handle (Optional):
-         * string or null. Readable address. Null when a handle has not been assigned.
-         * handle.anyOf[1] (Value): string. Readable address. Null when a handle has not been
-         * assigned. handle.anyOf[2] (Value): null. image (Optional): {@link
+         * string or null. The current live shop handle. Null when the shop uses its ID in the
+         * address. handle.anyOf[1] (Value): string. The current live shop handle. Null when the
+         * shop uses its ID in the address. handle.anyOf[2] (Value): null. image (Optional): {@link
          * ImageAttachmentPreviousAttributes} or null. Cover image. Null when unset. image.anyOf[1]
          * (Value): {@link ImageAttachmentPreviousAttributes}. image.anyOf[2] (Value): null.
          * inactive_message (Optional): string or null. Inactive message. Null when unset.
@@ -5808,14 +5816,15 @@ export type ShopUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope
          * CheckoutTipConfigPreviousAttributes}. tip.anyOf[2] (Value): null. updated_at (Optional):
          * string or null. RFC3339 timestamp. updated_at.anyOf[1] (Value): string. RFC3339
          * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2]
-         * (Value): null. url (Optional): string or null. The hosted shop address. Live shops use
-         * the merchant's healthy custom checkout hostname when available. url.anyOf[1] (Value):
-         * string. The hosted shop address. Live shops use the merchant's healthy custom checkout
-         * hostname when available. url.anyOf[2] (Value): null. version (Optional): integer or
-         * null. Persisted version of this resource's owned state. Expanded resources and external
-         * observations can change independently. version.anyOf[1] (Value): integer. Persisted
+         * (Value): null. url (Optional): string or null. The hosted address at /shop/{handle} or
+         * /shop/{shop_id}. Live shops use the merchant's healthy custom checkout hostname when
+         * available. url.anyOf[1] (Value): string. The hosted address at /shop/{handle} or
+         * /shop/{shop_id}. Live shops use the merchant's healthy custom checkout hostname when
+         * available. url.anyOf[2] (Value): null. version (Optional): integer or null. Persisted
          * version of this resource's owned state. Expanded resources and external observations can
-         * change independently. Format: uint64. minimum: 1. version.anyOf[2] (Value): null.
+         * change independently. version.anyOf[1] (Value): integer. Persisted version of this
+         * resource's owned state. Expanded resources and external observations can change
+         * independently. Format: uint64. minimum: 1. version.anyOf[2] (Value): null.
          */
         "previous_attributes"?: ({
             [key: string]: unknown;
@@ -5869,9 +5878,9 @@ export type ShopUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope
              */
             "external_reference_id"?: ((string) | (null));
             /**
-             * Readable address. Null when a handle has not been assigned. anyOf[1] (Value):
-             * string. Readable address. Null when a handle has not been assigned. anyOf[2]
-             * (Value): null.
+             * The current live shop handle. Null when the shop uses its ID in the address.
+             * anyOf[1] (Value): string. The current live shop handle. Null when the shop uses its
+             * ID in the address. anyOf[2] (Value): null.
              */
             "handle"?: ((string) | (null));
             /**
@@ -5959,10 +5968,10 @@ export type ShopUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope
              */
             "updated_at"?: ((string) | (null));
             /**
-             * The hosted shop address. Live shops use the merchant's healthy custom checkout
-             * hostname when available. anyOf[1] (Value): string. The hosted shop address. Live
-             * shops use the merchant's healthy custom checkout hostname when available. anyOf[2]
-             * (Value): null.
+             * The hosted address at /shop/{handle} or /shop/{shop_id}. Live shops use the
+             * merchant's healthy custom checkout hostname when available. anyOf[1] (Value):
+             * string. The hosted address at /shop/{handle} or /shop/{shop_id}. Live shops use the
+             * merchant's healthy custom checkout hostname when available. anyOf[2] (Value): null.
              */
             "url"?: ((string) | (null));
             /**
@@ -6041,10 +6050,10 @@ export type ShopUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object
      * null. Shop description. Null when unset. object.external_reference_id (Required): string or
      * null. Caller-owned identifier for this resource in an external system. Null when unset.
      * minLength: 1. maxLength: 255. Example: "warehouse-1842". object.handle (Required): string or
-     * null. Readable address. Null when a handle has not been assigned. object.image (Required):
-     * {@link ImageAttachment} or null. Cover image. Null when unset. object.image.anyOf[1]
-     * (Value): {@link ImageAttachment}. An image attached to a resource, with its display
-     * properties and attachment metadata. object.image.anyOf[2] (Value): null.
+     * null. The current live shop handle. Null when the shop uses its ID in the address.
+     * object.image (Required): {@link ImageAttachment} or null. Cover image. Null when unset.
+     * object.image.anyOf[1] (Value): {@link ImageAttachment}. An image attached to a resource,
+     * with its display properties and attachment metadata. object.image.anyOf[2] (Value): null.
      * object.inactive_message (Required): string or null. Inactive message. Null when unset.
      * object.inventory_routing_source (Required): {@link InventoryRoutingSource} or null. Explicit
      * inventory routing. Null when checkout settings apply.
@@ -6079,19 +6088,20 @@ export type ShopUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object
      * has no override. Tip settings for a checkout: whether tips are enabled, the percent or fixed
      * amount options, the default tip, and custom tips. object.updated_at (Required): string.
      * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.url
-     * (Required): string. The hosted shop address. Live shops use the merchant's healthy custom
-     * checkout hostname when available. object.version (Required): integer. Persisted version of
-     * this resource's owned state. Expanded resources and external observations can change
-     * independently. Format: uint64. minimum: 1. previous_attributes (Optional): object. Previous
-     * values of changed top-level fields in data.object, at this delivery's API version. Nested
-     * changes include the whole previous top-level value. A value is null when the field was
-     * absent before the change. Omitted when Flint did not record the previous state, including
-     * synthetic test events. previous_attributes.buyer_fields (Optional): {@link
-     * CheckoutBuyerFieldsPreviousAttributes} or null. Buyer information requested at checkout.
-     * Omitted when the shop has no override. previous_attributes.buyer_fields.anyOf[1] (Value):
-     * {@link CheckoutBuyerFieldsPreviousAttributes}. previous_attributes.buyer_fields.anyOf[2]
-     * (Value): null. previous_attributes.checkout_session_expires_in_seconds (Optional): integer
-     * or null. Checkout lifetime in seconds. Null when checkout settings apply.
+     * (Required): string. The hosted address at /shop/{handle} or /shop/{shop_id}. Live shops use
+     * the merchant's healthy custom checkout hostname when available. object.version (Required):
+     * integer. Persisted version of this resource's owned state. Expanded resources and external
+     * observations can change independently. Format: uint64. minimum: 1. previous_attributes
+     * (Optional): object. Previous values of changed top-level fields in data.object, at this
+     * delivery's API version. Nested changes include the whole previous top-level value. A value
+     * is null when the field was absent before the change. Omitted when Flint did not record the
+     * previous state, including synthetic test events. previous_attributes.buyer_fields
+     * (Optional): {@link CheckoutBuyerFieldsPreviousAttributes} or null. Buyer information
+     * requested at checkout. Omitted when the shop has no override.
+     * previous_attributes.buyer_fields.anyOf[1] (Value): {@link
+     * CheckoutBuyerFieldsPreviousAttributes}. previous_attributes.buyer_fields.anyOf[2] (Value):
+     * null. previous_attributes.checkout_session_expires_in_seconds (Optional): integer or null.
+     * Checkout lifetime in seconds. Null when checkout settings apply.
      * previous_attributes.checkout_session_expires_in_seconds.anyOf[1] (Value): integer. Checkout
      * lifetime in seconds. Null when checkout settings apply. Format: int64.
      * previous_attributes.checkout_session_expires_in_seconds.anyOf[2] (Value): null.
@@ -6120,11 +6130,11 @@ export type ShopUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object
      * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
      * for this resource in an external system. Null when unset. minLength: 1. maxLength: 255.
      * Example: "warehouse-1842". previous_attributes.external_reference_id.anyOf[2] (Value): null.
-     * previous_attributes.handle (Optional): string or null. Readable address. Null when a handle
-     * has not been assigned. previous_attributes.handle.anyOf[1] (Value): string. Readable
-     * address. Null when a handle has not been assigned. previous_attributes.handle.anyOf[2]
-     * (Value): null. previous_attributes.image (Optional): {@link
-     * ImageAttachmentPreviousAttributes} or null. Cover image. Null when unset.
+     * previous_attributes.handle (Optional): string or null. The current live shop handle. Null
+     * when the shop uses its ID in the address. previous_attributes.handle.anyOf[1] (Value):
+     * string. The current live shop handle. Null when the shop uses its ID in the address.
+     * previous_attributes.handle.anyOf[2] (Value): null. previous_attributes.image (Optional):
+     * {@link ImageAttachmentPreviousAttributes} or null. Cover image. Null when unset.
      * previous_attributes.image.anyOf[1] (Value): {@link ImageAttachmentPreviousAttributes}.
      * previous_attributes.image.anyOf[2] (Value): null. previous_attributes.inactive_message
      * (Optional): string or null. Inactive message. Null when unset.
@@ -6181,16 +6191,17 @@ export type ShopUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object
      * previous_attributes.updated_at (Optional): string or null. RFC3339 timestamp.
      * previous_attributes.updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value):
-     * null. previous_attributes.url (Optional): string or null. The hosted shop address. Live
-     * shops use the merchant's healthy custom checkout hostname when available.
-     * previous_attributes.url.anyOf[1] (Value): string. The hosted shop address. Live shops use
-     * the merchant's healthy custom checkout hostname when available.
-     * previous_attributes.url.anyOf[2] (Value): null. previous_attributes.version (Optional):
-     * integer or null. Persisted version of this resource's owned state. Expanded resources and
-     * external observations can change independently. previous_attributes.version.anyOf[1]
-     * (Value): integer. Persisted version of this resource's owned state. Expanded resources and
-     * external observations can change independently. Format: uint64. minimum: 1.
-     * previous_attributes.version.anyOf[2] (Value): null.
+     * null. previous_attributes.url (Optional): string or null. The hosted address at
+     * /shop/{handle} or /shop/{shop_id}. Live shops use the merchant's healthy custom checkout
+     * hostname when available. previous_attributes.url.anyOf[1] (Value): string. The hosted
+     * address at /shop/{handle} or /shop/{shop_id}. Live shops use the merchant's healthy custom
+     * checkout hostname when available. previous_attributes.url.anyOf[2] (Value): null.
+     * previous_attributes.version (Optional): integer or null. Persisted version of this
+     * resource's owned state. Expanded resources and external observations can change
+     * independently. previous_attributes.version.anyOf[1] (Value): integer. Persisted version of
+     * this resource's owned state. Expanded resources and external observations can change
+     * independently. Format: uint64. minimum: 1. previous_attributes.version.anyOf[2] (Value):
+     * null.
      */
     "data"?: {
         /**
@@ -6218,16 +6229,16 @@ export type ShopUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object
          * description. Null when unset. external_reference_id (Required): string or null.
          * Caller-owned identifier for this resource in an external system. Null when unset.
          * minLength: 1. maxLength: 255. Example: "warehouse-1842". handle (Required): string or
-         * null. Readable address. Null when a handle has not been assigned. image (Required):
-         * {@link ImageAttachment} or null. Cover image. Null when unset. image.anyOf[1] (Value):
-         * {@link ImageAttachment}. An image attached to a resource, with its display properties
-         * and attachment metadata. image.anyOf[2] (Value): null. inactive_message (Required):
-         * string or null. Inactive message. Null when unset. inventory_routing_source (Required):
-         * {@link InventoryRoutingSource} or null. Explicit inventory routing. Null when checkout
-         * settings apply. inventory_routing_source.anyOf[1] (Value): {@link
-         * InventoryRoutingSource}. Where an order, payment link, or reservation routes inventory
-         * from: a fixed Location, an inventory allocation policy, or one policy revision.
-         * inventory_routing_source.anyOf[2] (Value): null. legal (Optional): {@link
+         * null. The current live shop handle. Null when the shop uses its ID in the address. image
+         * (Required): {@link ImageAttachment} or null. Cover image. Null when unset.
+         * image.anyOf[1] (Value): {@link ImageAttachment}. An image attached to a resource, with
+         * its display properties and attachment metadata. image.anyOf[2] (Value): null.
+         * inactive_message (Required): string or null. Inactive message. Null when unset.
+         * inventory_routing_source (Required): {@link InventoryRoutingSource} or null. Explicit
+         * inventory routing. Null when checkout settings apply. inventory_routing_source.anyOf[1]
+         * (Value): {@link InventoryRoutingSource}. Where an order, payment link, or reservation
+         * routes inventory from: a fixed Location, an inventory allocation policy, or one policy
+         * revision. inventory_routing_source.anyOf[2] (Value): null. legal (Optional): {@link
          * LegalSettings}. Legal policies shown to buyers. Omitted when the shop has no override.
          * Legal settings for a checkout: whether buyers must accept terms, and links to the terms,
          * refund policy, shipping policy, and contract. listing_count (Required): integer. The
@@ -6255,11 +6266,11 @@ export type ShopUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object
          * options for the shop. Omitted when the shop has no override. Tip settings for a
          * checkout: whether tips are enabled, the percent or fixed amount options, the default
          * tip, and custom tips. updated_at (Required): string. RFC3339 timestamp. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". url (Required): string. The hosted shop
-         * address. Live shops use the merchant's healthy custom checkout hostname when available.
-         * version (Required): integer. Persisted version of this resource's owned state. Expanded
-         * resources and external observations can change independently. Format: uint64. minimum:
-         * 1.
+         * date-time. Example: "2026-08-02T16:00:00Z". url (Required): string. The hosted address
+         * at /shop/{handle} or /shop/{shop_id}. Live shops use the merchant's healthy custom
+         * checkout hostname when available. version (Required): integer. Persisted version of this
+         * resource's owned state. Expanded resources and external observations can change
+         * independently. Format: uint64. minimum: 1.
          */
         "object": {
             /**
@@ -6295,7 +6306,7 @@ export type ShopUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object
              * minLength: 1. maxLength: 255. Example: "warehouse-1842".
              */
             "external_reference_id": string | null;
-            /** Readable address. Null when a handle has not been assigned. */
+            /** The current live shop handle. Null when the shop uses its ID in the address. */
             "handle": string | null;
             /**
              * Cover image. Null when unset. anyOf[1] (Value): {@link ImageAttachment}. An image
@@ -6372,8 +6383,8 @@ export type ShopUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object
             /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
             "updated_at": string;
             /**
-             * The hosted shop address. Live shops use the merchant's healthy custom checkout
-             * hostname when available.
+             * The hosted address at /shop/{handle} or /shop/{shop_id}. Live shops use the
+             * merchant's healthy custom checkout hostname when available.
              */
             "url": string;
             /**
@@ -6415,9 +6426,9 @@ export type ShopUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object
          * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
          * resource in an external system. Null when unset. minLength: 1. maxLength: 255. Example:
          * "warehouse-1842". external_reference_id.anyOf[2] (Value): null. handle (Optional):
-         * string or null. Readable address. Null when a handle has not been assigned.
-         * handle.anyOf[1] (Value): string. Readable address. Null when a handle has not been
-         * assigned. handle.anyOf[2] (Value): null. image (Optional): {@link
+         * string or null. The current live shop handle. Null when the shop uses its ID in the
+         * address. handle.anyOf[1] (Value): string. The current live shop handle. Null when the
+         * shop uses its ID in the address. handle.anyOf[2] (Value): null. image (Optional): {@link
          * ImageAttachmentPreviousAttributes} or null. Cover image. Null when unset. image.anyOf[1]
          * (Value): {@link ImageAttachmentPreviousAttributes}. image.anyOf[2] (Value): null.
          * inactive_message (Optional): string or null. Inactive message. Null when unset.
@@ -6463,14 +6474,15 @@ export type ShopUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object
          * CheckoutTipConfigPreviousAttributes}. tip.anyOf[2] (Value): null. updated_at (Optional):
          * string or null. RFC3339 timestamp. updated_at.anyOf[1] (Value): string. RFC3339
          * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2]
-         * (Value): null. url (Optional): string or null. The hosted shop address. Live shops use
-         * the merchant's healthy custom checkout hostname when available. url.anyOf[1] (Value):
-         * string. The hosted shop address. Live shops use the merchant's healthy custom checkout
-         * hostname when available. url.anyOf[2] (Value): null. version (Optional): integer or
-         * null. Persisted version of this resource's owned state. Expanded resources and external
-         * observations can change independently. version.anyOf[1] (Value): integer. Persisted
+         * (Value): null. url (Optional): string or null. The hosted address at /shop/{handle} or
+         * /shop/{shop_id}. Live shops use the merchant's healthy custom checkout hostname when
+         * available. url.anyOf[1] (Value): string. The hosted address at /shop/{handle} or
+         * /shop/{shop_id}. Live shops use the merchant's healthy custom checkout hostname when
+         * available. url.anyOf[2] (Value): null. version (Optional): integer or null. Persisted
          * version of this resource's owned state. Expanded resources and external observations can
-         * change independently. Format: uint64. minimum: 1. version.anyOf[2] (Value): null.
+         * change independently. version.anyOf[1] (Value): integer. Persisted version of this
+         * resource's owned state. Expanded resources and external observations can change
+         * independently. Format: uint64. minimum: 1. version.anyOf[2] (Value): null.
          */
         "previous_attributes"?: ({
             [key: string]: unknown;
@@ -6524,9 +6536,9 @@ export type ShopUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object
              */
             "external_reference_id"?: ((string) | (null));
             /**
-             * Readable address. Null when a handle has not been assigned. anyOf[1] (Value):
-             * string. Readable address. Null when a handle has not been assigned. anyOf[2]
-             * (Value): null.
+             * The current live shop handle. Null when the shop uses its ID in the address.
+             * anyOf[1] (Value): string. The current live shop handle. Null when the shop uses its
+             * ID in the address. anyOf[2] (Value): null.
              */
             "handle"?: ((string) | (null));
             /**
@@ -6614,10 +6626,10 @@ export type ShopUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object
              */
             "updated_at"?: ((string) | (null));
             /**
-             * The hosted shop address. Live shops use the merchant's healthy custom checkout
-             * hostname when available. anyOf[1] (Value): string. The hosted shop address. Live
-             * shops use the merchant's healthy custom checkout hostname when available. anyOf[2]
-             * (Value): null.
+             * The hosted address at /shop/{handle} or /shop/{shop_id}. Live shops use the
+             * merchant's healthy custom checkout hostname when available. anyOf[1] (Value):
+             * string. The hosted address at /shop/{handle} or /shop/{shop_id}. Live shops use the
+             * merchant's healthy custom checkout hostname when available. anyOf[2] (Value): null.
              */
             "url"?: ((string) | (null));
             /**

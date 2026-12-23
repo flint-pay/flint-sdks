@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# ReturnDispositionUpdatedInstalledMerchantsEventSource to ShopArchivedMerchantEventRequest
+# ReturnDispositionUpdatedInstalledMerchantsEventDataPreviousAttributes to ShopArchivedMerchantEventDataPreviousAttributes
 
+- [ReturnDispositionUpdatedInstalledMerchantsEventDataPreviousAttributes](ReturnDispositionUpdatedInstalledMerchantsEventDataPreviousAttributes.md)
+- [ReturnDispositionUpdatedInstalledMerchantsEventData](ReturnDispositionUpdatedInstalledMerchantsEventData.md)
 - [ReturnDispositionUpdatedInstalledMerchantsEventSource](ReturnDispositionUpdatedInstalledMerchantsEventSource.md)
 - [ReturnDispositionUpdatedInstalledMerchantsEvent](ReturnDispositionUpdatedInstalledMerchantsEvent.md)
 - [ReturnInspectionAcceptanceDecidedMerchantEventDataObject](ReturnInspectionAcceptanceDecidedMerchantEventDataObject.md)
@@ -100,6 +102,4 @@
 - [ShopArchivedMerchantEventDataActor](ShopArchivedMerchantEventDataActor.md)
 - [ShopArchivedMerchantEventDataObject](ShopArchivedMerchantEventDataObject.md)
 - [ShopArchivedMerchantEventDataPreviousAttributes](ShopArchivedMerchantEventDataPreviousAttributes.md)
-- [ShopArchivedMerchantEventData](ShopArchivedMerchantEventData.md)
-- [ShopArchivedMerchantEventRequest](ShopArchivedMerchantEventRequest.md)
 

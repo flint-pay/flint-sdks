@@ -245,7 +245,7 @@ export type BuyerInstructionsConfigPreviousAttributes = {
  */
 export type BuyerInstructionsConfigRequestInput = BuyerInstructionsConfig;
 /** A bill issued to a customer. */
-export type BuyerInvoice = {
+export type BuyerInvoice = ({
     /**
      * The payment attempt in progress for this invoice, such as a bank debit still processing.
      * Omitted when none is open. Returned by `GET /v1/me/invoices/{invoice_id}` and in the invoice
@@ -523,10 +523,10 @@ export type BuyerInvoice = {
      */
     "subscription_id": string | null;
     /**
-     * The theme Flint's hosted invoice page renders with, from your branding settings. Returned by
-     * `GET /v1/me/invoices/{invoice_id}` and in the invoice checkout session result; `GET
-     * /v1/me/invoices` omits it. Colors, corner radius, font family, and title that style a
-     * checkout, taken from the session or link theme or the merchant's branding settings.
+     * The theme Flint's hosted invoice page renders with, from your branding settings. It omits
+     * `header_style`. Returned by `GET /v1/me/invoices/{invoice_id}` and in the invoice checkout
+     * session result; `GET /v1/me/invoices` omits it. Presentation settings for a hosted buyer
+     * page, drawn from the merchant's branding and any overrides for that page.
      */
     "theme"?: CheckoutTheme;
     /**
@@ -549,7 +549,7 @@ export type BuyerInvoice = {
     "viewed_at"?: string;
     /** When the invoice was voided. Format: date-time. Example: "2026-08-02T16:00:00Z". */
     "voided_at"?: string;
-};
+});
 /** A charge assessed because an invoice payment is overdue. */
 export type BuyerInvoiceLateFee = {
     /**

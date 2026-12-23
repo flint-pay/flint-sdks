@@ -1,1 +1,1 @@
-{"shared":"GiftCardCreatedMerchantEvent","dependencies":["GiftCardCreatedMerchantEvent","GiftCardRestriction","MoneyValue","ReturnActor","SharedCodec10","SharedCodec11","SharedCodec12","SharedCodec1396","SharedCodec1397","SharedCodec8","SharedCodec9","WebhookSnapshotGiftCard"]}
+{"shared":"GiftCardCreatedMerchantEvent","dependencies":["GiftCardCreatedMerchantEvent","GiftCardRestriction","MoneyValue","ReturnActor","SharedCodec10","SharedCodec11","SharedCodec12","SharedCodec1398","SharedCodec1399","SharedCodec8","SharedCodec9","WebhookSnapshotGiftCard"]}

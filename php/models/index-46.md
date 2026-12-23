@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# PaymentReviewResolutionFailure to PaymentIntent
+# Subscription to PaymentSplit
 
+- [Subscription](Subscription.md)
 - [PaymentReviewResolutionFailure](PaymentReviewResolutionFailure.md)
 - [PaymentReviewPaymentSummary](PaymentReviewPaymentSummary.md)
 - [PaymentReviewRisk](PaymentReviewRisk.md)
@@ -101,5 +102,4 @@
 - [PaymentRisk](PaymentRisk.md)
 - [PaymentSplitReversal](PaymentSplitReversal.md)
 - [PaymentSplit](PaymentSplit.md)
-- [PaymentIntent](PaymentIntent.md)
 

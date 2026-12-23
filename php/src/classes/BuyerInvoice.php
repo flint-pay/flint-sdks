@@ -276,7 +276,7 @@ final class BuyerInvoice extends Model {
      */
     public function getSubscriptionId(): string|null { return $this->get('subscription_id'); }
     public function hasSubscriptionId(): bool { return $this->has('subscription_id'); }
-    /** The theme Flint's hosted invoice page renders with, from your branding settings. Returned by `GET /v1/me/invoices/{invoice_id}` and in the invoice checkout session result; `GET /v1/me/invoices` omits it. Colors, corner radius, font family, and title that style a checkout, taken from the session or link theme or the merchant's branding settings.
+    /** The theme Flint's hosted invoice page renders with, from your branding settings. It omits `header_style`. Returned by `GET /v1/me/invoices/{invoice_id}` and in the invoice checkout session result; `GET /v1/me/invoices` omits it. Presentation settings for a hosted buyer page, drawn from the merchant's branding and any overrides for that page.
      * @return ?CheckoutTheme
      */
     public function getTheme(): ?CheckoutTheme { return $this->get('theme'); }

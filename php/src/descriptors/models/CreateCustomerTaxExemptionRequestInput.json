@@ -1,1 +1,1 @@
-{"shared":"CreateCustomerTaxExemptionRequest","dependencies":["CreateCustomerTaxExemptionRequest","CustomerTaxExemptionCoverageRequest","MetadataRequest","SharedCodec802","SharedCodec803","SharedCodec804","SharedCodec805"]}
+{"shared":"CreateCustomerTaxExemptionRequest","dependencies":["CreateCustomerTaxExemptionRequest","CustomerTaxExemptionCoverageRequest","MetadataRequest","SharedCodec804","SharedCodec805","SharedCodec806","SharedCodec807"]}

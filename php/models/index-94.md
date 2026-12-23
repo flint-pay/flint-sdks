@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# OrderPartiallyPaidMerchantEventRequest to OrderEditUpdatedMerchantEventRequest
+# OrderPartiallyPaidMerchantEventDataPreviousAttributes to OrderEditUpdatedMerchantEventDataPreviousAttributes
 
+- [OrderPartiallyPaidMerchantEventDataPreviousAttributes](OrderPartiallyPaidMerchantEventDataPreviousAttributes.md)
+- [OrderPartiallyPaidMerchantEventData](OrderPartiallyPaidMerchantEventData.md)
 - [OrderPartiallyPaidMerchantEventRequest](OrderPartiallyPaidMerchantEventRequest.md)
 - [OrderPartiallyPaidMerchantEvent](OrderPartiallyPaidMerchantEvent.md)
 - [OrderPartiallyPaidInstalledMerchantsEventDataObjectCustomFieldAnswersItemText](OrderPartiallyPaidInstalledMerchantsEventDataObjectCustomFieldAnswersItemText.md)
@@ -100,6 +102,4 @@
 - [OrderEditCreatedInstalledMerchantsEvent](OrderEditCreatedInstalledMerchantsEvent.md)
 - [OrderEditUpdatedMerchantEventDataObject](OrderEditUpdatedMerchantEventDataObject.md)
 - [OrderEditUpdatedMerchantEventDataPreviousAttributes](OrderEditUpdatedMerchantEventDataPreviousAttributes.md)
-- [OrderEditUpdatedMerchantEventData](OrderEditUpdatedMerchantEventData.md)
-- [OrderEditUpdatedMerchantEventRequest](OrderEditUpdatedMerchantEventRequest.md)
 

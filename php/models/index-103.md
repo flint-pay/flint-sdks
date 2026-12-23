@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# ReturnLineItemPreviousAttributes to ReturnDispositionUpdatedInstalledMerchantsEventData
+# ReturnReasonPreviousAttributes to ReturnDispositionUpdatedInstalledMerchantsEventDataObject
 
+- [ReturnReasonPreviousAttributes](ReturnReasonPreviousAttributes.md)
+- [ReturnLineItemValuePreviousAttributes](ReturnLineItemValuePreviousAttributes.md)
 - [ReturnLineItemPreviousAttributes](ReturnLineItemPreviousAttributes.md)
 - [ReturnPolicyEvaluationLineItemPreviousAttributes](ReturnPolicyEvaluationLineItemPreviousAttributes.md)
 - [ReturnPolicyEvaluationPreviousAttributes](ReturnPolicyEvaluationPreviousAttributes.md)
@@ -100,6 +102,4 @@
 - [ReturnDispositionUpdatedMerchantEventRequest](ReturnDispositionUpdatedMerchantEventRequest.md)
 - [ReturnDispositionUpdatedMerchantEvent](ReturnDispositionUpdatedMerchantEvent.md)
 - [ReturnDispositionUpdatedInstalledMerchantsEventDataObject](ReturnDispositionUpdatedInstalledMerchantsEventDataObject.md)
-- [ReturnDispositionUpdatedInstalledMerchantsEventDataPreviousAttributes](ReturnDispositionUpdatedInstalledMerchantsEventDataPreviousAttributes.md)
-- [ReturnDispositionUpdatedInstalledMerchantsEventData](ReturnDispositionUpdatedInstalledMerchantsEventData.md)
 

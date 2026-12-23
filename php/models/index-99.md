@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# PayoutReversedMerchantEvent to PriceListUpdatedInstalledMerchantsEventDataPreviousAttributes
+# PayoutReversedMerchantEventData to PriceListUpdatedMerchantEvent
 
+- [PayoutReversedMerchantEventData](PayoutReversedMerchantEventData.md)
+- [PayoutReversedMerchantEventRequest](PayoutReversedMerchantEventRequest.md)
 - [PayoutReversedMerchantEvent](PayoutReversedMerchantEvent.md)
 - [PayoutReversedInstalledMerchantsEventDataObject](PayoutReversedInstalledMerchantsEventDataObject.md)
 - [PayoutReversedInstalledMerchantsEventDataPreviousAttributes](PayoutReversedInstalledMerchantsEventDataPreviousAttributes.md)
@@ -100,6 +102,4 @@
 - [PriceListUpdatedMerchantEventData](PriceListUpdatedMerchantEventData.md)
 - [PriceListUpdatedMerchantEventRequest](PriceListUpdatedMerchantEventRequest.md)
 - [PriceListUpdatedMerchantEvent](PriceListUpdatedMerchantEvent.md)
-- [PriceListUpdatedInstalledMerchantsEventDataObject](PriceListUpdatedInstalledMerchantsEventDataObject.md)
-- [PriceListUpdatedInstalledMerchantsEventDataPreviousAttributes](PriceListUpdatedInstalledMerchantsEventDataPreviousAttributes.md)
 

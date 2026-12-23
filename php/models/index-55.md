@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleUnitPriceMoney to InventoryReceiptLine
+# DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleUnitDimensions to InventoryAllocationPolicy
 
+- [DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleUnitDimensions](DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleUnitDimensions.md)
 - [DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleUnitPriceMoney](DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleUnitPriceMoney.md)
 - [DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleUnitWeight](DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleUnitWeight.md)
 - [DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundle](DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundle.md)
@@ -101,5 +102,4 @@
 - [InventoryAllocationPolicyLocation](InventoryAllocationPolicyLocation.md)
 - [InventoryAllocationPolicyConfiguration](InventoryAllocationPolicyConfiguration.md)
 - [InventoryAllocationPolicy](InventoryAllocationPolicy.md)
-- [InventoryReceiptLine](InventoryReceiptLine.md)
 

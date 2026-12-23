@@ -2396,8 +2396,9 @@ export type UpdateSettingsRequest = ({
     /**
      * Patch object: fields you send are applied, fields you omit are unchanged. Send null to
      * remove every value you set in this section. anyOf[1] (Value): {@link
-     * BrandingSettingsRequest}. Branding values to change when updating settings. Send null for a
-     * color or `font_family` to clear it. anyOf[2] (Value): null.
+     * BrandingSettingsRequest}. Patch object: fields you send are applied, fields you omit are
+     * unchanged. Send null for a color, `font_family`, or `header_style` to clear it. anyOf[2]
+     * (Value): null.
      */
     "branding"?: ((BrandingSettingsRequest) | (null));
     /**
@@ -2541,8 +2542,9 @@ export type UpdateSettingsRequestInput = ({
     /**
      * Patch object: fields you send are applied, fields you omit are unchanged. Send null to
      * remove every value you set in this section. anyOf[1] (Value): {@link
-     * BrandingSettingsRequestInput}. Branding values to change when updating settings. Send null
-     * for a color or `font_family` to clear it. anyOf[2] (Value): null.
+     * BrandingSettingsRequestInput}. Patch object: fields you send are applied, fields you omit
+     * are unchanged. Send null for a color, `font_family`, or `header_style` to clear it. anyOf[2]
+     * (Value): null.
      */
     "branding"?: ((BrandingSettingsRequestInput) | (null));
     /**
@@ -2788,6 +2790,12 @@ export type UpdateShopRequest = ({
      */
     "external_reference_id"?: string | null;
     /**
+     * A live shop handle. Use 3 to 40 lowercase letters or digits with optional single hyphens
+     * between words. Previous handles stay with the shop. minLength: 3. maxLength: 40. pattern:
+     * ^[a-z0-9]+(-[a-z0-9]+)*$.
+     */
+    "handle"?: string;
+    /**
      * Replaced as a whole: send every field you want to keep. Cover image. Send null to remove
      * every value you set in this section. anyOf[1] (Value): {@link ImageRequest}. An image you
      * supply by `source_url`, with optional `alt` text and external reference. anyOf[2] (Value):
@@ -2919,6 +2927,12 @@ export type UpdateShopRequestInput = ({
      * minLength: 1. maxLength: 255. Example: "warehouse-1842".
      */
     "external_reference_id"?: string | null;
+    /**
+     * A live shop handle. Use 3 to 40 lowercase letters or digits with optional single hyphens
+     * between words. Previous handles stay with the shop. minLength: 3. maxLength: 40. pattern:
+     * ^[a-z0-9]+(-[a-z0-9]+)*$.
+     */
+    "handle"?: string;
     /**
      * Replaced as a whole: send every field you want to keep. Cover image. Send null to remove
      * every value you set in this section. anyOf[1] (Value): {@link ImageRequestInput}. An image

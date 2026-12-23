@@ -38,6 +38,7 @@ Patch object: fields you send are applied, fields you omit are unchanged. Send n
 | `default_delivery_methods` | Conditional | [CheckoutDefaultDeliveryMethods](../models/CheckoutDefaultDeliveryMethods.md#checkoutdefaultdeliverymethods) | Replaced as a whole: send every field you want to keep. Default delivery methods for checkout sessions, payment links, shops, and subscription plans and offers without their own list. Each new checkout pins its assigned methods. Merchant scope only. Replaced as a whole: send every field you want to keep. Omit the object on PATCH to leave it unchanged. `default_delivery_methods`: [declared alternatives](../models/CheckoutSettings.md#checkoutsettings-variant-2default_delivery_methods). |
 | `default_expires_in_seconds` | Conditional | integer | Default lifetime in seconds for generic checkout sessions. Defaults to 86400. Invoice checkout sessions instead use the fixed deadline of the active invoice public-link generation. Format: `int64`. minimum: `60`. maximum: `86400`. |
 | `enabled_payment_options` | Conditional | Array of string | Payment options checkout offers by default. Effective settings fill in card, apple_pay, and google_pay when unset; an explicit empty list stays empty. Adding ach_debit in merchant settings requests ACH Direct Debit for your payment account; Flint refuses it before the account is set up, for a payment account outside the US, and in location or device settings. Each option shows only when it is available for the payment account and order. Items: minLength: `1`. Items values: `"card"`, `"apple_pay"`, `"google_pay"`, `"affirm"`, `"ach_debit"`. |
+| `home_shop_id` | Conditional | string or null | The live shop to open at the root of your checkout hostname. Send null to clear it. minLength: `1`. pattern: `^shop_[0-9A-HJKMNP-TV-Z]{26}$`. Example: `"shop_01KEZF7C005VQBPV4FZHDZPAHE"`. |
 | `promotion_codes_enabled` | Conditional | boolean | Merchant default for whether a checkout session's buyer can apply promotion codes, hosted or headless; when unset, hosted checkout offers code entry only while an active code promotion exists in this environment. Read can_apply_promotion_code on the session. Object-level promotion_config.codes_enabled can override it for a session or payment link. |
 | `recovery_email` | Conditional | [CheckoutRecoveryEmailSettings](../models/CheckoutRecoveryEmailSettings.md#checkoutrecoveryemailsettings) | Patch object: fields you send are applied, fields you omit are unchanged. Checkout reminder email: one email to a buyer who entered an email address in hosted checkout and left without paying. Merchant scope only. Effective settings default it to off with a 3600 second delay. Checkout reminder email settings. On update, an omitted field keeps its value. `recovery_email`: [field definitions](../models/CheckoutSettings.md#checkoutsettings-variant-2recovery_email). |
 | `require_billing_address` | Conditional | boolean | Whether hosted checkout requires the buyer's billing address before payment. Defaults to false; a payment option can still require billing details. A checkout session or payment link can override it with `buyer_fields`. |
@@ -49,13 +50,13 @@ Patch object: fields you send are applied, fields you omit are unchanged. Send n
 
 anyOf CheckoutSettingsRequest: Changes to merchant checkout defaults. Fields you omit keep their saved value..
 
-- Optional: `default_delivery_methods`, `default_expires_in_seconds`, `enabled_payment_options`, `promotion_codes_enabled`, `recovery_email`, `require_billing_address`, `require_email`, `require_phone`, `saved_payment_details`.
+- Optional: `default_delivery_methods`, `default_expires_in_seconds`, `enabled_payment_options`, `home_shop_id`, `promotion_codes_enabled`, `recovery_email`, `require_billing_address`, `require_email`, `require_phone`, `saved_payment_details`.
 
 ### UpdateSettingsRequest.checkout variant 2
 
 anyOf variant 2.
 
-- Undeclared: `default_delivery_methods`, `default_expires_in_seconds`, `enabled_payment_options`, `promotion_codes_enabled`, `recovery_email`, `require_billing_address`, `require_email`, `require_phone`, `saved_payment_details`.
+- Undeclared: `default_delivery_methods`, `default_expires_in_seconds`, `enabled_payment_options`, `home_shop_id`, `promotion_codes_enabled`, `recovery_email`, `require_billing_address`, `require_email`, `require_phone`, `saved_payment_details`.
 - Value shape: null. Patch object: fields you send are applied, fields you omit are unchanged. Send null to remove every value you set in this section. 
 
 ### UpdateSettingsRequest.checkout variant 1.default_delivery_methods

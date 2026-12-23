@@ -453,7 +453,7 @@ anyOf variant 2.
 
 anyOf variant 1: Gift cards available to pay the order, with each card's available balance..
 
-- Value shape: Array of ([OrderGiftCardSelectionPreviousAttributesInput](../models/OrderGiftCardSelectionPreviousAttributesInput.md#ordergiftcardselectionpreviousattributesinput) and Alternative shapes (see declared variants)). Gift cards available to pay the order, with each card's available balance. 
+- Value shape: Array of [OrderGiftCardSelectionPreviousAttributesInput](../models/OrderGiftCardSelectionPreviousAttributesInput.md#ordergiftcardselectionpreviousattributesinput). Gift cards available to pay the order, with each card's available balance. 
 
 ### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.gift_cards variant 2
 

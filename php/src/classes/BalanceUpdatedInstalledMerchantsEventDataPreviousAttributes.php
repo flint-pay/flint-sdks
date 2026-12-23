@@ -23,7 +23,7 @@ final class BalanceUpdatedInstalledMerchantsEventDataPreviousAttributes extends 
      */
     public function getAvailableBySourceType(): array|null { return $this->get('available_by_source_type'); }
     public function hasAvailableBySourceType(): bool { return $this->has('available_by_source_type'); }
-    /** Signed amount available for payouts after active payout holds are deducted. Separate from pending_money, reserve_money, and held_money. anyOf[1] (Value): {@see SignedMoneyPreviousAttributes}. anyOf[2] (Value): null.
+    /** Signed amount available for payouts after active payout holds and funded reserve amounts are deducted. Separate from pending_money, reserve_money, and held_money. anyOf[1] (Value): {@see SignedMoneyPreviousAttributes}. anyOf[2] (Value): null.
      * @return SignedMoneyPreviousAttributes|null
      */
     public function getAvailableMoney(): SignedMoneyPreviousAttributes|null { return $this->get('available_money'); }
@@ -38,7 +38,7 @@ final class BalanceUpdatedInstalledMerchantsEventDataPreviousAttributes extends 
      */
     public function getCurrency(): string|null { return $this->get('currency'); }
     public function hasCurrency(): bool { return $this->has('currency'); }
-    /** Funds set aside for payouts you created that haven't been debited from your balance yet. They aren't payable and aren't included in `available_money`. anyOf[1] (Value): {@see MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+    /** Funds set aside under active payout holds. These funds are excluded from available_money. anyOf[1] (Value): {@see MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
      * @return MoneyValuePreviousAttributes|null
      */
     public function getHeldMoney(): MoneyValuePreviousAttributes|null { return $this->get('held_money'); }
@@ -68,7 +68,7 @@ final class BalanceUpdatedInstalledMerchantsEventDataPreviousAttributes extends 
      */
     public function getPendingMoney(): SignedMoneyPreviousAttributes|null { return $this->get('pending_money'); }
     public function hasPendingMoney(): bool { return $this->has('pending_money'); }
-    /** Flint-managed reserve details at observed_at. Omitted when there is no active policy or remaining reserve funds. anyOf[1] (Value): {@see BalanceReservePreviousAttributes}. anyOf[2] (Value): null.
+    /** Current Flint-managed reserve terms and the funds held from the balance observation. Omitted when there is no active policy or remaining reserve funds. anyOf[1] (Value): {@see BalanceReservePreviousAttributes}. anyOf[2] (Value): null.
      * @return BalanceReservePreviousAttributes|null
      */
     public function getReserve(): BalanceReservePreviousAttributes|null { return $this->get('reserve'); }

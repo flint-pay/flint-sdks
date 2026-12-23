@@ -477,7 +477,7 @@ final class CheckoutSessionLaunch extends Model {
      */
     public function getTerminalReason(): ?string { return $this->get('terminal_reason'); }
     public function hasTerminalReason(): bool { return $this->has('terminal_reason'); }
-    /** The theme checkout renders with: your branding settings, with the session's `title`, `primary_color`, and `accent_color` over them. A session sets only those three; the other fields come from branding settings. Omitted when neither sets a value. Colors, corner radius, font family, and title that style a checkout, taken from the session or link theme or the merchant's branding settings.
+    /** The theme checkout renders with: your branding settings at creation, with the session's `title`, `primary_color`, and `accent_color` over them. A session sets only those three. A logo choice can be the only field in the theme. The default header style alone leaves the theme omitted. Presentation settings for a hosted buyer page, drawn from the merchant's branding and any overrides for that page.
      * @return ?CheckoutTheme
      */
     public function getTheme(): ?CheckoutTheme { return $this->get('theme'); }

@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# GiftCardNotificationCreatedMerchantEventDataObject to InventoryReceiptCreatedInstalledMerchantsEventSource
+# GiftCardLoadUpdatedInstalledMerchantsEventSource to InventoryReceiptCreatedInstalledMerchantsEventDataObject
 
+- [GiftCardLoadUpdatedInstalledMerchantsEventSource](GiftCardLoadUpdatedInstalledMerchantsEventSource.md)
+- [GiftCardLoadUpdatedInstalledMerchantsEvent](GiftCardLoadUpdatedInstalledMerchantsEvent.md)
 - [GiftCardNotificationCreatedMerchantEventDataObject](GiftCardNotificationCreatedMerchantEventDataObject.md)
 - [GiftCardNotificationCreatedMerchantEventData](GiftCardNotificationCreatedMerchantEventData.md)
 - [GiftCardNotificationCreatedMerchantEventRequest](GiftCardNotificationCreatedMerchantEventRequest.md)
@@ -100,6 +102,4 @@
 - [InventoryReceiptCreatedMerchantEventRequest](InventoryReceiptCreatedMerchantEventRequest.md)
 - [InventoryReceiptCreatedMerchantEvent](InventoryReceiptCreatedMerchantEvent.md)
 - [InventoryReceiptCreatedInstalledMerchantsEventDataObject](InventoryReceiptCreatedInstalledMerchantsEventDataObject.md)
-- [InventoryReceiptCreatedInstalledMerchantsEventData](InventoryReceiptCreatedInstalledMerchantsEventData.md)
-- [InventoryReceiptCreatedInstalledMerchantsEventSource](InventoryReceiptCreatedInstalledMerchantsEventSource.md)
 

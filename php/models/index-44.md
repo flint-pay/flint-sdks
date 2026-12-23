@@ -1,6 +1,6 @@
 [Model index](../MODELS.md)
 
-# GiftCardLoadSourceFlintPayment to ExpandedSubscriptionPlanSummaryLineItemsItemVariantBundleComponentsItem
+# GiftCardLoadSourceFlintPayment to ExpandedSubscriptionPlanSummaryLineItemsItemVariantBundleComponentsItemVariant
 
 - [GiftCardLoadSourceFlintPayment](GiftCardLoadSourceFlintPayment.md)
 - [GiftCardLoadSourceFlintManualPayment](GiftCardLoadSourceFlintManualPayment.md)
@@ -41,6 +41,7 @@
 - [PendingPaymentAction](PendingPaymentAction.md)
 - [OrderPaymentAttempt](OrderPaymentAttempt.md)
 - [OrderAuthorizationAmounts](OrderAuthorizationAmounts.md)
+- [OrderGiftCardSelection](OrderGiftCardSelection.md)
 - [BillingContact](BillingContact.md)
 - [OrderCalculatedChargeTax](OrderCalculatedChargeTax.md)
 - [OrderCharge](OrderCharge.md)
@@ -101,5 +102,4 @@
 - [ExpandedSubscriptionSummary](ExpandedSubscriptionSummary.md)
 - [ExpandedSubscriptionPlanSummaryLineItemsItemVariantBundleComponentsItemVariantSelectedOptionsItem](ExpandedSubscriptionPlanSummaryLineItemsItemVariantBundleComponentsItemVariantSelectedOptionsItem.md)
 - [ExpandedSubscriptionPlanSummaryLineItemsItemVariantBundleComponentsItemVariant](ExpandedSubscriptionPlanSummaryLineItemsItemVariantBundleComponentsItemVariant.md)
-- [ExpandedSubscriptionPlanSummaryLineItemsItemVariantBundleComponentsItem](ExpandedSubscriptionPlanSummaryLineItemsItemVariantBundleComponentsItem.md)
 

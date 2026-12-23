@@ -3279,7 +3279,7 @@ export type InventoryTransferActionConflictErrorDetail = (Exclude<ErrorDetail & 
      * owned_merchants, partner_app_credentials, partner_app_install_links,
      * payment_intents_per_order, payment_link_completions, payment_retries_per_period,
      * pending_reports, price_list_prices, product_variants, reader_declines_per_payment,
-     * receipt_recipients, sandbox_email_recipients, saved_card_codes, shops,
+     * receipt_recipients, sandbox_email_recipients, saved_card_codes, shop_handles, shops,
      * test_clock_subscriptions, verification_attempts, verification_codes, webhook_event_streams,
      * webhook_listener_signatures_daily, workload_identities. When code is MERCHANT_NOT_READY, one
      * of: account_rejected, account_sessions_unavailable, account_setup_repair_required,
@@ -3403,18 +3403,19 @@ export type InventoryTransferActionConflictErrorDetail = (Exclude<ErrorDetail & 
      * "sandbox_resetting", "sandbox_selection_forbidden", "saved_card_codes", "scope_not_granted",
      * "scope_not_held", "secret_not_issued", "selected_by_active_variants", "selection_changed",
      * "selection_expired", "self_role_edit_forbidden", "seller_not_ready",
-     * "seller_origin_unsupported", "session_ended", "shops", "simulated_reader_required",
-     * "status_not_reached", "stock_at_risk", "store_credit_unavailable",
-     * "subscription_balance_due", "subscription_owned", "subscription_payment_pending",
-     * "subscription_renewal", "subscription_terms_locked", "superseded",
-     * "superseded_by_better_offer", "superseded_by_higher_priority", "tax_callback_failed",
-     * "tax_category_required", "tax_destination_committed", "tax_destination_unsupported",
-     * "template_not_configured", "terminal_status", "test_clock_subscriptions", "test_event",
-     * "test_mode_required", "transaction_purpose_unresolved", "transport_mismatch",
-     * "trial_in_progress", "unknown", "unknown_type", "unsupported_state", "variant_not_targeted",
-     * "verification_attempts", "verification_codes", "verification_required",
-     * "webhook_event_streams", "webhook_listener_signatures_daily", "window_expired",
-     * "workload_identities", "wrong_credential_type".
+     * "seller_origin_unsupported", "session_ended", "shop_handles", "shops",
+     * "simulated_reader_required", "status_not_reached", "stock_at_risk",
+     * "store_credit_unavailable", "subscription_balance_due", "subscription_owned",
+     * "subscription_payment_pending", "subscription_renewal", "subscription_terms_locked",
+     * "superseded", "superseded_by_better_offer", "superseded_by_higher_priority",
+     * "tax_callback_failed", "tax_category_required", "tax_destination_committed",
+     * "tax_destination_unsupported", "template_not_configured", "terminal_status",
+     * "test_clock_subscriptions", "test_event", "test_mode_required",
+     * "transaction_purpose_unresolved", "transport_mismatch", "trial_in_progress", "unknown",
+     * "unknown_type", "unsupported_state", "variant_not_targeted", "verification_attempts",
+     * "verification_codes", "verification_required", "webhook_event_streams",
+     * "webhook_listener_signatures_daily", "window_expired", "workload_identities",
+     * "wrong_credential_type".
      */
     "reason": "account_closed"
         | "account_rejected"
@@ -3695,6 +3696,7 @@ export type InventoryTransferActionConflictErrorDetail = (Exclude<ErrorDetail & 
         | "seller_not_ready"
         | "seller_origin_unsupported"
         | "session_ended"
+        | "shop_handles"
         | "shops"
         | "simulated_reader_required"
         | "status_not_reached"

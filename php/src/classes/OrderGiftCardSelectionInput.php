@@ -10,8 +10,8 @@ namespace Flint;
  * @property-read string|null $status
  * Presence-aware input; omitted fields throw when accessed. */
 final class OrderGiftCardSelectionInput extends Model {
-    /** @param mixed $values */
-    public function __construct(mixed $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('OrderGiftCardSelectionInput')); }
+    /** @param array{'available_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'gift_card_id': string, 'is_frozen'?: bool, 'last4': string, 'requires_authorization': bool, 'status'?: string|null, ...}|object $values */
+    public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('OrderGiftCardSelectionInput')); }
     /** The card's available balance. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValueInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When available_money is omitted; use hasAvailableMoney() or valueOrDefault().
@@ -24,7 +24,7 @@ final class OrderGiftCardSelectionInput extends Model {
      */
     public function getGiftCardId(): string { return $this->get('gift_card_id'); }
     public function hasGiftCardId(): bool { return $this->has('gift_card_id'); }
-    /** Retained gift card selection recorded before lifecycle status was available. False leaves the card's lifecycle status unknown.
+    /** Frozen flag on retained selections recorded before lifecycle status was available. False leaves the card's lifecycle status unknown. Earlier selections omit both this flag and status.
      * @return bool
      * @throws SdkError When is_frozen is omitted; use hasIsFrozen() or valueOrDefault().
      */
@@ -42,7 +42,7 @@ final class OrderGiftCardSelectionInput extends Model {
      */
     public function getRequiresAuthorization(): bool { return $this->get('requires_authorization'); }
     public function hasRequiresAuthorization(): bool { return $this->has('requires_authorization'); }
-    /** Where the card is in its lifecycle. Only an `active` card offers value: a `frozen` card, frozen by the merchant or by a dispute on a payment that funded it, and a `closed` card have an available_money of zero, though a frozen card's value stays on it. A reservation made before a freeze can still capture. Can be `frozen` when the selected card also needs its current code. `null` when the card no longer belongs to the customer who applied it. Apply the card's current code again. Example: "active". Value enum: "pending", "active", "frozen", "closed", null.
+    /** Where the card is in its lifecycle. Only an `active` card offers value: a `frozen` card, frozen by the merchant or by a dispute on a payment that funded it, and a `closed` card have an available_money of zero, though a frozen card's value stays on it. A reservation made before a freeze can still capture. Can be `frozen` when the selected card also needs its current code. Retained selections recorded before lifecycle status was available can omit this field. `null` when the card no longer belongs to the customer who applied it. Apply the card's current code again. Example: "active". Value enum: "pending", "active", "frozen", "closed", null.
      * @return string|null
      * @throws SdkError When status is omitted; use hasStatus() or valueOrDefault().
      */

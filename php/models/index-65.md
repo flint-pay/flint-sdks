@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# NextActionPreviousAttributes to CustomDomainUpdatedEventDataObject
+# ReadinessMerchantAccountSessionPreviousAttributes to CustomDomainArchivedEventRequest
 
+- [ReadinessMerchantAccountSessionPreviousAttributes](ReadinessMerchantAccountSessionPreviousAttributes.md)
 - [NextActionPreviousAttributes](NextActionPreviousAttributes.md)
 - [ErrorRemediationPreviousAttributes](ErrorRemediationPreviousAttributes.md)
 - [PaymentErrorSummaryPreviousAttributes](PaymentErrorSummaryPreviousAttributes.md)
@@ -101,5 +102,4 @@
 - [CustomDomainArchivedEventDataPreviousAttributes](CustomDomainArchivedEventDataPreviousAttributes.md)
 - [CustomDomainArchivedEventData](CustomDomainArchivedEventData.md)
 - [CustomDomainArchivedEventRequest](CustomDomainArchivedEventRequest.md)
-- [CustomDomainUpdatedEventDataObject](CustomDomainUpdatedEventDataObject.md)
 

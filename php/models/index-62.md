@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# CustomerEmailDeliverySettings to OrderReadSettlementAmountsOverpaidMoney
+# CustomerAccountSettings to OrderReadSettlementAmountsNetCollectedMoney
 
+- [CustomerAccountSettings](CustomerAccountSettings.md)
 - [CustomerEmailDeliverySettings](CustomerEmailDeliverySettings.md)
 - [AutomaticShipmentCompletionSettings](AutomaticShipmentCompletionSettings.md)
 - [FulfillmentSettings](FulfillmentSettings.md)
@@ -101,5 +102,4 @@
 - [OrderReadSettlementAmountsDisputedMoney](OrderReadSettlementAmountsDisputedMoney.md)
 - [OrderReadSettlementAmountsExchangeRefundableMoney](OrderReadSettlementAmountsExchangeRefundableMoney.md)
 - [OrderReadSettlementAmountsNetCollectedMoney](OrderReadSettlementAmountsNetCollectedMoney.md)
-- [OrderReadSettlementAmountsOverpaidMoney](OrderReadSettlementAmountsOverpaidMoney.md)
 

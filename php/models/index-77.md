@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# FulfillmentFailedInstalledMerchantsEventDataPreviousAttributes to GiftCardLoadUpdatedInstalledMerchantsEvent
+# FulfillmentFailedMerchantEvent to GiftCardLoadUpdatedInstalledMerchantsEventData
 
+- [FulfillmentFailedMerchantEvent](FulfillmentFailedMerchantEvent.md)
+- [FulfillmentFailedInstalledMerchantsEventDataObject](FulfillmentFailedInstalledMerchantsEventDataObject.md)
 - [FulfillmentFailedInstalledMerchantsEventDataPreviousAttributes](FulfillmentFailedInstalledMerchantsEventDataPreviousAttributes.md)
 - [FulfillmentFailedInstalledMerchantsEventData](FulfillmentFailedInstalledMerchantsEventData.md)
 - [FulfillmentFailedInstalledMerchantsEventSource](FulfillmentFailedInstalledMerchantsEventSource.md)
@@ -100,6 +102,4 @@
 - [GiftCardLoadUpdatedInstalledMerchantsEventDataObject](GiftCardLoadUpdatedInstalledMerchantsEventDataObject.md)
 - [GiftCardLoadUpdatedInstalledMerchantsEventDataPreviousAttributes](GiftCardLoadUpdatedInstalledMerchantsEventDataPreviousAttributes.md)
 - [GiftCardLoadUpdatedInstalledMerchantsEventData](GiftCardLoadUpdatedInstalledMerchantsEventData.md)
-- [GiftCardLoadUpdatedInstalledMerchantsEventSource](GiftCardLoadUpdatedInstalledMerchantsEventSource.md)
-- [GiftCardLoadUpdatedInstalledMerchantsEvent](GiftCardLoadUpdatedInstalledMerchantsEvent.md)
 

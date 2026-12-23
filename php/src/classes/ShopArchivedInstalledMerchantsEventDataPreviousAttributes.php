@@ -73,7 +73,7 @@ final class ShopArchivedInstalledMerchantsEventDataPreviousAttributes extends Mo
      */
     public function getExternalReferenceId(): string|null { return $this->get('external_reference_id'); }
     public function hasExternalReferenceId(): bool { return $this->has('external_reference_id'); }
-    /** Readable address. Null when a handle has not been assigned. anyOf[1] (Value): string. Readable address. Null when a handle has not been assigned. anyOf[2] (Value): null.
+    /** The current live shop handle. Null when the shop uses its ID in the address. anyOf[1] (Value): string. The current live shop handle. Null when the shop uses its ID in the address. anyOf[2] (Value): null.
      * @return string|null
      */
     public function getHandle(): string|null { return $this->get('handle'); }
@@ -158,7 +158,7 @@ final class ShopArchivedInstalledMerchantsEventDataPreviousAttributes extends Mo
      */
     public function getUpdatedAt(): string|null { return $this->get('updated_at'); }
     public function hasUpdatedAt(): bool { return $this->has('updated_at'); }
-    /** The hosted shop address. Live shops use the merchant's healthy custom checkout hostname when available. anyOf[1] (Value): string. The hosted shop address. Live shops use the merchant's healthy custom checkout hostname when available. anyOf[2] (Value): null.
+    /** The hosted address at /shop/{handle} or /shop/{shop_id}. Live shops use the merchant's healthy custom checkout hostname when available. anyOf[1] (Value): string. The hosted address at /shop/{handle} or /shop/{shop_id}. Live shops use the merchant's healthy custom checkout hostname when available. anyOf[2] (Value): null.
      * @return string|null
      */
     public function getUrl(): string|null { return $this->get('url'); }

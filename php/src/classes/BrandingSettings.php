@@ -6,11 +6,12 @@ namespace Flint;
  * @property-read ?string $background_color
  * @property-read ?int $corner_radius
  * @property-read ?string $font_family
+ * @property-read ?string $header_style
  * @property-read ?string $primary_color
  * @property-read ?string $text_color
  * Presence-aware response; omitted optional fields return null. */
 final class BrandingSettings extends Model {
-    /** @param array{'accent_color'?: string, 'background_color'?: string, 'corner_radius'?: int, 'font_family'?: string, 'primary_color'?: string, 'text_color'?: string, ...}|object $values */
+    /** @param array{'accent_color'?: string, 'background_color'?: string, 'corner_radius'?: int, 'font_family'?: string, 'header_style'?: string, 'primary_color'?: string, 'text_color'?: string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('BrandingSettings')); }
     /** A hex color in the form #RRGGBB, such as #1A73E8.
      * @return ?string
@@ -32,6 +33,11 @@ final class BrandingSettings extends Model {
      */
     public function getFontFamily(): ?string { return $this->get('font_family'); }
     public function hasFontFamily(): bool { return $this->has('font_family'); }
+    /** How hosted checkout, payment links, and shops show the merchant in the header. Stored settings omit it when unset. Effective settings default to icon_and_name. Value enum: "icon_and_name", "logo".
+     * @return ?string
+     */
+    public function getHeaderStyle(): ?string { return $this->get('header_style'); }
+    public function hasHeaderStyle(): bool { return $this->has('header_style'); }
     /** A hex color in the form #RRGGBB, such as #1A73E8.
      * @return ?string
      */

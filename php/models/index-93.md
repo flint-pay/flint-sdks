@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# ModifierSetUpdatedInstalledMerchantsEventDataObject to OrderPartiallyPaidMerchantEventData
+# ModifierSetUpdatedMerchantEventRequest to OrderPartiallyPaidMerchantEventDataObject
 
+- [ModifierSetUpdatedMerchantEventRequest](ModifierSetUpdatedMerchantEventRequest.md)
+- [ModifierSetUpdatedMerchantEvent](ModifierSetUpdatedMerchantEvent.md)
 - [ModifierSetUpdatedInstalledMerchantsEventDataObject](ModifierSetUpdatedInstalledMerchantsEventDataObject.md)
 - [ModifierSetUpdatedInstalledMerchantsEventDataPreviousAttributes](ModifierSetUpdatedInstalledMerchantsEventDataPreviousAttributes.md)
 - [ModifierSetUpdatedInstalledMerchantsEventData](ModifierSetUpdatedInstalledMerchantsEventData.md)
@@ -100,6 +102,4 @@
 - [OrderPartiallyPaidMerchantEventDataObjectCustomFieldAnswersItemDropdown](OrderPartiallyPaidMerchantEventDataObjectCustomFieldAnswersItemDropdown.md)
 - [OrderPartiallyPaidMerchantEventDataObjectCustomFieldAnswersItemCheckbox](OrderPartiallyPaidMerchantEventDataObjectCustomFieldAnswersItemCheckbox.md)
 - [OrderPartiallyPaidMerchantEventDataObject](OrderPartiallyPaidMerchantEventDataObject.md)
-- [OrderPartiallyPaidMerchantEventDataPreviousAttributes](OrderPartiallyPaidMerchantEventDataPreviousAttributes.md)
-- [OrderPartiallyPaidMerchantEventData](OrderPartiallyPaidMerchantEventData.md)
 

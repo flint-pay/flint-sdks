@@ -2,7 +2,7 @@
 
 ## BrandingSettings
 
-A merchant's branding settings: colors, corner radius, and font family. Checkout uses them as its default theme.
+A merchant's branding settings. Checkout uses them as its default theme.
 
 Response model.
 

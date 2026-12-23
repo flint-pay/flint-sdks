@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# CustomDomainUpdatedEventDataPreviousAttributes to WebhookSnapshotFulfillmentLineItemPreviousAttributes
+# CustomDomainUpdatedEventDataObject to OrderLineItemModifierPreviousAttributes
 
+- [CustomDomainUpdatedEventDataObject](CustomDomainUpdatedEventDataObject.md)
 - [CustomDomainUpdatedEventDataPreviousAttributes](CustomDomainUpdatedEventDataPreviousAttributes.md)
 - [CustomDomainUpdatedEventData](CustomDomainUpdatedEventData.md)
 - [CustomDomainUpdatedEventRequest](CustomDomainUpdatedEventRequest.md)
@@ -101,5 +102,4 @@
 - [DigitalFulfillmentDetailsPreviousAttributes](DigitalFulfillmentDetailsPreviousAttributes.md)
 - [TextModifierRequestPreviousAttributes](TextModifierRequestPreviousAttributes.md)
 - [OrderLineItemModifierPreviousAttributes](OrderLineItemModifierPreviousAttributes.md)
-- [WebhookSnapshotFulfillmentLineItemPreviousAttributes](WebhookSnapshotFulfillmentLineItemPreviousAttributes.md)
 

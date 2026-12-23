@@ -5,7 +5,7 @@ namespace Flint;
  * @property-read ?OrderPaymentAttempt $active_payment_attempt
  * @property-read string|null $active_payment_review_id
  * @property-read ?OrderAuthorizationAmounts $authorization_amounts
- * @property-read ?list<\stdClass> $available_store_credit
+ * @property-read ?list<OrderGiftCardSelection> $available_store_credit
  * @property-read ?BillingContact $billing_contact
  * @property-read ?CheckoutBuyerContact $buyer_contact
  * @property-read ?string $buyer_note
@@ -30,7 +30,7 @@ namespace Flint;
  * @property-read ?OrderGiftCardEstimate $gift_card_estimate
  * @property-read list<OrderGiftCardSettlement> $gift_card_settlements
  * @property-read bool $gift_card_tender_enabled
- * @property-read list<\stdClass> $gift_cards
+ * @property-read list<OrderGiftCardSelection> $gift_cards
  * @property-read string|null $governing_delivery_selection_id
  * @property-read ?OrderHandoverReply $handover
  * @property-read ?bool $has_unshipped_quantity
@@ -101,7 +101,7 @@ final class Order extends Model {
     public function getAuthorizationAmounts(): ?OrderAuthorizationAmounts { return $this->get('authorization_amounts'); }
     public function hasAuthorizationAmounts(): bool { return $this->has('authorization_amounts'); }
     /** Spendable cards linked to the customer authorized to use store credit in this checkout. Available with the headless checkout token for a merchant-named customer or a credential issued by checkout email confirmation. Omitted when no credit is available. [] (Value): {@see OrderGiftCardSelection}. A gift card available to pay an order, with its available balance and the last four characters of its code.
-     * @return ?list<\stdClass>
+     * @return ?list<OrderGiftCardSelection>
      */
     public function getAvailableStoreCredit(): ?array { return $this->get('available_store_credit'); }
     public function hasAvailableStoreCredit(): bool { return $this->has('available_store_credit'); }
@@ -226,7 +226,7 @@ final class Order extends Model {
     public function getGiftCardTenderEnabled(): bool { return $this->get('gift_card_tender_enabled'); }
     public function hasGiftCardTenderEnabled(): bool { return $this->has('gift_card_tender_enabled'); }
     /** Gift cards available to pay the order, with each card's available balance. [] (Value): {@see OrderGiftCardSelection}. A gift card available to pay an order, with its available balance and the last four characters of its code.
-     * @return list<\stdClass>
+     * @return list<OrderGiftCardSelection>
      */
     public function getGiftCards(): array { return $this->get('gift_cards'); }
     public function hasGiftCards(): bool { return $this->has('gift_cards'); }

@@ -30,7 +30,7 @@ final class PublicShopResult extends Model {
      */
     public function getCheckoutStartDueAt(): string { return $this->get('checkout_start_due_at'); }
     public function hasCheckoutStartDueAt(): bool { return $this->has('checkout_start_due_at'); }
-    /** Merchant checkout theme. Colors, corner radius, font family, and title that style a checkout, taken from the session or link theme or the merchant's branding settings.
+    /** The shop's theme from current merchant branding settings, including when the shop is closed. A logo choice can be the only field in the theme. The default header style alone leaves the theme omitted. Presentation settings for a hosted buyer page, drawn from the merchant's branding and any overrides for that page.
      * @return ?CheckoutTheme
      */
     public function getCheckoutTheme(): ?CheckoutTheme { return $this->get('checkout_theme'); }

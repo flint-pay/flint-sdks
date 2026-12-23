@@ -347,7 +347,7 @@ final class CheckoutSessionExpiredInstalledMerchantsEventDataPreviousAttributes 
      */
     public function getTerminalReason(): string|null { return $this->get('terminal_reason'); }
     public function hasTerminalReason(): bool { return $this->has('terminal_reason'); }
-    /** The theme checkout renders with: your branding settings, with the session's `title`, `primary_color`, and `accent_color` over them. A session sets only those three; the other fields come from branding settings. Omitted when neither sets a value. anyOf[1] (Value): {@see CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
+    /** The theme checkout renders with: your branding settings at creation, with the session's `title`, `primary_color`, and `accent_color` over them. A session sets only those three. A logo choice can be the only field in the theme. The default header style alone leaves the theme omitted. anyOf[1] (Value): {@see CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
      * @return CheckoutThemePreviousAttributes|null
      */
     public function getTheme(): CheckoutThemePreviousAttributes|null { return $this->get('theme'); }

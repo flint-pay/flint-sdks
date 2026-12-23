@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# PaymentSplitCanceledEventRequest to TestClockFailedEventData
+# PaymentSplitCanceledEventDataPreviousAttributes to TestClockFailedEventDataObject
 
+- [PaymentSplitCanceledEventDataPreviousAttributes](PaymentSplitCanceledEventDataPreviousAttributes.md)
+- [PaymentSplitCanceledEventData](PaymentSplitCanceledEventData.md)
 - [PaymentSplitCanceledEventRequest](PaymentSplitCanceledEventRequest.md)
 - [PaymentSplitCreatedEventDataObject](PaymentSplitCreatedEventDataObject.md)
 - [PaymentSplitCreatedEventData](PaymentSplitCreatedEventData.md)
@@ -100,6 +102,4 @@
 - [TestClockCreatedEventData](TestClockCreatedEventData.md)
 - [TestClockCreatedEventRequest](TestClockCreatedEventRequest.md)
 - [TestClockFailedEventDataObject](TestClockFailedEventDataObject.md)
-- [TestClockFailedEventDataPreviousAttributes](TestClockFailedEventDataPreviousAttributes.md)
-- [TestClockFailedEventData](TestClockFailedEventData.md)
 

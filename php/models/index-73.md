@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# CustomerCreatedInstalledMerchantsEventSource to DeliveryMethodArchivedInstalledMerchantsEvent
+# CustomerCreatedInstalledMerchantsEventDataObject to DeliveryMethodArchivedInstalledMerchantsEventData
 
+- [CustomerCreatedInstalledMerchantsEventDataObject](CustomerCreatedInstalledMerchantsEventDataObject.md)
+- [CustomerCreatedInstalledMerchantsEventData](CustomerCreatedInstalledMerchantsEventData.md)
 - [CustomerCreatedInstalledMerchantsEventSource](CustomerCreatedInstalledMerchantsEventSource.md)
 - [CustomerCreatedInstalledMerchantsEvent](CustomerCreatedInstalledMerchantsEvent.md)
 - [CustomerDeletedMerchantEventDataActor](CustomerDeletedMerchantEventDataActor.md)
@@ -100,6 +102,4 @@
 - [DeliveryMethodArchivedInstalledMerchantsEventDataObject](DeliveryMethodArchivedInstalledMerchantsEventDataObject.md)
 - [DeliveryMethodArchivedInstalledMerchantsEventDataPreviousAttributes](DeliveryMethodArchivedInstalledMerchantsEventDataPreviousAttributes.md)
 - [DeliveryMethodArchivedInstalledMerchantsEventData](DeliveryMethodArchivedInstalledMerchantsEventData.md)
-- [DeliveryMethodArchivedInstalledMerchantsEventSource](DeliveryMethodArchivedInstalledMerchantsEventSource.md)
-- [DeliveryMethodArchivedInstalledMerchantsEvent](DeliveryMethodArchivedInstalledMerchantsEvent.md)
 

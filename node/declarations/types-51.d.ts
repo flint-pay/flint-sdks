@@ -1579,7 +1579,7 @@ export type OrderGiftCardEstimatePreviousAttributes = {
  * A gift card available to pay an order, with its available balance and the last four characters
  * of its code.
  */
-export type OrderGiftCardSelection = ({
+export type OrderGiftCardSelection = {
     /**
      * The card's available balance. Monetary amount represented as integer minor units plus an ISO
      * 4217 currency code.
@@ -1588,8 +1588,9 @@ export type OrderGiftCardSelection = ({
     /** ID of the gift card selected for the order. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG". */
     "gift_card_id": string;
     /**
-     * Retained gift card selection recorded before lifecycle status was available. False leaves
-     * the card's lifecycle status unknown.
+     * Frozen flag on retained selections recorded before lifecycle status was available. False
+     * leaves the card's lifecycle status unknown. Earlier selections omit both this flag and
+     * status.
      */
     "is_frozen"?: boolean;
     /**
@@ -1604,34 +1605,14 @@ export type OrderGiftCardSelection = ({
      * frozen by the merchant or by a dispute on a payment that funded it, and a `closed` card have
      * an available_money of zero, though a frozen card's value stays on it. A reservation made
      * before a freeze can still capture. Can be `frozen` when the selected card also needs its
-     * current code. `null` when the card no longer belongs to the customer who applied it. Apply
-     * the card's current code again. Example: "active". Value enum: "pending", "active", "frozen",
+     * current code. Retained selections recorded before lifecycle status was available can omit
+     * this field. `null` when the card no longer belongs to the customer who applied it. Apply the
+     * card's current code again. Example: "active". Value enum: "pending", "active", "frozen",
      * "closed", null.
      */
     "status"?: "pending" | "active" | "frozen" | "closed" | null | (string & {}) | null;
-})
-    & (({
-    /**
-     * Where the card is in its lifecycle. Only an `active` card offers value: a `frozen` card,
-     * frozen by the merchant or by a dispute on a payment that funded it, and a `closed` card have
-     * an available_money of zero, though a frozen card's value stays on it. A reservation made
-     * before a freeze can still capture. Can be `frozen` when the selected card also needs its
-     * current code. `null` when the card no longer belongs to the customer who applied it. Apply
-     * the card's current code again. Example: "active". Value enum: "pending", "active", "frozen",
-     * "closed", null.
-     */
-    "status": "pending" | "active" | "frozen" | "closed" | null | (string & {}) | null;
-})
-    | ({
-    /**
-     * Retained gift card selection recorded before lifecycle status was available. False leaves
-     * the card's lifecycle status unknown.
-     */
-    "is_frozen": boolean;
-})
-    | (unknown)
-    | (Record<string, unknown>));
-export type OrderGiftCardSelectionPreviousAttributes = ({
+};
+export type OrderGiftCardSelectionPreviousAttributes = {
     /**
      * The card's available balance. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
      * anyOf[2] (Value): null.
@@ -1643,10 +1624,11 @@ export type OrderGiftCardSelectionPreviousAttributes = ({
      */
     "gift_card_id"?: ((string) | (null));
     /**
-     * Retained gift card selection recorded before lifecycle status was available. False leaves
-     * the card's lifecycle status unknown. anyOf[1] (Value): boolean. Retained gift card selection
-     * recorded before lifecycle status was available. False leaves the card's lifecycle status
-     * unknown. anyOf[2] (Value): null.
+     * Frozen flag on retained selections recorded before lifecycle status was available. False
+     * leaves the card's lifecycle status unknown. Earlier selections omit both this flag and
+     * status. anyOf[1] (Value): boolean. Frozen flag on retained selections recorded before
+     * lifecycle status was available. False leaves the card's lifecycle status unknown. Earlier
+     * selections omit both this flag and status. anyOf[2] (Value): null.
      */
     "is_frozen"?: ((boolean) | (null));
     /**
@@ -1667,19 +1649,20 @@ export type OrderGiftCardSelectionPreviousAttributes = ({
      * frozen by the merchant or by a dispute on a payment that funded it, and a `closed` card have
      * an available_money of zero, though a frozen card's value stays on it. A reservation made
      * before a freeze can still capture. Can be `frozen` when the selected card also needs its
-     * current code. `null` when the card no longer belongs to the customer who applied it. Apply
-     * the card's current code again. Value enum: "pending", "active", "frozen", "closed", null.
+     * current code. Retained selections recorded before lifecycle status was available can omit
+     * this field. `null` when the card no longer belongs to the customer who applied it. Apply the
+     * card's current code again. Value enum: "pending", "active", "frozen", "closed", null.
      * anyOf[1] (Value): string. Where the card is in its lifecycle. Only an `active` card offers
      * value: a `frozen` card, frozen by the merchant or by a dispute on a payment that funded it,
      * and a `closed` card have an available_money of zero, though a frozen card's value stays on
      * it. A reservation made before a freeze can still capture. Can be `frozen` when the selected
-     * card also needs its current code. `null` when the card no longer belongs to the customer who
+     * card also needs its current code. Retained selections recorded before lifecycle status was
+     * available can omit this field. `null` when the card no longer belongs to the customer who
      * applied it. Apply the card's current code again. Example: "active". Value enum: "pending",
      * "active", "frozen", "closed", null. anyOf[2] (Value): null.
      */
     "status"?: (("pending" | "active" | "frozen" | "closed" | null | (string & {})) | (null));
-})
-    & (((unknown) | (unknown) | (unknown) | (Record<string, unknown>)));
+};
 /** A gift card redemption applied to an order payment, with the amount, tip, and gift card. */
 export type OrderGiftCardSettlement = {
     /**

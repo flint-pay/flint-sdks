@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# SubscriptionDeliveryMigrationFailureReasonCount to CustomerAccountSettings
+# Shop to CustomerAccountRouteTemplates
 
+- [Shop](Shop.md)
 - [SubscriptionDeliveryMigrationFailureReasonCount](SubscriptionDeliveryMigrationFailureReasonCount.md)
 - [SubscriptionDeliveryMigration](SubscriptionDeliveryMigration.md)
 - [SubscriptionOffer](SubscriptionOffer.md)
@@ -101,5 +102,4 @@
 - [BuyerCapabilities](BuyerCapabilities.md)
 - [CustomerAccountPresentation](CustomerAccountPresentation.md)
 - [CustomerAccountRouteTemplates](CustomerAccountRouteTemplates.md)
-- [CustomerAccountSettings](CustomerAccountSettings.md)
 

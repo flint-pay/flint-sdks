@@ -2,7 +2,7 @@
 
 ## CheckoutTheme
 
-Colors, corner radius, font family, and title that style a checkout, taken from the session or link theme or the merchant's branding settings.
+Presentation settings for a hosted buyer page, drawn from the merchant's branding and any overrides for that page.
 
 Response model.
 

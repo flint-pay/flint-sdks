@@ -35,12 +35,11 @@ export type PublicPaymentLinkResult = {
      */
     "checkout_start_due_at": string;
     /**
-     * The theme a checkout opened from this link uses: your checkout branding settings, with the
-     * link's own `theme` over them. Use it to style a page that leads to the checkout.
-     * `payment_link.theme` is the link's own theme alone. Omitted when neither sets a value. It
-     * includes the branding settings' `background_color`, `text_color`, `font_family`, and
-     * `corner_radius`. Colors, corner radius, font family, and title that style a checkout, taken
-     * from the session or link theme or the merchant's branding settings.
+     * The theme a new checkout opened from this link uses. It combines your current branding
+     * settings with the link's own theme. Use it to style a page that leads to checkout.
+     * `payment_link.theme` holds the link's own overrides. A logo choice can be the only field in
+     * `checkout_theme`. The default header style alone leaves it omitted. Presentation settings
+     * for a hosted buyer page, drawn from the merchant's branding and any overrides for that page.
      */
     "checkout_theme"?: CheckoutTheme;
     /**
@@ -562,8 +561,10 @@ export type PublicShopResult = {
     /** Deadline for starting checkout. Format: date-time. Example: "2026-08-02T16:00:00Z". */
     "checkout_start_due_at": string;
     /**
-     * Merchant checkout theme. Colors, corner radius, font family, and title that style a
-     * checkout, taken from the session or link theme or the merchant's branding settings.
+     * The shop's theme from current merchant branding settings, including when the shop is closed.
+     * A logo choice can be the only field in the theme. The default header style alone leaves the
+     * theme omitted. Presentation settings for a hosted buyer page, drawn from the merchant's
+     * branding and any overrides for that page.
      */
     "checkout_theme"?: CheckoutTheme;
     /**

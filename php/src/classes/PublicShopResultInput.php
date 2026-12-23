@@ -32,7 +32,7 @@ final class PublicShopResultInput extends Model {
      */
     public function getCheckoutStartDueAt(): string|\DateTimeInterface { return $this->get('checkout_start_due_at'); }
     public function hasCheckoutStartDueAt(): bool { return $this->has('checkout_start_due_at'); }
-    /** Merchant checkout theme. Colors, corner radius, font family, and title that style a checkout, taken from the session or link theme or the merchant's branding settings.
+    /** The shop's theme from current merchant branding settings, including when the shop is closed. A logo choice can be the only field in the theme. The default header style alone leaves the theme omitted. Presentation settings for a hosted buyer page, drawn from the merchant's branding and any overrides for that page.
      * @return CheckoutThemeInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When checkout_theme is omitted; use hasCheckoutTheme() or valueOrDefault().
      */

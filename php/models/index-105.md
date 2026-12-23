@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# ShopArchivedMerchantEvent to SubscriptionCycleSkippedInstalledMerchantsEventDataPreviousAttributes
+# ShopArchivedMerchantEventData to SubscriptionCycleSkippedInstalledMerchantsEventDataActor
 
+- [ShopArchivedMerchantEventData](ShopArchivedMerchantEventData.md)
+- [ShopArchivedMerchantEventRequest](ShopArchivedMerchantEventRequest.md)
 - [ShopArchivedMerchantEvent](ShopArchivedMerchantEvent.md)
 - [ShopArchivedInstalledMerchantsEventDataActor](ShopArchivedInstalledMerchantsEventDataActor.md)
 - [ShopArchivedInstalledMerchantsEventDataObject](ShopArchivedInstalledMerchantsEventDataObject.md)
@@ -100,6 +102,4 @@
 - [SubscriptionCycleSkippedMerchantEventRequest](SubscriptionCycleSkippedMerchantEventRequest.md)
 - [SubscriptionCycleSkippedMerchantEvent](SubscriptionCycleSkippedMerchantEvent.md)
 - [SubscriptionCycleSkippedInstalledMerchantsEventDataActor](SubscriptionCycleSkippedInstalledMerchantsEventDataActor.md)
-- [SubscriptionCycleSkippedInstalledMerchantsEventDataObject](SubscriptionCycleSkippedInstalledMerchantsEventDataObject.md)
-- [SubscriptionCycleSkippedInstalledMerchantsEventDataPreviousAttributes](SubscriptionCycleSkippedInstalledMerchantsEventDataPreviousAttributes.md)
 
