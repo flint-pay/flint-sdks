@@ -1,7 +1,7 @@
-import { d1819 as c0 } from '../descriptors/data/91.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
-import { d1819 as d1819 } from '../descriptors/data/91.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
+import { d1815 as c0 } from '../descriptors/data/91.js?sdk=f8a1395fb0776474dd2170888d750d905fc77cfa15ee13aff70881317c000e9c';
+import { d1815 as d1815 } from '../descriptors/data/91.js?sdk=f8a1395fb0776474dd2170888d750d905fc77cfa15ee13aff70881317c000e9c';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d1819;
+const read = d1815;
 let prepared;
 function codec() { return prepared ??= preparedCodec(read(), {["PromotionExclusivityPatch"]:c0()}); }
 export { codec as _validate };

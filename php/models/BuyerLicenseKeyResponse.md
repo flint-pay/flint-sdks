@@ -20,7 +20,7 @@ Field definitions: [shared fields](BuyerLicenseKeyListResponse.md#buyerlicenseke
 
 ### BuyerLicenseKeyResponse.data.buyer_actions[]
 
-Field definitions: [OrderResponse.data.buyer_actions[]](../models/OrderResponse.md#orderresponsedatabuyer_actions).
+Field definitions: [BuyerReturnResponse.data.buyer_actions[]](../models/BuyerReturnResponse.md#buyerreturnresponsedatabuyer_actions).
 
 ### BuyerLicenseKeyResponse.meta
 

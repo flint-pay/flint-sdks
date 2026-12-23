@@ -1,5 +1,3 @@
-import type { DeliveryInputRequirementPreviousAttributes, DeliveryMerchantDiagnosticPreviousAttributes } from './types-21.js';
-import type { DeliveryQuoteChoiceGroupResourcePreviousAttributes } from './types-24.js';
 import type {
     ExpandedCustomerSummary,
     ExpandedOrderSummary,
@@ -14,14 +12,10 @@ import type {
     ExpandedPaymentIntentSummaryPreviousAttributes,
     ExpandedPaymentLinkSummaryPreviousAttributes
 } from './types-28.js';
-import type {
-    LicenseKeyRestriction,
-    LicenseKeyInventoryAvailability,
-    LicenseKeyInventoryAvailabilityPreviousAttributes
-} from './types-42.js';
+import type { LicenseKeyRestriction } from './types-42.js';
 import type { MetadataMap, MerchantWebhookEnvelope } from './types-48.js';
 import type { Address, AddressPreviousAttributes, AddressRequest, AddressRequestInput } from './types-0.js';
-import type { OrderLineItemTax, OrderLineItemTaxRequestInput, OrderPaymentAttempt } from './types-52.js';
+import type { OrderLineItemTax, OrderLineItemTaxRequestInput } from './types-51.js';
 import type { BuyerRefund } from './types-4.js';
 import type {
     CheckoutBuyerContact,
@@ -29,13 +23,14 @@ import type {
     CheckoutCustomTextConfig,
     CheckoutCustomerPrefill,
     CheckoutDerivedDeliveryResource,
+    CheckoutGiftCardChallenge,
     CheckoutBuyerContactPreviousAttributes,
     CheckoutBuyerFieldsPreviousAttributes,
-    CheckoutCustomTextConfigPreviousAttributes
+    CheckoutCustomTextConfigPreviousAttributes,
+    CheckoutDerivedDeliveryResourcePreviousAttributes,
+    CheckoutGiftCardChallengePreviousAttributes
 } from './types-6.js';
 import type {
-    CheckoutSessionPlatformFee,
-    CheckoutSessionTax,
     CheckoutSubscriptionTerms,
     CheckoutTheme,
     CheckoutTipConfig,
@@ -43,7 +38,8 @@ import type {
     CheckoutSubscriptionTermsPreviousAttributes,
     CheckoutThemePreviousAttributes,
     CheckoutTipConfigPreviousAttributes,
-    CheckoutSessionWithSecret
+    CheckoutSessionWithSecret,
+    CheckoutTaxCalculation
 } from './types-8.js';
 import type {
     CustomField,
@@ -53,129 +49,19 @@ import type {
 } from './types-17.js';
 import type { Image } from './types-33.js';
 import type { LegalSettings } from './types-41.js';
+import type { OrderPaymentAttempt } from './types-52.js';
 import type { PaymentCollection, PaymentCollectionPreviousAttributes } from './types-56.js';
 import type { PlatformFeeRule, PlatformFeeRulePreviousAttributes } from './types-61.js';
-import type { SetupCollection, SetupCollectionPreviousAttributes } from './types-74.js';
+import type { SetupCollection } from './types-73.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
+import type { SetupCollectionPreviousAttributes } from './types-74.js';
 import type { WebhookCheckoutSession } from './types-85.js';
 import type {
     WebhookSnapshotBuyerRefundPreviousAttributes,
     WebhookSnapshotOrderPaymentAttemptPreviousAttributes
 } from './types-86.js';
 import type { ResponseMeta } from './types-68.js';
-export type CheckoutDerivedDeliveryResourcePreviousAttributes = {
-    /**
-     * Buyer-safe reasons a choice group has no available option. Groups with an available option
-     * contribute no reasons. Merchant configuration details are never included. [] enum:
-     * "address_required", "address_incomplete", "address_needs_review", "country_not_served",
-     * "outside_delivery_area", "no_pickup_location_nearby", "unavailable_for_these_items",
-     * "temporarily_unavailable", "out_of_stock". anyOf[1] (Value): Array of string. Buyer-safe
-     * reasons a choice group has no available option. Groups with an available option contribute
-     * no reasons. Merchant configuration details are never included. [] enum: "address_required",
-     * "address_incomplete", "address_needs_review", "country_not_served", "outside_delivery_area",
-     * "no_pickup_location_nearby", "unavailable_for_these_items", "temporarily_unavailable",
-     * "out_of_stock". anyOf[1][] (Value): string. Value enum: "address_required",
-     * "address_incomplete", "address_needs_review", "country_not_served", "outside_delivery_area",
-     * "no_pickup_location_nearby", "unavailable_for_these_items", "temporarily_unavailable",
-     * "out_of_stock". anyOf[2] (Value): null.
-     */
-    "buyer_reasons"?: ((Array<"address_required"
-        | "address_incomplete"
-        | "address_needs_review"
-        | "country_not_served"
-        | "outside_delivery_area"
-        | "no_pickup_location_nearby"
-        | "unavailable_for_these_items"
-        | "temporarily_unavailable"
-        | "out_of_stock"
-        | (string & {})>)
-        | (null));
-    /**
-     * Groups of order items that each choose their own delivery option. Empty until the checkout
-     * has a delivery quote. anyOf[1] (Value): Array of {@link
-     * DeliveryQuoteChoiceGroupResourcePreviousAttributes}. Groups of order items that each choose
-     * their own delivery option. Empty until the checkout has a delivery quote. anyOf[1][]
-     * (Value): {@link DeliveryQuoteChoiceGroupResourcePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "choice_groups"?: ((Array<DeliveryQuoteChoiceGroupResourcePreviousAttributes>) | (null));
-    /**
-     * ID of the checkout's current delivery quote. Omitted until the checkout has one. anyOf[1]
-     * (Value): string. ID of the checkout's current delivery quote. Omitted until the checkout has
-     * one. Example: "dqt_01KEZF7C009EB1AVCDJBN4BBVV". anyOf[2] (Value): null.
-     */
-    "delivery_quote_id"?: ((string) | (null));
-    /**
-     * Current delivery selection ID after reconciliation. `null` when no selection is current.
-     * Assert this value with expected_delivery_selection_id on checkout delivery writes. anyOf[1]
-     * (Value): string. Current delivery selection ID after reconciliation. `null` when no
-     * selection is current. Assert this value with expected_delivery_selection_id on checkout
-     * delivery writes. Example: "dsel_01KEZF7C00QC35XBXVXQSCEB2D". anyOf[2] (Value): null.
-     */
-    "delivery_selection_id"?: ((string) | (null));
-    /**
-     * How completely Flint evaluated the candidate delivery methods. Value enum: "complete",
-     * "incomplete", "degraded", "requires_explicit_quote". anyOf[1] (Value): string. How
-     * completely Flint evaluated the candidate delivery methods. Value enum: "complete",
-     * "incomplete", "degraded", "requires_explicit_quote". anyOf[2] (Value): null.
-     */
-    "evaluation_status"?: (("complete" | "incomplete" | "degraded" | "requires_explicit_quote" | (string & {})) | (null));
-    /**
-     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "expires_at"?: ((string) | (null));
-    /**
-     * Inputs the checkout's delivery methods need. Once the checkout has a delivery quote, these
-     * are the quote's input_requirements. Before that, they come from the methods alone and name
-     * no choice group: the fields in each method's quote_input_fields, and each recipient field a
-     * method requires. anyOf[1] (Value): Array of {@link
-     * DeliveryInputRequirementPreviousAttributes}. Inputs the checkout's delivery methods need.
-     * Once the checkout has a delivery quote, these are the quote's input_requirements. Before
-     * that, they come from the methods alone and name no choice group: the fields in each method's
-     * quote_input_fields, and each recipient field a method requires. anyOf[1][] (Value): {@link
-     * DeliveryInputRequirementPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "input_requirements"?: ((Array<DeliveryInputRequirementPreviousAttributes>) | (null));
-    /**
-     * True when a required delivery group has no option and a candidate lacks the requested stock.
-     * anyOf[1] (Value): boolean. True when a required delivery group has no option and a candidate
-     * lacks the requested stock. anyOf[2] (Value): null.
-     */
-    "inventory_unavailable"?: ((boolean) | (null));
-    /**
-     * Always present with an API key or dashboard credential. anyOf[1] (Value): Array of {@link
-     * DeliveryMerchantDiagnosticPreviousAttributes}. Always present with an API key or dashboard
-     * credential. anyOf[1][] (Value): {@link DeliveryMerchantDiagnosticPreviousAttributes}.
-     * anyOf[2] (Value): null.
-     */
-    "merchant_diagnostics"?: ((Array<DeliveryMerchantDiagnosticPreviousAttributes>) | (null));
-};
-/** A URL to load in an iframe when applying a gift card returns `GIFT_CARD_CHALLENGE_REQUIRED`. */
-export type CheckoutGiftCardChallenge = {
-    /**
-     * Load this URL in an iframe on page_origin when applying a gift card returns
-     * GIFT_CARD_CHALLENGE_REQUIRED. On a hosted session, Flint's checkout loads it for you, so you
-     * don't need to do anything. The page posts a single-use proof to your page; send it in
-     * Flint-Gift-Card-Challenge. Treat the URL as opaque. It stays the same for the session and
-     * stops working when the session ends. Format: uri. Example: "https://example.com/receipt".
-     */
-    "url": string;
-};
-export type CheckoutGiftCardChallengePreviousAttributes = {
-    /**
-     * Load this URL in an iframe on page_origin when applying a gift card returns
-     * GIFT_CARD_CHALLENGE_REQUIRED. On a hosted session, Flint's checkout loads it for you, so you
-     * don't need to do anything. The page posts a single-use proof to your page; send it in
-     * Flint-Gift-Card-Challenge. Treat the URL as opaque. It stays the same for the session and
-     * stops working when the session ends. anyOf[1] (Value): string. Load this URL in an iframe on
-     * page_origin when applying a gift card returns GIFT_CARD_CHALLENGE_REQUIRED. On a hosted
-     * session, Flint's checkout loads it for you, so you don't need to do anything. The page posts
-     * a single-use proof to your page; send it in Flint-Gift-Card-Challenge. Treat the URL as
-     * opaque. It stays the same for the session and stops working when the session ends. Format:
-     * uri. Example: "https://example.com/receipt". anyOf[2] (Value): null.
-     */
-    "url"?: ((string) | (null));
-};
+import type { MoneyValue } from './types-49.js';
 export type CheckoutLegalConfigPreviousAttributes = {
     /**
      * An `https://` URL of the contract the buyer agrees to, linked in checkout. The URL must not
@@ -1061,14 +947,6 @@ export type CheckoutSession = {
      */
     "can_place_on_account"?: boolean;
     /**
-     * True when this open checkout can offer another card for an unpaid subscription signup after
-     * the earlier payment was fully refunded. Omitted when the buyer cannot retry or when Flint
-     * cannot read eligibility. Present only on single-session GET responses. PayOrder verifies the
-     * refund before accepting a new payment. Returned only to the checkout credential; never in
-     * webhook payloads.
-     */
-    "can_retry_refunded_signup"?: boolean;
-    /**
      * Whether checkout offers the buyer the option to save the card they type for faster checkout
      * at this merchant. When true, PayOrder accepts save_payment_method: true for one newly
      * collected card. False when the merchant turned checkout.saved_payment_details off, customer
@@ -1207,18 +1085,6 @@ export type CheckoutSession = {
      * A URL to load in an iframe when applying a gift card returns `GIFT_CARD_CHALLENGE_REQUIRED`.
      */
     "gift_card_challenge"?: CheckoutGiftCardChallenge;
-    /**
-     * Stock for order lines that use imported license keys. Returned when reading an open or
-     * partially paid checkout session or launching an open session, while the order remains open
-     * and has not been paid in full. Keys held for the order count as available. For each pool,
-     * Flint divides available keys by the most keys any one line needs per unit, then rounds down.
-     * Components of a bundle that use the same pool count together. Flint checks each pool against
-     * the order's total demand. It reports the pool with the fewest purchase units within the
-     * highest-priority status, in order of out_of_stock, low_stock, then in_stock. This check
-     * holds no stock. Current stock of imported license keys for a purchase. Generated keys have
-     * no pool stock limit.
-     */
-    "inventory_availability"?: LicenseKeyInventoryAvailability;
     /**
      * Immutable cart hold IDs authorized by the merchant at session creation. Omitted when empty
      * and from checkout-credential responses. Buyer and merchant delivery requests that omit IDs
@@ -1437,8 +1303,9 @@ export type CheckoutSession = {
     /**
      * Named conditions that affect checkout completion. Follow each problem's remediation action
      * instead of reconstructing delivery lifecycle rules in the client. payment_in_progress means
-     * another payment for the order must finish before this checkout can complete. When Flint
-     * cannot read the checkout's delivery, the read still succeeds and reports
+     * another payment for the order must finish before this checkout can complete. out_of_stock
+     * means the order's requested quantities exceed the stock available as of this read; webhooks
+     * omit it. When Flint cannot read the checkout's delivery, the read still succeeds and reports
      * delivery_unreadable; its remediation says whether reading the session again can succeed, and
      * its next action's reason_code names the error. [] (Value): {@link CheckoutProblemResource}.
      * A problem with a checkout session, such as a stale delivery selection, with its `code`,
@@ -1589,11 +1456,11 @@ export type CheckoutSession = {
         | "placed_on_account"
         | (string & {});
     /**
-     * The theme checkout renders with: your branding settings, with the session's `title`,
-     * `primary_color`, and `accent_color` over them. A session sets only those three; the other
-     * fields come from branding settings. Omitted when neither sets a value. Colors, corner
-     * radius, font family, and title that style a checkout, taken from the session or link theme
-     * or the merchant's branding settings.
+     * The theme checkout renders with: your branding settings at creation, with the session's
+     * `title`, `primary_color`, and `accent_color` over them. A session sets only those three. A
+     * logo choice can be the only field in the theme. The default header style alone leaves the
+     * theme omitted. Presentation settings for a hosted buyer page, drawn from the merchant's
+     * branding and any overrides for that page.
      */
     "theme"?: CheckoutTheme;
     /**
@@ -1684,7 +1551,6 @@ export type CheckoutSessionClosedEvent = ((((Exclude<MerchantWebhookEnvelope & o
             "expires_in_seconds"?: ((number) | (null));
             "external_reference_id"?: ((string) | (null));
             "gift_card_challenge"?: ((CheckoutGiftCardChallengePreviousAttributes) | (null));
-            "inventory_availability"?: ((LicenseKeyInventoryAvailabilityPreviousAttributes) | (null));
             "inventory_reservation_ids"?: ((Array<string>) | (null));
             "invoice"?: ((ExpandedInvoiceSummaryPreviousAttributes) | (null));
             "invoice_id"?: ((string) | (null));
@@ -1774,7 +1640,6 @@ export type CheckoutSessionClosedEvent = ((((Exclude<MerchantWebhookEnvelope & o
             "expires_in_seconds"?: ((number) | (null));
             "external_reference_id"?: ((string) | (null));
             "gift_card_challenge"?: ((CheckoutGiftCardChallengePreviousAttributes) | (null));
-            "inventory_availability"?: ((LicenseKeyInventoryAvailabilityPreviousAttributes) | (null));
             "inventory_reservation_ids"?: ((Array<string>) | (null));
             "invoice"?: ((ExpandedInvoiceSummaryPreviousAttributes) | (null));
             "invoice_id"?: ((string) | (null));
@@ -1856,22 +1721,22 @@ export type CheckoutSessionClosedInstalledMerchantsEvent = (Exclude<PartnerWebho
      * expansions. Webhooks omit these fields: `can_place_on_account`,
      * `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`,
      * `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`,
-     * `can_apply_customer_prices`, `can_retry_refunded_signup`, `can_save_payment_method`,
-     * `save_payment_method_types`, `save_payment_method_requires_verification`,
-     * `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`,
-     * `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`,
-     * `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`,
-     * `customer_account_url`. previous_attributes (Optional): object. Previous values of changed
-     * top-level fields in data.object, at this delivery's API version. Nested changes include the
-     * whole previous top-level value. A value is null when the field was absent before the change.
-     * Omitted when Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.active_payment_attempt (Optional): {@link
-     * WebhookSnapshotOrderPaymentAttemptPreviousAttributes} or null. The payment attempt now
-     * collecting this checkout's order, the same attempt as the order's active_payment_attempt.
-     * Read it to recover after losing a pay response, and resume it only when is_resumable is
-     * true. Omitted when no attempt is active. Pending actions that open a URL are left out; the
-     * pay response carries them. previous_attributes.active_payment_attempt.anyOf[1] (Value):
-     * {@link WebhookSnapshotOrderPaymentAttemptPreviousAttributes}.
+     * `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`,
+     * `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`,
+     * `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`,
+     * `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`,
+     * `payment_link_image`, `platform_fee`, `customer_account_url`. previous_attributes
+     * (Optional): object. Previous values of changed top-level fields in data.object, at this
+     * delivery's API version. Nested changes include the whole previous top-level value. A value
+     * is null when the field was absent before the change. Omitted when Flint did not record the
+     * previous state, including synthetic test events. previous_attributes.active_payment_attempt
+     * (Optional): {@link WebhookSnapshotOrderPaymentAttemptPreviousAttributes} or null. The
+     * payment attempt now collecting this checkout's order, the same attempt as the order's
+     * active_payment_attempt. Read it to recover after losing a pay response, and resume it only
+     * when is_resumable is true. Omitted when no attempt is active. Pending actions that open a
+     * URL are left out; the pay response carries them.
+     * previous_attributes.active_payment_attempt.anyOf[1] (Value): {@link
+     * WebhookSnapshotOrderPaymentAttemptPreviousAttributes}.
      * previous_attributes.active_payment_attempt.anyOf[2] (Value): null.
      * previous_attributes.buyer_contact (Optional): {@link CheckoutBuyerContactPreviousAttributes}
      * or null. Contact the buyer entered in checkout before paying, saved with the session's
@@ -2010,18 +1875,6 @@ export type CheckoutSessionClosedInstalledMerchantsEvent = (Exclude<PartnerWebho
      * resources, and delivery selection results. previous_attributes.gift_card_challenge.anyOf[1]
      * (Value): {@link CheckoutGiftCardChallengePreviousAttributes}.
      * previous_attributes.gift_card_challenge.anyOf[2] (Value): null.
-     * previous_attributes.inventory_availability (Optional): {@link
-     * LicenseKeyInventoryAvailabilityPreviousAttributes} or null. Stock for order lines that use
-     * imported license keys. Returned when reading an open or partially paid checkout session or
-     * launching an open session, while the order remains open and has not been paid in full. Keys
-     * held for the order count as available. For each pool, Flint divides available keys by the
-     * most keys any one line needs per unit, then rounds down. Components of a bundle that use the
-     * same pool count together. Flint checks each pool against the order's total demand. It
-     * reports the pool with the fewest purchase units within the highest-priority status, in order
-     * of out_of_stock, low_stock, then in_stock. This check holds no stock.
-     * previous_attributes.inventory_availability.anyOf[1] (Value): {@link
-     * LicenseKeyInventoryAvailabilityPreviousAttributes}.
-     * previous_attributes.inventory_availability.anyOf[2] (Value): null.
      * previous_attributes.inventory_reservation_ids (Optional): Array of string or null. Immutable
      * cart hold IDs authorized by the merchant at session creation. Omitted when empty and from
      * checkout-credential responses. Buyer and merchant delivery requests that omit IDs use
@@ -2150,21 +2003,23 @@ export type CheckoutSessionClosedInstalledMerchantsEvent = (Exclude<PartnerWebho
      * Array of {@link CheckoutProblemResourcePreviousAttributes} or null. Named conditions that
      * affect checkout completion. Follow each problem's remediation action instead of
      * reconstructing delivery lifecycle rules in the client. payment_in_progress means another
-     * payment for the order must finish before this checkout can complete. When Flint cannot read
-     * the checkout's delivery, the read still succeeds and reports delivery_unreadable; its
-     * remediation says whether reading the session again can succeed, and its next action's
-     * reason_code names the error. previous_attributes.problems.anyOf[1] (Value): Array of {@link
-     * CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
-     * completion. Follow each problem's remediation action instead of reconstructing delivery
-     * lifecycle rules in the client. payment_in_progress means another payment for the order must
-     * finish before this checkout can complete. When Flint cannot read the checkout's delivery,
-     * the read still succeeds and reports delivery_unreadable; its remediation says whether
-     * reading the session again can succeed, and its next action's reason_code names the error.
-     * previous_attributes.problems.anyOf[1][] (Value): {@link
-     * CheckoutProblemResourcePreviousAttributes}. previous_attributes.problems.anyOf[2] (Value):
-     * null. previous_attributes.promotion_config (Optional): {@link
-     * CheckoutPromotionConfigPreviousAttributes} or null. Whether automatic promotions apply to
-     * this session and whether the buyer can enter promotion codes.
+     * payment for the order must finish before this checkout can complete. out_of_stock means the
+     * order's requested quantities exceed the stock available as of this read; webhooks omit it.
+     * When Flint cannot read the checkout's delivery, the read still succeeds and reports
+     * delivery_unreadable; its remediation says whether reading the session again can succeed, and
+     * its next action's reason_code names the error. previous_attributes.problems.anyOf[1]
+     * (Value): Array of {@link CheckoutProblemResourcePreviousAttributes}. Named conditions that
+     * affect checkout completion. Follow each problem's remediation action instead of
+     * reconstructing delivery lifecycle rules in the client. payment_in_progress means another
+     * payment for the order must finish before this checkout can complete. out_of_stock means the
+     * order's requested quantities exceed the stock available as of this read; webhooks omit it.
+     * When Flint cannot read the checkout's delivery, the read still succeeds and reports
+     * delivery_unreadable; its remediation says whether reading the session again can succeed, and
+     * its next action's reason_code names the error. previous_attributes.problems.anyOf[1][]
+     * (Value): {@link CheckoutProblemResourcePreviousAttributes}.
+     * previous_attributes.problems.anyOf[2] (Value): null. previous_attributes.promotion_config
+     * (Optional): {@link CheckoutPromotionConfigPreviousAttributes} or null. Whether automatic
+     * promotions apply to this session and whether the buyer can enter promotion codes.
      * previous_attributes.promotion_config.anyOf[1] (Value): {@link
      * CheckoutPromotionConfigPreviousAttributes}. previous_attributes.promotion_config.anyOf[2]
      * (Value): null. previous_attributes.redirects (Optional): {@link
@@ -2276,11 +2131,11 @@ export type CheckoutSessionClosedInstalledMerchantsEvent = (Exclude<PartnerWebho
      * "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
      * previous_attributes.terminal_reason.anyOf[2] (Value): null. previous_attributes.theme
      * (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout renders
-     * with: your branding settings, with the session's `title`, `primary_color`, and
-     * `accent_color` over them. A session sets only those three; the other fields come from
-     * branding settings. Omitted when neither sets a value. previous_attributes.theme.anyOf[1]
-     * (Value): {@link CheckoutThemePreviousAttributes}. previous_attributes.theme.anyOf[2]
-     * (Value): null. previous_attributes.tip (Optional): {@link
+     * with: your branding settings at creation, with the session's `title`, `primary_color`, and
+     * `accent_color` over them. A session sets only those three. A logo choice can be the only
+     * field in the theme. The default header style alone leaves the theme omitted.
+     * previous_attributes.theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+     * previous_attributes.theme.anyOf[2] (Value): null. previous_attributes.tip (Optional): {@link
      * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the buyer.
      * previous_attributes.tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}.
      * previous_attributes.tip.anyOf[2] (Value): null. previous_attributes.type (Optional): string
@@ -2304,12 +2159,12 @@ export type CheckoutSessionClosedInstalledMerchantsEvent = (Exclude<PartnerWebho
          * The resource snapshot, without expansions. Webhooks omit these fields:
          * `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`,
          * `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`,
-         * `can_identify_customer`, `can_apply_customer_prices`, `can_retry_refunded_signup`,
-         * `can_save_payment_method`, `save_payment_method_types`,
-         * `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`,
-         * `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`,
-         * `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`,
-         * `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.
+         * `can_identify_customer`, `can_apply_customer_prices`, `can_save_payment_method`,
+         * `save_payment_method_types`, `save_payment_method_requires_verification`,
+         * `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`,
+         * `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`,
+         * `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`,
+         * `platform_fee`, `customer_account_url`.
          */
         "object": WebhookCheckoutSession;
         /**
@@ -2448,25 +2303,14 @@ export type CheckoutSessionClosedInstalledMerchantsEvent = (Exclude<PartnerWebho
          * challenge. Omitted from lists, webhooks, expanded resources, and delivery selection
          * results. gift_card_challenge.anyOf[1] (Value): {@link
          * CheckoutGiftCardChallengePreviousAttributes}. gift_card_challenge.anyOf[2] (Value):
-         * null. inventory_availability (Optional): {@link
-         * LicenseKeyInventoryAvailabilityPreviousAttributes} or null. Stock for order lines that
-         * use imported license keys. Returned when reading an open or partially paid checkout
-         * session or launching an open session, while the order remains open and has not been paid
-         * in full. Keys held for the order count as available. For each pool, Flint divides
-         * available keys by the most keys any one line needs per unit, then rounds down.
-         * Components of a bundle that use the same pool count together. Flint checks each pool
-         * against the order's total demand. It reports the pool with the fewest purchase units
-         * within the highest-priority status, in order of out_of_stock, low_stock, then in_stock.
-         * This check holds no stock. inventory_availability.anyOf[1] (Value): {@link
-         * LicenseKeyInventoryAvailabilityPreviousAttributes}. inventory_availability.anyOf[2]
-         * (Value): null. inventory_reservation_ids (Optional): Array of string or null. Immutable
-         * cart hold IDs authorized by the merchant at session creation. Omitted when empty and
-         * from checkout-credential responses. Buyer and merchant delivery requests that omit IDs
-         * use eligible bound holds; explicit merchant IDs replace the binding for that request.
-         * First adopter wins when sessions share a hold. Invalidated or otherwise ended sessions
-         * cannot adopt stock, and replacements never inherit the binding. Unused cart units retain
-         * their own release and expiration lifecycle. inventory_reservation_ids.anyOf[1] (Value):
-         * Array of string. Immutable cart hold IDs authorized by the merchant at session creation.
+         * null. inventory_reservation_ids (Optional): Array of string or null. Immutable cart hold
+         * IDs authorized by the merchant at session creation. Omitted when empty and from
+         * checkout-credential responses. Buyer and merchant delivery requests that omit IDs use
+         * eligible bound holds; explicit merchant IDs replace the binding for that request. First
+         * adopter wins when sessions share a hold. Invalidated or otherwise ended sessions cannot
+         * adopt stock, and replacements never inherit the binding. Unused cart units retain their
+         * own release and expiration lifecycle. inventory_reservation_ids.anyOf[1] (Value): Array
+         * of string. Immutable cart hold IDs authorized by the merchant at session creation.
          * Omitted when empty and from checkout-credential responses. Buyer and merchant delivery
          * requests that omit IDs use eligible bound holds; explicit merchant IDs replace the
          * binding for that request. First adopter wins when sessions share a hold. Invalidated or
@@ -2573,17 +2417,19 @@ export type CheckoutSessionClosedInstalledMerchantsEvent = (Exclude<PartnerWebho
          * CheckoutProblemResourcePreviousAttributes} or null. Named conditions that affect
          * checkout completion. Follow each problem's remediation action instead of reconstructing
          * delivery lifecycle rules in the client. payment_in_progress means another payment for
-         * the order must finish before this checkout can complete. When Flint cannot read the
-         * checkout's delivery, the read still succeeds and reports delivery_unreadable; its
-         * remediation says whether reading the session again can succeed, and its next action's
-         * reason_code names the error. problems.anyOf[1] (Value): Array of {@link
-         * CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
+         * the order must finish before this checkout can complete. out_of_stock means the order's
+         * requested quantities exceed the stock available as of this read; webhooks omit it. When
+         * Flint cannot read the checkout's delivery, the read still succeeds and reports
+         * delivery_unreadable; its remediation says whether reading the session again can succeed,
+         * and its next action's reason_code names the error. problems.anyOf[1] (Value): Array of
+         * {@link CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
          * completion. Follow each problem's remediation action instead of reconstructing delivery
          * lifecycle rules in the client. payment_in_progress means another payment for the order
-         * must finish before this checkout can complete. When Flint cannot read the checkout's
-         * delivery, the read still succeeds and reports delivery_unreadable; its remediation says
-         * whether reading the session again can succeed, and its next action's reason_code names
-         * the error. problems.anyOf[1][] (Value): {@link
+         * must finish before this checkout can complete. out_of_stock means the order's requested
+         * quantities exceed the stock available as of this read; webhooks omit it. When Flint
+         * cannot read the checkout's delivery, the read still succeeds and reports
+         * delivery_unreadable; its remediation says whether reading the session again can succeed,
+         * and its next action's reason_code names the error. problems.anyOf[1][] (Value): {@link
          * CheckoutProblemResourcePreviousAttributes}. problems.anyOf[2] (Value): null.
          * promotion_config (Optional): {@link CheckoutPromotionConfigPreviousAttributes} or null.
          * Whether automatic promotions apply to this session and whether the buyer can enter
@@ -2686,10 +2532,11 @@ export type CheckoutSessionClosedInstalledMerchantsEvent = (Exclude<PartnerWebho
          * "invoice_paid_elsewhere", "invoice_voided", "invoice_uncollectible",
          * "invoice_balance_changed", "placed_on_account". terminal_reason.anyOf[2] (Value): null.
          * theme (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout
-         * renders with: your branding settings, with the session's `title`, `primary_color`, and
-         * `accent_color` over them. A session sets only those three; the other fields come from
-         * branding settings. Omitted when neither sets a value. theme.anyOf[1] (Value): {@link
-         * CheckoutThemePreviousAttributes}. theme.anyOf[2] (Value): null. tip (Optional): {@link
+         * renders with: your branding settings at creation, with the session's `title`,
+         * `primary_color`, and `accent_color` over them. A session sets only those three. A logo
+         * choice can be the only field in the theme. The default header style alone leaves the
+         * theme omitted. theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+         * theme.anyOf[2] (Value): null. tip (Optional): {@link
          * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the
          * buyer. tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}. tip.anyOf[2]
          * (Value): null. type (Optional): string or null. What the session collects payment for,
@@ -2889,19 +2736,6 @@ export type CheckoutSessionClosedInstalledMerchantsEvent = (Exclude<PartnerWebho
              */
             "gift_card_challenge"?: ((CheckoutGiftCardChallengePreviousAttributes) | (null));
             /**
-             * Stock for order lines that use imported license keys. Returned when reading an open
-             * or partially paid checkout session or launching an open session, while the order
-             * remains open and has not been paid in full. Keys held for the order count as
-             * available. For each pool, Flint divides available keys by the most keys any one line
-             * needs per unit, then rounds down. Components of a bundle that use the same pool
-             * count together. Flint checks each pool against the order's total demand. It reports
-             * the pool with the fewest purchase units within the highest-priority status, in order
-             * of out_of_stock, low_stock, then in_stock. This check holds no stock. anyOf[1]
-             * (Value): {@link LicenseKeyInventoryAvailabilityPreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "inventory_availability"?: ((LicenseKeyInventoryAvailabilityPreviousAttributes) | (null));
-            /**
              * Immutable cart hold IDs authorized by the merchant at session creation. Omitted when
              * empty and from checkout-credential responses. Buyer and merchant delivery requests
              * that omit IDs use eligible bound holds; explicit merchant IDs replace the binding
@@ -3063,18 +2897,20 @@ export type CheckoutSessionClosedInstalledMerchantsEvent = (Exclude<PartnerWebho
              * Named conditions that affect checkout completion. Follow each problem's remediation
              * action instead of reconstructing delivery lifecycle rules in the client.
              * payment_in_progress means another payment for the order must finish before this
-             * checkout can complete. When Flint cannot read the checkout's delivery, the read
-             * still succeeds and reports delivery_unreadable; its remediation says whether reading
-             * the session again can succeed, and its next action's reason_code names the error.
-             * anyOf[1] (Value): Array of {@link CheckoutProblemResourcePreviousAttributes}. Named
-             * conditions that affect checkout completion. Follow each problem's remediation action
-             * instead of reconstructing delivery lifecycle rules in the client.
-             * payment_in_progress means another payment for the order must finish before this
-             * checkout can complete. When Flint cannot read the checkout's delivery, the read
-             * still succeeds and reports delivery_unreadable; its remediation says whether reading
-             * the session again can succeed, and its next action's reason_code names the error.
-             * anyOf[1][] (Value): {@link CheckoutProblemResourcePreviousAttributes}. anyOf[2]
-             * (Value): null.
+             * checkout can complete. out_of_stock means the order's requested quantities exceed
+             * the stock available as of this read; webhooks omit it. When Flint cannot read the
+             * checkout's delivery, the read still succeeds and reports delivery_unreadable; its
+             * remediation says whether reading the session again can succeed, and its next
+             * action's reason_code names the error. anyOf[1] (Value): Array of {@link
+             * CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
+             * completion. Follow each problem's remediation action instead of reconstructing
+             * delivery lifecycle rules in the client. payment_in_progress means another payment
+             * for the order must finish before this checkout can complete. out_of_stock means the
+             * order's requested quantities exceed the stock available as of this read; webhooks
+             * omit it. When Flint cannot read the checkout's delivery, the read still succeeds and
+             * reports delivery_unreadable; its remediation says whether reading the session again
+             * can succeed, and its next action's reason_code names the error. anyOf[1][] (Value):
+             * {@link CheckoutProblemResourcePreviousAttributes}. anyOf[2] (Value): null.
              */
             "problems"?: ((Array<CheckoutProblemResourcePreviousAttributes>) | (null));
             /**
@@ -3230,10 +3066,11 @@ export type CheckoutSessionClosedInstalledMerchantsEvent = (Exclude<PartnerWebho
                 | (string & {}))
                 | (null));
             /**
-             * The theme checkout renders with: your branding settings, with the session's `title`,
-             * `primary_color`, and `accent_color` over them. A session sets only those three; the
-             * other fields come from branding settings. Omitted when neither sets a value.
-             * anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
+             * The theme checkout renders with: your branding settings at creation, with the
+             * session's `title`, `primary_color`, and `accent_color` over them. A session sets
+             * only those three. A logo choice can be the only field in the theme. The default
+             * header style alone leaves the theme omitted. anyOf[1] (Value): {@link
+             * CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
              */
             "theme"?: ((CheckoutThemePreviousAttributes) | (null));
             /**
@@ -3314,22 +3151,22 @@ export type CheckoutSessionClosedMerchantEvent = (Exclude<MerchantWebhookEnvelop
      * expansions. Webhooks omit these fields: `can_place_on_account`,
      * `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`,
      * `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`,
-     * `can_apply_customer_prices`, `can_retry_refunded_signup`, `can_save_payment_method`,
-     * `save_payment_method_types`, `save_payment_method_requires_verification`,
-     * `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`,
-     * `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`,
-     * `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`,
-     * `customer_account_url`. previous_attributes (Optional): object. Previous values of changed
-     * top-level fields in data.object, at this delivery's API version. Nested changes include the
-     * whole previous top-level value. A value is null when the field was absent before the change.
-     * Omitted when Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.active_payment_attempt (Optional): {@link
-     * WebhookSnapshotOrderPaymentAttemptPreviousAttributes} or null. The payment attempt now
-     * collecting this checkout's order, the same attempt as the order's active_payment_attempt.
-     * Read it to recover after losing a pay response, and resume it only when is_resumable is
-     * true. Omitted when no attempt is active. Pending actions that open a URL are left out; the
-     * pay response carries them. previous_attributes.active_payment_attempt.anyOf[1] (Value):
-     * {@link WebhookSnapshotOrderPaymentAttemptPreviousAttributes}.
+     * `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`,
+     * `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`,
+     * `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`,
+     * `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`,
+     * `payment_link_image`, `platform_fee`, `customer_account_url`. previous_attributes
+     * (Optional): object. Previous values of changed top-level fields in data.object, at this
+     * delivery's API version. Nested changes include the whole previous top-level value. A value
+     * is null when the field was absent before the change. Omitted when Flint did not record the
+     * previous state, including synthetic test events. previous_attributes.active_payment_attempt
+     * (Optional): {@link WebhookSnapshotOrderPaymentAttemptPreviousAttributes} or null. The
+     * payment attempt now collecting this checkout's order, the same attempt as the order's
+     * active_payment_attempt. Read it to recover after losing a pay response, and resume it only
+     * when is_resumable is true. Omitted when no attempt is active. Pending actions that open a
+     * URL are left out; the pay response carries them.
+     * previous_attributes.active_payment_attempt.anyOf[1] (Value): {@link
+     * WebhookSnapshotOrderPaymentAttemptPreviousAttributes}.
      * previous_attributes.active_payment_attempt.anyOf[2] (Value): null.
      * previous_attributes.buyer_contact (Optional): {@link CheckoutBuyerContactPreviousAttributes}
      * or null. Contact the buyer entered in checkout before paying, saved with the session's
@@ -3468,18 +3305,6 @@ export type CheckoutSessionClosedMerchantEvent = (Exclude<MerchantWebhookEnvelop
      * resources, and delivery selection results. previous_attributes.gift_card_challenge.anyOf[1]
      * (Value): {@link CheckoutGiftCardChallengePreviousAttributes}.
      * previous_attributes.gift_card_challenge.anyOf[2] (Value): null.
-     * previous_attributes.inventory_availability (Optional): {@link
-     * LicenseKeyInventoryAvailabilityPreviousAttributes} or null. Stock for order lines that use
-     * imported license keys. Returned when reading an open or partially paid checkout session or
-     * launching an open session, while the order remains open and has not been paid in full. Keys
-     * held for the order count as available. For each pool, Flint divides available keys by the
-     * most keys any one line needs per unit, then rounds down. Components of a bundle that use the
-     * same pool count together. Flint checks each pool against the order's total demand. It
-     * reports the pool with the fewest purchase units within the highest-priority status, in order
-     * of out_of_stock, low_stock, then in_stock. This check holds no stock.
-     * previous_attributes.inventory_availability.anyOf[1] (Value): {@link
-     * LicenseKeyInventoryAvailabilityPreviousAttributes}.
-     * previous_attributes.inventory_availability.anyOf[2] (Value): null.
      * previous_attributes.inventory_reservation_ids (Optional): Array of string or null. Immutable
      * cart hold IDs authorized by the merchant at session creation. Omitted when empty and from
      * checkout-credential responses. Buyer and merchant delivery requests that omit IDs use
@@ -3608,21 +3433,23 @@ export type CheckoutSessionClosedMerchantEvent = (Exclude<MerchantWebhookEnvelop
      * Array of {@link CheckoutProblemResourcePreviousAttributes} or null. Named conditions that
      * affect checkout completion. Follow each problem's remediation action instead of
      * reconstructing delivery lifecycle rules in the client. payment_in_progress means another
-     * payment for the order must finish before this checkout can complete. When Flint cannot read
-     * the checkout's delivery, the read still succeeds and reports delivery_unreadable; its
-     * remediation says whether reading the session again can succeed, and its next action's
-     * reason_code names the error. previous_attributes.problems.anyOf[1] (Value): Array of {@link
-     * CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
-     * completion. Follow each problem's remediation action instead of reconstructing delivery
-     * lifecycle rules in the client. payment_in_progress means another payment for the order must
-     * finish before this checkout can complete. When Flint cannot read the checkout's delivery,
-     * the read still succeeds and reports delivery_unreadable; its remediation says whether
-     * reading the session again can succeed, and its next action's reason_code names the error.
-     * previous_attributes.problems.anyOf[1][] (Value): {@link
-     * CheckoutProblemResourcePreviousAttributes}. previous_attributes.problems.anyOf[2] (Value):
-     * null. previous_attributes.promotion_config (Optional): {@link
-     * CheckoutPromotionConfigPreviousAttributes} or null. Whether automatic promotions apply to
-     * this session and whether the buyer can enter promotion codes.
+     * payment for the order must finish before this checkout can complete. out_of_stock means the
+     * order's requested quantities exceed the stock available as of this read; webhooks omit it.
+     * When Flint cannot read the checkout's delivery, the read still succeeds and reports
+     * delivery_unreadable; its remediation says whether reading the session again can succeed, and
+     * its next action's reason_code names the error. previous_attributes.problems.anyOf[1]
+     * (Value): Array of {@link CheckoutProblemResourcePreviousAttributes}. Named conditions that
+     * affect checkout completion. Follow each problem's remediation action instead of
+     * reconstructing delivery lifecycle rules in the client. payment_in_progress means another
+     * payment for the order must finish before this checkout can complete. out_of_stock means the
+     * order's requested quantities exceed the stock available as of this read; webhooks omit it.
+     * When Flint cannot read the checkout's delivery, the read still succeeds and reports
+     * delivery_unreadable; its remediation says whether reading the session again can succeed, and
+     * its next action's reason_code names the error. previous_attributes.problems.anyOf[1][]
+     * (Value): {@link CheckoutProblemResourcePreviousAttributes}.
+     * previous_attributes.problems.anyOf[2] (Value): null. previous_attributes.promotion_config
+     * (Optional): {@link CheckoutPromotionConfigPreviousAttributes} or null. Whether automatic
+     * promotions apply to this session and whether the buyer can enter promotion codes.
      * previous_attributes.promotion_config.anyOf[1] (Value): {@link
      * CheckoutPromotionConfigPreviousAttributes}. previous_attributes.promotion_config.anyOf[2]
      * (Value): null. previous_attributes.redirects (Optional): {@link
@@ -3734,11 +3561,11 @@ export type CheckoutSessionClosedMerchantEvent = (Exclude<MerchantWebhookEnvelop
      * "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
      * previous_attributes.terminal_reason.anyOf[2] (Value): null. previous_attributes.theme
      * (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout renders
-     * with: your branding settings, with the session's `title`, `primary_color`, and
-     * `accent_color` over them. A session sets only those three; the other fields come from
-     * branding settings. Omitted when neither sets a value. previous_attributes.theme.anyOf[1]
-     * (Value): {@link CheckoutThemePreviousAttributes}. previous_attributes.theme.anyOf[2]
-     * (Value): null. previous_attributes.tip (Optional): {@link
+     * with: your branding settings at creation, with the session's `title`, `primary_color`, and
+     * `accent_color` over them. A session sets only those three. A logo choice can be the only
+     * field in the theme. The default header style alone leaves the theme omitted.
+     * previous_attributes.theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+     * previous_attributes.theme.anyOf[2] (Value): null. previous_attributes.tip (Optional): {@link
      * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the buyer.
      * previous_attributes.tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}.
      * previous_attributes.tip.anyOf[2] (Value): null. previous_attributes.type (Optional): string
@@ -3762,12 +3589,12 @@ export type CheckoutSessionClosedMerchantEvent = (Exclude<MerchantWebhookEnvelop
          * The resource snapshot, without expansions. Webhooks omit these fields:
          * `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`,
          * `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`,
-         * `can_identify_customer`, `can_apply_customer_prices`, `can_retry_refunded_signup`,
-         * `can_save_payment_method`, `save_payment_method_types`,
-         * `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`,
-         * `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`,
-         * `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`,
-         * `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.
+         * `can_identify_customer`, `can_apply_customer_prices`, `can_save_payment_method`,
+         * `save_payment_method_types`, `save_payment_method_requires_verification`,
+         * `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`,
+         * `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`,
+         * `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`,
+         * `platform_fee`, `customer_account_url`.
          */
         "object": WebhookCheckoutSession;
         /**
@@ -3906,25 +3733,14 @@ export type CheckoutSessionClosedMerchantEvent = (Exclude<MerchantWebhookEnvelop
          * challenge. Omitted from lists, webhooks, expanded resources, and delivery selection
          * results. gift_card_challenge.anyOf[1] (Value): {@link
          * CheckoutGiftCardChallengePreviousAttributes}. gift_card_challenge.anyOf[2] (Value):
-         * null. inventory_availability (Optional): {@link
-         * LicenseKeyInventoryAvailabilityPreviousAttributes} or null. Stock for order lines that
-         * use imported license keys. Returned when reading an open or partially paid checkout
-         * session or launching an open session, while the order remains open and has not been paid
-         * in full. Keys held for the order count as available. For each pool, Flint divides
-         * available keys by the most keys any one line needs per unit, then rounds down.
-         * Components of a bundle that use the same pool count together. Flint checks each pool
-         * against the order's total demand. It reports the pool with the fewest purchase units
-         * within the highest-priority status, in order of out_of_stock, low_stock, then in_stock.
-         * This check holds no stock. inventory_availability.anyOf[1] (Value): {@link
-         * LicenseKeyInventoryAvailabilityPreviousAttributes}. inventory_availability.anyOf[2]
-         * (Value): null. inventory_reservation_ids (Optional): Array of string or null. Immutable
-         * cart hold IDs authorized by the merchant at session creation. Omitted when empty and
-         * from checkout-credential responses. Buyer and merchant delivery requests that omit IDs
-         * use eligible bound holds; explicit merchant IDs replace the binding for that request.
-         * First adopter wins when sessions share a hold. Invalidated or otherwise ended sessions
-         * cannot adopt stock, and replacements never inherit the binding. Unused cart units retain
-         * their own release and expiration lifecycle. inventory_reservation_ids.anyOf[1] (Value):
-         * Array of string. Immutable cart hold IDs authorized by the merchant at session creation.
+         * null. inventory_reservation_ids (Optional): Array of string or null. Immutable cart hold
+         * IDs authorized by the merchant at session creation. Omitted when empty and from
+         * checkout-credential responses. Buyer and merchant delivery requests that omit IDs use
+         * eligible bound holds; explicit merchant IDs replace the binding for that request. First
+         * adopter wins when sessions share a hold. Invalidated or otherwise ended sessions cannot
+         * adopt stock, and replacements never inherit the binding. Unused cart units retain their
+         * own release and expiration lifecycle. inventory_reservation_ids.anyOf[1] (Value): Array
+         * of string. Immutable cart hold IDs authorized by the merchant at session creation.
          * Omitted when empty and from checkout-credential responses. Buyer and merchant delivery
          * requests that omit IDs use eligible bound holds; explicit merchant IDs replace the
          * binding for that request. First adopter wins when sessions share a hold. Invalidated or
@@ -4031,17 +3847,19 @@ export type CheckoutSessionClosedMerchantEvent = (Exclude<MerchantWebhookEnvelop
          * CheckoutProblemResourcePreviousAttributes} or null. Named conditions that affect
          * checkout completion. Follow each problem's remediation action instead of reconstructing
          * delivery lifecycle rules in the client. payment_in_progress means another payment for
-         * the order must finish before this checkout can complete. When Flint cannot read the
-         * checkout's delivery, the read still succeeds and reports delivery_unreadable; its
-         * remediation says whether reading the session again can succeed, and its next action's
-         * reason_code names the error. problems.anyOf[1] (Value): Array of {@link
-         * CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
+         * the order must finish before this checkout can complete. out_of_stock means the order's
+         * requested quantities exceed the stock available as of this read; webhooks omit it. When
+         * Flint cannot read the checkout's delivery, the read still succeeds and reports
+         * delivery_unreadable; its remediation says whether reading the session again can succeed,
+         * and its next action's reason_code names the error. problems.anyOf[1] (Value): Array of
+         * {@link CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
          * completion. Follow each problem's remediation action instead of reconstructing delivery
          * lifecycle rules in the client. payment_in_progress means another payment for the order
-         * must finish before this checkout can complete. When Flint cannot read the checkout's
-         * delivery, the read still succeeds and reports delivery_unreadable; its remediation says
-         * whether reading the session again can succeed, and its next action's reason_code names
-         * the error. problems.anyOf[1][] (Value): {@link
+         * must finish before this checkout can complete. out_of_stock means the order's requested
+         * quantities exceed the stock available as of this read; webhooks omit it. When Flint
+         * cannot read the checkout's delivery, the read still succeeds and reports
+         * delivery_unreadable; its remediation says whether reading the session again can succeed,
+         * and its next action's reason_code names the error. problems.anyOf[1][] (Value): {@link
          * CheckoutProblemResourcePreviousAttributes}. problems.anyOf[2] (Value): null.
          * promotion_config (Optional): {@link CheckoutPromotionConfigPreviousAttributes} or null.
          * Whether automatic promotions apply to this session and whether the buyer can enter
@@ -4144,10 +3962,11 @@ export type CheckoutSessionClosedMerchantEvent = (Exclude<MerchantWebhookEnvelop
          * "invoice_paid_elsewhere", "invoice_voided", "invoice_uncollectible",
          * "invoice_balance_changed", "placed_on_account". terminal_reason.anyOf[2] (Value): null.
          * theme (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout
-         * renders with: your branding settings, with the session's `title`, `primary_color`, and
-         * `accent_color` over them. A session sets only those three; the other fields come from
-         * branding settings. Omitted when neither sets a value. theme.anyOf[1] (Value): {@link
-         * CheckoutThemePreviousAttributes}. theme.anyOf[2] (Value): null. tip (Optional): {@link
+         * renders with: your branding settings at creation, with the session's `title`,
+         * `primary_color`, and `accent_color` over them. A session sets only those three. A logo
+         * choice can be the only field in the theme. The default header style alone leaves the
+         * theme omitted. theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+         * theme.anyOf[2] (Value): null. tip (Optional): {@link
          * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the
          * buyer. tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}. tip.anyOf[2]
          * (Value): null. type (Optional): string or null. What the session collects payment for,
@@ -4347,19 +4166,6 @@ export type CheckoutSessionClosedMerchantEvent = (Exclude<MerchantWebhookEnvelop
              */
             "gift_card_challenge"?: ((CheckoutGiftCardChallengePreviousAttributes) | (null));
             /**
-             * Stock for order lines that use imported license keys. Returned when reading an open
-             * or partially paid checkout session or launching an open session, while the order
-             * remains open and has not been paid in full. Keys held for the order count as
-             * available. For each pool, Flint divides available keys by the most keys any one line
-             * needs per unit, then rounds down. Components of a bundle that use the same pool
-             * count together. Flint checks each pool against the order's total demand. It reports
-             * the pool with the fewest purchase units within the highest-priority status, in order
-             * of out_of_stock, low_stock, then in_stock. This check holds no stock. anyOf[1]
-             * (Value): {@link LicenseKeyInventoryAvailabilityPreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "inventory_availability"?: ((LicenseKeyInventoryAvailabilityPreviousAttributes) | (null));
-            /**
              * Immutable cart hold IDs authorized by the merchant at session creation. Omitted when
              * empty and from checkout-credential responses. Buyer and merchant delivery requests
              * that omit IDs use eligible bound holds; explicit merchant IDs replace the binding
@@ -4521,18 +4327,20 @@ export type CheckoutSessionClosedMerchantEvent = (Exclude<MerchantWebhookEnvelop
              * Named conditions that affect checkout completion. Follow each problem's remediation
              * action instead of reconstructing delivery lifecycle rules in the client.
              * payment_in_progress means another payment for the order must finish before this
-             * checkout can complete. When Flint cannot read the checkout's delivery, the read
-             * still succeeds and reports delivery_unreadable; its remediation says whether reading
-             * the session again can succeed, and its next action's reason_code names the error.
-             * anyOf[1] (Value): Array of {@link CheckoutProblemResourcePreviousAttributes}. Named
-             * conditions that affect checkout completion. Follow each problem's remediation action
-             * instead of reconstructing delivery lifecycle rules in the client.
-             * payment_in_progress means another payment for the order must finish before this
-             * checkout can complete. When Flint cannot read the checkout's delivery, the read
-             * still succeeds and reports delivery_unreadable; its remediation says whether reading
-             * the session again can succeed, and its next action's reason_code names the error.
-             * anyOf[1][] (Value): {@link CheckoutProblemResourcePreviousAttributes}. anyOf[2]
-             * (Value): null.
+             * checkout can complete. out_of_stock means the order's requested quantities exceed
+             * the stock available as of this read; webhooks omit it. When Flint cannot read the
+             * checkout's delivery, the read still succeeds and reports delivery_unreadable; its
+             * remediation says whether reading the session again can succeed, and its next
+             * action's reason_code names the error. anyOf[1] (Value): Array of {@link
+             * CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
+             * completion. Follow each problem's remediation action instead of reconstructing
+             * delivery lifecycle rules in the client. payment_in_progress means another payment
+             * for the order must finish before this checkout can complete. out_of_stock means the
+             * order's requested quantities exceed the stock available as of this read; webhooks
+             * omit it. When Flint cannot read the checkout's delivery, the read still succeeds and
+             * reports delivery_unreadable; its remediation says whether reading the session again
+             * can succeed, and its next action's reason_code names the error. anyOf[1][] (Value):
+             * {@link CheckoutProblemResourcePreviousAttributes}. anyOf[2] (Value): null.
              */
             "problems"?: ((Array<CheckoutProblemResourcePreviousAttributes>) | (null));
             /**
@@ -4688,10 +4496,11 @@ export type CheckoutSessionClosedMerchantEvent = (Exclude<MerchantWebhookEnvelop
                 | (string & {}))
                 | (null));
             /**
-             * The theme checkout renders with: your branding settings, with the session's `title`,
-             * `primary_color`, and `accent_color` over them. A session sets only those three; the
-             * other fields come from branding settings. Omitted when neither sets a value.
-             * anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
+             * The theme checkout renders with: your branding settings at creation, with the
+             * session's `title`, `primary_color`, and `accent_color` over them. A session sets
+             * only those three. A logo choice can be the only field in the theme. The default
+             * header style alone leaves the theme omitted. anyOf[1] (Value): {@link
+             * CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
              */
             "theme"?: ((CheckoutThemePreviousAttributes) | (null));
             /**
@@ -4764,24 +4573,23 @@ export type CheckoutSessionCreatedInstalledMerchantsEvent = (Exclude<PartnerWebh
      * expansions. Webhooks omit these fields: `can_place_on_account`,
      * `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`,
      * `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`,
-     * `can_apply_customer_prices`, `can_retry_refunded_signup`, `can_save_payment_method`,
-     * `save_payment_method_types`, `save_payment_method_requires_verification`,
-     * `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`,
-     * `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`,
-     * `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`,
-     * `customer_account_url`.
+     * `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`,
+     * `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`,
+     * `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`,
+     * `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`,
+     * `payment_link_image`, `platform_fee`, `customer_account_url`.
      */
     "data"?: {
         /**
          * The resource snapshot, without expansions. Webhooks omit these fields:
          * `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`,
          * `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`,
-         * `can_identify_customer`, `can_apply_customer_prices`, `can_retry_refunded_signup`,
-         * `can_save_payment_method`, `save_payment_method_types`,
-         * `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`,
-         * `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`,
-         * `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`,
-         * `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.
+         * `can_identify_customer`, `can_apply_customer_prices`, `can_save_payment_method`,
+         * `save_payment_method_types`, `save_payment_method_requires_verification`,
+         * `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`,
+         * `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`,
+         * `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`,
+         * `platform_fee`, `customer_account_url`.
          */
         "object": WebhookCheckoutSession;
     };
@@ -4835,24 +4643,23 @@ export type CheckoutSessionCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelo
      * expansions. Webhooks omit these fields: `can_place_on_account`,
      * `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`,
      * `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`,
-     * `can_apply_customer_prices`, `can_retry_refunded_signup`, `can_save_payment_method`,
-     * `save_payment_method_types`, `save_payment_method_requires_verification`,
-     * `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`,
-     * `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`,
-     * `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`,
-     * `customer_account_url`.
+     * `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`,
+     * `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`,
+     * `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`,
+     * `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`,
+     * `payment_link_image`, `platform_fee`, `customer_account_url`.
      */
     "data"?: {
         /**
          * The resource snapshot, without expansions. Webhooks omit these fields:
          * `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`,
          * `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`,
-         * `can_identify_customer`, `can_apply_customer_prices`, `can_retry_refunded_signup`,
-         * `can_save_payment_method`, `save_payment_method_types`,
-         * `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`,
-         * `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`,
-         * `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`,
-         * `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.
+         * `can_identify_customer`, `can_apply_customer_prices`, `can_save_payment_method`,
+         * `save_payment_method_types`, `save_payment_method_requires_verification`,
+         * `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`,
+         * `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`,
+         * `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`,
+         * `platform_fee`, `customer_account_url`.
          */
         "object": WebhookCheckoutSession;
     };
@@ -5021,7 +4828,6 @@ export type CheckoutSessionExpiredEvent = ((((Exclude<MerchantWebhookEnvelope & 
             "expires_in_seconds"?: ((number) | (null));
             "external_reference_id"?: ((string) | (null));
             "gift_card_challenge"?: ((CheckoutGiftCardChallengePreviousAttributes) | (null));
-            "inventory_availability"?: ((LicenseKeyInventoryAvailabilityPreviousAttributes) | (null));
             "inventory_reservation_ids"?: ((Array<string>) | (null));
             "invoice"?: ((ExpandedInvoiceSummaryPreviousAttributes) | (null));
             "invoice_id"?: ((string) | (null));
@@ -5111,7 +4917,6 @@ export type CheckoutSessionExpiredEvent = ((((Exclude<MerchantWebhookEnvelope & 
             "expires_in_seconds"?: ((number) | (null));
             "external_reference_id"?: ((string) | (null));
             "gift_card_challenge"?: ((CheckoutGiftCardChallengePreviousAttributes) | (null));
-            "inventory_availability"?: ((LicenseKeyInventoryAvailabilityPreviousAttributes) | (null));
             "inventory_reservation_ids"?: ((Array<string>) | (null));
             "invoice"?: ((ExpandedInvoiceSummaryPreviousAttributes) | (null));
             "invoice_id"?: ((string) | (null));
@@ -5193,22 +4998,22 @@ export type CheckoutSessionExpiredInstalledMerchantsEvent = (Exclude<PartnerWebh
      * expansions. Webhooks omit these fields: `can_place_on_account`,
      * `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`,
      * `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`,
-     * `can_apply_customer_prices`, `can_retry_refunded_signup`, `can_save_payment_method`,
-     * `save_payment_method_types`, `save_payment_method_requires_verification`,
-     * `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`,
-     * `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`,
-     * `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`,
-     * `customer_account_url`. previous_attributes (Optional): object. Previous values of changed
-     * top-level fields in data.object, at this delivery's API version. Nested changes include the
-     * whole previous top-level value. A value is null when the field was absent before the change.
-     * Omitted when Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.active_payment_attempt (Optional): {@link
-     * WebhookSnapshotOrderPaymentAttemptPreviousAttributes} or null. The payment attempt now
-     * collecting this checkout's order, the same attempt as the order's active_payment_attempt.
-     * Read it to recover after losing a pay response, and resume it only when is_resumable is
-     * true. Omitted when no attempt is active. Pending actions that open a URL are left out; the
-     * pay response carries them. previous_attributes.active_payment_attempt.anyOf[1] (Value):
-     * {@link WebhookSnapshotOrderPaymentAttemptPreviousAttributes}.
+     * `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`,
+     * `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`,
+     * `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`,
+     * `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`,
+     * `payment_link_image`, `platform_fee`, `customer_account_url`. previous_attributes
+     * (Optional): object. Previous values of changed top-level fields in data.object, at this
+     * delivery's API version. Nested changes include the whole previous top-level value. A value
+     * is null when the field was absent before the change. Omitted when Flint did not record the
+     * previous state, including synthetic test events. previous_attributes.active_payment_attempt
+     * (Optional): {@link WebhookSnapshotOrderPaymentAttemptPreviousAttributes} or null. The
+     * payment attempt now collecting this checkout's order, the same attempt as the order's
+     * active_payment_attempt. Read it to recover after losing a pay response, and resume it only
+     * when is_resumable is true. Omitted when no attempt is active. Pending actions that open a
+     * URL are left out; the pay response carries them.
+     * previous_attributes.active_payment_attempt.anyOf[1] (Value): {@link
+     * WebhookSnapshotOrderPaymentAttemptPreviousAttributes}.
      * previous_attributes.active_payment_attempt.anyOf[2] (Value): null.
      * previous_attributes.buyer_contact (Optional): {@link CheckoutBuyerContactPreviousAttributes}
      * or null. Contact the buyer entered in checkout before paying, saved with the session's
@@ -5347,18 +5152,6 @@ export type CheckoutSessionExpiredInstalledMerchantsEvent = (Exclude<PartnerWebh
      * resources, and delivery selection results. previous_attributes.gift_card_challenge.anyOf[1]
      * (Value): {@link CheckoutGiftCardChallengePreviousAttributes}.
      * previous_attributes.gift_card_challenge.anyOf[2] (Value): null.
-     * previous_attributes.inventory_availability (Optional): {@link
-     * LicenseKeyInventoryAvailabilityPreviousAttributes} or null. Stock for order lines that use
-     * imported license keys. Returned when reading an open or partially paid checkout session or
-     * launching an open session, while the order remains open and has not been paid in full. Keys
-     * held for the order count as available. For each pool, Flint divides available keys by the
-     * most keys any one line needs per unit, then rounds down. Components of a bundle that use the
-     * same pool count together. Flint checks each pool against the order's total demand. It
-     * reports the pool with the fewest purchase units within the highest-priority status, in order
-     * of out_of_stock, low_stock, then in_stock. This check holds no stock.
-     * previous_attributes.inventory_availability.anyOf[1] (Value): {@link
-     * LicenseKeyInventoryAvailabilityPreviousAttributes}.
-     * previous_attributes.inventory_availability.anyOf[2] (Value): null.
      * previous_attributes.inventory_reservation_ids (Optional): Array of string or null. Immutable
      * cart hold IDs authorized by the merchant at session creation. Omitted when empty and from
      * checkout-credential responses. Buyer and merchant delivery requests that omit IDs use
@@ -5487,21 +5280,23 @@ export type CheckoutSessionExpiredInstalledMerchantsEvent = (Exclude<PartnerWebh
      * Array of {@link CheckoutProblemResourcePreviousAttributes} or null. Named conditions that
      * affect checkout completion. Follow each problem's remediation action instead of
      * reconstructing delivery lifecycle rules in the client. payment_in_progress means another
-     * payment for the order must finish before this checkout can complete. When Flint cannot read
-     * the checkout's delivery, the read still succeeds and reports delivery_unreadable; its
-     * remediation says whether reading the session again can succeed, and its next action's
-     * reason_code names the error. previous_attributes.problems.anyOf[1] (Value): Array of {@link
-     * CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
-     * completion. Follow each problem's remediation action instead of reconstructing delivery
-     * lifecycle rules in the client. payment_in_progress means another payment for the order must
-     * finish before this checkout can complete. When Flint cannot read the checkout's delivery,
-     * the read still succeeds and reports delivery_unreadable; its remediation says whether
-     * reading the session again can succeed, and its next action's reason_code names the error.
-     * previous_attributes.problems.anyOf[1][] (Value): {@link
-     * CheckoutProblemResourcePreviousAttributes}. previous_attributes.problems.anyOf[2] (Value):
-     * null. previous_attributes.promotion_config (Optional): {@link
-     * CheckoutPromotionConfigPreviousAttributes} or null. Whether automatic promotions apply to
-     * this session and whether the buyer can enter promotion codes.
+     * payment for the order must finish before this checkout can complete. out_of_stock means the
+     * order's requested quantities exceed the stock available as of this read; webhooks omit it.
+     * When Flint cannot read the checkout's delivery, the read still succeeds and reports
+     * delivery_unreadable; its remediation says whether reading the session again can succeed, and
+     * its next action's reason_code names the error. previous_attributes.problems.anyOf[1]
+     * (Value): Array of {@link CheckoutProblemResourcePreviousAttributes}. Named conditions that
+     * affect checkout completion. Follow each problem's remediation action instead of
+     * reconstructing delivery lifecycle rules in the client. payment_in_progress means another
+     * payment for the order must finish before this checkout can complete. out_of_stock means the
+     * order's requested quantities exceed the stock available as of this read; webhooks omit it.
+     * When Flint cannot read the checkout's delivery, the read still succeeds and reports
+     * delivery_unreadable; its remediation says whether reading the session again can succeed, and
+     * its next action's reason_code names the error. previous_attributes.problems.anyOf[1][]
+     * (Value): {@link CheckoutProblemResourcePreviousAttributes}.
+     * previous_attributes.problems.anyOf[2] (Value): null. previous_attributes.promotion_config
+     * (Optional): {@link CheckoutPromotionConfigPreviousAttributes} or null. Whether automatic
+     * promotions apply to this session and whether the buyer can enter promotion codes.
      * previous_attributes.promotion_config.anyOf[1] (Value): {@link
      * CheckoutPromotionConfigPreviousAttributes}. previous_attributes.promotion_config.anyOf[2]
      * (Value): null. previous_attributes.redirects (Optional): {@link
@@ -5613,11 +5408,11 @@ export type CheckoutSessionExpiredInstalledMerchantsEvent = (Exclude<PartnerWebh
      * "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
      * previous_attributes.terminal_reason.anyOf[2] (Value): null. previous_attributes.theme
      * (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout renders
-     * with: your branding settings, with the session's `title`, `primary_color`, and
-     * `accent_color` over them. A session sets only those three; the other fields come from
-     * branding settings. Omitted when neither sets a value. previous_attributes.theme.anyOf[1]
-     * (Value): {@link CheckoutThemePreviousAttributes}. previous_attributes.theme.anyOf[2]
-     * (Value): null. previous_attributes.tip (Optional): {@link
+     * with: your branding settings at creation, with the session's `title`, `primary_color`, and
+     * `accent_color` over them. A session sets only those three. A logo choice can be the only
+     * field in the theme. The default header style alone leaves the theme omitted.
+     * previous_attributes.theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+     * previous_attributes.theme.anyOf[2] (Value): null. previous_attributes.tip (Optional): {@link
      * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the buyer.
      * previous_attributes.tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}.
      * previous_attributes.tip.anyOf[2] (Value): null. previous_attributes.type (Optional): string
@@ -5641,12 +5436,12 @@ export type CheckoutSessionExpiredInstalledMerchantsEvent = (Exclude<PartnerWebh
          * The resource snapshot, without expansions. Webhooks omit these fields:
          * `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`,
          * `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`,
-         * `can_identify_customer`, `can_apply_customer_prices`, `can_retry_refunded_signup`,
-         * `can_save_payment_method`, `save_payment_method_types`,
-         * `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`,
-         * `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`,
-         * `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`,
-         * `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.
+         * `can_identify_customer`, `can_apply_customer_prices`, `can_save_payment_method`,
+         * `save_payment_method_types`, `save_payment_method_requires_verification`,
+         * `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`,
+         * `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`,
+         * `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`,
+         * `platform_fee`, `customer_account_url`.
          */
         "object": WebhookCheckoutSession;
         /**
@@ -5785,25 +5580,14 @@ export type CheckoutSessionExpiredInstalledMerchantsEvent = (Exclude<PartnerWebh
          * challenge. Omitted from lists, webhooks, expanded resources, and delivery selection
          * results. gift_card_challenge.anyOf[1] (Value): {@link
          * CheckoutGiftCardChallengePreviousAttributes}. gift_card_challenge.anyOf[2] (Value):
-         * null. inventory_availability (Optional): {@link
-         * LicenseKeyInventoryAvailabilityPreviousAttributes} or null. Stock for order lines that
-         * use imported license keys. Returned when reading an open or partially paid checkout
-         * session or launching an open session, while the order remains open and has not been paid
-         * in full. Keys held for the order count as available. For each pool, Flint divides
-         * available keys by the most keys any one line needs per unit, then rounds down.
-         * Components of a bundle that use the same pool count together. Flint checks each pool
-         * against the order's total demand. It reports the pool with the fewest purchase units
-         * within the highest-priority status, in order of out_of_stock, low_stock, then in_stock.
-         * This check holds no stock. inventory_availability.anyOf[1] (Value): {@link
-         * LicenseKeyInventoryAvailabilityPreviousAttributes}. inventory_availability.anyOf[2]
-         * (Value): null. inventory_reservation_ids (Optional): Array of string or null. Immutable
-         * cart hold IDs authorized by the merchant at session creation. Omitted when empty and
-         * from checkout-credential responses. Buyer and merchant delivery requests that omit IDs
-         * use eligible bound holds; explicit merchant IDs replace the binding for that request.
-         * First adopter wins when sessions share a hold. Invalidated or otherwise ended sessions
-         * cannot adopt stock, and replacements never inherit the binding. Unused cart units retain
-         * their own release and expiration lifecycle. inventory_reservation_ids.anyOf[1] (Value):
-         * Array of string. Immutable cart hold IDs authorized by the merchant at session creation.
+         * null. inventory_reservation_ids (Optional): Array of string or null. Immutable cart hold
+         * IDs authorized by the merchant at session creation. Omitted when empty and from
+         * checkout-credential responses. Buyer and merchant delivery requests that omit IDs use
+         * eligible bound holds; explicit merchant IDs replace the binding for that request. First
+         * adopter wins when sessions share a hold. Invalidated or otherwise ended sessions cannot
+         * adopt stock, and replacements never inherit the binding. Unused cart units retain their
+         * own release and expiration lifecycle. inventory_reservation_ids.anyOf[1] (Value): Array
+         * of string. Immutable cart hold IDs authorized by the merchant at session creation.
          * Omitted when empty and from checkout-credential responses. Buyer and merchant delivery
          * requests that omit IDs use eligible bound holds; explicit merchant IDs replace the
          * binding for that request. First adopter wins when sessions share a hold. Invalidated or
@@ -5910,17 +5694,19 @@ export type CheckoutSessionExpiredInstalledMerchantsEvent = (Exclude<PartnerWebh
          * CheckoutProblemResourcePreviousAttributes} or null. Named conditions that affect
          * checkout completion. Follow each problem's remediation action instead of reconstructing
          * delivery lifecycle rules in the client. payment_in_progress means another payment for
-         * the order must finish before this checkout can complete. When Flint cannot read the
-         * checkout's delivery, the read still succeeds and reports delivery_unreadable; its
-         * remediation says whether reading the session again can succeed, and its next action's
-         * reason_code names the error. problems.anyOf[1] (Value): Array of {@link
-         * CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
+         * the order must finish before this checkout can complete. out_of_stock means the order's
+         * requested quantities exceed the stock available as of this read; webhooks omit it. When
+         * Flint cannot read the checkout's delivery, the read still succeeds and reports
+         * delivery_unreadable; its remediation says whether reading the session again can succeed,
+         * and its next action's reason_code names the error. problems.anyOf[1] (Value): Array of
+         * {@link CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
          * completion. Follow each problem's remediation action instead of reconstructing delivery
          * lifecycle rules in the client. payment_in_progress means another payment for the order
-         * must finish before this checkout can complete. When Flint cannot read the checkout's
-         * delivery, the read still succeeds and reports delivery_unreadable; its remediation says
-         * whether reading the session again can succeed, and its next action's reason_code names
-         * the error. problems.anyOf[1][] (Value): {@link
+         * must finish before this checkout can complete. out_of_stock means the order's requested
+         * quantities exceed the stock available as of this read; webhooks omit it. When Flint
+         * cannot read the checkout's delivery, the read still succeeds and reports
+         * delivery_unreadable; its remediation says whether reading the session again can succeed,
+         * and its next action's reason_code names the error. problems.anyOf[1][] (Value): {@link
          * CheckoutProblemResourcePreviousAttributes}. problems.anyOf[2] (Value): null.
          * promotion_config (Optional): {@link CheckoutPromotionConfigPreviousAttributes} or null.
          * Whether automatic promotions apply to this session and whether the buyer can enter
@@ -6023,10 +5809,11 @@ export type CheckoutSessionExpiredInstalledMerchantsEvent = (Exclude<PartnerWebh
          * "invoice_paid_elsewhere", "invoice_voided", "invoice_uncollectible",
          * "invoice_balance_changed", "placed_on_account". terminal_reason.anyOf[2] (Value): null.
          * theme (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout
-         * renders with: your branding settings, with the session's `title`, `primary_color`, and
-         * `accent_color` over them. A session sets only those three; the other fields come from
-         * branding settings. Omitted when neither sets a value. theme.anyOf[1] (Value): {@link
-         * CheckoutThemePreviousAttributes}. theme.anyOf[2] (Value): null. tip (Optional): {@link
+         * renders with: your branding settings at creation, with the session's `title`,
+         * `primary_color`, and `accent_color` over them. A session sets only those three. A logo
+         * choice can be the only field in the theme. The default header style alone leaves the
+         * theme omitted. theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+         * theme.anyOf[2] (Value): null. tip (Optional): {@link
          * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the
          * buyer. tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}. tip.anyOf[2]
          * (Value): null. type (Optional): string or null. What the session collects payment for,
@@ -6226,19 +6013,6 @@ export type CheckoutSessionExpiredInstalledMerchantsEvent = (Exclude<PartnerWebh
              */
             "gift_card_challenge"?: ((CheckoutGiftCardChallengePreviousAttributes) | (null));
             /**
-             * Stock for order lines that use imported license keys. Returned when reading an open
-             * or partially paid checkout session or launching an open session, while the order
-             * remains open and has not been paid in full. Keys held for the order count as
-             * available. For each pool, Flint divides available keys by the most keys any one line
-             * needs per unit, then rounds down. Components of a bundle that use the same pool
-             * count together. Flint checks each pool against the order's total demand. It reports
-             * the pool with the fewest purchase units within the highest-priority status, in order
-             * of out_of_stock, low_stock, then in_stock. This check holds no stock. anyOf[1]
-             * (Value): {@link LicenseKeyInventoryAvailabilityPreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "inventory_availability"?: ((LicenseKeyInventoryAvailabilityPreviousAttributes) | (null));
-            /**
              * Immutable cart hold IDs authorized by the merchant at session creation. Omitted when
              * empty and from checkout-credential responses. Buyer and merchant delivery requests
              * that omit IDs use eligible bound holds; explicit merchant IDs replace the binding
@@ -6400,18 +6174,20 @@ export type CheckoutSessionExpiredInstalledMerchantsEvent = (Exclude<PartnerWebh
              * Named conditions that affect checkout completion. Follow each problem's remediation
              * action instead of reconstructing delivery lifecycle rules in the client.
              * payment_in_progress means another payment for the order must finish before this
-             * checkout can complete. When Flint cannot read the checkout's delivery, the read
-             * still succeeds and reports delivery_unreadable; its remediation says whether reading
-             * the session again can succeed, and its next action's reason_code names the error.
-             * anyOf[1] (Value): Array of {@link CheckoutProblemResourcePreviousAttributes}. Named
-             * conditions that affect checkout completion. Follow each problem's remediation action
-             * instead of reconstructing delivery lifecycle rules in the client.
-             * payment_in_progress means another payment for the order must finish before this
-             * checkout can complete. When Flint cannot read the checkout's delivery, the read
-             * still succeeds and reports delivery_unreadable; its remediation says whether reading
-             * the session again can succeed, and its next action's reason_code names the error.
-             * anyOf[1][] (Value): {@link CheckoutProblemResourcePreviousAttributes}. anyOf[2]
-             * (Value): null.
+             * checkout can complete. out_of_stock means the order's requested quantities exceed
+             * the stock available as of this read; webhooks omit it. When Flint cannot read the
+             * checkout's delivery, the read still succeeds and reports delivery_unreadable; its
+             * remediation says whether reading the session again can succeed, and its next
+             * action's reason_code names the error. anyOf[1] (Value): Array of {@link
+             * CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
+             * completion. Follow each problem's remediation action instead of reconstructing
+             * delivery lifecycle rules in the client. payment_in_progress means another payment
+             * for the order must finish before this checkout can complete. out_of_stock means the
+             * order's requested quantities exceed the stock available as of this read; webhooks
+             * omit it. When Flint cannot read the checkout's delivery, the read still succeeds and
+             * reports delivery_unreadable; its remediation says whether reading the session again
+             * can succeed, and its next action's reason_code names the error. anyOf[1][] (Value):
+             * {@link CheckoutProblemResourcePreviousAttributes}. anyOf[2] (Value): null.
              */
             "problems"?: ((Array<CheckoutProblemResourcePreviousAttributes>) | (null));
             /**
@@ -6567,10 +6343,11 @@ export type CheckoutSessionExpiredInstalledMerchantsEvent = (Exclude<PartnerWebh
                 | (string & {}))
                 | (null));
             /**
-             * The theme checkout renders with: your branding settings, with the session's `title`,
-             * `primary_color`, and `accent_color` over them. A session sets only those three; the
-             * other fields come from branding settings. Omitted when neither sets a value.
-             * anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
+             * The theme checkout renders with: your branding settings at creation, with the
+             * session's `title`, `primary_color`, and `accent_color` over them. A session sets
+             * only those three. A logo choice can be the only field in the theme. The default
+             * header style alone leaves the theme omitted. anyOf[1] (Value): {@link
+             * CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
              */
             "theme"?: ((CheckoutThemePreviousAttributes) | (null));
             /**
@@ -6651,22 +6428,22 @@ export type CheckoutSessionExpiredMerchantEvent = (Exclude<MerchantWebhookEnvelo
      * expansions. Webhooks omit these fields: `can_place_on_account`,
      * `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`,
      * `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`,
-     * `can_apply_customer_prices`, `can_retry_refunded_signup`, `can_save_payment_method`,
-     * `save_payment_method_types`, `save_payment_method_requires_verification`,
-     * `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`,
-     * `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`,
-     * `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`,
-     * `customer_account_url`. previous_attributes (Optional): object. Previous values of changed
-     * top-level fields in data.object, at this delivery's API version. Nested changes include the
-     * whole previous top-level value. A value is null when the field was absent before the change.
-     * Omitted when Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.active_payment_attempt (Optional): {@link
-     * WebhookSnapshotOrderPaymentAttemptPreviousAttributes} or null. The payment attempt now
-     * collecting this checkout's order, the same attempt as the order's active_payment_attempt.
-     * Read it to recover after losing a pay response, and resume it only when is_resumable is
-     * true. Omitted when no attempt is active. Pending actions that open a URL are left out; the
-     * pay response carries them. previous_attributes.active_payment_attempt.anyOf[1] (Value):
-     * {@link WebhookSnapshotOrderPaymentAttemptPreviousAttributes}.
+     * `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`,
+     * `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`,
+     * `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`,
+     * `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`,
+     * `payment_link_image`, `platform_fee`, `customer_account_url`. previous_attributes
+     * (Optional): object. Previous values of changed top-level fields in data.object, at this
+     * delivery's API version. Nested changes include the whole previous top-level value. A value
+     * is null when the field was absent before the change. Omitted when Flint did not record the
+     * previous state, including synthetic test events. previous_attributes.active_payment_attempt
+     * (Optional): {@link WebhookSnapshotOrderPaymentAttemptPreviousAttributes} or null. The
+     * payment attempt now collecting this checkout's order, the same attempt as the order's
+     * active_payment_attempt. Read it to recover after losing a pay response, and resume it only
+     * when is_resumable is true. Omitted when no attempt is active. Pending actions that open a
+     * URL are left out; the pay response carries them.
+     * previous_attributes.active_payment_attempt.anyOf[1] (Value): {@link
+     * WebhookSnapshotOrderPaymentAttemptPreviousAttributes}.
      * previous_attributes.active_payment_attempt.anyOf[2] (Value): null.
      * previous_attributes.buyer_contact (Optional): {@link CheckoutBuyerContactPreviousAttributes}
      * or null. Contact the buyer entered in checkout before paying, saved with the session's
@@ -6805,18 +6582,6 @@ export type CheckoutSessionExpiredMerchantEvent = (Exclude<MerchantWebhookEnvelo
      * resources, and delivery selection results. previous_attributes.gift_card_challenge.anyOf[1]
      * (Value): {@link CheckoutGiftCardChallengePreviousAttributes}.
      * previous_attributes.gift_card_challenge.anyOf[2] (Value): null.
-     * previous_attributes.inventory_availability (Optional): {@link
-     * LicenseKeyInventoryAvailabilityPreviousAttributes} or null. Stock for order lines that use
-     * imported license keys. Returned when reading an open or partially paid checkout session or
-     * launching an open session, while the order remains open and has not been paid in full. Keys
-     * held for the order count as available. For each pool, Flint divides available keys by the
-     * most keys any one line needs per unit, then rounds down. Components of a bundle that use the
-     * same pool count together. Flint checks each pool against the order's total demand. It
-     * reports the pool with the fewest purchase units within the highest-priority status, in order
-     * of out_of_stock, low_stock, then in_stock. This check holds no stock.
-     * previous_attributes.inventory_availability.anyOf[1] (Value): {@link
-     * LicenseKeyInventoryAvailabilityPreviousAttributes}.
-     * previous_attributes.inventory_availability.anyOf[2] (Value): null.
      * previous_attributes.inventory_reservation_ids (Optional): Array of string or null. Immutable
      * cart hold IDs authorized by the merchant at session creation. Omitted when empty and from
      * checkout-credential responses. Buyer and merchant delivery requests that omit IDs use
@@ -6945,21 +6710,23 @@ export type CheckoutSessionExpiredMerchantEvent = (Exclude<MerchantWebhookEnvelo
      * Array of {@link CheckoutProblemResourcePreviousAttributes} or null. Named conditions that
      * affect checkout completion. Follow each problem's remediation action instead of
      * reconstructing delivery lifecycle rules in the client. payment_in_progress means another
-     * payment for the order must finish before this checkout can complete. When Flint cannot read
-     * the checkout's delivery, the read still succeeds and reports delivery_unreadable; its
-     * remediation says whether reading the session again can succeed, and its next action's
-     * reason_code names the error. previous_attributes.problems.anyOf[1] (Value): Array of {@link
-     * CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
-     * completion. Follow each problem's remediation action instead of reconstructing delivery
-     * lifecycle rules in the client. payment_in_progress means another payment for the order must
-     * finish before this checkout can complete. When Flint cannot read the checkout's delivery,
-     * the read still succeeds and reports delivery_unreadable; its remediation says whether
-     * reading the session again can succeed, and its next action's reason_code names the error.
-     * previous_attributes.problems.anyOf[1][] (Value): {@link
-     * CheckoutProblemResourcePreviousAttributes}. previous_attributes.problems.anyOf[2] (Value):
-     * null. previous_attributes.promotion_config (Optional): {@link
-     * CheckoutPromotionConfigPreviousAttributes} or null. Whether automatic promotions apply to
-     * this session and whether the buyer can enter promotion codes.
+     * payment for the order must finish before this checkout can complete. out_of_stock means the
+     * order's requested quantities exceed the stock available as of this read; webhooks omit it.
+     * When Flint cannot read the checkout's delivery, the read still succeeds and reports
+     * delivery_unreadable; its remediation says whether reading the session again can succeed, and
+     * its next action's reason_code names the error. previous_attributes.problems.anyOf[1]
+     * (Value): Array of {@link CheckoutProblemResourcePreviousAttributes}. Named conditions that
+     * affect checkout completion. Follow each problem's remediation action instead of
+     * reconstructing delivery lifecycle rules in the client. payment_in_progress means another
+     * payment for the order must finish before this checkout can complete. out_of_stock means the
+     * order's requested quantities exceed the stock available as of this read; webhooks omit it.
+     * When Flint cannot read the checkout's delivery, the read still succeeds and reports
+     * delivery_unreadable; its remediation says whether reading the session again can succeed, and
+     * its next action's reason_code names the error. previous_attributes.problems.anyOf[1][]
+     * (Value): {@link CheckoutProblemResourcePreviousAttributes}.
+     * previous_attributes.problems.anyOf[2] (Value): null. previous_attributes.promotion_config
+     * (Optional): {@link CheckoutPromotionConfigPreviousAttributes} or null. Whether automatic
+     * promotions apply to this session and whether the buyer can enter promotion codes.
      * previous_attributes.promotion_config.anyOf[1] (Value): {@link
      * CheckoutPromotionConfigPreviousAttributes}. previous_attributes.promotion_config.anyOf[2]
      * (Value): null. previous_attributes.redirects (Optional): {@link
@@ -7071,11 +6838,11 @@ export type CheckoutSessionExpiredMerchantEvent = (Exclude<MerchantWebhookEnvelo
      * "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
      * previous_attributes.terminal_reason.anyOf[2] (Value): null. previous_attributes.theme
      * (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout renders
-     * with: your branding settings, with the session's `title`, `primary_color`, and
-     * `accent_color` over them. A session sets only those three; the other fields come from
-     * branding settings. Omitted when neither sets a value. previous_attributes.theme.anyOf[1]
-     * (Value): {@link CheckoutThemePreviousAttributes}. previous_attributes.theme.anyOf[2]
-     * (Value): null. previous_attributes.tip (Optional): {@link
+     * with: your branding settings at creation, with the session's `title`, `primary_color`, and
+     * `accent_color` over them. A session sets only those three. A logo choice can be the only
+     * field in the theme. The default header style alone leaves the theme omitted.
+     * previous_attributes.theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+     * previous_attributes.theme.anyOf[2] (Value): null. previous_attributes.tip (Optional): {@link
      * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the buyer.
      * previous_attributes.tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}.
      * previous_attributes.tip.anyOf[2] (Value): null. previous_attributes.type (Optional): string
@@ -7099,12 +6866,12 @@ export type CheckoutSessionExpiredMerchantEvent = (Exclude<MerchantWebhookEnvelo
          * The resource snapshot, without expansions. Webhooks omit these fields:
          * `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`,
          * `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`,
-         * `can_identify_customer`, `can_apply_customer_prices`, `can_retry_refunded_signup`,
-         * `can_save_payment_method`, `save_payment_method_types`,
-         * `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`,
-         * `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`,
-         * `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`,
-         * `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.
+         * `can_identify_customer`, `can_apply_customer_prices`, `can_save_payment_method`,
+         * `save_payment_method_types`, `save_payment_method_requires_verification`,
+         * `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`,
+         * `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`,
+         * `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`,
+         * `platform_fee`, `customer_account_url`.
          */
         "object": WebhookCheckoutSession;
         /**
@@ -7243,25 +7010,14 @@ export type CheckoutSessionExpiredMerchantEvent = (Exclude<MerchantWebhookEnvelo
          * challenge. Omitted from lists, webhooks, expanded resources, and delivery selection
          * results. gift_card_challenge.anyOf[1] (Value): {@link
          * CheckoutGiftCardChallengePreviousAttributes}. gift_card_challenge.anyOf[2] (Value):
-         * null. inventory_availability (Optional): {@link
-         * LicenseKeyInventoryAvailabilityPreviousAttributes} or null. Stock for order lines that
-         * use imported license keys. Returned when reading an open or partially paid checkout
-         * session or launching an open session, while the order remains open and has not been paid
-         * in full. Keys held for the order count as available. For each pool, Flint divides
-         * available keys by the most keys any one line needs per unit, then rounds down.
-         * Components of a bundle that use the same pool count together. Flint checks each pool
-         * against the order's total demand. It reports the pool with the fewest purchase units
-         * within the highest-priority status, in order of out_of_stock, low_stock, then in_stock.
-         * This check holds no stock. inventory_availability.anyOf[1] (Value): {@link
-         * LicenseKeyInventoryAvailabilityPreviousAttributes}. inventory_availability.anyOf[2]
-         * (Value): null. inventory_reservation_ids (Optional): Array of string or null. Immutable
-         * cart hold IDs authorized by the merchant at session creation. Omitted when empty and
-         * from checkout-credential responses. Buyer and merchant delivery requests that omit IDs
-         * use eligible bound holds; explicit merchant IDs replace the binding for that request.
-         * First adopter wins when sessions share a hold. Invalidated or otherwise ended sessions
-         * cannot adopt stock, and replacements never inherit the binding. Unused cart units retain
-         * their own release and expiration lifecycle. inventory_reservation_ids.anyOf[1] (Value):
-         * Array of string. Immutable cart hold IDs authorized by the merchant at session creation.
+         * null. inventory_reservation_ids (Optional): Array of string or null. Immutable cart hold
+         * IDs authorized by the merchant at session creation. Omitted when empty and from
+         * checkout-credential responses. Buyer and merchant delivery requests that omit IDs use
+         * eligible bound holds; explicit merchant IDs replace the binding for that request. First
+         * adopter wins when sessions share a hold. Invalidated or otherwise ended sessions cannot
+         * adopt stock, and replacements never inherit the binding. Unused cart units retain their
+         * own release and expiration lifecycle. inventory_reservation_ids.anyOf[1] (Value): Array
+         * of string. Immutable cart hold IDs authorized by the merchant at session creation.
          * Omitted when empty and from checkout-credential responses. Buyer and merchant delivery
          * requests that omit IDs use eligible bound holds; explicit merchant IDs replace the
          * binding for that request. First adopter wins when sessions share a hold. Invalidated or
@@ -7368,17 +7124,19 @@ export type CheckoutSessionExpiredMerchantEvent = (Exclude<MerchantWebhookEnvelo
          * CheckoutProblemResourcePreviousAttributes} or null. Named conditions that affect
          * checkout completion. Follow each problem's remediation action instead of reconstructing
          * delivery lifecycle rules in the client. payment_in_progress means another payment for
-         * the order must finish before this checkout can complete. When Flint cannot read the
-         * checkout's delivery, the read still succeeds and reports delivery_unreadable; its
-         * remediation says whether reading the session again can succeed, and its next action's
-         * reason_code names the error. problems.anyOf[1] (Value): Array of {@link
-         * CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
+         * the order must finish before this checkout can complete. out_of_stock means the order's
+         * requested quantities exceed the stock available as of this read; webhooks omit it. When
+         * Flint cannot read the checkout's delivery, the read still succeeds and reports
+         * delivery_unreadable; its remediation says whether reading the session again can succeed,
+         * and its next action's reason_code names the error. problems.anyOf[1] (Value): Array of
+         * {@link CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
          * completion. Follow each problem's remediation action instead of reconstructing delivery
          * lifecycle rules in the client. payment_in_progress means another payment for the order
-         * must finish before this checkout can complete. When Flint cannot read the checkout's
-         * delivery, the read still succeeds and reports delivery_unreadable; its remediation says
-         * whether reading the session again can succeed, and its next action's reason_code names
-         * the error. problems.anyOf[1][] (Value): {@link
+         * must finish before this checkout can complete. out_of_stock means the order's requested
+         * quantities exceed the stock available as of this read; webhooks omit it. When Flint
+         * cannot read the checkout's delivery, the read still succeeds and reports
+         * delivery_unreadable; its remediation says whether reading the session again can succeed,
+         * and its next action's reason_code names the error. problems.anyOf[1][] (Value): {@link
          * CheckoutProblemResourcePreviousAttributes}. problems.anyOf[2] (Value): null.
          * promotion_config (Optional): {@link CheckoutPromotionConfigPreviousAttributes} or null.
          * Whether automatic promotions apply to this session and whether the buyer can enter
@@ -7481,10 +7239,11 @@ export type CheckoutSessionExpiredMerchantEvent = (Exclude<MerchantWebhookEnvelo
          * "invoice_paid_elsewhere", "invoice_voided", "invoice_uncollectible",
          * "invoice_balance_changed", "placed_on_account". terminal_reason.anyOf[2] (Value): null.
          * theme (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout
-         * renders with: your branding settings, with the session's `title`, `primary_color`, and
-         * `accent_color` over them. A session sets only those three; the other fields come from
-         * branding settings. Omitted when neither sets a value. theme.anyOf[1] (Value): {@link
-         * CheckoutThemePreviousAttributes}. theme.anyOf[2] (Value): null. tip (Optional): {@link
+         * renders with: your branding settings at creation, with the session's `title`,
+         * `primary_color`, and `accent_color` over them. A session sets only those three. A logo
+         * choice can be the only field in the theme. The default header style alone leaves the
+         * theme omitted. theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+         * theme.anyOf[2] (Value): null. tip (Optional): {@link
          * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the
          * buyer. tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}. tip.anyOf[2]
          * (Value): null. type (Optional): string or null. What the session collects payment for,
@@ -7684,19 +7443,6 @@ export type CheckoutSessionExpiredMerchantEvent = (Exclude<MerchantWebhookEnvelo
              */
             "gift_card_challenge"?: ((CheckoutGiftCardChallengePreviousAttributes) | (null));
             /**
-             * Stock for order lines that use imported license keys. Returned when reading an open
-             * or partially paid checkout session or launching an open session, while the order
-             * remains open and has not been paid in full. Keys held for the order count as
-             * available. For each pool, Flint divides available keys by the most keys any one line
-             * needs per unit, then rounds down. Components of a bundle that use the same pool
-             * count together. Flint checks each pool against the order's total demand. It reports
-             * the pool with the fewest purchase units within the highest-priority status, in order
-             * of out_of_stock, low_stock, then in_stock. This check holds no stock. anyOf[1]
-             * (Value): {@link LicenseKeyInventoryAvailabilityPreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "inventory_availability"?: ((LicenseKeyInventoryAvailabilityPreviousAttributes) | (null));
-            /**
              * Immutable cart hold IDs authorized by the merchant at session creation. Omitted when
              * empty and from checkout-credential responses. Buyer and merchant delivery requests
              * that omit IDs use eligible bound holds; explicit merchant IDs replace the binding
@@ -7858,18 +7604,20 @@ export type CheckoutSessionExpiredMerchantEvent = (Exclude<MerchantWebhookEnvelo
              * Named conditions that affect checkout completion. Follow each problem's remediation
              * action instead of reconstructing delivery lifecycle rules in the client.
              * payment_in_progress means another payment for the order must finish before this
-             * checkout can complete. When Flint cannot read the checkout's delivery, the read
-             * still succeeds and reports delivery_unreadable; its remediation says whether reading
-             * the session again can succeed, and its next action's reason_code names the error.
-             * anyOf[1] (Value): Array of {@link CheckoutProblemResourcePreviousAttributes}. Named
-             * conditions that affect checkout completion. Follow each problem's remediation action
-             * instead of reconstructing delivery lifecycle rules in the client.
-             * payment_in_progress means another payment for the order must finish before this
-             * checkout can complete. When Flint cannot read the checkout's delivery, the read
-             * still succeeds and reports delivery_unreadable; its remediation says whether reading
-             * the session again can succeed, and its next action's reason_code names the error.
-             * anyOf[1][] (Value): {@link CheckoutProblemResourcePreviousAttributes}. anyOf[2]
-             * (Value): null.
+             * checkout can complete. out_of_stock means the order's requested quantities exceed
+             * the stock available as of this read; webhooks omit it. When Flint cannot read the
+             * checkout's delivery, the read still succeeds and reports delivery_unreadable; its
+             * remediation says whether reading the session again can succeed, and its next
+             * action's reason_code names the error. anyOf[1] (Value): Array of {@link
+             * CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
+             * completion. Follow each problem's remediation action instead of reconstructing
+             * delivery lifecycle rules in the client. payment_in_progress means another payment
+             * for the order must finish before this checkout can complete. out_of_stock means the
+             * order's requested quantities exceed the stock available as of this read; webhooks
+             * omit it. When Flint cannot read the checkout's delivery, the read still succeeds and
+             * reports delivery_unreadable; its remediation says whether reading the session again
+             * can succeed, and its next action's reason_code names the error. anyOf[1][] (Value):
+             * {@link CheckoutProblemResourcePreviousAttributes}. anyOf[2] (Value): null.
              */
             "problems"?: ((Array<CheckoutProblemResourcePreviousAttributes>) | (null));
             /**
@@ -8025,10 +7773,11 @@ export type CheckoutSessionExpiredMerchantEvent = (Exclude<MerchantWebhookEnvelo
                 | (string & {}))
                 | (null));
             /**
-             * The theme checkout renders with: your branding settings, with the session's `title`,
-             * `primary_color`, and `accent_color` over them. A session sets only those three; the
-             * other fields come from branding settings. Omitted when neither sets a value.
-             * anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
+             * The theme checkout renders with: your branding settings at creation, with the
+             * session's `title`, `primary_color`, and `accent_color` over them. A session sets
+             * only those three. A logo choice can be the only field in the theme. The default
+             * header style alone leaves the theme omitted. anyOf[1] (Value): {@link
+             * CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
              */
             "theme"?: ((CheckoutThemePreviousAttributes) | (null));
             /**
@@ -8093,7 +7842,6 @@ export type CheckoutSessionInvalidatedEvent = ((((Exclude<MerchantWebhookEnvelop
             "expires_in_seconds"?: ((number) | (null));
             "external_reference_id"?: ((string) | (null));
             "gift_card_challenge"?: ((CheckoutGiftCardChallengePreviousAttributes) | (null));
-            "inventory_availability"?: ((LicenseKeyInventoryAvailabilityPreviousAttributes) | (null));
             "inventory_reservation_ids"?: ((Array<string>) | (null));
             "invoice"?: ((ExpandedInvoiceSummaryPreviousAttributes) | (null));
             "invoice_id"?: ((string) | (null));
@@ -8183,7 +7931,6 @@ export type CheckoutSessionInvalidatedEvent = ((((Exclude<MerchantWebhookEnvelop
             "expires_in_seconds"?: ((number) | (null));
             "external_reference_id"?: ((string) | (null));
             "gift_card_challenge"?: ((CheckoutGiftCardChallengePreviousAttributes) | (null));
-            "inventory_availability"?: ((LicenseKeyInventoryAvailabilityPreviousAttributes) | (null));
             "inventory_reservation_ids"?: ((Array<string>) | (null));
             "invoice"?: ((ExpandedInvoiceSummaryPreviousAttributes) | (null));
             "invoice_id"?: ((string) | (null));
@@ -8265,22 +8012,22 @@ export type CheckoutSessionInvalidatedInstalledMerchantsEvent = (Exclude<Partner
      * expansions. Webhooks omit these fields: `can_place_on_account`,
      * `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`,
      * `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`,
-     * `can_apply_customer_prices`, `can_retry_refunded_signup`, `can_save_payment_method`,
-     * `save_payment_method_types`, `save_payment_method_requires_verification`,
-     * `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`,
-     * `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`,
-     * `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`,
-     * `customer_account_url`. previous_attributes (Optional): object. Previous values of changed
-     * top-level fields in data.object, at this delivery's API version. Nested changes include the
-     * whole previous top-level value. A value is null when the field was absent before the change.
-     * Omitted when Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.active_payment_attempt (Optional): {@link
-     * WebhookSnapshotOrderPaymentAttemptPreviousAttributes} or null. The payment attempt now
-     * collecting this checkout's order, the same attempt as the order's active_payment_attempt.
-     * Read it to recover after losing a pay response, and resume it only when is_resumable is
-     * true. Omitted when no attempt is active. Pending actions that open a URL are left out; the
-     * pay response carries them. previous_attributes.active_payment_attempt.anyOf[1] (Value):
-     * {@link WebhookSnapshotOrderPaymentAttemptPreviousAttributes}.
+     * `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`,
+     * `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`,
+     * `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`,
+     * `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`,
+     * `payment_link_image`, `platform_fee`, `customer_account_url`. previous_attributes
+     * (Optional): object. Previous values of changed top-level fields in data.object, at this
+     * delivery's API version. Nested changes include the whole previous top-level value. A value
+     * is null when the field was absent before the change. Omitted when Flint did not record the
+     * previous state, including synthetic test events. previous_attributes.active_payment_attempt
+     * (Optional): {@link WebhookSnapshotOrderPaymentAttemptPreviousAttributes} or null. The
+     * payment attempt now collecting this checkout's order, the same attempt as the order's
+     * active_payment_attempt. Read it to recover after losing a pay response, and resume it only
+     * when is_resumable is true. Omitted when no attempt is active. Pending actions that open a
+     * URL are left out; the pay response carries them.
+     * previous_attributes.active_payment_attempt.anyOf[1] (Value): {@link
+     * WebhookSnapshotOrderPaymentAttemptPreviousAttributes}.
      * previous_attributes.active_payment_attempt.anyOf[2] (Value): null.
      * previous_attributes.buyer_contact (Optional): {@link CheckoutBuyerContactPreviousAttributes}
      * or null. Contact the buyer entered in checkout before paying, saved with the session's
@@ -8419,18 +8166,6 @@ export type CheckoutSessionInvalidatedInstalledMerchantsEvent = (Exclude<Partner
      * resources, and delivery selection results. previous_attributes.gift_card_challenge.anyOf[1]
      * (Value): {@link CheckoutGiftCardChallengePreviousAttributes}.
      * previous_attributes.gift_card_challenge.anyOf[2] (Value): null.
-     * previous_attributes.inventory_availability (Optional): {@link
-     * LicenseKeyInventoryAvailabilityPreviousAttributes} or null. Stock for order lines that use
-     * imported license keys. Returned when reading an open or partially paid checkout session or
-     * launching an open session, while the order remains open and has not been paid in full. Keys
-     * held for the order count as available. For each pool, Flint divides available keys by the
-     * most keys any one line needs per unit, then rounds down. Components of a bundle that use the
-     * same pool count together. Flint checks each pool against the order's total demand. It
-     * reports the pool with the fewest purchase units within the highest-priority status, in order
-     * of out_of_stock, low_stock, then in_stock. This check holds no stock.
-     * previous_attributes.inventory_availability.anyOf[1] (Value): {@link
-     * LicenseKeyInventoryAvailabilityPreviousAttributes}.
-     * previous_attributes.inventory_availability.anyOf[2] (Value): null.
      * previous_attributes.inventory_reservation_ids (Optional): Array of string or null. Immutable
      * cart hold IDs authorized by the merchant at session creation. Omitted when empty and from
      * checkout-credential responses. Buyer and merchant delivery requests that omit IDs use
@@ -8559,21 +8294,23 @@ export type CheckoutSessionInvalidatedInstalledMerchantsEvent = (Exclude<Partner
      * Array of {@link CheckoutProblemResourcePreviousAttributes} or null. Named conditions that
      * affect checkout completion. Follow each problem's remediation action instead of
      * reconstructing delivery lifecycle rules in the client. payment_in_progress means another
-     * payment for the order must finish before this checkout can complete. When Flint cannot read
-     * the checkout's delivery, the read still succeeds and reports delivery_unreadable; its
-     * remediation says whether reading the session again can succeed, and its next action's
-     * reason_code names the error. previous_attributes.problems.anyOf[1] (Value): Array of {@link
-     * CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
-     * completion. Follow each problem's remediation action instead of reconstructing delivery
-     * lifecycle rules in the client. payment_in_progress means another payment for the order must
-     * finish before this checkout can complete. When Flint cannot read the checkout's delivery,
-     * the read still succeeds and reports delivery_unreadable; its remediation says whether
-     * reading the session again can succeed, and its next action's reason_code names the error.
-     * previous_attributes.problems.anyOf[1][] (Value): {@link
-     * CheckoutProblemResourcePreviousAttributes}. previous_attributes.problems.anyOf[2] (Value):
-     * null. previous_attributes.promotion_config (Optional): {@link
-     * CheckoutPromotionConfigPreviousAttributes} or null. Whether automatic promotions apply to
-     * this session and whether the buyer can enter promotion codes.
+     * payment for the order must finish before this checkout can complete. out_of_stock means the
+     * order's requested quantities exceed the stock available as of this read; webhooks omit it.
+     * When Flint cannot read the checkout's delivery, the read still succeeds and reports
+     * delivery_unreadable; its remediation says whether reading the session again can succeed, and
+     * its next action's reason_code names the error. previous_attributes.problems.anyOf[1]
+     * (Value): Array of {@link CheckoutProblemResourcePreviousAttributes}. Named conditions that
+     * affect checkout completion. Follow each problem's remediation action instead of
+     * reconstructing delivery lifecycle rules in the client. payment_in_progress means another
+     * payment for the order must finish before this checkout can complete. out_of_stock means the
+     * order's requested quantities exceed the stock available as of this read; webhooks omit it.
+     * When Flint cannot read the checkout's delivery, the read still succeeds and reports
+     * delivery_unreadable; its remediation says whether reading the session again can succeed, and
+     * its next action's reason_code names the error. previous_attributes.problems.anyOf[1][]
+     * (Value): {@link CheckoutProblemResourcePreviousAttributes}.
+     * previous_attributes.problems.anyOf[2] (Value): null. previous_attributes.promotion_config
+     * (Optional): {@link CheckoutPromotionConfigPreviousAttributes} or null. Whether automatic
+     * promotions apply to this session and whether the buyer can enter promotion codes.
      * previous_attributes.promotion_config.anyOf[1] (Value): {@link
      * CheckoutPromotionConfigPreviousAttributes}. previous_attributes.promotion_config.anyOf[2]
      * (Value): null. previous_attributes.redirects (Optional): {@link
@@ -8685,11 +8422,11 @@ export type CheckoutSessionInvalidatedInstalledMerchantsEvent = (Exclude<Partner
      * "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
      * previous_attributes.terminal_reason.anyOf[2] (Value): null. previous_attributes.theme
      * (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout renders
-     * with: your branding settings, with the session's `title`, `primary_color`, and
-     * `accent_color` over them. A session sets only those three; the other fields come from
-     * branding settings. Omitted when neither sets a value. previous_attributes.theme.anyOf[1]
-     * (Value): {@link CheckoutThemePreviousAttributes}. previous_attributes.theme.anyOf[2]
-     * (Value): null. previous_attributes.tip (Optional): {@link
+     * with: your branding settings at creation, with the session's `title`, `primary_color`, and
+     * `accent_color` over them. A session sets only those three. A logo choice can be the only
+     * field in the theme. The default header style alone leaves the theme omitted.
+     * previous_attributes.theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+     * previous_attributes.theme.anyOf[2] (Value): null. previous_attributes.tip (Optional): {@link
      * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the buyer.
      * previous_attributes.tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}.
      * previous_attributes.tip.anyOf[2] (Value): null. previous_attributes.type (Optional): string
@@ -8713,12 +8450,12 @@ export type CheckoutSessionInvalidatedInstalledMerchantsEvent = (Exclude<Partner
          * The resource snapshot, without expansions. Webhooks omit these fields:
          * `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`,
          * `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`,
-         * `can_identify_customer`, `can_apply_customer_prices`, `can_retry_refunded_signup`,
-         * `can_save_payment_method`, `save_payment_method_types`,
-         * `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`,
-         * `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`,
-         * `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`,
-         * `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.
+         * `can_identify_customer`, `can_apply_customer_prices`, `can_save_payment_method`,
+         * `save_payment_method_types`, `save_payment_method_requires_verification`,
+         * `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`,
+         * `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`,
+         * `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`,
+         * `platform_fee`, `customer_account_url`.
          */
         "object": WebhookCheckoutSession;
         /**
@@ -8857,25 +8594,14 @@ export type CheckoutSessionInvalidatedInstalledMerchantsEvent = (Exclude<Partner
          * challenge. Omitted from lists, webhooks, expanded resources, and delivery selection
          * results. gift_card_challenge.anyOf[1] (Value): {@link
          * CheckoutGiftCardChallengePreviousAttributes}. gift_card_challenge.anyOf[2] (Value):
-         * null. inventory_availability (Optional): {@link
-         * LicenseKeyInventoryAvailabilityPreviousAttributes} or null. Stock for order lines that
-         * use imported license keys. Returned when reading an open or partially paid checkout
-         * session or launching an open session, while the order remains open and has not been paid
-         * in full. Keys held for the order count as available. For each pool, Flint divides
-         * available keys by the most keys any one line needs per unit, then rounds down.
-         * Components of a bundle that use the same pool count together. Flint checks each pool
-         * against the order's total demand. It reports the pool with the fewest purchase units
-         * within the highest-priority status, in order of out_of_stock, low_stock, then in_stock.
-         * This check holds no stock. inventory_availability.anyOf[1] (Value): {@link
-         * LicenseKeyInventoryAvailabilityPreviousAttributes}. inventory_availability.anyOf[2]
-         * (Value): null. inventory_reservation_ids (Optional): Array of string or null. Immutable
-         * cart hold IDs authorized by the merchant at session creation. Omitted when empty and
-         * from checkout-credential responses. Buyer and merchant delivery requests that omit IDs
-         * use eligible bound holds; explicit merchant IDs replace the binding for that request.
-         * First adopter wins when sessions share a hold. Invalidated or otherwise ended sessions
-         * cannot adopt stock, and replacements never inherit the binding. Unused cart units retain
-         * their own release and expiration lifecycle. inventory_reservation_ids.anyOf[1] (Value):
-         * Array of string. Immutable cart hold IDs authorized by the merchant at session creation.
+         * null. inventory_reservation_ids (Optional): Array of string or null. Immutable cart hold
+         * IDs authorized by the merchant at session creation. Omitted when empty and from
+         * checkout-credential responses. Buyer and merchant delivery requests that omit IDs use
+         * eligible bound holds; explicit merchant IDs replace the binding for that request. First
+         * adopter wins when sessions share a hold. Invalidated or otherwise ended sessions cannot
+         * adopt stock, and replacements never inherit the binding. Unused cart units retain their
+         * own release and expiration lifecycle. inventory_reservation_ids.anyOf[1] (Value): Array
+         * of string. Immutable cart hold IDs authorized by the merchant at session creation.
          * Omitted when empty and from checkout-credential responses. Buyer and merchant delivery
          * requests that omit IDs use eligible bound holds; explicit merchant IDs replace the
          * binding for that request. First adopter wins when sessions share a hold. Invalidated or
@@ -8982,17 +8708,19 @@ export type CheckoutSessionInvalidatedInstalledMerchantsEvent = (Exclude<Partner
          * CheckoutProblemResourcePreviousAttributes} or null. Named conditions that affect
          * checkout completion. Follow each problem's remediation action instead of reconstructing
          * delivery lifecycle rules in the client. payment_in_progress means another payment for
-         * the order must finish before this checkout can complete. When Flint cannot read the
-         * checkout's delivery, the read still succeeds and reports delivery_unreadable; its
-         * remediation says whether reading the session again can succeed, and its next action's
-         * reason_code names the error. problems.anyOf[1] (Value): Array of {@link
-         * CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
+         * the order must finish before this checkout can complete. out_of_stock means the order's
+         * requested quantities exceed the stock available as of this read; webhooks omit it. When
+         * Flint cannot read the checkout's delivery, the read still succeeds and reports
+         * delivery_unreadable; its remediation says whether reading the session again can succeed,
+         * and its next action's reason_code names the error. problems.anyOf[1] (Value): Array of
+         * {@link CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
          * completion. Follow each problem's remediation action instead of reconstructing delivery
          * lifecycle rules in the client. payment_in_progress means another payment for the order
-         * must finish before this checkout can complete. When Flint cannot read the checkout's
-         * delivery, the read still succeeds and reports delivery_unreadable; its remediation says
-         * whether reading the session again can succeed, and its next action's reason_code names
-         * the error. problems.anyOf[1][] (Value): {@link
+         * must finish before this checkout can complete. out_of_stock means the order's requested
+         * quantities exceed the stock available as of this read; webhooks omit it. When Flint
+         * cannot read the checkout's delivery, the read still succeeds and reports
+         * delivery_unreadable; its remediation says whether reading the session again can succeed,
+         * and its next action's reason_code names the error. problems.anyOf[1][] (Value): {@link
          * CheckoutProblemResourcePreviousAttributes}. problems.anyOf[2] (Value): null.
          * promotion_config (Optional): {@link CheckoutPromotionConfigPreviousAttributes} or null.
          * Whether automatic promotions apply to this session and whether the buyer can enter
@@ -9095,10 +8823,11 @@ export type CheckoutSessionInvalidatedInstalledMerchantsEvent = (Exclude<Partner
          * "invoice_paid_elsewhere", "invoice_voided", "invoice_uncollectible",
          * "invoice_balance_changed", "placed_on_account". terminal_reason.anyOf[2] (Value): null.
          * theme (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout
-         * renders with: your branding settings, with the session's `title`, `primary_color`, and
-         * `accent_color` over them. A session sets only those three; the other fields come from
-         * branding settings. Omitted when neither sets a value. theme.anyOf[1] (Value): {@link
-         * CheckoutThemePreviousAttributes}. theme.anyOf[2] (Value): null. tip (Optional): {@link
+         * renders with: your branding settings at creation, with the session's `title`,
+         * `primary_color`, and `accent_color` over them. A session sets only those three. A logo
+         * choice can be the only field in the theme. The default header style alone leaves the
+         * theme omitted. theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+         * theme.anyOf[2] (Value): null. tip (Optional): {@link
          * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the
          * buyer. tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}. tip.anyOf[2]
          * (Value): null. type (Optional): string or null. What the session collects payment for,
@@ -9298,19 +9027,6 @@ export type CheckoutSessionInvalidatedInstalledMerchantsEvent = (Exclude<Partner
              */
             "gift_card_challenge"?: ((CheckoutGiftCardChallengePreviousAttributes) | (null));
             /**
-             * Stock for order lines that use imported license keys. Returned when reading an open
-             * or partially paid checkout session or launching an open session, while the order
-             * remains open and has not been paid in full. Keys held for the order count as
-             * available. For each pool, Flint divides available keys by the most keys any one line
-             * needs per unit, then rounds down. Components of a bundle that use the same pool
-             * count together. Flint checks each pool against the order's total demand. It reports
-             * the pool with the fewest purchase units within the highest-priority status, in order
-             * of out_of_stock, low_stock, then in_stock. This check holds no stock. anyOf[1]
-             * (Value): {@link LicenseKeyInventoryAvailabilityPreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "inventory_availability"?: ((LicenseKeyInventoryAvailabilityPreviousAttributes) | (null));
-            /**
              * Immutable cart hold IDs authorized by the merchant at session creation. Omitted when
              * empty and from checkout-credential responses. Buyer and merchant delivery requests
              * that omit IDs use eligible bound holds; explicit merchant IDs replace the binding
@@ -9472,18 +9188,20 @@ export type CheckoutSessionInvalidatedInstalledMerchantsEvent = (Exclude<Partner
              * Named conditions that affect checkout completion. Follow each problem's remediation
              * action instead of reconstructing delivery lifecycle rules in the client.
              * payment_in_progress means another payment for the order must finish before this
-             * checkout can complete. When Flint cannot read the checkout's delivery, the read
-             * still succeeds and reports delivery_unreadable; its remediation says whether reading
-             * the session again can succeed, and its next action's reason_code names the error.
-             * anyOf[1] (Value): Array of {@link CheckoutProblemResourcePreviousAttributes}. Named
-             * conditions that affect checkout completion. Follow each problem's remediation action
-             * instead of reconstructing delivery lifecycle rules in the client.
-             * payment_in_progress means another payment for the order must finish before this
-             * checkout can complete. When Flint cannot read the checkout's delivery, the read
-             * still succeeds and reports delivery_unreadable; its remediation says whether reading
-             * the session again can succeed, and its next action's reason_code names the error.
-             * anyOf[1][] (Value): {@link CheckoutProblemResourcePreviousAttributes}. anyOf[2]
-             * (Value): null.
+             * checkout can complete. out_of_stock means the order's requested quantities exceed
+             * the stock available as of this read; webhooks omit it. When Flint cannot read the
+             * checkout's delivery, the read still succeeds and reports delivery_unreadable; its
+             * remediation says whether reading the session again can succeed, and its next
+             * action's reason_code names the error. anyOf[1] (Value): Array of {@link
+             * CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
+             * completion. Follow each problem's remediation action instead of reconstructing
+             * delivery lifecycle rules in the client. payment_in_progress means another payment
+             * for the order must finish before this checkout can complete. out_of_stock means the
+             * order's requested quantities exceed the stock available as of this read; webhooks
+             * omit it. When Flint cannot read the checkout's delivery, the read still succeeds and
+             * reports delivery_unreadable; its remediation says whether reading the session again
+             * can succeed, and its next action's reason_code names the error. anyOf[1][] (Value):
+             * {@link CheckoutProblemResourcePreviousAttributes}. anyOf[2] (Value): null.
              */
             "problems"?: ((Array<CheckoutProblemResourcePreviousAttributes>) | (null));
             /**
@@ -9639,10 +9357,11 @@ export type CheckoutSessionInvalidatedInstalledMerchantsEvent = (Exclude<Partner
                 | (string & {}))
                 | (null));
             /**
-             * The theme checkout renders with: your branding settings, with the session's `title`,
-             * `primary_color`, and `accent_color` over them. A session sets only those three; the
-             * other fields come from branding settings. Omitted when neither sets a value.
-             * anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
+             * The theme checkout renders with: your branding settings at creation, with the
+             * session's `title`, `primary_color`, and `accent_color` over them. A session sets
+             * only those three. A logo choice can be the only field in the theme. The default
+             * header style alone leaves the theme omitted. anyOf[1] (Value): {@link
+             * CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
              */
             "theme"?: ((CheckoutThemePreviousAttributes) | (null));
             /**
@@ -9723,22 +9442,22 @@ export type CheckoutSessionInvalidatedMerchantEvent = (Exclude<MerchantWebhookEn
      * expansions. Webhooks omit these fields: `can_place_on_account`,
      * `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`,
      * `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`,
-     * `can_apply_customer_prices`, `can_retry_refunded_signup`, `can_save_payment_method`,
-     * `save_payment_method_types`, `save_payment_method_requires_verification`,
-     * `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`,
-     * `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`,
-     * `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`,
-     * `customer_account_url`. previous_attributes (Optional): object. Previous values of changed
-     * top-level fields in data.object, at this delivery's API version. Nested changes include the
-     * whole previous top-level value. A value is null when the field was absent before the change.
-     * Omitted when Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.active_payment_attempt (Optional): {@link
-     * WebhookSnapshotOrderPaymentAttemptPreviousAttributes} or null. The payment attempt now
-     * collecting this checkout's order, the same attempt as the order's active_payment_attempt.
-     * Read it to recover after losing a pay response, and resume it only when is_resumable is
-     * true. Omitted when no attempt is active. Pending actions that open a URL are left out; the
-     * pay response carries them. previous_attributes.active_payment_attempt.anyOf[1] (Value):
-     * {@link WebhookSnapshotOrderPaymentAttemptPreviousAttributes}.
+     * `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`,
+     * `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`,
+     * `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`,
+     * `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`,
+     * `payment_link_image`, `platform_fee`, `customer_account_url`. previous_attributes
+     * (Optional): object. Previous values of changed top-level fields in data.object, at this
+     * delivery's API version. Nested changes include the whole previous top-level value. A value
+     * is null when the field was absent before the change. Omitted when Flint did not record the
+     * previous state, including synthetic test events. previous_attributes.active_payment_attempt
+     * (Optional): {@link WebhookSnapshotOrderPaymentAttemptPreviousAttributes} or null. The
+     * payment attempt now collecting this checkout's order, the same attempt as the order's
+     * active_payment_attempt. Read it to recover after losing a pay response, and resume it only
+     * when is_resumable is true. Omitted when no attempt is active. Pending actions that open a
+     * URL are left out; the pay response carries them.
+     * previous_attributes.active_payment_attempt.anyOf[1] (Value): {@link
+     * WebhookSnapshotOrderPaymentAttemptPreviousAttributes}.
      * previous_attributes.active_payment_attempt.anyOf[2] (Value): null.
      * previous_attributes.buyer_contact (Optional): {@link CheckoutBuyerContactPreviousAttributes}
      * or null. Contact the buyer entered in checkout before paying, saved with the session's
@@ -9877,18 +9596,6 @@ export type CheckoutSessionInvalidatedMerchantEvent = (Exclude<MerchantWebhookEn
      * resources, and delivery selection results. previous_attributes.gift_card_challenge.anyOf[1]
      * (Value): {@link CheckoutGiftCardChallengePreviousAttributes}.
      * previous_attributes.gift_card_challenge.anyOf[2] (Value): null.
-     * previous_attributes.inventory_availability (Optional): {@link
-     * LicenseKeyInventoryAvailabilityPreviousAttributes} or null. Stock for order lines that use
-     * imported license keys. Returned when reading an open or partially paid checkout session or
-     * launching an open session, while the order remains open and has not been paid in full. Keys
-     * held for the order count as available. For each pool, Flint divides available keys by the
-     * most keys any one line needs per unit, then rounds down. Components of a bundle that use the
-     * same pool count together. Flint checks each pool against the order's total demand. It
-     * reports the pool with the fewest purchase units within the highest-priority status, in order
-     * of out_of_stock, low_stock, then in_stock. This check holds no stock.
-     * previous_attributes.inventory_availability.anyOf[1] (Value): {@link
-     * LicenseKeyInventoryAvailabilityPreviousAttributes}.
-     * previous_attributes.inventory_availability.anyOf[2] (Value): null.
      * previous_attributes.inventory_reservation_ids (Optional): Array of string or null. Immutable
      * cart hold IDs authorized by the merchant at session creation. Omitted when empty and from
      * checkout-credential responses. Buyer and merchant delivery requests that omit IDs use
@@ -10017,21 +9724,23 @@ export type CheckoutSessionInvalidatedMerchantEvent = (Exclude<MerchantWebhookEn
      * Array of {@link CheckoutProblemResourcePreviousAttributes} or null. Named conditions that
      * affect checkout completion. Follow each problem's remediation action instead of
      * reconstructing delivery lifecycle rules in the client. payment_in_progress means another
-     * payment for the order must finish before this checkout can complete. When Flint cannot read
-     * the checkout's delivery, the read still succeeds and reports delivery_unreadable; its
-     * remediation says whether reading the session again can succeed, and its next action's
-     * reason_code names the error. previous_attributes.problems.anyOf[1] (Value): Array of {@link
-     * CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
-     * completion. Follow each problem's remediation action instead of reconstructing delivery
-     * lifecycle rules in the client. payment_in_progress means another payment for the order must
-     * finish before this checkout can complete. When Flint cannot read the checkout's delivery,
-     * the read still succeeds and reports delivery_unreadable; its remediation says whether
-     * reading the session again can succeed, and its next action's reason_code names the error.
-     * previous_attributes.problems.anyOf[1][] (Value): {@link
-     * CheckoutProblemResourcePreviousAttributes}. previous_attributes.problems.anyOf[2] (Value):
-     * null. previous_attributes.promotion_config (Optional): {@link
-     * CheckoutPromotionConfigPreviousAttributes} or null. Whether automatic promotions apply to
-     * this session and whether the buyer can enter promotion codes.
+     * payment for the order must finish before this checkout can complete. out_of_stock means the
+     * order's requested quantities exceed the stock available as of this read; webhooks omit it.
+     * When Flint cannot read the checkout's delivery, the read still succeeds and reports
+     * delivery_unreadable; its remediation says whether reading the session again can succeed, and
+     * its next action's reason_code names the error. previous_attributes.problems.anyOf[1]
+     * (Value): Array of {@link CheckoutProblemResourcePreviousAttributes}. Named conditions that
+     * affect checkout completion. Follow each problem's remediation action instead of
+     * reconstructing delivery lifecycle rules in the client. payment_in_progress means another
+     * payment for the order must finish before this checkout can complete. out_of_stock means the
+     * order's requested quantities exceed the stock available as of this read; webhooks omit it.
+     * When Flint cannot read the checkout's delivery, the read still succeeds and reports
+     * delivery_unreadable; its remediation says whether reading the session again can succeed, and
+     * its next action's reason_code names the error. previous_attributes.problems.anyOf[1][]
+     * (Value): {@link CheckoutProblemResourcePreviousAttributes}.
+     * previous_attributes.problems.anyOf[2] (Value): null. previous_attributes.promotion_config
+     * (Optional): {@link CheckoutPromotionConfigPreviousAttributes} or null. Whether automatic
+     * promotions apply to this session and whether the buyer can enter promotion codes.
      * previous_attributes.promotion_config.anyOf[1] (Value): {@link
      * CheckoutPromotionConfigPreviousAttributes}. previous_attributes.promotion_config.anyOf[2]
      * (Value): null. previous_attributes.redirects (Optional): {@link
@@ -10143,11 +9852,11 @@ export type CheckoutSessionInvalidatedMerchantEvent = (Exclude<MerchantWebhookEn
      * "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
      * previous_attributes.terminal_reason.anyOf[2] (Value): null. previous_attributes.theme
      * (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout renders
-     * with: your branding settings, with the session's `title`, `primary_color`, and
-     * `accent_color` over them. A session sets only those three; the other fields come from
-     * branding settings. Omitted when neither sets a value. previous_attributes.theme.anyOf[1]
-     * (Value): {@link CheckoutThemePreviousAttributes}. previous_attributes.theme.anyOf[2]
-     * (Value): null. previous_attributes.tip (Optional): {@link
+     * with: your branding settings at creation, with the session's `title`, `primary_color`, and
+     * `accent_color` over them. A session sets only those three. A logo choice can be the only
+     * field in the theme. The default header style alone leaves the theme omitted.
+     * previous_attributes.theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+     * previous_attributes.theme.anyOf[2] (Value): null. previous_attributes.tip (Optional): {@link
      * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the buyer.
      * previous_attributes.tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}.
      * previous_attributes.tip.anyOf[2] (Value): null. previous_attributes.type (Optional): string
@@ -10171,12 +9880,12 @@ export type CheckoutSessionInvalidatedMerchantEvent = (Exclude<MerchantWebhookEn
          * The resource snapshot, without expansions. Webhooks omit these fields:
          * `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`,
          * `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`,
-         * `can_identify_customer`, `can_apply_customer_prices`, `can_retry_refunded_signup`,
-         * `can_save_payment_method`, `save_payment_method_types`,
-         * `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`,
-         * `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`,
-         * `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`,
-         * `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.
+         * `can_identify_customer`, `can_apply_customer_prices`, `can_save_payment_method`,
+         * `save_payment_method_types`, `save_payment_method_requires_verification`,
+         * `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`,
+         * `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`,
+         * `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`,
+         * `platform_fee`, `customer_account_url`.
          */
         "object": WebhookCheckoutSession;
         /**
@@ -10315,25 +10024,14 @@ export type CheckoutSessionInvalidatedMerchantEvent = (Exclude<MerchantWebhookEn
          * challenge. Omitted from lists, webhooks, expanded resources, and delivery selection
          * results. gift_card_challenge.anyOf[1] (Value): {@link
          * CheckoutGiftCardChallengePreviousAttributes}. gift_card_challenge.anyOf[2] (Value):
-         * null. inventory_availability (Optional): {@link
-         * LicenseKeyInventoryAvailabilityPreviousAttributes} or null. Stock for order lines that
-         * use imported license keys. Returned when reading an open or partially paid checkout
-         * session or launching an open session, while the order remains open and has not been paid
-         * in full. Keys held for the order count as available. For each pool, Flint divides
-         * available keys by the most keys any one line needs per unit, then rounds down.
-         * Components of a bundle that use the same pool count together. Flint checks each pool
-         * against the order's total demand. It reports the pool with the fewest purchase units
-         * within the highest-priority status, in order of out_of_stock, low_stock, then in_stock.
-         * This check holds no stock. inventory_availability.anyOf[1] (Value): {@link
-         * LicenseKeyInventoryAvailabilityPreviousAttributes}. inventory_availability.anyOf[2]
-         * (Value): null. inventory_reservation_ids (Optional): Array of string or null. Immutable
-         * cart hold IDs authorized by the merchant at session creation. Omitted when empty and
-         * from checkout-credential responses. Buyer and merchant delivery requests that omit IDs
-         * use eligible bound holds; explicit merchant IDs replace the binding for that request.
-         * First adopter wins when sessions share a hold. Invalidated or otherwise ended sessions
-         * cannot adopt stock, and replacements never inherit the binding. Unused cart units retain
-         * their own release and expiration lifecycle. inventory_reservation_ids.anyOf[1] (Value):
-         * Array of string. Immutable cart hold IDs authorized by the merchant at session creation.
+         * null. inventory_reservation_ids (Optional): Array of string or null. Immutable cart hold
+         * IDs authorized by the merchant at session creation. Omitted when empty and from
+         * checkout-credential responses. Buyer and merchant delivery requests that omit IDs use
+         * eligible bound holds; explicit merchant IDs replace the binding for that request. First
+         * adopter wins when sessions share a hold. Invalidated or otherwise ended sessions cannot
+         * adopt stock, and replacements never inherit the binding. Unused cart units retain their
+         * own release and expiration lifecycle. inventory_reservation_ids.anyOf[1] (Value): Array
+         * of string. Immutable cart hold IDs authorized by the merchant at session creation.
          * Omitted when empty and from checkout-credential responses. Buyer and merchant delivery
          * requests that omit IDs use eligible bound holds; explicit merchant IDs replace the
          * binding for that request. First adopter wins when sessions share a hold. Invalidated or
@@ -10440,17 +10138,19 @@ export type CheckoutSessionInvalidatedMerchantEvent = (Exclude<MerchantWebhookEn
          * CheckoutProblemResourcePreviousAttributes} or null. Named conditions that affect
          * checkout completion. Follow each problem's remediation action instead of reconstructing
          * delivery lifecycle rules in the client. payment_in_progress means another payment for
-         * the order must finish before this checkout can complete. When Flint cannot read the
-         * checkout's delivery, the read still succeeds and reports delivery_unreadable; its
-         * remediation says whether reading the session again can succeed, and its next action's
-         * reason_code names the error. problems.anyOf[1] (Value): Array of {@link
-         * CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
+         * the order must finish before this checkout can complete. out_of_stock means the order's
+         * requested quantities exceed the stock available as of this read; webhooks omit it. When
+         * Flint cannot read the checkout's delivery, the read still succeeds and reports
+         * delivery_unreadable; its remediation says whether reading the session again can succeed,
+         * and its next action's reason_code names the error. problems.anyOf[1] (Value): Array of
+         * {@link CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
          * completion. Follow each problem's remediation action instead of reconstructing delivery
          * lifecycle rules in the client. payment_in_progress means another payment for the order
-         * must finish before this checkout can complete. When Flint cannot read the checkout's
-         * delivery, the read still succeeds and reports delivery_unreadable; its remediation says
-         * whether reading the session again can succeed, and its next action's reason_code names
-         * the error. problems.anyOf[1][] (Value): {@link
+         * must finish before this checkout can complete. out_of_stock means the order's requested
+         * quantities exceed the stock available as of this read; webhooks omit it. When Flint
+         * cannot read the checkout's delivery, the read still succeeds and reports
+         * delivery_unreadable; its remediation says whether reading the session again can succeed,
+         * and its next action's reason_code names the error. problems.anyOf[1][] (Value): {@link
          * CheckoutProblemResourcePreviousAttributes}. problems.anyOf[2] (Value): null.
          * promotion_config (Optional): {@link CheckoutPromotionConfigPreviousAttributes} or null.
          * Whether automatic promotions apply to this session and whether the buyer can enter
@@ -10553,10 +10253,11 @@ export type CheckoutSessionInvalidatedMerchantEvent = (Exclude<MerchantWebhookEn
          * "invoice_paid_elsewhere", "invoice_voided", "invoice_uncollectible",
          * "invoice_balance_changed", "placed_on_account". terminal_reason.anyOf[2] (Value): null.
          * theme (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout
-         * renders with: your branding settings, with the session's `title`, `primary_color`, and
-         * `accent_color` over them. A session sets only those three; the other fields come from
-         * branding settings. Omitted when neither sets a value. theme.anyOf[1] (Value): {@link
-         * CheckoutThemePreviousAttributes}. theme.anyOf[2] (Value): null. tip (Optional): {@link
+         * renders with: your branding settings at creation, with the session's `title`,
+         * `primary_color`, and `accent_color` over them. A session sets only those three. A logo
+         * choice can be the only field in the theme. The default header style alone leaves the
+         * theme omitted. theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+         * theme.anyOf[2] (Value): null. tip (Optional): {@link
          * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the
          * buyer. tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}. tip.anyOf[2]
          * (Value): null. type (Optional): string or null. What the session collects payment for,
@@ -10756,19 +10457,6 @@ export type CheckoutSessionInvalidatedMerchantEvent = (Exclude<MerchantWebhookEn
              */
             "gift_card_challenge"?: ((CheckoutGiftCardChallengePreviousAttributes) | (null));
             /**
-             * Stock for order lines that use imported license keys. Returned when reading an open
-             * or partially paid checkout session or launching an open session, while the order
-             * remains open and has not been paid in full. Keys held for the order count as
-             * available. For each pool, Flint divides available keys by the most keys any one line
-             * needs per unit, then rounds down. Components of a bundle that use the same pool
-             * count together. Flint checks each pool against the order's total demand. It reports
-             * the pool with the fewest purchase units within the highest-priority status, in order
-             * of out_of_stock, low_stock, then in_stock. This check holds no stock. anyOf[1]
-             * (Value): {@link LicenseKeyInventoryAvailabilityPreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "inventory_availability"?: ((LicenseKeyInventoryAvailabilityPreviousAttributes) | (null));
-            /**
              * Immutable cart hold IDs authorized by the merchant at session creation. Omitted when
              * empty and from checkout-credential responses. Buyer and merchant delivery requests
              * that omit IDs use eligible bound holds; explicit merchant IDs replace the binding
@@ -10930,18 +10618,20 @@ export type CheckoutSessionInvalidatedMerchantEvent = (Exclude<MerchantWebhookEn
              * Named conditions that affect checkout completion. Follow each problem's remediation
              * action instead of reconstructing delivery lifecycle rules in the client.
              * payment_in_progress means another payment for the order must finish before this
-             * checkout can complete. When Flint cannot read the checkout's delivery, the read
-             * still succeeds and reports delivery_unreadable; its remediation says whether reading
-             * the session again can succeed, and its next action's reason_code names the error.
-             * anyOf[1] (Value): Array of {@link CheckoutProblemResourcePreviousAttributes}. Named
-             * conditions that affect checkout completion. Follow each problem's remediation action
-             * instead of reconstructing delivery lifecycle rules in the client.
-             * payment_in_progress means another payment for the order must finish before this
-             * checkout can complete. When Flint cannot read the checkout's delivery, the read
-             * still succeeds and reports delivery_unreadable; its remediation says whether reading
-             * the session again can succeed, and its next action's reason_code names the error.
-             * anyOf[1][] (Value): {@link CheckoutProblemResourcePreviousAttributes}. anyOf[2]
-             * (Value): null.
+             * checkout can complete. out_of_stock means the order's requested quantities exceed
+             * the stock available as of this read; webhooks omit it. When Flint cannot read the
+             * checkout's delivery, the read still succeeds and reports delivery_unreadable; its
+             * remediation says whether reading the session again can succeed, and its next
+             * action's reason_code names the error. anyOf[1] (Value): Array of {@link
+             * CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
+             * completion. Follow each problem's remediation action instead of reconstructing
+             * delivery lifecycle rules in the client. payment_in_progress means another payment
+             * for the order must finish before this checkout can complete. out_of_stock means the
+             * order's requested quantities exceed the stock available as of this read; webhooks
+             * omit it. When Flint cannot read the checkout's delivery, the read still succeeds and
+             * reports delivery_unreadable; its remediation says whether reading the session again
+             * can succeed, and its next action's reason_code names the error. anyOf[1][] (Value):
+             * {@link CheckoutProblemResourcePreviousAttributes}. anyOf[2] (Value): null.
              */
             "problems"?: ((Array<CheckoutProblemResourcePreviousAttributes>) | (null));
             /**
@@ -11097,10 +10787,11 @@ export type CheckoutSessionInvalidatedMerchantEvent = (Exclude<MerchantWebhookEn
                 | (string & {}))
                 | (null));
             /**
-             * The theme checkout renders with: your branding settings, with the session's `title`,
-             * `primary_color`, and `accent_color` over them. A session sets only those three; the
-             * other fields come from branding settings. Omitted when neither sets a value.
-             * anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
+             * The theme checkout renders with: your branding settings at creation, with the
+             * session's `title`, `primary_color`, and `accent_color` over them. A session sets
+             * only those three. A logo choice can be the only field in the theme. The default
+             * header style alone leaves the theme omitted. anyOf[1] (Value): {@link
+             * CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
              */
             "theme"?: ((CheckoutThemePreviousAttributes) | (null));
             /**
@@ -11320,18 +11011,6 @@ export type CheckoutSessionLaunch = ({
      */
     "gift_card_challenge"?: CheckoutGiftCardChallenge;
     /**
-     * Stock for order lines that use imported license keys. Returned when reading an open or
-     * partially paid checkout session or launching an open session, while the order remains open
-     * and has not been paid in full. Keys held for the order count as available. For each pool,
-     * Flint divides available keys by the most keys any one line needs per unit, then rounds down.
-     * Components of a bundle that use the same pool count together. Flint checks each pool against
-     * the order's total demand. It reports the pool with the fewest purchase units within the
-     * highest-priority status, in order of out_of_stock, low_stock, then in_stock. This check
-     * holds no stock. Current stock of imported license keys for a purchase. Generated keys have
-     * no pool stock limit.
-     */
-    "inventory_availability"?: LicenseKeyInventoryAvailability;
-    /**
      * Immutable cart hold IDs authorized by the merchant at session creation. Omitted when empty
      * and from checkout-credential responses. Buyer and merchant delivery requests that omit IDs
      * use eligible bound holds; explicit merchant IDs replace the binding for that request. First
@@ -11549,8 +11228,9 @@ export type CheckoutSessionLaunch = ({
     /**
      * Named conditions that affect checkout completion. Follow each problem's remediation action
      * instead of reconstructing delivery lifecycle rules in the client. payment_in_progress means
-     * another payment for the order must finish before this checkout can complete. When Flint
-     * cannot read the checkout's delivery, the read still succeeds and reports
+     * another payment for the order must finish before this checkout can complete. out_of_stock
+     * means the order's requested quantities exceed the stock available as of this read; webhooks
+     * omit it. When Flint cannot read the checkout's delivery, the read still succeeds and reports
      * delivery_unreadable; its remediation says whether reading the session again can succeed, and
      * its next action's reason_code names the error. [] (Value): {@link CheckoutProblemResource}.
      * A problem with a checkout session, such as a stale delivery selection, with its `code`,
@@ -11701,11 +11381,11 @@ export type CheckoutSessionLaunch = ({
         | "placed_on_account"
         | (string & {});
     /**
-     * The theme checkout renders with: your branding settings, with the session's `title`,
-     * `primary_color`, and `accent_color` over them. A session sets only those three; the other
-     * fields come from branding settings. Omitted when neither sets a value. Colors, corner
-     * radius, font family, and title that style a checkout, taken from the session or link theme
-     * or the merchant's branding settings.
+     * The theme checkout renders with: your branding settings at creation, with the session's
+     * `title`, `primary_color`, and `accent_color` over them. A session sets only those three. A
+     * logo choice can be the only field in the theme. The default header style alone leaves the
+     * theme omitted. Presentation settings for a hosted buyer page, drawn from the merchant's
+     * branding and any overrides for that page.
      */
     "theme"?: CheckoutTheme;
     /**
@@ -11830,7 +11510,6 @@ export type CheckoutSessionPaidEvent = ((((Exclude<MerchantWebhookEnvelope & obj
             "expires_in_seconds"?: ((number) | (null));
             "external_reference_id"?: ((string) | (null));
             "gift_card_challenge"?: ((CheckoutGiftCardChallengePreviousAttributes) | (null));
-            "inventory_availability"?: ((LicenseKeyInventoryAvailabilityPreviousAttributes) | (null));
             "inventory_reservation_ids"?: ((Array<string>) | (null));
             "invoice"?: ((ExpandedInvoiceSummaryPreviousAttributes) | (null));
             "invoice_id"?: ((string) | (null));
@@ -11920,7 +11599,6 @@ export type CheckoutSessionPaidEvent = ((((Exclude<MerchantWebhookEnvelope & obj
             "expires_in_seconds"?: ((number) | (null));
             "external_reference_id"?: ((string) | (null));
             "gift_card_challenge"?: ((CheckoutGiftCardChallengePreviousAttributes) | (null));
-            "inventory_availability"?: ((LicenseKeyInventoryAvailabilityPreviousAttributes) | (null));
             "inventory_reservation_ids"?: ((Array<string>) | (null));
             "invoice"?: ((ExpandedInvoiceSummaryPreviousAttributes) | (null));
             "invoice_id"?: ((string) | (null));
@@ -12002,22 +11680,22 @@ export type CheckoutSessionPaidInstalledMerchantsEvent = (Exclude<PartnerWebhook
      * expansions. Webhooks omit these fields: `can_place_on_account`,
      * `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`,
      * `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`,
-     * `can_apply_customer_prices`, `can_retry_refunded_signup`, `can_save_payment_method`,
-     * `save_payment_method_types`, `save_payment_method_requires_verification`,
-     * `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`,
-     * `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`,
-     * `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`,
-     * `customer_account_url`. previous_attributes (Optional): object. Previous values of changed
-     * top-level fields in data.object, at this delivery's API version. Nested changes include the
-     * whole previous top-level value. A value is null when the field was absent before the change.
-     * Omitted when Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.active_payment_attempt (Optional): {@link
-     * WebhookSnapshotOrderPaymentAttemptPreviousAttributes} or null. The payment attempt now
-     * collecting this checkout's order, the same attempt as the order's active_payment_attempt.
-     * Read it to recover after losing a pay response, and resume it only when is_resumable is
-     * true. Omitted when no attempt is active. Pending actions that open a URL are left out; the
-     * pay response carries them. previous_attributes.active_payment_attempt.anyOf[1] (Value):
-     * {@link WebhookSnapshotOrderPaymentAttemptPreviousAttributes}.
+     * `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`,
+     * `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`,
+     * `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`,
+     * `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`,
+     * `payment_link_image`, `platform_fee`, `customer_account_url`. previous_attributes
+     * (Optional): object. Previous values of changed top-level fields in data.object, at this
+     * delivery's API version. Nested changes include the whole previous top-level value. A value
+     * is null when the field was absent before the change. Omitted when Flint did not record the
+     * previous state, including synthetic test events. previous_attributes.active_payment_attempt
+     * (Optional): {@link WebhookSnapshotOrderPaymentAttemptPreviousAttributes} or null. The
+     * payment attempt now collecting this checkout's order, the same attempt as the order's
+     * active_payment_attempt. Read it to recover after losing a pay response, and resume it only
+     * when is_resumable is true. Omitted when no attempt is active. Pending actions that open a
+     * URL are left out; the pay response carries them.
+     * previous_attributes.active_payment_attempt.anyOf[1] (Value): {@link
+     * WebhookSnapshotOrderPaymentAttemptPreviousAttributes}.
      * previous_attributes.active_payment_attempt.anyOf[2] (Value): null.
      * previous_attributes.buyer_contact (Optional): {@link CheckoutBuyerContactPreviousAttributes}
      * or null. Contact the buyer entered in checkout before paying, saved with the session's
@@ -12156,18 +11834,6 @@ export type CheckoutSessionPaidInstalledMerchantsEvent = (Exclude<PartnerWebhook
      * resources, and delivery selection results. previous_attributes.gift_card_challenge.anyOf[1]
      * (Value): {@link CheckoutGiftCardChallengePreviousAttributes}.
      * previous_attributes.gift_card_challenge.anyOf[2] (Value): null.
-     * previous_attributes.inventory_availability (Optional): {@link
-     * LicenseKeyInventoryAvailabilityPreviousAttributes} or null. Stock for order lines that use
-     * imported license keys. Returned when reading an open or partially paid checkout session or
-     * launching an open session, while the order remains open and has not been paid in full. Keys
-     * held for the order count as available. For each pool, Flint divides available keys by the
-     * most keys any one line needs per unit, then rounds down. Components of a bundle that use the
-     * same pool count together. Flint checks each pool against the order's total demand. It
-     * reports the pool with the fewest purchase units within the highest-priority status, in order
-     * of out_of_stock, low_stock, then in_stock. This check holds no stock.
-     * previous_attributes.inventory_availability.anyOf[1] (Value): {@link
-     * LicenseKeyInventoryAvailabilityPreviousAttributes}.
-     * previous_attributes.inventory_availability.anyOf[2] (Value): null.
      * previous_attributes.inventory_reservation_ids (Optional): Array of string or null. Immutable
      * cart hold IDs authorized by the merchant at session creation. Omitted when empty and from
      * checkout-credential responses. Buyer and merchant delivery requests that omit IDs use
@@ -12296,21 +11962,23 @@ export type CheckoutSessionPaidInstalledMerchantsEvent = (Exclude<PartnerWebhook
      * Array of {@link CheckoutProblemResourcePreviousAttributes} or null. Named conditions that
      * affect checkout completion. Follow each problem's remediation action instead of
      * reconstructing delivery lifecycle rules in the client. payment_in_progress means another
-     * payment for the order must finish before this checkout can complete. When Flint cannot read
-     * the checkout's delivery, the read still succeeds and reports delivery_unreadable; its
-     * remediation says whether reading the session again can succeed, and its next action's
-     * reason_code names the error. previous_attributes.problems.anyOf[1] (Value): Array of {@link
-     * CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
-     * completion. Follow each problem's remediation action instead of reconstructing delivery
-     * lifecycle rules in the client. payment_in_progress means another payment for the order must
-     * finish before this checkout can complete. When Flint cannot read the checkout's delivery,
-     * the read still succeeds and reports delivery_unreadable; its remediation says whether
-     * reading the session again can succeed, and its next action's reason_code names the error.
-     * previous_attributes.problems.anyOf[1][] (Value): {@link
-     * CheckoutProblemResourcePreviousAttributes}. previous_attributes.problems.anyOf[2] (Value):
-     * null. previous_attributes.promotion_config (Optional): {@link
-     * CheckoutPromotionConfigPreviousAttributes} or null. Whether automatic promotions apply to
-     * this session and whether the buyer can enter promotion codes.
+     * payment for the order must finish before this checkout can complete. out_of_stock means the
+     * order's requested quantities exceed the stock available as of this read; webhooks omit it.
+     * When Flint cannot read the checkout's delivery, the read still succeeds and reports
+     * delivery_unreadable; its remediation says whether reading the session again can succeed, and
+     * its next action's reason_code names the error. previous_attributes.problems.anyOf[1]
+     * (Value): Array of {@link CheckoutProblemResourcePreviousAttributes}. Named conditions that
+     * affect checkout completion. Follow each problem's remediation action instead of
+     * reconstructing delivery lifecycle rules in the client. payment_in_progress means another
+     * payment for the order must finish before this checkout can complete. out_of_stock means the
+     * order's requested quantities exceed the stock available as of this read; webhooks omit it.
+     * When Flint cannot read the checkout's delivery, the read still succeeds and reports
+     * delivery_unreadable; its remediation says whether reading the session again can succeed, and
+     * its next action's reason_code names the error. previous_attributes.problems.anyOf[1][]
+     * (Value): {@link CheckoutProblemResourcePreviousAttributes}.
+     * previous_attributes.problems.anyOf[2] (Value): null. previous_attributes.promotion_config
+     * (Optional): {@link CheckoutPromotionConfigPreviousAttributes} or null. Whether automatic
+     * promotions apply to this session and whether the buyer can enter promotion codes.
      * previous_attributes.promotion_config.anyOf[1] (Value): {@link
      * CheckoutPromotionConfigPreviousAttributes}. previous_attributes.promotion_config.anyOf[2]
      * (Value): null. previous_attributes.redirects (Optional): {@link
@@ -12422,11 +12090,11 @@ export type CheckoutSessionPaidInstalledMerchantsEvent = (Exclude<PartnerWebhook
      * "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
      * previous_attributes.terminal_reason.anyOf[2] (Value): null. previous_attributes.theme
      * (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout renders
-     * with: your branding settings, with the session's `title`, `primary_color`, and
-     * `accent_color` over them. A session sets only those three; the other fields come from
-     * branding settings. Omitted when neither sets a value. previous_attributes.theme.anyOf[1]
-     * (Value): {@link CheckoutThemePreviousAttributes}. previous_attributes.theme.anyOf[2]
-     * (Value): null. previous_attributes.tip (Optional): {@link
+     * with: your branding settings at creation, with the session's `title`, `primary_color`, and
+     * `accent_color` over them. A session sets only those three. A logo choice can be the only
+     * field in the theme. The default header style alone leaves the theme omitted.
+     * previous_attributes.theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+     * previous_attributes.theme.anyOf[2] (Value): null. previous_attributes.tip (Optional): {@link
      * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the buyer.
      * previous_attributes.tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}.
      * previous_attributes.tip.anyOf[2] (Value): null. previous_attributes.type (Optional): string
@@ -12450,12 +12118,12 @@ export type CheckoutSessionPaidInstalledMerchantsEvent = (Exclude<PartnerWebhook
          * The resource snapshot, without expansions. Webhooks omit these fields:
          * `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`,
          * `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`,
-         * `can_identify_customer`, `can_apply_customer_prices`, `can_retry_refunded_signup`,
-         * `can_save_payment_method`, `save_payment_method_types`,
-         * `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`,
-         * `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`,
-         * `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`,
-         * `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.
+         * `can_identify_customer`, `can_apply_customer_prices`, `can_save_payment_method`,
+         * `save_payment_method_types`, `save_payment_method_requires_verification`,
+         * `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`,
+         * `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`,
+         * `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`,
+         * `platform_fee`, `customer_account_url`.
          */
         "object": WebhookCheckoutSession;
         /**
@@ -12594,25 +12262,14 @@ export type CheckoutSessionPaidInstalledMerchantsEvent = (Exclude<PartnerWebhook
          * challenge. Omitted from lists, webhooks, expanded resources, and delivery selection
          * results. gift_card_challenge.anyOf[1] (Value): {@link
          * CheckoutGiftCardChallengePreviousAttributes}. gift_card_challenge.anyOf[2] (Value):
-         * null. inventory_availability (Optional): {@link
-         * LicenseKeyInventoryAvailabilityPreviousAttributes} or null. Stock for order lines that
-         * use imported license keys. Returned when reading an open or partially paid checkout
-         * session or launching an open session, while the order remains open and has not been paid
-         * in full. Keys held for the order count as available. For each pool, Flint divides
-         * available keys by the most keys any one line needs per unit, then rounds down.
-         * Components of a bundle that use the same pool count together. Flint checks each pool
-         * against the order's total demand. It reports the pool with the fewest purchase units
-         * within the highest-priority status, in order of out_of_stock, low_stock, then in_stock.
-         * This check holds no stock. inventory_availability.anyOf[1] (Value): {@link
-         * LicenseKeyInventoryAvailabilityPreviousAttributes}. inventory_availability.anyOf[2]
-         * (Value): null. inventory_reservation_ids (Optional): Array of string or null. Immutable
-         * cart hold IDs authorized by the merchant at session creation. Omitted when empty and
-         * from checkout-credential responses. Buyer and merchant delivery requests that omit IDs
-         * use eligible bound holds; explicit merchant IDs replace the binding for that request.
-         * First adopter wins when sessions share a hold. Invalidated or otherwise ended sessions
-         * cannot adopt stock, and replacements never inherit the binding. Unused cart units retain
-         * their own release and expiration lifecycle. inventory_reservation_ids.anyOf[1] (Value):
-         * Array of string. Immutable cart hold IDs authorized by the merchant at session creation.
+         * null. inventory_reservation_ids (Optional): Array of string or null. Immutable cart hold
+         * IDs authorized by the merchant at session creation. Omitted when empty and from
+         * checkout-credential responses. Buyer and merchant delivery requests that omit IDs use
+         * eligible bound holds; explicit merchant IDs replace the binding for that request. First
+         * adopter wins when sessions share a hold. Invalidated or otherwise ended sessions cannot
+         * adopt stock, and replacements never inherit the binding. Unused cart units retain their
+         * own release and expiration lifecycle. inventory_reservation_ids.anyOf[1] (Value): Array
+         * of string. Immutable cart hold IDs authorized by the merchant at session creation.
          * Omitted when empty and from checkout-credential responses. Buyer and merchant delivery
          * requests that omit IDs use eligible bound holds; explicit merchant IDs replace the
          * binding for that request. First adopter wins when sessions share a hold. Invalidated or
@@ -12719,17 +12376,19 @@ export type CheckoutSessionPaidInstalledMerchantsEvent = (Exclude<PartnerWebhook
          * CheckoutProblemResourcePreviousAttributes} or null. Named conditions that affect
          * checkout completion. Follow each problem's remediation action instead of reconstructing
          * delivery lifecycle rules in the client. payment_in_progress means another payment for
-         * the order must finish before this checkout can complete. When Flint cannot read the
-         * checkout's delivery, the read still succeeds and reports delivery_unreadable; its
-         * remediation says whether reading the session again can succeed, and its next action's
-         * reason_code names the error. problems.anyOf[1] (Value): Array of {@link
-         * CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
+         * the order must finish before this checkout can complete. out_of_stock means the order's
+         * requested quantities exceed the stock available as of this read; webhooks omit it. When
+         * Flint cannot read the checkout's delivery, the read still succeeds and reports
+         * delivery_unreadable; its remediation says whether reading the session again can succeed,
+         * and its next action's reason_code names the error. problems.anyOf[1] (Value): Array of
+         * {@link CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
          * completion. Follow each problem's remediation action instead of reconstructing delivery
          * lifecycle rules in the client. payment_in_progress means another payment for the order
-         * must finish before this checkout can complete. When Flint cannot read the checkout's
-         * delivery, the read still succeeds and reports delivery_unreadable; its remediation says
-         * whether reading the session again can succeed, and its next action's reason_code names
-         * the error. problems.anyOf[1][] (Value): {@link
+         * must finish before this checkout can complete. out_of_stock means the order's requested
+         * quantities exceed the stock available as of this read; webhooks omit it. When Flint
+         * cannot read the checkout's delivery, the read still succeeds and reports
+         * delivery_unreadable; its remediation says whether reading the session again can succeed,
+         * and its next action's reason_code names the error. problems.anyOf[1][] (Value): {@link
          * CheckoutProblemResourcePreviousAttributes}. problems.anyOf[2] (Value): null.
          * promotion_config (Optional): {@link CheckoutPromotionConfigPreviousAttributes} or null.
          * Whether automatic promotions apply to this session and whether the buyer can enter
@@ -12832,10 +12491,11 @@ export type CheckoutSessionPaidInstalledMerchantsEvent = (Exclude<PartnerWebhook
          * "invoice_paid_elsewhere", "invoice_voided", "invoice_uncollectible",
          * "invoice_balance_changed", "placed_on_account". terminal_reason.anyOf[2] (Value): null.
          * theme (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout
-         * renders with: your branding settings, with the session's `title`, `primary_color`, and
-         * `accent_color` over them. A session sets only those three; the other fields come from
-         * branding settings. Omitted when neither sets a value. theme.anyOf[1] (Value): {@link
-         * CheckoutThemePreviousAttributes}. theme.anyOf[2] (Value): null. tip (Optional): {@link
+         * renders with: your branding settings at creation, with the session's `title`,
+         * `primary_color`, and `accent_color` over them. A session sets only those three. A logo
+         * choice can be the only field in the theme. The default header style alone leaves the
+         * theme omitted. theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+         * theme.anyOf[2] (Value): null. tip (Optional): {@link
          * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the
          * buyer. tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}. tip.anyOf[2]
          * (Value): null. type (Optional): string or null. What the session collects payment for,
@@ -13035,19 +12695,6 @@ export type CheckoutSessionPaidInstalledMerchantsEvent = (Exclude<PartnerWebhook
              */
             "gift_card_challenge"?: ((CheckoutGiftCardChallengePreviousAttributes) | (null));
             /**
-             * Stock for order lines that use imported license keys. Returned when reading an open
-             * or partially paid checkout session or launching an open session, while the order
-             * remains open and has not been paid in full. Keys held for the order count as
-             * available. For each pool, Flint divides available keys by the most keys any one line
-             * needs per unit, then rounds down. Components of a bundle that use the same pool
-             * count together. Flint checks each pool against the order's total demand. It reports
-             * the pool with the fewest purchase units within the highest-priority status, in order
-             * of out_of_stock, low_stock, then in_stock. This check holds no stock. anyOf[1]
-             * (Value): {@link LicenseKeyInventoryAvailabilityPreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "inventory_availability"?: ((LicenseKeyInventoryAvailabilityPreviousAttributes) | (null));
-            /**
              * Immutable cart hold IDs authorized by the merchant at session creation. Omitted when
              * empty and from checkout-credential responses. Buyer and merchant delivery requests
              * that omit IDs use eligible bound holds; explicit merchant IDs replace the binding
@@ -13209,18 +12856,20 @@ export type CheckoutSessionPaidInstalledMerchantsEvent = (Exclude<PartnerWebhook
              * Named conditions that affect checkout completion. Follow each problem's remediation
              * action instead of reconstructing delivery lifecycle rules in the client.
              * payment_in_progress means another payment for the order must finish before this
-             * checkout can complete. When Flint cannot read the checkout's delivery, the read
-             * still succeeds and reports delivery_unreadable; its remediation says whether reading
-             * the session again can succeed, and its next action's reason_code names the error.
-             * anyOf[1] (Value): Array of {@link CheckoutProblemResourcePreviousAttributes}. Named
-             * conditions that affect checkout completion. Follow each problem's remediation action
-             * instead of reconstructing delivery lifecycle rules in the client.
-             * payment_in_progress means another payment for the order must finish before this
-             * checkout can complete. When Flint cannot read the checkout's delivery, the read
-             * still succeeds and reports delivery_unreadable; its remediation says whether reading
-             * the session again can succeed, and its next action's reason_code names the error.
-             * anyOf[1][] (Value): {@link CheckoutProblemResourcePreviousAttributes}. anyOf[2]
-             * (Value): null.
+             * checkout can complete. out_of_stock means the order's requested quantities exceed
+             * the stock available as of this read; webhooks omit it. When Flint cannot read the
+             * checkout's delivery, the read still succeeds and reports delivery_unreadable; its
+             * remediation says whether reading the session again can succeed, and its next
+             * action's reason_code names the error. anyOf[1] (Value): Array of {@link
+             * CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
+             * completion. Follow each problem's remediation action instead of reconstructing
+             * delivery lifecycle rules in the client. payment_in_progress means another payment
+             * for the order must finish before this checkout can complete. out_of_stock means the
+             * order's requested quantities exceed the stock available as of this read; webhooks
+             * omit it. When Flint cannot read the checkout's delivery, the read still succeeds and
+             * reports delivery_unreadable; its remediation says whether reading the session again
+             * can succeed, and its next action's reason_code names the error. anyOf[1][] (Value):
+             * {@link CheckoutProblemResourcePreviousAttributes}. anyOf[2] (Value): null.
              */
             "problems"?: ((Array<CheckoutProblemResourcePreviousAttributes>) | (null));
             /**
@@ -13376,10 +13025,11 @@ export type CheckoutSessionPaidInstalledMerchantsEvent = (Exclude<PartnerWebhook
                 | (string & {}))
                 | (null));
             /**
-             * The theme checkout renders with: your branding settings, with the session's `title`,
-             * `primary_color`, and `accent_color` over them. A session sets only those three; the
-             * other fields come from branding settings. Omitted when neither sets a value.
-             * anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
+             * The theme checkout renders with: your branding settings at creation, with the
+             * session's `title`, `primary_color`, and `accent_color` over them. A session sets
+             * only those three. A logo choice can be the only field in the theme. The default
+             * header style alone leaves the theme omitted. anyOf[1] (Value): {@link
+             * CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
              */
             "theme"?: ((CheckoutThemePreviousAttributes) | (null));
             /**
@@ -13460,22 +13110,22 @@ export type CheckoutSessionPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope 
      * expansions. Webhooks omit these fields: `can_place_on_account`,
      * `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`,
      * `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`,
-     * `can_apply_customer_prices`, `can_retry_refunded_signup`, `can_save_payment_method`,
-     * `save_payment_method_types`, `save_payment_method_requires_verification`,
-     * `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`,
-     * `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`,
-     * `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`,
-     * `customer_account_url`. previous_attributes (Optional): object. Previous values of changed
-     * top-level fields in data.object, at this delivery's API version. Nested changes include the
-     * whole previous top-level value. A value is null when the field was absent before the change.
-     * Omitted when Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.active_payment_attempt (Optional): {@link
-     * WebhookSnapshotOrderPaymentAttemptPreviousAttributes} or null. The payment attempt now
-     * collecting this checkout's order, the same attempt as the order's active_payment_attempt.
-     * Read it to recover after losing a pay response, and resume it only when is_resumable is
-     * true. Omitted when no attempt is active. Pending actions that open a URL are left out; the
-     * pay response carries them. previous_attributes.active_payment_attempt.anyOf[1] (Value):
-     * {@link WebhookSnapshotOrderPaymentAttemptPreviousAttributes}.
+     * `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`,
+     * `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`,
+     * `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`,
+     * `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`,
+     * `payment_link_image`, `platform_fee`, `customer_account_url`. previous_attributes
+     * (Optional): object. Previous values of changed top-level fields in data.object, at this
+     * delivery's API version. Nested changes include the whole previous top-level value. A value
+     * is null when the field was absent before the change. Omitted when Flint did not record the
+     * previous state, including synthetic test events. previous_attributes.active_payment_attempt
+     * (Optional): {@link WebhookSnapshotOrderPaymentAttemptPreviousAttributes} or null. The
+     * payment attempt now collecting this checkout's order, the same attempt as the order's
+     * active_payment_attempt. Read it to recover after losing a pay response, and resume it only
+     * when is_resumable is true. Omitted when no attempt is active. Pending actions that open a
+     * URL are left out; the pay response carries them.
+     * previous_attributes.active_payment_attempt.anyOf[1] (Value): {@link
+     * WebhookSnapshotOrderPaymentAttemptPreviousAttributes}.
      * previous_attributes.active_payment_attempt.anyOf[2] (Value): null.
      * previous_attributes.buyer_contact (Optional): {@link CheckoutBuyerContactPreviousAttributes}
      * or null. Contact the buyer entered in checkout before paying, saved with the session's
@@ -13614,18 +13264,6 @@ export type CheckoutSessionPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope 
      * resources, and delivery selection results. previous_attributes.gift_card_challenge.anyOf[1]
      * (Value): {@link CheckoutGiftCardChallengePreviousAttributes}.
      * previous_attributes.gift_card_challenge.anyOf[2] (Value): null.
-     * previous_attributes.inventory_availability (Optional): {@link
-     * LicenseKeyInventoryAvailabilityPreviousAttributes} or null. Stock for order lines that use
-     * imported license keys. Returned when reading an open or partially paid checkout session or
-     * launching an open session, while the order remains open and has not been paid in full. Keys
-     * held for the order count as available. For each pool, Flint divides available keys by the
-     * most keys any one line needs per unit, then rounds down. Components of a bundle that use the
-     * same pool count together. Flint checks each pool against the order's total demand. It
-     * reports the pool with the fewest purchase units within the highest-priority status, in order
-     * of out_of_stock, low_stock, then in_stock. This check holds no stock.
-     * previous_attributes.inventory_availability.anyOf[1] (Value): {@link
-     * LicenseKeyInventoryAvailabilityPreviousAttributes}.
-     * previous_attributes.inventory_availability.anyOf[2] (Value): null.
      * previous_attributes.inventory_reservation_ids (Optional): Array of string or null. Immutable
      * cart hold IDs authorized by the merchant at session creation. Omitted when empty and from
      * checkout-credential responses. Buyer and merchant delivery requests that omit IDs use
@@ -13754,21 +13392,23 @@ export type CheckoutSessionPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope 
      * Array of {@link CheckoutProblemResourcePreviousAttributes} or null. Named conditions that
      * affect checkout completion. Follow each problem's remediation action instead of
      * reconstructing delivery lifecycle rules in the client. payment_in_progress means another
-     * payment for the order must finish before this checkout can complete. When Flint cannot read
-     * the checkout's delivery, the read still succeeds and reports delivery_unreadable; its
-     * remediation says whether reading the session again can succeed, and its next action's
-     * reason_code names the error. previous_attributes.problems.anyOf[1] (Value): Array of {@link
-     * CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
-     * completion. Follow each problem's remediation action instead of reconstructing delivery
-     * lifecycle rules in the client. payment_in_progress means another payment for the order must
-     * finish before this checkout can complete. When Flint cannot read the checkout's delivery,
-     * the read still succeeds and reports delivery_unreadable; its remediation says whether
-     * reading the session again can succeed, and its next action's reason_code names the error.
-     * previous_attributes.problems.anyOf[1][] (Value): {@link
-     * CheckoutProblemResourcePreviousAttributes}. previous_attributes.problems.anyOf[2] (Value):
-     * null. previous_attributes.promotion_config (Optional): {@link
-     * CheckoutPromotionConfigPreviousAttributes} or null. Whether automatic promotions apply to
-     * this session and whether the buyer can enter promotion codes.
+     * payment for the order must finish before this checkout can complete. out_of_stock means the
+     * order's requested quantities exceed the stock available as of this read; webhooks omit it.
+     * When Flint cannot read the checkout's delivery, the read still succeeds and reports
+     * delivery_unreadable; its remediation says whether reading the session again can succeed, and
+     * its next action's reason_code names the error. previous_attributes.problems.anyOf[1]
+     * (Value): Array of {@link CheckoutProblemResourcePreviousAttributes}. Named conditions that
+     * affect checkout completion. Follow each problem's remediation action instead of
+     * reconstructing delivery lifecycle rules in the client. payment_in_progress means another
+     * payment for the order must finish before this checkout can complete. out_of_stock means the
+     * order's requested quantities exceed the stock available as of this read; webhooks omit it.
+     * When Flint cannot read the checkout's delivery, the read still succeeds and reports
+     * delivery_unreadable; its remediation says whether reading the session again can succeed, and
+     * its next action's reason_code names the error. previous_attributes.problems.anyOf[1][]
+     * (Value): {@link CheckoutProblemResourcePreviousAttributes}.
+     * previous_attributes.problems.anyOf[2] (Value): null. previous_attributes.promotion_config
+     * (Optional): {@link CheckoutPromotionConfigPreviousAttributes} or null. Whether automatic
+     * promotions apply to this session and whether the buyer can enter promotion codes.
      * previous_attributes.promotion_config.anyOf[1] (Value): {@link
      * CheckoutPromotionConfigPreviousAttributes}. previous_attributes.promotion_config.anyOf[2]
      * (Value): null. previous_attributes.redirects (Optional): {@link
@@ -13880,11 +13520,11 @@ export type CheckoutSessionPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope 
      * "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
      * previous_attributes.terminal_reason.anyOf[2] (Value): null. previous_attributes.theme
      * (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout renders
-     * with: your branding settings, with the session's `title`, `primary_color`, and
-     * `accent_color` over them. A session sets only those three; the other fields come from
-     * branding settings. Omitted when neither sets a value. previous_attributes.theme.anyOf[1]
-     * (Value): {@link CheckoutThemePreviousAttributes}. previous_attributes.theme.anyOf[2]
-     * (Value): null. previous_attributes.tip (Optional): {@link
+     * with: your branding settings at creation, with the session's `title`, `primary_color`, and
+     * `accent_color` over them. A session sets only those three. A logo choice can be the only
+     * field in the theme. The default header style alone leaves the theme omitted.
+     * previous_attributes.theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+     * previous_attributes.theme.anyOf[2] (Value): null. previous_attributes.tip (Optional): {@link
      * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the buyer.
      * previous_attributes.tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}.
      * previous_attributes.tip.anyOf[2] (Value): null. previous_attributes.type (Optional): string
@@ -13908,12 +13548,12 @@ export type CheckoutSessionPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope 
          * The resource snapshot, without expansions. Webhooks omit these fields:
          * `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`,
          * `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`,
-         * `can_identify_customer`, `can_apply_customer_prices`, `can_retry_refunded_signup`,
-         * `can_save_payment_method`, `save_payment_method_types`,
-         * `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`,
-         * `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`,
-         * `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`,
-         * `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.
+         * `can_identify_customer`, `can_apply_customer_prices`, `can_save_payment_method`,
+         * `save_payment_method_types`, `save_payment_method_requires_verification`,
+         * `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`,
+         * `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`,
+         * `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`,
+         * `platform_fee`, `customer_account_url`.
          */
         "object": WebhookCheckoutSession;
         /**
@@ -14052,25 +13692,14 @@ export type CheckoutSessionPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope 
          * challenge. Omitted from lists, webhooks, expanded resources, and delivery selection
          * results. gift_card_challenge.anyOf[1] (Value): {@link
          * CheckoutGiftCardChallengePreviousAttributes}. gift_card_challenge.anyOf[2] (Value):
-         * null. inventory_availability (Optional): {@link
-         * LicenseKeyInventoryAvailabilityPreviousAttributes} or null. Stock for order lines that
-         * use imported license keys. Returned when reading an open or partially paid checkout
-         * session or launching an open session, while the order remains open and has not been paid
-         * in full. Keys held for the order count as available. For each pool, Flint divides
-         * available keys by the most keys any one line needs per unit, then rounds down.
-         * Components of a bundle that use the same pool count together. Flint checks each pool
-         * against the order's total demand. It reports the pool with the fewest purchase units
-         * within the highest-priority status, in order of out_of_stock, low_stock, then in_stock.
-         * This check holds no stock. inventory_availability.anyOf[1] (Value): {@link
-         * LicenseKeyInventoryAvailabilityPreviousAttributes}. inventory_availability.anyOf[2]
-         * (Value): null. inventory_reservation_ids (Optional): Array of string or null. Immutable
-         * cart hold IDs authorized by the merchant at session creation. Omitted when empty and
-         * from checkout-credential responses. Buyer and merchant delivery requests that omit IDs
-         * use eligible bound holds; explicit merchant IDs replace the binding for that request.
-         * First adopter wins when sessions share a hold. Invalidated or otherwise ended sessions
-         * cannot adopt stock, and replacements never inherit the binding. Unused cart units retain
-         * their own release and expiration lifecycle. inventory_reservation_ids.anyOf[1] (Value):
-         * Array of string. Immutable cart hold IDs authorized by the merchant at session creation.
+         * null. inventory_reservation_ids (Optional): Array of string or null. Immutable cart hold
+         * IDs authorized by the merchant at session creation. Omitted when empty and from
+         * checkout-credential responses. Buyer and merchant delivery requests that omit IDs use
+         * eligible bound holds; explicit merchant IDs replace the binding for that request. First
+         * adopter wins when sessions share a hold. Invalidated or otherwise ended sessions cannot
+         * adopt stock, and replacements never inherit the binding. Unused cart units retain their
+         * own release and expiration lifecycle. inventory_reservation_ids.anyOf[1] (Value): Array
+         * of string. Immutable cart hold IDs authorized by the merchant at session creation.
          * Omitted when empty and from checkout-credential responses. Buyer and merchant delivery
          * requests that omit IDs use eligible bound holds; explicit merchant IDs replace the
          * binding for that request. First adopter wins when sessions share a hold. Invalidated or
@@ -14177,17 +13806,19 @@ export type CheckoutSessionPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope 
          * CheckoutProblemResourcePreviousAttributes} or null. Named conditions that affect
          * checkout completion. Follow each problem's remediation action instead of reconstructing
          * delivery lifecycle rules in the client. payment_in_progress means another payment for
-         * the order must finish before this checkout can complete. When Flint cannot read the
-         * checkout's delivery, the read still succeeds and reports delivery_unreadable; its
-         * remediation says whether reading the session again can succeed, and its next action's
-         * reason_code names the error. problems.anyOf[1] (Value): Array of {@link
-         * CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
+         * the order must finish before this checkout can complete. out_of_stock means the order's
+         * requested quantities exceed the stock available as of this read; webhooks omit it. When
+         * Flint cannot read the checkout's delivery, the read still succeeds and reports
+         * delivery_unreadable; its remediation says whether reading the session again can succeed,
+         * and its next action's reason_code names the error. problems.anyOf[1] (Value): Array of
+         * {@link CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
          * completion. Follow each problem's remediation action instead of reconstructing delivery
          * lifecycle rules in the client. payment_in_progress means another payment for the order
-         * must finish before this checkout can complete. When Flint cannot read the checkout's
-         * delivery, the read still succeeds and reports delivery_unreadable; its remediation says
-         * whether reading the session again can succeed, and its next action's reason_code names
-         * the error. problems.anyOf[1][] (Value): {@link
+         * must finish before this checkout can complete. out_of_stock means the order's requested
+         * quantities exceed the stock available as of this read; webhooks omit it. When Flint
+         * cannot read the checkout's delivery, the read still succeeds and reports
+         * delivery_unreadable; its remediation says whether reading the session again can succeed,
+         * and its next action's reason_code names the error. problems.anyOf[1][] (Value): {@link
          * CheckoutProblemResourcePreviousAttributes}. problems.anyOf[2] (Value): null.
          * promotion_config (Optional): {@link CheckoutPromotionConfigPreviousAttributes} or null.
          * Whether automatic promotions apply to this session and whether the buyer can enter
@@ -14290,10 +13921,11 @@ export type CheckoutSessionPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope 
          * "invoice_paid_elsewhere", "invoice_voided", "invoice_uncollectible",
          * "invoice_balance_changed", "placed_on_account". terminal_reason.anyOf[2] (Value): null.
          * theme (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout
-         * renders with: your branding settings, with the session's `title`, `primary_color`, and
-         * `accent_color` over them. A session sets only those three; the other fields come from
-         * branding settings. Omitted when neither sets a value. theme.anyOf[1] (Value): {@link
-         * CheckoutThemePreviousAttributes}. theme.anyOf[2] (Value): null. tip (Optional): {@link
+         * renders with: your branding settings at creation, with the session's `title`,
+         * `primary_color`, and `accent_color` over them. A session sets only those three. A logo
+         * choice can be the only field in the theme. The default header style alone leaves the
+         * theme omitted. theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+         * theme.anyOf[2] (Value): null. tip (Optional): {@link
          * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the
          * buyer. tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}. tip.anyOf[2]
          * (Value): null. type (Optional): string or null. What the session collects payment for,
@@ -14493,19 +14125,6 @@ export type CheckoutSessionPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope 
              */
             "gift_card_challenge"?: ((CheckoutGiftCardChallengePreviousAttributes) | (null));
             /**
-             * Stock for order lines that use imported license keys. Returned when reading an open
-             * or partially paid checkout session or launching an open session, while the order
-             * remains open and has not been paid in full. Keys held for the order count as
-             * available. For each pool, Flint divides available keys by the most keys any one line
-             * needs per unit, then rounds down. Components of a bundle that use the same pool
-             * count together. Flint checks each pool against the order's total demand. It reports
-             * the pool with the fewest purchase units within the highest-priority status, in order
-             * of out_of_stock, low_stock, then in_stock. This check holds no stock. anyOf[1]
-             * (Value): {@link LicenseKeyInventoryAvailabilityPreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "inventory_availability"?: ((LicenseKeyInventoryAvailabilityPreviousAttributes) | (null));
-            /**
              * Immutable cart hold IDs authorized by the merchant at session creation. Omitted when
              * empty and from checkout-credential responses. Buyer and merchant delivery requests
              * that omit IDs use eligible bound holds; explicit merchant IDs replace the binding
@@ -14667,18 +14286,20 @@ export type CheckoutSessionPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope 
              * Named conditions that affect checkout completion. Follow each problem's remediation
              * action instead of reconstructing delivery lifecycle rules in the client.
              * payment_in_progress means another payment for the order must finish before this
-             * checkout can complete. When Flint cannot read the checkout's delivery, the read
-             * still succeeds and reports delivery_unreadable; its remediation says whether reading
-             * the session again can succeed, and its next action's reason_code names the error.
-             * anyOf[1] (Value): Array of {@link CheckoutProblemResourcePreviousAttributes}. Named
-             * conditions that affect checkout completion. Follow each problem's remediation action
-             * instead of reconstructing delivery lifecycle rules in the client.
-             * payment_in_progress means another payment for the order must finish before this
-             * checkout can complete. When Flint cannot read the checkout's delivery, the read
-             * still succeeds and reports delivery_unreadable; its remediation says whether reading
-             * the session again can succeed, and its next action's reason_code names the error.
-             * anyOf[1][] (Value): {@link CheckoutProblemResourcePreviousAttributes}. anyOf[2]
-             * (Value): null.
+             * checkout can complete. out_of_stock means the order's requested quantities exceed
+             * the stock available as of this read; webhooks omit it. When Flint cannot read the
+             * checkout's delivery, the read still succeeds and reports delivery_unreadable; its
+             * remediation says whether reading the session again can succeed, and its next
+             * action's reason_code names the error. anyOf[1] (Value): Array of {@link
+             * CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
+             * completion. Follow each problem's remediation action instead of reconstructing
+             * delivery lifecycle rules in the client. payment_in_progress means another payment
+             * for the order must finish before this checkout can complete. out_of_stock means the
+             * order's requested quantities exceed the stock available as of this read; webhooks
+             * omit it. When Flint cannot read the checkout's delivery, the read still succeeds and
+             * reports delivery_unreadable; its remediation says whether reading the session again
+             * can succeed, and its next action's reason_code names the error. anyOf[1][] (Value):
+             * {@link CheckoutProblemResourcePreviousAttributes}. anyOf[2] (Value): null.
              */
             "problems"?: ((Array<CheckoutProblemResourcePreviousAttributes>) | (null));
             /**
@@ -14834,10 +14455,11 @@ export type CheckoutSessionPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope 
                 | (string & {}))
                 | (null));
             /**
-             * The theme checkout renders with: your branding settings, with the session's `title`,
-             * `primary_color`, and `accent_color` over them. A session sets only those three; the
-             * other fields come from branding settings. Omitted when neither sets a value.
-             * anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
+             * The theme checkout renders with: your branding settings at creation, with the
+             * session's `title`, `primary_color`, and `accent_color` over them. A session sets
+             * only those three. A logo choice can be the only field in the theme. The default
+             * header style alone leaves the theme omitted. anyOf[1] (Value): {@link
+             * CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
              */
             "theme"?: ((CheckoutThemePreviousAttributes) | (null));
             /**
@@ -14902,7 +14524,6 @@ export type CheckoutSessionPartiallyPaidEvent = ((((Exclude<MerchantWebhookEnvel
             "expires_in_seconds"?: ((number) | (null));
             "external_reference_id"?: ((string) | (null));
             "gift_card_challenge"?: ((CheckoutGiftCardChallengePreviousAttributes) | (null));
-            "inventory_availability"?: ((LicenseKeyInventoryAvailabilityPreviousAttributes) | (null));
             "inventory_reservation_ids"?: ((Array<string>) | (null));
             "invoice"?: ((ExpandedInvoiceSummaryPreviousAttributes) | (null));
             "invoice_id"?: ((string) | (null));
@@ -14992,7 +14613,6 @@ export type CheckoutSessionPartiallyPaidEvent = ((((Exclude<MerchantWebhookEnvel
             "expires_in_seconds"?: ((number) | (null));
             "external_reference_id"?: ((string) | (null));
             "gift_card_challenge"?: ((CheckoutGiftCardChallengePreviousAttributes) | (null));
-            "inventory_availability"?: ((LicenseKeyInventoryAvailabilityPreviousAttributes) | (null));
             "inventory_reservation_ids"?: ((Array<string>) | (null));
             "invoice"?: ((ExpandedInvoiceSummaryPreviousAttributes) | (null));
             "invoice_id"?: ((string) | (null));
@@ -15074,22 +14694,22 @@ export type CheckoutSessionPartiallyPaidInstalledMerchantsEvent = (Exclude<Partn
      * expansions. Webhooks omit these fields: `can_place_on_account`,
      * `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`,
      * `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`,
-     * `can_apply_customer_prices`, `can_retry_refunded_signup`, `can_save_payment_method`,
-     * `save_payment_method_types`, `save_payment_method_requires_verification`,
-     * `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`,
-     * `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`,
-     * `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`,
-     * `customer_account_url`. previous_attributes (Optional): object. Previous values of changed
-     * top-level fields in data.object, at this delivery's API version. Nested changes include the
-     * whole previous top-level value. A value is null when the field was absent before the change.
-     * Omitted when Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.active_payment_attempt (Optional): {@link
-     * WebhookSnapshotOrderPaymentAttemptPreviousAttributes} or null. The payment attempt now
-     * collecting this checkout's order, the same attempt as the order's active_payment_attempt.
-     * Read it to recover after losing a pay response, and resume it only when is_resumable is
-     * true. Omitted when no attempt is active. Pending actions that open a URL are left out; the
-     * pay response carries them. previous_attributes.active_payment_attempt.anyOf[1] (Value):
-     * {@link WebhookSnapshotOrderPaymentAttemptPreviousAttributes}.
+     * `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`,
+     * `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`,
+     * `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`,
+     * `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`,
+     * `payment_link_image`, `platform_fee`, `customer_account_url`. previous_attributes
+     * (Optional): object. Previous values of changed top-level fields in data.object, at this
+     * delivery's API version. Nested changes include the whole previous top-level value. A value
+     * is null when the field was absent before the change. Omitted when Flint did not record the
+     * previous state, including synthetic test events. previous_attributes.active_payment_attempt
+     * (Optional): {@link WebhookSnapshotOrderPaymentAttemptPreviousAttributes} or null. The
+     * payment attempt now collecting this checkout's order, the same attempt as the order's
+     * active_payment_attempt. Read it to recover after losing a pay response, and resume it only
+     * when is_resumable is true. Omitted when no attempt is active. Pending actions that open a
+     * URL are left out; the pay response carries them.
+     * previous_attributes.active_payment_attempt.anyOf[1] (Value): {@link
+     * WebhookSnapshotOrderPaymentAttemptPreviousAttributes}.
      * previous_attributes.active_payment_attempt.anyOf[2] (Value): null.
      * previous_attributes.buyer_contact (Optional): {@link CheckoutBuyerContactPreviousAttributes}
      * or null. Contact the buyer entered in checkout before paying, saved with the session's
@@ -15228,18 +14848,6 @@ export type CheckoutSessionPartiallyPaidInstalledMerchantsEvent = (Exclude<Partn
      * resources, and delivery selection results. previous_attributes.gift_card_challenge.anyOf[1]
      * (Value): {@link CheckoutGiftCardChallengePreviousAttributes}.
      * previous_attributes.gift_card_challenge.anyOf[2] (Value): null.
-     * previous_attributes.inventory_availability (Optional): {@link
-     * LicenseKeyInventoryAvailabilityPreviousAttributes} or null. Stock for order lines that use
-     * imported license keys. Returned when reading an open or partially paid checkout session or
-     * launching an open session, while the order remains open and has not been paid in full. Keys
-     * held for the order count as available. For each pool, Flint divides available keys by the
-     * most keys any one line needs per unit, then rounds down. Components of a bundle that use the
-     * same pool count together. Flint checks each pool against the order's total demand. It
-     * reports the pool with the fewest purchase units within the highest-priority status, in order
-     * of out_of_stock, low_stock, then in_stock. This check holds no stock.
-     * previous_attributes.inventory_availability.anyOf[1] (Value): {@link
-     * LicenseKeyInventoryAvailabilityPreviousAttributes}.
-     * previous_attributes.inventory_availability.anyOf[2] (Value): null.
      * previous_attributes.inventory_reservation_ids (Optional): Array of string or null. Immutable
      * cart hold IDs authorized by the merchant at session creation. Omitted when empty and from
      * checkout-credential responses. Buyer and merchant delivery requests that omit IDs use
@@ -15368,21 +14976,23 @@ export type CheckoutSessionPartiallyPaidInstalledMerchantsEvent = (Exclude<Partn
      * Array of {@link CheckoutProblemResourcePreviousAttributes} or null. Named conditions that
      * affect checkout completion. Follow each problem's remediation action instead of
      * reconstructing delivery lifecycle rules in the client. payment_in_progress means another
-     * payment for the order must finish before this checkout can complete. When Flint cannot read
-     * the checkout's delivery, the read still succeeds and reports delivery_unreadable; its
-     * remediation says whether reading the session again can succeed, and its next action's
-     * reason_code names the error. previous_attributes.problems.anyOf[1] (Value): Array of {@link
-     * CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
-     * completion. Follow each problem's remediation action instead of reconstructing delivery
-     * lifecycle rules in the client. payment_in_progress means another payment for the order must
-     * finish before this checkout can complete. When Flint cannot read the checkout's delivery,
-     * the read still succeeds and reports delivery_unreadable; its remediation says whether
-     * reading the session again can succeed, and its next action's reason_code names the error.
-     * previous_attributes.problems.anyOf[1][] (Value): {@link
-     * CheckoutProblemResourcePreviousAttributes}. previous_attributes.problems.anyOf[2] (Value):
-     * null. previous_attributes.promotion_config (Optional): {@link
-     * CheckoutPromotionConfigPreviousAttributes} or null. Whether automatic promotions apply to
-     * this session and whether the buyer can enter promotion codes.
+     * payment for the order must finish before this checkout can complete. out_of_stock means the
+     * order's requested quantities exceed the stock available as of this read; webhooks omit it.
+     * When Flint cannot read the checkout's delivery, the read still succeeds and reports
+     * delivery_unreadable; its remediation says whether reading the session again can succeed, and
+     * its next action's reason_code names the error. previous_attributes.problems.anyOf[1]
+     * (Value): Array of {@link CheckoutProblemResourcePreviousAttributes}. Named conditions that
+     * affect checkout completion. Follow each problem's remediation action instead of
+     * reconstructing delivery lifecycle rules in the client. payment_in_progress means another
+     * payment for the order must finish before this checkout can complete. out_of_stock means the
+     * order's requested quantities exceed the stock available as of this read; webhooks omit it.
+     * When Flint cannot read the checkout's delivery, the read still succeeds and reports
+     * delivery_unreadable; its remediation says whether reading the session again can succeed, and
+     * its next action's reason_code names the error. previous_attributes.problems.anyOf[1][]
+     * (Value): {@link CheckoutProblemResourcePreviousAttributes}.
+     * previous_attributes.problems.anyOf[2] (Value): null. previous_attributes.promotion_config
+     * (Optional): {@link CheckoutPromotionConfigPreviousAttributes} or null. Whether automatic
+     * promotions apply to this session and whether the buyer can enter promotion codes.
      * previous_attributes.promotion_config.anyOf[1] (Value): {@link
      * CheckoutPromotionConfigPreviousAttributes}. previous_attributes.promotion_config.anyOf[2]
      * (Value): null. previous_attributes.redirects (Optional): {@link
@@ -15494,11 +15104,11 @@ export type CheckoutSessionPartiallyPaidInstalledMerchantsEvent = (Exclude<Partn
      * "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
      * previous_attributes.terminal_reason.anyOf[2] (Value): null. previous_attributes.theme
      * (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout renders
-     * with: your branding settings, with the session's `title`, `primary_color`, and
-     * `accent_color` over them. A session sets only those three; the other fields come from
-     * branding settings. Omitted when neither sets a value. previous_attributes.theme.anyOf[1]
-     * (Value): {@link CheckoutThemePreviousAttributes}. previous_attributes.theme.anyOf[2]
-     * (Value): null. previous_attributes.tip (Optional): {@link
+     * with: your branding settings at creation, with the session's `title`, `primary_color`, and
+     * `accent_color` over them. A session sets only those three. A logo choice can be the only
+     * field in the theme. The default header style alone leaves the theme omitted.
+     * previous_attributes.theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+     * previous_attributes.theme.anyOf[2] (Value): null. previous_attributes.tip (Optional): {@link
      * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the buyer.
      * previous_attributes.tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}.
      * previous_attributes.tip.anyOf[2] (Value): null. previous_attributes.type (Optional): string
@@ -15522,12 +15132,12 @@ export type CheckoutSessionPartiallyPaidInstalledMerchantsEvent = (Exclude<Partn
          * The resource snapshot, without expansions. Webhooks omit these fields:
          * `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`,
          * `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`,
-         * `can_identify_customer`, `can_apply_customer_prices`, `can_retry_refunded_signup`,
-         * `can_save_payment_method`, `save_payment_method_types`,
-         * `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`,
-         * `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`,
-         * `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`,
-         * `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.
+         * `can_identify_customer`, `can_apply_customer_prices`, `can_save_payment_method`,
+         * `save_payment_method_types`, `save_payment_method_requires_verification`,
+         * `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`,
+         * `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`,
+         * `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`,
+         * `platform_fee`, `customer_account_url`.
          */
         "object": WebhookCheckoutSession;
         /**
@@ -15666,25 +15276,14 @@ export type CheckoutSessionPartiallyPaidInstalledMerchantsEvent = (Exclude<Partn
          * challenge. Omitted from lists, webhooks, expanded resources, and delivery selection
          * results. gift_card_challenge.anyOf[1] (Value): {@link
          * CheckoutGiftCardChallengePreviousAttributes}. gift_card_challenge.anyOf[2] (Value):
-         * null. inventory_availability (Optional): {@link
-         * LicenseKeyInventoryAvailabilityPreviousAttributes} or null. Stock for order lines that
-         * use imported license keys. Returned when reading an open or partially paid checkout
-         * session or launching an open session, while the order remains open and has not been paid
-         * in full. Keys held for the order count as available. For each pool, Flint divides
-         * available keys by the most keys any one line needs per unit, then rounds down.
-         * Components of a bundle that use the same pool count together. Flint checks each pool
-         * against the order's total demand. It reports the pool with the fewest purchase units
-         * within the highest-priority status, in order of out_of_stock, low_stock, then in_stock.
-         * This check holds no stock. inventory_availability.anyOf[1] (Value): {@link
-         * LicenseKeyInventoryAvailabilityPreviousAttributes}. inventory_availability.anyOf[2]
-         * (Value): null. inventory_reservation_ids (Optional): Array of string or null. Immutable
-         * cart hold IDs authorized by the merchant at session creation. Omitted when empty and
-         * from checkout-credential responses. Buyer and merchant delivery requests that omit IDs
-         * use eligible bound holds; explicit merchant IDs replace the binding for that request.
-         * First adopter wins when sessions share a hold. Invalidated or otherwise ended sessions
-         * cannot adopt stock, and replacements never inherit the binding. Unused cart units retain
-         * their own release and expiration lifecycle. inventory_reservation_ids.anyOf[1] (Value):
-         * Array of string. Immutable cart hold IDs authorized by the merchant at session creation.
+         * null. inventory_reservation_ids (Optional): Array of string or null. Immutable cart hold
+         * IDs authorized by the merchant at session creation. Omitted when empty and from
+         * checkout-credential responses. Buyer and merchant delivery requests that omit IDs use
+         * eligible bound holds; explicit merchant IDs replace the binding for that request. First
+         * adopter wins when sessions share a hold. Invalidated or otherwise ended sessions cannot
+         * adopt stock, and replacements never inherit the binding. Unused cart units retain their
+         * own release and expiration lifecycle. inventory_reservation_ids.anyOf[1] (Value): Array
+         * of string. Immutable cart hold IDs authorized by the merchant at session creation.
          * Omitted when empty and from checkout-credential responses. Buyer and merchant delivery
          * requests that omit IDs use eligible bound holds; explicit merchant IDs replace the
          * binding for that request. First adopter wins when sessions share a hold. Invalidated or
@@ -15791,17 +15390,19 @@ export type CheckoutSessionPartiallyPaidInstalledMerchantsEvent = (Exclude<Partn
          * CheckoutProblemResourcePreviousAttributes} or null. Named conditions that affect
          * checkout completion. Follow each problem's remediation action instead of reconstructing
          * delivery lifecycle rules in the client. payment_in_progress means another payment for
-         * the order must finish before this checkout can complete. When Flint cannot read the
-         * checkout's delivery, the read still succeeds and reports delivery_unreadable; its
-         * remediation says whether reading the session again can succeed, and its next action's
-         * reason_code names the error. problems.anyOf[1] (Value): Array of {@link
-         * CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
+         * the order must finish before this checkout can complete. out_of_stock means the order's
+         * requested quantities exceed the stock available as of this read; webhooks omit it. When
+         * Flint cannot read the checkout's delivery, the read still succeeds and reports
+         * delivery_unreadable; its remediation says whether reading the session again can succeed,
+         * and its next action's reason_code names the error. problems.anyOf[1] (Value): Array of
+         * {@link CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
          * completion. Follow each problem's remediation action instead of reconstructing delivery
          * lifecycle rules in the client. payment_in_progress means another payment for the order
-         * must finish before this checkout can complete. When Flint cannot read the checkout's
-         * delivery, the read still succeeds and reports delivery_unreadable; its remediation says
-         * whether reading the session again can succeed, and its next action's reason_code names
-         * the error. problems.anyOf[1][] (Value): {@link
+         * must finish before this checkout can complete. out_of_stock means the order's requested
+         * quantities exceed the stock available as of this read; webhooks omit it. When Flint
+         * cannot read the checkout's delivery, the read still succeeds and reports
+         * delivery_unreadable; its remediation says whether reading the session again can succeed,
+         * and its next action's reason_code names the error. problems.anyOf[1][] (Value): {@link
          * CheckoutProblemResourcePreviousAttributes}. problems.anyOf[2] (Value): null.
          * promotion_config (Optional): {@link CheckoutPromotionConfigPreviousAttributes} or null.
          * Whether automatic promotions apply to this session and whether the buyer can enter
@@ -15904,10 +15505,11 @@ export type CheckoutSessionPartiallyPaidInstalledMerchantsEvent = (Exclude<Partn
          * "invoice_paid_elsewhere", "invoice_voided", "invoice_uncollectible",
          * "invoice_balance_changed", "placed_on_account". terminal_reason.anyOf[2] (Value): null.
          * theme (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout
-         * renders with: your branding settings, with the session's `title`, `primary_color`, and
-         * `accent_color` over them. A session sets only those three; the other fields come from
-         * branding settings. Omitted when neither sets a value. theme.anyOf[1] (Value): {@link
-         * CheckoutThemePreviousAttributes}. theme.anyOf[2] (Value): null. tip (Optional): {@link
+         * renders with: your branding settings at creation, with the session's `title`,
+         * `primary_color`, and `accent_color` over them. A session sets only those three. A logo
+         * choice can be the only field in the theme. The default header style alone leaves the
+         * theme omitted. theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+         * theme.anyOf[2] (Value): null. tip (Optional): {@link
          * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the
          * buyer. tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}. tip.anyOf[2]
          * (Value): null. type (Optional): string or null. What the session collects payment for,
@@ -16107,19 +15709,6 @@ export type CheckoutSessionPartiallyPaidInstalledMerchantsEvent = (Exclude<Partn
              */
             "gift_card_challenge"?: ((CheckoutGiftCardChallengePreviousAttributes) | (null));
             /**
-             * Stock for order lines that use imported license keys. Returned when reading an open
-             * or partially paid checkout session or launching an open session, while the order
-             * remains open and has not been paid in full. Keys held for the order count as
-             * available. For each pool, Flint divides available keys by the most keys any one line
-             * needs per unit, then rounds down. Components of a bundle that use the same pool
-             * count together. Flint checks each pool against the order's total demand. It reports
-             * the pool with the fewest purchase units within the highest-priority status, in order
-             * of out_of_stock, low_stock, then in_stock. This check holds no stock. anyOf[1]
-             * (Value): {@link LicenseKeyInventoryAvailabilityPreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "inventory_availability"?: ((LicenseKeyInventoryAvailabilityPreviousAttributes) | (null));
-            /**
              * Immutable cart hold IDs authorized by the merchant at session creation. Omitted when
              * empty and from checkout-credential responses. Buyer and merchant delivery requests
              * that omit IDs use eligible bound holds; explicit merchant IDs replace the binding
@@ -16281,18 +15870,20 @@ export type CheckoutSessionPartiallyPaidInstalledMerchantsEvent = (Exclude<Partn
              * Named conditions that affect checkout completion. Follow each problem's remediation
              * action instead of reconstructing delivery lifecycle rules in the client.
              * payment_in_progress means another payment for the order must finish before this
-             * checkout can complete. When Flint cannot read the checkout's delivery, the read
-             * still succeeds and reports delivery_unreadable; its remediation says whether reading
-             * the session again can succeed, and its next action's reason_code names the error.
-             * anyOf[1] (Value): Array of {@link CheckoutProblemResourcePreviousAttributes}. Named
-             * conditions that affect checkout completion. Follow each problem's remediation action
-             * instead of reconstructing delivery lifecycle rules in the client.
-             * payment_in_progress means another payment for the order must finish before this
-             * checkout can complete. When Flint cannot read the checkout's delivery, the read
-             * still succeeds and reports delivery_unreadable; its remediation says whether reading
-             * the session again can succeed, and its next action's reason_code names the error.
-             * anyOf[1][] (Value): {@link CheckoutProblemResourcePreviousAttributes}. anyOf[2]
-             * (Value): null.
+             * checkout can complete. out_of_stock means the order's requested quantities exceed
+             * the stock available as of this read; webhooks omit it. When Flint cannot read the
+             * checkout's delivery, the read still succeeds and reports delivery_unreadable; its
+             * remediation says whether reading the session again can succeed, and its next
+             * action's reason_code names the error. anyOf[1] (Value): Array of {@link
+             * CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
+             * completion. Follow each problem's remediation action instead of reconstructing
+             * delivery lifecycle rules in the client. payment_in_progress means another payment
+             * for the order must finish before this checkout can complete. out_of_stock means the
+             * order's requested quantities exceed the stock available as of this read; webhooks
+             * omit it. When Flint cannot read the checkout's delivery, the read still succeeds and
+             * reports delivery_unreadable; its remediation says whether reading the session again
+             * can succeed, and its next action's reason_code names the error. anyOf[1][] (Value):
+             * {@link CheckoutProblemResourcePreviousAttributes}. anyOf[2] (Value): null.
              */
             "problems"?: ((Array<CheckoutProblemResourcePreviousAttributes>) | (null));
             /**
@@ -16448,10 +16039,11 @@ export type CheckoutSessionPartiallyPaidInstalledMerchantsEvent = (Exclude<Partn
                 | (string & {}))
                 | (null));
             /**
-             * The theme checkout renders with: your branding settings, with the session's `title`,
-             * `primary_color`, and `accent_color` over them. A session sets only those three; the
-             * other fields come from branding settings. Omitted when neither sets a value.
-             * anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
+             * The theme checkout renders with: your branding settings at creation, with the
+             * session's `title`, `primary_color`, and `accent_color` over them. A session sets
+             * only those three. A logo choice can be the only field in the theme. The default
+             * header style alone leaves the theme omitted. anyOf[1] (Value): {@link
+             * CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
              */
             "theme"?: ((CheckoutThemePreviousAttributes) | (null));
             /**
@@ -16532,22 +16124,22 @@ export type CheckoutSessionPartiallyPaidMerchantEvent = (Exclude<MerchantWebhook
      * expansions. Webhooks omit these fields: `can_place_on_account`,
      * `on_account_unavailable_reason`, `on_account_terms`, `custom_field_values`, `url`,
      * `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`,
-     * `can_apply_customer_prices`, `can_retry_refunded_signup`, `can_save_payment_method`,
-     * `save_payment_method_types`, `save_payment_method_requires_verification`,
-     * `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`,
-     * `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`,
-     * `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`, `platform_fee`,
-     * `customer_account_url`. previous_attributes (Optional): object. Previous values of changed
-     * top-level fields in data.object, at this delivery's API version. Nested changes include the
-     * whole previous top-level value. A value is null when the field was absent before the change.
-     * Omitted when Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.active_payment_attempt (Optional): {@link
-     * WebhookSnapshotOrderPaymentAttemptPreviousAttributes} or null. The payment attempt now
-     * collecting this checkout's order, the same attempt as the order's active_payment_attempt.
-     * Read it to recover after losing a pay response, and resume it only when is_resumable is
-     * true. Omitted when no attempt is active. Pending actions that open a URL are left out; the
-     * pay response carries them. previous_attributes.active_payment_attempt.anyOf[1] (Value):
-     * {@link WebhookSnapshotOrderPaymentAttemptPreviousAttributes}.
+     * `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`,
+     * `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`,
+     * `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`,
+     * `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`,
+     * `payment_link_image`, `platform_fee`, `customer_account_url`. previous_attributes
+     * (Optional): object. Previous values of changed top-level fields in data.object, at this
+     * delivery's API version. Nested changes include the whole previous top-level value. A value
+     * is null when the field was absent before the change. Omitted when Flint did not record the
+     * previous state, including synthetic test events. previous_attributes.active_payment_attempt
+     * (Optional): {@link WebhookSnapshotOrderPaymentAttemptPreviousAttributes} or null. The
+     * payment attempt now collecting this checkout's order, the same attempt as the order's
+     * active_payment_attempt. Read it to recover after losing a pay response, and resume it only
+     * when is_resumable is true. Omitted when no attempt is active. Pending actions that open a
+     * URL are left out; the pay response carries them.
+     * previous_attributes.active_payment_attempt.anyOf[1] (Value): {@link
+     * WebhookSnapshotOrderPaymentAttemptPreviousAttributes}.
      * previous_attributes.active_payment_attempt.anyOf[2] (Value): null.
      * previous_attributes.buyer_contact (Optional): {@link CheckoutBuyerContactPreviousAttributes}
      * or null. Contact the buyer entered in checkout before paying, saved with the session's
@@ -16686,18 +16278,6 @@ export type CheckoutSessionPartiallyPaidMerchantEvent = (Exclude<MerchantWebhook
      * resources, and delivery selection results. previous_attributes.gift_card_challenge.anyOf[1]
      * (Value): {@link CheckoutGiftCardChallengePreviousAttributes}.
      * previous_attributes.gift_card_challenge.anyOf[2] (Value): null.
-     * previous_attributes.inventory_availability (Optional): {@link
-     * LicenseKeyInventoryAvailabilityPreviousAttributes} or null. Stock for order lines that use
-     * imported license keys. Returned when reading an open or partially paid checkout session or
-     * launching an open session, while the order remains open and has not been paid in full. Keys
-     * held for the order count as available. For each pool, Flint divides available keys by the
-     * most keys any one line needs per unit, then rounds down. Components of a bundle that use the
-     * same pool count together. Flint checks each pool against the order's total demand. It
-     * reports the pool with the fewest purchase units within the highest-priority status, in order
-     * of out_of_stock, low_stock, then in_stock. This check holds no stock.
-     * previous_attributes.inventory_availability.anyOf[1] (Value): {@link
-     * LicenseKeyInventoryAvailabilityPreviousAttributes}.
-     * previous_attributes.inventory_availability.anyOf[2] (Value): null.
      * previous_attributes.inventory_reservation_ids (Optional): Array of string or null. Immutable
      * cart hold IDs authorized by the merchant at session creation. Omitted when empty and from
      * checkout-credential responses. Buyer and merchant delivery requests that omit IDs use
@@ -16826,21 +16406,23 @@ export type CheckoutSessionPartiallyPaidMerchantEvent = (Exclude<MerchantWebhook
      * Array of {@link CheckoutProblemResourcePreviousAttributes} or null. Named conditions that
      * affect checkout completion. Follow each problem's remediation action instead of
      * reconstructing delivery lifecycle rules in the client. payment_in_progress means another
-     * payment for the order must finish before this checkout can complete. When Flint cannot read
-     * the checkout's delivery, the read still succeeds and reports delivery_unreadable; its
-     * remediation says whether reading the session again can succeed, and its next action's
-     * reason_code names the error. previous_attributes.problems.anyOf[1] (Value): Array of {@link
-     * CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
-     * completion. Follow each problem's remediation action instead of reconstructing delivery
-     * lifecycle rules in the client. payment_in_progress means another payment for the order must
-     * finish before this checkout can complete. When Flint cannot read the checkout's delivery,
-     * the read still succeeds and reports delivery_unreadable; its remediation says whether
-     * reading the session again can succeed, and its next action's reason_code names the error.
-     * previous_attributes.problems.anyOf[1][] (Value): {@link
-     * CheckoutProblemResourcePreviousAttributes}. previous_attributes.problems.anyOf[2] (Value):
-     * null. previous_attributes.promotion_config (Optional): {@link
-     * CheckoutPromotionConfigPreviousAttributes} or null. Whether automatic promotions apply to
-     * this session and whether the buyer can enter promotion codes.
+     * payment for the order must finish before this checkout can complete. out_of_stock means the
+     * order's requested quantities exceed the stock available as of this read; webhooks omit it.
+     * When Flint cannot read the checkout's delivery, the read still succeeds and reports
+     * delivery_unreadable; its remediation says whether reading the session again can succeed, and
+     * its next action's reason_code names the error. previous_attributes.problems.anyOf[1]
+     * (Value): Array of {@link CheckoutProblemResourcePreviousAttributes}. Named conditions that
+     * affect checkout completion. Follow each problem's remediation action instead of
+     * reconstructing delivery lifecycle rules in the client. payment_in_progress means another
+     * payment for the order must finish before this checkout can complete. out_of_stock means the
+     * order's requested quantities exceed the stock available as of this read; webhooks omit it.
+     * When Flint cannot read the checkout's delivery, the read still succeeds and reports
+     * delivery_unreadable; its remediation says whether reading the session again can succeed, and
+     * its next action's reason_code names the error. previous_attributes.problems.anyOf[1][]
+     * (Value): {@link CheckoutProblemResourcePreviousAttributes}.
+     * previous_attributes.problems.anyOf[2] (Value): null. previous_attributes.promotion_config
+     * (Optional): {@link CheckoutPromotionConfigPreviousAttributes} or null. Whether automatic
+     * promotions apply to this session and whether the buyer can enter promotion codes.
      * previous_attributes.promotion_config.anyOf[1] (Value): {@link
      * CheckoutPromotionConfigPreviousAttributes}. previous_attributes.promotion_config.anyOf[2]
      * (Value): null. previous_attributes.redirects (Optional): {@link
@@ -16952,11 +16534,11 @@ export type CheckoutSessionPartiallyPaidMerchantEvent = (Exclude<MerchantWebhook
      * "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
      * previous_attributes.terminal_reason.anyOf[2] (Value): null. previous_attributes.theme
      * (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout renders
-     * with: your branding settings, with the session's `title`, `primary_color`, and
-     * `accent_color` over them. A session sets only those three; the other fields come from
-     * branding settings. Omitted when neither sets a value. previous_attributes.theme.anyOf[1]
-     * (Value): {@link CheckoutThemePreviousAttributes}. previous_attributes.theme.anyOf[2]
-     * (Value): null. previous_attributes.tip (Optional): {@link
+     * with: your branding settings at creation, with the session's `title`, `primary_color`, and
+     * `accent_color` over them. A session sets only those three. A logo choice can be the only
+     * field in the theme. The default header style alone leaves the theme omitted.
+     * previous_attributes.theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+     * previous_attributes.theme.anyOf[2] (Value): null. previous_attributes.tip (Optional): {@link
      * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the buyer.
      * previous_attributes.tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}.
      * previous_attributes.tip.anyOf[2] (Value): null. previous_attributes.type (Optional): string
@@ -16980,12 +16562,12 @@ export type CheckoutSessionPartiallyPaidMerchantEvent = (Exclude<MerchantWebhook
          * The resource snapshot, without expansions. Webhooks omit these fields:
          * `can_place_on_account`, `on_account_unavailable_reason`, `on_account_terms`,
          * `custom_field_values`, `url`, `recovery_payment_attempt_id`, `recovery_expires_at`,
-         * `can_identify_customer`, `can_apply_customer_prices`, `can_retry_refunded_signup`,
-         * `can_save_payment_method`, `save_payment_method_types`,
-         * `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`,
-         * `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`,
-         * `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`,
-         * `merchant_icon`, `payment_link_image`, `platform_fee`, `customer_account_url`.
+         * `can_identify_customer`, `can_apply_customer_prices`, `can_save_payment_method`,
+         * `save_payment_method_types`, `save_payment_method_requires_verification`,
+         * `pay_to_new_address_requires_verification`, `can_save_payment_method_with_phone`,
+         * `payment_method_save`, `customer_prefill`, `merchant_support`, `merchant_name`,
+         * `show_flint_mark`, `merchant_logo`, `merchant_icon`, `payment_link_image`,
+         * `platform_fee`, `customer_account_url`.
          */
         "object": WebhookCheckoutSession;
         /**
@@ -17124,25 +16706,14 @@ export type CheckoutSessionPartiallyPaidMerchantEvent = (Exclude<MerchantWebhook
          * challenge. Omitted from lists, webhooks, expanded resources, and delivery selection
          * results. gift_card_challenge.anyOf[1] (Value): {@link
          * CheckoutGiftCardChallengePreviousAttributes}. gift_card_challenge.anyOf[2] (Value):
-         * null. inventory_availability (Optional): {@link
-         * LicenseKeyInventoryAvailabilityPreviousAttributes} or null. Stock for order lines that
-         * use imported license keys. Returned when reading an open or partially paid checkout
-         * session or launching an open session, while the order remains open and has not been paid
-         * in full. Keys held for the order count as available. For each pool, Flint divides
-         * available keys by the most keys any one line needs per unit, then rounds down.
-         * Components of a bundle that use the same pool count together. Flint checks each pool
-         * against the order's total demand. It reports the pool with the fewest purchase units
-         * within the highest-priority status, in order of out_of_stock, low_stock, then in_stock.
-         * This check holds no stock. inventory_availability.anyOf[1] (Value): {@link
-         * LicenseKeyInventoryAvailabilityPreviousAttributes}. inventory_availability.anyOf[2]
-         * (Value): null. inventory_reservation_ids (Optional): Array of string or null. Immutable
-         * cart hold IDs authorized by the merchant at session creation. Omitted when empty and
-         * from checkout-credential responses. Buyer and merchant delivery requests that omit IDs
-         * use eligible bound holds; explicit merchant IDs replace the binding for that request.
-         * First adopter wins when sessions share a hold. Invalidated or otherwise ended sessions
-         * cannot adopt stock, and replacements never inherit the binding. Unused cart units retain
-         * their own release and expiration lifecycle. inventory_reservation_ids.anyOf[1] (Value):
-         * Array of string. Immutable cart hold IDs authorized by the merchant at session creation.
+         * null. inventory_reservation_ids (Optional): Array of string or null. Immutable cart hold
+         * IDs authorized by the merchant at session creation. Omitted when empty and from
+         * checkout-credential responses. Buyer and merchant delivery requests that omit IDs use
+         * eligible bound holds; explicit merchant IDs replace the binding for that request. First
+         * adopter wins when sessions share a hold. Invalidated or otherwise ended sessions cannot
+         * adopt stock, and replacements never inherit the binding. Unused cart units retain their
+         * own release and expiration lifecycle. inventory_reservation_ids.anyOf[1] (Value): Array
+         * of string. Immutable cart hold IDs authorized by the merchant at session creation.
          * Omitted when empty and from checkout-credential responses. Buyer and merchant delivery
          * requests that omit IDs use eligible bound holds; explicit merchant IDs replace the
          * binding for that request. First adopter wins when sessions share a hold. Invalidated or
@@ -17249,17 +16820,19 @@ export type CheckoutSessionPartiallyPaidMerchantEvent = (Exclude<MerchantWebhook
          * CheckoutProblemResourcePreviousAttributes} or null. Named conditions that affect
          * checkout completion. Follow each problem's remediation action instead of reconstructing
          * delivery lifecycle rules in the client. payment_in_progress means another payment for
-         * the order must finish before this checkout can complete. When Flint cannot read the
-         * checkout's delivery, the read still succeeds and reports delivery_unreadable; its
-         * remediation says whether reading the session again can succeed, and its next action's
-         * reason_code names the error. problems.anyOf[1] (Value): Array of {@link
-         * CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
+         * the order must finish before this checkout can complete. out_of_stock means the order's
+         * requested quantities exceed the stock available as of this read; webhooks omit it. When
+         * Flint cannot read the checkout's delivery, the read still succeeds and reports
+         * delivery_unreadable; its remediation says whether reading the session again can succeed,
+         * and its next action's reason_code names the error. problems.anyOf[1] (Value): Array of
+         * {@link CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
          * completion. Follow each problem's remediation action instead of reconstructing delivery
          * lifecycle rules in the client. payment_in_progress means another payment for the order
-         * must finish before this checkout can complete. When Flint cannot read the checkout's
-         * delivery, the read still succeeds and reports delivery_unreadable; its remediation says
-         * whether reading the session again can succeed, and its next action's reason_code names
-         * the error. problems.anyOf[1][] (Value): {@link
+         * must finish before this checkout can complete. out_of_stock means the order's requested
+         * quantities exceed the stock available as of this read; webhooks omit it. When Flint
+         * cannot read the checkout's delivery, the read still succeeds and reports
+         * delivery_unreadable; its remediation says whether reading the session again can succeed,
+         * and its next action's reason_code names the error. problems.anyOf[1][] (Value): {@link
          * CheckoutProblemResourcePreviousAttributes}. problems.anyOf[2] (Value): null.
          * promotion_config (Optional): {@link CheckoutPromotionConfigPreviousAttributes} or null.
          * Whether automatic promotions apply to this session and whether the buyer can enter
@@ -17362,10 +16935,11 @@ export type CheckoutSessionPartiallyPaidMerchantEvent = (Exclude<MerchantWebhook
          * "invoice_paid_elsewhere", "invoice_voided", "invoice_uncollectible",
          * "invoice_balance_changed", "placed_on_account". terminal_reason.anyOf[2] (Value): null.
          * theme (Optional): {@link CheckoutThemePreviousAttributes} or null. The theme checkout
-         * renders with: your branding settings, with the session's `title`, `primary_color`, and
-         * `accent_color` over them. A session sets only those three; the other fields come from
-         * branding settings. Omitted when neither sets a value. theme.anyOf[1] (Value): {@link
-         * CheckoutThemePreviousAttributes}. theme.anyOf[2] (Value): null. tip (Optional): {@link
+         * renders with: your branding settings at creation, with the session's `title`,
+         * `primary_color`, and `accent_color` over them. A session sets only those three. A logo
+         * choice can be the only field in the theme. The default header style alone leaves the
+         * theme omitted. theme.anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}.
+         * theme.anyOf[2] (Value): null. tip (Optional): {@link
          * CheckoutTipConfigPreviousAttributes} or null. The tip options this session offers the
          * buyer. tip.anyOf[1] (Value): {@link CheckoutTipConfigPreviousAttributes}. tip.anyOf[2]
          * (Value): null. type (Optional): string or null. What the session collects payment for,
@@ -17565,19 +17139,6 @@ export type CheckoutSessionPartiallyPaidMerchantEvent = (Exclude<MerchantWebhook
              */
             "gift_card_challenge"?: ((CheckoutGiftCardChallengePreviousAttributes) | (null));
             /**
-             * Stock for order lines that use imported license keys. Returned when reading an open
-             * or partially paid checkout session or launching an open session, while the order
-             * remains open and has not been paid in full. Keys held for the order count as
-             * available. For each pool, Flint divides available keys by the most keys any one line
-             * needs per unit, then rounds down. Components of a bundle that use the same pool
-             * count together. Flint checks each pool against the order's total demand. It reports
-             * the pool with the fewest purchase units within the highest-priority status, in order
-             * of out_of_stock, low_stock, then in_stock. This check holds no stock. anyOf[1]
-             * (Value): {@link LicenseKeyInventoryAvailabilityPreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "inventory_availability"?: ((LicenseKeyInventoryAvailabilityPreviousAttributes) | (null));
-            /**
              * Immutable cart hold IDs authorized by the merchant at session creation. Omitted when
              * empty and from checkout-credential responses. Buyer and merchant delivery requests
              * that omit IDs use eligible bound holds; explicit merchant IDs replace the binding
@@ -17739,18 +17300,20 @@ export type CheckoutSessionPartiallyPaidMerchantEvent = (Exclude<MerchantWebhook
              * Named conditions that affect checkout completion. Follow each problem's remediation
              * action instead of reconstructing delivery lifecycle rules in the client.
              * payment_in_progress means another payment for the order must finish before this
-             * checkout can complete. When Flint cannot read the checkout's delivery, the read
-             * still succeeds and reports delivery_unreadable; its remediation says whether reading
-             * the session again can succeed, and its next action's reason_code names the error.
-             * anyOf[1] (Value): Array of {@link CheckoutProblemResourcePreviousAttributes}. Named
-             * conditions that affect checkout completion. Follow each problem's remediation action
-             * instead of reconstructing delivery lifecycle rules in the client.
-             * payment_in_progress means another payment for the order must finish before this
-             * checkout can complete. When Flint cannot read the checkout's delivery, the read
-             * still succeeds and reports delivery_unreadable; its remediation says whether reading
-             * the session again can succeed, and its next action's reason_code names the error.
-             * anyOf[1][] (Value): {@link CheckoutProblemResourcePreviousAttributes}. anyOf[2]
-             * (Value): null.
+             * checkout can complete. out_of_stock means the order's requested quantities exceed
+             * the stock available as of this read; webhooks omit it. When Flint cannot read the
+             * checkout's delivery, the read still succeeds and reports delivery_unreadable; its
+             * remediation says whether reading the session again can succeed, and its next
+             * action's reason_code names the error. anyOf[1] (Value): Array of {@link
+             * CheckoutProblemResourcePreviousAttributes}. Named conditions that affect checkout
+             * completion. Follow each problem's remediation action instead of reconstructing
+             * delivery lifecycle rules in the client. payment_in_progress means another payment
+             * for the order must finish before this checkout can complete. out_of_stock means the
+             * order's requested quantities exceed the stock available as of this read; webhooks
+             * omit it. When Flint cannot read the checkout's delivery, the read still succeeds and
+             * reports delivery_unreadable; its remediation says whether reading the session again
+             * can succeed, and its next action's reason_code names the error. anyOf[1][] (Value):
+             * {@link CheckoutProblemResourcePreviousAttributes}. anyOf[2] (Value): null.
              */
             "problems"?: ((Array<CheckoutProblemResourcePreviousAttributes>) | (null));
             /**
@@ -17906,10 +17469,11 @@ export type CheckoutSessionPartiallyPaidMerchantEvent = (Exclude<MerchantWebhook
                 | (string & {}))
                 | (null));
             /**
-             * The theme checkout renders with: your branding settings, with the session's `title`,
-             * `primary_color`, and `accent_color` over them. A session sets only those three; the
-             * other fields come from branding settings. Omitted when neither sets a value.
-             * anyOf[1] (Value): {@link CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
+             * The theme checkout renders with: your branding settings at creation, with the
+             * session's `title`, `primary_color`, and `accent_color` over them. A session sets
+             * only those three. A logo choice can be the only field in the theme. The default
+             * header style alone leaves the theme omitted. anyOf[1] (Value): {@link
+             * CheckoutThemePreviousAttributes}. anyOf[2] (Value): null.
              */
             "theme"?: ((CheckoutThemePreviousAttributes) | (null));
             /**
@@ -17974,7 +17538,6 @@ export type CheckoutSessionPlacedEvent = ((Exclude<MerchantWebhookEnvelope & obj
             "expires_in_seconds"?: ((number) | (null));
             "external_reference_id"?: ((string) | (null));
             "gift_card_challenge"?: ((CheckoutGiftCardChallengePreviousAttributes) | (null));
-            "inventory_availability"?: ((LicenseKeyInventoryAvailabilityPreviousAttributes) | (null));
             "inventory_reservation_ids"?: ((Array<string>) | (null));
             "invoice"?: ((ExpandedInvoiceSummaryPreviousAttributes) | (null));
             "invoice_id"?: ((string) | (null));
@@ -18038,3 +17601,62 @@ export type CheckoutSessionPlacedEvent = ((Exclude<MerchantWebhookEnvelope & obj
     & {
     "event_type": "checkout_session.placed";
 });
+/**
+ * The platform fee the partner app requested when it created the session. Each payment the session
+ * creates carries its own platform_fee, lowered to fit that payment.
+ */
+export type CheckoutSessionPlatformFee = {
+    /**
+     * The fee the partner app requested. Monetary amount represented as integer minor units plus
+     * an ISO 4217 currency code.
+     */
+    "amount_money": MoneyValue;
+    /** The partner app that requested the fee. Example: "papp_01KEZF7C00Y8VMXYZ1GNPP3WHV". */
+    "partner_app_id": string;
+};
+/** A response containing `CheckoutSession` data. */
+export type CheckoutSessionResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. A session in which a
+     * buyer completes an order's payment.
+     */
+    "data": CheckoutSession;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/**
+ * Tax settings of a checkout session: whether it collects tax and any tax location the merchant
+ * fixed.
+ */
+export type CheckoutSessionTax = {
+    /**
+     * The calculation the session's order uses, as set when the session was created. Omitted when
+     * the session followed `tax.default_calculation` from your settings; read `tax` on the order
+     * for what it uses. The calculation the order Flint creates uses while tax is enabled.
+     * Replaced as a whole: send every field you want to keep. Omit it to use
+     * `tax.default_calculation` from your settings; a `provided` default applies only to orders
+     * you create, so it means automatic here.
+     */
+    "calculation"?: CheckoutTaxCalculation;
+    /** Whether the session collects tax, as set when it was created. */
+    "enabled"?: boolean;
+    /**
+     * The tax location your order already held when this session was created over it. Hosted
+     * checkout shows it and does not ask the buyer for another. Omitted when the buyer may give or
+     * change the location. A postal address. Every address has country. Addresses Flint checked as
+     * complete (customer and saved addresses, merchant, location, invoice, order delivery
+     * destination, tax identity, fulfillment recipient and pickup addresses) always have line1 and
+     * city, and US ones always have state and postal_code. Delivery quote destinations, buyer
+     * locations and postal-code tax locations hold only what was provided, such as postal_code and
+     * country.
+     */
+    "location_fixed_by_merchant"?: Address;
+};

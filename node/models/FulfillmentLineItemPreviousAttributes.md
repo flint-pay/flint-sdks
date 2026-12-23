@@ -2,7 +2,9 @@
 
 ## FulfillmentLineItemPreviousAttributes
 
+Declared schema FulfillmentLineItemPreviousAttributes: 
 
+Declared schema WebhookSnapshotFulfillmentLineItemPreviousAttributes: 
 
 
 

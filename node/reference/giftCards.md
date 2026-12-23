@@ -469,7 +469,7 @@ const result = await client.giftCards.list({}, {  });
 
 ### giftCards.lookup
 
-Evaluates a full bearer code in a request body. Codes match without case; spaces and hyphens are ignored. Lookup never reserves funds. By default it finds only active cards. Check available_money before offering the card as tender. Unknown and other-merchant codes return the same error. Set include_inactive to true to find the merchant's card in any status.
+Finds the merchant's card by its full code in any status. Matching ignores case, spaces, and hyphens. Lookup never reserves funds. Before offering the card as tender, check that status is active and available_money.amount is positive. Unknown and other-merchant codes return the same error.
 
 `POST /v1/gift-cards/lookup`
 
@@ -482,13 +482,15 @@ Signature: `lookup(params: GiftCardsLookupParams, options?: _SdkWithoutIdempoten
 | `Flint-Merchant-Id` | Optional | string | Merchant this request acts for. Required with an app-level partner app token; optional with a merchant-bound one, which it must match. Other credentials may send it only with their own merchant. pattern: `^mer_[0-9A-HJKMNP-TV-Z]{26}$`. |
 | `Flint-Mode` | Optional | string | Mode of the request context, live or test. Optional; it must match the credential's mode. Values: `"test"`, `"live"`. |
 | `Flint-Sandbox-Id` | Optional | string | Sandbox of the request context in test mode. Optional; with a partner app token it must name the sandbox the merchant granted the app, and a live token can't send it. Send it in test mode so a grant moved to another sandbox can't silently change where you write. pattern: `^test_[0-9A-HJKMNP-TV-Z]{26}$`. |
-| `body` | Required | [LookupGiftCardRequestInput](../models/LookupGiftCardRequest.md#lookupgiftcardrequest) | The request body for: Look up a gift card code. |
+| `body` | Required | [LookupGiftCardRequestInput](../models/LookupGiftCardRequestInput.md#lookupgiftcardrequestinput) | The request body for: Look up a gift card code. |
 
-Body model: [LookupGiftCardRequestInput](../models/LookupGiftCardRequest.md#lookupgiftcardrequest).
+Body model: [LookupGiftCardRequestInput](../models/LookupGiftCardRequestInput.md#lookupgiftcardrequestinput).
 
 #### giftCards.lookup body fields
 
-Field definitions: [shared fields](../models/LookupGiftCardRequest.md#lookupgiftcardrequest).
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `code` | Required | string | The gift card's code. Case, spaces and hyphens are ignored. minLength: `1`. |
 
 #### Response
 

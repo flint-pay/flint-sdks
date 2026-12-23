@@ -1,12 +1,11 @@
 import type { ResourceReference, ResponseMeta, ResourceReferencePreviousAttributes } from './types-68.js';
 import type { CreateOrderLineItemRequest, CreateOrderLineItemRequestInput } from './types-13.js';
 import type { OrderChargeRequest, OrderChargeRequestInput } from './types-50.js';
-import type { ReturnLineItemRequest } from './types-69.js';
-import type { ReturnLineItemRequestInput } from './types-70.js';
+import type { ReturnLineItemRequest, ReturnLineItemRequestInput } from './types-69.js';
 import type { GetReturnResponse, GiftCard } from './types-30.js';
 import type { RiskListItemAddition } from './types-72.js';
 import type { MoneyValue } from './types-49.js';
-import type { SignedMoneyRequestInput } from './types-75.js';
+import type { SignedMoneyRequestInput } from './types-74.js';
 import type { GiftCardLoad } from './types-31.js';
 import type { GiftCardTransaction } from './types-32.js';
 import type { InputValue } from '../runtime.js';
@@ -14,12 +13,8 @@ import type { MerchantWebhookEnvelope } from './types-48.js';
 import type { CreateAPIKeyRequestInput } from './types-9.js';
 import type { ConfigurationVersionRequestInput } from './types-8.js';
 import type { UpdateAPIKeyRequestInput } from './types-82.js';
-import type {
-    LoyaltyRewardRefRequest,
-    ManualDiscountRequest,
-    LoyaltyRewardRefRequestInput,
-    ManualDiscountRequestInput
-} from './types-45.js';
+import type { LoyaltyRewardRefRequest, LoyaltyRewardRefRequestInput } from './types-44.js';
+import type { ManualDiscountRequest, ManualDiscountRequestInput } from './types-45.js';
 import type { PromotionRefRequest, PromotionRefRequestInput } from './types-64.js';
 /** A credential used to authenticate API requests. */
 export type APIKey = {
@@ -3542,25 +3537,9 @@ export type ApplyOrderGiftCardRequest = ({
      * "gc_01KEZF7C00RT1618WYBM1Y94CG".
      */
     "gift_card_id"?: string;
-    /**
-     * ID of a card in available_store_credit. Use the headless checkout token for the customer you
-     * attached to the order, or the credential issued by checkout email confirmation. Send either
-     * this field or code. minLength: 1. pattern: ^gc_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "gc_01KEZF7C00RT1618WYBM1Y94CG".
-     */
-    "store_credit_id"?: string;
 })
     & ((unknown)
-    | ((({
-    /**
-     * ID of a card in available_store_credit. Use the headless checkout token for the customer you
-     * attached to the order, or the credential issued by checkout email confirmation. Send either
-     * this field or code. minLength: 1. pattern: ^gc_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "gc_01KEZF7C00RT1618WYBM1Y94CG".
-     */
-    "store_credit_id": string;
-})
-    | ({
+    | (({
     /**
      * ID of a card in available_store_credit. Use the headless checkout token for the customer you
      * attached to the order, or the credential issued by checkout email confirmation. Send either
@@ -3568,8 +3547,7 @@ export type ApplyOrderGiftCardRequest = ({
      * "gc_01KEZF7C00RT1618WYBM1Y94CG".
      */
     "gift_card_id": string;
-})
-    | (Record<string, unknown>)))
+}))
     | (Record<string, unknown>));
 /** The request body for: Apply a gift card to an order. */
 export type ApplyOrderGiftCardRequestInput = ({
@@ -3587,33 +3565,15 @@ export type ApplyOrderGiftCardRequestInput = ({
      * "gc_01KEZF7C00RT1618WYBM1Y94CG".
      */
     "gift_card_id"?: string;
-    /**
-     * ID of a card in available_store_credit. Use the headless checkout token for the customer you
-     * attached to the order, or the credential issued by checkout email confirmation. Send either
-     * this field or code. minLength: 1. pattern: ^gc_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "gc_01KEZF7C00RT1618WYBM1Y94CG".
-     */
-    "store_credit_id"?: string;
 })
     & ((({
     /** The gift card's code. Case, spaces and hyphens are ignored. minLength: 1. maxLength: 64. */
     "code": string;
 })
-    & (({
-    "store_credit_id"?: never;
-}) & ({
+    & ({
     "gift_card_id"?: never;
-})))
-    | ((({
-    /**
-     * ID of a card in available_store_credit. Use the headless checkout token for the customer you
-     * attached to the order, or the credential issued by checkout email confirmation. Send either
-     * this field or code. minLength: 1. pattern: ^gc_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "gc_01KEZF7C00RT1618WYBM1Y94CG".
-     */
-    "store_credit_id": string;
-})
-    | ({
+}))
+    | (({
     /**
      * ID of a card in available_store_credit. Use the headless checkout token for the customer you
      * attached to the order, or the credential issued by checkout email confirmation. Send either
@@ -3621,7 +3581,7 @@ export type ApplyOrderGiftCardRequestInput = ({
      * "gc_01KEZF7C00RT1618WYBM1Y94CG".
      */
     "gift_card_id": string;
-}))
+})
     & ({
     "code"?: never;
 })));

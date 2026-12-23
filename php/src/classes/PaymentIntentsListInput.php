@@ -15,7 +15,7 @@ namespace Flint;
  * @property-read bool $has_failed_attempts
  * @property-read string $payment_link_id
  * @property-read string $shop_id
- * @property-read string $decline_code
+ * @property-read string $failure_code
  * @property-read string $card_fingerprint
  * @property-read string $buyer_ip_address
  * @property-read string $card_last4
@@ -41,10 +41,9 @@ namespace Flint;
  * @property-read string|\DateTimeInterface $captured_after
  * @property-read string|\DateTimeInterface $captured_before
  * @property-read list<string>|string $expand
- * @property-read string $failure_code
  * Presence-aware input; omitted fields throw when accessed. */
 final class PaymentIntentsListInput extends Model {
-    /** @param array{'idempotency_key'?: string, 'page_size'?: int, 'page_token'?: string, 'order_id'?: string, 'customer_id'?: string, 'email'?: string, 'invoice_id'?: string, 'is_action_required'?: bool, 'has_failed_attempts'?: bool, 'payment_link_id'?: string, 'shop_id'?: string, 'decline_code'?: string, 'card_fingerprint'?: string, 'buyer_ip_address'?: string, 'card_last4'?: string, 'card_brand'?: list<string>|string, 'status'?: list<string>|string, 'risk_level'?: list<string>|string, 'payment_flow'?: list<string>|string, 'external_reference_id'?: string, 'return_id'?: string, 'return_resolution_id'?: string, 'query'?: string, 'min_amount'?: int, 'max_amount'?: int, 'currency'?: string, 'refund_status'?: list<string>|string, 'dispute_status'?: list<string>|string, 'sort_by'?: string, 'sort_direction'?: string, 'created_after'?: string|\DateTimeInterface, 'created_before'?: string|\DateTimeInterface, 'updated_after'?: string|\DateTimeInterface, 'updated_before'?: string|\DateTimeInterface, 'captured_after'?: string|\DateTimeInterface, 'captured_before'?: string|\DateTimeInterface, 'expand'?: list<string>|string, 'Flint-Merchant-Id'?: string, 'Flint-Mode'?: string, 'Flint-Sandbox-Id'?: string, 'failure_code'?: string}|object $values */
+    /** @param array{'idempotency_key'?: string, 'page_size'?: int, 'page_token'?: string, 'order_id'?: string, 'customer_id'?: string, 'email'?: string, 'invoice_id'?: string, 'is_action_required'?: bool, 'has_failed_attempts'?: bool, 'payment_link_id'?: string, 'shop_id'?: string, 'failure_code'?: string, 'card_fingerprint'?: string, 'buyer_ip_address'?: string, 'card_last4'?: string, 'card_brand'?: list<string>|string, 'status'?: list<string>|string, 'risk_level'?: list<string>|string, 'payment_flow'?: list<string>|string, 'external_reference_id'?: string, 'return_id'?: string, 'return_resolution_id'?: string, 'query'?: string, 'min_amount'?: int, 'max_amount'?: int, 'currency'?: string, 'refund_status'?: list<string>|string, 'dispute_status'?: list<string>|string, 'sort_by'?: string, 'sort_direction'?: string, 'created_after'?: string|\DateTimeInterface, 'created_before'?: string|\DateTimeInterface, 'updated_after'?: string|\DateTimeInterface, 'updated_before'?: string|\DateTimeInterface, 'captured_after'?: string|\DateTimeInterface, 'captured_before'?: string|\DateTimeInterface, 'expand'?: list<string>|string, 'Flint-Merchant-Id'?: string, 'Flint-Mode'?: string, 'Flint-Sandbox-Id'?: string}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PaymentIntentsListInput')); }
     /** Filter by the original Idempotency-Key, after trimming surrounding whitespace. Matching is exact and case-sensitive. Returns only resources created in your caller namespace, plus resources created before caller scoping under the original key. Returns current authorized resources, not the recorded response. A pending resource does not prove that the operation succeeded, and an empty list does not prove that it had no effect. A match can show `idempotency_key: null` when that request sent no key, Flint created the resource, the reader isn't the caller that created it (another app install, a buyer, or the merchant reading an app's or buyer's record), or the caller that created an older record is unknown. minLength: 1. maxLength: 255. pattern: ^[^\x00\r\n]*[^\x00\t\n\v\f\r ][^\x00\r\n]*$.
      * @return string
@@ -112,12 +111,12 @@ final class PaymentIntentsListInput extends Model {
      */
     public function getShopId(): string { return $this->get('shop_id'); }
     public function hasShopId(): bool { return $this->has('shop_id'); }
-    /** Exact failed-attempt decline code. Evidence filters match the same failed attempt. Merchant credentials only. maxLength: 100.
+    /** One exact failed_attempts[].failure_code value, such as incorrect_cvc. Evidence filters match the same failed attempt. Merchant credentials only. maxLength: 100.
      * @return string
-     * @throws SdkError When decline_code is omitted; use hasDeclineCode() or valueOrDefault().
+     * @throws SdkError When failure_code is omitted; use hasFailureCode() or valueOrDefault().
      */
-    public function getDeclineCode(): string { return $this->get('decline_code'); }
-    public function hasDeclineCode(): bool { return $this->has('decline_code'); }
+    public function getFailureCode(): string { return $this->get('failure_code'); }
+    public function hasFailureCode(): bool { return $this->has('failure_code'); }
     /** Exact merchant/environment risk-list card fingerprint on a failed attempt. Merchant credentials only. maxLength: 255.
      * @return string
      * @throws SdkError When card_fingerprint is omitted; use hasCardFingerprint() or valueOrDefault().
@@ -286,10 +285,4 @@ final class PaymentIntentsListInput extends Model {
      */
     public function getFlintSandboxId(): string { return $this->get('Flint-Sandbox-Id'); }
     public function hasFlintSandboxId(): bool { return $this->has('Flint-Sandbox-Id'); }
-    /** Exact failed-attempt failure code. Evidence filters match the same failed attempt. Merchant credentials only. maxLength: 100.
-     * @return string
-     * @throws SdkError When failure_code is omitted; use hasFailureCode() or valueOrDefault().
-     */
-    public function getFailureCode(): string { return $this->get('failure_code'); }
-    public function hasFailureCode(): bool { return $this->has('failure_code'); }
 }

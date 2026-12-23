@@ -2,7 +2,7 @@
 
 ## CompleteFulfillmentRequestInput
 
-Request input. Response: [CompleteFulfillmentRequest](../models/CompleteFulfillmentRequest.md#completefulfillmentrequest).
+Request input. Response: [VoidPackageRequest](../models/VoidPackageRequest.md#voidpackagerequest).
 
 Completes the fulfillment and records its completion time.
 

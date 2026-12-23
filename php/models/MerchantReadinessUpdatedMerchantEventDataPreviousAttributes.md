@@ -29,7 +29,7 @@ Response model.
 | `support_email` | Optional | string or null | Support email address shown to buyers, for example on receipts and checkout. `support_email`: [declared alternatives](../models/MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.md#merchantreadinessupdatedmerchanteventdatapreviousattributessupport_email). |
 | `support_phone` | Optional | string or null | Support phone number shown to buyers, in international format such as +12125551234. `support_phone`: [declared alternatives](../models/MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.md#merchantreadinessupdatedmerchanteventdatapreviousattributessupport_phone). |
 | `support_url` | Optional | string or null | Support page shown to buyers. `support_url`: [declared alternatives](../models/MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.md#merchantreadinessupdatedmerchanteventdatapreviousattributessupport_url). |
-| `timezone` | Optional | string or null | Business IANA time zone, such as America/New_York. If no zone is saved, GET /v1/merchant returns a zone inferred from live business geography when one is available, and omits the field otherwise. Existing resources keep their saved time zone. `timezone`: [declared alternatives](../models/MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.md#merchantreadinessupdatedmerchanteventdatapreviousattributestimezone). |
+| `timezone` | Optional | string or null | Business IANA time zone, such as America/New_York. When none was set, Flint saves the zone it infers from live business geography (the business address, the live tax legal address, a live Location, or the live payments account country) as soon as it can. Until a zone is saved, GET /v1/merchant returns the zone Flint infers and uses for reporting, and merchant webhooks omit the field. Omitted when no zone can be determined. Existing resources keep their saved time zone. `timezone`: [declared alternatives](../models/MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.md#merchantreadinessupdatedmerchanteventdatapreviousattributestimezone). |
 | `updated_at` | Optional | string or null | RFC3339 timestamp. `updated_at`: [declared alternatives](../models/ApiKeyRevokedEvent.md#apikeyrevokedeventdata-fields-1previous_attributescreated_at). |
 | `version` | Optional | integer or null | Merchant version. Profile, status, and API version changes advance this version, including business name and business type changes synced from the payment provider. Payments account ownership changes also advance the version. Readiness updates alone do not. `version`: [declared alternatives](../models/MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.md#merchantreadinessupdatedmerchanteventdatapreviousattributesversion). |
 | `website_url` | Optional | string or null | The business's website. `website_url`: [declared alternatives](../models/MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.md#merchantreadinessupdatedmerchanteventdatapreviousattributeswebsite_url). |
@@ -301,19 +301,18 @@ Whether the merchant can accept payments and receive payouts, and what is still 
 | `payouts` | Conditional | [ReadinessAxisPreviousAttributes](../models/ReadinessAxisPreviousAttributes.md#readinessaxispreviousattributes) or null | Readiness to receive payouts. `payouts`: [declared alternatives](../models/MerchantReadinessPreviousAttributes.md#merchantreadinesspreviousattributespayouts). |
 | `recommendations` | Conditional | Array of [ReadinessRecommendationPreviousAttributes](../models/ReadinessRecommendationPreviousAttributes.md#readinessrecommendationpreviousattributes) or null | Requirements the payment processor recommends but doesn't need to keep payments and payouts running. They never change readiness status. Empty when there are none. Each code appears once, with `identity_verification` first and the rest ordered by code. `recommendations`: [declared alternatives](../models/MerchantReadinessPreviousAttributes.md#merchantreadinesspreviousattributesrecommendations). |
 | `requirements` | Conditional | [ReadinessRequirementsPreviousAttributes](../models/ReadinessRequirementsPreviousAttributes.md#readinessrequirementspreviousattributes) or null | Account information still needed, grouped by when it is due. Each capability also lists the requirements that affect it. `requirements`: [declared alternatives](../models/MerchantReadinessPreviousAttributes.md#merchantreadinesspreviousattributesrequirements). |
-| `review_blocks_captures` | Conditional | boolean or null | Whether Flint's review prevents capturing authorized payments. Omitted when capture review status is unavailable. `review_blocks_captures`: [declared alternatives](../models/MerchantReadinessPreviousAttributes.md#merchantreadinesspreviousattributesreview_blocks_captures). |
 
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.readiness variant 1
 
 anyOf MerchantReadinessPreviousAttributes.
 
-- Optional: `capabilities`, `observed_at`, `payments`, `payouts`, `recommendations`, `requirements`, `review_blocks_captures`.
+- Optional: `capabilities`, `observed_at`, `payments`, `payouts`, `recommendations`, `requirements`.
 
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.readiness variant 2
 
 anyOf variant 2.
 
-- Undeclared: `capabilities`, `observed_at`, `payments`, `payouts`, `recommendations`, `requirements`, `review_blocks_captures`.
+- Undeclared: `capabilities`, `observed_at`, `payments`, `payouts`, `recommendations`, `requirements`.
 - Value shape: null. Whether the merchant can accept payments and receive payouts, and what is still needed. 
 
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.readiness variant 1.capabilities
@@ -339,10 +338,6 @@ Declared alternatives: [MerchantReadinessPreviousAttributes.recommendations](../
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.readiness variant 1.requirements
 
 Declared alternatives: [MerchantReadinessPreviousAttributes.requirements](../models/MerchantReadinessPreviousAttributes.md#merchantreadinesspreviousattributesrequirements).
-
-### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.readiness variant 1.review_blocks_captures
-
-Declared alternatives: [MerchantReadinessPreviousAttributes.review_blocks_captures](../models/MerchantReadinessPreviousAttributes.md#merchantreadinesspreviousattributesreview_blocks_captures).
 
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.status
 
@@ -404,15 +399,15 @@ anyOf variant 2.
 
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.timezone variant 1
 
-anyOf variant 1: Business IANA time zone, such as America/New_York. If no zone is saved, GET /v1/merchant returns a zone inferred from live business geography when one is available, and omits the field otherwise. Existing resources keep their saved time zone..
+anyOf variant 1: Business IANA time zone, such as America/New_York. When none was set, Flint saves the zone it infers from live business geography (the business address, the live tax legal address, a live Location, or the live payments account country) as soon as it can. Until a zone is saved, GET /v1/merchant returns the zone Flint infers and uses for reporting, and merchant webhooks omit the field. Omitted when no zone can be determined. Existing resources keep their saved time zone..
 
-- Value shape: string. Business IANA time zone, such as America/New_York. If no zone is saved, GET /v1/merchant returns a zone inferred from live business geography when one is available, and omits the field otherwise. Existing resources keep their saved time zone. 
+- Value shape: string. Business IANA time zone, such as America/New_York. When none was set, Flint saves the zone it infers from live business geography (the business address, the live tax legal address, a live Location, or the live payments account country) as soon as it can. Until a zone is saved, GET /v1/merchant returns the zone Flint infers and uses for reporting, and merchant webhooks omit the field. Omitted when no zone can be determined. Existing resources keep their saved time zone. 
 
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.timezone variant 2
 
 anyOf variant 2.
 
-- Value shape: null. Business IANA time zone, such as America/New_York. If no zone is saved, GET /v1/merchant returns a zone inferred from live business geography when one is available, and omits the field otherwise. Existing resources keep their saved time zone. 
+- Value shape: null. Business IANA time zone, such as America/New_York. When none was set, Flint saves the zone it infers from live business geography (the business address, the live tax legal address, a live Location, or the live payments account country) as soon as it can. Until a zone is saved, GET /v1/merchant returns the zone Flint infers and uses for reporting, and merchant webhooks omit the field. Omitted when no zone can be determined. Existing resources keep their saved time zone. 
 
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.updated_at
 

@@ -1,15 +1,23 @@
-import type { MoneyValueInput, MoneyValue, MoneyValuePreviousAttributes } from './types-49.js';
-import type { OrderLineItemTaxRequestInput, OrderLineItemTax, OrderLineItemTaxPreviousAttributes } from './types-52.js';
-import type { InventoryAvailabilityPreviousAttributes, InventoryAvailability } from './types-34.js';
+import type { MoneyValue, MoneyValueInput, MoneyValuePreviousAttributes } from './types-49.js';
+import type { OrderLineItemTax, OrderLineItemTaxRequestInput, OrderLineItemTaxPreviousAttributes } from './types-51.js';
 import type {
+    PaymentLinkLineItemPatchInputBundle,
+    PaymentLinkLineItemPatchInputCustomFixed,
+    PaymentLinkLineItemPatchInputCustomVariable,
+    PaymentLinkLineItemPatchInputBundleInput,
+    PaymentLinkLineItemPatchInputCustomFixedInput,
+    PaymentLinkLineItemPatchInputCustomVariableInput,
     PaymentLinkLineItemBundlePreviousAttributes,
     PaymentLinkLineItemCustomFixedPreviousAttributes,
     PaymentLinkLineItemCustomVariablePreviousAttributes,
     PaymentLinkLineItemInputBundle,
     PaymentLinkLineItemInputCustomFixed,
     PaymentLinkLineItemInputCustomVariable,
+    PaymentLinkLineItemInputVariant,
     PaymentLinkLineItemInputBundleInput,
     PaymentLinkLineItemInputCustomFixedInput,
+    PaymentLinkLineItemInputCustomVariableInput,
+    PaymentLinkLineItemInputVariantInput,
     PaymentLink,
     PaymentLinkCustomField,
     PaymentLinkCustomFieldPreviousAttributes,
@@ -17,6 +25,7 @@ import type {
     PaymentLinkEventConfigPreviousAttributes,
     PaymentLinkLineItem
 } from './types-57.js';
+import type { InventoryAvailabilityPreviousAttributes, InventoryAvailability } from './types-34.js';
 import type { ProductPriceRangePreviousAttributes, ProductPriceRange } from './types-62.js';
 import type { ResponseMeta, ResolvePaymentLinkRequestInput } from './types-68.js';
 import type { Image, ImageAttachment, ImageAttachmentPreviousAttributes } from './types-33.js';
@@ -43,7 +52,8 @@ import type {
     ExpandedSubscriptionPlanSummary,
     ExpandedSubscriptionPlanSummaryPreviousAttributes,
     ExpandedCustomerSummary,
-    ExpandedCustomerSummaryPreviousAttributes
+    ExpandedCustomerSummaryPreviousAttributes,
+    DisputesAcceptParams
 } from './types-28.js';
 import type { InventoryRoutingSource, InventoryRoutingSourcePreviousAttributes } from './types-36.js';
 import type { LegalSettings } from './types-41.js';
@@ -56,1379 +66,8 @@ import type { InputValue } from '../runtime.js';
 import type { CreatePaymentLinkRequestInput, CreatePaymentMethodDomainRequestInput } from './types-13.js';
 import type { UpdatePaymentLinkRequestInput, UpdatePaymentMethodDomainRequestInput } from './types-83.js';
 import type { PaymentErrorSummary, PaymentErrorSummaryPreviousAttributes } from './types-56.js';
-/** The `custom_variable` variant of `PaymentLinkLineItemInput`. */
-export type PaymentLinkLineItemInputCustomVariableInput = ({
-    /** Whether the buyer can change the quantity in checkout. */
-    "allow_quantity_adjustment"?: boolean;
-    /** Whether the buyer sets the unit price. Only `custom_variable` lines allow it. */
-    "allow_unit_price_adjustment": boolean;
-    /**
-     * ID of the catalog bundle a `bundle` line sells. minLength: 1. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /**
-     * Variant selected when the page opens and used at resolve when the buyer omits a selection.
-     * Must be in variant_ids. Omit it to require a buyer selection. minLength: 1. pattern:
-     * ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "default_variant_id"?: string;
-    /** Description of an ad hoc line item. minLength: 1. maxLength: 2048. */
-    "description"?: string;
-    /**
-     * Keys the resolve override maps. Stable line item key used in checkout overrides. Must not
-     * have leading or trailing whitespace. Assigned as line_item_1, line_item_2, and so on when
-     * omitted, skipping numbers already used by explicit keys; retained for an existing line item
-     * when omitted on update. minLength: 1. maxLength: 100.
-     */
-    "key"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
-    "max_quantity"?: number;
-    /**
-     * Optional whole-number admission capacity across all orders for an event tier; fractional
-     * quantities are not supported. Must be at least 1 and cannot exceed
-     * event_config.max_total_quantity when the event is capped. Omit for no tier cap; omitting it
-     * in a line_items replacement removes an existing cap. Format: int32. minimum: 1.
-     */
-    "max_total_quantity"?: number;
-    /**
-     * Highest unit price the buyer can enter when `allow_unit_price_adjustment` is true. Must be
-     * greater than zero and greater than or equal to min_unit_price_money. Omit for no maximum.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "max_unit_price_money"?: MoneyValueInput;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
-    "min_quantity"?: number;
-    /**
-     * Lowest unit price the buyer can enter when `allow_unit_price_adjustment` is true. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "min_unit_price_money"?: MoneyValueInput;
-    /**
-     * Name of an ad hoc line item. Catalog lines take the catalog name. Surrounding whitespace is
-     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
-     * is supported. minLength: 1. maxLength: 255.
-     */
-    "name": string;
-    /**
-     * Classification of a custom line for ACH debit: physical, digital, service, or fee. Omit to
-     * leave it unclassified; no default is inferred from fulfillment. Null is not accepted. Does
-     * not change tax, delivery, or inventory. On an order line PATCH, omission preserves the
-     * classification. Catalog lines use their product's type and reject this input. Value enum:
-     * "physical", "service", "fee", "digital".
-     */
-    "product_type"?: "physical" | "service" | "fee" | "digital";
-    /**
-     * Whole-number default quantity; fractional quantities are not supported. Omission uses 1.
-     * Must be at least 1 for standard links; event tiers also accept 0. Format: int32. Default: 1.
-     */
-    "quantity"?: number;
-    /**
-     * Unit prices offered as one-tap choices when the buyer sets the price. Use the same currency
-     * for the price, bounds, and suggested prices. [] (Value): {@link MoneyValueInput}. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "suggested_unit_price_money_options"?: Array<MoneyValueInput>;
-    /**
-     * Tax settings for an ad hoc line item. Catalog lines use the catalog's. A line item's tax
-     * category and whether it is taxable.
-     */
-    "tax"?: OrderLineItemTaxRequestInput;
-    /** How the line item is defined. Value enum: "custom_variable". */
-    "type": "custom_variable";
-    /**
-     * Price of one unit of a `custom_fixed` line item. amount (Required): integer string. Positive
-     * amount in the currency's minor unit, such as cents for USD. Use an integer string (decimal
-     * digits), not a floating-point number. Format: int64. minimum: 1. currency (Required):
-     * string. Three-letter uppercase ISO 4217 currency code for this amount, such as USD.
-     * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-     */
-    "unit_price_money"?: {
-        /**
-         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
-         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
-         */
-        "amount": `${bigint}` | bigint;
-        /**
-         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
-         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-         */
-        "currency": string;
-    };
-    /**
-     * ID of the catalog variant a `variant` line sells. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-    /**
-     * Variant IDs buyers may choose from, in the order offered. Contains 1 to 100 unique, active,
-     * sellable variants of one product in one currency. Available only on standard payment links.
-     * Mutually exclusive with variant_id, bundle_id, and ad hoc line item fields. minItems: 1.
-     * maxItems: 100. uniqueItems: true. [] (Value): string. minLength: 1. pattern:
-     * ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_ids"?: Array<string>;
-})
-    & (({
-    /** Value enum: true. */
-    "allow_unit_price_adjustment": true;
-    /**
-     *  amount (Required): integer string. Positive amount in the currency's minor unit, such as
-     * cents for USD. Use an integer string (decimal digits), not a floating-point number. Format:
-     * int64. minimum: 1. currency (Required): string. Three-letter uppercase ISO 4217 currency
-     * code for this amount, such as USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-     */
-    "max_unit_price_money"?: {
-        /**
-         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
-         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
-         */
-        "amount": `${bigint}` | bigint;
-        /**
-         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
-         * 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-         */
-        "currency": string;
-    };
-    /** Value enum: "custom_variable". */
-    "type": ("custom_variable") & ("custom_variable");
-    /**
-     * Name of an ad hoc line item. Catalog lines take the catalog name. Surrounding whitespace is
-     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
-     * is supported. minLength: 1. maxLength: 255.
-     */
-    "name": string;
-})
-    & (({
-    "variant_id"?: never;
-})
-    & ({
-    "variant_ids"?: never;
-})
-    & ({
-    "default_variant_id"?: never;
-})
-    & ({
-    "bundle_id"?: never;
-})));
-/** The `variant` variant of `PaymentLinkLineItemInput`. */
-export type PaymentLinkLineItemInputVariant = ({
-    /** Whether the buyer can change the quantity in checkout. */
-    "allow_quantity_adjustment"?: boolean;
-    /** Whether the buyer sets the unit price. Only `custom_variable` lines allow it. */
-    "allow_unit_price_adjustment"?: boolean;
-    /**
-     * ID of the catalog bundle a `bundle` line sells. minLength: 1. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /**
-     * Variant selected when the page opens and used at resolve when the buyer omits a selection.
-     * Must be in variant_ids. Omit it to require a buyer selection. minLength: 1. pattern:
-     * ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "default_variant_id"?: string;
-    /** Description of an ad hoc line item. minLength: 1. maxLength: 2048. */
-    "description"?: string;
-    /**
-     * Keys the resolve override maps. Stable line item key used in checkout overrides. Must not
-     * have leading or trailing whitespace. Assigned as line_item_1, line_item_2, and so on when
-     * omitted, skipping numbers already used by explicit keys; retained for an existing line item
-     * when omitted on update. minLength: 1. maxLength: 100.
-     */
-    "key"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
-    "max_quantity"?: number;
-    /**
-     * Optional whole-number admission capacity across all orders for an event tier; fractional
-     * quantities are not supported. Must be at least 1 and cannot exceed
-     * event_config.max_total_quantity when the event is capped. Omit for no tier cap; omitting it
-     * in a line_items replacement removes an existing cap. Format: int32. minimum: 1.
-     */
-    "max_total_quantity"?: number;
-    /**
-     * Highest unit price the buyer can enter when `allow_unit_price_adjustment` is true. Must be
-     * greater than zero and greater than or equal to min_unit_price_money. Omit for no maximum.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "max_unit_price_money"?: MoneyValue;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
-    "min_quantity"?: number;
-    /**
-     * Lowest unit price the buyer can enter when `allow_unit_price_adjustment` is true. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "min_unit_price_money"?: MoneyValue;
-    /**
-     * Name of an ad hoc line item. Catalog lines take the catalog name. Surrounding whitespace is
-     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
-     * is supported. minLength: 1. maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * Classification of a custom line for ACH debit: physical, digital, service, or fee. Omit to
-     * leave it unclassified; no default is inferred from fulfillment. Null is not accepted. Does
-     * not change tax, delivery, or inventory. On an order line PATCH, omission preserves the
-     * classification. Catalog lines use their product's type and reject this input. Value enum:
-     * "physical", "service", "fee", "digital".
-     */
-    "product_type"?: "physical" | "service" | "fee" | "digital" | (string & {});
-    /**
-     * Whole-number default quantity; fractional quantities are not supported. Omission uses 1.
-     * Must be at least 1 for standard links; event tiers also accept 0. Format: int32. Default: 1.
-     */
-    "quantity"?: number;
-    /**
-     * Unit prices offered as one-tap choices when the buyer sets the price. Use the same currency
-     * for the price, bounds, and suggested prices. [] (Value): {@link MoneyValue}. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "suggested_unit_price_money_options"?: Array<MoneyValue>;
-    /**
-     * Tax settings for an ad hoc line item. Catalog lines use the catalog's. A line item's tax
-     * category and whether it is taxable.
-     */
-    "tax"?: OrderLineItemTax;
-    /** How the line item is defined. Value enum: "variant". */
-    "type": "variant" | (string & {});
-    /**
-     * Price of one unit of a `custom_fixed` line item. amount (Required): integer string. Positive
-     * amount in the currency's minor unit, such as cents for USD. Use an integer string (decimal
-     * digits), not a floating-point number. Format: int64. minimum: 1. currency (Required):
-     * string. Three-letter uppercase ISO 4217 currency code for this amount, such as USD.
-     * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-     */
-    "unit_price_money"?: {
-        /**
-         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
-         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
-         */
-        "amount": `${bigint}`;
-        /**
-         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
-         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-         */
-        "currency": string;
-    };
-    /**
-     * ID of the catalog variant a `variant` line sells. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-    /**
-     * Variant IDs buyers may choose from, in the order offered. Contains 1 to 100 unique, active,
-     * sellable variants of one product in one currency. Available only on standard payment links.
-     * Mutually exclusive with variant_id, bundle_id, and ad hoc line item fields. minItems: 1.
-     * maxItems: 100. uniqueItems: true. [] (Value): string. minLength: 1. pattern:
-     * ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_ids"?: Array<string>;
-})
-    & (({
-    /** Value enum: "variant". */
-    "type": "variant" | (string & {});
-})
-    & (({
-    /**
-     * ID of the catalog variant a `variant` line sells. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id": string;
-})
-    | ({
-    /**
-     * Variant IDs buyers may choose from, in the order offered. Contains 1 to 100 unique, active,
-     * sellable variants of one product in one currency. Available only on standard payment links.
-     * Mutually exclusive with variant_id, bundle_id, and ad hoc line item fields. minItems: 1.
-     * maxItems: 100. uniqueItems: true. [] (Value): string. minLength: 1. pattern:
-     * ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_ids": Array<string>;
-})
-    | (Record<string, unknown>)));
-/** The `variant` variant of `PaymentLinkLineItemInput`. */
-export type PaymentLinkLineItemInputVariantInput = ({
-    /** Whether the buyer can change the quantity in checkout. */
-    "allow_quantity_adjustment"?: boolean;
-    /** Whether the buyer sets the unit price. Only `custom_variable` lines allow it. */
-    "allow_unit_price_adjustment"?: boolean;
-    /**
-     * ID of the catalog bundle a `bundle` line sells. minLength: 1. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /**
-     * Variant selected when the page opens and used at resolve when the buyer omits a selection.
-     * Must be in variant_ids. Omit it to require a buyer selection. minLength: 1. pattern:
-     * ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "default_variant_id"?: string;
-    /** Description of an ad hoc line item. minLength: 1. maxLength: 2048. */
-    "description"?: string;
-    /**
-     * Keys the resolve override maps. Stable line item key used in checkout overrides. Must not
-     * have leading or trailing whitespace. Assigned as line_item_1, line_item_2, and so on when
-     * omitted, skipping numbers already used by explicit keys; retained for an existing line item
-     * when omitted on update. minLength: 1. maxLength: 100.
-     */
-    "key"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
-    "max_quantity"?: number;
-    /**
-     * Optional whole-number admission capacity across all orders for an event tier; fractional
-     * quantities are not supported. Must be at least 1 and cannot exceed
-     * event_config.max_total_quantity when the event is capped. Omit for no tier cap; omitting it
-     * in a line_items replacement removes an existing cap. Format: int32. minimum: 1.
-     */
-    "max_total_quantity"?: number;
-    /**
-     * Highest unit price the buyer can enter when `allow_unit_price_adjustment` is true. Must be
-     * greater than zero and greater than or equal to min_unit_price_money. Omit for no maximum.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "max_unit_price_money"?: MoneyValueInput;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
-    "min_quantity"?: number;
-    /**
-     * Lowest unit price the buyer can enter when `allow_unit_price_adjustment` is true. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "min_unit_price_money"?: MoneyValueInput;
-    /**
-     * Name of an ad hoc line item. Catalog lines take the catalog name. Surrounding whitespace is
-     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
-     * is supported. minLength: 1. maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * Classification of a custom line for ACH debit: physical, digital, service, or fee. Omit to
-     * leave it unclassified; no default is inferred from fulfillment. Null is not accepted. Does
-     * not change tax, delivery, or inventory. On an order line PATCH, omission preserves the
-     * classification. Catalog lines use their product's type and reject this input. Value enum:
-     * "physical", "service", "fee", "digital".
-     */
-    "product_type"?: "physical" | "service" | "fee" | "digital";
-    /**
-     * Whole-number default quantity; fractional quantities are not supported. Omission uses 1.
-     * Must be at least 1 for standard links; event tiers also accept 0. Format: int32. Default: 1.
-     */
-    "quantity"?: number;
-    /**
-     * Unit prices offered as one-tap choices when the buyer sets the price. Use the same currency
-     * for the price, bounds, and suggested prices. [] (Value): {@link MoneyValueInput}. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "suggested_unit_price_money_options"?: Array<MoneyValueInput>;
-    /**
-     * Tax settings for an ad hoc line item. Catalog lines use the catalog's. A line item's tax
-     * category and whether it is taxable.
-     */
-    "tax"?: OrderLineItemTaxRequestInput;
-    /** How the line item is defined. Value enum: "variant". */
-    "type": "variant";
-    /**
-     * Price of one unit of a `custom_fixed` line item. amount (Required): integer string. Positive
-     * amount in the currency's minor unit, such as cents for USD. Use an integer string (decimal
-     * digits), not a floating-point number. Format: int64. minimum: 1. currency (Required):
-     * string. Three-letter uppercase ISO 4217 currency code for this amount, such as USD.
-     * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-     */
-    "unit_price_money"?: {
-        /**
-         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
-         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
-         */
-        "amount": `${bigint}` | bigint;
-        /**
-         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
-         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-         */
-        "currency": string;
-    };
-    /**
-     * ID of the catalog variant a `variant` line sells. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-    /**
-     * Variant IDs buyers may choose from, in the order offered. Contains 1 to 100 unique, active,
-     * sellable variants of one product in one currency. Available only on standard payment links.
-     * Mutually exclusive with variant_id, bundle_id, and ad hoc line item fields. minItems: 1.
-     * maxItems: 100. uniqueItems: true. [] (Value): string. minLength: 1. pattern:
-     * ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_ids"?: Array<string>;
-})
-    & (({
-    /** Value enum: "variant". */
-    "type": ("variant") & ("variant");
-})
-    & (({
-    /**
-     * ID of the catalog variant a `variant` line sells. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id": string;
-})
-    | ({
-    /**
-     * Variant IDs buyers may choose from, in the order offered. Contains 1 to 100 unique, active,
-     * sellable variants of one product in one currency. Available only on standard payment links.
-     * Mutually exclusive with variant_id, bundle_id, and ad hoc line item fields. minItems: 1.
-     * maxItems: 100. uniqueItems: true. [] (Value): string. minLength: 1. pattern:
-     * ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_ids": Array<string>;
-}))
-    & (({
-    "bundle_id"?: never;
-})
-    & ({
-    "name"?: never;
-})
-    & ({
-    "unit_price_money"?: never;
-})
-    & ({
-    "description"?: never;
-})
-    & ({
-    "tax"?: never;
-})
-    & ({
-    "allow_unit_price_adjustment"?: never;
-})
-    & ({
-    "min_unit_price_money"?: never;
-})
-    & ({
-    "max_unit_price_money"?: never;
-})
-    & ({
-    "suggested_unit_price_money_options"?: never;
-})
-    & ({
-    "product_type"?: never;
-})
-    & ({
-    "variant_id"?: never;
-} | {
-    "variant_ids"?: never;
-})));
-/** The `bundle` variant of `PaymentLinkLineItemPatchInput`. */
-export type PaymentLinkLineItemPatchInputBundle = ({
-    /** Whether the buyer can change the quantity in checkout. */
-    "allow_quantity_adjustment"?: boolean;
-    /** Whether the buyer sets the unit price. Only `custom_variable` lines allow it. */
-    "allow_unit_price_adjustment"?: boolean;
-    /**
-     * ID of the catalog bundle a `bundle` line sells. minLength: 1. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id": string;
-    /**
-     * Variant selected when the page opens and used at resolve when the buyer omits a selection.
-     * Must be in variant_ids. Omit it to require a buyer selection. Send null to clear it.
-     * minLength: 1. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "default_variant_id"?: string | null;
-    /** Description of an ad hoc line item. minLength: 1. maxLength: 2048. */
-    "description"?: string;
-    /**
-     * Keys the resolve override maps. Stable line item key used in checkout overrides. Must not
-     * have leading or trailing whitespace. Assigned as line_item_1, line_item_2, and so on when
-     * omitted, skipping numbers already used by explicit keys; retained for an existing line item
-     * when omitted on update. minLength: 1. maxLength: 100.
-     */
-    "key"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
-    "max_quantity"?: number;
-    /**
-     * Optional whole-number admission capacity across all orders for an event tier; fractional
-     * quantities are not supported. Must be at least 1 and cannot exceed
-     * event_config.max_total_quantity when the event is capped. Omit for no tier cap; omitting it
-     * in a line_items replacement removes an existing cap. Format: int32. minimum: 1.
-     */
-    "max_total_quantity"?: number;
-    /**
-     * Highest unit price the buyer can enter when `allow_unit_price_adjustment` is true. Must be
-     * greater than zero and greater than or equal to min_unit_price_money. Omit for no maximum.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "max_unit_price_money"?: MoneyValue;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
-    "min_quantity"?: number;
-    /**
-     * Lowest unit price the buyer can enter when `allow_unit_price_adjustment` is true. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "min_unit_price_money"?: MoneyValue;
-    /**
-     * Name of an ad hoc line item. Catalog lines take the catalog name. Surrounding whitespace is
-     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
-     * is supported. minLength: 1. maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * Stable ID of an existing line item. Omit it to create a new line item. minLength: 1.
-     * Example: "plli_01KEZF7C004V7GVCCNMYYCBAJS".
-     */
-    "payment_link_line_item_id"?: string;
-    /**
-     * Classification of a custom line for ACH debit: physical, digital, service, or fee. Omit to
-     * leave it unclassified; no default is inferred from fulfillment. Null is not accepted. Does
-     * not change tax, delivery, or inventory. On an order line PATCH, omission preserves the
-     * classification. Catalog lines use their product's type and reject this input. Value enum:
-     * "physical", "service", "fee", "digital".
-     */
-    "product_type"?: "physical" | "service" | "fee" | "digital" | (string & {});
-    /**
-     * Whole-number default quantity; fractional quantities are not supported. Omission uses 1.
-     * Must be at least 1 for standard links; event tiers also accept 0. Format: int32. Default: 1.
-     */
-    "quantity"?: number;
-    /**
-     * Unit prices offered as one-tap choices when the buyer sets the price. Use the same currency
-     * for the price, bounds, and suggested prices. [] (Value): {@link MoneyValue}. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "suggested_unit_price_money_options"?: Array<MoneyValue>;
-    /**
-     * Tax settings for an ad hoc line item. Catalog lines use the catalog's. A line item's tax
-     * category and whether it is taxable.
-     */
-    "tax"?: OrderLineItemTax;
-    /** How the line item is defined. Value enum: "bundle". */
-    "type": "bundle" | (string & {});
-    /**
-     * Price of one unit of a `custom_fixed` line item. amount (Required): integer string. Positive
-     * amount in the currency's minor unit, such as cents for USD. Use an integer string (decimal
-     * digits), not a floating-point number. Format: int64. minimum: 1. currency (Required):
-     * string. Three-letter uppercase ISO 4217 currency code for this amount, such as USD.
-     * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-     */
-    "unit_price_money"?: {
-        /**
-         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
-         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
-         */
-        "amount": `${bigint}`;
-        /**
-         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
-         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-         */
-        "currency": string;
-    };
-    /**
-     * ID of the catalog variant a `variant` line sells. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-    /**
-     * Variant IDs buyers may choose from, in the order offered. Contains 1 to 100 unique, active,
-     * sellable variants of one product in one currency. Available only on standard payment links.
-     * Mutually exclusive with variant_id, bundle_id, and ad hoc line item fields. minItems: 1.
-     * maxItems: 100. uniqueItems: true. [] (Value): string. minLength: 1. pattern:
-     * ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_ids"?: Array<string>;
-})
-    & (({
-    /** Value enum: "bundle". */
-    "type": "bundle" | (string & {});
-    /**
-     * ID of the catalog bundle a `bundle` line sells. minLength: 1. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id": string;
-}));
-/** The `bundle` variant of `PaymentLinkLineItemPatchInput`. */
-export type PaymentLinkLineItemPatchInputBundleInput = ({
-    /** Whether the buyer can change the quantity in checkout. */
-    "allow_quantity_adjustment"?: boolean;
-    /** Whether the buyer sets the unit price. Only `custom_variable` lines allow it. */
-    "allow_unit_price_adjustment"?: boolean;
-    /**
-     * ID of the catalog bundle a `bundle` line sells. minLength: 1. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id": string;
-    /**
-     * Variant selected when the page opens and used at resolve when the buyer omits a selection.
-     * Must be in variant_ids. Omit it to require a buyer selection. Send null to clear it.
-     * minLength: 1. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "default_variant_id"?: string | null;
-    /** Description of an ad hoc line item. minLength: 1. maxLength: 2048. */
-    "description"?: string;
-    /**
-     * Keys the resolve override maps. Stable line item key used in checkout overrides. Must not
-     * have leading or trailing whitespace. Assigned as line_item_1, line_item_2, and so on when
-     * omitted, skipping numbers already used by explicit keys; retained for an existing line item
-     * when omitted on update. minLength: 1. maxLength: 100.
-     */
-    "key"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
-    "max_quantity"?: number;
-    /**
-     * Optional whole-number admission capacity across all orders for an event tier; fractional
-     * quantities are not supported. Must be at least 1 and cannot exceed
-     * event_config.max_total_quantity when the event is capped. Omit for no tier cap; omitting it
-     * in a line_items replacement removes an existing cap. Format: int32. minimum: 1.
-     */
-    "max_total_quantity"?: number;
-    /**
-     * Highest unit price the buyer can enter when `allow_unit_price_adjustment` is true. Must be
-     * greater than zero and greater than or equal to min_unit_price_money. Omit for no maximum.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "max_unit_price_money"?: MoneyValueInput;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
-    "min_quantity"?: number;
-    /**
-     * Lowest unit price the buyer can enter when `allow_unit_price_adjustment` is true. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "min_unit_price_money"?: MoneyValueInput;
-    /**
-     * Name of an ad hoc line item. Catalog lines take the catalog name. Surrounding whitespace is
-     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
-     * is supported. minLength: 1. maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * Stable ID of an existing line item. Omit it to create a new line item. minLength: 1.
-     * Example: "plli_01KEZF7C004V7GVCCNMYYCBAJS".
-     */
-    "payment_link_line_item_id"?: string;
-    /**
-     * Classification of a custom line for ACH debit: physical, digital, service, or fee. Omit to
-     * leave it unclassified; no default is inferred from fulfillment. Null is not accepted. Does
-     * not change tax, delivery, or inventory. On an order line PATCH, omission preserves the
-     * classification. Catalog lines use their product's type and reject this input. Value enum:
-     * "physical", "service", "fee", "digital".
-     */
-    "product_type"?: "physical" | "service" | "fee" | "digital";
-    /**
-     * Whole-number default quantity; fractional quantities are not supported. Omission uses 1.
-     * Must be at least 1 for standard links; event tiers also accept 0. Format: int32. Default: 1.
-     */
-    "quantity"?: number;
-    /**
-     * Unit prices offered as one-tap choices when the buyer sets the price. Use the same currency
-     * for the price, bounds, and suggested prices. [] (Value): {@link MoneyValueInput}. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "suggested_unit_price_money_options"?: Array<MoneyValueInput>;
-    /**
-     * Tax settings for an ad hoc line item. Catalog lines use the catalog's. A line item's tax
-     * category and whether it is taxable.
-     */
-    "tax"?: OrderLineItemTaxRequestInput;
-    /** How the line item is defined. Value enum: "bundle". */
-    "type": "bundle";
-    /**
-     * Price of one unit of a `custom_fixed` line item. amount (Required): integer string. Positive
-     * amount in the currency's minor unit, such as cents for USD. Use an integer string (decimal
-     * digits), not a floating-point number. Format: int64. minimum: 1. currency (Required):
-     * string. Three-letter uppercase ISO 4217 currency code for this amount, such as USD.
-     * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-     */
-    "unit_price_money"?: {
-        /**
-         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
-         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
-         */
-        "amount": `${bigint}` | bigint;
-        /**
-         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
-         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-         */
-        "currency": string;
-    };
-    /**
-     * ID of the catalog variant a `variant` line sells. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-    /**
-     * Variant IDs buyers may choose from, in the order offered. Contains 1 to 100 unique, active,
-     * sellable variants of one product in one currency. Available only on standard payment links.
-     * Mutually exclusive with variant_id, bundle_id, and ad hoc line item fields. minItems: 1.
-     * maxItems: 100. uniqueItems: true. [] (Value): string. minLength: 1. pattern:
-     * ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_ids"?: Array<string>;
-})
-    & (({
-    /** Value enum: "bundle". */
-    "type": ("bundle") & ("bundle");
-    /**
-     * ID of the catalog bundle a `bundle` line sells. minLength: 1. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id": string;
-})
-    & (({
-    "variant_id"?: never;
-})
-    & ({
-    "variant_ids"?: never;
-})
-    & ({
-    "default_variant_id"?: never;
-})
-    & ({
-    "name"?: never;
-})
-    & ({
-    "unit_price_money"?: never;
-})
-    & ({
-    "description"?: never;
-})
-    & ({
-    "tax"?: never;
-})
-    & ({
-    "allow_unit_price_adjustment"?: never;
-})
-    & ({
-    "min_unit_price_money"?: never;
-})
-    & ({
-    "max_unit_price_money"?: never;
-})
-    & ({
-    "suggested_unit_price_money_options"?: never;
-})
-    & ({
-    "product_type"?: never;
-})));
-/** The `custom_fixed` variant of `PaymentLinkLineItemPatchInput`. */
-export type PaymentLinkLineItemPatchInputCustomFixed = ({
-    /** Whether the buyer can change the quantity in checkout. */
-    "allow_quantity_adjustment"?: boolean;
-    /** Whether the buyer sets the unit price. Only `custom_variable` lines allow it. */
-    "allow_unit_price_adjustment"?: boolean;
-    /**
-     * ID of the catalog bundle a `bundle` line sells. minLength: 1. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /**
-     * Variant selected when the page opens and used at resolve when the buyer omits a selection.
-     * Must be in variant_ids. Omit it to require a buyer selection. Send null to clear it.
-     * minLength: 1. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "default_variant_id"?: string | null;
-    /** Description of an ad hoc line item. minLength: 1. maxLength: 2048. */
-    "description"?: string;
-    /**
-     * Keys the resolve override maps. Stable line item key used in checkout overrides. Must not
-     * have leading or trailing whitespace. Assigned as line_item_1, line_item_2, and so on when
-     * omitted, skipping numbers already used by explicit keys; retained for an existing line item
-     * when omitted on update. minLength: 1. maxLength: 100.
-     */
-    "key"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
-    "max_quantity"?: number;
-    /**
-     * Optional whole-number admission capacity across all orders for an event tier; fractional
-     * quantities are not supported. Must be at least 1 and cannot exceed
-     * event_config.max_total_quantity when the event is capped. Omit for no tier cap; omitting it
-     * in a line_items replacement removes an existing cap. Format: int32. minimum: 1.
-     */
-    "max_total_quantity"?: number;
-    /**
-     * Highest unit price the buyer can enter when `allow_unit_price_adjustment` is true. Must be
-     * greater than zero and greater than or equal to min_unit_price_money. Omit for no maximum.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "max_unit_price_money"?: MoneyValue;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
-    "min_quantity"?: number;
-    /**
-     * Lowest unit price the buyer can enter when `allow_unit_price_adjustment` is true. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "min_unit_price_money"?: MoneyValue;
-    /**
-     * Name of an ad hoc line item. Catalog lines take the catalog name. Surrounding whitespace is
-     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
-     * is supported. minLength: 1. maxLength: 255.
-     */
-    "name": string;
-    /**
-     * Stable ID of an existing line item. Omit it to create a new line item. minLength: 1.
-     * Example: "plli_01KEZF7C004V7GVCCNMYYCBAJS".
-     */
-    "payment_link_line_item_id"?: string;
-    /**
-     * Classification of a custom line for ACH debit: physical, digital, service, or fee. Omit to
-     * leave it unclassified; no default is inferred from fulfillment. Null is not accepted. Does
-     * not change tax, delivery, or inventory. On an order line PATCH, omission preserves the
-     * classification. Catalog lines use their product's type and reject this input. Value enum:
-     * "physical", "service", "fee", "digital".
-     */
-    "product_type"?: "physical" | "service" | "fee" | "digital" | (string & {});
-    /**
-     * Whole-number default quantity; fractional quantities are not supported. Omission uses 1.
-     * Must be at least 1 for standard links; event tiers also accept 0. Format: int32. Default: 1.
-     */
-    "quantity"?: number;
-    /**
-     * Unit prices offered as one-tap choices when the buyer sets the price. Use the same currency
-     * for the price, bounds, and suggested prices. [] (Value): {@link MoneyValue}. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "suggested_unit_price_money_options"?: Array<MoneyValue>;
-    /**
-     * Tax settings for an ad hoc line item. Catalog lines use the catalog's. A line item's tax
-     * category and whether it is taxable.
-     */
-    "tax"?: OrderLineItemTax;
-    /** How the line item is defined. Value enum: "custom_fixed". */
-    "type": "custom_fixed" | (string & {});
-    /**
-     * Price of one unit of a `custom_fixed` line item. amount (Required): integer string. Positive
-     * amount in the currency's minor unit, such as cents for USD. Use an integer string (decimal
-     * digits), not a floating-point number. Format: int64. minimum: 1. currency (Required):
-     * string. Three-letter uppercase ISO 4217 currency code for this amount, such as USD.
-     * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-     */
-    "unit_price_money": {
-        /**
-         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
-         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
-         */
-        "amount": `${bigint}`;
-        /**
-         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
-         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-         */
-        "currency": string;
-    };
-    /**
-     * ID of the catalog variant a `variant` line sells. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-    /**
-     * Variant IDs buyers may choose from, in the order offered. Contains 1 to 100 unique, active,
-     * sellable variants of one product in one currency. Available only on standard payment links.
-     * Mutually exclusive with variant_id, bundle_id, and ad hoc line item fields. minItems: 1.
-     * maxItems: 100. uniqueItems: true. [] (Value): string. minLength: 1. pattern:
-     * ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_ids"?: Array<string>;
-})
-    & (({
-    /** Value enum: false. */
-    "allow_unit_price_adjustment"?: boolean;
-    /** Value enum: "custom_fixed". */
-    "type": "custom_fixed" | (string & {});
-    /**
-     * Name of an ad hoc line item. Catalog lines take the catalog name. Surrounding whitespace is
-     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
-     * is supported. minLength: 1. maxLength: 255.
-     */
-    "name": string;
-    /**
-     * Price of one unit of a `custom_fixed` line item. amount (Required): integer string. Positive
-     * amount in the currency's minor unit, such as cents for USD. Use an integer string (decimal
-     * digits), not a floating-point number. Format: int64. minimum: 1. currency (Required):
-     * string. Three-letter uppercase ISO 4217 currency code for this amount, such as USD.
-     * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-     */
-    "unit_price_money": {
-        /**
-         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
-         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
-         */
-        "amount": `${bigint}`;
-        /**
-         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
-         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-         */
-        "currency": string;
-    };
-}));
-/** The `custom_fixed` variant of `PaymentLinkLineItemPatchInput`. */
-export type PaymentLinkLineItemPatchInputCustomFixedInput = ({
-    /** Whether the buyer can change the quantity in checkout. */
-    "allow_quantity_adjustment"?: boolean;
-    /** Whether the buyer sets the unit price. Only `custom_variable` lines allow it. */
-    "allow_unit_price_adjustment"?: boolean;
-    /**
-     * ID of the catalog bundle a `bundle` line sells. minLength: 1. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /**
-     * Variant selected when the page opens and used at resolve when the buyer omits a selection.
-     * Must be in variant_ids. Omit it to require a buyer selection. Send null to clear it.
-     * minLength: 1. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "default_variant_id"?: string | null;
-    /** Description of an ad hoc line item. minLength: 1. maxLength: 2048. */
-    "description"?: string;
-    /**
-     * Keys the resolve override maps. Stable line item key used in checkout overrides. Must not
-     * have leading or trailing whitespace. Assigned as line_item_1, line_item_2, and so on when
-     * omitted, skipping numbers already used by explicit keys; retained for an existing line item
-     * when omitted on update. minLength: 1. maxLength: 100.
-     */
-    "key"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
-    "max_quantity"?: number;
-    /**
-     * Optional whole-number admission capacity across all orders for an event tier; fractional
-     * quantities are not supported. Must be at least 1 and cannot exceed
-     * event_config.max_total_quantity when the event is capped. Omit for no tier cap; omitting it
-     * in a line_items replacement removes an existing cap. Format: int32. minimum: 1.
-     */
-    "max_total_quantity"?: number;
-    /**
-     * Highest unit price the buyer can enter when `allow_unit_price_adjustment` is true. Must be
-     * greater than zero and greater than or equal to min_unit_price_money. Omit for no maximum.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "max_unit_price_money"?: MoneyValueInput;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
-    "min_quantity"?: number;
-    /**
-     * Lowest unit price the buyer can enter when `allow_unit_price_adjustment` is true. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "min_unit_price_money"?: MoneyValueInput;
-    /**
-     * Name of an ad hoc line item. Catalog lines take the catalog name. Surrounding whitespace is
-     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
-     * is supported. minLength: 1. maxLength: 255.
-     */
-    "name": string;
-    /**
-     * Stable ID of an existing line item. Omit it to create a new line item. minLength: 1.
-     * Example: "plli_01KEZF7C004V7GVCCNMYYCBAJS".
-     */
-    "payment_link_line_item_id"?: string;
-    /**
-     * Classification of a custom line for ACH debit: physical, digital, service, or fee. Omit to
-     * leave it unclassified; no default is inferred from fulfillment. Null is not accepted. Does
-     * not change tax, delivery, or inventory. On an order line PATCH, omission preserves the
-     * classification. Catalog lines use their product's type and reject this input. Value enum:
-     * "physical", "service", "fee", "digital".
-     */
-    "product_type"?: "physical" | "service" | "fee" | "digital";
-    /**
-     * Whole-number default quantity; fractional quantities are not supported. Omission uses 1.
-     * Must be at least 1 for standard links; event tiers also accept 0. Format: int32. Default: 1.
-     */
-    "quantity"?: number;
-    /**
-     * Unit prices offered as one-tap choices when the buyer sets the price. Use the same currency
-     * for the price, bounds, and suggested prices. [] (Value): {@link MoneyValueInput}. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "suggested_unit_price_money_options"?: Array<MoneyValueInput>;
-    /**
-     * Tax settings for an ad hoc line item. Catalog lines use the catalog's. A line item's tax
-     * category and whether it is taxable.
-     */
-    "tax"?: OrderLineItemTaxRequestInput;
-    /** How the line item is defined. Value enum: "custom_fixed". */
-    "type": "custom_fixed";
-    /**
-     * Price of one unit of a `custom_fixed` line item. amount (Required): integer string. Positive
-     * amount in the currency's minor unit, such as cents for USD. Use an integer string (decimal
-     * digits), not a floating-point number. Format: int64. minimum: 1. currency (Required):
-     * string. Three-letter uppercase ISO 4217 currency code for this amount, such as USD.
-     * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-     */
-    "unit_price_money": {
-        /**
-         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
-         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
-         */
-        "amount": `${bigint}` | bigint;
-        /**
-         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
-         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-         */
-        "currency": string;
-    };
-    /**
-     * ID of the catalog variant a `variant` line sells. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-    /**
-     * Variant IDs buyers may choose from, in the order offered. Contains 1 to 100 unique, active,
-     * sellable variants of one product in one currency. Available only on standard payment links.
-     * Mutually exclusive with variant_id, bundle_id, and ad hoc line item fields. minItems: 1.
-     * maxItems: 100. uniqueItems: true. [] (Value): string. minLength: 1. pattern:
-     * ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_ids"?: Array<string>;
-})
-    & (({
-    /** Value enum: false. */
-    "allow_unit_price_adjustment"?: false;
-    /** Value enum: "custom_fixed". */
-    "type": ("custom_fixed") & ("custom_fixed");
-    /**
-     * Name of an ad hoc line item. Catalog lines take the catalog name. Surrounding whitespace is
-     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
-     * is supported. minLength: 1. maxLength: 255.
-     */
-    "name": string;
-    /**
-     * Price of one unit of a `custom_fixed` line item. amount (Required): integer string. Positive
-     * amount in the currency's minor unit, such as cents for USD. Use an integer string (decimal
-     * digits), not a floating-point number. Format: int64. minimum: 1. currency (Required):
-     * string. Three-letter uppercase ISO 4217 currency code for this amount, such as USD.
-     * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-     */
-    "unit_price_money": {
-        /**
-         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
-         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
-         */
-        "amount": `${bigint}` | bigint;
-        /**
-         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
-         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-         */
-        "currency": string;
-    };
-})
-    & (({
-    "variant_id"?: never;
-})
-    & ({
-    "variant_ids"?: never;
-})
-    & ({
-    "default_variant_id"?: never;
-})
-    & ({
-    "bundle_id"?: never;
-})));
-/** The `custom_variable` variant of `PaymentLinkLineItemPatchInput`. */
-export type PaymentLinkLineItemPatchInputCustomVariable = ({
-    /** Whether the buyer can change the quantity in checkout. */
-    "allow_quantity_adjustment"?: boolean;
-    /** Whether the buyer sets the unit price. Only `custom_variable` lines allow it. */
-    "allow_unit_price_adjustment": boolean;
-    /**
-     * ID of the catalog bundle a `bundle` line sells. minLength: 1. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /**
-     * Variant selected when the page opens and used at resolve when the buyer omits a selection.
-     * Must be in variant_ids. Omit it to require a buyer selection. Send null to clear it.
-     * minLength: 1. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "default_variant_id"?: string | null;
-    /** Description of an ad hoc line item. minLength: 1. maxLength: 2048. */
-    "description"?: string;
-    /**
-     * Keys the resolve override maps. Stable line item key used in checkout overrides. Must not
-     * have leading or trailing whitespace. Assigned as line_item_1, line_item_2, and so on when
-     * omitted, skipping numbers already used by explicit keys; retained for an existing line item
-     * when omitted on update. minLength: 1. maxLength: 100.
-     */
-    "key"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
-    "max_quantity"?: number;
-    /**
-     * Optional whole-number admission capacity across all orders for an event tier; fractional
-     * quantities are not supported. Must be at least 1 and cannot exceed
-     * event_config.max_total_quantity when the event is capped. Omit for no tier cap; omitting it
-     * in a line_items replacement removes an existing cap. Format: int32. minimum: 1.
-     */
-    "max_total_quantity"?: number;
-    /**
-     * Highest unit price the buyer can enter when `allow_unit_price_adjustment` is true. Must be
-     * greater than zero and greater than or equal to min_unit_price_money. Omit for no maximum.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "max_unit_price_money"?: MoneyValue;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
-    "min_quantity"?: number;
-    /**
-     * Lowest unit price the buyer can enter when `allow_unit_price_adjustment` is true. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "min_unit_price_money"?: MoneyValue;
-    /**
-     * Name of an ad hoc line item. Catalog lines take the catalog name. Surrounding whitespace is
-     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
-     * is supported. minLength: 1. maxLength: 255.
-     */
-    "name": string;
-    /**
-     * Stable ID of an existing line item. Omit it to create a new line item. minLength: 1.
-     * Example: "plli_01KEZF7C004V7GVCCNMYYCBAJS".
-     */
-    "payment_link_line_item_id"?: string;
-    /**
-     * Classification of a custom line for ACH debit: physical, digital, service, or fee. Omit to
-     * leave it unclassified; no default is inferred from fulfillment. Null is not accepted. Does
-     * not change tax, delivery, or inventory. On an order line PATCH, omission preserves the
-     * classification. Catalog lines use their product's type and reject this input. Value enum:
-     * "physical", "service", "fee", "digital".
-     */
-    "product_type"?: "physical" | "service" | "fee" | "digital" | (string & {});
-    /**
-     * Whole-number default quantity; fractional quantities are not supported. Omission uses 1.
-     * Must be at least 1 for standard links; event tiers also accept 0. Format: int32. Default: 1.
-     */
-    "quantity"?: number;
-    /**
-     * Unit prices offered as one-tap choices when the buyer sets the price. Use the same currency
-     * for the price, bounds, and suggested prices. [] (Value): {@link MoneyValue}. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "suggested_unit_price_money_options"?: Array<MoneyValue>;
-    /**
-     * Tax settings for an ad hoc line item. Catalog lines use the catalog's. A line item's tax
-     * category and whether it is taxable.
-     */
-    "tax"?: OrderLineItemTax;
-    /** How the line item is defined. Value enum: "custom_variable". */
-    "type": "custom_variable" | (string & {});
-    /**
-     * Price of one unit of a `custom_fixed` line item. amount (Required): integer string. Positive
-     * amount in the currency's minor unit, such as cents for USD. Use an integer string (decimal
-     * digits), not a floating-point number. Format: int64. minimum: 1. currency (Required):
-     * string. Three-letter uppercase ISO 4217 currency code for this amount, such as USD.
-     * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-     */
-    "unit_price_money"?: {
-        /**
-         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
-         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
-         */
-        "amount": `${bigint}`;
-        /**
-         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
-         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-         */
-        "currency": string;
-    };
-    /**
-     * ID of the catalog variant a `variant` line sells. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-    /**
-     * Variant IDs buyers may choose from, in the order offered. Contains 1 to 100 unique, active,
-     * sellable variants of one product in one currency. Available only on standard payment links.
-     * Mutually exclusive with variant_id, bundle_id, and ad hoc line item fields. minItems: 1.
-     * maxItems: 100. uniqueItems: true. [] (Value): string. minLength: 1. pattern:
-     * ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_ids"?: Array<string>;
-})
-    & (({
-    /** Value enum: true. */
-    "allow_unit_price_adjustment": boolean;
-    /**
-     *  amount (Required): integer string. Positive amount in the currency's minor unit, such as
-     * cents for USD. Use an integer string (decimal digits), not a floating-point number. Format:
-     * int64. minimum: 1. currency (Required): string. Three-letter uppercase ISO 4217 currency
-     * code for this amount, such as USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-     */
-    "max_unit_price_money"?: {
-        /**
-         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
-         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
-         */
-        "amount": `${bigint}`;
-        /**
-         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
-         * 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-         */
-        "currency": string;
-    };
-    /** Value enum: "custom_variable". */
-    "type": "custom_variable" | (string & {});
-    /**
-     * Name of an ad hoc line item. Catalog lines take the catalog name. Surrounding whitespace is
-     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
-     * is supported. minLength: 1. maxLength: 255.
-     */
-    "name": string;
-}));
-/** The `custom_variable` variant of `PaymentLinkLineItemPatchInput`. */
-export type PaymentLinkLineItemPatchInputCustomVariableInput = ({
-    /** Whether the buyer can change the quantity in checkout. */
-    "allow_quantity_adjustment"?: boolean;
-    /** Whether the buyer sets the unit price. Only `custom_variable` lines allow it. */
-    "allow_unit_price_adjustment": boolean;
-    /**
-     * ID of the catalog bundle a `bundle` line sells. minLength: 1. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /**
-     * Variant selected when the page opens and used at resolve when the buyer omits a selection.
-     * Must be in variant_ids. Omit it to require a buyer selection. Send null to clear it.
-     * minLength: 1. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "default_variant_id"?: string | null;
-    /** Description of an ad hoc line item. minLength: 1. maxLength: 2048. */
-    "description"?: string;
-    /**
-     * Keys the resolve override maps. Stable line item key used in checkout overrides. Must not
-     * have leading or trailing whitespace. Assigned as line_item_1, line_item_2, and so on when
-     * omitted, skipping numbers already used by explicit keys; retained for an existing line item
-     * when omitted on update. minLength: 1. maxLength: 100.
-     */
-    "key"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
-    "max_quantity"?: number;
-    /**
-     * Optional whole-number admission capacity across all orders for an event tier; fractional
-     * quantities are not supported. Must be at least 1 and cannot exceed
-     * event_config.max_total_quantity when the event is capped. Omit for no tier cap; omitting it
-     * in a line_items replacement removes an existing cap. Format: int32. minimum: 1.
-     */
-    "max_total_quantity"?: number;
-    /**
-     * Highest unit price the buyer can enter when `allow_unit_price_adjustment` is true. Must be
-     * greater than zero and greater than or equal to min_unit_price_money. Omit for no maximum.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "max_unit_price_money"?: MoneyValueInput;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
-    "min_quantity"?: number;
-    /**
-     * Lowest unit price the buyer can enter when `allow_unit_price_adjustment` is true. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "min_unit_price_money"?: MoneyValueInput;
-    /**
-     * Name of an ad hoc line item. Catalog lines take the catalog name. Surrounding whitespace is
-     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
-     * is supported. minLength: 1. maxLength: 255.
-     */
-    "name": string;
-    /**
-     * Stable ID of an existing line item. Omit it to create a new line item. minLength: 1.
-     * Example: "plli_01KEZF7C004V7GVCCNMYYCBAJS".
-     */
-    "payment_link_line_item_id"?: string;
-    /**
-     * Classification of a custom line for ACH debit: physical, digital, service, or fee. Omit to
-     * leave it unclassified; no default is inferred from fulfillment. Null is not accepted. Does
-     * not change tax, delivery, or inventory. On an order line PATCH, omission preserves the
-     * classification. Catalog lines use their product's type and reject this input. Value enum:
-     * "physical", "service", "fee", "digital".
-     */
-    "product_type"?: "physical" | "service" | "fee" | "digital";
-    /**
-     * Whole-number default quantity; fractional quantities are not supported. Omission uses 1.
-     * Must be at least 1 for standard links; event tiers also accept 0. Format: int32. Default: 1.
-     */
-    "quantity"?: number;
-    /**
-     * Unit prices offered as one-tap choices when the buyer sets the price. Use the same currency
-     * for the price, bounds, and suggested prices. [] (Value): {@link MoneyValueInput}. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "suggested_unit_price_money_options"?: Array<MoneyValueInput>;
-    /**
-     * Tax settings for an ad hoc line item. Catalog lines use the catalog's. A line item's tax
-     * category and whether it is taxable.
-     */
-    "tax"?: OrderLineItemTaxRequestInput;
-    /** How the line item is defined. Value enum: "custom_variable". */
-    "type": "custom_variable";
-    /**
-     * Price of one unit of a `custom_fixed` line item. amount (Required): integer string. Positive
-     * amount in the currency's minor unit, such as cents for USD. Use an integer string (decimal
-     * digits), not a floating-point number. Format: int64. minimum: 1. currency (Required):
-     * string. Three-letter uppercase ISO 4217 currency code for this amount, such as USD.
-     * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-     */
-    "unit_price_money"?: {
-        /**
-         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
-         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
-         */
-        "amount": `${bigint}` | bigint;
-        /**
-         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
-         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-         */
-        "currency": string;
-    };
-    /**
-     * ID of the catalog variant a `variant` line sells. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-    /**
-     * Variant IDs buyers may choose from, in the order offered. Contains 1 to 100 unique, active,
-     * sellable variants of one product in one currency. Available only on standard payment links.
-     * Mutually exclusive with variant_id, bundle_id, and ad hoc line item fields. minItems: 1.
-     * maxItems: 100. uniqueItems: true. [] (Value): string. minLength: 1. pattern:
-     * ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_ids"?: Array<string>;
-})
-    & (({
-    /** Value enum: true. */
-    "allow_unit_price_adjustment": true;
-    /**
-     *  amount (Required): integer string. Positive amount in the currency's minor unit, such as
-     * cents for USD. Use an integer string (decimal digits), not a floating-point number. Format:
-     * int64. minimum: 1. currency (Required): string. Three-letter uppercase ISO 4217 currency
-     * code for this amount, such as USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-     */
-    "max_unit_price_money"?: {
-        /**
-         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
-         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
-         */
-        "amount": `${bigint}` | bigint;
-        /**
-         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
-         * 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-         */
-        "currency": string;
-    };
-    /** Value enum: "custom_variable". */
-    "type": ("custom_variable") & ("custom_variable");
-    /**
-     * Name of an ad hoc line item. Catalog lines take the catalog name. Surrounding whitespace is
-     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
-     * is supported. minLength: 1. maxLength: 255.
-     */
-    "name": string;
-})
-    & (({
-    "variant_id"?: never;
-})
-    & ({
-    "variant_ids"?: never;
-})
-    & ({
-    "default_variant_id"?: never;
-})
-    & ({
-    "bundle_id"?: never;
-})));
+import type { StripeClientSetup, SimulatePaymentMethodRequestInput } from './types-75.js';
+import type { SavePaymentMethodRequestInput } from './types-73.js';
 /** The `variant` variant of `PaymentLinkLineItemPatchInput`. */
 export type PaymentLinkLineItemPatchInputVariant = ({
     /** Whether the buyer can change the quantity in checkout. */
@@ -6050,11 +4689,6 @@ export type PaymentMethod = {
     /** ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
     "merchant_id": string;
     /**
-     * `imported` for a saved card migrated from another processor account or imported from your
-     * own payment provider account. Omitted for other cards. Value enum: "imported".
-     */
-    "origin"?: "imported" | (string & {});
-    /**
      * Unique identifier for this payment method, prefixed `pm_`. Example:
      * "pm_01KEZF7C0034B248TXXE4NXYFZ".
      */
@@ -6098,7 +4732,6 @@ export type PaymentMethodActivatedEvent = ((((Exclude<MerchantWebhookEnvelope & 
             "is_removing": boolean;
             "last_payment_error"?: PaymentErrorSummary;
             "merchant_id": string;
-            "origin"?: "imported" | (string & {});
             "payment_method_id": string;
             "saved_with"?: "flint" | "store" | (string & {});
             "status": "pending" | "active" | "expired" | "archived" | "failed" | "locked" | (string & {});
@@ -6120,7 +4753,6 @@ export type PaymentMethodActivatedEvent = ((((Exclude<MerchantWebhookEnvelope & 
             "is_removing"?: ((boolean) | (null));
             "last_payment_error"?: ((PaymentErrorSummaryPreviousAttributes) | (null));
             "merchant_id"?: ((string) | (null));
-            "origin"?: (("imported" | (string & {})) | (null));
             "payment_method_id"?: ((string) | (null));
             "saved_with"?: (("flint" | "store" | (string & {})) | (null));
             "status"?: (("pending" | "active" | "expired" | "archived" | "failed" | "locked" | (string & {})) | (null));
@@ -6146,7 +4778,6 @@ export type PaymentMethodActivatedEvent = ((((Exclude<MerchantWebhookEnvelope & 
             "is_removing": boolean;
             "last_payment_error"?: PaymentErrorSummary;
             "merchant_id": string;
-            "origin"?: "imported" | (string & {});
             "payment_method_id": string;
             "saved_with"?: "flint" | "store" | (string & {});
             "status": "pending" | "active" | "expired" | "archived" | "failed" | "locked" | (string & {});
@@ -6168,7 +4799,6 @@ export type PaymentMethodActivatedEvent = ((((Exclude<MerchantWebhookEnvelope & 
             "is_removing"?: ((boolean) | (null));
             "last_payment_error"?: ((PaymentErrorSummaryPreviousAttributes) | (null));
             "merchant_id"?: ((string) | (null));
-            "origin"?: (("imported" | (string & {})) | (null));
             "payment_method_id"?: ((string) | (null));
             "saved_with"?: (("flint" | "store" | (string & {})) | (null));
             "status"?: (("pending" | "active" | "expired" | "archived" | "failed" | "locked" | (string & {})) | (null));
@@ -6227,10 +4857,8 @@ export type PaymentMethodActivatedInstalledMerchantsEvent = (Exclude<PartnerWebh
      * failed, when Flint has recorded it. A summary of why a payment attempt failed, with a
      * normalized error code, a message, the failure time, and remediation. object.merchant_id
      * (Required): string. ID of the merchant this resource belongs to. Example:
-     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.origin (Optional): string. `imported` for a saved
-     * card migrated from another processor account or imported from your own payment provider
-     * account. Omitted for other cards. Value enum: "imported". object.payment_method_id
-     * (Required): string. Unique identifier for this payment method, prefixed `pm_`. Example:
+     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.payment_method_id (Required): string. Unique
+     * identifier for this payment method, prefixed `pm_`. Example:
      * "pm_01KEZF7C0034B248TXXE4NXYFZ". object.saved_with (Optional): string. Where the buyer saved
      * this payment method. Returned on /v1/me/payment-methods responses when Flint wallet support
      * is enabled. Accept future values. Value enum: "flint", "store". object.status (Required):
@@ -6301,50 +4929,45 @@ export type PaymentMethodActivatedInstalledMerchantsEvent = (Exclude<PartnerWebh
      * (Value): null. previous_attributes.merchant_id (Optional): string or null. ID of the
      * merchant this resource belongs to. previous_attributes.merchant_id.anyOf[1] (Value): string.
      * ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.origin
-     * (Optional): string or null. `imported` for a saved card migrated from another processor
-     * account or imported from your own payment provider account. Omitted for other cards. Value
-     * enum: "imported". previous_attributes.origin.anyOf[1] (Value): string. `imported` for a
-     * saved card migrated from another processor account or imported from your own payment
-     * provider account. Omitted for other cards. Value enum: "imported".
-     * previous_attributes.origin.anyOf[2] (Value): null. previous_attributes.payment_method_id
-     * (Optional): string or null. Unique identifier for this payment method, prefixed `pm_`.
-     * previous_attributes.payment_method_id.anyOf[1] (Value): string. Unique identifier for this
-     * payment method, prefixed `pm_`. Example: "pm_01KEZF7C0034B248TXXE4NXYFZ".
-     * previous_attributes.payment_method_id.anyOf[2] (Value): null. previous_attributes.saved_with
-     * (Optional): string or null. Where the buyer saved this payment method. Returned on
-     * /v1/me/payment-methods responses when Flint wallet support is enabled. Accept future values.
-     * Value enum: "flint", "store". previous_attributes.saved_with.anyOf[1] (Value): string. Where
-     * the buyer saved this payment method. Returned on /v1/me/payment-methods responses when Flint
-     * wallet support is enabled. Accept future values. Value enum: "flint", "store".
-     * previous_attributes.saved_with.anyOf[2] (Value): null. previous_attributes.status
-     * (Optional): string or null. The saved card lifecycle. Offer the card for a new payment only
-     * when status is active and is_removing is false. Treat any other status as not chargeable,
-     * including values added later. Value enum: "pending", "active", "expired", "archived",
-     * "failed", "locked". previous_attributes.status.anyOf[1] (Value): string. The saved card
+     * previous_attributes.merchant_id.anyOf[2] (Value): null.
+     * previous_attributes.payment_method_id (Optional): string or null. Unique identifier for this
+     * payment method, prefixed `pm_`. previous_attributes.payment_method_id.anyOf[1] (Value):
+     * string. Unique identifier for this payment method, prefixed `pm_`. Example:
+     * "pm_01KEZF7C0034B248TXXE4NXYFZ". previous_attributes.payment_method_id.anyOf[2] (Value):
+     * null. previous_attributes.saved_with (Optional): string or null. Where the buyer saved this
+     * payment method. Returned on /v1/me/payment-methods responses when Flint wallet support is
+     * enabled. Accept future values. Value enum: "flint", "store".
+     * previous_attributes.saved_with.anyOf[1] (Value): string. Where the buyer saved this payment
+     * method. Returned on /v1/me/payment-methods responses when Flint wallet support is enabled.
+     * Accept future values. Value enum: "flint", "store". previous_attributes.saved_with.anyOf[2]
+     * (Value): null. previous_attributes.status (Optional): string or null. The saved card
      * lifecycle. Offer the card for a new payment only when status is active and is_removing is
      * false. Treat any other status as not chargeable, including values added later. Value enum:
      * "pending", "active", "expired", "archived", "failed", "locked".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.type (Optional):
-     * string or null. Kind of payment method. Value enum: "card".
-     * previous_attributes.type.anyOf[1] (Value): string. Kind of payment method. Value enum:
-     * "card". previous_attributes.type.anyOf[2] (Value): null. previous_attributes.updated_at
-     * (Optional): string or null. RFC3339 timestamp. previous_attributes.updated_at.anyOf[1]
-     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.usage (Optional):
-     * string or null. When Flint may charge the payment method. off_session payment methods can
-     * pay subscriptions, automatic invoices, and other charges without the buyer, and can be a
-     * customer's default. on_session payment methods were saved by the buyer in checkout for
-     * faster checkout at this merchant; Flint charges them only in checkouts the buyer completes
-     * and refuses them for any charge without the buyer and as a default. Payment methods saved
-     * before usage existed are off_session. Value enum: "on_session", "off_session".
-     * previous_attributes.usage.anyOf[1] (Value): string. When Flint may charge the payment
-     * method. off_session payment methods can pay subscriptions, automatic invoices, and other
-     * charges without the buyer, and can be a customer's default. on_session payment methods were
-     * saved by the buyer in checkout for faster checkout at this merchant; Flint charges them only
-     * in checkouts the buyer completes and refuses them for any charge without the buyer and as a
-     * default. Payment methods saved before usage existed are off_session. Value enum:
-     * "on_session", "off_session". previous_attributes.usage.anyOf[2] (Value): null.
+     * previous_attributes.status.anyOf[1] (Value): string. The saved card lifecycle. Offer the
+     * card for a new payment only when status is active and is_removing is false. Treat any other
+     * status as not chargeable, including values added later. Value enum: "pending", "active",
+     * "expired", "archived", "failed", "locked". previous_attributes.status.anyOf[2] (Value):
+     * null. previous_attributes.type (Optional): string or null. Kind of payment method. Value
+     * enum: "card". previous_attributes.type.anyOf[1] (Value): string. Kind of payment method.
+     * Value enum: "card". previous_attributes.type.anyOf[2] (Value): null.
+     * previous_attributes.updated_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value):
+     * null. previous_attributes.usage (Optional): string or null. When Flint may charge the
+     * payment method. off_session payment methods can pay subscriptions, automatic invoices, and
+     * other charges without the buyer, and can be a customer's default. on_session payment methods
+     * were saved by the buyer in checkout for faster checkout at this merchant; Flint charges them
+     * only in checkouts the buyer completes and refuses them for any charge without the buyer and
+     * as a default. Payment methods saved before usage existed are off_session. Value enum:
+     * "on_session", "off_session". previous_attributes.usage.anyOf[1] (Value): string. When Flint
+     * may charge the payment method. off_session payment methods can pay subscriptions, automatic
+     * invoices, and other charges without the buyer, and can be a customer's default. on_session
+     * payment methods were saved by the buyer in checkout for faster checkout at this merchant;
+     * Flint charges them only in checkouts the buyer completes and refuses them for any charge
+     * without the buyer and as a default. Payment methods saved before usage existed are
+     * off_session. Value enum: "on_session", "off_session". previous_attributes.usage.anyOf[2]
+     * (Value): null.
      */
     "data"?: {
         /**
@@ -6378,10 +5001,8 @@ export type PaymentMethodActivatedInstalledMerchantsEvent = (Exclude<PartnerWebh
          * failed, when Flint has recorded it. A summary of why a payment attempt failed, with a
          * normalized error code, a message, the failure time, and remediation. merchant_id
          * (Required): string. ID of the merchant this resource belongs to. Example:
-         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". origin (Optional): string. `imported` for a saved card
-         * migrated from another processor account or imported from your own payment provider
-         * account. Omitted for other cards. Value enum: "imported". payment_method_id (Required):
-         * string. Unique identifier for this payment method, prefixed `pm_`. Example:
+         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". payment_method_id (Required): string. Unique
+         * identifier for this payment method, prefixed `pm_`. Example:
          * "pm_01KEZF7C0034B248TXXE4NXYFZ". saved_with (Optional): string. Where the buyer saved
          * this payment method. Returned on /v1/me/payment-methods responses when Flint wallet
          * support is enabled. Accept future values. Value enum: "flint", "store". status
@@ -6456,11 +5077,6 @@ export type PaymentMethodActivatedInstalledMerchantsEvent = (Exclude<PartnerWebh
              * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
              */
             "merchant_id": string;
-            /**
-             * `imported` for a saved card migrated from another processor account or imported from
-             * your own payment provider account. Omitted for other cards. Value enum: "imported".
-             */
-            "origin"?: "imported" | (string & {});
             /**
              * Unique identifier for this payment method, prefixed `pm_`. Example:
              * "pm_01KEZF7C0034B248TXXE4NXYFZ".
@@ -6544,12 +5160,7 @@ export type PaymentMethodActivatedInstalledMerchantsEvent = (Exclude<PartnerWebh
          * PaymentErrorSummaryPreviousAttributes}. last_payment_error.anyOf[2] (Value): null.
          * merchant_id (Optional): string or null. ID of the merchant this resource belongs to.
          * merchant_id.anyOf[1] (Value): string. ID of the merchant this resource belongs to.
-         * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. origin
-         * (Optional): string or null. `imported` for a saved card migrated from another processor
-         * account or imported from your own payment provider account. Omitted for other cards.
-         * Value enum: "imported". origin.anyOf[1] (Value): string. `imported` for a saved card
-         * migrated from another processor account or imported from your own payment provider
-         * account. Omitted for other cards. Value enum: "imported". origin.anyOf[2] (Value): null.
+         * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null.
          * payment_method_id (Optional): string or null. Unique identifier for this payment method,
          * prefixed `pm_`. payment_method_id.anyOf[1] (Value): string. Unique identifier for this
          * payment method, prefixed `pm_`. Example: "pm_01KEZF7C0034B248TXXE4NXYFZ".
@@ -6662,14 +5273,6 @@ export type PaymentMethodActivatedInstalledMerchantsEvent = (Exclude<PartnerWebh
              * anyOf[2] (Value): null.
              */
             "merchant_id"?: ((string) | (null));
-            /**
-             * `imported` for a saved card migrated from another processor account or imported from
-             * your own payment provider account. Omitted for other cards. Value enum: "imported".
-             * anyOf[1] (Value): string. `imported` for a saved card migrated from another
-             * processor account or imported from your own payment provider account. Omitted for
-             * other cards. Value enum: "imported". anyOf[2] (Value): null.
-             */
-            "origin"?: (("imported" | (string & {})) | (null));
             /**
              * Unique identifier for this payment method, prefixed `pm_`. anyOf[1] (Value): string.
              * Unique identifier for this payment method, prefixed `pm_`. Example:
@@ -6800,10 +5403,8 @@ export type PaymentMethodActivatedMerchantEvent = (Exclude<MerchantWebhookEnvelo
      * failed, when Flint has recorded it. A summary of why a payment attempt failed, with a
      * normalized error code, a message, the failure time, and remediation. object.merchant_id
      * (Required): string. ID of the merchant this resource belongs to. Example:
-     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.origin (Optional): string. `imported` for a saved
-     * card migrated from another processor account or imported from your own payment provider
-     * account. Omitted for other cards. Value enum: "imported". object.payment_method_id
-     * (Required): string. Unique identifier for this payment method, prefixed `pm_`. Example:
+     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.payment_method_id (Required): string. Unique
+     * identifier for this payment method, prefixed `pm_`. Example:
      * "pm_01KEZF7C0034B248TXXE4NXYFZ". object.saved_with (Optional): string. Where the buyer saved
      * this payment method. Returned on /v1/me/payment-methods responses when Flint wallet support
      * is enabled. Accept future values. Value enum: "flint", "store". object.status (Required):
@@ -6874,50 +5475,45 @@ export type PaymentMethodActivatedMerchantEvent = (Exclude<MerchantWebhookEnvelo
      * (Value): null. previous_attributes.merchant_id (Optional): string or null. ID of the
      * merchant this resource belongs to. previous_attributes.merchant_id.anyOf[1] (Value): string.
      * ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.origin
-     * (Optional): string or null. `imported` for a saved card migrated from another processor
-     * account or imported from your own payment provider account. Omitted for other cards. Value
-     * enum: "imported". previous_attributes.origin.anyOf[1] (Value): string. `imported` for a
-     * saved card migrated from another processor account or imported from your own payment
-     * provider account. Omitted for other cards. Value enum: "imported".
-     * previous_attributes.origin.anyOf[2] (Value): null. previous_attributes.payment_method_id
-     * (Optional): string or null. Unique identifier for this payment method, prefixed `pm_`.
-     * previous_attributes.payment_method_id.anyOf[1] (Value): string. Unique identifier for this
-     * payment method, prefixed `pm_`. Example: "pm_01KEZF7C0034B248TXXE4NXYFZ".
-     * previous_attributes.payment_method_id.anyOf[2] (Value): null. previous_attributes.saved_with
-     * (Optional): string or null. Where the buyer saved this payment method. Returned on
-     * /v1/me/payment-methods responses when Flint wallet support is enabled. Accept future values.
-     * Value enum: "flint", "store". previous_attributes.saved_with.anyOf[1] (Value): string. Where
-     * the buyer saved this payment method. Returned on /v1/me/payment-methods responses when Flint
-     * wallet support is enabled. Accept future values. Value enum: "flint", "store".
-     * previous_attributes.saved_with.anyOf[2] (Value): null. previous_attributes.status
-     * (Optional): string or null. The saved card lifecycle. Offer the card for a new payment only
-     * when status is active and is_removing is false. Treat any other status as not chargeable,
-     * including values added later. Value enum: "pending", "active", "expired", "archived",
-     * "failed", "locked". previous_attributes.status.anyOf[1] (Value): string. The saved card
+     * previous_attributes.merchant_id.anyOf[2] (Value): null.
+     * previous_attributes.payment_method_id (Optional): string or null. Unique identifier for this
+     * payment method, prefixed `pm_`. previous_attributes.payment_method_id.anyOf[1] (Value):
+     * string. Unique identifier for this payment method, prefixed `pm_`. Example:
+     * "pm_01KEZF7C0034B248TXXE4NXYFZ". previous_attributes.payment_method_id.anyOf[2] (Value):
+     * null. previous_attributes.saved_with (Optional): string or null. Where the buyer saved this
+     * payment method. Returned on /v1/me/payment-methods responses when Flint wallet support is
+     * enabled. Accept future values. Value enum: "flint", "store".
+     * previous_attributes.saved_with.anyOf[1] (Value): string. Where the buyer saved this payment
+     * method. Returned on /v1/me/payment-methods responses when Flint wallet support is enabled.
+     * Accept future values. Value enum: "flint", "store". previous_attributes.saved_with.anyOf[2]
+     * (Value): null. previous_attributes.status (Optional): string or null. The saved card
      * lifecycle. Offer the card for a new payment only when status is active and is_removing is
      * false. Treat any other status as not chargeable, including values added later. Value enum:
      * "pending", "active", "expired", "archived", "failed", "locked".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.type (Optional):
-     * string or null. Kind of payment method. Value enum: "card".
-     * previous_attributes.type.anyOf[1] (Value): string. Kind of payment method. Value enum:
-     * "card". previous_attributes.type.anyOf[2] (Value): null. previous_attributes.updated_at
-     * (Optional): string or null. RFC3339 timestamp. previous_attributes.updated_at.anyOf[1]
-     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.usage (Optional):
-     * string or null. When Flint may charge the payment method. off_session payment methods can
-     * pay subscriptions, automatic invoices, and other charges without the buyer, and can be a
-     * customer's default. on_session payment methods were saved by the buyer in checkout for
-     * faster checkout at this merchant; Flint charges them only in checkouts the buyer completes
-     * and refuses them for any charge without the buyer and as a default. Payment methods saved
-     * before usage existed are off_session. Value enum: "on_session", "off_session".
-     * previous_attributes.usage.anyOf[1] (Value): string. When Flint may charge the payment
-     * method. off_session payment methods can pay subscriptions, automatic invoices, and other
-     * charges without the buyer, and can be a customer's default. on_session payment methods were
-     * saved by the buyer in checkout for faster checkout at this merchant; Flint charges them only
-     * in checkouts the buyer completes and refuses them for any charge without the buyer and as a
-     * default. Payment methods saved before usage existed are off_session. Value enum:
-     * "on_session", "off_session". previous_attributes.usage.anyOf[2] (Value): null.
+     * previous_attributes.status.anyOf[1] (Value): string. The saved card lifecycle. Offer the
+     * card for a new payment only when status is active and is_removing is false. Treat any other
+     * status as not chargeable, including values added later. Value enum: "pending", "active",
+     * "expired", "archived", "failed", "locked". previous_attributes.status.anyOf[2] (Value):
+     * null. previous_attributes.type (Optional): string or null. Kind of payment method. Value
+     * enum: "card". previous_attributes.type.anyOf[1] (Value): string. Kind of payment method.
+     * Value enum: "card". previous_attributes.type.anyOf[2] (Value): null.
+     * previous_attributes.updated_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value):
+     * null. previous_attributes.usage (Optional): string or null. When Flint may charge the
+     * payment method. off_session payment methods can pay subscriptions, automatic invoices, and
+     * other charges without the buyer, and can be a customer's default. on_session payment methods
+     * were saved by the buyer in checkout for faster checkout at this merchant; Flint charges them
+     * only in checkouts the buyer completes and refuses them for any charge without the buyer and
+     * as a default. Payment methods saved before usage existed are off_session. Value enum:
+     * "on_session", "off_session". previous_attributes.usage.anyOf[1] (Value): string. When Flint
+     * may charge the payment method. off_session payment methods can pay subscriptions, automatic
+     * invoices, and other charges without the buyer, and can be a customer's default. on_session
+     * payment methods were saved by the buyer in checkout for faster checkout at this merchant;
+     * Flint charges them only in checkouts the buyer completes and refuses them for any charge
+     * without the buyer and as a default. Payment methods saved before usage existed are
+     * off_session. Value enum: "on_session", "off_session". previous_attributes.usage.anyOf[2]
+     * (Value): null.
      */
     "data"?: {
         /**
@@ -6951,10 +5547,8 @@ export type PaymentMethodActivatedMerchantEvent = (Exclude<MerchantWebhookEnvelo
          * failed, when Flint has recorded it. A summary of why a payment attempt failed, with a
          * normalized error code, a message, the failure time, and remediation. merchant_id
          * (Required): string. ID of the merchant this resource belongs to. Example:
-         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". origin (Optional): string. `imported` for a saved card
-         * migrated from another processor account or imported from your own payment provider
-         * account. Omitted for other cards. Value enum: "imported". payment_method_id (Required):
-         * string. Unique identifier for this payment method, prefixed `pm_`. Example:
+         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". payment_method_id (Required): string. Unique
+         * identifier for this payment method, prefixed `pm_`. Example:
          * "pm_01KEZF7C0034B248TXXE4NXYFZ". saved_with (Optional): string. Where the buyer saved
          * this payment method. Returned on /v1/me/payment-methods responses when Flint wallet
          * support is enabled. Accept future values. Value enum: "flint", "store". status
@@ -7029,11 +5623,6 @@ export type PaymentMethodActivatedMerchantEvent = (Exclude<MerchantWebhookEnvelo
              * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
              */
             "merchant_id": string;
-            /**
-             * `imported` for a saved card migrated from another processor account or imported from
-             * your own payment provider account. Omitted for other cards. Value enum: "imported".
-             */
-            "origin"?: "imported" | (string & {});
             /**
              * Unique identifier for this payment method, prefixed `pm_`. Example:
              * "pm_01KEZF7C0034B248TXXE4NXYFZ".
@@ -7117,12 +5706,7 @@ export type PaymentMethodActivatedMerchantEvent = (Exclude<MerchantWebhookEnvelo
          * PaymentErrorSummaryPreviousAttributes}. last_payment_error.anyOf[2] (Value): null.
          * merchant_id (Optional): string or null. ID of the merchant this resource belongs to.
          * merchant_id.anyOf[1] (Value): string. ID of the merchant this resource belongs to.
-         * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. origin
-         * (Optional): string or null. `imported` for a saved card migrated from another processor
-         * account or imported from your own payment provider account. Omitted for other cards.
-         * Value enum: "imported". origin.anyOf[1] (Value): string. `imported` for a saved card
-         * migrated from another processor account or imported from your own payment provider
-         * account. Omitted for other cards. Value enum: "imported". origin.anyOf[2] (Value): null.
+         * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null.
          * payment_method_id (Optional): string or null. Unique identifier for this payment method,
          * prefixed `pm_`. payment_method_id.anyOf[1] (Value): string. Unique identifier for this
          * payment method, prefixed `pm_`. Example: "pm_01KEZF7C0034B248TXXE4NXYFZ".
@@ -7235,14 +5819,6 @@ export type PaymentMethodActivatedMerchantEvent = (Exclude<MerchantWebhookEnvelo
              * anyOf[2] (Value): null.
              */
             "merchant_id"?: ((string) | (null));
-            /**
-             * `imported` for a saved card migrated from another processor account or imported from
-             * your own payment provider account. Omitted for other cards. Value enum: "imported".
-             * anyOf[1] (Value): string. `imported` for a saved card migrated from another
-             * processor account or imported from your own payment provider account. Omitted for
-             * other cards. Value enum: "imported". anyOf[2] (Value): null.
-             */
-            "origin"?: (("imported" | (string & {})) | (null));
             /**
              * Unique identifier for this payment method, prefixed `pm_`. anyOf[1] (Value): string.
              * Unique identifier for this payment method, prefixed `pm_`. Example:
@@ -7316,7 +5892,6 @@ export type PaymentMethodArchivedEvent = ((((Exclude<MerchantWebhookEnvelope & o
             "is_removing": boolean;
             "last_payment_error"?: PaymentErrorSummary;
             "merchant_id": string;
-            "origin"?: "imported" | (string & {});
             "payment_method_id": string;
             "saved_with"?: "flint" | "store" | (string & {});
             "status": "pending" | "active" | "expired" | "archived" | "failed" | "locked" | (string & {});
@@ -7338,7 +5913,6 @@ export type PaymentMethodArchivedEvent = ((((Exclude<MerchantWebhookEnvelope & o
             "is_removing"?: ((boolean) | (null));
             "last_payment_error"?: ((PaymentErrorSummaryPreviousAttributes) | (null));
             "merchant_id"?: ((string) | (null));
-            "origin"?: (("imported" | (string & {})) | (null));
             "payment_method_id"?: ((string) | (null));
             "saved_with"?: (("flint" | "store" | (string & {})) | (null));
             "status"?: (("pending" | "active" | "expired" | "archived" | "failed" | "locked" | (string & {})) | (null));
@@ -7364,7 +5938,6 @@ export type PaymentMethodArchivedEvent = ((((Exclude<MerchantWebhookEnvelope & o
             "is_removing": boolean;
             "last_payment_error"?: PaymentErrorSummary;
             "merchant_id": string;
-            "origin"?: "imported" | (string & {});
             "payment_method_id": string;
             "saved_with"?: "flint" | "store" | (string & {});
             "status": "pending" | "active" | "expired" | "archived" | "failed" | "locked" | (string & {});
@@ -7386,7 +5959,6 @@ export type PaymentMethodArchivedEvent = ((((Exclude<MerchantWebhookEnvelope & o
             "is_removing"?: ((boolean) | (null));
             "last_payment_error"?: ((PaymentErrorSummaryPreviousAttributes) | (null));
             "merchant_id"?: ((string) | (null));
-            "origin"?: (("imported" | (string & {})) | (null));
             "payment_method_id"?: ((string) | (null));
             "saved_with"?: (("flint" | "store" | (string & {})) | (null));
             "status"?: (("pending" | "active" | "expired" | "archived" | "failed" | "locked" | (string & {})) | (null));
@@ -7445,10 +6017,8 @@ export type PaymentMethodArchivedInstalledMerchantsEvent = (Exclude<PartnerWebho
      * failed, when Flint has recorded it. A summary of why a payment attempt failed, with a
      * normalized error code, a message, the failure time, and remediation. object.merchant_id
      * (Required): string. ID of the merchant this resource belongs to. Example:
-     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.origin (Optional): string. `imported` for a saved
-     * card migrated from another processor account or imported from your own payment provider
-     * account. Omitted for other cards. Value enum: "imported". object.payment_method_id
-     * (Required): string. Unique identifier for this payment method, prefixed `pm_`. Example:
+     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.payment_method_id (Required): string. Unique
+     * identifier for this payment method, prefixed `pm_`. Example:
      * "pm_01KEZF7C0034B248TXXE4NXYFZ". object.saved_with (Optional): string. Where the buyer saved
      * this payment method. Returned on /v1/me/payment-methods responses when Flint wallet support
      * is enabled. Accept future values. Value enum: "flint", "store". object.status (Required):
@@ -7519,50 +6089,45 @@ export type PaymentMethodArchivedInstalledMerchantsEvent = (Exclude<PartnerWebho
      * (Value): null. previous_attributes.merchant_id (Optional): string or null. ID of the
      * merchant this resource belongs to. previous_attributes.merchant_id.anyOf[1] (Value): string.
      * ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.origin
-     * (Optional): string or null. `imported` for a saved card migrated from another processor
-     * account or imported from your own payment provider account. Omitted for other cards. Value
-     * enum: "imported". previous_attributes.origin.anyOf[1] (Value): string. `imported` for a
-     * saved card migrated from another processor account or imported from your own payment
-     * provider account. Omitted for other cards. Value enum: "imported".
-     * previous_attributes.origin.anyOf[2] (Value): null. previous_attributes.payment_method_id
-     * (Optional): string or null. Unique identifier for this payment method, prefixed `pm_`.
-     * previous_attributes.payment_method_id.anyOf[1] (Value): string. Unique identifier for this
-     * payment method, prefixed `pm_`. Example: "pm_01KEZF7C0034B248TXXE4NXYFZ".
-     * previous_attributes.payment_method_id.anyOf[2] (Value): null. previous_attributes.saved_with
-     * (Optional): string or null. Where the buyer saved this payment method. Returned on
-     * /v1/me/payment-methods responses when Flint wallet support is enabled. Accept future values.
-     * Value enum: "flint", "store". previous_attributes.saved_with.anyOf[1] (Value): string. Where
-     * the buyer saved this payment method. Returned on /v1/me/payment-methods responses when Flint
-     * wallet support is enabled. Accept future values. Value enum: "flint", "store".
-     * previous_attributes.saved_with.anyOf[2] (Value): null. previous_attributes.status
-     * (Optional): string or null. The saved card lifecycle. Offer the card for a new payment only
-     * when status is active and is_removing is false. Treat any other status as not chargeable,
-     * including values added later. Value enum: "pending", "active", "expired", "archived",
-     * "failed", "locked". previous_attributes.status.anyOf[1] (Value): string. The saved card
+     * previous_attributes.merchant_id.anyOf[2] (Value): null.
+     * previous_attributes.payment_method_id (Optional): string or null. Unique identifier for this
+     * payment method, prefixed `pm_`. previous_attributes.payment_method_id.anyOf[1] (Value):
+     * string. Unique identifier for this payment method, prefixed `pm_`. Example:
+     * "pm_01KEZF7C0034B248TXXE4NXYFZ". previous_attributes.payment_method_id.anyOf[2] (Value):
+     * null. previous_attributes.saved_with (Optional): string or null. Where the buyer saved this
+     * payment method. Returned on /v1/me/payment-methods responses when Flint wallet support is
+     * enabled. Accept future values. Value enum: "flint", "store".
+     * previous_attributes.saved_with.anyOf[1] (Value): string. Where the buyer saved this payment
+     * method. Returned on /v1/me/payment-methods responses when Flint wallet support is enabled.
+     * Accept future values. Value enum: "flint", "store". previous_attributes.saved_with.anyOf[2]
+     * (Value): null. previous_attributes.status (Optional): string or null. The saved card
      * lifecycle. Offer the card for a new payment only when status is active and is_removing is
      * false. Treat any other status as not chargeable, including values added later. Value enum:
      * "pending", "active", "expired", "archived", "failed", "locked".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.type (Optional):
-     * string or null. Kind of payment method. Value enum: "card".
-     * previous_attributes.type.anyOf[1] (Value): string. Kind of payment method. Value enum:
-     * "card". previous_attributes.type.anyOf[2] (Value): null. previous_attributes.updated_at
-     * (Optional): string or null. RFC3339 timestamp. previous_attributes.updated_at.anyOf[1]
-     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.usage (Optional):
-     * string or null. When Flint may charge the payment method. off_session payment methods can
-     * pay subscriptions, automatic invoices, and other charges without the buyer, and can be a
-     * customer's default. on_session payment methods were saved by the buyer in checkout for
-     * faster checkout at this merchant; Flint charges them only in checkouts the buyer completes
-     * and refuses them for any charge without the buyer and as a default. Payment methods saved
-     * before usage existed are off_session. Value enum: "on_session", "off_session".
-     * previous_attributes.usage.anyOf[1] (Value): string. When Flint may charge the payment
-     * method. off_session payment methods can pay subscriptions, automatic invoices, and other
-     * charges without the buyer, and can be a customer's default. on_session payment methods were
-     * saved by the buyer in checkout for faster checkout at this merchant; Flint charges them only
-     * in checkouts the buyer completes and refuses them for any charge without the buyer and as a
-     * default. Payment methods saved before usage existed are off_session. Value enum:
-     * "on_session", "off_session". previous_attributes.usage.anyOf[2] (Value): null.
+     * previous_attributes.status.anyOf[1] (Value): string. The saved card lifecycle. Offer the
+     * card for a new payment only when status is active and is_removing is false. Treat any other
+     * status as not chargeable, including values added later. Value enum: "pending", "active",
+     * "expired", "archived", "failed", "locked". previous_attributes.status.anyOf[2] (Value):
+     * null. previous_attributes.type (Optional): string or null. Kind of payment method. Value
+     * enum: "card". previous_attributes.type.anyOf[1] (Value): string. Kind of payment method.
+     * Value enum: "card". previous_attributes.type.anyOf[2] (Value): null.
+     * previous_attributes.updated_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value):
+     * null. previous_attributes.usage (Optional): string or null. When Flint may charge the
+     * payment method. off_session payment methods can pay subscriptions, automatic invoices, and
+     * other charges without the buyer, and can be a customer's default. on_session payment methods
+     * were saved by the buyer in checkout for faster checkout at this merchant; Flint charges them
+     * only in checkouts the buyer completes and refuses them for any charge without the buyer and
+     * as a default. Payment methods saved before usage existed are off_session. Value enum:
+     * "on_session", "off_session". previous_attributes.usage.anyOf[1] (Value): string. When Flint
+     * may charge the payment method. off_session payment methods can pay subscriptions, automatic
+     * invoices, and other charges without the buyer, and can be a customer's default. on_session
+     * payment methods were saved by the buyer in checkout for faster checkout at this merchant;
+     * Flint charges them only in checkouts the buyer completes and refuses them for any charge
+     * without the buyer and as a default. Payment methods saved before usage existed are
+     * off_session. Value enum: "on_session", "off_session". previous_attributes.usage.anyOf[2]
+     * (Value): null.
      */
     "data"?: {
         /**
@@ -7596,10 +6161,8 @@ export type PaymentMethodArchivedInstalledMerchantsEvent = (Exclude<PartnerWebho
          * failed, when Flint has recorded it. A summary of why a payment attempt failed, with a
          * normalized error code, a message, the failure time, and remediation. merchant_id
          * (Required): string. ID of the merchant this resource belongs to. Example:
-         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". origin (Optional): string. `imported` for a saved card
-         * migrated from another processor account or imported from your own payment provider
-         * account. Omitted for other cards. Value enum: "imported". payment_method_id (Required):
-         * string. Unique identifier for this payment method, prefixed `pm_`. Example:
+         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". payment_method_id (Required): string. Unique
+         * identifier for this payment method, prefixed `pm_`. Example:
          * "pm_01KEZF7C0034B248TXXE4NXYFZ". saved_with (Optional): string. Where the buyer saved
          * this payment method. Returned on /v1/me/payment-methods responses when Flint wallet
          * support is enabled. Accept future values. Value enum: "flint", "store". status
@@ -7674,11 +6237,6 @@ export type PaymentMethodArchivedInstalledMerchantsEvent = (Exclude<PartnerWebho
              * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
              */
             "merchant_id": string;
-            /**
-             * `imported` for a saved card migrated from another processor account or imported from
-             * your own payment provider account. Omitted for other cards. Value enum: "imported".
-             */
-            "origin"?: "imported" | (string & {});
             /**
              * Unique identifier for this payment method, prefixed `pm_`. Example:
              * "pm_01KEZF7C0034B248TXXE4NXYFZ".
@@ -7762,12 +6320,7 @@ export type PaymentMethodArchivedInstalledMerchantsEvent = (Exclude<PartnerWebho
          * PaymentErrorSummaryPreviousAttributes}. last_payment_error.anyOf[2] (Value): null.
          * merchant_id (Optional): string or null. ID of the merchant this resource belongs to.
          * merchant_id.anyOf[1] (Value): string. ID of the merchant this resource belongs to.
-         * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. origin
-         * (Optional): string or null. `imported` for a saved card migrated from another processor
-         * account or imported from your own payment provider account. Omitted for other cards.
-         * Value enum: "imported". origin.anyOf[1] (Value): string. `imported` for a saved card
-         * migrated from another processor account or imported from your own payment provider
-         * account. Omitted for other cards. Value enum: "imported". origin.anyOf[2] (Value): null.
+         * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null.
          * payment_method_id (Optional): string or null. Unique identifier for this payment method,
          * prefixed `pm_`. payment_method_id.anyOf[1] (Value): string. Unique identifier for this
          * payment method, prefixed `pm_`. Example: "pm_01KEZF7C0034B248TXXE4NXYFZ".
@@ -7880,14 +6433,6 @@ export type PaymentMethodArchivedInstalledMerchantsEvent = (Exclude<PartnerWebho
              * anyOf[2] (Value): null.
              */
             "merchant_id"?: ((string) | (null));
-            /**
-             * `imported` for a saved card migrated from another processor account or imported from
-             * your own payment provider account. Omitted for other cards. Value enum: "imported".
-             * anyOf[1] (Value): string. `imported` for a saved card migrated from another
-             * processor account or imported from your own payment provider account. Omitted for
-             * other cards. Value enum: "imported". anyOf[2] (Value): null.
-             */
-            "origin"?: (("imported" | (string & {})) | (null));
             /**
              * Unique identifier for this payment method, prefixed `pm_`. anyOf[1] (Value): string.
              * Unique identifier for this payment method, prefixed `pm_`. Example:
@@ -8018,10 +6563,8 @@ export type PaymentMethodArchivedMerchantEvent = (Exclude<MerchantWebhookEnvelop
      * failed, when Flint has recorded it. A summary of why a payment attempt failed, with a
      * normalized error code, a message, the failure time, and remediation. object.merchant_id
      * (Required): string. ID of the merchant this resource belongs to. Example:
-     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.origin (Optional): string. `imported` for a saved
-     * card migrated from another processor account or imported from your own payment provider
-     * account. Omitted for other cards. Value enum: "imported". object.payment_method_id
-     * (Required): string. Unique identifier for this payment method, prefixed `pm_`. Example:
+     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.payment_method_id (Required): string. Unique
+     * identifier for this payment method, prefixed `pm_`. Example:
      * "pm_01KEZF7C0034B248TXXE4NXYFZ". object.saved_with (Optional): string. Where the buyer saved
      * this payment method. Returned on /v1/me/payment-methods responses when Flint wallet support
      * is enabled. Accept future values. Value enum: "flint", "store". object.status (Required):
@@ -8092,50 +6635,45 @@ export type PaymentMethodArchivedMerchantEvent = (Exclude<MerchantWebhookEnvelop
      * (Value): null. previous_attributes.merchant_id (Optional): string or null. ID of the
      * merchant this resource belongs to. previous_attributes.merchant_id.anyOf[1] (Value): string.
      * ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.origin
-     * (Optional): string or null. `imported` for a saved card migrated from another processor
-     * account or imported from your own payment provider account. Omitted for other cards. Value
-     * enum: "imported". previous_attributes.origin.anyOf[1] (Value): string. `imported` for a
-     * saved card migrated from another processor account or imported from your own payment
-     * provider account. Omitted for other cards. Value enum: "imported".
-     * previous_attributes.origin.anyOf[2] (Value): null. previous_attributes.payment_method_id
-     * (Optional): string or null. Unique identifier for this payment method, prefixed `pm_`.
-     * previous_attributes.payment_method_id.anyOf[1] (Value): string. Unique identifier for this
-     * payment method, prefixed `pm_`. Example: "pm_01KEZF7C0034B248TXXE4NXYFZ".
-     * previous_attributes.payment_method_id.anyOf[2] (Value): null. previous_attributes.saved_with
-     * (Optional): string or null. Where the buyer saved this payment method. Returned on
-     * /v1/me/payment-methods responses when Flint wallet support is enabled. Accept future values.
-     * Value enum: "flint", "store". previous_attributes.saved_with.anyOf[1] (Value): string. Where
-     * the buyer saved this payment method. Returned on /v1/me/payment-methods responses when Flint
-     * wallet support is enabled. Accept future values. Value enum: "flint", "store".
-     * previous_attributes.saved_with.anyOf[2] (Value): null. previous_attributes.status
-     * (Optional): string or null. The saved card lifecycle. Offer the card for a new payment only
-     * when status is active and is_removing is false. Treat any other status as not chargeable,
-     * including values added later. Value enum: "pending", "active", "expired", "archived",
-     * "failed", "locked". previous_attributes.status.anyOf[1] (Value): string. The saved card
+     * previous_attributes.merchant_id.anyOf[2] (Value): null.
+     * previous_attributes.payment_method_id (Optional): string or null. Unique identifier for this
+     * payment method, prefixed `pm_`. previous_attributes.payment_method_id.anyOf[1] (Value):
+     * string. Unique identifier for this payment method, prefixed `pm_`. Example:
+     * "pm_01KEZF7C0034B248TXXE4NXYFZ". previous_attributes.payment_method_id.anyOf[2] (Value):
+     * null. previous_attributes.saved_with (Optional): string or null. Where the buyer saved this
+     * payment method. Returned on /v1/me/payment-methods responses when Flint wallet support is
+     * enabled. Accept future values. Value enum: "flint", "store".
+     * previous_attributes.saved_with.anyOf[1] (Value): string. Where the buyer saved this payment
+     * method. Returned on /v1/me/payment-methods responses when Flint wallet support is enabled.
+     * Accept future values. Value enum: "flint", "store". previous_attributes.saved_with.anyOf[2]
+     * (Value): null. previous_attributes.status (Optional): string or null. The saved card
      * lifecycle. Offer the card for a new payment only when status is active and is_removing is
      * false. Treat any other status as not chargeable, including values added later. Value enum:
      * "pending", "active", "expired", "archived", "failed", "locked".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.type (Optional):
-     * string or null. Kind of payment method. Value enum: "card".
-     * previous_attributes.type.anyOf[1] (Value): string. Kind of payment method. Value enum:
-     * "card". previous_attributes.type.anyOf[2] (Value): null. previous_attributes.updated_at
-     * (Optional): string or null. RFC3339 timestamp. previous_attributes.updated_at.anyOf[1]
-     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.usage (Optional):
-     * string or null. When Flint may charge the payment method. off_session payment methods can
-     * pay subscriptions, automatic invoices, and other charges without the buyer, and can be a
-     * customer's default. on_session payment methods were saved by the buyer in checkout for
-     * faster checkout at this merchant; Flint charges them only in checkouts the buyer completes
-     * and refuses them for any charge without the buyer and as a default. Payment methods saved
-     * before usage existed are off_session. Value enum: "on_session", "off_session".
-     * previous_attributes.usage.anyOf[1] (Value): string. When Flint may charge the payment
-     * method. off_session payment methods can pay subscriptions, automatic invoices, and other
-     * charges without the buyer, and can be a customer's default. on_session payment methods were
-     * saved by the buyer in checkout for faster checkout at this merchant; Flint charges them only
-     * in checkouts the buyer completes and refuses them for any charge without the buyer and as a
-     * default. Payment methods saved before usage existed are off_session. Value enum:
-     * "on_session", "off_session". previous_attributes.usage.anyOf[2] (Value): null.
+     * previous_attributes.status.anyOf[1] (Value): string. The saved card lifecycle. Offer the
+     * card for a new payment only when status is active and is_removing is false. Treat any other
+     * status as not chargeable, including values added later. Value enum: "pending", "active",
+     * "expired", "archived", "failed", "locked". previous_attributes.status.anyOf[2] (Value):
+     * null. previous_attributes.type (Optional): string or null. Kind of payment method. Value
+     * enum: "card". previous_attributes.type.anyOf[1] (Value): string. Kind of payment method.
+     * Value enum: "card". previous_attributes.type.anyOf[2] (Value): null.
+     * previous_attributes.updated_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value):
+     * null. previous_attributes.usage (Optional): string or null. When Flint may charge the
+     * payment method. off_session payment methods can pay subscriptions, automatic invoices, and
+     * other charges without the buyer, and can be a customer's default. on_session payment methods
+     * were saved by the buyer in checkout for faster checkout at this merchant; Flint charges them
+     * only in checkouts the buyer completes and refuses them for any charge without the buyer and
+     * as a default. Payment methods saved before usage existed are off_session. Value enum:
+     * "on_session", "off_session". previous_attributes.usage.anyOf[1] (Value): string. When Flint
+     * may charge the payment method. off_session payment methods can pay subscriptions, automatic
+     * invoices, and other charges without the buyer, and can be a customer's default. on_session
+     * payment methods were saved by the buyer in checkout for faster checkout at this merchant;
+     * Flint charges them only in checkouts the buyer completes and refuses them for any charge
+     * without the buyer and as a default. Payment methods saved before usage existed are
+     * off_session. Value enum: "on_session", "off_session". previous_attributes.usage.anyOf[2]
+     * (Value): null.
      */
     "data"?: {
         /**
@@ -8169,10 +6707,8 @@ export type PaymentMethodArchivedMerchantEvent = (Exclude<MerchantWebhookEnvelop
          * failed, when Flint has recorded it. A summary of why a payment attempt failed, with a
          * normalized error code, a message, the failure time, and remediation. merchant_id
          * (Required): string. ID of the merchant this resource belongs to. Example:
-         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". origin (Optional): string. `imported` for a saved card
-         * migrated from another processor account or imported from your own payment provider
-         * account. Omitted for other cards. Value enum: "imported". payment_method_id (Required):
-         * string. Unique identifier for this payment method, prefixed `pm_`. Example:
+         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". payment_method_id (Required): string. Unique
+         * identifier for this payment method, prefixed `pm_`. Example:
          * "pm_01KEZF7C0034B248TXXE4NXYFZ". saved_with (Optional): string. Where the buyer saved
          * this payment method. Returned on /v1/me/payment-methods responses when Flint wallet
          * support is enabled. Accept future values. Value enum: "flint", "store". status
@@ -8247,11 +6783,6 @@ export type PaymentMethodArchivedMerchantEvent = (Exclude<MerchantWebhookEnvelop
              * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
              */
             "merchant_id": string;
-            /**
-             * `imported` for a saved card migrated from another processor account or imported from
-             * your own payment provider account. Omitted for other cards. Value enum: "imported".
-             */
-            "origin"?: "imported" | (string & {});
             /**
              * Unique identifier for this payment method, prefixed `pm_`. Example:
              * "pm_01KEZF7C0034B248TXXE4NXYFZ".
@@ -8335,12 +6866,7 @@ export type PaymentMethodArchivedMerchantEvent = (Exclude<MerchantWebhookEnvelop
          * PaymentErrorSummaryPreviousAttributes}. last_payment_error.anyOf[2] (Value): null.
          * merchant_id (Optional): string or null. ID of the merchant this resource belongs to.
          * merchant_id.anyOf[1] (Value): string. ID of the merchant this resource belongs to.
-         * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. origin
-         * (Optional): string or null. `imported` for a saved card migrated from another processor
-         * account or imported from your own payment provider account. Omitted for other cards.
-         * Value enum: "imported". origin.anyOf[1] (Value): string. `imported` for a saved card
-         * migrated from another processor account or imported from your own payment provider
-         * account. Omitted for other cards. Value enum: "imported". origin.anyOf[2] (Value): null.
+         * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null.
          * payment_method_id (Optional): string or null. Unique identifier for this payment method,
          * prefixed `pm_`. payment_method_id.anyOf[1] (Value): string. Unique identifier for this
          * payment method, prefixed `pm_`. Example: "pm_01KEZF7C0034B248TXXE4NXYFZ".
@@ -8453,14 +6979,6 @@ export type PaymentMethodArchivedMerchantEvent = (Exclude<MerchantWebhookEnvelop
              * anyOf[2] (Value): null.
              */
             "merchant_id"?: ((string) | (null));
-            /**
-             * `imported` for a saved card migrated from another processor account or imported from
-             * your own payment provider account. Omitted for other cards. Value enum: "imported".
-             * anyOf[1] (Value): string. `imported` for a saved card migrated from another
-             * processor account or imported from your own payment provider account. Omitted for
-             * other cards. Value enum: "imported". anyOf[2] (Value): null.
-             */
-            "origin"?: (("imported" | (string & {})) | (null));
             /**
              * Unique identifier for this payment method, prefixed `pm_`. anyOf[1] (Value): string.
              * Unique identifier for this payment method, prefixed `pm_`. Example:
@@ -8683,7 +7201,6 @@ export type PaymentMethodFailedEvent = ((((Exclude<MerchantWebhookEnvelope & obj
             "is_removing": boolean;
             "last_payment_error"?: PaymentErrorSummary;
             "merchant_id": string;
-            "origin"?: "imported" | (string & {});
             "payment_method_id": string;
             "saved_with"?: "flint" | "store" | (string & {});
             "status": "pending" | "active" | "expired" | "archived" | "failed" | "locked" | (string & {});
@@ -8705,7 +7222,6 @@ export type PaymentMethodFailedEvent = ((((Exclude<MerchantWebhookEnvelope & obj
             "is_removing"?: ((boolean) | (null));
             "last_payment_error"?: ((PaymentErrorSummaryPreviousAttributes) | (null));
             "merchant_id"?: ((string) | (null));
-            "origin"?: (("imported" | (string & {})) | (null));
             "payment_method_id"?: ((string) | (null));
             "saved_with"?: (("flint" | "store" | (string & {})) | (null));
             "status"?: (("pending" | "active" | "expired" | "archived" | "failed" | "locked" | (string & {})) | (null));
@@ -8731,7 +7247,6 @@ export type PaymentMethodFailedEvent = ((((Exclude<MerchantWebhookEnvelope & obj
             "is_removing": boolean;
             "last_payment_error"?: PaymentErrorSummary;
             "merchant_id": string;
-            "origin"?: "imported" | (string & {});
             "payment_method_id": string;
             "saved_with"?: "flint" | "store" | (string & {});
             "status": "pending" | "active" | "expired" | "archived" | "failed" | "locked" | (string & {});
@@ -8753,7 +7268,6 @@ export type PaymentMethodFailedEvent = ((((Exclude<MerchantWebhookEnvelope & obj
             "is_removing"?: ((boolean) | (null));
             "last_payment_error"?: ((PaymentErrorSummaryPreviousAttributes) | (null));
             "merchant_id"?: ((string) | (null));
-            "origin"?: (("imported" | (string & {})) | (null));
             "payment_method_id"?: ((string) | (null));
             "saved_with"?: (("flint" | "store" | (string & {})) | (null));
             "status"?: (("pending" | "active" | "expired" | "archived" | "failed" | "locked" | (string & {})) | (null));
@@ -8812,10 +7326,8 @@ export type PaymentMethodFailedInstalledMerchantsEvent = (Exclude<PartnerWebhook
      * failed, when Flint has recorded it. A summary of why a payment attempt failed, with a
      * normalized error code, a message, the failure time, and remediation. object.merchant_id
      * (Required): string. ID of the merchant this resource belongs to. Example:
-     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.origin (Optional): string. `imported` for a saved
-     * card migrated from another processor account or imported from your own payment provider
-     * account. Omitted for other cards. Value enum: "imported". object.payment_method_id
-     * (Required): string. Unique identifier for this payment method, prefixed `pm_`. Example:
+     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.payment_method_id (Required): string. Unique
+     * identifier for this payment method, prefixed `pm_`. Example:
      * "pm_01KEZF7C0034B248TXXE4NXYFZ". object.saved_with (Optional): string. Where the buyer saved
      * this payment method. Returned on /v1/me/payment-methods responses when Flint wallet support
      * is enabled. Accept future values. Value enum: "flint", "store". object.status (Required):
@@ -8886,50 +7398,45 @@ export type PaymentMethodFailedInstalledMerchantsEvent = (Exclude<PartnerWebhook
      * (Value): null. previous_attributes.merchant_id (Optional): string or null. ID of the
      * merchant this resource belongs to. previous_attributes.merchant_id.anyOf[1] (Value): string.
      * ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.origin
-     * (Optional): string or null. `imported` for a saved card migrated from another processor
-     * account or imported from your own payment provider account. Omitted for other cards. Value
-     * enum: "imported". previous_attributes.origin.anyOf[1] (Value): string. `imported` for a
-     * saved card migrated from another processor account or imported from your own payment
-     * provider account. Omitted for other cards. Value enum: "imported".
-     * previous_attributes.origin.anyOf[2] (Value): null. previous_attributes.payment_method_id
-     * (Optional): string or null. Unique identifier for this payment method, prefixed `pm_`.
-     * previous_attributes.payment_method_id.anyOf[1] (Value): string. Unique identifier for this
-     * payment method, prefixed `pm_`. Example: "pm_01KEZF7C0034B248TXXE4NXYFZ".
-     * previous_attributes.payment_method_id.anyOf[2] (Value): null. previous_attributes.saved_with
-     * (Optional): string or null. Where the buyer saved this payment method. Returned on
-     * /v1/me/payment-methods responses when Flint wallet support is enabled. Accept future values.
-     * Value enum: "flint", "store". previous_attributes.saved_with.anyOf[1] (Value): string. Where
-     * the buyer saved this payment method. Returned on /v1/me/payment-methods responses when Flint
-     * wallet support is enabled. Accept future values. Value enum: "flint", "store".
-     * previous_attributes.saved_with.anyOf[2] (Value): null. previous_attributes.status
-     * (Optional): string or null. The saved card lifecycle. Offer the card for a new payment only
-     * when status is active and is_removing is false. Treat any other status as not chargeable,
-     * including values added later. Value enum: "pending", "active", "expired", "archived",
-     * "failed", "locked". previous_attributes.status.anyOf[1] (Value): string. The saved card
+     * previous_attributes.merchant_id.anyOf[2] (Value): null.
+     * previous_attributes.payment_method_id (Optional): string or null. Unique identifier for this
+     * payment method, prefixed `pm_`. previous_attributes.payment_method_id.anyOf[1] (Value):
+     * string. Unique identifier for this payment method, prefixed `pm_`. Example:
+     * "pm_01KEZF7C0034B248TXXE4NXYFZ". previous_attributes.payment_method_id.anyOf[2] (Value):
+     * null. previous_attributes.saved_with (Optional): string or null. Where the buyer saved this
+     * payment method. Returned on /v1/me/payment-methods responses when Flint wallet support is
+     * enabled. Accept future values. Value enum: "flint", "store".
+     * previous_attributes.saved_with.anyOf[1] (Value): string. Where the buyer saved this payment
+     * method. Returned on /v1/me/payment-methods responses when Flint wallet support is enabled.
+     * Accept future values. Value enum: "flint", "store". previous_attributes.saved_with.anyOf[2]
+     * (Value): null. previous_attributes.status (Optional): string or null. The saved card
      * lifecycle. Offer the card for a new payment only when status is active and is_removing is
      * false. Treat any other status as not chargeable, including values added later. Value enum:
      * "pending", "active", "expired", "archived", "failed", "locked".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.type (Optional):
-     * string or null. Kind of payment method. Value enum: "card".
-     * previous_attributes.type.anyOf[1] (Value): string. Kind of payment method. Value enum:
-     * "card". previous_attributes.type.anyOf[2] (Value): null. previous_attributes.updated_at
-     * (Optional): string or null. RFC3339 timestamp. previous_attributes.updated_at.anyOf[1]
-     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.usage (Optional):
-     * string or null. When Flint may charge the payment method. off_session payment methods can
-     * pay subscriptions, automatic invoices, and other charges without the buyer, and can be a
-     * customer's default. on_session payment methods were saved by the buyer in checkout for
-     * faster checkout at this merchant; Flint charges them only in checkouts the buyer completes
-     * and refuses them for any charge without the buyer and as a default. Payment methods saved
-     * before usage existed are off_session. Value enum: "on_session", "off_session".
-     * previous_attributes.usage.anyOf[1] (Value): string. When Flint may charge the payment
-     * method. off_session payment methods can pay subscriptions, automatic invoices, and other
-     * charges without the buyer, and can be a customer's default. on_session payment methods were
-     * saved by the buyer in checkout for faster checkout at this merchant; Flint charges them only
-     * in checkouts the buyer completes and refuses them for any charge without the buyer and as a
-     * default. Payment methods saved before usage existed are off_session. Value enum:
-     * "on_session", "off_session". previous_attributes.usage.anyOf[2] (Value): null.
+     * previous_attributes.status.anyOf[1] (Value): string. The saved card lifecycle. Offer the
+     * card for a new payment only when status is active and is_removing is false. Treat any other
+     * status as not chargeable, including values added later. Value enum: "pending", "active",
+     * "expired", "archived", "failed", "locked". previous_attributes.status.anyOf[2] (Value):
+     * null. previous_attributes.type (Optional): string or null. Kind of payment method. Value
+     * enum: "card". previous_attributes.type.anyOf[1] (Value): string. Kind of payment method.
+     * Value enum: "card". previous_attributes.type.anyOf[2] (Value): null.
+     * previous_attributes.updated_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value):
+     * null. previous_attributes.usage (Optional): string or null. When Flint may charge the
+     * payment method. off_session payment methods can pay subscriptions, automatic invoices, and
+     * other charges without the buyer, and can be a customer's default. on_session payment methods
+     * were saved by the buyer in checkout for faster checkout at this merchant; Flint charges them
+     * only in checkouts the buyer completes and refuses them for any charge without the buyer and
+     * as a default. Payment methods saved before usage existed are off_session. Value enum:
+     * "on_session", "off_session". previous_attributes.usage.anyOf[1] (Value): string. When Flint
+     * may charge the payment method. off_session payment methods can pay subscriptions, automatic
+     * invoices, and other charges without the buyer, and can be a customer's default. on_session
+     * payment methods were saved by the buyer in checkout for faster checkout at this merchant;
+     * Flint charges them only in checkouts the buyer completes and refuses them for any charge
+     * without the buyer and as a default. Payment methods saved before usage existed are
+     * off_session. Value enum: "on_session", "off_session". previous_attributes.usage.anyOf[2]
+     * (Value): null.
      */
     "data"?: {
         /**
@@ -8963,10 +7470,8 @@ export type PaymentMethodFailedInstalledMerchantsEvent = (Exclude<PartnerWebhook
          * failed, when Flint has recorded it. A summary of why a payment attempt failed, with a
          * normalized error code, a message, the failure time, and remediation. merchant_id
          * (Required): string. ID of the merchant this resource belongs to. Example:
-         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". origin (Optional): string. `imported` for a saved card
-         * migrated from another processor account or imported from your own payment provider
-         * account. Omitted for other cards. Value enum: "imported". payment_method_id (Required):
-         * string. Unique identifier for this payment method, prefixed `pm_`. Example:
+         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". payment_method_id (Required): string. Unique
+         * identifier for this payment method, prefixed `pm_`. Example:
          * "pm_01KEZF7C0034B248TXXE4NXYFZ". saved_with (Optional): string. Where the buyer saved
          * this payment method. Returned on /v1/me/payment-methods responses when Flint wallet
          * support is enabled. Accept future values. Value enum: "flint", "store". status
@@ -9041,11 +7546,6 @@ export type PaymentMethodFailedInstalledMerchantsEvent = (Exclude<PartnerWebhook
              * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
              */
             "merchant_id": string;
-            /**
-             * `imported` for a saved card migrated from another processor account or imported from
-             * your own payment provider account. Omitted for other cards. Value enum: "imported".
-             */
-            "origin"?: "imported" | (string & {});
             /**
              * Unique identifier for this payment method, prefixed `pm_`. Example:
              * "pm_01KEZF7C0034B248TXXE4NXYFZ".
@@ -9129,12 +7629,7 @@ export type PaymentMethodFailedInstalledMerchantsEvent = (Exclude<PartnerWebhook
          * PaymentErrorSummaryPreviousAttributes}. last_payment_error.anyOf[2] (Value): null.
          * merchant_id (Optional): string or null. ID of the merchant this resource belongs to.
          * merchant_id.anyOf[1] (Value): string. ID of the merchant this resource belongs to.
-         * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. origin
-         * (Optional): string or null. `imported` for a saved card migrated from another processor
-         * account or imported from your own payment provider account. Omitted for other cards.
-         * Value enum: "imported". origin.anyOf[1] (Value): string. `imported` for a saved card
-         * migrated from another processor account or imported from your own payment provider
-         * account. Omitted for other cards. Value enum: "imported". origin.anyOf[2] (Value): null.
+         * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null.
          * payment_method_id (Optional): string or null. Unique identifier for this payment method,
          * prefixed `pm_`. payment_method_id.anyOf[1] (Value): string. Unique identifier for this
          * payment method, prefixed `pm_`. Example: "pm_01KEZF7C0034B248TXXE4NXYFZ".
@@ -9247,14 +7742,6 @@ export type PaymentMethodFailedInstalledMerchantsEvent = (Exclude<PartnerWebhook
              * anyOf[2] (Value): null.
              */
             "merchant_id"?: ((string) | (null));
-            /**
-             * `imported` for a saved card migrated from another processor account or imported from
-             * your own payment provider account. Omitted for other cards. Value enum: "imported".
-             * anyOf[1] (Value): string. `imported` for a saved card migrated from another
-             * processor account or imported from your own payment provider account. Omitted for
-             * other cards. Value enum: "imported". anyOf[2] (Value): null.
-             */
-            "origin"?: (("imported" | (string & {})) | (null));
             /**
              * Unique identifier for this payment method, prefixed `pm_`. anyOf[1] (Value): string.
              * Unique identifier for this payment method, prefixed `pm_`. Example:
@@ -9385,10 +7872,8 @@ export type PaymentMethodFailedMerchantEvent = (Exclude<MerchantWebhookEnvelope 
      * failed, when Flint has recorded it. A summary of why a payment attempt failed, with a
      * normalized error code, a message, the failure time, and remediation. object.merchant_id
      * (Required): string. ID of the merchant this resource belongs to. Example:
-     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.origin (Optional): string. `imported` for a saved
-     * card migrated from another processor account or imported from your own payment provider
-     * account. Omitted for other cards. Value enum: "imported". object.payment_method_id
-     * (Required): string. Unique identifier for this payment method, prefixed `pm_`. Example:
+     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.payment_method_id (Required): string. Unique
+     * identifier for this payment method, prefixed `pm_`. Example:
      * "pm_01KEZF7C0034B248TXXE4NXYFZ". object.saved_with (Optional): string. Where the buyer saved
      * this payment method. Returned on /v1/me/payment-methods responses when Flint wallet support
      * is enabled. Accept future values. Value enum: "flint", "store". object.status (Required):
@@ -9459,50 +7944,45 @@ export type PaymentMethodFailedMerchantEvent = (Exclude<MerchantWebhookEnvelope 
      * (Value): null. previous_attributes.merchant_id (Optional): string or null. ID of the
      * merchant this resource belongs to. previous_attributes.merchant_id.anyOf[1] (Value): string.
      * ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.origin
-     * (Optional): string or null. `imported` for a saved card migrated from another processor
-     * account or imported from your own payment provider account. Omitted for other cards. Value
-     * enum: "imported". previous_attributes.origin.anyOf[1] (Value): string. `imported` for a
-     * saved card migrated from another processor account or imported from your own payment
-     * provider account. Omitted for other cards. Value enum: "imported".
-     * previous_attributes.origin.anyOf[2] (Value): null. previous_attributes.payment_method_id
-     * (Optional): string or null. Unique identifier for this payment method, prefixed `pm_`.
-     * previous_attributes.payment_method_id.anyOf[1] (Value): string. Unique identifier for this
-     * payment method, prefixed `pm_`. Example: "pm_01KEZF7C0034B248TXXE4NXYFZ".
-     * previous_attributes.payment_method_id.anyOf[2] (Value): null. previous_attributes.saved_with
-     * (Optional): string or null. Where the buyer saved this payment method. Returned on
-     * /v1/me/payment-methods responses when Flint wallet support is enabled. Accept future values.
-     * Value enum: "flint", "store". previous_attributes.saved_with.anyOf[1] (Value): string. Where
-     * the buyer saved this payment method. Returned on /v1/me/payment-methods responses when Flint
-     * wallet support is enabled. Accept future values. Value enum: "flint", "store".
-     * previous_attributes.saved_with.anyOf[2] (Value): null. previous_attributes.status
-     * (Optional): string or null. The saved card lifecycle. Offer the card for a new payment only
-     * when status is active and is_removing is false. Treat any other status as not chargeable,
-     * including values added later. Value enum: "pending", "active", "expired", "archived",
-     * "failed", "locked". previous_attributes.status.anyOf[1] (Value): string. The saved card
+     * previous_attributes.merchant_id.anyOf[2] (Value): null.
+     * previous_attributes.payment_method_id (Optional): string or null. Unique identifier for this
+     * payment method, prefixed `pm_`. previous_attributes.payment_method_id.anyOf[1] (Value):
+     * string. Unique identifier for this payment method, prefixed `pm_`. Example:
+     * "pm_01KEZF7C0034B248TXXE4NXYFZ". previous_attributes.payment_method_id.anyOf[2] (Value):
+     * null. previous_attributes.saved_with (Optional): string or null. Where the buyer saved this
+     * payment method. Returned on /v1/me/payment-methods responses when Flint wallet support is
+     * enabled. Accept future values. Value enum: "flint", "store".
+     * previous_attributes.saved_with.anyOf[1] (Value): string. Where the buyer saved this payment
+     * method. Returned on /v1/me/payment-methods responses when Flint wallet support is enabled.
+     * Accept future values. Value enum: "flint", "store". previous_attributes.saved_with.anyOf[2]
+     * (Value): null. previous_attributes.status (Optional): string or null. The saved card
      * lifecycle. Offer the card for a new payment only when status is active and is_removing is
      * false. Treat any other status as not chargeable, including values added later. Value enum:
      * "pending", "active", "expired", "archived", "failed", "locked".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.type (Optional):
-     * string or null. Kind of payment method. Value enum: "card".
-     * previous_attributes.type.anyOf[1] (Value): string. Kind of payment method. Value enum:
-     * "card". previous_attributes.type.anyOf[2] (Value): null. previous_attributes.updated_at
-     * (Optional): string or null. RFC3339 timestamp. previous_attributes.updated_at.anyOf[1]
-     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.usage (Optional):
-     * string or null. When Flint may charge the payment method. off_session payment methods can
-     * pay subscriptions, automatic invoices, and other charges without the buyer, and can be a
-     * customer's default. on_session payment methods were saved by the buyer in checkout for
-     * faster checkout at this merchant; Flint charges them only in checkouts the buyer completes
-     * and refuses them for any charge without the buyer and as a default. Payment methods saved
-     * before usage existed are off_session. Value enum: "on_session", "off_session".
-     * previous_attributes.usage.anyOf[1] (Value): string. When Flint may charge the payment
-     * method. off_session payment methods can pay subscriptions, automatic invoices, and other
-     * charges without the buyer, and can be a customer's default. on_session payment methods were
-     * saved by the buyer in checkout for faster checkout at this merchant; Flint charges them only
-     * in checkouts the buyer completes and refuses them for any charge without the buyer and as a
-     * default. Payment methods saved before usage existed are off_session. Value enum:
-     * "on_session", "off_session". previous_attributes.usage.anyOf[2] (Value): null.
+     * previous_attributes.status.anyOf[1] (Value): string. The saved card lifecycle. Offer the
+     * card for a new payment only when status is active and is_removing is false. Treat any other
+     * status as not chargeable, including values added later. Value enum: "pending", "active",
+     * "expired", "archived", "failed", "locked". previous_attributes.status.anyOf[2] (Value):
+     * null. previous_attributes.type (Optional): string or null. Kind of payment method. Value
+     * enum: "card". previous_attributes.type.anyOf[1] (Value): string. Kind of payment method.
+     * Value enum: "card". previous_attributes.type.anyOf[2] (Value): null.
+     * previous_attributes.updated_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value):
+     * null. previous_attributes.usage (Optional): string or null. When Flint may charge the
+     * payment method. off_session payment methods can pay subscriptions, automatic invoices, and
+     * other charges without the buyer, and can be a customer's default. on_session payment methods
+     * were saved by the buyer in checkout for faster checkout at this merchant; Flint charges them
+     * only in checkouts the buyer completes and refuses them for any charge without the buyer and
+     * as a default. Payment methods saved before usage existed are off_session. Value enum:
+     * "on_session", "off_session". previous_attributes.usage.anyOf[1] (Value): string. When Flint
+     * may charge the payment method. off_session payment methods can pay subscriptions, automatic
+     * invoices, and other charges without the buyer, and can be a customer's default. on_session
+     * payment methods were saved by the buyer in checkout for faster checkout at this merchant;
+     * Flint charges them only in checkouts the buyer completes and refuses them for any charge
+     * without the buyer and as a default. Payment methods saved before usage existed are
+     * off_session. Value enum: "on_session", "off_session". previous_attributes.usage.anyOf[2]
+     * (Value): null.
      */
     "data"?: {
         /**
@@ -9536,10 +8016,8 @@ export type PaymentMethodFailedMerchantEvent = (Exclude<MerchantWebhookEnvelope 
          * failed, when Flint has recorded it. A summary of why a payment attempt failed, with a
          * normalized error code, a message, the failure time, and remediation. merchant_id
          * (Required): string. ID of the merchant this resource belongs to. Example:
-         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". origin (Optional): string. `imported` for a saved card
-         * migrated from another processor account or imported from your own payment provider
-         * account. Omitted for other cards. Value enum: "imported". payment_method_id (Required):
-         * string. Unique identifier for this payment method, prefixed `pm_`. Example:
+         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". payment_method_id (Required): string. Unique
+         * identifier for this payment method, prefixed `pm_`. Example:
          * "pm_01KEZF7C0034B248TXXE4NXYFZ". saved_with (Optional): string. Where the buyer saved
          * this payment method. Returned on /v1/me/payment-methods responses when Flint wallet
          * support is enabled. Accept future values. Value enum: "flint", "store". status
@@ -9614,11 +8092,6 @@ export type PaymentMethodFailedMerchantEvent = (Exclude<MerchantWebhookEnvelope 
              * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
              */
             "merchant_id": string;
-            /**
-             * `imported` for a saved card migrated from another processor account or imported from
-             * your own payment provider account. Omitted for other cards. Value enum: "imported".
-             */
-            "origin"?: "imported" | (string & {});
             /**
              * Unique identifier for this payment method, prefixed `pm_`. Example:
              * "pm_01KEZF7C0034B248TXXE4NXYFZ".
@@ -9702,12 +8175,7 @@ export type PaymentMethodFailedMerchantEvent = (Exclude<MerchantWebhookEnvelope 
          * PaymentErrorSummaryPreviousAttributes}. last_payment_error.anyOf[2] (Value): null.
          * merchant_id (Optional): string or null. ID of the merchant this resource belongs to.
          * merchant_id.anyOf[1] (Value): string. ID of the merchant this resource belongs to.
-         * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. origin
-         * (Optional): string or null. `imported` for a saved card migrated from another processor
-         * account or imported from your own payment provider account. Omitted for other cards.
-         * Value enum: "imported". origin.anyOf[1] (Value): string. `imported` for a saved card
-         * migrated from another processor account or imported from your own payment provider
-         * account. Omitted for other cards. Value enum: "imported". origin.anyOf[2] (Value): null.
+         * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null.
          * payment_method_id (Optional): string or null. Unique identifier for this payment method,
          * prefixed `pm_`. payment_method_id.anyOf[1] (Value): string. Unique identifier for this
          * payment method, prefixed `pm_`. Example: "pm_01KEZF7C0034B248TXXE4NXYFZ".
@@ -9820,14 +8288,6 @@ export type PaymentMethodFailedMerchantEvent = (Exclude<MerchantWebhookEnvelope 
              * anyOf[2] (Value): null.
              */
             "merchant_id"?: ((string) | (null));
-            /**
-             * `imported` for a saved card migrated from another processor account or imported from
-             * your own payment provider account. Omitted for other cards. Value enum: "imported".
-             * anyOf[1] (Value): string. `imported` for a saved card migrated from another
-             * processor account or imported from your own payment provider account. Omitted for
-             * other cards. Value enum: "imported". anyOf[2] (Value): null.
-             */
-            "origin"?: (("imported" | (string & {})) | (null));
             /**
              * Unique identifier for this payment method, prefixed `pm_`. anyOf[1] (Value): string.
              * Unique identifier for this payment method, prefixed `pm_`. Example:
@@ -9942,7 +8402,6 @@ export type PaymentMethodUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & ob
             "is_removing": boolean;
             "last_payment_error"?: PaymentErrorSummary;
             "merchant_id": string;
-            "origin"?: "imported" | (string & {});
             "payment_method_id": string;
             "saved_with"?: "flint" | "store" | (string & {});
             "status": "pending" | "active" | "expired" | "archived" | "failed" | "locked" | (string & {});
@@ -9964,7 +8423,6 @@ export type PaymentMethodUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & ob
             "is_removing"?: ((boolean) | (null));
             "last_payment_error"?: ((PaymentErrorSummaryPreviousAttributes) | (null));
             "merchant_id"?: ((string) | (null));
-            "origin"?: (("imported" | (string & {})) | (null));
             "payment_method_id"?: ((string) | (null));
             "saved_with"?: (("flint" | "store" | (string & {})) | (null));
             "status"?: (("pending" | "active" | "expired" | "archived" | "failed" | "locked" | (string & {})) | (null));
@@ -9990,7 +8448,6 @@ export type PaymentMethodUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & ob
             "is_removing": boolean;
             "last_payment_error"?: PaymentErrorSummary;
             "merchant_id": string;
-            "origin"?: "imported" | (string & {});
             "payment_method_id": string;
             "saved_with"?: "flint" | "store" | (string & {});
             "status": "pending" | "active" | "expired" | "archived" | "failed" | "locked" | (string & {});
@@ -10012,7 +8469,6 @@ export type PaymentMethodUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & ob
             "is_removing"?: ((boolean) | (null));
             "last_payment_error"?: ((PaymentErrorSummaryPreviousAttributes) | (null));
             "merchant_id"?: ((string) | (null));
-            "origin"?: (("imported" | (string & {})) | (null));
             "payment_method_id"?: ((string) | (null));
             "saved_with"?: (("flint" | "store" | (string & {})) | (null));
             "status"?: (("pending" | "active" | "expired" | "archived" | "failed" | "locked" | (string & {})) | (null));
@@ -10034,3 +8490,1272 @@ export type PaymentMethodUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & ob
     & {
     "event_type": "payment_method.updated";
 });
+/**
+ * The `payment_method.updated` webhook payload for the `installed_merchants` event source. Fields
+ * shared by partner webhook payloads.
+ */
+export type PaymentMethodUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.card (Optional): {@link CardDetails}. Brand, expiry and last four
+     * digits. Present when `type` is `card`. Card details on a payment method: brand, expiration
+     * month and year, last four digits, and the wallet when one was used. object.consent
+     * (Required): {@link PaymentMethodConsent} or null. Recorded consent for the card save. Null
+     * when Flint has no recorded wording for this card. object.consent.anyOf[1] (Value): {@link
+     * PaymentMethodConsent}. The wording and acceptance time recorded when the buyer agreed to
+     * save this card. object.consent.anyOf[2] (Value): null. object.created_at (Required): string.
+     * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.customer
+     * (Optional): {@link ExpandedCustomerSummary} or null. Present only when `expand` includes
+     * `customer`; `null` when expanded and there is no related customer. object.customer.anyOf[1]
+     * (Value): {@link ExpandedCustomerSummary}. A customer's summary fields, returned in place of
+     * a customer ID when the customer is expanded. object.customer.anyOf[2] (Value): null.
+     * object.customer_id (Required): string. Customer this payment method belongs to. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD". object.fingerprint (Optional): string. A value that is the
+     * same for every saved copy of one card number at this merchant and environment, so you can
+     * spot duplicates. It doesn't identify the card anywhere else. A card added through Apple Pay
+     * or Google Pay can have a different fingerprint from the same card typed in.
+     * object.is_default (Required): boolean. Whether this is the customer's default payment
+     * method, the one Customer.default_payment_method_id names. Change the default with PATCH
+     * /v1/customers/{customer_id}; that sends customer.updated, not a payment method event.
+     * Existing subscriptions keep their payment_method_id. object.is_removing (Required): boolean.
+     * Removal is in progress. Show this card as Removing and offer retry with DELETE
+     * /v1/payment-methods/{payment_method_id}, or DELETE
+     * /v1/me/payment-methods/{payment_method_id} for buyers. Do not offer it for a new payment,
+     * subscription, or default. Flint retries abandoned removals automatically.
+     * object.last_payment_error (Optional): {@link PaymentErrorSummary}. The reason a card setup
+     * failed, when Flint has recorded it. A summary of why a payment attempt failed, with a
+     * normalized error code, a message, the failure time, and remediation. object.merchant_id
+     * (Required): string. ID of the merchant this resource belongs to. Example:
+     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.payment_method_id (Required): string. Unique
+     * identifier for this payment method, prefixed `pm_`. Example:
+     * "pm_01KEZF7C0034B248TXXE4NXYFZ". object.saved_with (Optional): string. Where the buyer saved
+     * this payment method. Returned on /v1/me/payment-methods responses when Flint wallet support
+     * is enabled. Accept future values. Value enum: "flint", "store". object.status (Required):
+     * string. The saved card lifecycle. Offer the card for a new payment only when status is
+     * active and is_removing is false. Treat any other status as not chargeable, including values
+     * added later. Value enum: "pending", "active", "expired", "archived", "failed", "locked".
+     * object.type (Required): string. Kind of payment method. Value enum: "card".
+     * object.updated_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". object.usage (Required): string. When Flint may charge the payment
+     * method. off_session payment methods can pay subscriptions, automatic invoices, and other
+     * charges without the buyer, and can be a customer's default. on_session payment methods were
+     * saved by the buyer in checkout for faster checkout at this merchant; Flint charges them only
+     * in checkouts the buyer completes and refuses them for any charge without the buyer and as a
+     * default. Payment methods saved before usage existed are off_session. Value enum:
+     * "on_session", "off_session". previous_attributes (Optional): object. Previous values of
+     * changed top-level fields in data.object, at this delivery's API version. Nested changes
+     * include the whole previous top-level value. A value is null when the field was absent before
+     * the change. Omitted when Flint did not record the previous state, including synthetic test
+     * events. previous_attributes.card (Optional): {@link CardDetailsPreviousAttributes} or null.
+     * Brand, expiry and last four digits. Present when `type` is `card`.
+     * previous_attributes.card.anyOf[1] (Value): {@link CardDetailsPreviousAttributes}.
+     * previous_attributes.card.anyOf[2] (Value): null. previous_attributes.consent (Optional):
+     * {@link PaymentMethodConsentPreviousAttributes} or null. Recorded consent for the card save.
+     * Null when Flint has no recorded wording for this card. previous_attributes.consent.anyOf[1]
+     * (Value): {@link PaymentMethodConsentPreviousAttributes}.
+     * previous_attributes.consent.anyOf[2] (Value): null. previous_attributes.created_at
+     * (Optional): string or null. RFC3339 timestamp. previous_attributes.created_at.anyOf[1]
+     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.created_at.anyOf[2] (Value): null. previous_attributes.customer
+     * (Optional): {@link ExpandedCustomerSummaryPreviousAttributes} or null. Present only when
+     * `expand` includes `customer`; `null` when expanded and there is no related customer.
+     * previous_attributes.customer.anyOf[1] (Value): {@link
+     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
+     * null. previous_attributes.customer_id (Optional): string or null. Customer this payment
+     * method belongs to. previous_attributes.customer_id.anyOf[1] (Value): string. Customer this
+     * payment method belongs to. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     * previous_attributes.customer_id.anyOf[2] (Value): null. previous_attributes.fingerprint
+     * (Optional): string or null. A value that is the same for every saved copy of one card number
+     * at this merchant and environment, so you can spot duplicates. It doesn't identify the card
+     * anywhere else. A card added through Apple Pay or Google Pay can have a different fingerprint
+     * from the same card typed in. previous_attributes.fingerprint.anyOf[1] (Value): string. A
+     * value that is the same for every saved copy of one card number at this merchant and
+     * environment, so you can spot duplicates. It doesn't identify the card anywhere else. A card
+     * added through Apple Pay or Google Pay can have a different fingerprint from the same card
+     * typed in. previous_attributes.fingerprint.anyOf[2] (Value): null.
+     * previous_attributes.is_default (Optional): boolean or null. Whether this is the customer's
+     * default payment method, the one Customer.default_payment_method_id names. Change the default
+     * with PATCH /v1/customers/{customer_id}; that sends customer.updated, not a payment method
+     * event. Existing subscriptions keep their payment_method_id.
+     * previous_attributes.is_default.anyOf[1] (Value): boolean. Whether this is the customer's
+     * default payment method, the one Customer.default_payment_method_id names. Change the default
+     * with PATCH /v1/customers/{customer_id}; that sends customer.updated, not a payment method
+     * event. Existing subscriptions keep their payment_method_id.
+     * previous_attributes.is_default.anyOf[2] (Value): null. previous_attributes.is_removing
+     * (Optional): boolean or null. Removal is in progress. Show this card as Removing and offer
+     * retry with DELETE /v1/payment-methods/{payment_method_id}, or DELETE
+     * /v1/me/payment-methods/{payment_method_id} for buyers. Do not offer it for a new payment,
+     * subscription, or default. Flint retries abandoned removals automatically.
+     * previous_attributes.is_removing.anyOf[1] (Value): boolean. Removal is in progress. Show this
+     * card as Removing and offer retry with DELETE /v1/payment-methods/{payment_method_id}, or
+     * DELETE /v1/me/payment-methods/{payment_method_id} for buyers. Do not offer it for a new
+     * payment, subscription, or default. Flint retries abandoned removals automatically.
+     * previous_attributes.is_removing.anyOf[2] (Value): null.
+     * previous_attributes.last_payment_error (Optional): {@link
+     * PaymentErrorSummaryPreviousAttributes} or null. The reason a card setup failed, when Flint
+     * has recorded it. previous_attributes.last_payment_error.anyOf[1] (Value): {@link
+     * PaymentErrorSummaryPreviousAttributes}. previous_attributes.last_payment_error.anyOf[2]
+     * (Value): null. previous_attributes.merchant_id (Optional): string or null. ID of the
+     * merchant this resource belongs to. previous_attributes.merchant_id.anyOf[1] (Value): string.
+     * ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.merchant_id.anyOf[2] (Value): null.
+     * previous_attributes.payment_method_id (Optional): string or null. Unique identifier for this
+     * payment method, prefixed `pm_`. previous_attributes.payment_method_id.anyOf[1] (Value):
+     * string. Unique identifier for this payment method, prefixed `pm_`. Example:
+     * "pm_01KEZF7C0034B248TXXE4NXYFZ". previous_attributes.payment_method_id.anyOf[2] (Value):
+     * null. previous_attributes.saved_with (Optional): string or null. Where the buyer saved this
+     * payment method. Returned on /v1/me/payment-methods responses when Flint wallet support is
+     * enabled. Accept future values. Value enum: "flint", "store".
+     * previous_attributes.saved_with.anyOf[1] (Value): string. Where the buyer saved this payment
+     * method. Returned on /v1/me/payment-methods responses when Flint wallet support is enabled.
+     * Accept future values. Value enum: "flint", "store". previous_attributes.saved_with.anyOf[2]
+     * (Value): null. previous_attributes.status (Optional): string or null. The saved card
+     * lifecycle. Offer the card for a new payment only when status is active and is_removing is
+     * false. Treat any other status as not chargeable, including values added later. Value enum:
+     * "pending", "active", "expired", "archived", "failed", "locked".
+     * previous_attributes.status.anyOf[1] (Value): string. The saved card lifecycle. Offer the
+     * card for a new payment only when status is active and is_removing is false. Treat any other
+     * status as not chargeable, including values added later. Value enum: "pending", "active",
+     * "expired", "archived", "failed", "locked". previous_attributes.status.anyOf[2] (Value):
+     * null. previous_attributes.type (Optional): string or null. Kind of payment method. Value
+     * enum: "card". previous_attributes.type.anyOf[1] (Value): string. Kind of payment method.
+     * Value enum: "card". previous_attributes.type.anyOf[2] (Value): null.
+     * previous_attributes.updated_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value):
+     * null. previous_attributes.usage (Optional): string or null. When Flint may charge the
+     * payment method. off_session payment methods can pay subscriptions, automatic invoices, and
+     * other charges without the buyer, and can be a customer's default. on_session payment methods
+     * were saved by the buyer in checkout for faster checkout at this merchant; Flint charges them
+     * only in checkouts the buyer completes and refuses them for any charge without the buyer and
+     * as a default. Payment methods saved before usage existed are off_session. Value enum:
+     * "on_session", "off_session". previous_attributes.usage.anyOf[1] (Value): string. When Flint
+     * may charge the payment method. off_session payment methods can pay subscriptions, automatic
+     * invoices, and other charges without the buyer, and can be a customer's default. on_session
+     * payment methods were saved by the buyer in checkout for faster checkout at this merchant;
+     * Flint charges them only in checkouts the buyer completes and refuses them for any charge
+     * without the buyer and as a default. Payment methods saved before usage existed are
+     * off_session. Value enum: "on_session", "off_session". previous_attributes.usage.anyOf[2]
+     * (Value): null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields. card
+         * (Optional): {@link CardDetails}. Brand, expiry and last four digits. Present when `type`
+         * is `card`. Card details on a payment method: brand, expiration month and year, last four
+         * digits, and the wallet when one was used. consent (Required): {@link
+         * PaymentMethodConsent} or null. Recorded consent for the card save. Null when Flint has
+         * no recorded wording for this card. consent.anyOf[1] (Value): {@link
+         * PaymentMethodConsent}. The wording and acceptance time recorded when the buyer agreed to
+         * save this card. consent.anyOf[2] (Value): null. created_at (Required): string. RFC3339
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". customer (Optional):
+         * {@link ExpandedCustomerSummary} or null. Present only when `expand` includes `customer`;
+         * `null` when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
+         * ExpandedCustomerSummary}. A customer's summary fields, returned in place of a customer
+         * ID when the customer is expanded. customer.anyOf[2] (Value): null. customer_id
+         * (Required): string. Customer this payment method belongs to. Example:
+         * "cus_01KEZF7C006X9JK6NZNA2SM9XD". fingerprint (Optional): string. A value that is the
+         * same for every saved copy of one card number at this merchant and environment, so you
+         * can spot duplicates. It doesn't identify the card anywhere else. A card added through
+         * Apple Pay or Google Pay can have a different fingerprint from the same card typed in.
+         * is_default (Required): boolean. Whether this is the customer's default payment method,
+         * the one Customer.default_payment_method_id names. Change the default with PATCH
+         * /v1/customers/{customer_id}; that sends customer.updated, not a payment method event.
+         * Existing subscriptions keep their payment_method_id. is_removing (Required): boolean.
+         * Removal is in progress. Show this card as Removing and offer retry with DELETE
+         * /v1/payment-methods/{payment_method_id}, or DELETE
+         * /v1/me/payment-methods/{payment_method_id} for buyers. Do not offer it for a new
+         * payment, subscription, or default. Flint retries abandoned removals automatically.
+         * last_payment_error (Optional): {@link PaymentErrorSummary}. The reason a card setup
+         * failed, when Flint has recorded it. A summary of why a payment attempt failed, with a
+         * normalized error code, a message, the failure time, and remediation. merchant_id
+         * (Required): string. ID of the merchant this resource belongs to. Example:
+         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". payment_method_id (Required): string. Unique
+         * identifier for this payment method, prefixed `pm_`. Example:
+         * "pm_01KEZF7C0034B248TXXE4NXYFZ". saved_with (Optional): string. Where the buyer saved
+         * this payment method. Returned on /v1/me/payment-methods responses when Flint wallet
+         * support is enabled. Accept future values. Value enum: "flint", "store". status
+         * (Required): string. The saved card lifecycle. Offer the card for a new payment only when
+         * status is active and is_removing is false. Treat any other status as not chargeable,
+         * including values added later. Value enum: "pending", "active", "expired", "archived",
+         * "failed", "locked". type (Required): string. Kind of payment method. Value enum: "card".
+         * updated_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". usage (Required): string. When Flint may charge the payment
+         * method. off_session payment methods can pay subscriptions, automatic invoices, and other
+         * charges without the buyer, and can be a customer's default. on_session payment methods
+         * were saved by the buyer in checkout for faster checkout at this merchant; Flint charges
+         * them only in checkouts the buyer completes and refuses them for any charge without the
+         * buyer and as a default. Payment methods saved before usage existed are off_session.
+         * Value enum: "on_session", "off_session".
+         */
+        "object": {
+            /**
+             * Brand, expiry and last four digits. Present when `type` is `card`. Card details on a
+             * payment method: brand, expiration month and year, last four digits, and the wallet
+             * when one was used.
+             */
+            "card"?: CardDetails;
+            /**
+             * Recorded consent for the card save. Null when Flint has no recorded wording for this
+             * card. anyOf[1] (Value): {@link PaymentMethodConsent}. The wording and acceptance
+             * time recorded when the buyer agreed to save this card. anyOf[2] (Value): null.
+             */
+            "consent": ((PaymentMethodConsent) | (null));
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "created_at": string;
+            /**
+             * Present only when `expand` includes `customer`; `null` when expanded and there is no
+             * related customer. anyOf[1] (Value): {@link ExpandedCustomerSummary}. A customer's
+             * summary fields, returned in place of a customer ID when the customer is expanded.
+             * anyOf[2] (Value): null.
+             */
+            "customer"?: ((ExpandedCustomerSummary) | (null));
+            /**
+             * Customer this payment method belongs to. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+             */
+            "customer_id": string;
+            /**
+             * A value that is the same for every saved copy of one card number at this merchant
+             * and environment, so you can spot duplicates. It doesn't identify the card anywhere
+             * else. A card added through Apple Pay or Google Pay can have a different fingerprint
+             * from the same card typed in.
+             */
+            "fingerprint"?: string;
+            /**
+             * Whether this is the customer's default payment method, the one
+             * Customer.default_payment_method_id names. Change the default with PATCH
+             * /v1/customers/{customer_id}; that sends customer.updated, not a payment method
+             * event. Existing subscriptions keep their payment_method_id.
+             */
+            "is_default": boolean;
+            /**
+             * Removal is in progress. Show this card as Removing and offer retry with DELETE
+             * /v1/payment-methods/{payment_method_id}, or DELETE
+             * /v1/me/payment-methods/{payment_method_id} for buyers. Do not offer it for a new
+             * payment, subscription, or default. Flint retries abandoned removals automatically.
+             */
+            "is_removing": boolean;
+            /**
+             * The reason a card setup failed, when Flint has recorded it. A summary of why a
+             * payment attempt failed, with a normalized error code, a message, the failure time,
+             * and remediation.
+             */
+            "last_payment_error"?: PaymentErrorSummary;
+            /**
+             * ID of the merchant this resource belongs to. Example:
+             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+             */
+            "merchant_id": string;
+            /**
+             * Unique identifier for this payment method, prefixed `pm_`. Example:
+             * "pm_01KEZF7C0034B248TXXE4NXYFZ".
+             */
+            "payment_method_id": string;
+            /**
+             * Where the buyer saved this payment method. Returned on /v1/me/payment-methods
+             * responses when Flint wallet support is enabled. Accept future values. Value enum:
+             * "flint", "store".
+             */
+            "saved_with"?: "flint" | "store" | (string & {});
+            /**
+             * The saved card lifecycle. Offer the card for a new payment only when status is
+             * active and is_removing is false. Treat any other status as not chargeable, including
+             * values added later. Value enum: "pending", "active", "expired", "archived",
+             * "failed", "locked".
+             */
+            "status": "pending" | "active" | "expired" | "archived" | "failed" | "locked" | (string & {});
+            /** Kind of payment method. Value enum: "card". */
+            "type": "card" | (string & {});
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "updated_at": string;
+            /**
+             * When Flint may charge the payment method. off_session payment methods can pay
+             * subscriptions, automatic invoices, and other charges without the buyer, and can be a
+             * customer's default. on_session payment methods were saved by the buyer in checkout
+             * for faster checkout at this merchant; Flint charges them only in checkouts the buyer
+             * completes and refuses them for any charge without the buyer and as a default.
+             * Payment methods saved before usage existed are off_session. Value enum:
+             * "on_session", "off_session".
+             */
+            "usage": "on_session" | "off_session" | (string & {});
+        };
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. card (Optional): {@link
+         * CardDetailsPreviousAttributes} or null. Brand, expiry and last four digits. Present when
+         * `type` is `card`. card.anyOf[1] (Value): {@link CardDetailsPreviousAttributes}.
+         * card.anyOf[2] (Value): null. consent (Optional): {@link
+         * PaymentMethodConsentPreviousAttributes} or null. Recorded consent for the card save.
+         * Null when Flint has no recorded wording for this card. consent.anyOf[1] (Value): {@link
+         * PaymentMethodConsentPreviousAttributes}. consent.anyOf[2] (Value): null. created_at
+         * (Optional): string or null. RFC3339 timestamp. created_at.anyOf[1] (Value): string.
+         * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * created_at.anyOf[2] (Value): null. customer (Optional): {@link
+         * ExpandedCustomerSummaryPreviousAttributes} or null. Present only when `expand` includes
+         * `customer`; `null` when expanded and there is no related customer. customer.anyOf[1]
+         * (Value): {@link ExpandedCustomerSummaryPreviousAttributes}. customer.anyOf[2] (Value):
+         * null. customer_id (Optional): string or null. Customer this payment method belongs to.
+         * customer_id.anyOf[1] (Value): string. Customer this payment method belongs to. Example:
+         * "cus_01KEZF7C006X9JK6NZNA2SM9XD". customer_id.anyOf[2] (Value): null. fingerprint
+         * (Optional): string or null. A value that is the same for every saved copy of one card
+         * number at this merchant and environment, so you can spot duplicates. It doesn't identify
+         * the card anywhere else. A card added through Apple Pay or Google Pay can have a
+         * different fingerprint from the same card typed in. fingerprint.anyOf[1] (Value): string.
+         * A value that is the same for every saved copy of one card number at this merchant and
+         * environment, so you can spot duplicates. It doesn't identify the card anywhere else. A
+         * card added through Apple Pay or Google Pay can have a different fingerprint from the
+         * same card typed in. fingerprint.anyOf[2] (Value): null. is_default (Optional): boolean
+         * or null. Whether this is the customer's default payment method, the one
+         * Customer.default_payment_method_id names. Change the default with PATCH
+         * /v1/customers/{customer_id}; that sends customer.updated, not a payment method event.
+         * Existing subscriptions keep their payment_method_id. is_default.anyOf[1] (Value):
+         * boolean. Whether this is the customer's default payment method, the one
+         * Customer.default_payment_method_id names. Change the default with PATCH
+         * /v1/customers/{customer_id}; that sends customer.updated, not a payment method event.
+         * Existing subscriptions keep their payment_method_id. is_default.anyOf[2] (Value): null.
+         * is_removing (Optional): boolean or null. Removal is in progress. Show this card as
+         * Removing and offer retry with DELETE /v1/payment-methods/{payment_method_id}, or DELETE
+         * /v1/me/payment-methods/{payment_method_id} for buyers. Do not offer it for a new
+         * payment, subscription, or default. Flint retries abandoned removals automatically.
+         * is_removing.anyOf[1] (Value): boolean. Removal is in progress. Show this card as
+         * Removing and offer retry with DELETE /v1/payment-methods/{payment_method_id}, or DELETE
+         * /v1/me/payment-methods/{payment_method_id} for buyers. Do not offer it for a new
+         * payment, subscription, or default. Flint retries abandoned removals automatically.
+         * is_removing.anyOf[2] (Value): null. last_payment_error (Optional): {@link
+         * PaymentErrorSummaryPreviousAttributes} or null. The reason a card setup failed, when
+         * Flint has recorded it. last_payment_error.anyOf[1] (Value): {@link
+         * PaymentErrorSummaryPreviousAttributes}. last_payment_error.anyOf[2] (Value): null.
+         * merchant_id (Optional): string or null. ID of the merchant this resource belongs to.
+         * merchant_id.anyOf[1] (Value): string. ID of the merchant this resource belongs to.
+         * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null.
+         * payment_method_id (Optional): string or null. Unique identifier for this payment method,
+         * prefixed `pm_`. payment_method_id.anyOf[1] (Value): string. Unique identifier for this
+         * payment method, prefixed `pm_`. Example: "pm_01KEZF7C0034B248TXXE4NXYFZ".
+         * payment_method_id.anyOf[2] (Value): null. saved_with (Optional): string or null. Where
+         * the buyer saved this payment method. Returned on /v1/me/payment-methods responses when
+         * Flint wallet support is enabled. Accept future values. Value enum: "flint", "store".
+         * saved_with.anyOf[1] (Value): string. Where the buyer saved this payment method. Returned
+         * on /v1/me/payment-methods responses when Flint wallet support is enabled. Accept future
+         * values. Value enum: "flint", "store". saved_with.anyOf[2] (Value): null. status
+         * (Optional): string or null. The saved card lifecycle. Offer the card for a new payment
+         * only when status is active and is_removing is false. Treat any other status as not
+         * chargeable, including values added later. Value enum: "pending", "active", "expired",
+         * "archived", "failed", "locked". status.anyOf[1] (Value): string. The saved card
+         * lifecycle. Offer the card for a new payment only when status is active and is_removing
+         * is false. Treat any other status as not chargeable, including values added later. Value
+         * enum: "pending", "active", "expired", "archived", "failed", "locked". status.anyOf[2]
+         * (Value): null. type (Optional): string or null. Kind of payment method. Value enum:
+         * "card". type.anyOf[1] (Value): string. Kind of payment method. Value enum: "card".
+         * type.anyOf[2] (Value): null. updated_at (Optional): string or null. RFC3339 timestamp.
+         * updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. usage (Optional): string or
+         * null. When Flint may charge the payment method. off_session payment methods can pay
+         * subscriptions, automatic invoices, and other charges without the buyer, and can be a
+         * customer's default. on_session payment methods were saved by the buyer in checkout for
+         * faster checkout at this merchant; Flint charges them only in checkouts the buyer
+         * completes and refuses them for any charge without the buyer and as a default. Payment
+         * methods saved before usage existed are off_session. Value enum: "on_session",
+         * "off_session". usage.anyOf[1] (Value): string. When Flint may charge the payment method.
+         * off_session payment methods can pay subscriptions, automatic invoices, and other charges
+         * without the buyer, and can be a customer's default. on_session payment methods were
+         * saved by the buyer in checkout for faster checkout at this merchant; Flint charges them
+         * only in checkouts the buyer completes and refuses them for any charge without the buyer
+         * and as a default. Payment methods saved before usage existed are off_session. Value
+         * enum: "on_session", "off_session". usage.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * Brand, expiry and last four digits. Present when `type` is `card`. anyOf[1] (Value):
+             * {@link CardDetailsPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "card"?: ((CardDetailsPreviousAttributes) | (null));
+            /**
+             * Recorded consent for the card save. Null when Flint has no recorded wording for this
+             * card. anyOf[1] (Value): {@link PaymentMethodConsentPreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "consent"?: ((PaymentMethodConsentPreviousAttributes) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * Present only when `expand` includes `customer`; `null` when expanded and there is no
+             * related customer. anyOf[1] (Value): {@link
+             * ExpandedCustomerSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
+            /**
+             * Customer this payment method belongs to. anyOf[1] (Value): string. Customer this
+             * payment method belongs to. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". anyOf[2]
+             * (Value): null.
+             */
+            "customer_id"?: ((string) | (null));
+            /**
+             * A value that is the same for every saved copy of one card number at this merchant
+             * and environment, so you can spot duplicates. It doesn't identify the card anywhere
+             * else. A card added through Apple Pay or Google Pay can have a different fingerprint
+             * from the same card typed in. anyOf[1] (Value): string. A value that is the same for
+             * every saved copy of one card number at this merchant and environment, so you can
+             * spot duplicates. It doesn't identify the card anywhere else. A card added through
+             * Apple Pay or Google Pay can have a different fingerprint from the same card typed
+             * in. anyOf[2] (Value): null.
+             */
+            "fingerprint"?: ((string) | (null));
+            /**
+             * Whether this is the customer's default payment method, the one
+             * Customer.default_payment_method_id names. Change the default with PATCH
+             * /v1/customers/{customer_id}; that sends customer.updated, not a payment method
+             * event. Existing subscriptions keep their payment_method_id. anyOf[1] (Value):
+             * boolean. Whether this is the customer's default payment method, the one
+             * Customer.default_payment_method_id names. Change the default with PATCH
+             * /v1/customers/{customer_id}; that sends customer.updated, not a payment method
+             * event. Existing subscriptions keep their payment_method_id. anyOf[2] (Value): null.
+             */
+            "is_default"?: ((boolean) | (null));
+            /**
+             * Removal is in progress. Show this card as Removing and offer retry with DELETE
+             * /v1/payment-methods/{payment_method_id}, or DELETE
+             * /v1/me/payment-methods/{payment_method_id} for buyers. Do not offer it for a new
+             * payment, subscription, or default. Flint retries abandoned removals automatically.
+             * anyOf[1] (Value): boolean. Removal is in progress. Show this card as Removing and
+             * offer retry with DELETE /v1/payment-methods/{payment_method_id}, or DELETE
+             * /v1/me/payment-methods/{payment_method_id} for buyers. Do not offer it for a new
+             * payment, subscription, or default. Flint retries abandoned removals automatically.
+             * anyOf[2] (Value): null.
+             */
+            "is_removing"?: ((boolean) | (null));
+            /**
+             * The reason a card setup failed, when Flint has recorded it. anyOf[1] (Value): {@link
+             * PaymentErrorSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "last_payment_error"?: ((PaymentErrorSummaryPreviousAttributes) | (null));
+            /**
+             * ID of the merchant this resource belongs to. anyOf[1] (Value): string. ID of the
+             * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+             * anyOf[2] (Value): null.
+             */
+            "merchant_id"?: ((string) | (null));
+            /**
+             * Unique identifier for this payment method, prefixed `pm_`. anyOf[1] (Value): string.
+             * Unique identifier for this payment method, prefixed `pm_`. Example:
+             * "pm_01KEZF7C0034B248TXXE4NXYFZ". anyOf[2] (Value): null.
+             */
+            "payment_method_id"?: ((string) | (null));
+            /**
+             * Where the buyer saved this payment method. Returned on /v1/me/payment-methods
+             * responses when Flint wallet support is enabled. Accept future values. Value enum:
+             * "flint", "store". anyOf[1] (Value): string. Where the buyer saved this payment
+             * method. Returned on /v1/me/payment-methods responses when Flint wallet support is
+             * enabled. Accept future values. Value enum: "flint", "store". anyOf[2] (Value): null.
+             */
+            "saved_with"?: (("flint" | "store" | (string & {})) | (null));
+            /**
+             * The saved card lifecycle. Offer the card for a new payment only when status is
+             * active and is_removing is false. Treat any other status as not chargeable, including
+             * values added later. Value enum: "pending", "active", "expired", "archived",
+             * "failed", "locked". anyOf[1] (Value): string. The saved card lifecycle. Offer the
+             * card for a new payment only when status is active and is_removing is false. Treat
+             * any other status as not chargeable, including values added later. Value enum:
+             * "pending", "active", "expired", "archived", "failed", "locked". anyOf[2] (Value):
+             * null.
+             */
+            "status"?: (("pending" | "active" | "expired" | "archived" | "failed" | "locked" | (string & {})) | (null));
+            /**
+             * Kind of payment method. Value enum: "card". anyOf[1] (Value): string. Kind of
+             * payment method. Value enum: "card". anyOf[2] (Value): null.
+             */
+            "type"?: (("card" | (string & {})) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * When Flint may charge the payment method. off_session payment methods can pay
+             * subscriptions, automatic invoices, and other charges without the buyer, and can be a
+             * customer's default. on_session payment methods were saved by the buyer in checkout
+             * for faster checkout at this merchant; Flint charges them only in checkouts the buyer
+             * completes and refuses them for any charge without the buyer and as a default.
+             * Payment methods saved before usage existed are off_session. Value enum:
+             * "on_session", "off_session". anyOf[1] (Value): string. When Flint may charge the
+             * payment method. off_session payment methods can pay subscriptions, automatic
+             * invoices, and other charges without the buyer, and can be a customer's default.
+             * on_session payment methods were saved by the buyer in checkout for faster checkout
+             * at this merchant; Flint charges them only in checkouts the buyer completes and
+             * refuses them for any charge without the buyer and as a default. Payment methods
+             * saved before usage existed are off_session. Value enum: "on_session", "off_session".
+             * anyOf[2] (Value): null.
+             */
+            "usage"?: (("on_session" | "off_session" | (string & {})) | (null));
+        });
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "payment_method.updated". */
+    "event_type"?: "payment_method.updated";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});
+/**
+ * The `payment_method.updated` webhook payload for the `merchant` event source. Fields shared by
+ * merchant webhook payloads.
+ */
+export type PaymentMethodUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.card (Optional): {@link CardDetails}. Brand, expiry and last four
+     * digits. Present when `type` is `card`. Card details on a payment method: brand, expiration
+     * month and year, last four digits, and the wallet when one was used. object.consent
+     * (Required): {@link PaymentMethodConsent} or null. Recorded consent for the card save. Null
+     * when Flint has no recorded wording for this card. object.consent.anyOf[1] (Value): {@link
+     * PaymentMethodConsent}. The wording and acceptance time recorded when the buyer agreed to
+     * save this card. object.consent.anyOf[2] (Value): null. object.created_at (Required): string.
+     * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.customer
+     * (Optional): {@link ExpandedCustomerSummary} or null. Present only when `expand` includes
+     * `customer`; `null` when expanded and there is no related customer. object.customer.anyOf[1]
+     * (Value): {@link ExpandedCustomerSummary}. A customer's summary fields, returned in place of
+     * a customer ID when the customer is expanded. object.customer.anyOf[2] (Value): null.
+     * object.customer_id (Required): string. Customer this payment method belongs to. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD". object.fingerprint (Optional): string. A value that is the
+     * same for every saved copy of one card number at this merchant and environment, so you can
+     * spot duplicates. It doesn't identify the card anywhere else. A card added through Apple Pay
+     * or Google Pay can have a different fingerprint from the same card typed in.
+     * object.is_default (Required): boolean. Whether this is the customer's default payment
+     * method, the one Customer.default_payment_method_id names. Change the default with PATCH
+     * /v1/customers/{customer_id}; that sends customer.updated, not a payment method event.
+     * Existing subscriptions keep their payment_method_id. object.is_removing (Required): boolean.
+     * Removal is in progress. Show this card as Removing and offer retry with DELETE
+     * /v1/payment-methods/{payment_method_id}, or DELETE
+     * /v1/me/payment-methods/{payment_method_id} for buyers. Do not offer it for a new payment,
+     * subscription, or default. Flint retries abandoned removals automatically.
+     * object.last_payment_error (Optional): {@link PaymentErrorSummary}. The reason a card setup
+     * failed, when Flint has recorded it. A summary of why a payment attempt failed, with a
+     * normalized error code, a message, the failure time, and remediation. object.merchant_id
+     * (Required): string. ID of the merchant this resource belongs to. Example:
+     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.payment_method_id (Required): string. Unique
+     * identifier for this payment method, prefixed `pm_`. Example:
+     * "pm_01KEZF7C0034B248TXXE4NXYFZ". object.saved_with (Optional): string. Where the buyer saved
+     * this payment method. Returned on /v1/me/payment-methods responses when Flint wallet support
+     * is enabled. Accept future values. Value enum: "flint", "store". object.status (Required):
+     * string. The saved card lifecycle. Offer the card for a new payment only when status is
+     * active and is_removing is false. Treat any other status as not chargeable, including values
+     * added later. Value enum: "pending", "active", "expired", "archived", "failed", "locked".
+     * object.type (Required): string. Kind of payment method. Value enum: "card".
+     * object.updated_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". object.usage (Required): string. When Flint may charge the payment
+     * method. off_session payment methods can pay subscriptions, automatic invoices, and other
+     * charges without the buyer, and can be a customer's default. on_session payment methods were
+     * saved by the buyer in checkout for faster checkout at this merchant; Flint charges them only
+     * in checkouts the buyer completes and refuses them for any charge without the buyer and as a
+     * default. Payment methods saved before usage existed are off_session. Value enum:
+     * "on_session", "off_session". previous_attributes (Optional): object. Previous values of
+     * changed top-level fields in data.object, at this delivery's API version. Nested changes
+     * include the whole previous top-level value. A value is null when the field was absent before
+     * the change. Omitted when Flint did not record the previous state, including synthetic test
+     * events. previous_attributes.card (Optional): {@link CardDetailsPreviousAttributes} or null.
+     * Brand, expiry and last four digits. Present when `type` is `card`.
+     * previous_attributes.card.anyOf[1] (Value): {@link CardDetailsPreviousAttributes}.
+     * previous_attributes.card.anyOf[2] (Value): null. previous_attributes.consent (Optional):
+     * {@link PaymentMethodConsentPreviousAttributes} or null. Recorded consent for the card save.
+     * Null when Flint has no recorded wording for this card. previous_attributes.consent.anyOf[1]
+     * (Value): {@link PaymentMethodConsentPreviousAttributes}.
+     * previous_attributes.consent.anyOf[2] (Value): null. previous_attributes.created_at
+     * (Optional): string or null. RFC3339 timestamp. previous_attributes.created_at.anyOf[1]
+     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.created_at.anyOf[2] (Value): null. previous_attributes.customer
+     * (Optional): {@link ExpandedCustomerSummaryPreviousAttributes} or null. Present only when
+     * `expand` includes `customer`; `null` when expanded and there is no related customer.
+     * previous_attributes.customer.anyOf[1] (Value): {@link
+     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
+     * null. previous_attributes.customer_id (Optional): string or null. Customer this payment
+     * method belongs to. previous_attributes.customer_id.anyOf[1] (Value): string. Customer this
+     * payment method belongs to. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     * previous_attributes.customer_id.anyOf[2] (Value): null. previous_attributes.fingerprint
+     * (Optional): string or null. A value that is the same for every saved copy of one card number
+     * at this merchant and environment, so you can spot duplicates. It doesn't identify the card
+     * anywhere else. A card added through Apple Pay or Google Pay can have a different fingerprint
+     * from the same card typed in. previous_attributes.fingerprint.anyOf[1] (Value): string. A
+     * value that is the same for every saved copy of one card number at this merchant and
+     * environment, so you can spot duplicates. It doesn't identify the card anywhere else. A card
+     * added through Apple Pay or Google Pay can have a different fingerprint from the same card
+     * typed in. previous_attributes.fingerprint.anyOf[2] (Value): null.
+     * previous_attributes.is_default (Optional): boolean or null. Whether this is the customer's
+     * default payment method, the one Customer.default_payment_method_id names. Change the default
+     * with PATCH /v1/customers/{customer_id}; that sends customer.updated, not a payment method
+     * event. Existing subscriptions keep their payment_method_id.
+     * previous_attributes.is_default.anyOf[1] (Value): boolean. Whether this is the customer's
+     * default payment method, the one Customer.default_payment_method_id names. Change the default
+     * with PATCH /v1/customers/{customer_id}; that sends customer.updated, not a payment method
+     * event. Existing subscriptions keep their payment_method_id.
+     * previous_attributes.is_default.anyOf[2] (Value): null. previous_attributes.is_removing
+     * (Optional): boolean or null. Removal is in progress. Show this card as Removing and offer
+     * retry with DELETE /v1/payment-methods/{payment_method_id}, or DELETE
+     * /v1/me/payment-methods/{payment_method_id} for buyers. Do not offer it for a new payment,
+     * subscription, or default. Flint retries abandoned removals automatically.
+     * previous_attributes.is_removing.anyOf[1] (Value): boolean. Removal is in progress. Show this
+     * card as Removing and offer retry with DELETE /v1/payment-methods/{payment_method_id}, or
+     * DELETE /v1/me/payment-methods/{payment_method_id} for buyers. Do not offer it for a new
+     * payment, subscription, or default. Flint retries abandoned removals automatically.
+     * previous_attributes.is_removing.anyOf[2] (Value): null.
+     * previous_attributes.last_payment_error (Optional): {@link
+     * PaymentErrorSummaryPreviousAttributes} or null. The reason a card setup failed, when Flint
+     * has recorded it. previous_attributes.last_payment_error.anyOf[1] (Value): {@link
+     * PaymentErrorSummaryPreviousAttributes}. previous_attributes.last_payment_error.anyOf[2]
+     * (Value): null. previous_attributes.merchant_id (Optional): string or null. ID of the
+     * merchant this resource belongs to. previous_attributes.merchant_id.anyOf[1] (Value): string.
+     * ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.merchant_id.anyOf[2] (Value): null.
+     * previous_attributes.payment_method_id (Optional): string or null. Unique identifier for this
+     * payment method, prefixed `pm_`. previous_attributes.payment_method_id.anyOf[1] (Value):
+     * string. Unique identifier for this payment method, prefixed `pm_`. Example:
+     * "pm_01KEZF7C0034B248TXXE4NXYFZ". previous_attributes.payment_method_id.anyOf[2] (Value):
+     * null. previous_attributes.saved_with (Optional): string or null. Where the buyer saved this
+     * payment method. Returned on /v1/me/payment-methods responses when Flint wallet support is
+     * enabled. Accept future values. Value enum: "flint", "store".
+     * previous_attributes.saved_with.anyOf[1] (Value): string. Where the buyer saved this payment
+     * method. Returned on /v1/me/payment-methods responses when Flint wallet support is enabled.
+     * Accept future values. Value enum: "flint", "store". previous_attributes.saved_with.anyOf[2]
+     * (Value): null. previous_attributes.status (Optional): string or null. The saved card
+     * lifecycle. Offer the card for a new payment only when status is active and is_removing is
+     * false. Treat any other status as not chargeable, including values added later. Value enum:
+     * "pending", "active", "expired", "archived", "failed", "locked".
+     * previous_attributes.status.anyOf[1] (Value): string. The saved card lifecycle. Offer the
+     * card for a new payment only when status is active and is_removing is false. Treat any other
+     * status as not chargeable, including values added later. Value enum: "pending", "active",
+     * "expired", "archived", "failed", "locked". previous_attributes.status.anyOf[2] (Value):
+     * null. previous_attributes.type (Optional): string or null. Kind of payment method. Value
+     * enum: "card". previous_attributes.type.anyOf[1] (Value): string. Kind of payment method.
+     * Value enum: "card". previous_attributes.type.anyOf[2] (Value): null.
+     * previous_attributes.updated_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value):
+     * null. previous_attributes.usage (Optional): string or null. When Flint may charge the
+     * payment method. off_session payment methods can pay subscriptions, automatic invoices, and
+     * other charges without the buyer, and can be a customer's default. on_session payment methods
+     * were saved by the buyer in checkout for faster checkout at this merchant; Flint charges them
+     * only in checkouts the buyer completes and refuses them for any charge without the buyer and
+     * as a default. Payment methods saved before usage existed are off_session. Value enum:
+     * "on_session", "off_session". previous_attributes.usage.anyOf[1] (Value): string. When Flint
+     * may charge the payment method. off_session payment methods can pay subscriptions, automatic
+     * invoices, and other charges without the buyer, and can be a customer's default. on_session
+     * payment methods were saved by the buyer in checkout for faster checkout at this merchant;
+     * Flint charges them only in checkouts the buyer completes and refuses them for any charge
+     * without the buyer and as a default. Payment methods saved before usage existed are
+     * off_session. Value enum: "on_session", "off_session". previous_attributes.usage.anyOf[2]
+     * (Value): null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields. card
+         * (Optional): {@link CardDetails}. Brand, expiry and last four digits. Present when `type`
+         * is `card`. Card details on a payment method: brand, expiration month and year, last four
+         * digits, and the wallet when one was used. consent (Required): {@link
+         * PaymentMethodConsent} or null. Recorded consent for the card save. Null when Flint has
+         * no recorded wording for this card. consent.anyOf[1] (Value): {@link
+         * PaymentMethodConsent}. The wording and acceptance time recorded when the buyer agreed to
+         * save this card. consent.anyOf[2] (Value): null. created_at (Required): string. RFC3339
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". customer (Optional):
+         * {@link ExpandedCustomerSummary} or null. Present only when `expand` includes `customer`;
+         * `null` when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
+         * ExpandedCustomerSummary}. A customer's summary fields, returned in place of a customer
+         * ID when the customer is expanded. customer.anyOf[2] (Value): null. customer_id
+         * (Required): string. Customer this payment method belongs to. Example:
+         * "cus_01KEZF7C006X9JK6NZNA2SM9XD". fingerprint (Optional): string. A value that is the
+         * same for every saved copy of one card number at this merchant and environment, so you
+         * can spot duplicates. It doesn't identify the card anywhere else. A card added through
+         * Apple Pay or Google Pay can have a different fingerprint from the same card typed in.
+         * is_default (Required): boolean. Whether this is the customer's default payment method,
+         * the one Customer.default_payment_method_id names. Change the default with PATCH
+         * /v1/customers/{customer_id}; that sends customer.updated, not a payment method event.
+         * Existing subscriptions keep their payment_method_id. is_removing (Required): boolean.
+         * Removal is in progress. Show this card as Removing and offer retry with DELETE
+         * /v1/payment-methods/{payment_method_id}, or DELETE
+         * /v1/me/payment-methods/{payment_method_id} for buyers. Do not offer it for a new
+         * payment, subscription, or default. Flint retries abandoned removals automatically.
+         * last_payment_error (Optional): {@link PaymentErrorSummary}. The reason a card setup
+         * failed, when Flint has recorded it. A summary of why a payment attempt failed, with a
+         * normalized error code, a message, the failure time, and remediation. merchant_id
+         * (Required): string. ID of the merchant this resource belongs to. Example:
+         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". payment_method_id (Required): string. Unique
+         * identifier for this payment method, prefixed `pm_`. Example:
+         * "pm_01KEZF7C0034B248TXXE4NXYFZ". saved_with (Optional): string. Where the buyer saved
+         * this payment method. Returned on /v1/me/payment-methods responses when Flint wallet
+         * support is enabled. Accept future values. Value enum: "flint", "store". status
+         * (Required): string. The saved card lifecycle. Offer the card for a new payment only when
+         * status is active and is_removing is false. Treat any other status as not chargeable,
+         * including values added later. Value enum: "pending", "active", "expired", "archived",
+         * "failed", "locked". type (Required): string. Kind of payment method. Value enum: "card".
+         * updated_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". usage (Required): string. When Flint may charge the payment
+         * method. off_session payment methods can pay subscriptions, automatic invoices, and other
+         * charges without the buyer, and can be a customer's default. on_session payment methods
+         * were saved by the buyer in checkout for faster checkout at this merchant; Flint charges
+         * them only in checkouts the buyer completes and refuses them for any charge without the
+         * buyer and as a default. Payment methods saved before usage existed are off_session.
+         * Value enum: "on_session", "off_session".
+         */
+        "object": {
+            /**
+             * Brand, expiry and last four digits. Present when `type` is `card`. Card details on a
+             * payment method: brand, expiration month and year, last four digits, and the wallet
+             * when one was used.
+             */
+            "card"?: CardDetails;
+            /**
+             * Recorded consent for the card save. Null when Flint has no recorded wording for this
+             * card. anyOf[1] (Value): {@link PaymentMethodConsent}. The wording and acceptance
+             * time recorded when the buyer agreed to save this card. anyOf[2] (Value): null.
+             */
+            "consent": ((PaymentMethodConsent) | (null));
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "created_at": string;
+            /**
+             * Present only when `expand` includes `customer`; `null` when expanded and there is no
+             * related customer. anyOf[1] (Value): {@link ExpandedCustomerSummary}. A customer's
+             * summary fields, returned in place of a customer ID when the customer is expanded.
+             * anyOf[2] (Value): null.
+             */
+            "customer"?: ((ExpandedCustomerSummary) | (null));
+            /**
+             * Customer this payment method belongs to. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+             */
+            "customer_id": string;
+            /**
+             * A value that is the same for every saved copy of one card number at this merchant
+             * and environment, so you can spot duplicates. It doesn't identify the card anywhere
+             * else. A card added through Apple Pay or Google Pay can have a different fingerprint
+             * from the same card typed in.
+             */
+            "fingerprint"?: string;
+            /**
+             * Whether this is the customer's default payment method, the one
+             * Customer.default_payment_method_id names. Change the default with PATCH
+             * /v1/customers/{customer_id}; that sends customer.updated, not a payment method
+             * event. Existing subscriptions keep their payment_method_id.
+             */
+            "is_default": boolean;
+            /**
+             * Removal is in progress. Show this card as Removing and offer retry with DELETE
+             * /v1/payment-methods/{payment_method_id}, or DELETE
+             * /v1/me/payment-methods/{payment_method_id} for buyers. Do not offer it for a new
+             * payment, subscription, or default. Flint retries abandoned removals automatically.
+             */
+            "is_removing": boolean;
+            /**
+             * The reason a card setup failed, when Flint has recorded it. A summary of why a
+             * payment attempt failed, with a normalized error code, a message, the failure time,
+             * and remediation.
+             */
+            "last_payment_error"?: PaymentErrorSummary;
+            /**
+             * ID of the merchant this resource belongs to. Example:
+             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+             */
+            "merchant_id": string;
+            /**
+             * Unique identifier for this payment method, prefixed `pm_`. Example:
+             * "pm_01KEZF7C0034B248TXXE4NXYFZ".
+             */
+            "payment_method_id": string;
+            /**
+             * Where the buyer saved this payment method. Returned on /v1/me/payment-methods
+             * responses when Flint wallet support is enabled. Accept future values. Value enum:
+             * "flint", "store".
+             */
+            "saved_with"?: "flint" | "store" | (string & {});
+            /**
+             * The saved card lifecycle. Offer the card for a new payment only when status is
+             * active and is_removing is false. Treat any other status as not chargeable, including
+             * values added later. Value enum: "pending", "active", "expired", "archived",
+             * "failed", "locked".
+             */
+            "status": "pending" | "active" | "expired" | "archived" | "failed" | "locked" | (string & {});
+            /** Kind of payment method. Value enum: "card". */
+            "type": "card" | (string & {});
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "updated_at": string;
+            /**
+             * When Flint may charge the payment method. off_session payment methods can pay
+             * subscriptions, automatic invoices, and other charges without the buyer, and can be a
+             * customer's default. on_session payment methods were saved by the buyer in checkout
+             * for faster checkout at this merchant; Flint charges them only in checkouts the buyer
+             * completes and refuses them for any charge without the buyer and as a default.
+             * Payment methods saved before usage existed are off_session. Value enum:
+             * "on_session", "off_session".
+             */
+            "usage": "on_session" | "off_session" | (string & {});
+        };
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. card (Optional): {@link
+         * CardDetailsPreviousAttributes} or null. Brand, expiry and last four digits. Present when
+         * `type` is `card`. card.anyOf[1] (Value): {@link CardDetailsPreviousAttributes}.
+         * card.anyOf[2] (Value): null. consent (Optional): {@link
+         * PaymentMethodConsentPreviousAttributes} or null. Recorded consent for the card save.
+         * Null when Flint has no recorded wording for this card. consent.anyOf[1] (Value): {@link
+         * PaymentMethodConsentPreviousAttributes}. consent.anyOf[2] (Value): null. created_at
+         * (Optional): string or null. RFC3339 timestamp. created_at.anyOf[1] (Value): string.
+         * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * created_at.anyOf[2] (Value): null. customer (Optional): {@link
+         * ExpandedCustomerSummaryPreviousAttributes} or null. Present only when `expand` includes
+         * `customer`; `null` when expanded and there is no related customer. customer.anyOf[1]
+         * (Value): {@link ExpandedCustomerSummaryPreviousAttributes}. customer.anyOf[2] (Value):
+         * null. customer_id (Optional): string or null. Customer this payment method belongs to.
+         * customer_id.anyOf[1] (Value): string. Customer this payment method belongs to. Example:
+         * "cus_01KEZF7C006X9JK6NZNA2SM9XD". customer_id.anyOf[2] (Value): null. fingerprint
+         * (Optional): string or null. A value that is the same for every saved copy of one card
+         * number at this merchant and environment, so you can spot duplicates. It doesn't identify
+         * the card anywhere else. A card added through Apple Pay or Google Pay can have a
+         * different fingerprint from the same card typed in. fingerprint.anyOf[1] (Value): string.
+         * A value that is the same for every saved copy of one card number at this merchant and
+         * environment, so you can spot duplicates. It doesn't identify the card anywhere else. A
+         * card added through Apple Pay or Google Pay can have a different fingerprint from the
+         * same card typed in. fingerprint.anyOf[2] (Value): null. is_default (Optional): boolean
+         * or null. Whether this is the customer's default payment method, the one
+         * Customer.default_payment_method_id names. Change the default with PATCH
+         * /v1/customers/{customer_id}; that sends customer.updated, not a payment method event.
+         * Existing subscriptions keep their payment_method_id. is_default.anyOf[1] (Value):
+         * boolean. Whether this is the customer's default payment method, the one
+         * Customer.default_payment_method_id names. Change the default with PATCH
+         * /v1/customers/{customer_id}; that sends customer.updated, not a payment method event.
+         * Existing subscriptions keep their payment_method_id. is_default.anyOf[2] (Value): null.
+         * is_removing (Optional): boolean or null. Removal is in progress. Show this card as
+         * Removing and offer retry with DELETE /v1/payment-methods/{payment_method_id}, or DELETE
+         * /v1/me/payment-methods/{payment_method_id} for buyers. Do not offer it for a new
+         * payment, subscription, or default. Flint retries abandoned removals automatically.
+         * is_removing.anyOf[1] (Value): boolean. Removal is in progress. Show this card as
+         * Removing and offer retry with DELETE /v1/payment-methods/{payment_method_id}, or DELETE
+         * /v1/me/payment-methods/{payment_method_id} for buyers. Do not offer it for a new
+         * payment, subscription, or default. Flint retries abandoned removals automatically.
+         * is_removing.anyOf[2] (Value): null. last_payment_error (Optional): {@link
+         * PaymentErrorSummaryPreviousAttributes} or null. The reason a card setup failed, when
+         * Flint has recorded it. last_payment_error.anyOf[1] (Value): {@link
+         * PaymentErrorSummaryPreviousAttributes}. last_payment_error.anyOf[2] (Value): null.
+         * merchant_id (Optional): string or null. ID of the merchant this resource belongs to.
+         * merchant_id.anyOf[1] (Value): string. ID of the merchant this resource belongs to.
+         * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null.
+         * payment_method_id (Optional): string or null. Unique identifier for this payment method,
+         * prefixed `pm_`. payment_method_id.anyOf[1] (Value): string. Unique identifier for this
+         * payment method, prefixed `pm_`. Example: "pm_01KEZF7C0034B248TXXE4NXYFZ".
+         * payment_method_id.anyOf[2] (Value): null. saved_with (Optional): string or null. Where
+         * the buyer saved this payment method. Returned on /v1/me/payment-methods responses when
+         * Flint wallet support is enabled. Accept future values. Value enum: "flint", "store".
+         * saved_with.anyOf[1] (Value): string. Where the buyer saved this payment method. Returned
+         * on /v1/me/payment-methods responses when Flint wallet support is enabled. Accept future
+         * values. Value enum: "flint", "store". saved_with.anyOf[2] (Value): null. status
+         * (Optional): string or null. The saved card lifecycle. Offer the card for a new payment
+         * only when status is active and is_removing is false. Treat any other status as not
+         * chargeable, including values added later. Value enum: "pending", "active", "expired",
+         * "archived", "failed", "locked". status.anyOf[1] (Value): string. The saved card
+         * lifecycle. Offer the card for a new payment only when status is active and is_removing
+         * is false. Treat any other status as not chargeable, including values added later. Value
+         * enum: "pending", "active", "expired", "archived", "failed", "locked". status.anyOf[2]
+         * (Value): null. type (Optional): string or null. Kind of payment method. Value enum:
+         * "card". type.anyOf[1] (Value): string. Kind of payment method. Value enum: "card".
+         * type.anyOf[2] (Value): null. updated_at (Optional): string or null. RFC3339 timestamp.
+         * updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. usage (Optional): string or
+         * null. When Flint may charge the payment method. off_session payment methods can pay
+         * subscriptions, automatic invoices, and other charges without the buyer, and can be a
+         * customer's default. on_session payment methods were saved by the buyer in checkout for
+         * faster checkout at this merchant; Flint charges them only in checkouts the buyer
+         * completes and refuses them for any charge without the buyer and as a default. Payment
+         * methods saved before usage existed are off_session. Value enum: "on_session",
+         * "off_session". usage.anyOf[1] (Value): string. When Flint may charge the payment method.
+         * off_session payment methods can pay subscriptions, automatic invoices, and other charges
+         * without the buyer, and can be a customer's default. on_session payment methods were
+         * saved by the buyer in checkout for faster checkout at this merchant; Flint charges them
+         * only in checkouts the buyer completes and refuses them for any charge without the buyer
+         * and as a default. Payment methods saved before usage existed are off_session. Value
+         * enum: "on_session", "off_session". usage.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * Brand, expiry and last four digits. Present when `type` is `card`. anyOf[1] (Value):
+             * {@link CardDetailsPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "card"?: ((CardDetailsPreviousAttributes) | (null));
+            /**
+             * Recorded consent for the card save. Null when Flint has no recorded wording for this
+             * card. anyOf[1] (Value): {@link PaymentMethodConsentPreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "consent"?: ((PaymentMethodConsentPreviousAttributes) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * Present only when `expand` includes `customer`; `null` when expanded and there is no
+             * related customer. anyOf[1] (Value): {@link
+             * ExpandedCustomerSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
+            /**
+             * Customer this payment method belongs to. anyOf[1] (Value): string. Customer this
+             * payment method belongs to. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". anyOf[2]
+             * (Value): null.
+             */
+            "customer_id"?: ((string) | (null));
+            /**
+             * A value that is the same for every saved copy of one card number at this merchant
+             * and environment, so you can spot duplicates. It doesn't identify the card anywhere
+             * else. A card added through Apple Pay or Google Pay can have a different fingerprint
+             * from the same card typed in. anyOf[1] (Value): string. A value that is the same for
+             * every saved copy of one card number at this merchant and environment, so you can
+             * spot duplicates. It doesn't identify the card anywhere else. A card added through
+             * Apple Pay or Google Pay can have a different fingerprint from the same card typed
+             * in. anyOf[2] (Value): null.
+             */
+            "fingerprint"?: ((string) | (null));
+            /**
+             * Whether this is the customer's default payment method, the one
+             * Customer.default_payment_method_id names. Change the default with PATCH
+             * /v1/customers/{customer_id}; that sends customer.updated, not a payment method
+             * event. Existing subscriptions keep their payment_method_id. anyOf[1] (Value):
+             * boolean. Whether this is the customer's default payment method, the one
+             * Customer.default_payment_method_id names. Change the default with PATCH
+             * /v1/customers/{customer_id}; that sends customer.updated, not a payment method
+             * event. Existing subscriptions keep their payment_method_id. anyOf[2] (Value): null.
+             */
+            "is_default"?: ((boolean) | (null));
+            /**
+             * Removal is in progress. Show this card as Removing and offer retry with DELETE
+             * /v1/payment-methods/{payment_method_id}, or DELETE
+             * /v1/me/payment-methods/{payment_method_id} for buyers. Do not offer it for a new
+             * payment, subscription, or default. Flint retries abandoned removals automatically.
+             * anyOf[1] (Value): boolean. Removal is in progress. Show this card as Removing and
+             * offer retry with DELETE /v1/payment-methods/{payment_method_id}, or DELETE
+             * /v1/me/payment-methods/{payment_method_id} for buyers. Do not offer it for a new
+             * payment, subscription, or default. Flint retries abandoned removals automatically.
+             * anyOf[2] (Value): null.
+             */
+            "is_removing"?: ((boolean) | (null));
+            /**
+             * The reason a card setup failed, when Flint has recorded it. anyOf[1] (Value): {@link
+             * PaymentErrorSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "last_payment_error"?: ((PaymentErrorSummaryPreviousAttributes) | (null));
+            /**
+             * ID of the merchant this resource belongs to. anyOf[1] (Value): string. ID of the
+             * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+             * anyOf[2] (Value): null.
+             */
+            "merchant_id"?: ((string) | (null));
+            /**
+             * Unique identifier for this payment method, prefixed `pm_`. anyOf[1] (Value): string.
+             * Unique identifier for this payment method, prefixed `pm_`. Example:
+             * "pm_01KEZF7C0034B248TXXE4NXYFZ". anyOf[2] (Value): null.
+             */
+            "payment_method_id"?: ((string) | (null));
+            /**
+             * Where the buyer saved this payment method. Returned on /v1/me/payment-methods
+             * responses when Flint wallet support is enabled. Accept future values. Value enum:
+             * "flint", "store". anyOf[1] (Value): string. Where the buyer saved this payment
+             * method. Returned on /v1/me/payment-methods responses when Flint wallet support is
+             * enabled. Accept future values. Value enum: "flint", "store". anyOf[2] (Value): null.
+             */
+            "saved_with"?: (("flint" | "store" | (string & {})) | (null));
+            /**
+             * The saved card lifecycle. Offer the card for a new payment only when status is
+             * active and is_removing is false. Treat any other status as not chargeable, including
+             * values added later. Value enum: "pending", "active", "expired", "archived",
+             * "failed", "locked". anyOf[1] (Value): string. The saved card lifecycle. Offer the
+             * card for a new payment only when status is active and is_removing is false. Treat
+             * any other status as not chargeable, including values added later. Value enum:
+             * "pending", "active", "expired", "archived", "failed", "locked". anyOf[2] (Value):
+             * null.
+             */
+            "status"?: (("pending" | "active" | "expired" | "archived" | "failed" | "locked" | (string & {})) | (null));
+            /**
+             * Kind of payment method. Value enum: "card". anyOf[1] (Value): string. Kind of
+             * payment method. Value enum: "card". anyOf[2] (Value): null.
+             */
+            "type"?: (("card" | (string & {})) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * When Flint may charge the payment method. off_session payment methods can pay
+             * subscriptions, automatic invoices, and other charges without the buyer, and can be a
+             * customer's default. on_session payment methods were saved by the buyer in checkout
+             * for faster checkout at this merchant; Flint charges them only in checkouts the buyer
+             * completes and refuses them for any charge without the buyer and as a default.
+             * Payment methods saved before usage existed are off_session. Value enum:
+             * "on_session", "off_session". anyOf[1] (Value): string. When Flint may charge the
+             * payment method. off_session payment methods can pay subscriptions, automatic
+             * invoices, and other charges without the buyer, and can be a customer's default.
+             * on_session payment methods were saved by the buyer in checkout for faster checkout
+             * at this merchant; Flint charges them only in checkouts the buyer completes and
+             * refuses them for any charge without the buyer and as a default. Payment methods
+             * saved before usage existed are off_session. Value enum: "on_session", "off_session".
+             * anyOf[2] (Value): null.
+             */
+            "usage"?: (("on_session" | "off_session" | (string & {})) | (null));
+        });
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "payment_method.updated". */
+    "event_type"?: "payment_method.updated";
+});
+/**
+ * The payment method setup result, with `client_setup` for Stripe.js collection or issuer
+ * authentication. A declined setup has status `failed` and returns `last_payment_error`. A
+ * customer's saved payment details.
+ */
+export type PaymentMethodWithSetup = (Exclude<PaymentMethod & object, readonly unknown[]>)
+    & ({
+    /**
+     * Stripe.js collection configuration or an issuer authentication action. Stripe.js setup
+     * authority returned while saving a payment method. Follow its stripe_js_call now.
+     * setup_collection is guidance instead and never carries a secret.
+     */
+    "client_setup"?: StripeClientSetup;
+    /**
+     * Wording to show the buyer before they submit this card setup. Present when Flint supplies
+     * the wording. After the card becomes active, consent records the wording and when the buyer
+     * submitted it.
+     */
+    "setup_consent_text"?: string;
+});
+export type PaymentMethodsCreateParams = (InputValue<SavePaymentMethodRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type PaymentMethodsDeleteParams = DisputesAcceptParams;
+export type PaymentMethodsGetParams = {
+    /**
+     * Include related objects in the response. Supported expansions: customer. Expansion requires
+     * payments.payment_methods.read plus customers.read. Limits: at most 10 unique expand paths
+     * per request. Checkout session credentials cannot use expand on this route. [] enum:
+     * "customer". Value enum: "customer". anyOf[1] (Value): Array of string. [] enum: "customer".
+     * anyOf[1][] (Value): string. Value enum: "customer". anyOf[2] (Value): string. Value enum:
+     * "customer".
+     */
+    "expand"?: InputValue<("customer") | readonly ("customer")[]>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type PaymentMethodsListParams = {
+    /**
+     * Optional Flint customer ID filter. pattern: ^cus_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id"?: InputValue<string>;
+    /**
+     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
+     * 100. Default: 20.
+     */
+    "page_size"?: InputValue<number>;
+    /**
+     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
+     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
+     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
+     * invalid, expired, or mismatched token returns a validation error.
+     */
+    "page_token"?: InputValue<string>;
+    /**
+     * Filter by payment method type. Values are trimmed and deduplicated in first-seen order;
+     * empty or unknown entries are rejected. Values within this filter are ORed; separate filters
+     * are ANDed. [] enum: "card". Value enum: "card". anyOf[1] (Value): Array of string. minItems:
+     * 1. [] enum: "card". anyOf[1][] (Value): string. Value enum: "card". anyOf[2] (Value):
+     * string. Value enum: "card".
+     */
+    "type"?: InputValue<("card") | readonly ("card")[]>;
+    /**
+     * Filter by status. Omitted, the list leaves out archived rows; name archived to include them.
+     * Values are trimmed and deduplicated in first-seen order; empty or unknown entries are
+     * rejected. Values within this filter are ORed; separate filters are ANDed. [] enum:
+     * "pending", "active", "expired", "archived", "failed", "locked". Value enum: "pending",
+     * "active", "expired", "archived", "failed", "locked". anyOf[1] (Value): Array of string.
+     * minItems: 1. [] enum: "pending", "active", "expired", "archived", "failed", "locked".
+     * anyOf[1][] (Value): string. Value enum: "pending", "active", "expired", "archived",
+     * "failed", "locked". anyOf[2] (Value): string. Value enum: "pending", "active", "expired",
+     * "archived", "failed", "locked".
+     */
+    "status"?: InputValue<("pending" | "active" | "expired" | "archived" | "failed" | "locked")
+        | readonly ("pending" | "active" | "expired" | "archived" | "failed" | "locked")[]>;
+    /**
+     * Filter by usage: off_session payment methods can be charged without the buyer; on_session
+     * ones were saved by buyers for faster checkout. Values are trimmed and deduplicated in
+     * first-seen order; empty or unknown entries are rejected. Values within this filter are ORed;
+     * separate filters are ANDed. [] enum: "on_session", "off_session". Value enum: "on_session",
+     * "off_session". anyOf[1] (Value): Array of string. minItems: 1. [] enum: "on_session",
+     * "off_session". anyOf[1][] (Value): string. Value enum: "on_session", "off_session". anyOf[2]
+     * (Value): string. Value enum: "on_session", "off_session".
+     */
+    "usage"?: InputValue<("on_session" | "off_session") | readonly ("on_session" | "off_session")[]>;
+    /** Inclusive lower bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "created_after"?: InputValue<string | globalThis.Date>;
+    /** Exclusive upper bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "created_before"?: InputValue<string | globalThis.Date>;
+    /**
+     * Include related objects in the response. Supported expansions: customer. Include the
+     * requested related resources using scoped batch reads for this page. Each relationship
+     * requires its existing target read scopes. Expansion changes the representation without
+     * changing pagination tokens. Limits: at most 10 unique expand paths per request. Checkout
+     * session credentials cannot use expand on this route. [] enum: "customer". Value enum:
+     * "customer". anyOf[1] (Value): Array of string. [] enum: "customer". anyOf[1][] (Value):
+     * string. Value enum: "customer". anyOf[2] (Value): string. Value enum: "customer".
+     */
+    "expand"?: InputValue<("customer") | readonly ("customer")[]>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type PaymentMethodsSimulateParams = (InputValue<SimulatePaymentMethodRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+/**
+ * An applied component of the processing fee. Amounts sum exactly to processing_fee_money. percent
+ * and basis_money show how a percentage part was calculated.
+ */
+export type PaymentProcessingFeeDetail = {
+    /**
+     * This component's amount, in the payment currency. Monetary amount represented as integer
+     * minor units plus an ISO 4217 currency code.
+     */
+    "amount_money": MoneyValue;
+    /**
+     * The amount percent applied to, in the payment currency. Present exactly when percent is.
+     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "basis_money"?: MoneyValue;
+    /**
+     * The rate this component charged, in percent. A value of 3.79 means 3.79%. The rate comes
+     * from when Flint priced the payment and can differ from your current rates. Present only when
+     * amount_money equals basis_money times the rate divided by 100, rounded half up. Fixed
+     * components and tiered rates always omit percent and basis_money. Both fields are also absent
+     * when a minimum, cap, or split concession adjusted the component's amount. minimum: 0.
+     * maximum: 100. multipleOf: 0.0001.
+     */
+    "percent"?: number;
+    /**
+     * Applied fee component: base percentage, international card, manual entry, currency
+     * conversion, fixed amount, or Tap to Pay. Value enum: "base", "international_card",
+     * "manual_entry", "currency_conversion", "fixed", "tap_to_pay".
+     */
+    "type": "base"
+        | "international_card"
+        | "manual_entry"
+        | "currency_conversion"
+        | "fixed"
+        | "tap_to_pay"
+        | (string & {});
+};

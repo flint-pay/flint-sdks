@@ -1,15 +1,7 @@
 [Model index](../MODELS.md)
 
-# PaymentMethodFailedInstalledMerchantsEvent to PayoutReversedMerchantEvent
+# PaymentRefund to PayoutTraceID
 
-- [PaymentMethodFailedInstalledMerchantsEvent](PaymentMethodFailedInstalledMerchantsEvent.md)
-- [PaymentMethodFailedMerchantEvent](PaymentMethodFailedMerchantEvent.md)
-- [PaymentMethodListResponse](PaymentMethodListResponse.md)
-- [PaymentMethodResponse](PaymentMethodResponse.md)
-- [PaymentMethodUpdatedInstalledMerchantsEvent](PaymentMethodUpdatedInstalledMerchantsEvent.md)
-- [PaymentMethodUpdatedMerchantEvent](PaymentMethodUpdatedMerchantEvent.md)
-- [PaymentMethodWithSetup](PaymentMethodWithSetup.md)
-- [PaymentProcessingFeeDetail](PaymentProcessingFeeDetail.md)
 - [PaymentRefund](PaymentRefund.md)
 - [PaymentRefundPreviousAttributes](PaymentRefundPreviousAttributes.md)
 - [PaymentReview](PaymentReview.md)
@@ -102,4 +94,12 @@
 - [PayoutResponse](PayoutResponse.md)
 - [PayoutReversedInstalledMerchantsEvent](PayoutReversedInstalledMerchantsEvent.md)
 - [PayoutReversedMerchantEvent](PayoutReversedMerchantEvent.md)
+- [PayoutSettings](PayoutSettings.md)
+- [PayoutSettingsAutomaticIntervalChange](PayoutSettingsAutomaticIntervalChange.md)
+- [PayoutSettingsResponse](PayoutSettingsResponse.md)
+- [PayoutSettingsUpdatedInstalledMerchantsEvent](PayoutSettingsUpdatedInstalledMerchantsEvent.md)
+- [PayoutSettingsUpdatedMerchantEvent](PayoutSettingsUpdatedMerchantEvent.md)
+- [PayoutSucceededInstalledMerchantsEvent](PayoutSucceededInstalledMerchantsEvent.md)
+- [PayoutSucceededMerchantEvent](PayoutSucceededMerchantEvent.md)
+- [PayoutTraceID](PayoutTraceID.md)
 

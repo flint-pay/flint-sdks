@@ -245,10 +245,6 @@ Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attrib
 
 Declared alternatives: [SubscriptionActivatedMerchantEventDataPreviousAttributes.gift_recipient](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributesgift_recipient).
 
-### SubscriptionActivatedMerchantEvent.data fields 1.previous_attributes.has_replacement_renewal_card
-
-Declared alternatives: [SubscriptionActivatedMerchantEventDataPreviousAttributes.has_replacement_renewal_card](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributeshas_replacement_renewal_card).
-
 ### SubscriptionActivatedMerchantEvent.data fields 1.previous_attributes.idempotency_key
 
 Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.active_payment_attempt variant 1.idempotency_key](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesactive_payment_attempt-variant-1idempotency_key).

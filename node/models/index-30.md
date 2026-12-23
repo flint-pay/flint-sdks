@@ -1,15 +1,7 @@
 [Model index](../MODELS.md)
 
-# PaymentIntentPaymentFailedInstalledMerchantsEvent to PaymentMethodDomainResponse
+# PaymentIntentRequiresActionInstalledMerchantsEvent to PaymentProcessingFeeDetail
 
-- [PaymentIntentPaymentFailedInstalledMerchantsEvent](PaymentIntentPaymentFailedInstalledMerchantsEvent.md)
-- [PaymentIntentPaymentFailedMerchantEvent](PaymentIntentPaymentFailedMerchantEvent.md)
-- [PaymentIntentPlatformFee](PaymentIntentPlatformFee.md)
-- [PaymentIntentPlatformFeePreviousAttributes](PaymentIntentPlatformFeePreviousAttributes.md)
-- [PaymentIntentProcessingInstalledMerchantsEvent](PaymentIntentProcessingInstalledMerchantsEvent.md)
-- [PaymentIntentProcessingMerchantEvent](PaymentIntentProcessingMerchantEvent.md)
-- [PaymentIntentRead](PaymentIntentRead.md)
-- [PaymentIntentReadResponse](PaymentIntentReadResponse.md)
 - [PaymentIntentRequiresActionInstalledMerchantsEvent](PaymentIntentRequiresActionInstalledMerchantsEvent.md)
 - [PaymentIntentRequiresActionMerchantEvent](PaymentIntentRequiresActionMerchantEvent.md)
 - [PaymentIntentRequiresCaptureInstalledMerchantsEvent](PaymentIntentRequiresCaptureInstalledMerchantsEvent.md)
@@ -102,4 +94,12 @@
 - [PaymentMethodDomainListResponse](PaymentMethodDomainListResponse.md)
 - [PaymentMethodDomainPaymentOptionStatus](PaymentMethodDomainPaymentOptionStatus.md)
 - [PaymentMethodDomainResponse](PaymentMethodDomainResponse.md)
+- [PaymentMethodFailedInstalledMerchantsEvent](PaymentMethodFailedInstalledMerchantsEvent.md)
+- [PaymentMethodFailedMerchantEvent](PaymentMethodFailedMerchantEvent.md)
+- [PaymentMethodListResponse](PaymentMethodListResponse.md)
+- [PaymentMethodResponse](PaymentMethodResponse.md)
+- [PaymentMethodUpdatedInstalledMerchantsEvent](PaymentMethodUpdatedInstalledMerchantsEvent.md)
+- [PaymentMethodUpdatedMerchantEvent](PaymentMethodUpdatedMerchantEvent.md)
+- [PaymentMethodWithSetup](PaymentMethodWithSetup.md)
+- [PaymentProcessingFeeDetail](PaymentProcessingFeeDetail.md)
 

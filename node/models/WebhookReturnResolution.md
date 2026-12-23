@@ -2,7 +2,7 @@
 
 ## WebhookReturnResolution
 
-The return resolution snapshot, without expansions.
+The resource snapshot, without expansions. Webhooks omit these fields: `dispute_covered_money`.
 
 
 
@@ -26,7 +26,6 @@ The return resolution snapshot, without expansions.
 | `created_by` | Required | [ReturnActor](../models/ReturnActor.md#returnactor) | Who created the resolution. Who performed a return action: a buyer, merchant, integration, or the system, with an optional ID. |
 | `credit_adjustment_money` | Required | [MoneyValue](../models/MoneyValue.md#moneyvalue) | Credits added by the resolution's adjustments. Monetary amount represented as integer minor units plus an ISO 4217 currency code. `credit_adjustment_money`: [field definitions](../models/BuyerReturnResolution.md#buyerreturnresolutioncredit_adjustment_money). |
 | `deduction_money` | Required | [MoneyValue](../models/MoneyValue.md#moneyvalue) | Deductions taken by the resolution's adjustments, such as a restocking fee. Monetary amount represented as integer minor units plus an ISO 4217 currency code. `deduction_money`: [field definitions](../models/BuyerReturnResolution.md#buyerreturnresolutiondeduction_money). |
-| `dispute_covered_money` | Optional | [MoneyValue](../models/MoneyValue.md#moneyvalue) or null | Refund entitlement already covered by a lost dispute or bank return. Null until execution. `dispute_covered_money`: [declared alternatives](../models/ReturnResolution.md#returnresolutiondispute_covered_money). |
 | `execution_blockers` | Required | Array of [ReturnResolutionExecutionBlocker](../models/ReturnResolutionExecutionBlocker.md#returnresolutionexecutionblocker) | What a confirmed resolution is still waiting for. Empty when nothing is. |
 | `external_reference_id` | Optional | string | Caller-owned identifier for this resource in an external system. maxLength: `255`. Example: `"warehouse-1842"`. |
 | `failure_code` | Optional | string | Reason code for a failed Return resolution, when available. refund_payment_balance_unavailable means the original payments cannot fund the resolution; check for disputes and previous refunds before adjusting the resolution. refund_payment_disputed means a dispute blocked the refund. Retry after the dispute closes in your favor. refund_line_value_unavailable means another refund already returned part of an order line, so retrying cannot succeed; cancel the resolution and resolve the line for fewer units or without a refund. replacement_fulfillment_canceled means the replacement Order's fulfillment was canceled, so it won't be sent. gift_card_refund_destination_required means the original gift card cannot accept the refund; retry with gift_card_refund_destination set to new_gift_card. store_credit_unavailable means the original payment cannot fund store credit; cancel the resolution and create a refund resolution. Values: [13 declared values](BuyerReturnResolution.md#buyerreturnresolution-failure_code-values). |
@@ -70,10 +69,6 @@ Field definitions: [BuyerReturnResolution.credit_adjustment_money](../models/Buy
 ### WebhookReturnResolution.deduction_money
 
 Field definitions: [BuyerReturnResolution.deduction_money](../models/BuyerReturnResolution.md#buyerreturnresolutiondeduction_money).
-
-### WebhookReturnResolution.dispute_covered_money
-
-Declared alternatives: [ReturnResolution.dispute_covered_money](../models/ReturnResolution.md#returnresolutiondispute_covered_money).
 
 ### WebhookReturnResolution.metadata
 

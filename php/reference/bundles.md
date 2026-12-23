@@ -36,7 +36,7 @@ Body model: [CreateBundleRequestInput](../models/CreateBundleRequestInput.md#cre
 | `name` | Required | string | Bundle name shown to buyers. Surrounding whitespace is trimmed before length validation. A supplied value cannot be blank; use null where clearing is supported. minLength: `1`. maxLength: `255`. |
 | `sku` | Optional | string | Stock keeping unit assigned to this sellable item. minLength: `1`. maxLength: `100`. |
 | `status` | Optional | string | Whether the bundle is active or inactive. Defaults to active; an active bundle requires components. Default: `"active"`. Values: `"active"`, `"inactive"`. |
-| `unit_price_money` | Required | [MoneyValueInput](../models/DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemVariantGiftCardPurchaseFaceValueMoney.md#deliverypreviewresponsedatadeliveryoptionslineitemsitemvariantgiftcardpurchasefacevaluemoney) | Price charged for one unit, in the currency's smallest unit. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
+| `unit_price_money` | Required | [MoneyValueInput](../models/CreateReturnPreviewResponseDataEligibilityResolutionRefundShortfallMoney.md#createreturnpreviewresponsedataeligibilityresolutionrefundshortfallmoney) | Price charged for one unit, in the currency's smallest unit. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
 
 #### Response
 
@@ -361,7 +361,7 @@ Body model: [UpdateBundleRequestInput](../models/UpdateBundleRequestInput.md#upd
 | `name` | Optional | string | Bundle name shown to buyers. Surrounding whitespace is trimmed before length validation. A supplied value cannot be blank; use null where clearing is supported. minLength: `1`. maxLength: `255`. |
 | `sku` | Optional | string or null | Send null to clear it. minLength: `1`. maxLength: `100`. |
 | `status` | Optional | string | Whether the bundle is active or inactive. An inactive bundle cannot be sold. Values: `"active"`, `"inactive"`. |
-| `unit_price_money` | Optional | [MoneyValueInput](../models/DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemVariantGiftCardPurchaseFaceValueMoney.md#deliverypreviewresponsedatadeliveryoptionslineitemsitemvariantgiftcardpurchasefacevaluemoney) | Price charged for one unit, in the currency's smallest unit. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
+| `unit_price_money` | Optional | [MoneyValueInput](../models/CreateReturnPreviewResponseDataEligibilityResolutionRefundShortfallMoney.md#createreturnpreviewresponsedataeligibilityresolutionrefundshortfallmoney) | Price charged for one unit, in the currency's smallest unit. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
 
 #### Response
 

@@ -6,12 +6,13 @@ namespace Flint;
  * @property-read ?string $background_color
  * @property-read ?int $corner_radius
  * @property-read ?string $font_family
+ * @property-read ?string $header_style
  * @property-read ?string $primary_color
  * @property-read ?string $text_color
  * @property-read ?string $title
  * Presence-aware response; omitted optional fields return null. */
 final class CheckoutTheme extends Model {
-    /** @param array{'accent_color'?: string, 'background_color'?: string, 'corner_radius'?: int, 'font_family'?: string, 'primary_color'?: string, 'text_color'?: string, 'title'?: string, ...}|object $values */
+    /** @param array{'accent_color'?: string, 'background_color'?: string, 'corner_radius'?: int, 'font_family'?: string, 'header_style'?: string, 'primary_color'?: string, 'text_color'?: string, 'title'?: string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CheckoutTheme')); }
     /** Accent color, from the session or link theme, or from branding settings. maxLength: 50.
      * @return ?string
@@ -33,6 +34,11 @@ final class CheckoutTheme extends Model {
      */
     public function getFontFamily(): ?string { return $this->get('font_family'); }
     public function hasFontFamily(): bool { return $this->has('font_family'); }
+    /** Header style from branding settings. Returned on checkout sessions and public payment links and shops. Omitted for icon_and_name. A checkout session keeps the style it took at creation. Public payment links and shops use the current setting. Value enum: "icon_and_name", "logo".
+     * @return ?string
+     */
+    public function getHeaderStyle(): ?string { return $this->get('header_style'); }
+    public function hasHeaderStyle(): bool { return $this->has('header_style'); }
     /** Primary color, from the session or link theme, or from branding settings. maxLength: 50.
      * @return ?string
      */

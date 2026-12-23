@@ -1,1 +1,1 @@
-{"shared":"ReturnReplacementTaxRequest","dependencies":["MoneyValue","OrderDraftLineItemTaxCalculationRequestModel","OrderDraftTaxComponentRequestModel","OrderDraftTaxJurisdictionRequestModel","ReturnReplacementTaxRequest"]}
+{"shared":"OrderDraftLineItemTaxRequestModel","dependencies":["MoneyValue","OrderDraftLineItemTaxCalculationRequestModel","OrderDraftLineItemTaxRequestModel","OrderDraftTaxComponentRequestModel","OrderDraftTaxJurisdictionRequestModel"]}

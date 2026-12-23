@@ -28,7 +28,7 @@ final class ReturnExchangeVariantInput extends Model {
      */
     public function getUnitPriceMoney(): mixed { return $this->get('unit_price_money'); }
     public function hasUnitPriceMoney(): bool { return $this->has('unit_price_money'); }
-    /** Catalog variant ID to send as requested_variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+    /** Catalog variant ID to send as requested_variant_id. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
      * @return string
      * @throws SdkError When variant_id is omitted; use hasVariantId() or valueOrDefault().
      */

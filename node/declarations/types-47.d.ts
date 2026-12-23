@@ -1,7 +1,4 @@
 import type { InputValue } from '../runtime.js';
-import type { RenewSubscriptionRequestInput } from './types-67.js';
-import type { ResourceVersionRequestInput, ResponseMeta } from './types-68.js';
-import type { SaveMeGiftCardRequestInput } from './types-73.js';
 import type { SkipMeSubscriptionCycleRequestInput } from './types-75.js';
 import type { UpdateCustomerAddressRequestInput, UpdateCustomerEmailPreferencesRequestInput } from './types-82.js';
 import type { UpdateMeRequestInput, UpdateMeSubscriptionLineItemRequestInput, UpdateMeSubscriptionRequestInput } from './types-83.js';
@@ -9,28 +6,24 @@ import type { Address, AddressPreviousAttributes } from './types-0.js';
 import type { ImageAttachment, ImageAttachmentPreviousAttributes } from './types-33.js';
 import type { MetadataMap, MerchantWebhookEnvelope } from './types-48.js';
 import type { PaymentsAccount, PaymentsAccountPreviousAttributes } from './types-60.js';
+import type { ResponseMeta } from './types-68.js';
 import type { DisputeResponseSessionStripeAccountSession } from './types-27.js';
 import type { MoneyValue, MoneyValuePreviousAttributes } from './types-49.js';
 import type { DisputesAcceptParams } from './types-28.js';
-import type { CapabilityReadiness, CapabilityReadinessPreviousAttributes } from './types-6.js';
-import type { ReadinessAxis, ReadinessAxisPreviousAttributes } from './types-65.js';
+import type { CapabilityReadiness, CapabilityReadinessPreviousAttributes } from './types-5.js';
 import type {
+    ReadinessAxis,
     ReadinessRecommendation,
     ReadinessRequirements,
+    ReadinessAxisPreviousAttributes,
     ReadinessRecommendationPreviousAttributes,
     ReadinessRequirementsPreviousAttributes
-} from './types-66.js';
+} from './types-65.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { WebhookMerchant } from './types-86.js';
 import type { PlatformFeeCap } from './types-61.js';
-export type MeReleaseLicenseKeyActivationParams = {};
-export type MeRemoveGiftCardParams = {};
-export type MeRenewSubscriptionParams = (InputValue<RenewSubscriptionRequestInput>);
-export type MeResendLicenseKeyParams = {};
-export type MeResumeSubscriptionParams = (InputValue<ResourceVersionRequestInput>);
-export type MeRevokeRememberedBuyerParams = {};
-export type MeRevokeSessionParams = {};
-export type MeSaveGiftCardParams = (SaveMeGiftCardRequestInput);
+import type { LicenseKeyVersionRequestInput } from './types-42.js';
+import type { CreateMerchantSignupRequestInput } from './types-12.js';
 export type MeSendOrderReceiptParams = {};
 export type MeSkipSubscriptionCycleParams = (InputValue<SkipMeSubscriptionCycleRequestInput>);
 export type MeUpdateAddressParams = (InputValue<UpdateCustomerAddressRequestInput>);
@@ -137,16 +130,14 @@ export type Merchant = {
     /** Support page shown to buyers. */
     "support_url"?: string;
     /**
-     * Business IANA time zone, such as America/New_York. If no zone is saved, GET /v1/merchant
-     * returns a zone inferred from live business geography when one is available, and omits the
-     * field otherwise. Existing resources keep their saved time zone.
+     * Business IANA time zone, such as America/New_York. When none was set, Flint saves the zone
+     * it infers from live business geography (the business address, the live tax legal address, a
+     * live Location, or the live payments account country) as soon as it can. Until a zone is
+     * saved, GET /v1/merchant returns the zone Flint infers and uses for reporting, and merchant
+     * webhooks omit the field. Omitted when no zone can be determined. Existing resources keep
+     * their saved time zone.
      */
     "timezone"?: string;
-    /**
-     * True when GET /v1/merchant inferred timezone because the merchant has no saved business time
-     * zone. Omitted otherwise.
-     */
-    "timezone_inferred"?: boolean;
     /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
     "updated_at": string;
     /**
@@ -1268,11 +1259,6 @@ export type MerchantReadiness = {
      * currently due, eventually due, past due, and pending verification.
      */
     "requirements": ReadinessRequirements;
-    /**
-     * Whether Flint's review prevents capturing authorized payments. Omitted when capture review
-     * status is unavailable.
-     */
-    "review_blocks_captures"?: boolean;
 };
 export type MerchantReadinessPreviousAttributes = {
     /**
@@ -1315,13 +1301,6 @@ export type MerchantReadinessPreviousAttributes = {
      * ReadinessRequirementsPreviousAttributes}. anyOf[2] (Value): null.
      */
     "requirements"?: ((ReadinessRequirementsPreviousAttributes) | (null));
-    /**
-     * Whether Flint's review prevents capturing authorized payments. Omitted when capture review
-     * status is unavailable. anyOf[1] (Value): boolean. Whether Flint's review prevents capturing
-     * authorized payments. Omitted when capture review status is unavailable. anyOf[2] (Value):
-     * null.
-     */
-    "review_blocks_captures"?: ((boolean) | (null));
 };
 export type MerchantReadinessUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
     & ({
@@ -1417,11 +1396,11 @@ export type MerchantReadinessUpdatedInstalledMerchantsEvent = (Exclude<PartnerWe
     & ({
     /**
      *  object (Required): {@link WebhookMerchant}. The resource snapshot, without expansions.
-     * Webhooks omit these fields: `banners`, `timezone_inferred`. previous_attributes (Optional):
-     * object. Previous values of changed top-level fields in data.object, at this delivery's API
-     * version. Nested changes include the whole previous top-level value. A value is null when the
-     * field was absent before the change. Omitted when Flint did not record the previous state,
-     * including synthetic test events. previous_attributes.address (Optional): {@link
+     * Webhooks omit these fields: `banners`. previous_attributes (Optional): object. Previous
+     * values of changed top-level fields in data.object, at this delivery's API version. Nested
+     * changes include the whole previous top-level value. A value is null when the field was
+     * absent before the change. Omitted when Flint did not record the previous state, including
+     * synthetic test events. previous_attributes.address (Optional): {@link
      * AddressPreviousAttributes} or null. The merchant's business address.
      * previous_attributes.address.anyOf[1] (Value): {@link AddressPreviousAttributes}.
      * previous_attributes.address.anyOf[2] (Value): null. previous_attributes.api_version
@@ -1513,14 +1492,19 @@ export type MerchantReadinessUpdatedInstalledMerchantsEvent = (Exclude<PartnerWe
      * (Optional): string or null. Support page shown to buyers.
      * previous_attributes.support_url.anyOf[1] (Value): string. Support page shown to buyers.
      * previous_attributes.support_url.anyOf[2] (Value): null. previous_attributes.timezone
-     * (Optional): string or null. Business IANA time zone, such as America/New_York. If no zone is
-     * saved, GET /v1/merchant returns a zone inferred from live business geography when one is
-     * available, and omits the field otherwise. Existing resources keep their saved time zone.
-     * previous_attributes.timezone.anyOf[1] (Value): string. Business IANA time zone, such as
-     * America/New_York. If no zone is saved, GET /v1/merchant returns a zone inferred from live
-     * business geography when one is available, and omits the field otherwise. Existing resources
-     * keep their saved time zone. previous_attributes.timezone.anyOf[2] (Value): null.
-     * previous_attributes.updated_at (Optional): string or null. RFC3339 timestamp.
+     * (Optional): string or null. Business IANA time zone, such as America/New_York. When none was
+     * set, Flint saves the zone it infers from live business geography (the business address, the
+     * live tax legal address, a live Location, or the live payments account country) as soon as it
+     * can. Until a zone is saved, GET /v1/merchant returns the zone Flint infers and uses for
+     * reporting, and merchant webhooks omit the field. Omitted when no zone can be determined.
+     * Existing resources keep their saved time zone. previous_attributes.timezone.anyOf[1]
+     * (Value): string. Business IANA time zone, such as America/New_York. When none was set, Flint
+     * saves the zone it infers from live business geography (the business address, the live tax
+     * legal address, a live Location, or the live payments account country) as soon as it can.
+     * Until a zone is saved, GET /v1/merchant returns the zone Flint infers and uses for
+     * reporting, and merchant webhooks omit the field. Omitted when no zone can be determined.
+     * Existing resources keep their saved time zone. previous_attributes.timezone.anyOf[2]
+     * (Value): null. previous_attributes.updated_at (Optional): string or null. RFC3339 timestamp.
      * previous_attributes.updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value):
      * null. previous_attributes.version (Optional): integer or null. Merchant version. Profile,
@@ -1536,10 +1520,7 @@ export type MerchantReadinessUpdatedInstalledMerchantsEvent = (Exclude<PartnerWe
      * previous_attributes.website_url.anyOf[2] (Value): null.
      */
     "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit these fields: `banners`,
-         * `timezone_inferred`.
-         */
+        /** The resource snapshot, without expansions. Webhooks omit these fields: `banners`. */
         "object": WebhookMerchant;
         /**
          * Previous values of changed top-level fields in data.object, at this delivery's API
@@ -1623,25 +1604,30 @@ export type MerchantReadinessUpdatedInstalledMerchantsEvent = (Exclude<PartnerWe
          * null. support_url (Optional): string or null. Support page shown to buyers.
          * support_url.anyOf[1] (Value): string. Support page shown to buyers. support_url.anyOf[2]
          * (Value): null. timezone (Optional): string or null. Business IANA time zone, such as
-         * America/New_York. If no zone is saved, GET /v1/merchant returns a zone inferred from
-         * live business geography when one is available, and omits the field otherwise. Existing
-         * resources keep their saved time zone. timezone.anyOf[1] (Value): string. Business IANA
-         * time zone, such as America/New_York. If no zone is saved, GET /v1/merchant returns a
-         * zone inferred from live business geography when one is available, and omits the field
-         * otherwise. Existing resources keep their saved time zone. timezone.anyOf[2] (Value):
-         * null. updated_at (Optional): string or null. RFC3339 timestamp. updated_at.anyOf[1]
-         * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * updated_at.anyOf[2] (Value): null. version (Optional): integer or null. Merchant
-         * version. Profile, status, and API version changes advance this version, including
-         * business name and business type changes synced from the payment provider. Payments
-         * account ownership changes also advance the version. Readiness updates alone do not.
-         * version.anyOf[1] (Value): integer. Merchant version. Profile, status, and API version
-         * changes advance this version, including business name and business type changes synced
-         * from the payment provider. Payments account ownership changes also advance the version.
-         * Readiness updates alone do not. Format: int64. minimum: 1. version.anyOf[2] (Value):
-         * null. website_url (Optional): string or null. The business's website.
-         * website_url.anyOf[1] (Value): string. The business's website. website_url.anyOf[2]
-         * (Value): null.
+         * America/New_York. When none was set, Flint saves the zone it infers from live business
+         * geography (the business address, the live tax legal address, a live Location, or the
+         * live payments account country) as soon as it can. Until a zone is saved, GET
+         * /v1/merchant returns the zone Flint infers and uses for reporting, and merchant webhooks
+         * omit the field. Omitted when no zone can be determined. Existing resources keep their
+         * saved time zone. timezone.anyOf[1] (Value): string. Business IANA time zone, such as
+         * America/New_York. When none was set, Flint saves the zone it infers from live business
+         * geography (the business address, the live tax legal address, a live Location, or the
+         * live payments account country) as soon as it can. Until a zone is saved, GET
+         * /v1/merchant returns the zone Flint infers and uses for reporting, and merchant webhooks
+         * omit the field. Omitted when no zone can be determined. Existing resources keep their
+         * saved time zone. timezone.anyOf[2] (Value): null. updated_at (Optional): string or null.
+         * RFC3339 timestamp. updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version
+         * (Optional): integer or null. Merchant version. Profile, status, and API version changes
+         * advance this version, including business name and business type changes synced from the
+         * payment provider. Payments account ownership changes also advance the version. Readiness
+         * updates alone do not. version.anyOf[1] (Value): integer. Merchant version. Profile,
+         * status, and API version changes advance this version, including business name and
+         * business type changes synced from the payment provider. Payments account ownership
+         * changes also advance the version. Readiness updates alone do not. Format: int64.
+         * minimum: 1. version.anyOf[2] (Value): null. website_url (Optional): string or null. The
+         * business's website. website_url.anyOf[1] (Value): string. The business's website.
+         * website_url.anyOf[2] (Value): null.
          */
         "previous_attributes"?: ({
             [key: string]: unknown;
@@ -1779,13 +1765,18 @@ export type MerchantReadinessUpdatedInstalledMerchantsEvent = (Exclude<PartnerWe
              */
             "support_url"?: ((string) | (null));
             /**
-             * Business IANA time zone, such as America/New_York. If no zone is saved, GET
-             * /v1/merchant returns a zone inferred from live business geography when one is
-             * available, and omits the field otherwise. Existing resources keep their saved time
-             * zone. anyOf[1] (Value): string. Business IANA time zone, such as America/New_York.
-             * If no zone is saved, GET /v1/merchant returns a zone inferred from live business
-             * geography when one is available, and omits the field otherwise. Existing resources
-             * keep their saved time zone. anyOf[2] (Value): null.
+             * Business IANA time zone, such as America/New_York. When none was set, Flint saves
+             * the zone it infers from live business geography (the business address, the live tax
+             * legal address, a live Location, or the live payments account country) as soon as it
+             * can. Until a zone is saved, GET /v1/merchant returns the zone Flint infers and uses
+             * for reporting, and merchant webhooks omit the field. Omitted when no zone can be
+             * determined. Existing resources keep their saved time zone. anyOf[1] (Value): string.
+             * Business IANA time zone, such as America/New_York. When none was set, Flint saves
+             * the zone it infers from live business geography (the business address, the live tax
+             * legal address, a live Location, or the live payments account country) as soon as it
+             * can. Until a zone is saved, GET /v1/merchant returns the zone Flint infers and uses
+             * for reporting, and merchant webhooks omit the field. Omitted when no zone can be
+             * determined. Existing resources keep their saved time zone. anyOf[2] (Value): null.
              */
             "timezone"?: ((string) | (null));
             /**
@@ -1858,11 +1849,11 @@ export type MerchantReadinessUpdatedMerchantEvent = (Exclude<MerchantWebhookEnve
     & ({
     /**
      *  object (Required): {@link WebhookMerchant}. The resource snapshot, without expansions.
-     * Webhooks omit these fields: `banners`, `timezone_inferred`. previous_attributes (Optional):
-     * object. Previous values of changed top-level fields in data.object, at this delivery's API
-     * version. Nested changes include the whole previous top-level value. A value is null when the
-     * field was absent before the change. Omitted when Flint did not record the previous state,
-     * including synthetic test events. previous_attributes.address (Optional): {@link
+     * Webhooks omit these fields: `banners`. previous_attributes (Optional): object. Previous
+     * values of changed top-level fields in data.object, at this delivery's API version. Nested
+     * changes include the whole previous top-level value. A value is null when the field was
+     * absent before the change. Omitted when Flint did not record the previous state, including
+     * synthetic test events. previous_attributes.address (Optional): {@link
      * AddressPreviousAttributes} or null. The merchant's business address.
      * previous_attributes.address.anyOf[1] (Value): {@link AddressPreviousAttributes}.
      * previous_attributes.address.anyOf[2] (Value): null. previous_attributes.api_version
@@ -1954,14 +1945,19 @@ export type MerchantReadinessUpdatedMerchantEvent = (Exclude<MerchantWebhookEnve
      * (Optional): string or null. Support page shown to buyers.
      * previous_attributes.support_url.anyOf[1] (Value): string. Support page shown to buyers.
      * previous_attributes.support_url.anyOf[2] (Value): null. previous_attributes.timezone
-     * (Optional): string or null. Business IANA time zone, such as America/New_York. If no zone is
-     * saved, GET /v1/merchant returns a zone inferred from live business geography when one is
-     * available, and omits the field otherwise. Existing resources keep their saved time zone.
-     * previous_attributes.timezone.anyOf[1] (Value): string. Business IANA time zone, such as
-     * America/New_York. If no zone is saved, GET /v1/merchant returns a zone inferred from live
-     * business geography when one is available, and omits the field otherwise. Existing resources
-     * keep their saved time zone. previous_attributes.timezone.anyOf[2] (Value): null.
-     * previous_attributes.updated_at (Optional): string or null. RFC3339 timestamp.
+     * (Optional): string or null. Business IANA time zone, such as America/New_York. When none was
+     * set, Flint saves the zone it infers from live business geography (the business address, the
+     * live tax legal address, a live Location, or the live payments account country) as soon as it
+     * can. Until a zone is saved, GET /v1/merchant returns the zone Flint infers and uses for
+     * reporting, and merchant webhooks omit the field. Omitted when no zone can be determined.
+     * Existing resources keep their saved time zone. previous_attributes.timezone.anyOf[1]
+     * (Value): string. Business IANA time zone, such as America/New_York. When none was set, Flint
+     * saves the zone it infers from live business geography (the business address, the live tax
+     * legal address, a live Location, or the live payments account country) as soon as it can.
+     * Until a zone is saved, GET /v1/merchant returns the zone Flint infers and uses for
+     * reporting, and merchant webhooks omit the field. Omitted when no zone can be determined.
+     * Existing resources keep their saved time zone. previous_attributes.timezone.anyOf[2]
+     * (Value): null. previous_attributes.updated_at (Optional): string or null. RFC3339 timestamp.
      * previous_attributes.updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value):
      * null. previous_attributes.version (Optional): integer or null. Merchant version. Profile,
@@ -1977,10 +1973,7 @@ export type MerchantReadinessUpdatedMerchantEvent = (Exclude<MerchantWebhookEnve
      * previous_attributes.website_url.anyOf[2] (Value): null.
      */
     "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit these fields: `banners`,
-         * `timezone_inferred`.
-         */
+        /** The resource snapshot, without expansions. Webhooks omit these fields: `banners`. */
         "object": WebhookMerchant;
         /**
          * Previous values of changed top-level fields in data.object, at this delivery's API
@@ -2064,25 +2057,30 @@ export type MerchantReadinessUpdatedMerchantEvent = (Exclude<MerchantWebhookEnve
          * null. support_url (Optional): string or null. Support page shown to buyers.
          * support_url.anyOf[1] (Value): string. Support page shown to buyers. support_url.anyOf[2]
          * (Value): null. timezone (Optional): string or null. Business IANA time zone, such as
-         * America/New_York. If no zone is saved, GET /v1/merchant returns a zone inferred from
-         * live business geography when one is available, and omits the field otherwise. Existing
-         * resources keep their saved time zone. timezone.anyOf[1] (Value): string. Business IANA
-         * time zone, such as America/New_York. If no zone is saved, GET /v1/merchant returns a
-         * zone inferred from live business geography when one is available, and omits the field
-         * otherwise. Existing resources keep their saved time zone. timezone.anyOf[2] (Value):
-         * null. updated_at (Optional): string or null. RFC3339 timestamp. updated_at.anyOf[1]
-         * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * updated_at.anyOf[2] (Value): null. version (Optional): integer or null. Merchant
-         * version. Profile, status, and API version changes advance this version, including
-         * business name and business type changes synced from the payment provider. Payments
-         * account ownership changes also advance the version. Readiness updates alone do not.
-         * version.anyOf[1] (Value): integer. Merchant version. Profile, status, and API version
-         * changes advance this version, including business name and business type changes synced
-         * from the payment provider. Payments account ownership changes also advance the version.
-         * Readiness updates alone do not. Format: int64. minimum: 1. version.anyOf[2] (Value):
-         * null. website_url (Optional): string or null. The business's website.
-         * website_url.anyOf[1] (Value): string. The business's website. website_url.anyOf[2]
-         * (Value): null.
+         * America/New_York. When none was set, Flint saves the zone it infers from live business
+         * geography (the business address, the live tax legal address, a live Location, or the
+         * live payments account country) as soon as it can. Until a zone is saved, GET
+         * /v1/merchant returns the zone Flint infers and uses for reporting, and merchant webhooks
+         * omit the field. Omitted when no zone can be determined. Existing resources keep their
+         * saved time zone. timezone.anyOf[1] (Value): string. Business IANA time zone, such as
+         * America/New_York. When none was set, Flint saves the zone it infers from live business
+         * geography (the business address, the live tax legal address, a live Location, or the
+         * live payments account country) as soon as it can. Until a zone is saved, GET
+         * /v1/merchant returns the zone Flint infers and uses for reporting, and merchant webhooks
+         * omit the field. Omitted when no zone can be determined. Existing resources keep their
+         * saved time zone. timezone.anyOf[2] (Value): null. updated_at (Optional): string or null.
+         * RFC3339 timestamp. updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version
+         * (Optional): integer or null. Merchant version. Profile, status, and API version changes
+         * advance this version, including business name and business type changes synced from the
+         * payment provider. Payments account ownership changes also advance the version. Readiness
+         * updates alone do not. version.anyOf[1] (Value): integer. Merchant version. Profile,
+         * status, and API version changes advance this version, including business name and
+         * business type changes synced from the payment provider. Payments account ownership
+         * changes also advance the version. Readiness updates alone do not. Format: int64.
+         * minimum: 1. version.anyOf[2] (Value): null. website_url (Optional): string or null. The
+         * business's website. website_url.anyOf[1] (Value): string. The business's website.
+         * website_url.anyOf[2] (Value): null.
          */
         "previous_attributes"?: ({
             [key: string]: unknown;
@@ -2220,13 +2218,18 @@ export type MerchantReadinessUpdatedMerchantEvent = (Exclude<MerchantWebhookEnve
              */
             "support_url"?: ((string) | (null));
             /**
-             * Business IANA time zone, such as America/New_York. If no zone is saved, GET
-             * /v1/merchant returns a zone inferred from live business geography when one is
-             * available, and omits the field otherwise. Existing resources keep their saved time
-             * zone. anyOf[1] (Value): string. Business IANA time zone, such as America/New_York.
-             * If no zone is saved, GET /v1/merchant returns a zone inferred from live business
-             * geography when one is available, and omits the field otherwise. Existing resources
-             * keep their saved time zone. anyOf[2] (Value): null.
+             * Business IANA time zone, such as America/New_York. When none was set, Flint saves
+             * the zone it infers from live business geography (the business address, the live tax
+             * legal address, a live Location, or the live payments account country) as soon as it
+             * can. Until a zone is saved, GET /v1/merchant returns the zone Flint infers and uses
+             * for reporting, and merchant webhooks omit the field. Omitted when no zone can be
+             * determined. Existing resources keep their saved time zone. anyOf[1] (Value): string.
+             * Business IANA time zone, such as America/New_York. When none was set, Flint saves
+             * the zone it infers from live business geography (the business address, the live tax
+             * legal address, a live Location, or the live payments account country) as soon as it
+             * can. Until a zone is saved, GET /v1/merchant returns the zone Flint infers and uses
+             * for reporting, and merchant webhooks omit the field. Omitted when no zone can be
+             * determined. Existing resources keep their saved time zone. anyOf[2] (Value): null.
              */
             "timezone"?: ((string) | (null));
             /**
@@ -2530,4 +2533,110 @@ export type MerchantSignupTermsAcceptanceRequest = {
      * maxLength: 1024.
      */
     "user_agent": string;
+};
+/**
+ * Your statement that the owner ticked Flint's terms checkbox in your form, with Flint's wording.
+ * The platform terms oblige you to show it and to report real values.
+ */
+export type MerchantSignupTermsAcceptanceRequestInput = MerchantSignupTermsAcceptanceRequest;
+/**
+ * The request body for: Cancel a merchant signup; Mint new authorization codes for a merchant
+ * signup; Send a new merchant signup code.
+ */
+export type MerchantSignupVersionRequestInput = LicenseKeyVersionRequestInput;
+/**
+ * A completed merchant signup with the authorization codes to exchange for its grants' tokens. A
+ * platform's request to create a merchant for an owner, who confirms it with a code Flint emails
+ * them. Once verified, it is the record of the owner's consent, kept for as long as the merchant
+ * exists.
+ */
+export type MerchantSignupWithAuthorizationCodes = ({})
+    & (Exclude<MerchantSignup & object, readonly unknown[]>)
+    & ({
+    /**
+     * When the codes in this response expire, 5 minutes after they were minted. Present with them.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "authorization_codes_expire_at"?: string;
+    /**
+     * Exchange it at POST /v1/oauth/token for the live grant's tokens, with the code_verifier for
+     * the signup's code_challenge and without redirect_uri. Present when the signup installed in
+     * live mode and the code was minted by this request. Single use. An idempotent replay
+     * withholds it: mint new codes with rotate-authorization-codes.
+     */
+    "live_authorization_code"?: string;
+    /**
+     * Exchange it at POST /v1/oauth/token for the test grant's tokens, with the code_verifier for
+     * the signup's code_challenge and without redirect_uri. Present when the signup installed in
+     * test mode and the code was minted by this request. Single use. An idempotent replay
+     * withholds it: mint new codes with rotate-authorization-codes.
+     */
+    "test_authorization_code"?: string;
+});
+/** A response containing `MerchantSignupWithAuthorizationCodes` data. */
+export type MerchantSignupWithAuthorizationCodesResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. A completed merchant
+     * signup with the authorization codes to exchange for its grants' tokens. A platform's request
+     * to create a merchant for an owner, who confirms it with a code Flint emails them. Once
+     * verified, it is the record of the owner's consent, kept for as long as the merchant exists.
+     */
+    "data": MerchantSignupWithAuthorizationCodes;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+export type MerchantSignupsCancelParams = (InputValue<MerchantSignupVersionRequestInput>);
+export type MerchantSignupsCreateParams = (InputValue<CreateMerchantSignupRequestInput>);
+export type MerchantSignupsGetParams = {};
+export type MerchantSignupsListParams = {
+    /**
+     * Return signups of this partner app. pattern: ^papp_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "papp_01KEZF7C00Y8VMXYZ1GNPP3WHV".
+     */
+    "partner_app_id"?: InputValue<string>;
+    /**
+     * Return signups with this external_reference_id. minLength: 1. maxLength: 255. Example:
+     * "warehouse-1842".
+     */
+    "external_reference_id"?: InputValue<string>;
+    /**
+     * Return signups for this owner email, compared in lower case. Format: email. Example:
+     * "buyer@example.com".
+     */
+    "owner_email"?: InputValue<string>;
+    /**
+     * Return signups with any of these statuses. Values are trimmed and deduplicated in first-seen
+     * order; empty or unknown entries are rejected. Values within this filter are ORed; separate
+     * filters are ANDed. [] enum: "pending", "completed", "expired", "canceled". Value enum:
+     * "pending", "completed", "expired", "canceled". anyOf[1] (Value): Array of string. minItems:
+     * 1. [] enum: "pending", "completed", "expired", "canceled". anyOf[1][] (Value): string. Value
+     * enum: "pending", "completed", "expired", "canceled". anyOf[2] (Value): string. Value enum:
+     * "pending", "completed", "expired", "canceled".
+     */
+    "status"?: InputValue<("pending" | "completed" | "expired" | "canceled")
+        | readonly ("pending" | "completed" | "expired" | "canceled")[]>;
+    /** Inclusive lower bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "created_after"?: InputValue<string | globalThis.Date>;
+    /** Exclusive upper bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "created_before"?: InputValue<string | globalThis.Date>;
+    /**
+     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
+     * 100. Default: 20.
+     */
+    "page_size"?: InputValue<number>;
+    /**
+     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
+     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
+     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
+     * invalid, expired, or mismatched token returns a validation error.
+     */
+    "page_token"?: InputValue<string>;
 };

@@ -1,18 +1,13 @@
 [Model index](../MODELS.md)
 
-# CollectInvoiceResult to CreateDeliveryFulfillmentDetailsInput
+# CompleteFulfillmentRequestInput to CreateDeliveryMethodRequestLocalDelivery
 
-- [CollectInvoiceResult](CollectInvoiceResult.md)
-- [CommitInventoryReservationRequest](CommitInventoryReservationRequest.md)
-- [CommitInventoryReservationRequestInput](CommitInventoryReservationRequestInput.md)
-- [CompleteFulfillmentRequest](CompleteFulfillmentRequest.md)
 - [CompleteFulfillmentRequestInput](CompleteFulfillmentRequestInput.md)
 - [CompleteReturnRequest](CompleteReturnRequest.md)
 - [CompleteReturnRequestInput](CompleteReturnRequestInput.md)
 - [ConfigurationVersionRequestInput](ConfigurationVersionRequestInput.md)
 - [ConfirmCheckoutSessionCustomerVerificationRequest](ConfirmCheckoutSessionCustomerVerificationRequest.md)
 - [ConfirmCheckoutSessionCustomerVerificationRequestInput](ConfirmCheckoutSessionCustomerVerificationRequestInput.md)
-- [ConfirmCustomerVerificationRequest](ConfirmCustomerVerificationRequest.md)
 - [ConfirmCustomerVerificationRequestInput](ConfirmCustomerVerificationRequestInput.md)
 - [ConfirmEmailChangeRequest](ConfirmEmailChangeRequest.md)
 - [ConfirmEmailChangeRequestInput](ConfirmEmailChangeRequestInput.md)
@@ -102,4 +97,9 @@
 - [CreateCustomerVerificationRequestInput](CreateCustomerVerificationRequestInput.md)
 - [CreateDeliveryFulfillmentDetails](CreateDeliveryFulfillmentDetails.md)
 - [CreateDeliveryFulfillmentDetailsInput](CreateDeliveryFulfillmentDetailsInput.md)
+- [CreateDeliveryLocationSetRequest](CreateDeliveryLocationSetRequest.md)
+- [CreateDeliveryLocationSetRequestInput](CreateDeliveryLocationSetRequestInput.md)
+- [CreateDeliveryMethodRequest](CreateDeliveryMethodRequest.md)
+- [CreateDeliveryMethodRequestInput](CreateDeliveryMethodRequestInput.md)
+- [CreateDeliveryMethodRequestLocalDelivery](CreateDeliveryMethodRequestLocalDelivery.md)
 

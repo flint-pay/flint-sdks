@@ -2,7 +2,7 @@
 
 ## RefundTenderEstimate
 
-One original tender and its estimated share of a return refund.
+One original tender and its estimated share of a refund.
 
 
 
@@ -11,14 +11,14 @@ One original tender and its estimated share of a return refund.
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `amount_money` | Required | [MoneyValue](../models/MoneyValue.md#moneyvalue) | Estimated amount returned to this destination. Monetary amount represented as integer minor units plus an ISO 4217 currency code. `amount_money`: [field definitions](../models/RefundTenderEstimate.md#refundtenderestimateamount_money). |
-| `destination` | Optional | string | Where this share would go. Present on resolution previews. Values: `"original"`, `"new_gift_card"`. |
+| `destination` | Optional | string | Where this share would go. Present on return resolution previews. Values: `"original"`, `"new_gift_card"`. |
 | `gift_card_id` | Conditional | string | Original gift card. Present for gift_card_redemption tenders. Example: `"gc_01KEZF7C00RT1618WYBM1Y94CG"`. |
 | `payment_intent_id` | Conditional | string | Original payment intent. Present for payment_intent tenders. Example: `"pi_01KEZF7C00G8H9D509YEV22P7R"`. |
 | `tender_type` | Required | string | Original tender that funds this share of the estimate. Values: `"payment_intent"`, `"gift_card_redemption"`. |
 
 ### RefundTenderEstimate variant 1: `tender_type` = `"payment_intent"`
 
-oneOf with tender_type: "payment_intent": One original tender and its estimated share of a return refund..
+oneOf with tender_type: "payment_intent": One original tender and its estimated share of a refund..
 
 - Condition: not (present(`gift_card_id`)).
 - Required: `payment_intent_id`.
@@ -27,7 +27,7 @@ oneOf with tender_type: "payment_intent": One original tender and its estimated 
 
 ### RefundTenderEstimate variant 2: `tender_type` = `"gift_card_redemption"`
 
-oneOf with tender_type: "gift_card_redemption": One original tender and its estimated share of a return refund..
+oneOf with tender_type: "gift_card_redemption": One original tender and its estimated share of a refund..
 
 - Condition: not (present(`payment_intent_id`)).
 - Required: `gift_card_id`.

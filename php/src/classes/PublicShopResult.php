@@ -14,12 +14,11 @@ namespace Flint;
  * @property-read string $resolution_context
  * @property-read string $resolution_context_expires_at
  * @property-read ?string $sale_prices_expires_at
- * @property-read ?string $sale_prices_refresh_at
  * @property-read PublicShop $shop
  * @property-read bool $show_flint_mark
  * Presence-aware response; omitted optional fields return null. */
 final class PublicShopResult extends Model {
-    /** @param array{'categories': list<mixed>, 'checkout_start_due_at': string, 'checkout_theme'?: mixed, 'legal'?: mixed, 'listings': list<mixed>, 'merchant_icon'?: mixed, 'merchant_logo'?: mixed, 'merchant_name'?: string, 'merchant_support'?: mixed, 'resolution_context': string, 'resolution_context_expires_at': string, 'sale_prices_expires_at'?: string, 'sale_prices_refresh_at'?: string, 'shop': mixed, 'show_flint_mark': bool, ...}|object $values */
+    /** @param array{'categories': list<mixed>, 'checkout_start_due_at': string, 'checkout_theme'?: mixed, 'legal'?: mixed, 'listings': list<mixed>, 'merchant_icon'?: mixed, 'merchant_logo'?: mixed, 'merchant_name'?: string, 'merchant_support'?: mixed, 'resolution_context': string, 'resolution_context_expires_at': string, 'sale_prices_expires_at'?: string, 'shop': mixed, 'show_flint_mark': bool, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PublicShopResult')); }
     /** Active categories of the returned listings, sorted by name. [] (Value): {@see PublicShopCategory}. Category shown on the shop.
      * @return list<PublicShopCategory>
@@ -31,7 +30,7 @@ final class PublicShopResult extends Model {
      */
     public function getCheckoutStartDueAt(): string { return $this->get('checkout_start_due_at'); }
     public function hasCheckoutStartDueAt(): bool { return $this->has('checkout_start_due_at'); }
-    /** Merchant checkout theme. Colors, corner radius, font family, and title that style a checkout, taken from the session or link theme or the merchant's branding settings.
+    /** The shop's theme from current merchant branding settings, including when the shop is closed. A logo choice can be the only field in the theme. The default header style alone leaves the theme omitted. Presentation settings for a hosted buyer page, drawn from the merchant's branding and any overrides for that page.
      * @return ?CheckoutTheme
      */
     public function getCheckoutTheme(): ?CheckoutTheme { return $this->get('checkout_theme'); }
@@ -76,16 +75,11 @@ final class PublicShopResult extends Model {
      */
     public function getResolutionContextExpiresAt(): string { return $this->get('resolution_context_expires_at'); }
     public function hasResolutionContextExpiresAt(): bool { return $this->has('resolution_context_expires_at'); }
-    /** When to reread this page for the next scheduled automatic line promotion start or end. Omitted when no change is scheduled. Format: date-time.
+    /** When the sale prices in this response expire, at the next scheduled automatic line promotion start or end. Read the page again at that time. Omitted when no change is scheduled. Format: date-time.
      * @return ?string
      */
     public function getSalePricesExpiresAt(): ?string { return $this->get('sale_prices_expires_at'); }
     public function hasSalePricesExpiresAt(): bool { return $this->has('sale_prices_expires_at'); }
-    /** When to reread this page for the next scheduled automatic line promotion start or end. Omitted when no change is scheduled. Format: date-time.
-     * @return ?string
-     */
-    public function getSalePricesRefreshAt(): ?string { return $this->get('sale_prices_refresh_at'); }
-    public function hasSalePricesRefreshAt(): bool { return $this->has('sale_prices_refresh_at'); }
     /** Shop details. Buyer-facing shop.
      * @return PublicShop
      */

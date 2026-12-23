@@ -1,352 +1,19 @@
-import type { InputValue } from '../runtime.js';
-import type { UpdateInventoryItemRequestInput, UpdateInventoryLevelRequestInput } from './types-83.js';
-import type { InventoryItem, InventoryItemPreviousAttributes } from './types-34.js';
-import type { ResponseMeta, ResourceReference } from './types-68.js';
-import type { MerchantWebhookEnvelope } from './types-48.js';
+import type { InventoryItem, InventoryItemPreviousAttributes, InventoryLevel } from './types-34.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
+import type { MerchantWebhookEnvelope } from './types-48.js';
+import type { InputValue } from '../runtime.js';
+import type { UpdateInventoryLevelRequestInput } from './types-82.js';
 import type {
     InventorySourceSystem,
     InventorySourceSystemRequest,
     InventorySourceSystemRequestInput,
     InventoryRoutingSource,
-    InventoryReservationOwnerPreviousAttributes,
-    InventoryRoutingSourcePreviousAttributes,
-    InventoryReservationOwnerOrder
+    InventoryRoutingSourcePreviousAttributes
 } from './types-36.js';
+import type { ResourceReference, ResponseMeta } from './types-68.js';
 import type { CreateInventoryReceiptRequestInput } from './types-11.js';
 import type { DisputesAcceptParams } from './types-28.js';
 import type { InventoryActionRequired, InventoryActionRequiredPreviousAttributes } from './types-33.js';
-export type InventoryItemsListParams = {
-    /**
-     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
-     * 100. Default: 20.
-     */
-    "page_size"?: InputValue<number>;
-    /**
-     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
-     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
-     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
-     * invalid, expired, or mismatched token returns a validation error.
-     */
-    "page_token"?: InputValue<string>;
-    /**
-     * Filter by status. Omitted, the list leaves out archived rows; name archived to include them.
-     * Values are trimmed and deduplicated in first-seen order; empty or unknown entries are
-     * rejected. Values within this filter are ORed; separate filters are ANDed. [] enum: "active",
-     * "inactive", "archived". Value enum: "active", "inactive", "archived". anyOf[1] (Value):
-     * Array of string. minItems: 1. [] enum: "active", "inactive", "archived". anyOf[1][] (Value):
-     * string. Value enum: "active", "inactive", "archived". anyOf[2] (Value): string. Value enum:
-     * "active", "inactive", "archived".
-     */
-    "status"?: InputValue<("active" | "inactive" | "archived") | readonly ("active" | "inactive" | "archived")[]>;
-    /** Filter by exact SKU. */
-    "sku"?: InputValue<string>;
-    /** Filter by exact barcode. */
-    "barcode"?: InputValue<string>;
-    /**
-     * Exact-match filter on the caller-owned external reference ID. minLength: 1. maxLength: 255.
-     * Example: "warehouse-1842".
-     */
-    "external_reference_id"?: InputValue<string>;
-    /** Search inventory item ID, external reference ID, name, SKU, or barcode. maxLength: 255. */
-    "query"?: InputValue<string>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type InventoryItemsUpdateParams = (InputValue<UpdateInventoryItemRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-/** The quantity state of one inventory item at one Location. */
-export type InventoryLevel = {
-    /**
-     * Derived and never written: on_hand minus unavailable, held, committed, and safety stock,
-     * never below 0. See shortage_quantity for the excess. Whole-number quantity; fractional
-     * quantities are not supported. Format: int64.
-     */
-    "available_quantity": number;
-    /**
-     * Whole-number quantity; fractional quantities are not supported. Format: int64. minimum: 0.
-     */
-    "backordered_quantity": number;
-    /** Advances only when held or committed quantities change. Format: int64. minimum: 0. */
-    "claim_version": number;
-    /**
-     * Units promised to accepted orders. Still physically present until fulfillment consumes them.
-     * Whole-number quantity; fractional quantities are not supported. Format: int64.
-     */
-    "committed_quantity": number;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /**
-     * On-hand units known to be damaged. Not sellable. Whole-number quantity; fractional
-     * quantities are not supported. Format: int64.
-     */
-    "damaged_quantity": number;
-    /**
-     * Units claimed by an open reservation that has not been committed. Whole-number quantity;
-     * fractional quantities are not supported. Format: int64.
-     */
-    "held_quantity": number;
-    /**
-     * Units recorded as inbound but not yet on hand. Does not count toward availability.
-     * Whole-number quantity; fractional quantities are not supported. Format: int64.
-     */
-    "incoming_quantity": number;
-    /**
-     * The inventory item this level belongs to. Present only when the list request asked for
-     * expand=inventory_item. A stock-keeping unit that inventory quantities are tracked against.
-     * Catalog variants reference an inventory item rather than carrying their own counter.
-     */
-    "inventory_item"?: InventoryItem;
-    /** ID of the inventory item the stock is for. Example: "invi_01KEZF7C00A6YEM25MTHW2MPZY". */
-    "inventory_item_id": string;
-    /**
-     * Unique identifier for this inventory level, prefixed `invl_`. Example:
-     * "invl_01KEZF7C00H201XZXKRX5KMDDE".
-     */
-    "inventory_level_id": string;
-    /** ID of the Location that holds the stock. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". */
-    "location_id": string;
-    /**
-     * Units physically present at the Location, in any condition. Whole-number quantity;
-     * fractional quantities are not supported. Format: int64.
-     */
-    "on_hand_quantity": number;
-    /** Advances only when on-hand or condition quantities change. Format: int64. minimum: 0. */
-    "physical_version": number;
-    /**
-     * On-hand units awaiting inspection. Not sellable. Whole-number quantity; fractional
-     * quantities are not supported. Format: int64.
-     */
-    "quality_control_quantity": number;
-    /**
-     * On-hand units isolated for review. Not sellable. Whole-number quantity; fractional
-     * quantities are not supported. Format: int64.
-     */
-    "quarantined_quantity": number;
-    /**
-     * Buffer withheld from allocation. Change it with PATCH
-     * /v1/inventory-levels/{inventory_level_id}. Whole-number quantity; fractional quantities are
-     * not supported. Format: int64.
-     */
-    "safety_stock_quantity": number;
-    /**
-     * Derived: claims exceeding sellable physical stock. Positive only after stock is lost,
-     * damaged, or corrected down. Whole-number quantity; fractional quantities are not supported.
-     * Format: int64.
-     */
-    "shortage_quantity": number;
-    /**
-     * Derived: quality_control + damaged + quarantined. Whole-number quantity; fractional
-     * quantities are not supported. Format: int64.
-     */
-    "unavailable_on_hand_quantity": number;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "updated_at": string;
-    /**
-     * Changes on every quantity or claim change at this level, including holds and commits. Read
-     * it immediately before a PATCH. A level that a counted adjustment creates without a quantity
-     * change starts at version 0. Format: int64. minimum: 0.
-     */
-    "version": number;
-};
-/** A page of `InventoryLevel` objects. */
-export type InventoryLevelListResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * InventoryLevel}. The quantity state of one inventory item at one Location.
-     */
-    "data": Array<InventoryLevel>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** A response containing `InventoryLevel` data. */
-export type InventoryLevelResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. The quantity state of
-     * one inventory item at one Location.
-     */
-    "data": InventoryLevel;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-export type InventoryLevelShortageDetectedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "available_quantity": number;
-            "backordered_quantity": number;
-            "claim_version": number;
-            "committed_quantity": number;
-            "created_at": string;
-            "damaged_quantity": number;
-            "held_quantity": number;
-            "incoming_quantity": number;
-            "inventory_item"?: InventoryItem;
-            "inventory_item_id": string;
-            "inventory_level_id": string;
-            "location_id": string;
-            "on_hand_quantity": number;
-            "physical_version": number;
-            "quality_control_quantity": number;
-            "quarantined_quantity": number;
-            "safety_stock_quantity": number;
-            "shortage_quantity": number;
-            "unavailable_on_hand_quantity": number;
-            "updated_at": string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "available_quantity"?: ((number) | (null));
-            "backordered_quantity"?: ((number) | (null));
-            "claim_version"?: ((number) | (null));
-            "committed_quantity"?: ((number) | (null));
-            "created_at"?: ((string) | (null));
-            "damaged_quantity"?: ((number) | (null));
-            "held_quantity"?: ((number) | (null));
-            "incoming_quantity"?: ((number) | (null));
-            "inventory_item"?: ((InventoryItemPreviousAttributes) | (null));
-            "inventory_item_id"?: ((string) | (null));
-            "inventory_level_id"?: ((string) | (null));
-            "location_id"?: ((string) | (null));
-            "on_hand_quantity"?: ((number) | (null));
-            "physical_version"?: ((number) | (null));
-            "quality_control_quantity"?: ((number) | (null));
-            "quarantined_quantity"?: ((number) | (null));
-            "safety_stock_quantity"?: ((number) | (null));
-            "shortage_quantity"?: ((number) | (null));
-            "unavailable_on_hand_quantity"?: ((number) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "inventory_level.shortage_detected";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "available_quantity": number;
-            "backordered_quantity": number;
-            "claim_version": number;
-            "committed_quantity": number;
-            "created_at": string;
-            "damaged_quantity": number;
-            "held_quantity": number;
-            "incoming_quantity": number;
-            "inventory_item"?: InventoryItem;
-            "inventory_item_id": string;
-            "inventory_level_id": string;
-            "location_id": string;
-            "on_hand_quantity": number;
-            "physical_version": number;
-            "quality_control_quantity": number;
-            "quarantined_quantity": number;
-            "safety_stock_quantity": number;
-            "shortage_quantity": number;
-            "unavailable_on_hand_quantity": number;
-            "updated_at": string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "available_quantity"?: ((number) | (null));
-            "backordered_quantity"?: ((number) | (null));
-            "claim_version"?: ((number) | (null));
-            "committed_quantity"?: ((number) | (null));
-            "created_at"?: ((string) | (null));
-            "damaged_quantity"?: ((number) | (null));
-            "held_quantity"?: ((number) | (null));
-            "incoming_quantity"?: ((number) | (null));
-            "inventory_item"?: ((InventoryItemPreviousAttributes) | (null));
-            "inventory_item_id"?: ((string) | (null));
-            "inventory_level_id"?: ((string) | (null));
-            "location_id"?: ((string) | (null));
-            "on_hand_quantity"?: ((number) | (null));
-            "physical_version"?: ((number) | (null));
-            "quality_control_quantity"?: ((number) | (null));
-            "quarantined_quantity"?: ((number) | (null));
-            "safety_stock_quantity"?: ((number) | (null));
-            "shortage_quantity"?: ((number) | (null));
-            "unavailable_on_hand_quantity"?: ((number) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "inventory_level.shortage_detected";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "inventory_level.shortage_detected";
-});
 /**
  * The `inventory_level.shortage_detected` webhook payload for the `installed_merchants` event
  * source. Fields shared by partner webhook payloads.
@@ -12491,3 +12158,172 @@ export type InventoryReservationOwnerMerchant = {
     /** Who holds the reservation. Value enum: "merchant". */
     "type": "merchant" | (string & {});
 };
+export type InventoryReservationOwnerMerchantPreviousAttributes = {
+    /**
+     * Your identifier for the claim that holds the stock. anyOf[1] (Value): string. Your
+     * identifier for the claim that holds the stock. anyOf[2] (Value): null.
+     */
+    "key"?: ((string) | (null));
+    /**
+     * Who holds the reservation. Value enum: "merchant". anyOf[1] (Value): string. Who holds the
+     * reservation. Value enum: "merchant". anyOf[2] (Value): null.
+     */
+    "type"?: (("merchant" | (string & {})) | (null));
+};
+/** The `order` variant of `InventoryReservationOwner`. */
+export type InventoryReservationOwnerOrder = {
+    /**
+     * The order Flint holds the stock for. Absent only on a closed reservation whose order Flint
+     * can no longer identify. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id"?: string;
+    /** Who holds the reservation. Value enum: "order". */
+    "type": "order" | (string & {});
+};
+export type InventoryReservationOwnerOrderPreviousAttributes = {
+    /**
+     * The order Flint holds the stock for. Absent only on a closed reservation whose order Flint
+     * can no longer identify. anyOf[1] (Value): string. The order Flint holds the stock for.
+     * Absent only on a closed reservation whose order Flint can no longer identify. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
+     */
+    "order_id"?: ((string) | (null));
+    /**
+     * Who holds the reservation. Value enum: "order". anyOf[1] (Value): string. Who holds the
+     * reservation. Value enum: "order". anyOf[2] (Value): null.
+     */
+    "type"?: (("order" | (string & {})) | (null));
+};
+/**
+ * Who holds an inventory reservation: either a merchant claim identified by your `key`, or an
+ * order.
+ */
+export type InventoryReservationOwnerPreviousAttributes = (((InventoryReservationOwnerMerchantPreviousAttributes)
+    | (InventoryReservationOwnerOrderPreviousAttributes)
+    | (unknown)));
+/**
+ * The owner of a merchant inventory reservation you create: your `key` for what holds the stock.
+ */
+export type InventoryReservationOwnerRequestInput = {
+    /**
+     * Your stable identifier for what holds the stock, such as a cart ID. One active reservation
+     * per key. minLength: 1. maxLength: 255.
+     */
+    "key": string;
+};
+export type InventoryReservationReleasedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "closed_reason"?: "consumed"
+                | "released"
+                | "expired"
+                | "reallocated"
+                | "adopted"
+                | "mixed"
+                | null
+                | (string & {})
+                | null;
+            "created_at": string;
+            "expires_at": string | null;
+            "idempotency_key"?: string | null;
+            "inventory_action_required"?: InventoryActionRequired;
+            "inventory_reservation_id": string;
+            "inventory_routing_source": InventoryRoutingSource;
+            "lines": Array<InventoryReservationLine>;
+            "owner": InventoryReservationOwner;
+            "replacement_inventory_reservation_id"?: string;
+            "source_inventory_reservation_id"?: string;
+            "status": "active" | "closed" | (string & {});
+            "supported_actions": Array<"commit" | "consume" | "release" | (string & {})>;
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "closed_reason"?: (("consumed" | "released" | "expired" | "reallocated" | "adopted" | "mixed" | null | (string & {}))
+                | (null));
+            "created_at"?: ((string) | (null));
+            "expires_at"?: ((string) | (null));
+            "idempotency_key"?: ((string) | (null));
+            "inventory_action_required"?: ((InventoryActionRequiredPreviousAttributes) | (null));
+            "inventory_reservation_id"?: ((string) | (null));
+            "inventory_routing_source"?: ((InventoryRoutingSourcePreviousAttributes) | (null));
+            "lines"?: ((Array<InventoryReservationLinePreviousAttributes>) | (null));
+            "owner"?: ((InventoryReservationOwnerPreviousAttributes) | (null) | (unknown));
+            "replacement_inventory_reservation_id"?: ((string) | (null));
+            "source_inventory_reservation_id"?: ((string) | (null));
+            "status"?: (("active" | "closed" | (string & {})) | (null));
+            "supported_actions"?: ((Array<"commit" | "consume" | "release" | (string & {})>) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "inventory_reservation.released";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "closed_reason"?: "consumed"
+                | "released"
+                | "expired"
+                | "reallocated"
+                | "adopted"
+                | "mixed"
+                | null
+                | (string & {})
+                | null;
+            "created_at": string;
+            "expires_at": string | null;
+            "idempotency_key"?: string | null;
+            "inventory_action_required"?: InventoryActionRequired;
+            "inventory_reservation_id": string;
+            "inventory_routing_source": InventoryRoutingSource;
+            "lines": Array<InventoryReservationLine>;
+            "owner": InventoryReservationOwner;
+            "replacement_inventory_reservation_id"?: string;
+            "source_inventory_reservation_id"?: string;
+            "status": "active" | "closed" | (string & {});
+            "supported_actions": Array<"commit" | "consume" | "release" | (string & {})>;
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "closed_reason"?: (("consumed" | "released" | "expired" | "reallocated" | "adopted" | "mixed" | null | (string & {}))
+                | (null));
+            "created_at"?: ((string) | (null));
+            "expires_at"?: ((string) | (null));
+            "idempotency_key"?: ((string) | (null));
+            "inventory_action_required"?: ((InventoryActionRequiredPreviousAttributes) | (null));
+            "inventory_reservation_id"?: ((string) | (null));
+            "inventory_routing_source"?: ((InventoryRoutingSourcePreviousAttributes) | (null));
+            "lines"?: ((Array<InventoryReservationLinePreviousAttributes>) | (null));
+            "owner"?: ((InventoryReservationOwnerPreviousAttributes) | (null) | (unknown));
+            "replacement_inventory_reservation_id"?: ((string) | (null));
+            "source_inventory_reservation_id"?: ((string) | (null));
+            "status"?: (("active" | "closed" | (string & {})) | (null));
+            "supported_actions"?: ((Array<"commit" | "consume" | "release" | (string & {})>) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "inventory_reservation.released";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "inventory_reservation.released";
+});

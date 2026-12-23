@@ -10,42 +10,14 @@
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `billed_total_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | The invoice price plus late fees after waivers, before payments, allocated credit notes, or write-offs. Use outstanding_money for the remaining balance. Older webhook events may omit this field. `billed_total_money`: [declared alternatives](../models/InvoiceSettlementAmountsPreviousAttributes.md#invoicesettlementamountspreviousattributesbilled_total_money). |
 | `credited_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Credit note credit allocated to this invoice, minus reversed allocations. Unallocated credit is not included. `credited_money`: [declared alternatives](../models/InvoiceSettlementAmountsPreviousAttributes.md#invoicesettlementamountspreviousattributescredited_money). |
 | `currently_due_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | The amount selected for the next online payment. With schedule_entries, it is the outstanding amount of the next eligible entry whose due date has started. It is 0 when there is no selected amount. Check supported_actions or buyer_actions to determine what you can do now. `currently_due_money`: [declared alternatives](../models/InvoiceSettlementAmountsPreviousAttributes.md#invoicesettlementamountspreviousattributescurrently_due_money). |
-| `late_fee_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Late fees assessed after issue, minus waivers, including amounts since paid or written off. Itemized in late_fees. Excluded from pricing_amounts.total_money. `late_fee_money`: [declared alternatives](../models/InvoiceSettlementAmountsPreviousAttributes.md#invoicesettlementamountspreviousattributeslate_fee_money). |
+| `late_fee_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Late fees assessed after issue, minus waivers, including amounts since paid or written off. Itemized in late_fees. Excluded from pricing_amounts.total_money: the invoice bills pricing_amounts.total_money plus late_fee_money. `late_fee_money`: [declared alternatives](../models/InvoiceSettlementAmountsPreviousAttributes.md#invoicesettlementamountspreviousattributeslate_fee_money). |
 | `net_collected_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | paid_money minus refunded_money, never below zero. Dispute losses do not reduce this invoice amount. `net_collected_money`: [declared alternatives](../models/InvoiceSettlementAmountsPreviousAttributes.md#invoicesettlementamountspreviousattributesnet_collected_money). |
 | `outstanding_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Money still owed on the bill, never below zero. Refunds return money already collected and do not add to it. `outstanding_money`: [declared alternatives](../models/InvoiceSettlementAmountsPreviousAttributes.md#invoicesettlementamountspreviousattributesoutstanding_money). |
 | `paid_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Money collected toward the bill, net of reversed payments. Excludes written-off debt. On orders, dispute losses do not reduce this amount. `paid_money`: [declared alternatives](../models/InvoiceSettlementAmountsPreviousAttributes.md#invoicesettlementamountspreviousattributespaid_money). |
 | `refunded_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Money returned to the buyer from what was collected toward the bill. On orders, this counts successful refunds. `refunded_money`: [declared alternatives](../models/InvoiceSettlementAmountsPreviousAttributes.md#invoicesettlementamountspreviousattributesrefunded_money). |
 | `written_off_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Owed money waived as uncollectible. Reduces outstanding_money without increasing paid_money or net_collected_money. Cannot be refunded or used to fund an exchange. `written_off_money`: [declared alternatives](../models/InvoiceSettlementAmountsPreviousAttributes.md#invoicesettlementamountspreviousattributeswritten_off_money). |
-
-### InvoiceSettlementAmountsPreviousAttributes.billed_total_money
-
-The invoice price plus late fees after waivers, before payments, allocated credit notes, or write-offs. Use outstanding_money for the remaining balance. Older webhook events may omit this field.
-
-Field definitions: [shared fields](PromotionRuleValuePreviousAttributes.md#promotionrulevaluepreviousattributes).
-
-### InvoiceSettlementAmountsPreviousAttributes.billed_total_money variant 1
-
-anyOf MoneyValuePreviousAttributes.
-
-- Optional: `amount`, `currency`.
-
-### InvoiceSettlementAmountsPreviousAttributes.billed_total_money variant 2
-
-anyOf variant 2.
-
-- Undeclared: `amount`, `currency`.
-- Value shape: null. The invoice price plus late fees after waivers, before payments, allocated credit notes, or write-offs. Use outstanding_money for the remaining balance. Older webhook events may omit this field. 
-
-### InvoiceSettlementAmountsPreviousAttributes.billed_total_money variant 1.amount
-
-Declared alternatives: [BalanceReservePreviousAttributes.reserved_money variant 1.amount](../models/BalanceReservePreviousAttributes.md#balancereservepreviousattributesreserved_money-variant-1amount).
-
-### InvoiceSettlementAmountsPreviousAttributes.billed_total_money variant 1.currency
-
-Declared alternatives: [BalanceReservePolicyFixedPreviousAttributes.amount_money variant 1.currency](../models/BalanceReservePolicyFixedPreviousAttributes.md#balancereservepolicyfixedpreviousattributesamount_money-variant-1currency).
 
 ### InvoiceSettlementAmountsPreviousAttributes.credited_money
 
@@ -103,7 +75,7 @@ Declared alternatives: [BalanceReservePolicyFixedPreviousAttributes.amount_money
 
 ### InvoiceSettlementAmountsPreviousAttributes.late_fee_money
 
-Late fees assessed after issue, minus waivers, including amounts since paid or written off. Itemized in late_fees. Excluded from pricing_amounts.total_money.
+Late fees assessed after issue, minus waivers, including amounts since paid or written off. Itemized in late_fees. Excluded from pricing_amounts.total_money: the invoice bills pricing_amounts.total_money plus late_fee_money.
 
 Field definitions: [shared fields](PromotionRuleValuePreviousAttributes.md#promotionrulevaluepreviousattributes).
 
@@ -118,7 +90,7 @@ anyOf MoneyValuePreviousAttributes.
 anyOf variant 2.
 
 - Undeclared: `amount`, `currency`.
-- Value shape: null. Late fees assessed after issue, minus waivers, including amounts since paid or written off. Itemized in late_fees. Excluded from pricing_amounts.total_money. 
+- Value shape: null. Late fees assessed after issue, minus waivers, including amounts since paid or written off. Itemized in late_fees. Excluded from pricing_amounts.total_money: the invoice bills pricing_amounts.total_money plus late_fee_money. 
 
 ### InvoiceSettlementAmountsPreviousAttributes.late_fee_money variant 1.amount
 

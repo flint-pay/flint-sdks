@@ -57,7 +57,7 @@ Field definitions: [OrderResponse.data.available_store_credit[]](../models/Order
 
 ### BuyerSubscriptionQuantityChangeResultResponse.data.order variant 1.buyer_actions[]
 
-Field definitions: [OrderResponse.data.buyer_actions[]](../models/OrderResponse.md#orderresponsedatabuyer_actions).
+Field definitions: [BuyerReturnResponse.data.buyer_actions[]](../models/BuyerReturnResponse.md#buyerreturnresponsedatabuyer_actions).
 
 ### BuyerSubscriptionQuantityChangeResultResponse.data.order variant 1.buyer_contact
 
@@ -167,7 +167,7 @@ Field definitions: [BuyerSubscriptionResponse.data.billing_hold](../models/Buyer
 
 ### BuyerSubscriptionQuantityChangeResultResponse.data.subscription.buyer_actions[]
 
-Field definitions: [OrderResponse.data.buyer_actions[]](../models/OrderResponse.md#orderresponsedatabuyer_actions).
+Field definitions: [BuyerReturnResponse.data.buyer_actions[]](../models/BuyerReturnResponse.md#buyerreturnresponsedatabuyer_actions).
 
 ### BuyerSubscriptionQuantityChangeResultResponse.data.subscription.cancellation_details
 

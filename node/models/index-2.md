@@ -1,9 +1,7 @@
 [Model index](../MODELS.md)
 
-# BundleComponentVariantSummary to BuyerOrderLineItem
+# BundleCreatedInstalledMerchantsEvent to BuyerOrderListResponse
 
-- [BundleComponentVariantSummary](BundleComponentVariantSummary.md)
-- [BundleComponentVariantSummaryPreviousAttributes](BundleComponentVariantSummaryPreviousAttributes.md)
 - [BundleCreatedInstalledMerchantsEvent](BundleCreatedInstalledMerchantsEvent.md)
 - [BundleCreatedMerchantEvent](BundleCreatedMerchantEvent.md)
 - [BundleListResponse](BundleListResponse.md)
@@ -102,4 +100,6 @@
 - [BuyerOrder](BuyerOrder.md)
 - [BuyerOrderCharge](BuyerOrderCharge.md)
 - [BuyerOrderLineItem](BuyerOrderLineItem.md)
+- [BuyerOrderLineItemModifier](BuyerOrderLineItemModifier.md)
+- [BuyerOrderListResponse](BuyerOrderListResponse.md)
 

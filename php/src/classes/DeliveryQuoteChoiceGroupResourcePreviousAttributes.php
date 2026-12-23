@@ -5,7 +5,6 @@ namespace Flint;
  * @property-read list<DeliveryAddressAdvisoryResourcePreviousAttributes>|null $address_advisories
  * @property-read list<string>|null $allowed_types
  * @property-read string|null $availability_status
- * @property-read list<string>|null $buyer_reasons
  * @property-read array<array-key, \stdClass>|null $candidate_outcomes
  * @property-read string|null $delivery_choice_group_id
  * @property-read string|null $evaluation_status
@@ -19,7 +18,7 @@ namespace Flint;
  * @property-read string|null $stable_key
  * Presence-aware response; omitted optional fields return null. */
 final class DeliveryQuoteChoiceGroupResourcePreviousAttributes extends Model {
-    /** @param array{'address_advisories'?: mixed, 'allowed_types'?: mixed, 'availability_status'?: mixed, 'buyer_reasons'?: mixed, 'candidate_outcomes'?: mixed, 'delivery_choice_group_id'?: mixed, 'evaluation_status'?: mixed, 'execution_legs'?: mixed, 'input_requirements'?: mixed, 'line_items'?: mixed, 'method_types'?: mixed, 'options'?: mixed, 'pickup_unavailable'?: mixed, 'previously_selected_delivery_method_id'?: mixed, 'stable_key'?: mixed, ...}|object $values */
+    /** @param array{'address_advisories'?: mixed, 'allowed_types'?: mixed, 'availability_status'?: mixed, 'candidate_outcomes'?: mixed, 'delivery_choice_group_id'?: mixed, 'evaluation_status'?: mixed, 'execution_legs'?: mixed, 'input_requirements'?: mixed, 'line_items'?: mixed, 'method_types'?: mixed, 'options'?: mixed, 'pickup_unavailable'?: mixed, 'previously_selected_delivery_method_id'?: mixed, 'stable_key'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('DeliveryQuoteChoiceGroupResourcePreviousAttributes')); }
     /** Buyer-actionable address verification results that affected this choice group. A suggested_address is an explicit correction the buyer may confirm; Flint does not apply it silently. anyOf[1] (Value): Array of {@see DeliveryAddressAdvisoryResourcePreviousAttributes}. Buyer-actionable address verification results that affected this choice group. A suggested_address is an explicit correction the buyer may confirm; Flint does not apply it silently. anyOf[1][] (Value): {@see DeliveryAddressAdvisoryResourcePreviousAttributes}. anyOf[2] (Value): null.
      * @return list<DeliveryAddressAdvisoryResourcePreviousAttributes>|null
@@ -36,11 +35,6 @@ final class DeliveryQuoteChoiceGroupResourcePreviousAttributes extends Model {
      */
     public function getAvailabilityStatus(): string|null { return $this->get('availability_status'); }
     public function hasAvailabilityStatus(): bool { return $this->has('availability_status'); }
-    /** Buyer-safe reasons a choice group has no available option. Groups with an available option contribute no reasons. Merchant configuration details are never included. [] enum: "address_required", "address_incomplete", "address_needs_review", "country_not_served", "outside_delivery_area", "no_pickup_location_nearby", "unavailable_for_these_items", "temporarily_unavailable", "out_of_stock". anyOf[1] (Value): Array of string. Buyer-safe reasons a choice group has no available option. Groups with an available option contribute no reasons. Merchant configuration details are never included. [] enum: "address_required", "address_incomplete", "address_needs_review", "country_not_served", "outside_delivery_area", "no_pickup_location_nearby", "unavailable_for_these_items", "temporarily_unavailable", "out_of_stock". anyOf[1][] (Value): string.  Value enum: "address_required", "address_incomplete", "address_needs_review", "country_not_served", "outside_delivery_area", "no_pickup_location_nearby", "unavailable_for_these_items", "temporarily_unavailable", "out_of_stock". anyOf[2] (Value): null.
-     * @return list<string>|null
-     */
-    public function getBuyerReasons(): array|null { return $this->get('buyer_reasons'); }
-    public function hasBuyerReasons(): bool { return $this->has('buyer_reasons'); }
     /** Evaluation result for each candidate delivery method, keyed by its method ID. anyOf[1] (Value): Map of {@see DeliveryCandidateOutcomeResourcePreviousAttributes}. anyOf[1].* (Value): {@see DeliveryCandidateOutcomeResourcePreviousAttributes}. anyOf[2] (Value): null.
      * @return array<array-key, \stdClass>|null
      */

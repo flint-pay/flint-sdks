@@ -18,14 +18,15 @@ export type {
     WorkloadIdentityOptions,
     WorkloadIdentitySource
 } from '../runtime.js';
-export type { RefundPreviewsCreateParams, RefundChargeInput } from '../declarations/types-66.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type {
-    RequestOptions,
+    RefundPreviewsCreateParams,
+    RefundChargeInput,
     RefundTenderEstimate,
     RefundTenderEstimatePaymentIntent,
     RefundTenderEstimateGiftCardRedemption
-} from '../declarations/types-67.js';
+} from '../declarations/types-66.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
+export type { RequestOptions } from '../declarations/types-67.js';
 export type {
     OrderRefundPreview,
     OrderRefundPreviewResponse,
@@ -44,9 +45,9 @@ export { makeOrderRefundPreviewLine, makeOrderRefundPreviewRequest } from '../de
 export { makeRefundCharge } from '../declarations/types-99.js';
 export interface RefundPreviewsResource {
     /**
- * Estimates how much an order refund would return to the original payment and gift cards, and how
- * much each selected line contributes. Send an order_id and refund_type amount or targets, with
- * the matching fields. This estimate holds no refundable balance.
+ * Estimates how much an order refund would return to each original payment intent and gift card,
+ * and how much each selected line contributes. Send an order_id and refund_type amount or targets,
+ * with the matching fields. This estimate holds no refundable balance.
  *
  * `POST /v1/refund-previews`
  * @see https://developers.withflintpay.com/docs/api/refunds#createRefundPreview

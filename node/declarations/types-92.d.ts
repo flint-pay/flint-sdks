@@ -1,23 +1,7 @@
 import type { InputValue, Model } from '../runtime.js';
+import type { CreateSubscriptionPlanRequestInput, CreateSubscriptionPreviewRequestCreateInput } from './types-15.js';
 import type {
-    CreateSandboxRequestInput,
-    CreateServiceFulfillmentDetailsInput,
-    CreateShipmentRequestInput,
-    CreateShipmentRequestOutboundInput,
-    CreateShipmentRequestReturnInput,
-    CreateShopRequestInput,
-    CreateSmartReaderRequestInput,
-    CreateSubscriptionAccessLinkRequestInput,
-    CreateSubscriptionDeliveryMigrationRequestInput,
-    CreateSubscriptionLineItemRequestInput,
-    CreateSubscriptionLineItemRequestBundleInput,
-    CreateSubscriptionLineItemRequestVariantInput,
-    CreateSubscriptionOfferRequestInput
-} from './types-15.js';
-import type {
-    CreateSubscriptionPlanRequestInput,
     CreateSubscriptionPreviewRequestInput,
-    CreateSubscriptionPreviewRequestCreateInput,
     CreateSubscriptionPreviewRequestDeliveryMethodUpdateInput,
     CreateSubscriptionPreviewRequestDeliveryOptionsInput,
     CreateSubscriptionPreviewRequestNextRenewalInput,
@@ -35,34 +19,34 @@ import type {
     CreateWorkloadIdentityRequestInput,
     CreditNoteCorrectionRequestAmountRequestInput,
     CreditNoteCorrectionRequestModelInput,
-    CreditNoteCorrectionRequestQuantityRequestInput
+    CreditNoteCorrectionRequestQuantityRequestInput,
+    CreditNoteIssueAllocationRequestInput
 } from './types-16.js';
 import type {
-    CreditNoteIssueAllocationRequestInput,
     CreditNoteLineItemRequestInput,
     CreditNoteRefundRequestInput,
-    CustomFieldRequestInput
+    CustomFieldRequestInput,
+    CustomerAccountPresentationRequestInput
 } from './types-17.js';
 import type {
-    CustomerAccountPresentationRequestInput,
     CustomerAccountRouteTemplatesRequestInput,
     CustomerAccountSettingsRequestInput,
     CustomerEmailDeliverySettingsRequestInput,
     CustomerImportEntryRequestInput,
-    CustomerOnAccountRequestInput
+    CustomerOnAccountRequestInput,
+    CustomerTaxExemptionCoverageAllStatesRequestInput,
+    CustomerTaxExemptionCoverageRequestInput
 } from './types-18.js';
 import type {
-    CustomerTaxExemptionCoverageAllStatesRequestInput,
-    CustomerTaxExemptionCoverageRequestInput,
     CustomerTaxExemptionCoverageStatesRequestInput,
     DecideReturnInspectionLineItemRequestInput,
     DecideReturnRequestInput,
     DeclinePaymentReviewRequestInput,
     DeliveryAddressRequestInput,
-    DeliveryAvailabilityRequestInput
+    DeliveryAvailabilityRequestInput,
+    DeliveryBlackoutIntervalRequestInput
 } from './types-19.js';
 import type {
-    DeliveryBlackoutIntervalRequestInput,
     DeliveryBusinessDayRangeRequestInput,
     DeliveryBuyerLocationInputAddressInput,
     DeliveryBuyerLocationInputCoordinateInput,
@@ -73,21 +57,23 @@ import type {
     DeliveryChargeTaxCalculationRequestModelInput,
     DeliveryCoordinateRequestInput,
     DeliveryCountryConditionRequestInput,
-    DeliveryCustomerBooleanConditionInput
+    DeliveryCustomerBooleanConditionInput,
+    DeliveryCustomerSegmentConditionInput,
+    DeliveryDistanceRequestInput,
+    DeliveryDistanceUnitPriceRequestInput,
+    DeliveryEligibilityExpressionRequestInput,
+    DeliveryEstimateRuleRequestInput,
+    DeliveryFixedPricingStrategyRequestInput
 } from './types-20.js';
-export declare function makeCreateSandboxRequest(value: InputValue<CreateSandboxRequestInput>): Model<CreateSandboxRequestInput>;
-export declare function makeCreateServiceFulfillmentDetails(value: InputValue<CreateServiceFulfillmentDetailsInput>): Model<CreateServiceFulfillmentDetailsInput>;
-export declare function makeCreateShipmentRequest(value: InputValue<CreateShipmentRequestInput>): Model<CreateShipmentRequestInput>;
-export declare function makeCreateShipmentRequestOutbound(value: InputValue<CreateShipmentRequestOutboundInput>): Model<CreateShipmentRequestOutboundInput>;
-export declare function makeCreateShipmentRequestReturn(value: InputValue<CreateShipmentRequestReturnInput>): Model<CreateShipmentRequestReturnInput>;
-export declare function makeCreateShopRequest(value: InputValue<CreateShopRequestInput>): Model<CreateShopRequestInput>;
-export declare function makeCreateSmartReaderRequest(value: InputValue<CreateSmartReaderRequestInput>): Model<CreateSmartReaderRequestInput>;
-export declare function makeCreateSubscriptionAccessLinkRequest(value: InputValue<CreateSubscriptionAccessLinkRequestInput>): Model<CreateSubscriptionAccessLinkRequestInput>;
-export declare function makeCreateSubscriptionDeliveryMigrationRequest(value: InputValue<CreateSubscriptionDeliveryMigrationRequestInput>): Model<CreateSubscriptionDeliveryMigrationRequestInput>;
-export declare function makeCreateSubscriptionLineItemRequest(value: InputValue<CreateSubscriptionLineItemRequestInput>): Model<CreateSubscriptionLineItemRequestInput>;
-export declare function makeCreateSubscriptionLineItemRequestBundle(value: InputValue<CreateSubscriptionLineItemRequestBundleInput>): Model<CreateSubscriptionLineItemRequestBundleInput>;
-export declare function makeCreateSubscriptionLineItemRequestVariant(value: InputValue<CreateSubscriptionLineItemRequestVariantInput>): Model<CreateSubscriptionLineItemRequestVariantInput>;
-export declare function makeCreateSubscriptionOfferRequest(value: InputValue<CreateSubscriptionOfferRequestInput>): Model<CreateSubscriptionOfferRequestInput>;
+import type {
+    DeliveryInventoryAssignmentRequestInput,
+    DeliveryLocationSetConfigurationInput,
+    DeliveryMethodConfigurationCreateRequestInput,
+    DeliveryMethodConfigurationPatchRequestInput,
+    DeliveryMethodConfigurationRequestInput,
+    DeliveryMethodOriginSelectorInputAllocatedOriginGroupInput,
+    DeliveryMethodOriginSelectorInputAllocatedOriginGroupDeliveryLocationSetInput
+} from './types-21.js';
 export declare function makeCreateSubscriptionPlanRequest(value: InputValue<CreateSubscriptionPlanRequestInput>): Model<CreateSubscriptionPlanRequestInput>;
 export declare function makeCreateSubscriptionPreviewRequest(value: InputValue<Exclude<CreateSubscriptionPreviewRequestInput & object, readonly unknown[]>>): Model<Exclude<CreateSubscriptionPreviewRequestInput & object, readonly unknown[]>>;
 export declare function makeCreateSubscriptionPreviewRequest(value: InputValue<CreateSubscriptionPreviewRequestInput>): Model<CreateSubscriptionPreviewRequestInput>;
@@ -140,3 +126,16 @@ export declare function makeDeliveryChargeTaxCalculationRequestModel(value: Inpu
 export declare function makeDeliveryCoordinateRequest(value: InputValue<DeliveryCoordinateRequestInput>): Model<DeliveryCoordinateRequestInput>;
 export declare function makeDeliveryCountryConditionRequest(value: InputValue<DeliveryCountryConditionRequestInput>): Model<DeliveryCountryConditionRequestInput>;
 export declare function makeDeliveryCustomerBooleanCondition(value: InputValue<DeliveryCustomerBooleanConditionInput>): Model<DeliveryCustomerBooleanConditionInput>;
+export declare function makeDeliveryCustomerSegmentCondition(value: InputValue<DeliveryCustomerSegmentConditionInput>): Model<DeliveryCustomerSegmentConditionInput>;
+export declare function makeDeliveryDistanceRequest(value: InputValue<DeliveryDistanceRequestInput>): Model<DeliveryDistanceRequestInput>;
+export declare function makeDeliveryDistanceUnitPriceRequest(value: InputValue<DeliveryDistanceUnitPriceRequestInput>): Model<DeliveryDistanceUnitPriceRequestInput>;
+export declare function makeDeliveryEligibilityExpressionRequest(value: InputValue<DeliveryEligibilityExpressionRequestInput>): Model<DeliveryEligibilityExpressionRequestInput>;
+export declare function makeDeliveryEstimateRuleRequest(value: InputValue<DeliveryEstimateRuleRequestInput>): Model<DeliveryEstimateRuleRequestInput>;
+export declare function makeDeliveryFixedPricingStrategyRequest(value: InputValue<DeliveryFixedPricingStrategyRequestInput>): Model<DeliveryFixedPricingStrategyRequestInput>;
+export declare function makeDeliveryInventoryAssignmentRequest(value: InputValue<DeliveryInventoryAssignmentRequestInput>): Model<DeliveryInventoryAssignmentRequestInput>;
+export declare function makeDeliveryLocationSetConfiguration(value: InputValue<DeliveryLocationSetConfigurationInput>): Model<DeliveryLocationSetConfigurationInput>;
+export declare function makeDeliveryMethodConfigurationCreateRequest(value: InputValue<DeliveryMethodConfigurationCreateRequestInput>): Model<DeliveryMethodConfigurationCreateRequestInput>;
+export declare function makeDeliveryMethodConfigurationPatchRequest(value: InputValue<DeliveryMethodConfigurationPatchRequestInput>): Model<DeliveryMethodConfigurationPatchRequestInput>;
+export declare function makeDeliveryMethodConfigurationRequest(value: InputValue<DeliveryMethodConfigurationRequestInput>): Model<DeliveryMethodConfigurationRequestInput>;
+export declare function makeDeliveryMethodOriginSelectorInputAllocatedOriginGroup(value: InputValue<DeliveryMethodOriginSelectorInputAllocatedOriginGroupInput>): Model<DeliveryMethodOriginSelectorInputAllocatedOriginGroupInput>;
+export declare function makeDeliveryMethodOriginSelectorInputAllocatedOriginGroupDeliveryLocationSet(value: InputValue<DeliveryMethodOriginSelectorInputAllocatedOriginGroupDeliveryLocationSetInput>): Model<DeliveryMethodOriginSelectorInputAllocatedOriginGroupDeliveryLocationSetInput>;

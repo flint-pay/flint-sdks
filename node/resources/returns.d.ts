@@ -5,7 +5,8 @@ import type { ClientOptions, CompleteReturnResponse } from '../declarations/type
 import type { CreateReturnResponse } from '../declarations/types-15.js';
 import type { DecideReturnResponse, DeleteReturnLineItemResponse } from '../declarations/types-19.js';
 import type { GetReturnLineItemResponse, GetReturnResponse } from '../declarations/types-30.js';
-import type { ListReturnActivitiesResponse, ListReturnLineItemsResponse, ListReturnsResponse } from '../declarations/types-43.js';
+import type { ListReturnActivitiesResponse } from '../declarations/types-42.js';
+import type { ListReturnLineItemsResponse, ListReturnsResponse } from '../declarations/types-43.js';
 import type { ProcessExistingReturnResponse } from '../declarations/types-62.js';
 import type { ReopenReturnResponse, RequestOptions } from '../declarations/types-67.js';
 import type { ReturnActivity } from '../declarations/types-68.js';
@@ -67,14 +68,13 @@ export type {
     ReturnsReopenParams,
     ReturnsUpdateParams,
     ReturnsUpdateLineItemParams,
-    ReturnsWaiveLineItemInspectionParams,
-    ReturnSourceSystem,
-    ReturnUnverifiedItem,
-    ReturnSourceSystemRequestInput
+    ReturnsWaiveLineItemInspectionParams
 } from '../declarations/types-72.js';
-export type { RequestOptions, ReopenReturnResponse, RefundUnissuedGiftCardRecovery, ReopenReturnRequestInput } from '../declarations/types-67.js';
+export type { RequestOptions, ReopenReturnResponse, ReopenReturnRequestInput } from '../declarations/types-67.js';
 export type {
     ReturnResource,
+    ReturnSourceSystem,
+    ReturnUnverifiedItem,
     ReturnResolution,
     ReturnResolutionAdjustment,
     ReturnResolutionExecutionBlocker,
@@ -83,10 +83,10 @@ export type {
     ReturnResolutionUnavailability,
     ReturnResolutionAdjustmentRequestInput,
     ReturnReplacementLineItemRequestInput,
-    ReturnReplacementTaxRequestInput,
     ReturnReplacementLineItemInputVariantInput,
     ReturnReplacementLineItemInputBundleInput,
-    ReturnReplacementLineItemInputCustomInput
+    ReturnReplacementLineItemInputCustomInput,
+    ReturnSourceSystemRequestInput
 } from '../declarations/types-71.js';
 export type {
     CancelReturnResponse,
@@ -112,22 +112,29 @@ export type {
     ReturnHandoffRequirement,
     ReturnHandoffDestination,
     ReturnHandoffRequirementLineItem,
-    ReturnDisposition,
     ReturnInspection,
     ReturnInspectionLineItem,
+    ReturnLineItemRequestInput,
     ReturnLineDecisionInput,
     ReturnLineItemEligibility,
-    ReturnLineItemDecisionProposal
+    ReturnLineItemDecisionProposal,
+    ReturnLineItemValue
 } from '../declarations/types-69.js';
-export type { ListReturnActivitiesResponse, ListReturnLineItemsResponse, ListReturnsResponse } from '../declarations/types-43.js';
+export type {
+    ListReturnActivitiesResponse,
+    LineItemFulfillmentRequestModelInput,
+    LineItemFulfillmentOriginRequestModelInput
+} from '../declarations/types-42.js';
 export type {
     ReturnActivity,
     ReturnActor,
     ReturnCompletionBlocker,
+    ReturnDisposition,
     ResourceReference,
     ResponseMeta,
     ResponseWarning
 } from '../declarations/types-68.js';
+export type { ListReturnLineItemsResponse, ListReturnsResponse } from '../declarations/types-43.js';
 export type {
     ReturnProcessResult,
     ReturnPolicyEvaluation,
@@ -135,9 +142,7 @@ export type {
     ReturnPolicyAdjustmentProposal,
     ReturnReceipt,
     ReturnReceiptLineItem,
-    ReturnLineItemRequestInput,
     ReturnReason,
-    ReturnLineItemValue,
     ReturnProcessDecisionInput,
     ReturnProcessDispositionRequestInput,
     ReturnProcessInspectionRequestInput,
@@ -171,8 +176,7 @@ export type { MoneyValue, NextAction, MoneyValueInput } from '../declarations/ty
 export type { MetadataMap, MetadataRequestInput, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-48.js';
 export type { CheckoutBuyerContact, CategoryReference } from '../declarations/types-6.js';
 export type { OrderSettlementAmounts } from '../declarations/types-52.js';
-export type { SettlementAmounts, ServiceFulfillmentDetails, ShipmentFulfillmentDetails } from '../declarations/types-74.js';
-export type { SelectedProductOption } from '../declarations/types-73.js';
+export type { SettlementAmounts, SelectedProductOption, ServiceFulfillmentDetails } from '../declarations/types-73.js';
 export type { Image, ImportsCancelParams } from '../declarations/types-33.js';
 export type { OrderLineItemModifier, OrderGiftCardAllocation } from '../declarations/types-51.js';
 export type { TextModifierRequest } from '../declarations/types-81.js';
@@ -193,7 +197,8 @@ export type {
     RefundLineItemAutomaticRefund,
     RefundLineItemModifierAllocation,
     RefundTaxBreakdownRefund,
-    RefundTenderAllocation
+    RefundTenderAllocation,
+    RefundUnissuedGiftCardRecovery
 } from '../declarations/types-66.js';
 export type { SplitReversalReference } from '../declarations/types-75.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
@@ -206,34 +211,35 @@ export type {
     FulfillmentRecipient
 } from '../declarations/types-29.js';
 export type { DigitalFulfillmentDetails } from '../declarations/types-27.js';
-export type { DeliveryFulfillmentDetails } from '../declarations/types-21.js';
+export type { DeliveryFulfillmentDetails } from '../declarations/types-20.js';
 export type { PickupFulfillmentDetails } from '../declarations/types-61.js';
-export type { LineItemFulfillmentRequestModelInput, LineItemFulfillmentOriginRequestModelInput } from '../declarations/types-42.js';
+export type { ShipmentFulfillmentDetails } from '../declarations/types-74.js';
 export type {
+    OrderDraftLineItemTaxRequestModelInput,
     OrderDraftLineItemTaxCalculationRequestModelInput,
     OrderDraftTaxComponentRequestModelInput,
     OrderDraftTaxJurisdictionRequestModelInput
 } from '../declarations/types-50.js';
-export { makeAddReturnLineItemRequest } from '../declarations/types-87.js';
-export { makeCancelReturnLineItemRequest, makeCancelReturnRequest, makeCompleteReturnRequest } from '../declarations/types-88.js';
+export { makeAddReturnLineItemRequest, makeCancelReturnLineItemRequest, makeCancelReturnRequest } from '../declarations/types-87.js';
+export { makeCompleteReturnRequest } from '../declarations/types-88.js';
 export { makeCreateReturnRequest } from '../declarations/types-91.js';
 export { makeDecideReturnRequest } from '../declarations/types-92.js';
 export { makeLineItemFulfillmentOriginRequestModel, makeLineItemFulfillmentRequestModel } from '../declarations/types-95.js';
-export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
 export {
+    makeMetadataPatchRequest,
+    makeMetadataRequest,
+    makeMoneyValue,
     makeOrderDraftLineItemTaxCalculationRequestModel,
-    makeOrderDraftTaxComponentRequestModel,
-    makeOrderDraftTaxJurisdictionRequestModel
-} from '../declarations/types-97.js';
+    makeOrderDraftLineItemTaxRequestModel
+} from '../declarations/types-96.js';
+export { makeOrderDraftTaxComponentRequestModel, makeOrderDraftTaxJurisdictionRequestModel } from '../declarations/types-97.js';
 export { makeProcessExistingReturnLineItemRequest, makeProcessExistingReturnRequest } from '../declarations/types-98.js';
 export {
     makeReopenReturnRequest,
     makeReturnLineDecision,
     makeReturnLineItemRequest,
     makeReturnProcessDecision,
-    makeReturnProcessDispositionRequest
-} from '../declarations/types-99.js';
-export {
+    makeReturnProcessDispositionRequest,
     makeReturnProcessInspectionRequest,
     makeReturnProcessReceiptRequest,
     makeReturnProcessResolutionRequest,
@@ -241,14 +247,12 @@ export {
     makeReturnReplacementLineItemInputCustom,
     makeReturnReplacementLineItemInputVariant,
     makeReturnReplacementLineItemRequest,
-    makeReturnReplacementTaxRequest,
-    makeReturnResolutionAdjustmentRequest,
-    makeReturnSourceSystemRequest,
-    makeReturnUnverifiedItem
-} from '../declarations/types-100.js';
+    makeReturnResolutionAdjustmentRequest
+} from '../declarations/types-99.js';
+export { makeReturnSourceSystemRequest, makeReturnUnverifiedItem } from '../declarations/types-100.js';
 export { makeTextModifierRequest } from '../declarations/types-101.js';
-export { makeUpdateReturnLineItemRequest } from '../declarations/types-102.js';
-export { makeUpdateReturnRequest, makeWaiveReturnLineInspectionRequest } from '../declarations/types-103.js';
+export { makeUpdateReturnLineItemRequest, makeUpdateReturnRequest } from '../declarations/types-102.js';
+export { makeWaiveReturnLineInspectionRequest } from '../declarations/types-103.js';
 export interface ReturnsResource {
     /**
  * Cancel a Return before any merchandise or value work commits. Cancellation is refused once a
@@ -599,9 +603,9 @@ export interface ReturnsResource {
     update(return_id: InputValue<string>, params: ReturnsUpdateParams, options?: RequestOptions<"merchant">): Promise<WithResponseInfo<ReturnResource, UpdateReturnResponse>>;
     /**
  * Update a requested Return line item. Send null to clear buyer_note, requested_resolution_type,
- * or requested_variant. Send requested_variant as null when changing the requested outcome away
- * from exchange on a line with a requested variant. The response is the updated Return. Triggering
- * a policy's automatic refund or store credit requires commerce.refunds.write.
+ * or requested_variant_id. Send requested_variant_id as null when changing the requested outcome
+ * away from exchange on a line with a requested variant. The response is the updated Return.
+ * Triggering a policy's automatic refund or store credit requires commerce.refunds.write.
  *
  * `PATCH /v1/returns/{return_id}/line-items/{return_line_item_id}`
  * @param return_id Flint return id. Must be a valid ID with prefix ret_. Malformed IDs return 400

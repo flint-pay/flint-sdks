@@ -1,12 +1,7 @@
 [Model index](../MODELS.md)
 
-# CreateDeliveryLocationSetRequest to CreateInventoryCountRequest
+# CreateDeliveryMethodRequestLocalDeliveryInput to CreateInventoryReceiptRequestInput
 
-- [CreateDeliveryLocationSetRequest](CreateDeliveryLocationSetRequest.md)
-- [CreateDeliveryLocationSetRequestInput](CreateDeliveryLocationSetRequestInput.md)
-- [CreateDeliveryMethodRequest](CreateDeliveryMethodRequest.md)
-- [CreateDeliveryMethodRequestInput](CreateDeliveryMethodRequestInput.md)
-- [CreateDeliveryMethodRequestLocalDelivery](CreateDeliveryMethodRequestLocalDelivery.md)
 - [CreateDeliveryMethodRequestLocalDeliveryInput](CreateDeliveryMethodRequestLocalDeliveryInput.md)
 - [CreateDeliveryMethodRequestPickup](CreateDeliveryMethodRequestPickup.md)
 - [CreateDeliveryMethodRequestPickupInput](CreateDeliveryMethodRequestPickupInput.md)
@@ -102,4 +97,9 @@
 - [CreateInventoryAllocationPolicyRequestInput](CreateInventoryAllocationPolicyRequestInput.md)
 - [CreateInventoryBackorderPolicyRequestInput](CreateInventoryBackorderPolicyRequestInput.md)
 - [CreateInventoryCountRequest](CreateInventoryCountRequest.md)
+- [CreateInventoryCountRequestInput](CreateInventoryCountRequestInput.md)
+- [CreateInventoryItemRequest](CreateInventoryItemRequest.md)
+- [CreateInventoryItemRequestInput](CreateInventoryItemRequestInput.md)
+- [CreateInventoryReceiptRequest](CreateInventoryReceiptRequest.md)
+- [CreateInventoryReceiptRequestInput](CreateInventoryReceiptRequestInput.md)
 

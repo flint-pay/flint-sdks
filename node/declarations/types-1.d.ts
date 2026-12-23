@@ -307,19 +307,19 @@ export type BackorderPolicyPreviousAttributes = {
  */
 export type Balance = {
     /**
-     * Signed available amounts grouped by balance source type. Keys are an open set; US accounts
-     * use card and bank_account. When supplied as a complete breakdown, entries sum to
-     * available_money. Active payout holds reduce both available_money and one source entry by the
-     * same amount. A payout with no recorded source type uses card. A hold whose source is absent
-     * from the map uses the largest source amount, with ties broken by source name. * (Value):
-     * {@link MoneyValue}. Signed monetary amount represented as integer minor units plus an ISO
-     * 4217 currency code.
+     * Signed available amounts grouped by balance source type. Keys are an open set. US accounts
+     * use `card` and `bank_account`. A complete breakdown adds up to `available_money`. Funds set
+     * aside for a payout reduce `available_money` and the payout's source amount by the same
+     * amount. If a payout has no recorded source type, Flint uses `card`. If that source is absent
+     * from the breakdown, Flint deducts from the largest source amount, breaking ties by source
+     * name. * (Value): {@link MoneyValue}. Signed monetary amount represented as integer minor
+     * units plus an ISO 4217 currency code.
      */
     "available_by_source_type"?: Record<string, MoneyValue>;
     /**
-     * Signed amount available for payouts after active payout holds are deducted. Separate from
-     * pending_money, reserve_money, and held_money. Signed monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code.
+     * Signed amount available for payouts. Excludes `reserve_money` and `held_money`. Separate
+     * from `pending_money`. Signed monetary amount represented as integer minor units plus an ISO
+     * 4217 currency code.
      */
     "available_money": MoneyValue;
     /** Stable identifier of this currency's balance. Example: "bal_01KEZF7C00DE593X12REV5EFHZ". */
@@ -327,9 +327,9 @@ export type Balance = {
     /** ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". */
     "currency": string;
     /**
-     * Funds set aside for payouts you created that haven't been debited from your balance yet.
-     * They aren't payable and aren't included in `available_money`. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code.
+     * Funds set aside for payouts that haven't been debited from your balance yet. They aren't
+     * payable and aren't included in `available_money`. Monetary amount represented as integer
+     * minor units plus an ISO 4217 currency code.
      */
     "held_money": MoneyValue;
     /** Merchant whose balance this is. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
@@ -360,8 +360,9 @@ export type Balance = {
      */
     "pending_money": MoneyValue;
     /**
-     * Flint-managed reserve details at observed_at. Omitted when there is no active policy or
-     * remaining reserve funds. The Flint-managed reserve for this balance currency.
+     * Current Flint-managed reserve terms and the funds held from the balance observation. Omitted
+     * when there is no active policy or remaining reserve funds. The Flint-managed reserve for
+     * this balance currency.
      */
     "reserve"?: BalanceReserve;
     /**
@@ -721,8 +722,8 @@ export type BalanceTransaction = {
      * connected account. Amounts are zero or positive and sum to the magnitude of fee_money. These
      * are the original charges; later refunds do not reduce them. Absent on other movements. []
      * (Value): {@link BalanceTransactionFeeDetail}. One fee source on a payment's balance
-     * transaction, with its original charged amount and the platform fee and partner app
-     * identifiers when applicable.
+     * transaction, with its original charged amount and, for a platform fee, the platform fee's
+     * identifier.
      */
     "fee_details"?: Array<BalanceTransactionFeeDetail>;
     /**
@@ -970,7 +971,7 @@ export type BalanceTransactionCreatedInstalledMerchantsEvent = (Exclude<PartnerW
      * or positive and sum to the magnitude of fee_money. These are the original charges; later
      * refunds do not reduce them. Absent on other movements. object.fee_details[] (Value): {@link
      * BalanceTransactionFeeDetail}. One fee source on a payment's balance transaction, with its
-     * original charged amount and the platform fee and partner app identifiers when applicable.
+     * original charged amount and, for a platform fee, the platform fee's identifier.
      * object.fee_money (Required): {@link MoneyValue}. Fee deducted from this balance movement. On
      * payments, this is processing_fee_money plus every add-on fee in add_on_fees plus
      * platform_fee.amount_money when a partner app charged a platform fee; the payment intent
@@ -1039,38 +1040,37 @@ export type BalanceTransactionCreatedInstalledMerchantsEvent = (Exclude<PartnerW
          * account. Amounts are zero or positive and sum to the magnitude of fee_money. These are
          * the original charges; later refunds do not reduce them. Absent on other movements.
          * fee_details[] (Value): {@link BalanceTransactionFeeDetail}. One fee source on a
-         * payment's balance transaction, with its original charged amount and the platform fee and
-         * partner app identifiers when applicable. fee_money (Required): {@link MoneyValue}. Fee
-         * deducted from this balance movement. On payments, this is processing_fee_money plus
-         * every add-on fee in add_on_fees plus platform_fee.amount_money when a partner app
-         * charged a platform fee; the payment intent carries Flint's breakdown. When your
-         * processor bills the connected account directly, this also includes the processor's
-         * processing fee. On disputes and dispute reversals, this includes the processor's dispute
-         * fee charged to your balance or actually returned to it. Charges are positive; returned
-         * fees are negative. A dispute of -4200 with a fee of 1500 has a net amount of -5700. A
-         * won dispute does not by itself return the fee. Signed monetary amount represented as
-         * integer minor units plus an ISO 4217 currency code. merchant_id (Required): string.
-         * Merchant whose balance this transaction moved. Example:
-         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". net_money (Required): {@link MoneyValue}. Signed net
-         * amount of the movement: amount_money minus fee_money in the same currency. Signed
-         * monetary amount represented as integer minor units plus an ISO 4217 currency code.
-         * occurred_at (Required): string. When the balance movement happened. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". order (Optional): {@link ExpandedOrderSummary} or null.
-         * The order, inlined when you request expand=order. null when expanded and the transaction
-         * has no order_id. Present only when `expand` includes `order`; `null` when expanded and
-         * there is no related order. order.anyOf[1] (Value): {@link ExpandedOrderSummary}. An
-         * order's summary fields, including status, payment and refund status, and pricing and
-         * settlement amounts, returned when the order is expanded. order.anyOf[2] (Value): null.
-         * order_id (Optional): string. The Flint order this movement relates to, such as the order
-         * a payment was for. Absent when the movement isn't tied to an order. Example:
-         * "ord_01KEZF7C0054GQKJ142A8X367A". payout_id (Optional): string. The payout that carried
-         * this balance transaction to your bank. Set once, when that payout's contents are
-         * prepared, and never changed afterward, including if the payout later fails or is
-         * reversed. Absent until then, and on transactions no payout carries. Example:
-         * "po_01KEZF7C00PXK8XREWJA6K4FGV". related_balance_transaction_ids (Required): Array of
-         * string. Earlier balance transactions this one is linked to, including the exact payment
-         * principal a refund returns, the payout transaction that a payout_failure,
-         * payout_cancellation, or payout_reversal returns, or the collection a
+         * payment's balance transaction, with its original charged amount and, for a platform fee,
+         * the platform fee's identifier. fee_money (Required): {@link MoneyValue}. Fee deducted
+         * from this balance movement. On payments, this is processing_fee_money plus every add-on
+         * fee in add_on_fees plus platform_fee.amount_money when a partner app charged a platform
+         * fee; the payment intent carries Flint's breakdown. When your processor bills the
+         * connected account directly, this also includes the processor's processing fee. On
+         * disputes and dispute reversals, this includes the processor's dispute fee charged to
+         * your balance or actually returned to it. Charges are positive; returned fees are
+         * negative. A dispute of -4200 with a fee of 1500 has a net amount of -5700. A won dispute
+         * does not by itself return the fee. Signed monetary amount represented as integer minor
+         * units plus an ISO 4217 currency code. merchant_id (Required): string. Merchant whose
+         * balance this transaction moved. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". net_money
+         * (Required): {@link MoneyValue}. Signed net amount of the movement: amount_money minus
+         * fee_money in the same currency. Signed monetary amount represented as integer minor
+         * units plus an ISO 4217 currency code. occurred_at (Required): string. When the balance
+         * movement happened. Format: date-time. Example: "2026-08-02T16:00:00Z". order (Optional):
+         * {@link ExpandedOrderSummary} or null. The order, inlined when you request expand=order.
+         * null when expanded and the transaction has no order_id. Present only when `expand`
+         * includes `order`; `null` when expanded and there is no related order. order.anyOf[1]
+         * (Value): {@link ExpandedOrderSummary}. An order's summary fields, including status,
+         * payment and refund status, and pricing and settlement amounts, returned when the order
+         * is expanded. order.anyOf[2] (Value): null. order_id (Optional): string. The Flint order
+         * this movement relates to, such as the order a payment was for. Absent when the movement
+         * isn't tied to an order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". payout_id (Optional):
+         * string. The payout that carried this balance transaction to your bank. Set once, when
+         * that payout's contents are prepared, and never changed afterward, including if the
+         * payout later fails or is reversed. Absent until then, and on transactions no payout
+         * carries. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". related_balance_transaction_ids
+         * (Required): Array of string. Earlier balance transactions this one is linked to,
+         * including the exact payment principal a refund returns, the payout transaction that a
+         * payout_failure, payout_cancellation, or payout_reversal returns, or the collection a
          * merchant_billing_collection_reversal reverses. Empty when there are none.
          * related_balance_transaction_ids[] (Value): string. Example:
          * "btxn_01KEZF7C00H1Z82CMFWWXMZGHZ". related_resource (Optional): {@link
@@ -1123,8 +1123,8 @@ export type BalanceTransactionCreatedInstalledMerchantsEvent = (Exclude<PartnerW
              * to the connected account. Amounts are zero or positive and sum to the magnitude of
              * fee_money. These are the original charges; later refunds do not reduce them. Absent
              * on other movements. [] (Value): {@link BalanceTransactionFeeDetail}. One fee source
-             * on a payment's balance transaction, with its original charged amount and the
-             * platform fee and partner app identifiers when applicable.
+             * on a payment's balance transaction, with its original charged amount and, for a
+             * platform fee, the platform fee's identifier.
              */
             "fee_details"?: Array<BalanceTransactionFeeDetail>;
             /**
@@ -1304,7 +1304,7 @@ export type BalanceTransactionCreatedMerchantEvent = (Exclude<MerchantWebhookEnv
      * or positive and sum to the magnitude of fee_money. These are the original charges; later
      * refunds do not reduce them. Absent on other movements. object.fee_details[] (Value): {@link
      * BalanceTransactionFeeDetail}. One fee source on a payment's balance transaction, with its
-     * original charged amount and the platform fee and partner app identifiers when applicable.
+     * original charged amount and, for a platform fee, the platform fee's identifier.
      * object.fee_money (Required): {@link MoneyValue}. Fee deducted from this balance movement. On
      * payments, this is processing_fee_money plus every add-on fee in add_on_fees plus
      * platform_fee.amount_money when a partner app charged a platform fee; the payment intent
@@ -1373,38 +1373,37 @@ export type BalanceTransactionCreatedMerchantEvent = (Exclude<MerchantWebhookEnv
          * account. Amounts are zero or positive and sum to the magnitude of fee_money. These are
          * the original charges; later refunds do not reduce them. Absent on other movements.
          * fee_details[] (Value): {@link BalanceTransactionFeeDetail}. One fee source on a
-         * payment's balance transaction, with its original charged amount and the platform fee and
-         * partner app identifiers when applicable. fee_money (Required): {@link MoneyValue}. Fee
-         * deducted from this balance movement. On payments, this is processing_fee_money plus
-         * every add-on fee in add_on_fees plus platform_fee.amount_money when a partner app
-         * charged a platform fee; the payment intent carries Flint's breakdown. When your
-         * processor bills the connected account directly, this also includes the processor's
-         * processing fee. On disputes and dispute reversals, this includes the processor's dispute
-         * fee charged to your balance or actually returned to it. Charges are positive; returned
-         * fees are negative. A dispute of -4200 with a fee of 1500 has a net amount of -5700. A
-         * won dispute does not by itself return the fee. Signed monetary amount represented as
-         * integer minor units plus an ISO 4217 currency code. merchant_id (Required): string.
-         * Merchant whose balance this transaction moved. Example:
-         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". net_money (Required): {@link MoneyValue}. Signed net
-         * amount of the movement: amount_money minus fee_money in the same currency. Signed
-         * monetary amount represented as integer minor units plus an ISO 4217 currency code.
-         * occurred_at (Required): string. When the balance movement happened. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". order (Optional): {@link ExpandedOrderSummary} or null.
-         * The order, inlined when you request expand=order. null when expanded and the transaction
-         * has no order_id. Present only when `expand` includes `order`; `null` when expanded and
-         * there is no related order. order.anyOf[1] (Value): {@link ExpandedOrderSummary}. An
-         * order's summary fields, including status, payment and refund status, and pricing and
-         * settlement amounts, returned when the order is expanded. order.anyOf[2] (Value): null.
-         * order_id (Optional): string. The Flint order this movement relates to, such as the order
-         * a payment was for. Absent when the movement isn't tied to an order. Example:
-         * "ord_01KEZF7C0054GQKJ142A8X367A". payout_id (Optional): string. The payout that carried
-         * this balance transaction to your bank. Set once, when that payout's contents are
-         * prepared, and never changed afterward, including if the payout later fails or is
-         * reversed. Absent until then, and on transactions no payout carries. Example:
-         * "po_01KEZF7C00PXK8XREWJA6K4FGV". related_balance_transaction_ids (Required): Array of
-         * string. Earlier balance transactions this one is linked to, including the exact payment
-         * principal a refund returns, the payout transaction that a payout_failure,
-         * payout_cancellation, or payout_reversal returns, or the collection a
+         * payment's balance transaction, with its original charged amount and, for a platform fee,
+         * the platform fee's identifier. fee_money (Required): {@link MoneyValue}. Fee deducted
+         * from this balance movement. On payments, this is processing_fee_money plus every add-on
+         * fee in add_on_fees plus platform_fee.amount_money when a partner app charged a platform
+         * fee; the payment intent carries Flint's breakdown. When your processor bills the
+         * connected account directly, this also includes the processor's processing fee. On
+         * disputes and dispute reversals, this includes the processor's dispute fee charged to
+         * your balance or actually returned to it. Charges are positive; returned fees are
+         * negative. A dispute of -4200 with a fee of 1500 has a net amount of -5700. A won dispute
+         * does not by itself return the fee. Signed monetary amount represented as integer minor
+         * units plus an ISO 4217 currency code. merchant_id (Required): string. Merchant whose
+         * balance this transaction moved. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". net_money
+         * (Required): {@link MoneyValue}. Signed net amount of the movement: amount_money minus
+         * fee_money in the same currency. Signed monetary amount represented as integer minor
+         * units plus an ISO 4217 currency code. occurred_at (Required): string. When the balance
+         * movement happened. Format: date-time. Example: "2026-08-02T16:00:00Z". order (Optional):
+         * {@link ExpandedOrderSummary} or null. The order, inlined when you request expand=order.
+         * null when expanded and the transaction has no order_id. Present only when `expand`
+         * includes `order`; `null` when expanded and there is no related order. order.anyOf[1]
+         * (Value): {@link ExpandedOrderSummary}. An order's summary fields, including status,
+         * payment and refund status, and pricing and settlement amounts, returned when the order
+         * is expanded. order.anyOf[2] (Value): null. order_id (Optional): string. The Flint order
+         * this movement relates to, such as the order a payment was for. Absent when the movement
+         * isn't tied to an order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". payout_id (Optional):
+         * string. The payout that carried this balance transaction to your bank. Set once, when
+         * that payout's contents are prepared, and never changed afterward, including if the
+         * payout later fails or is reversed. Absent until then, and on transactions no payout
+         * carries. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". related_balance_transaction_ids
+         * (Required): Array of string. Earlier balance transactions this one is linked to,
+         * including the exact payment principal a refund returns, the payout transaction that a
+         * payout_failure, payout_cancellation, or payout_reversal returns, or the collection a
          * merchant_billing_collection_reversal reverses. Empty when there are none.
          * related_balance_transaction_ids[] (Value): string. Example:
          * "btxn_01KEZF7C00H1Z82CMFWWXMZGHZ". related_resource (Optional): {@link
@@ -1457,8 +1456,8 @@ export type BalanceTransactionCreatedMerchantEvent = (Exclude<MerchantWebhookEnv
              * to the connected account. Amounts are zero or positive and sum to the magnitude of
              * fee_money. These are the original charges; later refunds do not reduce them. Absent
              * on other movements. [] (Value): {@link BalanceTransactionFeeDetail}. One fee source
-             * on a payment's balance transaction, with its original charged amount and the
-             * platform fee and partner app identifiers when applicable.
+             * on a payment's balance transaction, with its original charged amount and, for a
+             * platform fee, the platform fee's identifier.
              */
             "fee_details"?: Array<BalanceTransactionFeeDetail>;
             /**
@@ -1582,8 +1581,8 @@ export type BalanceTransactionCreatedMerchantEvent = (Exclude<MerchantWebhookEnv
     "event_type"?: "balance_transaction.created";
 });
 /**
- * One fee source on a payment's balance transaction, with its original charged amount and the
- * platform fee and partner app identifiers when applicable.
+ * One fee source on a payment's balance transaction, with its original charged amount and, for a
+ * platform fee, the platform fee's identifier.
  */
 export type BalanceTransactionFeeDetail = {
     /**
@@ -1592,12 +1591,8 @@ export type BalanceTransactionFeeDetail = {
      */
     "amount_money": MoneyValue;
     /**
-     * The partner app that charged the platform fee. Present for platform_fee. Example:
-     * "papp_01KEZF7C00Y8VMXYZ1GNPP3WHV".
-     */
-    "partner_app_id"?: string;
-    /**
-     * The platform fee charged on this payment. Present for platform_fee. Example:
+     * The platform fee charged on this payment. Present for platform_fee. The platform fee's
+     * partner_app_id names the partner app that charged it. Example:
      * "pfee_01KEZF7C00JHAZN19B3MMW0R3A".
      */
     "platform_fee_id"?: string;
@@ -1611,15 +1606,11 @@ export type BalanceTransactionFeeDetailPreviousAttributes = {
      */
     "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
     /**
-     * The partner app that charged the platform fee. Present for platform_fee. anyOf[1] (Value):
-     * string. The partner app that charged the platform fee. Present for platform_fee. Example:
-     * "papp_01KEZF7C00Y8VMXYZ1GNPP3WHV". anyOf[2] (Value): null.
-     */
-    "partner_app_id"?: ((string) | (null));
-    /**
-     * The platform fee charged on this payment. Present for platform_fee. anyOf[1] (Value):
-     * string. The platform fee charged on this payment. Present for platform_fee. Example:
-     * "pfee_01KEZF7C00JHAZN19B3MMW0R3A". anyOf[2] (Value): null.
+     * The platform fee charged on this payment. Present for platform_fee. The platform fee's
+     * partner_app_id names the partner app that charged it. anyOf[1] (Value): string. The platform
+     * fee charged on this payment. Present for platform_fee. The platform fee's partner_app_id
+     * names the partner app that charged it. Example: "pfee_01KEZF7C00JHAZN19B3MMW0R3A". anyOf[2]
+     * (Value): null.
      */
     "platform_fee_id"?: ((string) | (null));
     /**
@@ -1917,7 +1908,7 @@ export type BalanceTransactionUpdatedInstalledMerchantsEvent = (Exclude<PartnerW
      * or positive and sum to the magnitude of fee_money. These are the original charges; later
      * refunds do not reduce them. Absent on other movements. object.fee_details[] (Value): {@link
      * BalanceTransactionFeeDetail}. One fee source on a payment's balance transaction, with its
-     * original charged amount and the platform fee and partner app identifiers when applicable.
+     * original charged amount and, for a platform fee, the platform fee's identifier.
      * object.fee_money (Required): {@link MoneyValue}. Fee deducted from this balance movement. On
      * payments, this is processing_fee_money plus every add-on fee in add_on_fees plus
      * platform_fee.amount_money when a partner app charged a platform fee; the payment intent
@@ -2106,38 +2097,37 @@ export type BalanceTransactionUpdatedInstalledMerchantsEvent = (Exclude<PartnerW
          * account. Amounts are zero or positive and sum to the magnitude of fee_money. These are
          * the original charges; later refunds do not reduce them. Absent on other movements.
          * fee_details[] (Value): {@link BalanceTransactionFeeDetail}. One fee source on a
-         * payment's balance transaction, with its original charged amount and the platform fee and
-         * partner app identifiers when applicable. fee_money (Required): {@link MoneyValue}. Fee
-         * deducted from this balance movement. On payments, this is processing_fee_money plus
-         * every add-on fee in add_on_fees plus platform_fee.amount_money when a partner app
-         * charged a platform fee; the payment intent carries Flint's breakdown. When your
-         * processor bills the connected account directly, this also includes the processor's
-         * processing fee. On disputes and dispute reversals, this includes the processor's dispute
-         * fee charged to your balance or actually returned to it. Charges are positive; returned
-         * fees are negative. A dispute of -4200 with a fee of 1500 has a net amount of -5700. A
-         * won dispute does not by itself return the fee. Signed monetary amount represented as
-         * integer minor units plus an ISO 4217 currency code. merchant_id (Required): string.
-         * Merchant whose balance this transaction moved. Example:
-         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". net_money (Required): {@link MoneyValue}. Signed net
-         * amount of the movement: amount_money minus fee_money in the same currency. Signed
-         * monetary amount represented as integer minor units plus an ISO 4217 currency code.
-         * occurred_at (Required): string. When the balance movement happened. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". order (Optional): {@link ExpandedOrderSummary} or null.
-         * The order, inlined when you request expand=order. null when expanded and the transaction
-         * has no order_id. Present only when `expand` includes `order`; `null` when expanded and
-         * there is no related order. order.anyOf[1] (Value): {@link ExpandedOrderSummary}. An
-         * order's summary fields, including status, payment and refund status, and pricing and
-         * settlement amounts, returned when the order is expanded. order.anyOf[2] (Value): null.
-         * order_id (Optional): string. The Flint order this movement relates to, such as the order
-         * a payment was for. Absent when the movement isn't tied to an order. Example:
-         * "ord_01KEZF7C0054GQKJ142A8X367A". payout_id (Optional): string. The payout that carried
-         * this balance transaction to your bank. Set once, when that payout's contents are
-         * prepared, and never changed afterward, including if the payout later fails or is
-         * reversed. Absent until then, and on transactions no payout carries. Example:
-         * "po_01KEZF7C00PXK8XREWJA6K4FGV". related_balance_transaction_ids (Required): Array of
-         * string. Earlier balance transactions this one is linked to, including the exact payment
-         * principal a refund returns, the payout transaction that a payout_failure,
-         * payout_cancellation, or payout_reversal returns, or the collection a
+         * payment's balance transaction, with its original charged amount and, for a platform fee,
+         * the platform fee's identifier. fee_money (Required): {@link MoneyValue}. Fee deducted
+         * from this balance movement. On payments, this is processing_fee_money plus every add-on
+         * fee in add_on_fees plus platform_fee.amount_money when a partner app charged a platform
+         * fee; the payment intent carries Flint's breakdown. When your processor bills the
+         * connected account directly, this also includes the processor's processing fee. On
+         * disputes and dispute reversals, this includes the processor's dispute fee charged to
+         * your balance or actually returned to it. Charges are positive; returned fees are
+         * negative. A dispute of -4200 with a fee of 1500 has a net amount of -5700. A won dispute
+         * does not by itself return the fee. Signed monetary amount represented as integer minor
+         * units plus an ISO 4217 currency code. merchant_id (Required): string. Merchant whose
+         * balance this transaction moved. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". net_money
+         * (Required): {@link MoneyValue}. Signed net amount of the movement: amount_money minus
+         * fee_money in the same currency. Signed monetary amount represented as integer minor
+         * units plus an ISO 4217 currency code. occurred_at (Required): string. When the balance
+         * movement happened. Format: date-time. Example: "2026-08-02T16:00:00Z". order (Optional):
+         * {@link ExpandedOrderSummary} or null. The order, inlined when you request expand=order.
+         * null when expanded and the transaction has no order_id. Present only when `expand`
+         * includes `order`; `null` when expanded and there is no related order. order.anyOf[1]
+         * (Value): {@link ExpandedOrderSummary}. An order's summary fields, including status,
+         * payment and refund status, and pricing and settlement amounts, returned when the order
+         * is expanded. order.anyOf[2] (Value): null. order_id (Optional): string. The Flint order
+         * this movement relates to, such as the order a payment was for. Absent when the movement
+         * isn't tied to an order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". payout_id (Optional):
+         * string. The payout that carried this balance transaction to your bank. Set once, when
+         * that payout's contents are prepared, and never changed afterward, including if the
+         * payout later fails or is reversed. Absent until then, and on transactions no payout
+         * carries. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". related_balance_transaction_ids
+         * (Required): Array of string. Earlier balance transactions this one is linked to,
+         * including the exact payment principal a refund returns, the payout transaction that a
+         * payout_failure, payout_cancellation, or payout_reversal returns, or the collection a
          * merchant_billing_collection_reversal reverses. Empty when there are none.
          * related_balance_transaction_ids[] (Value): string. Example:
          * "btxn_01KEZF7C00H1Z82CMFWWXMZGHZ". related_resource (Optional): {@link
@@ -2190,8 +2180,8 @@ export type BalanceTransactionUpdatedInstalledMerchantsEvent = (Exclude<PartnerW
              * to the connected account. Amounts are zero or positive and sum to the magnitude of
              * fee_money. These are the original charges; later refunds do not reduce them. Absent
              * on other movements. [] (Value): {@link BalanceTransactionFeeDetail}. One fee source
-             * on a payment's balance transaction, with its original charged amount and the
-             * platform fee and partner app identifiers when applicable.
+             * on a payment's balance transaction, with its original charged amount and, for a
+             * platform fee, the platform fee's identifier.
              */
             "fee_details"?: Array<BalanceTransactionFeeDetail>;
             /**
@@ -2671,7 +2661,7 @@ export type BalanceTransactionUpdatedMerchantEvent = (Exclude<MerchantWebhookEnv
      * or positive and sum to the magnitude of fee_money. These are the original charges; later
      * refunds do not reduce them. Absent on other movements. object.fee_details[] (Value): {@link
      * BalanceTransactionFeeDetail}. One fee source on a payment's balance transaction, with its
-     * original charged amount and the platform fee and partner app identifiers when applicable.
+     * original charged amount and, for a platform fee, the platform fee's identifier.
      * object.fee_money (Required): {@link MoneyValue}. Fee deducted from this balance movement. On
      * payments, this is processing_fee_money plus every add-on fee in add_on_fees plus
      * platform_fee.amount_money when a partner app charged a platform fee; the payment intent
@@ -2860,38 +2850,37 @@ export type BalanceTransactionUpdatedMerchantEvent = (Exclude<MerchantWebhookEnv
          * account. Amounts are zero or positive and sum to the magnitude of fee_money. These are
          * the original charges; later refunds do not reduce them. Absent on other movements.
          * fee_details[] (Value): {@link BalanceTransactionFeeDetail}. One fee source on a
-         * payment's balance transaction, with its original charged amount and the platform fee and
-         * partner app identifiers when applicable. fee_money (Required): {@link MoneyValue}. Fee
-         * deducted from this balance movement. On payments, this is processing_fee_money plus
-         * every add-on fee in add_on_fees plus platform_fee.amount_money when a partner app
-         * charged a platform fee; the payment intent carries Flint's breakdown. When your
-         * processor bills the connected account directly, this also includes the processor's
-         * processing fee. On disputes and dispute reversals, this includes the processor's dispute
-         * fee charged to your balance or actually returned to it. Charges are positive; returned
-         * fees are negative. A dispute of -4200 with a fee of 1500 has a net amount of -5700. A
-         * won dispute does not by itself return the fee. Signed monetary amount represented as
-         * integer minor units plus an ISO 4217 currency code. merchant_id (Required): string.
-         * Merchant whose balance this transaction moved. Example:
-         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". net_money (Required): {@link MoneyValue}. Signed net
-         * amount of the movement: amount_money minus fee_money in the same currency. Signed
-         * monetary amount represented as integer minor units plus an ISO 4217 currency code.
-         * occurred_at (Required): string. When the balance movement happened. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". order (Optional): {@link ExpandedOrderSummary} or null.
-         * The order, inlined when you request expand=order. null when expanded and the transaction
-         * has no order_id. Present only when `expand` includes `order`; `null` when expanded and
-         * there is no related order. order.anyOf[1] (Value): {@link ExpandedOrderSummary}. An
-         * order's summary fields, including status, payment and refund status, and pricing and
-         * settlement amounts, returned when the order is expanded. order.anyOf[2] (Value): null.
-         * order_id (Optional): string. The Flint order this movement relates to, such as the order
-         * a payment was for. Absent when the movement isn't tied to an order. Example:
-         * "ord_01KEZF7C0054GQKJ142A8X367A". payout_id (Optional): string. The payout that carried
-         * this balance transaction to your bank. Set once, when that payout's contents are
-         * prepared, and never changed afterward, including if the payout later fails or is
-         * reversed. Absent until then, and on transactions no payout carries. Example:
-         * "po_01KEZF7C00PXK8XREWJA6K4FGV". related_balance_transaction_ids (Required): Array of
-         * string. Earlier balance transactions this one is linked to, including the exact payment
-         * principal a refund returns, the payout transaction that a payout_failure,
-         * payout_cancellation, or payout_reversal returns, or the collection a
+         * payment's balance transaction, with its original charged amount and, for a platform fee,
+         * the platform fee's identifier. fee_money (Required): {@link MoneyValue}. Fee deducted
+         * from this balance movement. On payments, this is processing_fee_money plus every add-on
+         * fee in add_on_fees plus platform_fee.amount_money when a partner app charged a platform
+         * fee; the payment intent carries Flint's breakdown. When your processor bills the
+         * connected account directly, this also includes the processor's processing fee. On
+         * disputes and dispute reversals, this includes the processor's dispute fee charged to
+         * your balance or actually returned to it. Charges are positive; returned fees are
+         * negative. A dispute of -4200 with a fee of 1500 has a net amount of -5700. A won dispute
+         * does not by itself return the fee. Signed monetary amount represented as integer minor
+         * units plus an ISO 4217 currency code. merchant_id (Required): string. Merchant whose
+         * balance this transaction moved. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". net_money
+         * (Required): {@link MoneyValue}. Signed net amount of the movement: amount_money minus
+         * fee_money in the same currency. Signed monetary amount represented as integer minor
+         * units plus an ISO 4217 currency code. occurred_at (Required): string. When the balance
+         * movement happened. Format: date-time. Example: "2026-08-02T16:00:00Z". order (Optional):
+         * {@link ExpandedOrderSummary} or null. The order, inlined when you request expand=order.
+         * null when expanded and the transaction has no order_id. Present only when `expand`
+         * includes `order`; `null` when expanded and there is no related order. order.anyOf[1]
+         * (Value): {@link ExpandedOrderSummary}. An order's summary fields, including status,
+         * payment and refund status, and pricing and settlement amounts, returned when the order
+         * is expanded. order.anyOf[2] (Value): null. order_id (Optional): string. The Flint order
+         * this movement relates to, such as the order a payment was for. Absent when the movement
+         * isn't tied to an order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". payout_id (Optional):
+         * string. The payout that carried this balance transaction to your bank. Set once, when
+         * that payout's contents are prepared, and never changed afterward, including if the
+         * payout later fails or is reversed. Absent until then, and on transactions no payout
+         * carries. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". related_balance_transaction_ids
+         * (Required): Array of string. Earlier balance transactions this one is linked to,
+         * including the exact payment principal a refund returns, the payout transaction that a
+         * payout_failure, payout_cancellation, or payout_reversal returns, or the collection a
          * merchant_billing_collection_reversal reverses. Empty when there are none.
          * related_balance_transaction_ids[] (Value): string. Example:
          * "btxn_01KEZF7C00H1Z82CMFWWXMZGHZ". related_resource (Optional): {@link
@@ -2944,8 +2933,8 @@ export type BalanceTransactionUpdatedMerchantEvent = (Exclude<MerchantWebhookEnv
              * to the connected account. Amounts are zero or positive and sum to the magnitude of
              * fee_money. These are the original charges; later refunds do not reduce them. Absent
              * on other movements. [] (Value): {@link BalanceTransactionFeeDetail}. One fee source
-             * on a payment's balance transaction, with its original charged amount and the
-             * platform fee and partner app identifiers when applicable.
+             * on a payment's balance transaction, with its original charged amount and, for a
+             * platform fee, the platform fee's identifier.
              */
             "fee_details"?: Array<BalanceTransactionFeeDetail>;
             /**
@@ -3710,23 +3699,23 @@ export type BalanceUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
     /**
      *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
      * additional fields. object.available_by_source_type (Optional): Map of {@link MoneyValue}.
-     * Signed available amounts grouped by balance source type. Keys are an open set; US accounts
-     * use card and bank_account. When supplied as a complete breakdown, entries sum to
-     * available_money. Active payout holds reduce both available_money and one source entry by the
-     * same amount. A payout with no recorded source type uses card. A hold whose source is absent
-     * from the map uses the largest source amount, with ties broken by source name.
-     * object.available_by_source_type.* (Value): {@link MoneyValue}. Signed monetary amount
+     * Signed available amounts grouped by balance source type. Keys are an open set. US accounts
+     * use `card` and `bank_account`. A complete breakdown adds up to `available_money`. Funds set
+     * aside for a payout reduce `available_money` and the payout's source amount by the same
+     * amount. If a payout has no recorded source type, Flint uses `card`. If that source is absent
+     * from the breakdown, Flint deducts from the largest source amount, breaking ties by source
+     * name. object.available_by_source_type.* (Value): {@link MoneyValue}. Signed monetary amount
      * represented as integer minor units plus an ISO 4217 currency code. object.available_money
-     * (Required): {@link MoneyValue}. Signed amount available for payouts after active payout
-     * holds are deducted. Separate from pending_money, reserve_money, and held_money. Signed
-     * monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     * object.balance_id (Required): string. Stable identifier of this currency's balance. Example:
+     * (Required): {@link MoneyValue}. Signed amount available for payouts. Excludes
+     * `reserve_money` and `held_money`. Separate from `pending_money`. Signed monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code. object.balance_id
+     * (Required): string. Stable identifier of this currency's balance. Example:
      * "bal_01KEZF7C00DE593X12REV5EFHZ". object.currency (Required): string. ISO 4217 currency
      * code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". object.held_money
-     * (Required): {@link MoneyValue}. Funds set aside for payouts you created that haven't been
-     * debited from your balance yet. They aren't payable and aren't included in `available_money`.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     * object.merchant_id (Required): string. Merchant whose balance this is. Example:
+     * (Required): {@link MoneyValue}. Funds set aside for payouts that haven't been debited from
+     * your balance yet. They aren't payable and aren't included in `available_money`. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code. object.merchant_id
+     * (Required): string. Merchant whose balance this is. Example:
      * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.observed_at (Required): string. When Flint observed
      * these amounts, as an RFC 3339 UTC instant at second precision. Stored balances retain their
      * observation time; a fresh provider read uses the time of that read. Format: date-time.
@@ -3742,59 +3731,58 @@ export type BalanceUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
      * awaiting availability. Separate from available_money; pending_by_source_type breaks down
      * this amount when source details are supplied. Signed monetary amount represented as integer
      * minor units plus an ISO 4217 currency code. object.reserve (Optional): {@link
-     * BalanceReserve}. Flint-managed reserve details at observed_at. Omitted when there is no
-     * active policy or remaining reserve funds. The Flint-managed reserve for this balance
-     * currency. object.reserve_money (Required): {@link MoneyValue}. Total amount held in reserve,
-     * including reserve.reserved_money when present. Separate from available_money and held_money.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     * previous_attributes (Optional): object. Previous values of changed top-level fields in
-     * data.object, at this delivery's API version. Nested changes include the whole previous
-     * top-level value. A value is null when the field was absent before the change. Omitted when
-     * Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.available_by_source_type (Optional): Map of {@link
-     * MoneyValuePreviousAttributes} or null. Signed available amounts grouped by balance source
-     * type. Keys are an open set; US accounts use card and bank_account. When supplied as a
-     * complete breakdown, entries sum to available_money. Active payout holds reduce both
-     * available_money and one source entry by the same amount. A payout with no recorded source
-     * type uses card. A hold whose source is absent from the map uses the largest source amount,
-     * with ties broken by source name. previous_attributes.available_by_source_type.anyOf[1]
-     * (Value): Map of {@link MoneyValuePreviousAttributes}.
-     * previous_attributes.available_by_source_type.anyOf[1].* (Value): {@link
-     * MoneyValuePreviousAttributes}. previous_attributes.available_by_source_type.anyOf[2]
-     * (Value): null. previous_attributes.available_money (Optional): {@link
-     * MoneyValuePreviousAttributes} or null. Signed amount available for payouts after active
-     * payout holds are deducted. Separate from pending_money, reserve_money, and held_money.
-     * previous_attributes.available_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-     * previous_attributes.available_money.anyOf[2] (Value): null. previous_attributes.balance_id
-     * (Optional): string or null. Stable identifier of this currency's balance.
-     * previous_attributes.balance_id.anyOf[1] (Value): string. Stable identifier of this
-     * currency's balance. Example: "bal_01KEZF7C00DE593X12REV5EFHZ".
+     * BalanceReserve}. Current Flint-managed reserve terms and the funds held from the balance
+     * observation. Omitted when there is no active policy or remaining reserve funds. The
+     * Flint-managed reserve for this balance currency. object.reserve_money (Required): {@link
+     * MoneyValue}. Total amount held in reserve, including reserve.reserved_money when present.
+     * Separate from available_money and held_money. Monetary amount represented as integer minor
+     * units plus an ISO 4217 currency code. previous_attributes (Optional): object. Previous
+     * values of changed top-level fields in data.object, at this delivery's API version. Nested
+     * changes include the whole previous top-level value. A value is null when the field was
+     * absent before the change. Omitted when Flint did not record the previous state, including
+     * synthetic test events. previous_attributes.available_by_source_type (Optional): Map of
+     * {@link MoneyValuePreviousAttributes} or null. Signed available amounts grouped by balance
+     * source type. Keys are an open set. US accounts use `card` and `bank_account`. A complete
+     * breakdown adds up to `available_money`. Funds set aside for a payout reduce
+     * `available_money` and the payout's source amount by the same amount. If a payout has no
+     * recorded source type, Flint uses `card`. If that source is absent from the breakdown, Flint
+     * deducts from the largest source amount, breaking ties by source name.
+     * previous_attributes.available_by_source_type.anyOf[1] (Value): Map of {@link
+     * MoneyValuePreviousAttributes}. previous_attributes.available_by_source_type.anyOf[1].*
+     * (Value): {@link MoneyValuePreviousAttributes}.
+     * previous_attributes.available_by_source_type.anyOf[2] (Value): null.
+     * previous_attributes.available_money (Optional): {@link MoneyValuePreviousAttributes} or
+     * null. Signed amount available for payouts. Excludes `reserve_money` and `held_money`.
+     * Separate from `pending_money`. previous_attributes.available_money.anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. previous_attributes.available_money.anyOf[2] (Value): null.
+     * previous_attributes.balance_id (Optional): string or null. Stable identifier of this
+     * currency's balance. previous_attributes.balance_id.anyOf[1] (Value): string. Stable
+     * identifier of this currency's balance. Example: "bal_01KEZF7C00DE593X12REV5EFHZ".
      * previous_attributes.balance_id.anyOf[2] (Value): null. previous_attributes.currency
      * (Optional): string or null. ISO 4217 currency code. previous_attributes.currency.anyOf[1]
      * (Value): string. ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
      * Example: "USD". previous_attributes.currency.anyOf[2] (Value): null.
      * previous_attributes.held_money (Optional): {@link MoneyValuePreviousAttributes} or null.
-     * Funds set aside for payouts you created that haven't been debited from your balance yet.
-     * They aren't payable and aren't included in `available_money`.
-     * previous_attributes.held_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-     * previous_attributes.held_money.anyOf[2] (Value): null. previous_attributes.merchant_id
-     * (Optional): string or null. Merchant whose balance this is.
-     * previous_attributes.merchant_id.anyOf[1] (Value): string. Merchant whose balance this is.
-     * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". previous_attributes.merchant_id.anyOf[2] (Value):
-     * null. previous_attributes.observed_at (Optional): string or null. When Flint observed these
-     * amounts, as an RFC 3339 UTC instant at second precision. Stored balances retain their
-     * observation time; a fresh provider read uses the time of that read.
-     * previous_attributes.observed_at.anyOf[1] (Value): string. When Flint observed these amounts,
-     * as an RFC 3339 UTC instant at second precision. Stored balances retain their observation
-     * time; a fresh provider read uses the time of that read. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.observed_at.anyOf[2] (Value): null.
-     * previous_attributes.payouts_enabled (Optional): boolean or null. Whether payouts are ready
-     * for this balance currency, including an active default payout destination and account
-     * readiness. While it is false, payments can still succeed, and their funds wait in your
-     * balance. previous_attributes.payouts_enabled.anyOf[1] (Value): boolean. Whether payouts are
-     * ready for this balance currency, including an active default payout destination and account
-     * readiness. While it is false, payments can still succeed, and their funds wait in your
-     * balance. previous_attributes.payouts_enabled.anyOf[2] (Value): null.
+     * Funds set aside for payouts that haven't been debited from your balance yet. They aren't
+     * payable and aren't included in `available_money`. previous_attributes.held_money.anyOf[1]
+     * (Value): {@link MoneyValuePreviousAttributes}. previous_attributes.held_money.anyOf[2]
+     * (Value): null. previous_attributes.merchant_id (Optional): string or null. Merchant whose
+     * balance this is. previous_attributes.merchant_id.anyOf[1] (Value): string. Merchant whose
+     * balance this is. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.observed_at
+     * (Optional): string or null. When Flint observed these amounts, as an RFC 3339 UTC instant at
+     * second precision. Stored balances retain their observation time; a fresh provider read uses
+     * the time of that read. previous_attributes.observed_at.anyOf[1] (Value): string. When Flint
+     * observed these amounts, as an RFC 3339 UTC instant at second precision. Stored balances
+     * retain their observation time; a fresh provider read uses the time of that read. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.observed_at.anyOf[2]
+     * (Value): null. previous_attributes.payouts_enabled (Optional): boolean or null. Whether
+     * payouts are ready for this balance currency, including an active default payout destination
+     * and account readiness. While it is false, payments can still succeed, and their funds wait
+     * in your balance. previous_attributes.payouts_enabled.anyOf[1] (Value): boolean. Whether
+     * payouts are ready for this balance currency, including an active default payout destination
+     * and account readiness. While it is false, payments can still succeed, and their funds wait
+     * in your balance. previous_attributes.payouts_enabled.anyOf[2] (Value): null.
      * previous_attributes.pending_by_source_type (Optional): Map of {@link
      * MoneyValuePreviousAttributes} or null. Signed pending amounts grouped by balance source
      * type. Keys are an open set; US accounts use card and bank_account. When supplied as a
@@ -3808,36 +3796,36 @@ export type BalanceUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
      * pending_by_source_type breaks down this amount when source details are supplied.
      * previous_attributes.pending_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
      * previous_attributes.pending_money.anyOf[2] (Value): null. previous_attributes.reserve
-     * (Optional): {@link BalanceReservePreviousAttributes} or null. Flint-managed reserve details
-     * at observed_at. Omitted when there is no active policy or remaining reserve funds.
-     * previous_attributes.reserve.anyOf[1] (Value): {@link BalanceReservePreviousAttributes}.
-     * previous_attributes.reserve.anyOf[2] (Value): null. previous_attributes.reserve_money
-     * (Optional): {@link MoneyValuePreviousAttributes} or null. Total amount held in reserve,
-     * including reserve.reserved_money when present. Separate from available_money and held_money.
-     * previous_attributes.reserve_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-     * previous_attributes.reserve_money.anyOf[2] (Value): null.
+     * (Optional): {@link BalanceReservePreviousAttributes} or null. Current Flint-managed reserve
+     * terms and the funds held from the balance observation. Omitted when there is no active
+     * policy or remaining reserve funds. previous_attributes.reserve.anyOf[1] (Value): {@link
+     * BalanceReservePreviousAttributes}. previous_attributes.reserve.anyOf[2] (Value): null.
+     * previous_attributes.reserve_money (Optional): {@link MoneyValuePreviousAttributes} or null.
+     * Total amount held in reserve, including reserve.reserved_money when present. Separate from
+     * available_money and held_money. previous_attributes.reserve_money.anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. previous_attributes.reserve_money.anyOf[2] (Value): null.
      */
     "data"?: {
         /**
          * The resource snapshot, without expansions. Webhooks omit no additional fields.
          * available_by_source_type (Optional): Map of {@link MoneyValue}. Signed available amounts
-         * grouped by balance source type. Keys are an open set; US accounts use card and
-         * bank_account. When supplied as a complete breakdown, entries sum to available_money.
-         * Active payout holds reduce both available_money and one source entry by the same amount.
-         * A payout with no recorded source type uses card. A hold whose source is absent from the
-         * map uses the largest source amount, with ties broken by source name.
+         * grouped by balance source type. Keys are an open set. US accounts use `card` and
+         * `bank_account`. A complete breakdown adds up to `available_money`. Funds set aside for a
+         * payout reduce `available_money` and the payout's source amount by the same amount. If a
+         * payout has no recorded source type, Flint uses `card`. If that source is absent from the
+         * breakdown, Flint deducts from the largest source amount, breaking ties by source name.
          * available_by_source_type.* (Value): {@link MoneyValue}. Signed monetary amount
          * represented as integer minor units plus an ISO 4217 currency code. available_money
-         * (Required): {@link MoneyValue}. Signed amount available for payouts after active payout
-         * holds are deducted. Separate from pending_money, reserve_money, and held_money. Signed
-         * monetary amount represented as integer minor units plus an ISO 4217 currency code.
-         * balance_id (Required): string. Stable identifier of this currency's balance. Example:
+         * (Required): {@link MoneyValue}. Signed amount available for payouts. Excludes
+         * `reserve_money` and `held_money`. Separate from `pending_money`. Signed monetary amount
+         * represented as integer minor units plus an ISO 4217 currency code. balance_id
+         * (Required): string. Stable identifier of this currency's balance. Example:
          * "bal_01KEZF7C00DE593X12REV5EFHZ". currency (Required): string. ISO 4217 currency code.
          * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". held_money (Required):
-         * {@link MoneyValue}. Funds set aside for payouts you created that haven't been debited
-         * from your balance yet. They aren't payable and aren't included in `available_money`.
-         * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-         * merchant_id (Required): string. Merchant whose balance this is. Example:
+         * {@link MoneyValue}. Funds set aside for payouts that haven't been debited from your
+         * balance yet. They aren't payable and aren't included in `available_money`. Monetary
+         * amount represented as integer minor units plus an ISO 4217 currency code. merchant_id
+         * (Required): string. Merchant whose balance this is. Example:
          * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". observed_at (Required): string. When Flint observed
          * these amounts, as an RFC 3339 UTC instant at second precision. Stored balances retain
          * their observation time; a fresh provider read uses the time of that read. Format:
@@ -3853,28 +3841,29 @@ export type BalanceUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
          * MoneyValue}. Signed amount awaiting availability. Separate from available_money;
          * pending_by_source_type breaks down this amount when source details are supplied. Signed
          * monetary amount represented as integer minor units plus an ISO 4217 currency code.
-         * reserve (Optional): {@link BalanceReserve}. Flint-managed reserve details at
-         * observed_at. Omitted when there is no active policy or remaining reserve funds. The
-         * Flint-managed reserve for this balance currency. reserve_money (Required): {@link
-         * MoneyValue}. Total amount held in reserve, including reserve.reserved_money when
-         * present. Separate from available_money and held_money. Monetary amount represented as
-         * integer minor units plus an ISO 4217 currency code.
+         * reserve (Optional): {@link BalanceReserve}. Current Flint-managed reserve terms and the
+         * funds held from the balance observation. Omitted when there is no active policy or
+         * remaining reserve funds. The Flint-managed reserve for this balance currency.
+         * reserve_money (Required): {@link MoneyValue}. Total amount held in reserve, including
+         * reserve.reserved_money when present. Separate from available_money and held_money.
+         * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
          */
         "object": {
             /**
-             * Signed available amounts grouped by balance source type. Keys are an open set; US
-             * accounts use card and bank_account. When supplied as a complete breakdown, entries
-             * sum to available_money. Active payout holds reduce both available_money and one
-             * source entry by the same amount. A payout with no recorded source type uses card. A
-             * hold whose source is absent from the map uses the largest source amount, with ties
-             * broken by source name. * (Value): {@link MoneyValue}. Signed monetary amount
-             * represented as integer minor units plus an ISO 4217 currency code.
+             * Signed available amounts grouped by balance source type. Keys are an open set. US
+             * accounts use `card` and `bank_account`. A complete breakdown adds up to
+             * `available_money`. Funds set aside for a payout reduce `available_money` and the
+             * payout's source amount by the same amount. If a payout has no recorded source type,
+             * Flint uses `card`. If that source is absent from the breakdown, Flint deducts from
+             * the largest source amount, breaking ties by source name. * (Value): {@link
+             * MoneyValue}. Signed monetary amount represented as integer minor units plus an ISO
+             * 4217 currency code.
              */
             "available_by_source_type"?: Record<string, MoneyValue>;
             /**
-             * Signed amount available for payouts after active payout holds are deducted. Separate
-             * from pending_money, reserve_money, and held_money. Signed monetary amount
-             * represented as integer minor units plus an ISO 4217 currency code.
+             * Signed amount available for payouts. Excludes `reserve_money` and `held_money`.
+             * Separate from `pending_money`. Signed monetary amount represented as integer minor
+             * units plus an ISO 4217 currency code.
              */
             "available_money": MoneyValue;
             /**
@@ -3888,9 +3877,9 @@ export type BalanceUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
              */
             "currency": string;
             /**
-             * Funds set aside for payouts you created that haven't been debited from your balance
-             * yet. They aren't payable and aren't included in `available_money`. Monetary amount
-             * represented as integer minor units plus an ISO 4217 currency code.
+             * Funds set aside for payouts that haven't been debited from your balance yet. They
+             * aren't payable and aren't included in `available_money`. Monetary amount represented
+             * as integer minor units plus an ISO 4217 currency code.
              */
             "held_money": MoneyValue;
             /** Merchant whose balance this is. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
@@ -3923,8 +3912,9 @@ export type BalanceUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
              */
             "pending_money": MoneyValue;
             /**
-             * Flint-managed reserve details at observed_at. Omitted when there is no active policy
-             * or remaining reserve funds. The Flint-managed reserve for this balance currency.
+             * Current Flint-managed reserve terms and the funds held from the balance observation.
+             * Omitted when there is no active policy or remaining reserve funds. The Flint-managed
+             * reserve for this balance currency.
              */
             "reserve"?: BalanceReserve;
             /**
@@ -3940,16 +3930,16 @@ export type BalanceUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
          * the field was absent before the change. Omitted when Flint did not record the previous
          * state, including synthetic test events. available_by_source_type (Optional): Map of
          * {@link MoneyValuePreviousAttributes} or null. Signed available amounts grouped by
-         * balance source type. Keys are an open set; US accounts use card and bank_account. When
-         * supplied as a complete breakdown, entries sum to available_money. Active payout holds
-         * reduce both available_money and one source entry by the same amount. A payout with no
-         * recorded source type uses card. A hold whose source is absent from the map uses the
-         * largest source amount, with ties broken by source name.
+         * balance source type. Keys are an open set. US accounts use `card` and `bank_account`. A
+         * complete breakdown adds up to `available_money`. Funds set aside for a payout reduce
+         * `available_money` and the payout's source amount by the same amount. If a payout has no
+         * recorded source type, Flint uses `card`. If that source is absent from the breakdown,
+         * Flint deducts from the largest source amount, breaking ties by source name.
          * available_by_source_type.anyOf[1] (Value): Map of {@link MoneyValuePreviousAttributes}.
          * available_by_source_type.anyOf[1].* (Value): {@link MoneyValuePreviousAttributes}.
          * available_by_source_type.anyOf[2] (Value): null. available_money (Optional): {@link
-         * MoneyValuePreviousAttributes} or null. Signed amount available for payouts after active
-         * payout holds are deducted. Separate from pending_money, reserve_money, and held_money.
+         * MoneyValuePreviousAttributes} or null. Signed amount available for payouts. Excludes
+         * `reserve_money` and `held_money`. Separate from `pending_money`.
          * available_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
          * available_money.anyOf[2] (Value): null. balance_id (Optional): string or null. Stable
          * identifier of this currency's balance. balance_id.anyOf[1] (Value): string. Stable
@@ -3958,8 +3948,8 @@ export type BalanceUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
          * currency code. currency.anyOf[1] (Value): string. ISO 4217 currency code. minLength: 3.
          * maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". currency.anyOf[2] (Value): null.
          * held_money (Optional): {@link MoneyValuePreviousAttributes} or null. Funds set aside for
-         * payouts you created that haven't been debited from your balance yet. They aren't payable
-         * and aren't included in `available_money`. held_money.anyOf[1] (Value): {@link
+         * payouts that haven't been debited from your balance yet. They aren't payable and aren't
+         * included in `available_money`. held_money.anyOf[1] (Value): {@link
          * MoneyValuePreviousAttributes}. held_money.anyOf[2] (Value): null. merchant_id
          * (Optional): string or null. Merchant whose balance this is. merchant_id.anyOf[1]
          * (Value): string. Merchant whose balance this is. Example:
@@ -3987,32 +3977,33 @@ export type BalanceUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
          * awaiting availability. Separate from available_money; pending_by_source_type breaks down
          * this amount when source details are supplied. pending_money.anyOf[1] (Value): {@link
          * MoneyValuePreviousAttributes}. pending_money.anyOf[2] (Value): null. reserve (Optional):
-         * {@link BalanceReservePreviousAttributes} or null. Flint-managed reserve details at
-         * observed_at. Omitted when there is no active policy or remaining reserve funds.
-         * reserve.anyOf[1] (Value): {@link BalanceReservePreviousAttributes}. reserve.anyOf[2]
-         * (Value): null. reserve_money (Optional): {@link MoneyValuePreviousAttributes} or null.
-         * Total amount held in reserve, including reserve.reserved_money when present. Separate
-         * from available_money and held_money. reserve_money.anyOf[1] (Value): {@link
-         * MoneyValuePreviousAttributes}. reserve_money.anyOf[2] (Value): null.
+         * {@link BalanceReservePreviousAttributes} or null. Current Flint-managed reserve terms
+         * and the funds held from the balance observation. Omitted when there is no active policy
+         * or remaining reserve funds. reserve.anyOf[1] (Value): {@link
+         * BalanceReservePreviousAttributes}. reserve.anyOf[2] (Value): null. reserve_money
+         * (Optional): {@link MoneyValuePreviousAttributes} or null. Total amount held in reserve,
+         * including reserve.reserved_money when present. Separate from available_money and
+         * held_money. reserve_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+         * reserve_money.anyOf[2] (Value): null.
          */
         "previous_attributes"?: ({
             [key: string]: unknown;
         })
             & ({
             /**
-             * Signed available amounts grouped by balance source type. Keys are an open set; US
-             * accounts use card and bank_account. When supplied as a complete breakdown, entries
-             * sum to available_money. Active payout holds reduce both available_money and one
-             * source entry by the same amount. A payout with no recorded source type uses card. A
-             * hold whose source is absent from the map uses the largest source amount, with ties
-             * broken by source name. anyOf[1] (Value): Map of {@link
-             * MoneyValuePreviousAttributes}. anyOf[1].* (Value): {@link
+             * Signed available amounts grouped by balance source type. Keys are an open set. US
+             * accounts use `card` and `bank_account`. A complete breakdown adds up to
+             * `available_money`. Funds set aside for a payout reduce `available_money` and the
+             * payout's source amount by the same amount. If a payout has no recorded source type,
+             * Flint uses `card`. If that source is absent from the breakdown, Flint deducts from
+             * the largest source amount, breaking ties by source name. anyOf[1] (Value): Map of
+             * {@link MoneyValuePreviousAttributes}. anyOf[1].* (Value): {@link
              * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
              */
             "available_by_source_type"?: ((Record<string, MoneyValuePreviousAttributes>) | (null));
             /**
-             * Signed amount available for payouts after active payout holds are deducted. Separate
-             * from pending_money, reserve_money, and held_money. anyOf[1] (Value): {@link
+             * Signed amount available for payouts. Excludes `reserve_money` and `held_money`.
+             * Separate from `pending_money`. anyOf[1] (Value): {@link
              * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
              */
             "available_money"?: ((MoneyValuePreviousAttributes) | (null));
@@ -4028,9 +4019,9 @@ export type BalanceUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
              */
             "currency"?: ((string) | (null));
             /**
-             * Funds set aside for payouts you created that haven't been debited from your balance
-             * yet. They aren't payable and aren't included in `available_money`. anyOf[1] (Value):
-             * {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             * Funds set aside for payouts that haven't been debited from your balance yet. They
+             * aren't payable and aren't included in `available_money`. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
              */
             "held_money"?: ((MoneyValuePreviousAttributes) | (null));
             /**
@@ -4071,9 +4062,9 @@ export type BalanceUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
              */
             "pending_money"?: ((MoneyValuePreviousAttributes) | (null));
             /**
-             * Flint-managed reserve details at observed_at. Omitted when there is no active policy
-             * or remaining reserve funds. anyOf[1] (Value): {@link
-             * BalanceReservePreviousAttributes}. anyOf[2] (Value): null.
+             * Current Flint-managed reserve terms and the funds held from the balance observation.
+             * Omitted when there is no active policy or remaining reserve funds. anyOf[1] (Value):
+             * {@link BalanceReservePreviousAttributes}. anyOf[2] (Value): null.
              */
             "reserve"?: ((BalanceReservePreviousAttributes) | (null));
             /**
@@ -4132,23 +4123,23 @@ export type BalanceUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
     /**
      *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
      * additional fields. object.available_by_source_type (Optional): Map of {@link MoneyValue}.
-     * Signed available amounts grouped by balance source type. Keys are an open set; US accounts
-     * use card and bank_account. When supplied as a complete breakdown, entries sum to
-     * available_money. Active payout holds reduce both available_money and one source entry by the
-     * same amount. A payout with no recorded source type uses card. A hold whose source is absent
-     * from the map uses the largest source amount, with ties broken by source name.
-     * object.available_by_source_type.* (Value): {@link MoneyValue}. Signed monetary amount
+     * Signed available amounts grouped by balance source type. Keys are an open set. US accounts
+     * use `card` and `bank_account`. A complete breakdown adds up to `available_money`. Funds set
+     * aside for a payout reduce `available_money` and the payout's source amount by the same
+     * amount. If a payout has no recorded source type, Flint uses `card`. If that source is absent
+     * from the breakdown, Flint deducts from the largest source amount, breaking ties by source
+     * name. object.available_by_source_type.* (Value): {@link MoneyValue}. Signed monetary amount
      * represented as integer minor units plus an ISO 4217 currency code. object.available_money
-     * (Required): {@link MoneyValue}. Signed amount available for payouts after active payout
-     * holds are deducted. Separate from pending_money, reserve_money, and held_money. Signed
-     * monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     * object.balance_id (Required): string. Stable identifier of this currency's balance. Example:
+     * (Required): {@link MoneyValue}. Signed amount available for payouts. Excludes
+     * `reserve_money` and `held_money`. Separate from `pending_money`. Signed monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code. object.balance_id
+     * (Required): string. Stable identifier of this currency's balance. Example:
      * "bal_01KEZF7C00DE593X12REV5EFHZ". object.currency (Required): string. ISO 4217 currency
      * code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". object.held_money
-     * (Required): {@link MoneyValue}. Funds set aside for payouts you created that haven't been
-     * debited from your balance yet. They aren't payable and aren't included in `available_money`.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     * object.merchant_id (Required): string. Merchant whose balance this is. Example:
+     * (Required): {@link MoneyValue}. Funds set aside for payouts that haven't been debited from
+     * your balance yet. They aren't payable and aren't included in `available_money`. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code. object.merchant_id
+     * (Required): string. Merchant whose balance this is. Example:
      * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.observed_at (Required): string. When Flint observed
      * these amounts, as an RFC 3339 UTC instant at second precision. Stored balances retain their
      * observation time; a fresh provider read uses the time of that read. Format: date-time.
@@ -4164,59 +4155,58 @@ export type BalanceUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
      * awaiting availability. Separate from available_money; pending_by_source_type breaks down
      * this amount when source details are supplied. Signed monetary amount represented as integer
      * minor units plus an ISO 4217 currency code. object.reserve (Optional): {@link
-     * BalanceReserve}. Flint-managed reserve details at observed_at. Omitted when there is no
-     * active policy or remaining reserve funds. The Flint-managed reserve for this balance
-     * currency. object.reserve_money (Required): {@link MoneyValue}. Total amount held in reserve,
-     * including reserve.reserved_money when present. Separate from available_money and held_money.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     * previous_attributes (Optional): object. Previous values of changed top-level fields in
-     * data.object, at this delivery's API version. Nested changes include the whole previous
-     * top-level value. A value is null when the field was absent before the change. Omitted when
-     * Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.available_by_source_type (Optional): Map of {@link
-     * MoneyValuePreviousAttributes} or null. Signed available amounts grouped by balance source
-     * type. Keys are an open set; US accounts use card and bank_account. When supplied as a
-     * complete breakdown, entries sum to available_money. Active payout holds reduce both
-     * available_money and one source entry by the same amount. A payout with no recorded source
-     * type uses card. A hold whose source is absent from the map uses the largest source amount,
-     * with ties broken by source name. previous_attributes.available_by_source_type.anyOf[1]
-     * (Value): Map of {@link MoneyValuePreviousAttributes}.
-     * previous_attributes.available_by_source_type.anyOf[1].* (Value): {@link
-     * MoneyValuePreviousAttributes}. previous_attributes.available_by_source_type.anyOf[2]
-     * (Value): null. previous_attributes.available_money (Optional): {@link
-     * MoneyValuePreviousAttributes} or null. Signed amount available for payouts after active
-     * payout holds are deducted. Separate from pending_money, reserve_money, and held_money.
-     * previous_attributes.available_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-     * previous_attributes.available_money.anyOf[2] (Value): null. previous_attributes.balance_id
-     * (Optional): string or null. Stable identifier of this currency's balance.
-     * previous_attributes.balance_id.anyOf[1] (Value): string. Stable identifier of this
-     * currency's balance. Example: "bal_01KEZF7C00DE593X12REV5EFHZ".
+     * BalanceReserve}. Current Flint-managed reserve terms and the funds held from the balance
+     * observation. Omitted when there is no active policy or remaining reserve funds. The
+     * Flint-managed reserve for this balance currency. object.reserve_money (Required): {@link
+     * MoneyValue}. Total amount held in reserve, including reserve.reserved_money when present.
+     * Separate from available_money and held_money. Monetary amount represented as integer minor
+     * units plus an ISO 4217 currency code. previous_attributes (Optional): object. Previous
+     * values of changed top-level fields in data.object, at this delivery's API version. Nested
+     * changes include the whole previous top-level value. A value is null when the field was
+     * absent before the change. Omitted when Flint did not record the previous state, including
+     * synthetic test events. previous_attributes.available_by_source_type (Optional): Map of
+     * {@link MoneyValuePreviousAttributes} or null. Signed available amounts grouped by balance
+     * source type. Keys are an open set. US accounts use `card` and `bank_account`. A complete
+     * breakdown adds up to `available_money`. Funds set aside for a payout reduce
+     * `available_money` and the payout's source amount by the same amount. If a payout has no
+     * recorded source type, Flint uses `card`. If that source is absent from the breakdown, Flint
+     * deducts from the largest source amount, breaking ties by source name.
+     * previous_attributes.available_by_source_type.anyOf[1] (Value): Map of {@link
+     * MoneyValuePreviousAttributes}. previous_attributes.available_by_source_type.anyOf[1].*
+     * (Value): {@link MoneyValuePreviousAttributes}.
+     * previous_attributes.available_by_source_type.anyOf[2] (Value): null.
+     * previous_attributes.available_money (Optional): {@link MoneyValuePreviousAttributes} or
+     * null. Signed amount available for payouts. Excludes `reserve_money` and `held_money`.
+     * Separate from `pending_money`. previous_attributes.available_money.anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. previous_attributes.available_money.anyOf[2] (Value): null.
+     * previous_attributes.balance_id (Optional): string or null. Stable identifier of this
+     * currency's balance. previous_attributes.balance_id.anyOf[1] (Value): string. Stable
+     * identifier of this currency's balance. Example: "bal_01KEZF7C00DE593X12REV5EFHZ".
      * previous_attributes.balance_id.anyOf[2] (Value): null. previous_attributes.currency
      * (Optional): string or null. ISO 4217 currency code. previous_attributes.currency.anyOf[1]
      * (Value): string. ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
      * Example: "USD". previous_attributes.currency.anyOf[2] (Value): null.
      * previous_attributes.held_money (Optional): {@link MoneyValuePreviousAttributes} or null.
-     * Funds set aside for payouts you created that haven't been debited from your balance yet.
-     * They aren't payable and aren't included in `available_money`.
-     * previous_attributes.held_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-     * previous_attributes.held_money.anyOf[2] (Value): null. previous_attributes.merchant_id
-     * (Optional): string or null. Merchant whose balance this is.
-     * previous_attributes.merchant_id.anyOf[1] (Value): string. Merchant whose balance this is.
-     * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". previous_attributes.merchant_id.anyOf[2] (Value):
-     * null. previous_attributes.observed_at (Optional): string or null. When Flint observed these
-     * amounts, as an RFC 3339 UTC instant at second precision. Stored balances retain their
-     * observation time; a fresh provider read uses the time of that read.
-     * previous_attributes.observed_at.anyOf[1] (Value): string. When Flint observed these amounts,
-     * as an RFC 3339 UTC instant at second precision. Stored balances retain their observation
-     * time; a fresh provider read uses the time of that read. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.observed_at.anyOf[2] (Value): null.
-     * previous_attributes.payouts_enabled (Optional): boolean or null. Whether payouts are ready
-     * for this balance currency, including an active default payout destination and account
-     * readiness. While it is false, payments can still succeed, and their funds wait in your
-     * balance. previous_attributes.payouts_enabled.anyOf[1] (Value): boolean. Whether payouts are
-     * ready for this balance currency, including an active default payout destination and account
-     * readiness. While it is false, payments can still succeed, and their funds wait in your
-     * balance. previous_attributes.payouts_enabled.anyOf[2] (Value): null.
+     * Funds set aside for payouts that haven't been debited from your balance yet. They aren't
+     * payable and aren't included in `available_money`. previous_attributes.held_money.anyOf[1]
+     * (Value): {@link MoneyValuePreviousAttributes}. previous_attributes.held_money.anyOf[2]
+     * (Value): null. previous_attributes.merchant_id (Optional): string or null. Merchant whose
+     * balance this is. previous_attributes.merchant_id.anyOf[1] (Value): string. Merchant whose
+     * balance this is. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.observed_at
+     * (Optional): string or null. When Flint observed these amounts, as an RFC 3339 UTC instant at
+     * second precision. Stored balances retain their observation time; a fresh provider read uses
+     * the time of that read. previous_attributes.observed_at.anyOf[1] (Value): string. When Flint
+     * observed these amounts, as an RFC 3339 UTC instant at second precision. Stored balances
+     * retain their observation time; a fresh provider read uses the time of that read. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.observed_at.anyOf[2]
+     * (Value): null. previous_attributes.payouts_enabled (Optional): boolean or null. Whether
+     * payouts are ready for this balance currency, including an active default payout destination
+     * and account readiness. While it is false, payments can still succeed, and their funds wait
+     * in your balance. previous_attributes.payouts_enabled.anyOf[1] (Value): boolean. Whether
+     * payouts are ready for this balance currency, including an active default payout destination
+     * and account readiness. While it is false, payments can still succeed, and their funds wait
+     * in your balance. previous_attributes.payouts_enabled.anyOf[2] (Value): null.
      * previous_attributes.pending_by_source_type (Optional): Map of {@link
      * MoneyValuePreviousAttributes} or null. Signed pending amounts grouped by balance source
      * type. Keys are an open set; US accounts use card and bank_account. When supplied as a
@@ -4230,36 +4220,36 @@ export type BalanceUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
      * pending_by_source_type breaks down this amount when source details are supplied.
      * previous_attributes.pending_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
      * previous_attributes.pending_money.anyOf[2] (Value): null. previous_attributes.reserve
-     * (Optional): {@link BalanceReservePreviousAttributes} or null. Flint-managed reserve details
-     * at observed_at. Omitted when there is no active policy or remaining reserve funds.
-     * previous_attributes.reserve.anyOf[1] (Value): {@link BalanceReservePreviousAttributes}.
-     * previous_attributes.reserve.anyOf[2] (Value): null. previous_attributes.reserve_money
-     * (Optional): {@link MoneyValuePreviousAttributes} or null. Total amount held in reserve,
-     * including reserve.reserved_money when present. Separate from available_money and held_money.
-     * previous_attributes.reserve_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-     * previous_attributes.reserve_money.anyOf[2] (Value): null.
+     * (Optional): {@link BalanceReservePreviousAttributes} or null. Current Flint-managed reserve
+     * terms and the funds held from the balance observation. Omitted when there is no active
+     * policy or remaining reserve funds. previous_attributes.reserve.anyOf[1] (Value): {@link
+     * BalanceReservePreviousAttributes}. previous_attributes.reserve.anyOf[2] (Value): null.
+     * previous_attributes.reserve_money (Optional): {@link MoneyValuePreviousAttributes} or null.
+     * Total amount held in reserve, including reserve.reserved_money when present. Separate from
+     * available_money and held_money. previous_attributes.reserve_money.anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. previous_attributes.reserve_money.anyOf[2] (Value): null.
      */
     "data"?: {
         /**
          * The resource snapshot, without expansions. Webhooks omit no additional fields.
          * available_by_source_type (Optional): Map of {@link MoneyValue}. Signed available amounts
-         * grouped by balance source type. Keys are an open set; US accounts use card and
-         * bank_account. When supplied as a complete breakdown, entries sum to available_money.
-         * Active payout holds reduce both available_money and one source entry by the same amount.
-         * A payout with no recorded source type uses card. A hold whose source is absent from the
-         * map uses the largest source amount, with ties broken by source name.
+         * grouped by balance source type. Keys are an open set. US accounts use `card` and
+         * `bank_account`. A complete breakdown adds up to `available_money`. Funds set aside for a
+         * payout reduce `available_money` and the payout's source amount by the same amount. If a
+         * payout has no recorded source type, Flint uses `card`. If that source is absent from the
+         * breakdown, Flint deducts from the largest source amount, breaking ties by source name.
          * available_by_source_type.* (Value): {@link MoneyValue}. Signed monetary amount
          * represented as integer minor units plus an ISO 4217 currency code. available_money
-         * (Required): {@link MoneyValue}. Signed amount available for payouts after active payout
-         * holds are deducted. Separate from pending_money, reserve_money, and held_money. Signed
-         * monetary amount represented as integer minor units plus an ISO 4217 currency code.
-         * balance_id (Required): string. Stable identifier of this currency's balance. Example:
+         * (Required): {@link MoneyValue}. Signed amount available for payouts. Excludes
+         * `reserve_money` and `held_money`. Separate from `pending_money`. Signed monetary amount
+         * represented as integer minor units plus an ISO 4217 currency code. balance_id
+         * (Required): string. Stable identifier of this currency's balance. Example:
          * "bal_01KEZF7C00DE593X12REV5EFHZ". currency (Required): string. ISO 4217 currency code.
          * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". held_money (Required):
-         * {@link MoneyValue}. Funds set aside for payouts you created that haven't been debited
-         * from your balance yet. They aren't payable and aren't included in `available_money`.
-         * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-         * merchant_id (Required): string. Merchant whose balance this is. Example:
+         * {@link MoneyValue}. Funds set aside for payouts that haven't been debited from your
+         * balance yet. They aren't payable and aren't included in `available_money`. Monetary
+         * amount represented as integer minor units plus an ISO 4217 currency code. merchant_id
+         * (Required): string. Merchant whose balance this is. Example:
          * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". observed_at (Required): string. When Flint observed
          * these amounts, as an RFC 3339 UTC instant at second precision. Stored balances retain
          * their observation time; a fresh provider read uses the time of that read. Format:
@@ -4275,28 +4265,29 @@ export type BalanceUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
          * MoneyValue}. Signed amount awaiting availability. Separate from available_money;
          * pending_by_source_type breaks down this amount when source details are supplied. Signed
          * monetary amount represented as integer minor units plus an ISO 4217 currency code.
-         * reserve (Optional): {@link BalanceReserve}. Flint-managed reserve details at
-         * observed_at. Omitted when there is no active policy or remaining reserve funds. The
-         * Flint-managed reserve for this balance currency. reserve_money (Required): {@link
-         * MoneyValue}. Total amount held in reserve, including reserve.reserved_money when
-         * present. Separate from available_money and held_money. Monetary amount represented as
-         * integer minor units plus an ISO 4217 currency code.
+         * reserve (Optional): {@link BalanceReserve}. Current Flint-managed reserve terms and the
+         * funds held from the balance observation. Omitted when there is no active policy or
+         * remaining reserve funds. The Flint-managed reserve for this balance currency.
+         * reserve_money (Required): {@link MoneyValue}. Total amount held in reserve, including
+         * reserve.reserved_money when present. Separate from available_money and held_money.
+         * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
          */
         "object": {
             /**
-             * Signed available amounts grouped by balance source type. Keys are an open set; US
-             * accounts use card and bank_account. When supplied as a complete breakdown, entries
-             * sum to available_money. Active payout holds reduce both available_money and one
-             * source entry by the same amount. A payout with no recorded source type uses card. A
-             * hold whose source is absent from the map uses the largest source amount, with ties
-             * broken by source name. * (Value): {@link MoneyValue}. Signed monetary amount
-             * represented as integer minor units plus an ISO 4217 currency code.
+             * Signed available amounts grouped by balance source type. Keys are an open set. US
+             * accounts use `card` and `bank_account`. A complete breakdown adds up to
+             * `available_money`. Funds set aside for a payout reduce `available_money` and the
+             * payout's source amount by the same amount. If a payout has no recorded source type,
+             * Flint uses `card`. If that source is absent from the breakdown, Flint deducts from
+             * the largest source amount, breaking ties by source name. * (Value): {@link
+             * MoneyValue}. Signed monetary amount represented as integer minor units plus an ISO
+             * 4217 currency code.
              */
             "available_by_source_type"?: Record<string, MoneyValue>;
             /**
-             * Signed amount available for payouts after active payout holds are deducted. Separate
-             * from pending_money, reserve_money, and held_money. Signed monetary amount
-             * represented as integer minor units plus an ISO 4217 currency code.
+             * Signed amount available for payouts. Excludes `reserve_money` and `held_money`.
+             * Separate from `pending_money`. Signed monetary amount represented as integer minor
+             * units plus an ISO 4217 currency code.
              */
             "available_money": MoneyValue;
             /**
@@ -4310,9 +4301,9 @@ export type BalanceUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
              */
             "currency": string;
             /**
-             * Funds set aside for payouts you created that haven't been debited from your balance
-             * yet. They aren't payable and aren't included in `available_money`. Monetary amount
-             * represented as integer minor units plus an ISO 4217 currency code.
+             * Funds set aside for payouts that haven't been debited from your balance yet. They
+             * aren't payable and aren't included in `available_money`. Monetary amount represented
+             * as integer minor units plus an ISO 4217 currency code.
              */
             "held_money": MoneyValue;
             /** Merchant whose balance this is. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
@@ -4345,8 +4336,9 @@ export type BalanceUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
              */
             "pending_money": MoneyValue;
             /**
-             * Flint-managed reserve details at observed_at. Omitted when there is no active policy
-             * or remaining reserve funds. The Flint-managed reserve for this balance currency.
+             * Current Flint-managed reserve terms and the funds held from the balance observation.
+             * Omitted when there is no active policy or remaining reserve funds. The Flint-managed
+             * reserve for this balance currency.
              */
             "reserve"?: BalanceReserve;
             /**
@@ -4362,16 +4354,16 @@ export type BalanceUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
          * the field was absent before the change. Omitted when Flint did not record the previous
          * state, including synthetic test events. available_by_source_type (Optional): Map of
          * {@link MoneyValuePreviousAttributes} or null. Signed available amounts grouped by
-         * balance source type. Keys are an open set; US accounts use card and bank_account. When
-         * supplied as a complete breakdown, entries sum to available_money. Active payout holds
-         * reduce both available_money and one source entry by the same amount. A payout with no
-         * recorded source type uses card. A hold whose source is absent from the map uses the
-         * largest source amount, with ties broken by source name.
+         * balance source type. Keys are an open set. US accounts use `card` and `bank_account`. A
+         * complete breakdown adds up to `available_money`. Funds set aside for a payout reduce
+         * `available_money` and the payout's source amount by the same amount. If a payout has no
+         * recorded source type, Flint uses `card`. If that source is absent from the breakdown,
+         * Flint deducts from the largest source amount, breaking ties by source name.
          * available_by_source_type.anyOf[1] (Value): Map of {@link MoneyValuePreviousAttributes}.
          * available_by_source_type.anyOf[1].* (Value): {@link MoneyValuePreviousAttributes}.
          * available_by_source_type.anyOf[2] (Value): null. available_money (Optional): {@link
-         * MoneyValuePreviousAttributes} or null. Signed amount available for payouts after active
-         * payout holds are deducted. Separate from pending_money, reserve_money, and held_money.
+         * MoneyValuePreviousAttributes} or null. Signed amount available for payouts. Excludes
+         * `reserve_money` and `held_money`. Separate from `pending_money`.
          * available_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
          * available_money.anyOf[2] (Value): null. balance_id (Optional): string or null. Stable
          * identifier of this currency's balance. balance_id.anyOf[1] (Value): string. Stable
@@ -4380,8 +4372,8 @@ export type BalanceUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
          * currency code. currency.anyOf[1] (Value): string. ISO 4217 currency code. minLength: 3.
          * maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". currency.anyOf[2] (Value): null.
          * held_money (Optional): {@link MoneyValuePreviousAttributes} or null. Funds set aside for
-         * payouts you created that haven't been debited from your balance yet. They aren't payable
-         * and aren't included in `available_money`. held_money.anyOf[1] (Value): {@link
+         * payouts that haven't been debited from your balance yet. They aren't payable and aren't
+         * included in `available_money`. held_money.anyOf[1] (Value): {@link
          * MoneyValuePreviousAttributes}. held_money.anyOf[2] (Value): null. merchant_id
          * (Optional): string or null. Merchant whose balance this is. merchant_id.anyOf[1]
          * (Value): string. Merchant whose balance this is. Example:
@@ -4409,32 +4401,33 @@ export type BalanceUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
          * awaiting availability. Separate from available_money; pending_by_source_type breaks down
          * this amount when source details are supplied. pending_money.anyOf[1] (Value): {@link
          * MoneyValuePreviousAttributes}. pending_money.anyOf[2] (Value): null. reserve (Optional):
-         * {@link BalanceReservePreviousAttributes} or null. Flint-managed reserve details at
-         * observed_at. Omitted when there is no active policy or remaining reserve funds.
-         * reserve.anyOf[1] (Value): {@link BalanceReservePreviousAttributes}. reserve.anyOf[2]
-         * (Value): null. reserve_money (Optional): {@link MoneyValuePreviousAttributes} or null.
-         * Total amount held in reserve, including reserve.reserved_money when present. Separate
-         * from available_money and held_money. reserve_money.anyOf[1] (Value): {@link
-         * MoneyValuePreviousAttributes}. reserve_money.anyOf[2] (Value): null.
+         * {@link BalanceReservePreviousAttributes} or null. Current Flint-managed reserve terms
+         * and the funds held from the balance observation. Omitted when there is no active policy
+         * or remaining reserve funds. reserve.anyOf[1] (Value): {@link
+         * BalanceReservePreviousAttributes}. reserve.anyOf[2] (Value): null. reserve_money
+         * (Optional): {@link MoneyValuePreviousAttributes} or null. Total amount held in reserve,
+         * including reserve.reserved_money when present. Separate from available_money and
+         * held_money. reserve_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+         * reserve_money.anyOf[2] (Value): null.
          */
         "previous_attributes"?: ({
             [key: string]: unknown;
         })
             & ({
             /**
-             * Signed available amounts grouped by balance source type. Keys are an open set; US
-             * accounts use card and bank_account. When supplied as a complete breakdown, entries
-             * sum to available_money. Active payout holds reduce both available_money and one
-             * source entry by the same amount. A payout with no recorded source type uses card. A
-             * hold whose source is absent from the map uses the largest source amount, with ties
-             * broken by source name. anyOf[1] (Value): Map of {@link
-             * MoneyValuePreviousAttributes}. anyOf[1].* (Value): {@link
+             * Signed available amounts grouped by balance source type. Keys are an open set. US
+             * accounts use `card` and `bank_account`. A complete breakdown adds up to
+             * `available_money`. Funds set aside for a payout reduce `available_money` and the
+             * payout's source amount by the same amount. If a payout has no recorded source type,
+             * Flint uses `card`. If that source is absent from the breakdown, Flint deducts from
+             * the largest source amount, breaking ties by source name. anyOf[1] (Value): Map of
+             * {@link MoneyValuePreviousAttributes}. anyOf[1].* (Value): {@link
              * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
              */
             "available_by_source_type"?: ((Record<string, MoneyValuePreviousAttributes>) | (null));
             /**
-             * Signed amount available for payouts after active payout holds are deducted. Separate
-             * from pending_money, reserve_money, and held_money. anyOf[1] (Value): {@link
+             * Signed amount available for payouts. Excludes `reserve_money` and `held_money`.
+             * Separate from `pending_money`. anyOf[1] (Value): {@link
              * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
              */
             "available_money"?: ((MoneyValuePreviousAttributes) | (null));
@@ -4450,9 +4443,9 @@ export type BalanceUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
              */
             "currency"?: ((string) | (null));
             /**
-             * Funds set aside for payouts you created that haven't been debited from your balance
-             * yet. They aren't payable and aren't included in `available_money`. anyOf[1] (Value):
-             * {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             * Funds set aside for payouts that haven't been debited from your balance yet. They
+             * aren't payable and aren't included in `available_money`. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
              */
             "held_money"?: ((MoneyValuePreviousAttributes) | (null));
             /**
@@ -4493,9 +4486,9 @@ export type BalanceUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
              */
             "pending_money"?: ((MoneyValuePreviousAttributes) | (null));
             /**
-             * Flint-managed reserve details at observed_at. Omitted when there is no active policy
-             * or remaining reserve funds. anyOf[1] (Value): {@link
-             * BalanceReservePreviousAttributes}. anyOf[2] (Value): null.
+             * Current Flint-managed reserve terms and the funds held from the balance observation.
+             * Omitted when there is no active policy or remaining reserve funds. anyOf[1] (Value):
+             * {@link BalanceReservePreviousAttributes}. anyOf[2] (Value): null.
              */
             "reserve"?: ((BalanceReservePreviousAttributes) | (null));
             /**
@@ -4536,64 +4529,38 @@ export type BalancesListParams = {
 /** Billing details from the payment credential in Checkout or an embedded order payment. */
 export type BillingContact = {
     /**
-     * Billing address from the payment credential. Null when unavailable. anyOf[1] (Value): {@link
-     * Address}. A postal address. Every address has country. Addresses Flint checked as complete
-     * (customer and saved addresses, merchant, location, invoice, order delivery destination, tax
-     * identity, fulfillment recipient and pickup addresses) always have line1 and city, and US
-     * ones always have state and postal_code. Delivery quote destinations, buyer locations and
-     * postal-code tax locations hold only what was provided, such as postal_code and country.
-     * anyOf[2] (Value): null.
+     * Billing address from the payment credential. Null when unavailable, such as an ACH bank
+     * debit, which records only the account holder's name. anyOf[1] (Value): {@link Address}. A
+     * postal address. Every address has country. Addresses Flint checked as complete (customer and
+     * saved addresses, merchant, location, invoice, order delivery destination, tax identity,
+     * fulfillment recipient and pickup addresses) always have line1 and city, and US ones always
+     * have state and postal_code. Delivery quote destinations, buyer locations and postal-code tax
+     * locations hold only what was provided, such as postal_code and country. anyOf[2] (Value):
+     * null.
      */
     "address": ((Address) | (null));
-    /** Billing name from the payment credential. Empty when unavailable. */
+    /**
+     * Billing name from the payment credential. Null when unavailable, such as a credential that
+     * records only an address.
+     */
     "name": string | null;
 };
 export type BillingContactPreviousAttributes = {
     /**
-     * Billing address from the payment credential. Null when unavailable. anyOf[1] (Value): {@link
+     * Billing address from the payment credential. Null when unavailable, such as an ACH bank
+     * debit, which records only the account holder's name. anyOf[1] (Value): {@link
      * AddressPreviousAttributes}. anyOf[2] (Value): null.
      */
     "address"?: ((AddressPreviousAttributes) | (null));
     /**
-     * Billing name from the payment credential. Empty when unavailable. anyOf[1] (Value): string.
-     * Billing name from the payment credential. Empty when unavailable. anyOf[2] (Value): null.
+     * Billing name from the payment credential. Null when unavailable, such as a credential that
+     * records only an address. anyOf[1] (Value): string. Billing name from the payment credential.
+     * Null when unavailable, such as a credential that records only an address. anyOf[2] (Value):
+     * null.
      */
     "name"?: ((string) | (null));
 };
-/** A response containing `BlockFailedAttemptSignalsResult` data. */
-export type BlockFailedAttemptSignalsResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. Default block-list
-     * result for a payment intent's failed attempt.
-     */
-    "data": BlockFailedAttemptSignalsResult;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** Default block-list result for a payment intent's failed attempt. */
-export type BlockFailedAttemptSignalsResult = {
-    /**
-     * Types of signals now on the default lists, including existing entries. Empty if the attempt
-     * carried no blockable signals. [] (Value): string.
-     */
-    "block_list_item_types": Array<string>;
-    /** The attempt whose retained signals were used. Example: "pia_01KEZF7C00CGGHWWR7KPCGNJRM". */
-    "payment_attempt_id": string;
-    /** The payment intent that owns the attempt. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". */
-    "payment_intent_id": string;
-};
-/**
- * A merchant's branding settings: colors, corner radius, and font family. Checkout uses them as
- * its default theme.
- */
+/** A merchant's branding settings. Checkout uses them as its default theme. */
 export type BrandingSettings = {
     /** A hex color in the form #RRGGBB, such as #1A73E8. */
     "accent_color"?: string;
@@ -4606,14 +4573,20 @@ export type BrandingSettings = {
      * Value enum: "instrument_sans", "system_sans", "system_serif", "monospace".
      */
     "font_family"?: "instrument_sans" | "system_sans" | "system_serif" | "monospace" | (string & {});
+    /**
+     * How hosted checkout, payment links, and shops show the merchant in the header. Stored
+     * settings omit it when unset. Effective settings default to icon_and_name. Value enum:
+     * "icon_and_name", "logo".
+     */
+    "header_style"?: "icon_and_name" | "logo" | (string & {});
     /** A hex color in the form #RRGGBB, such as #1A73E8. */
     "primary_color"?: string;
     /** A hex color in the form #RRGGBB, such as #1A73E8. */
     "text_color"?: string;
 };
 /**
- * Branding values to change when updating settings. Send null for a color or `font_family` to
- * clear it.
+ * Patch object: fields you send are applied, fields you omit are unchanged. Send null for a color,
+ * `font_family`, or `header_style` to clear it.
  */
 export type BrandingSettingsRequest = {
     /**
@@ -4638,6 +4611,11 @@ export type BrandingSettingsRequest = {
      */
     "font_family"?: "instrument_sans" | "system_sans" | "system_serif" | "monospace" | null | (string & {}) | null;
     /**
+     * How hosted checkout, payment links, and shops show the merchant in the header. Send null to
+     * clear it. Value enum: "icon_and_name", "logo", null.
+     */
+    "header_style"?: "icon_and_name" | "logo" | null | (string & {}) | null;
+    /**
      * A hex color in the form #RRGGBB, such as #1A73E8. Send null to clear it. minLength: 1.
      * pattern: ^#[0-9a-fA-F]{6}$.
      */
@@ -4649,8 +4627,8 @@ export type BrandingSettingsRequest = {
     "text_color"?: string | null;
 };
 /**
- * Branding values to change when updating settings. Send null for a color or `font_family` to
- * clear it.
+ * Patch object: fields you send are applied, fields you omit are unchanged. Send null for a color,
+ * `font_family`, or `header_style` to clear it.
  */
 export type BrandingSettingsRequestInput = {
     /**
@@ -4674,6 +4652,11 @@ export type BrandingSettingsRequestInput = {
      * null.
      */
     "font_family"?: "instrument_sans" | "system_sans" | "system_serif" | "monospace" | null;
+    /**
+     * How hosted checkout, payment links, and shops show the merchant in the header. Send null to
+     * clear it. Value enum: "icon_and_name", "logo", null.
+     */
+    "header_style"?: "icon_and_name" | "logo" | null;
     /**
      * A hex color in the form #RRGGBB, such as #1A73E8. Send null to clear it. minLength: 1.
      * pattern: ^#[0-9a-fA-F]{6}$.
@@ -5946,3 +5929,452 @@ export type BundleResponse = {
      */
     "request_id": string;
 };
+export type BundleUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "actor"?: ReturnActor;
+        "object": WebhookBundle;
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "barcode"?: ((string) | (null));
+            "bundle_id"?: ((string) | (null));
+            "categories"?: ((Array<CategoryReferencePreviousAttributes>) | (null));
+            "component_count"?: ((number) | (null));
+            "components"?: ((Array<BundleComponentPreviousAttributes>) | (null));
+            "created_at"?: ((string) | (null));
+            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
+            "description"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
+            "is_available_for_sale"?: ((boolean) | (null));
+            "merchant_id"?: ((string) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "modifier_set_id"?: ((string) | (null));
+            "name"?: ((string) | (null));
+            "sku"?: ((string) | (null));
+            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+            "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "bundle.updated";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "actor"?: ReturnActor;
+        "object": WebhookBundle;
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "barcode"?: ((string) | (null));
+            "bundle_id"?: ((string) | (null));
+            "categories"?: ((Array<CategoryReferencePreviousAttributes>) | (null));
+            "component_count"?: ((number) | (null));
+            "components"?: ((Array<BundleComponentPreviousAttributes>) | (null));
+            "created_at"?: ((string) | (null));
+            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
+            "description"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
+            "is_available_for_sale"?: ((boolean) | (null));
+            "merchant_id"?: ((string) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "modifier_set_id"?: ((string) | (null));
+            "name"?: ((string) | (null));
+            "sku"?: ((string) | (null));
+            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+            "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "bundle.updated";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "bundle.updated";
+});
+/**
+ * The `bundle.updated` webhook payload for the `installed_merchants` event source. Fields shared
+ * by partner webhook payloads.
+ */
+export type BundleUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  actor (Optional): {@link ReturnActor}. Who caused this event, captured when the change
+     * commits. Omitted when the event predates actor attribution or attribution is unavailable.
+     * Who performed a return action: a buyer, merchant, integration, or the system, with an
+     * optional ID. object (Required): {@link WebhookBundle}. The resource snapshot, without
+     * expansions. Webhooks omit these fields: `modifier_set`, `inventory_availability`.
+     * previous_attributes (Optional): object. Previous values of changed top-level fields in
+     * data.object, at this delivery's API version. Nested changes include the whole previous
+     * top-level value. A value is null when the field was absent before the change. Omitted when
+     * Flint did not record the previous state, including synthetic test events.
+     * previous_attributes.barcode (Optional): string or null. Barcode assigned to this sellable
+     * item. previous_attributes.barcode.anyOf[1] (Value): string. Barcode assigned to this
+     * sellable item. previous_attributes.barcode.anyOf[2] (Value): null.
+     * previous_attributes.bundle_id (Optional): string or null. Stable identifier of the bundle.
+     * previous_attributes.bundle_id.anyOf[1] (Value): string. Stable identifier of the bundle.
+     * Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". previous_attributes.bundle_id.anyOf[2] (Value):
+     * null. previous_attributes.categories (Optional): Array of {@link
+     * CategoryReferencePreviousAttributes} or null. Always present. Empty collections are returned
+     * as []. previous_attributes.categories.anyOf[1] (Value): Array of {@link
+     * CategoryReferencePreviousAttributes}. Always present. Empty collections are returned as [].
+     * previous_attributes.categories.anyOf[1][] (Value): {@link
+     * CategoryReferencePreviousAttributes}. previous_attributes.categories.anyOf[2] (Value): null.
+     * previous_attributes.component_count (Optional): integer or null. Number of components in the
+     * bundle. previous_attributes.component_count.anyOf[1] (Value): integer. Number of components
+     * in the bundle. Format: int32. previous_attributes.component_count.anyOf[2] (Value): null.
+     * previous_attributes.components (Optional): Array of {@link
+     * BundleComponentPreviousAttributes} or null. The bundle's components in position order, on
+     * every bundle response including list rows. [] only when the bundle has no components.
+     * previous_attributes.components.anyOf[1] (Value): Array of {@link
+     * BundleComponentPreviousAttributes}. The bundle's components in position order, on every
+     * bundle response including list rows. [] only when the bundle has no components.
+     * previous_attributes.components.anyOf[1][] (Value): {@link
+     * BundleComponentPreviousAttributes}. previous_attributes.components.anyOf[2] (Value): null.
+     * previous_attributes.created_at (Optional): string or null. When this resource was created,
+     * as an RFC3339 timestamp. previous_attributes.created_at.anyOf[1] (Value): string. When this
+     * resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value): null.
+     * previous_attributes.delivery_configuration_status (Optional): string or null. Delivery
+     * readiness aggregated across the bundle's components. A bundle with no components reports
+     * `not_applicable`. Value enum: "configured", "action_required", "not_applicable".
+     * previous_attributes.delivery_configuration_status.anyOf[1] (Value): string. Delivery
+     * readiness aggregated across the bundle's components. A bundle with no components reports
+     * `not_applicable`. Value enum: "configured", "action_required", "not_applicable".
+     * previous_attributes.delivery_configuration_status.anyOf[2] (Value): null.
+     * previous_attributes.description (Optional): string or null. Description of the bundle shown
+     * to buyers. previous_attributes.description.anyOf[1] (Value): string. Description of the
+     * bundle shown to buyers. previous_attributes.description.anyOf[2] (Value): null.
+     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
+     * identifier for this resource in an external system.
+     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
+     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
+     * previous_attributes.external_reference_id.anyOf[2] (Value): null. previous_attributes.images
+     * (Optional): Array of {@link ImageAttachmentPreviousAttributes} or null. Images attached to
+     * this resource, in display order. The first image is primary.
+     * previous_attributes.images.anyOf[1] (Value): Array of {@link
+     * ImageAttachmentPreviousAttributes}. Images attached to this resource, in display order. The
+     * first image is primary. previous_attributes.images.anyOf[1][] (Value): {@link
+     * ImageAttachmentPreviousAttributes}. previous_attributes.images.anyOf[2] (Value): null.
+     * previous_attributes.is_available_for_sale (Optional): boolean or null. Whether the bundle
+     * can be sold now: it is `active`, has at least one component, every component's variant and
+     * product are `active`, and `delivery_configuration_status` isn't `action_required`. Stock
+     * isn't considered. previous_attributes.is_available_for_sale.anyOf[1] (Value): boolean.
+     * Whether the bundle can be sold now: it is `active`, has at least one component, every
+     * component's variant and product are `active`, and `delivery_configuration_status` isn't
+     * `action_required`. Stock isn't considered.
+     * previous_attributes.is_available_for_sale.anyOf[2] (Value): null.
+     * previous_attributes.merchant_id (Optional): string or null. Identifier of the merchant that
+     * owns this resource. previous_attributes.merchant_id.anyOf[1] (Value): string. Identifier of
+     * the merchant that owns this resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
+     * (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this resource.
+     * previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
+     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.modifier_set_id
+     * (Optional): string or null. ID of the modifier set attached to the bundle. `null` when no
+     * modifier set is attached. previous_attributes.modifier_set_id.anyOf[1] (Value): string. ID
+     * of the modifier set attached to the bundle. `null` when no modifier set is attached.
+     * Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". previous_attributes.modifier_set_id.anyOf[2]
+     * (Value): null. previous_attributes.name (Optional): string or null. Bundle name shown to
+     * buyers. previous_attributes.name.anyOf[1] (Value): string. Bundle name shown to buyers.
+     * previous_attributes.name.anyOf[2] (Value): null. previous_attributes.sku (Optional): string
+     * or null. Stock keeping unit assigned to this sellable item. previous_attributes.sku.anyOf[1]
+     * (Value): string. Stock keeping unit assigned to this sellable item.
+     * previous_attributes.sku.anyOf[2] (Value): null. previous_attributes.status (Optional):
+     * string or null. Bundle lifecycle status. Archived bundles remain readable and cannot be
+     * edited. Value enum: "active", "inactive", "archived". previous_attributes.status.anyOf[1]
+     * (Value): string. Bundle lifecycle status. Archived bundles remain readable and cannot be
+     * edited. Value enum: "active", "inactive", "archived". previous_attributes.status.anyOf[2]
+     * (Value): null. previous_attributes.unit_price_money (Optional): {@link
+     * MoneyValuePreviousAttributes} or null. Price charged for one unit, in the currency's
+     * smallest unit. previous_attributes.unit_price_money.anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. previous_attributes.unit_price_money.anyOf[2] (Value): null.
+     * previous_attributes.updated_at (Optional): string or null. When this resource last changed,
+     * as an RFC3339 timestamp. previous_attributes.updated_at.anyOf[1] (Value): string. When this
+     * resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value): null.
+     * previous_attributes.version (Optional): integer or null. Current resource version. Send it
+     * as expected_version to reject a write if the resource has changed.
+     * previous_attributes.version.anyOf[1] (Value): integer. Current resource version. Send it as
+     * expected_version to reject a write if the resource has changed. Format: uint64. minimum: 0.
+     * previous_attributes.version.anyOf[2] (Value): null.
+     */
+    "data"?: {
+        /**
+         * Who caused this event, captured when the change commits. Omitted when the event predates
+         * actor attribution or attribution is unavailable. Who performed a return action: a buyer,
+         * merchant, integration, or the system, with an optional ID.
+         */
+        "actor"?: ReturnActor;
+        /**
+         * The resource snapshot, without expansions. Webhooks omit these fields: `modifier_set`,
+         * `inventory_availability`.
+         */
+        "object": WebhookBundle;
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. barcode (Optional): string or null. Barcode
+         * assigned to this sellable item. barcode.anyOf[1] (Value): string. Barcode assigned to
+         * this sellable item. barcode.anyOf[2] (Value): null. bundle_id (Optional): string or
+         * null. Stable identifier of the bundle. bundle_id.anyOf[1] (Value): string. Stable
+         * identifier of the bundle. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". bundle_id.anyOf[2]
+         * (Value): null. categories (Optional): Array of {@link
+         * CategoryReferencePreviousAttributes} or null. Always present. Empty collections are
+         * returned as []. categories.anyOf[1] (Value): Array of {@link
+         * CategoryReferencePreviousAttributes}. Always present. Empty collections are returned as
+         * []. categories.anyOf[1][] (Value): {@link CategoryReferencePreviousAttributes}.
+         * categories.anyOf[2] (Value): null. component_count (Optional): integer or null. Number
+         * of components in the bundle. component_count.anyOf[1] (Value): integer. Number of
+         * components in the bundle. Format: int32. component_count.anyOf[2] (Value): null.
+         * components (Optional): Array of {@link BundleComponentPreviousAttributes} or null. The
+         * bundle's components in position order, on every bundle response including list rows. []
+         * only when the bundle has no components. components.anyOf[1] (Value): Array of {@link
+         * BundleComponentPreviousAttributes}. The bundle's components in position order, on every
+         * bundle response including list rows. [] only when the bundle has no components.
+         * components.anyOf[1][] (Value): {@link BundleComponentPreviousAttributes}.
+         * components.anyOf[2] (Value): null. created_at (Optional): string or null. When this
+         * resource was created, as an RFC3339 timestamp. created_at.anyOf[1] (Value): string. When
+         * this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. delivery_configuration_status
+         * (Optional): string or null. Delivery readiness aggregated across the bundle's
+         * components. A bundle with no components reports `not_applicable`. Value enum:
+         * "configured", "action_required", "not_applicable".
+         * delivery_configuration_status.anyOf[1] (Value): string. Delivery readiness aggregated
+         * across the bundle's components. A bundle with no components reports `not_applicable`.
+         * Value enum: "configured", "action_required", "not_applicable".
+         * delivery_configuration_status.anyOf[2] (Value): null. description (Optional): string or
+         * null. Description of the bundle shown to buyers. description.anyOf[1] (Value): string.
+         * Description of the bundle shown to buyers. description.anyOf[2] (Value): null.
+         * external_reference_id (Optional): string or null. Caller-owned identifier for this
+         * resource in an external system. external_reference_id.anyOf[1] (Value): string.
+         * Caller-owned identifier for this resource in an external system. maxLength: 255.
+         * Example: "warehouse-1842". external_reference_id.anyOf[2] (Value): null. images
+         * (Optional): Array of {@link ImageAttachmentPreviousAttributes} or null. Images attached
+         * to this resource, in display order. The first image is primary. images.anyOf[1] (Value):
+         * Array of {@link ImageAttachmentPreviousAttributes}. Images attached to this resource, in
+         * display order. The first image is primary. images.anyOf[1][] (Value): {@link
+         * ImageAttachmentPreviousAttributes}. images.anyOf[2] (Value): null. is_available_for_sale
+         * (Optional): boolean or null. Whether the bundle can be sold now: it is `active`, has at
+         * least one component, every component's variant and product are `active`, and
+         * `delivery_configuration_status` isn't `action_required`. Stock isn't considered.
+         * is_available_for_sale.anyOf[1] (Value): boolean. Whether the bundle can be sold now: it
+         * is `active`, has at least one component, every component's variant and product are
+         * `active`, and `delivery_configuration_status` isn't `action_required`. Stock isn't
+         * considered. is_available_for_sale.anyOf[2] (Value): null. merchant_id (Optional): string
+         * or null. Identifier of the merchant that owns this resource. merchant_id.anyOf[1]
+         * (Value): string. Identifier of the merchant that owns this resource. Example:
+         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. metadata
+         * (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this resource.
+         * metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null.
+         * modifier_set_id (Optional): string or null. ID of the modifier set attached to the
+         * bundle. `null` when no modifier set is attached. modifier_set_id.anyOf[1] (Value):
+         * string. ID of the modifier set attached to the bundle. `null` when no modifier set is
+         * attached. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". modifier_set_id.anyOf[2] (Value):
+         * null. name (Optional): string or null. Bundle name shown to buyers. name.anyOf[1]
+         * (Value): string. Bundle name shown to buyers. name.anyOf[2] (Value): null. sku
+         * (Optional): string or null. Stock keeping unit assigned to this sellable item.
+         * sku.anyOf[1] (Value): string. Stock keeping unit assigned to this sellable item.
+         * sku.anyOf[2] (Value): null. status (Optional): string or null. Bundle lifecycle status.
+         * Archived bundles remain readable and cannot be edited. Value enum: "active", "inactive",
+         * "archived". status.anyOf[1] (Value): string. Bundle lifecycle status. Archived bundles
+         * remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
+         * status.anyOf[2] (Value): null. unit_price_money (Optional): {@link
+         * MoneyValuePreviousAttributes} or null. Price charged for one unit, in the currency's
+         * smallest unit. unit_price_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+         * unit_price_money.anyOf[2] (Value): null. updated_at (Optional): string or null. When
+         * this resource last changed, as an RFC3339 timestamp. updated_at.anyOf[1] (Value):
+         * string. When this resource last changed, as an RFC3339 timestamp. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version (Optional):
+         * integer or null. Current resource version. Send it as expected_version to reject a write
+         * if the resource has changed. version.anyOf[1] (Value): integer. Current resource
+         * version. Send it as expected_version to reject a write if the resource has changed.
+         * Format: uint64. minimum: 0. version.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * Barcode assigned to this sellable item. anyOf[1] (Value): string. Barcode assigned
+             * to this sellable item. anyOf[2] (Value): null.
+             */
+            "barcode"?: ((string) | (null));
+            /**
+             * Stable identifier of the bundle. anyOf[1] (Value): string. Stable identifier of the
+             * bundle. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". anyOf[2] (Value): null.
+             */
+            "bundle_id"?: ((string) | (null));
+            /**
+             * Always present. Empty collections are returned as []. anyOf[1] (Value): Array of
+             * {@link CategoryReferencePreviousAttributes}. Always present. Empty collections are
+             * returned as []. anyOf[1][] (Value): {@link CategoryReferencePreviousAttributes}.
+             * anyOf[2] (Value): null.
+             */
+            "categories"?: ((Array<CategoryReferencePreviousAttributes>) | (null));
+            /**
+             * Number of components in the bundle. anyOf[1] (Value): integer. Number of components
+             * in the bundle. Format: int32. anyOf[2] (Value): null.
+             */
+            "component_count"?: ((number) | (null));
+            /**
+             * The bundle's components in position order, on every bundle response including list
+             * rows. [] only when the bundle has no components. anyOf[1] (Value): Array of {@link
+             * BundleComponentPreviousAttributes}. The bundle's components in position order, on
+             * every bundle response including list rows. [] only when the bundle has no
+             * components. anyOf[1][] (Value): {@link BundleComponentPreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "components"?: ((Array<BundleComponentPreviousAttributes>) | (null));
+            /**
+             * When this resource was created, as an RFC3339 timestamp. anyOf[1] (Value): string.
+             * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * Delivery readiness aggregated across the bundle's components. A bundle with no
+             * components reports `not_applicable`. Value enum: "configured", "action_required",
+             * "not_applicable". anyOf[1] (Value): string. Delivery readiness aggregated across the
+             * bundle's components. A bundle with no components reports `not_applicable`. Value
+             * enum: "configured", "action_required", "not_applicable". anyOf[2] (Value): null.
+             */
+            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
+            /**
+             * Description of the bundle shown to buyers. anyOf[1] (Value): string. Description of
+             * the bundle shown to buyers. anyOf[2] (Value): null.
+             */
+            "description"?: ((string) | (null));
+            /**
+             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
+             * string. Caller-owned identifier for this resource in an external system. maxLength:
+             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
+             */
+            "external_reference_id"?: ((string) | (null));
+            /**
+             * Images attached to this resource, in display order. The first image is primary.
+             * anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}. Images
+             * attached to this resource, in display order. The first image is primary. anyOf[1][]
+             * (Value): {@link ImageAttachmentPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
+            /**
+             * Whether the bundle can be sold now: it is `active`, has at least one component,
+             * every component's variant and product are `active`, and
+             * `delivery_configuration_status` isn't `action_required`. Stock isn't considered.
+             * anyOf[1] (Value): boolean. Whether the bundle can be sold now: it is `active`, has
+             * at least one component, every component's variant and product are `active`, and
+             * `delivery_configuration_status` isn't `action_required`. Stock isn't considered.
+             * anyOf[2] (Value): null.
+             */
+            "is_available_for_sale"?: ((boolean) | (null));
+            /**
+             * Identifier of the merchant that owns this resource. anyOf[1] (Value): string.
+             * Identifier of the merchant that owns this resource. Example:
+             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
+             */
+            "merchant_id"?: ((string) | (null));
+            /**
+             * Caller-owned metadata stored on this resource. anyOf[1] (Value): {@link
+             * MetadataMap}. anyOf[2] (Value): null.
+             */
+            "metadata"?: ((MetadataMap) | (null));
+            /**
+             * ID of the modifier set attached to the bundle. `null` when no modifier set is
+             * attached. anyOf[1] (Value): string. ID of the modifier set attached to the bundle.
+             * `null` when no modifier set is attached. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR".
+             * anyOf[2] (Value): null.
+             */
+            "modifier_set_id"?: ((string) | (null));
+            /**
+             * Bundle name shown to buyers. anyOf[1] (Value): string. Bundle name shown to buyers.
+             * anyOf[2] (Value): null.
+             */
+            "name"?: ((string) | (null));
+            /**
+             * Stock keeping unit assigned to this sellable item. anyOf[1] (Value): string. Stock
+             * keeping unit assigned to this sellable item. anyOf[2] (Value): null.
+             */
+            "sku"?: ((string) | (null));
+            /**
+             * Bundle lifecycle status. Archived bundles remain readable and cannot be edited.
+             * Value enum: "active", "inactive", "archived". anyOf[1] (Value): string. Bundle
+             * lifecycle status. Archived bundles remain readable and cannot be edited. Value enum:
+             * "active", "inactive", "archived". anyOf[2] (Value): null.
+             */
+            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+            /**
+             * Price charged for one unit, in the currency's smallest unit. anyOf[1] (Value):
+             * {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * When this resource last changed, as an RFC3339 timestamp. anyOf[1] (Value): string.
+             * When this resource last changed, as an RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * Current resource version. Send it as expected_version to reject a write if the
+             * resource has changed. anyOf[1] (Value): integer. Current resource version. Send it
+             * as expected_version to reject a write if the resource has changed. Format: uint64.
+             * minimum: 0. anyOf[2] (Value): null.
+             */
+            "version"?: ((number) | (null));
+        });
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "bundle.updated". */
+    "event_type"?: "bundle.updated";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});

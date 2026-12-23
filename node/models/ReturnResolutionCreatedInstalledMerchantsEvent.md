@@ -28,12 +28,12 @@ The resource snapshot recorded for this event and rendered at the delivery API v
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `actor` | Optional | [ReturnActor](../models/ReturnActor.md#returnactor) | Who caused this event, captured when the change commits. Omitted when the event predates actor attribution or attribution is unavailable. Who performed a return action: a buyer, merchant, integration, or the system, with an optional ID. |
-| `object` | Required | object and [WebhookReturnResolution](../models/WebhookReturnResolution.md#webhookreturnresolution) | The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The return resolution snapshot, without expansions. `object`: [field definitions](../models/ReturnResolutionCreatedInstalledMerchantsEvent.md#returnresolutioncreatedinstalledmerchantseventdataobject). |
+| `object` | Required | object and [WebhookReturnResolution](../models/WebhookReturnResolution.md#webhookreturnresolution) | The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit these fields: `dispute_covered_money`. `object`: [field definitions](../models/ReturnResolutionCreatedInstalledMerchantsEvent.md#returnresolutioncreatedinstalledmerchantseventdataobject). |
 | `previous_attributes` | Optional | object | Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events. |
 
 ### ReturnResolutionCreatedInstalledMerchantsEvent.data.object
 
-The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The return resolution snapshot, without expansions.
+The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit these fields: `dispute_covered_money`.
 
 Field definitions: [shared fields](WebhookReturnResolution.md#webhookreturnresolution).
 
@@ -52,10 +52,6 @@ Field definitions: [BuyerReturnResolution.credit_adjustment_money](../models/Buy
 ### ReturnResolutionCreatedInstalledMerchantsEvent.data.object.deduction_money
 
 Field definitions: [BuyerReturnResolution.deduction_money](../models/BuyerReturnResolution.md#buyerreturnresolutiondeduction_money).
-
-### ReturnResolutionCreatedInstalledMerchantsEvent.data.object.dispute_covered_money
-
-Declared alternatives: [ReturnResolution.dispute_covered_money](../models/ReturnResolution.md#returnresolutiondispute_covered_money).
 
 ### ReturnResolutionCreatedInstalledMerchantsEvent.data.object.metadata
 

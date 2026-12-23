@@ -9,7 +9,7 @@ Response model.
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `actor` | Optional | [ReturnActor](../models/ReturnActor.md#returnactor) | Who caused this event, captured when the change commits. Omitted when the event predates actor attribution or attribution is unavailable. Who performed a return action: a buyer, merchant, integration, or the system, with an optional ID. `actor`: [field definitions](../models/ApiKeyCreatedEvent.md#apikeycreatedeventdata-fields-1actor). |
-| `object` | Required | [OrderUpdatedInstalledMerchantsEventDataObject](../models/OrderUpdatedInstalledMerchantsEventDataObject.md#orderupdatedinstalledmerchantseventdataobject) | The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit these fields: `buyer_actions`, `active_payment_attempt`, `payment_collection`, `setup_collection`, `invoice`, `loyalty`. `object`: [field definitions](../models/OrderUpdatedInstalledMerchantsEventData.md#orderupdatedinstalledmerchantseventdataobject-fields-1). |
+| `object` | Required | [OrderUpdatedInstalledMerchantsEventDataObject](../models/OrderUpdatedInstalledMerchantsEventDataObject.md#orderupdatedinstalledmerchantseventdataobject) | The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit these fields: `active_payment_attempt`, `payment_collection`, `setup_collection`, `invoice`, `loyalty`, `available_store_credit`. `object`: [field definitions](../models/OrderUpdatedInstalledMerchantsEventData.md#orderupdatedinstalledmerchantseventdataobject-fields-1). |
 | `previous_attributes` | Optional | [OrderUpdatedInstalledMerchantsEventDataPreviousAttributes](../models/OrderUpdatedInstalledMerchantsEventDataPreviousAttributes.md#orderupdatedinstalledmerchantseventdatapreviousattributes) | Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events. |
 
 ### OrderUpdatedInstalledMerchantsEventData.actor
@@ -18,18 +18,16 @@ Field definitions: [ApiKeyCreatedEvent.data fields 1.actor](../models/ApiKeyCrea
 
 ### OrderUpdatedInstalledMerchantsEventData.object fields 1
 
-The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit these fields: `buyer_actions`, `active_payment_attempt`, `payment_collection`, `setup_collection`, `invoice`, `loyalty`.
+The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit these fields: `active_payment_attempt`, `payment_collection`, `setup_collection`, `invoice`, `loyalty`, `available_store_credit`.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `active_payment_review_id` | Optional | string or null | The earliest open or resolving payment review on this order's counted payments. `null` when no review is open or resolving. List reviews with GET /v1/payment-reviews?order_id=&status=open. Omitted for buyer credentials. Always present with merchant credentials. Example: `"rev_01KEZF7C00BVBQ00XDFNKB1EF6"`. |
 | `authorization_amounts` | Optional | [OrderAuthorizationAmounts](../models/OrderAuthorizationAmounts.md#orderauthorizationamounts) | The amounts authorized and still capturable on the order's payments. The amounts authorized and still capturable on an order's payments, with the authorization expiry. `authorization_amounts`: [field definitions](../models/OrderResponse.md#orderresponsedataauthorization_amounts). |
-| `available_store_credit` | Optional | Array of [OrderGiftCardSelection](../models/OrderGiftCardSelection.md#ordergiftcardselection) | Spendable cards linked to the customer authorized to use store credit in this checkout. Available with the headless checkout token for a merchant-named customer or a credential issued by checkout email confirmation. Omitted when no credit is available. `available_store_credit[]`: [field definitions](../models/OrderResponse.md#orderresponsedataavailable_store_credit). |
-| `billing_contact` | Optional | [BillingContact](../models/BillingContact.md#billingcontact) | Read the order after payment settles for billing details supplied by its Checkout or embedded payment credential. Omitted for buyer credentials and when no billing details were recorded. Billing details from the payment credential in Checkout or an embedded order payment. `billing_contact`: [field definitions](../models/OrderResponse.md#orderresponsedatabilling_contact). |
+| `billing_contact` | Optional | [BillingContact](../models/BillingContact.md#billingcontact) | Billing name and address from the payment credential used in Checkout or an embedded order payment. Read the order after payment settles. Omitted for buyer credentials and when no billing details were recorded. Billing details from the payment credential in Checkout or an embedded order payment. `billing_contact`: [field definitions](../models/OrderResponse.md#orderresponsedatabilling_contact). |
 | `buyer_contact` | Optional | [CheckoutBuyerContact](../models/CheckoutBuyerContact.md#checkoutbuyercontact) | Email and phone saved when payment started, from the pay request or checkout session. After payment, Flint can fill an empty phone field on the linked customer and can also fill an empty email field for checkout sessions. Buyer contact supplied with payment or saved during checkout. `buyer_contact`: [field definitions](../models/OrderResponse.md#orderresponsedatabuyer_contact). |
 | `buyer_note` | Optional | string | A note to the buyer. |
 | `charges` | Required | Array of [OrderCharge](../models/OrderCharge.md#ordercharge) | Charges added to the order, such as delivery or service fees, each with its applied amount, tax, and refunded amount. `charges[]`: [field definitions](../models/OrderResponse.md#orderresponsedatacharges). |
-| `checkout_billing_contact` | Optional | [CheckoutBillingContact](../models/CheckoutBillingContact.md#checkoutbillingcontact) | Read the order after payment settles for billing details supplied by its Checkout or embedded payment credential. Omitted for buyer credentials and when no billing details were recorded. Billing details from the payment credential in Checkout or an embedded order payment. `checkout_billing_contact`: [field definitions](../models/OrderResponse.md#orderresponsedatacheckout_billing_contact). |
 | `checkout_session_ids` | Required | Array of string | IDs of the checkout sessions opened for this order. Items: Example: `"cs_01KEZF7C004JRWFW43H037MQRN"`. |
 | `client_reference` | Optional | string or null | Your server sets this reference when it creates the checkout session or order. For checkout started from a payment link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and verify it before using it to identify the buyer. `null` when no reference was set. Available only to merchant credentials and in webhooks. Always present with merchant credentials. minLength: `1`. maxLength: `255`. |
 | `closed_at` | Optional | string | When the order last closed. Present exactly when status is closed. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
@@ -115,10 +113,6 @@ The affected public resource without expansions, client authority fields, or fie
 
 Field definitions: [OrderResponse.data.authorization_amounts](../models/OrderResponse.md#orderresponsedataauthorization_amounts).
 
-### OrderUpdatedInstalledMerchantsEventData.object fields 1.available_store_credit[]
-
-Field definitions: [OrderResponse.data.available_store_credit[]](../models/OrderResponse.md#orderresponsedataavailable_store_credit).
-
 ### OrderUpdatedInstalledMerchantsEventData.object fields 1.billing_contact
 
 Field definitions: [OrderResponse.data.billing_contact](../models/OrderResponse.md#orderresponsedatabilling_contact).
@@ -130,10 +124,6 @@ Field definitions: [OrderResponse.data.buyer_contact](../models/OrderResponse.md
 ### OrderUpdatedInstalledMerchantsEventData.object fields 1.charges[]
 
 Field definitions: [OrderResponse.data.charges[]](../models/OrderResponse.md#orderresponsedatacharges).
-
-### OrderUpdatedInstalledMerchantsEventData.object fields 1.checkout_billing_contact
-
-Field definitions: [OrderResponse.data.checkout_billing_contact](../models/OrderResponse.md#orderresponsedatacheckout_billing_contact).
 
 ### OrderUpdatedInstalledMerchantsEventData.object fields 1.custom_field_answers[]
 

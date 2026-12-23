@@ -1,1 +1,1 @@
-{"shared":"UpdateWebhookEndpointRequest","dependencies":["SharedCodec3378","SharedCodec3517","SharedCodec3518","SharedCodec3519","UpdateWebhookEndpointRequest","WebhookSigningMethod"]}
+{"shared":"UpdateWebhookEndpointRequest","dependencies":["SharedCodec3374","SharedCodec3513","SharedCodec3514","SharedCodec3515","UpdateWebhookEndpointRequest","WebhookSigningMethod"]}

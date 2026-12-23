@@ -1,5 +1,23 @@
 # Changelog
 
+## 9.0.0-beta.2
+
+Node and PHP target API date `2026-12-14` with Flint commit `7ce533dc096da097e37c7a434331ca21cb0fbd15`. Install this prerelease from npm `next` or request `9.0.0-beta.2` in Composer. It carries only the current field names, so follow the [beta.2 migration notes](MIGRATION.md#changes-in-900-beta2) before upgrading from 8.0.0 or beta.1.
+
+**SDK 8.x breaks on the current API.** `composer require flintpay/flint` installs PHP 8.0.0 by default, and an npm range of `^8.0.0` stays on Node 8.0.0. Both fail to read orders and other responses whose fields changed in December 2026. Upgrade to 9.0.0-beta.2. No stable 8.x release is planned.
+
+- **Don't retry `orders->create` blindly on PHP 8.0.0.** It throws `UnexpectedResponseError` after Flint has created the order, so another call with a new idempotency key can create a second order. List your recent orders with 9.0.0-beta.2 before you create the order again.
+
+- **Breaking:** response models drop the fields the API removed or renamed in December 2026, such as `refundable.gross_money` (now `subtotal_money`) on order lines and `billing_hold.detected_at` (now `started_at`) on subscriptions. Fields that beta.1 made optional while both shapes were live are required again where the API always sends them.
+- **Breaking:** request models take only the current names, such as `scopes`, `gift_card_id`, `requested_variant_id` and `payment_source`. The API refuses the old names.
+- **Breaking:** `paymentIntents.blockAttemptSignals` is removed. Add values to a risk list with `riskLists.createItems` instead.
+- `giftCards.lookup` returns a card in any status, including frozen, closed and pending cards, and no longer takes `include_inactive`. A frozen card can carry a positive `available_money`. Before you accept a card, check that `status` is `active` and `available_money.amount` is positive.
+- Shipped packages list their contents in `items`, which has no fixed entry limit. `pack_fulfillment_items` is removed.
+- Payment intent webhooks no longer carry `failed_attempts` or `failed_attempt_count`. Read them with `paymentIntents.get`.
+- Set a live shop's address with `handle` in `shops.create` and `shops.update`. Choose the shop that opens at the root of your checkout hostname with `checkout.home_shop_id` in `settings.update`.
+- Choose how hosted pages show your business in the header with `branding.header_style` in `settings.update`: `icon_and_name` or `logo`. Checkout sessions return it in `theme`, and public payment links and shops in `checkout_theme`.
+- `OrderHandoverReply` stays the type of an order's `handover`, and replies recorded before 8.0.0 still decode. In PHP, keep using `getType()`.
+
 ## 9.0.0-beta.1
 
 Node and PHP send Flint API version `2026-12-14`. This prerelease reads both

@@ -96,9 +96,9 @@ How a delivery method change affects subscriptions: current counts and how many 
 | --- | --- | --- | --- |
 | `delivery_method_id` | Required | string | ID of the delivery method whose edit was previewed. |
 | `mode` | Required | string | Selects the delivery method update preview. Values: `"delivery_method_update"`. |
-| `no_longer_eligible_counts` | Required | [SubscriptionCounts](../models/SubscriptionCountsInput.md#subscriptioncountsinput) | Of those, the subscriptions the edit would leave unable to use the method, by status. Delivery usage counts by stored status, with separate subsets for active subscriptions that are canceling or on billing hold. |
+| `no_longer_eligible_counts` | Required | [SubscriptionCounts](../models/SubscriptionCountsInput.md#subscriptioncountsinput) | Of those, the subscriptions the edit would leave unable to use the method, by status. Delivery usage counts by stored status. active includes subscriptions scheduled to cancel or on a billing hold. |
 | `no_longer_eligible_reasons` | Optional | Array of string | Distinct delivery eligibility reasons for the subscriptions in no_longer_eligible_counts. Includes method_type_not_allowed when stored items do not allow the method's type. Omitted when no reasons apply. Items values: `"eligibility_no_match"`, `"method_type_not_allowed"`. |
-| `subscription_counts` | Required | [SubscriptionCounts](../models/SubscriptionCountsInput.md#subscriptioncountsinput) | Live subscriptions that use the method now, by status. Delivery usage counts by stored status, with separate subsets for active subscriptions that are canceling or on billing hold. |
+| `subscription_counts` | Required | [SubscriptionCounts](../models/SubscriptionCountsInput.md#subscriptioncountsinput) | Live subscriptions that use the method now, by status. Delivery usage counts by stored status. active includes subscriptions scheduled to cancel or on a billing hold. |
 
 ##### Response variant 4
 
@@ -110,13 +110,13 @@ Field definitions: [shared fields](me.md#response-variant-2-1). Models: [Subscri
 
 Estimated pricing for a subscription plan change, including the recurring item subtotal and renewal amounts.
 
-Field definitions: [shared fields](me.md#response-variant-3). Models: [MoneyValue](../models/DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemVariantGiftCardPurchaseFaceValueMoney.md#deliverypreviewresponsedatadeliveryoptionslineitemsitemvariantgiftcardpurchasefacevaluemoney), [SubscriptionRenewalEstimate](../models/SubscriptionRenewalEstimate.md#subscriptionrenewalestimate).
+Field definitions: [shared fields](me.md#response-variant-3). Models: [MoneyValue](../models/CreateReturnPreviewResponseDataEligibilityResolutionRefundShortfallMoney.md#createreturnpreviewresponsedataeligibilityresolutionrefundshortfallmoney), [SubscriptionRenewalEstimate](../models/SubscriptionRenewalEstimate.md#subscriptionrenewalestimate).
 
 ##### Response variant 6
 
 Estimated pricing for a quantity change that keeps the billing period and anchor.
 
-Field definitions: [shared fields](me.md#response-variant-4). Models: [MoneyValue](../models/DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemVariantGiftCardPurchaseFaceValueMoney.md#deliverypreviewresponsedatadeliveryoptionslineitemsitemvariantgiftcardpurchasefacevaluemoney), [SubscriptionRenewalEstimate](../models/SubscriptionRenewalEstimate.md#subscriptionrenewalestimate).
+Field definitions: [shared fields](me.md#response-variant-4). Models: [MoneyValue](../models/CreateReturnPreviewResponseDataEligibilityResolutionRefundShortfallMoney.md#createreturnpreviewresponsedataeligibilityresolutionrefundshortfallmoney), [SubscriptionRenewalEstimate](../models/SubscriptionRenewalEstimate.md#subscriptionrenewalestimate).
 
 ##### Response variant 7
 

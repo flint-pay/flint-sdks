@@ -1,837 +1,52 @@
-import type { MerchantWebhookEnvelope, MetadataMap, ModifierSetGroup, ModifierSetGroupPreviousAttributes } from './types-48.js';
-import type { PartnerWebhookEnvelope } from './types-55.js';
-import type { InputValue } from '../runtime.js';
-import type {
-    CreateModifierSetRequestInput,
-    CreateNotificationContactRequestInput,
-    CreateOnboardingAccessLinkRequestInput
-} from './types-13.js';
-import type { DisputesAcceptParams } from './types-28.js';
-import type { UpdateModifierSetRequestInput, UpdateNotificationContactRequestInput } from './types-83.js';
 import type { ResponseWarning, ResourceReference, ResourceReferencePreviousAttributes, ResponseMeta } from './types-68.js';
 import type {
     ReadinessMerchantAccountSession,
     ReadinessMerchantAccountSessionPreviousAttributes,
     ReadinessAction
 } from './types-65.js';
-import type { SendNotificationContactConfirmationRequestInput } from './types-74.js';
+import type { InputValue } from '../runtime.js';
+import type { CreateNotificationContactRequestInput } from './types-12.js';
+import type {
+    DisputesAcceptParams,
+    ExpandedCustomerSummary,
+    ExpandedInvoiceSummary,
+    ExpandedPaymentIntentSummary,
+    ExpandedSubscriptionPlanSummary,
+    ExpandedSubscriptionSummary
+} from './types-28.js';
+import type { SendNotificationContactConfirmationRequestInput, SetupCollection } from './types-73.js';
+import type { UpdateNotificationContactRequestInput } from './types-83.js';
 import type { CLIDeviceRequestInput, CLIContextsRequestInput, CLIReauthorizeRequestInput } from './types-5.js';
-export type ModifierSetUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "created_at"?: string;
-            "external_reference_id"?: string;
-            "merchant_id"?: string;
-            "metadata"?: MetadataMap;
-            "modifier_groups": Array<ModifierSetGroup>;
-            "modifier_set_id": string;
-            "name": string;
-            "status": "active" | "inactive" | "archived" | (string & {});
-            "updated_at"?: string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "created_at"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "merchant_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "modifier_groups"?: ((Array<ModifierSetGroupPreviousAttributes>) | (null));
-            "modifier_set_id"?: ((string) | (null));
-            "name"?: ((string) | (null));
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "modifier_set.updated";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "created_at"?: string;
-            "external_reference_id"?: string;
-            "merchant_id"?: string;
-            "metadata"?: MetadataMap;
-            "modifier_groups": Array<ModifierSetGroup>;
-            "modifier_set_id": string;
-            "name": string;
-            "status": "active" | "inactive" | "archived" | (string & {});
-            "updated_at"?: string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "created_at"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "merchant_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "modifier_groups"?: ((Array<ModifierSetGroupPreviousAttributes>) | (null));
-            "modifier_set_id"?: ((string) | (null));
-            "name"?: ((string) | (null));
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "modifier_set.updated";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "modifier_set.updated";
-});
-/**
- * The `modifier_set.updated` webhook payload for the `installed_merchants` event source. Fields
- * shared by partner webhook payloads.
- */
-export type ModifierSetUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
-     * additional fields. object.created_at (Optional): string. When the modifier set was created,
-     * as an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.external_reference_id (Optional): string. Caller-owned identifier for this resource
-     * in an external system. maxLength: 255. Example: "warehouse-1842". object.merchant_id
-     * (Optional): string. Identifier of the merchant that owns this modifier set. Example:
-     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.metadata (Optional): {@link MetadataMap}.
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data stored on a resource. Keys starting with flint_ are reserved for Flint and
-     * are not returned. Writes follow the limits on MetadataInput and MetadataPatchInput; maps
-     * written before those limits may not satisfy them. object.modifier_groups (Required): Array
-     * of {@link ModifierSetGroup}. Ordered group entries in this set, including the full content
-     * of reusable groups and groups owned by the set. object.modifier_groups[] (Value): {@link
-     * ModifierSetGroup}. A modifier group as it appears in a modifier set, with its selection
-     * limits, display options, and per-modifier overrides. object.modifier_set_id (Required):
-     * string. Stable identifier of the modifier set assigned to catalog items. Example:
-     * "ms_01KEZF7C007EWZVVFAWVJJM8NR". object.name (Required): string. Name used to identify this
-     * modifier set. object.status (Required): string. Lifecycle status of the modifier set. Only
-     * active sets can be offered to buyers; archived sets remain readable and cannot be edited.
-     * Value enum: "active", "inactive", "archived". object.updated_at (Optional): string. When the
-     * modifier set or any group it contains last changed, as an RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". object.version (Required): integer. Version of
-     * the modifier set, including the groups it contains. Format: uint64. minimum: 1.
-     * previous_attributes (Optional): object and {@link ModifierSetPreviousAttributes}. Previous
-     * values of changed top-level fields in data.object, at this delivery's API version. Nested
-     * changes include the whole previous top-level value. A value is null when the field was
-     * absent before the change. Omitted when Flint did not record the previous state, including
-     * synthetic test events. previous_attributes.created_at (Optional): string or null. When the
-     * modifier set was created, as an RFC3339 timestamp. previous_attributes.created_at.anyOf[1]
-     * (Value): string. When the modifier set was created, as an RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
-     * null. previous_attributes.external_reference_id (Optional): string or null. Caller-owned
-     * identifier for this resource in an external system.
-     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
-     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
-     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
-     * previous_attributes.merchant_id (Optional): string or null. Identifier of the merchant that
-     * owns this modifier set. previous_attributes.merchant_id.anyOf[1] (Value): string. Identifier
-     * of the merchant that owns this modifier set. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
-     * (Optional): {@link MetadataMap} or null. Caller-owned metadata. Values can't be empty
-     * strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot be
-     * written through the public API. previous_attributes.metadata.anyOf[1] (Value): {@link
-     * MetadataMap}. previous_attributes.metadata.anyOf[2] (Value): null.
-     * previous_attributes.modifier_groups (Optional): Array of {@link
-     * ModifierSetGroupPreviousAttributes} or null. Ordered group entries in this set, including
-     * the full content of reusable groups and groups owned by the set.
-     * previous_attributes.modifier_groups.anyOf[1] (Value): Array of {@link
-     * ModifierSetGroupPreviousAttributes}. Ordered group entries in this set, including the full
-     * content of reusable groups and groups owned by the set.
-     * previous_attributes.modifier_groups.anyOf[1][] (Value): {@link
-     * ModifierSetGroupPreviousAttributes}. previous_attributes.modifier_groups.anyOf[2] (Value):
-     * null. previous_attributes.modifier_set_id (Optional): string or null. Stable identifier of
-     * the modifier set assigned to catalog items. previous_attributes.modifier_set_id.anyOf[1]
-     * (Value): string. Stable identifier of the modifier set assigned to catalog items. Example:
-     * "ms_01KEZF7C007EWZVVFAWVJJM8NR". previous_attributes.modifier_set_id.anyOf[2] (Value): null.
-     * previous_attributes.name (Optional): string or null. Name used to identify this modifier
-     * set. previous_attributes.name.anyOf[1] (Value): string. Name used to identify this modifier
-     * set. previous_attributes.name.anyOf[2] (Value): null. previous_attributes.status (Optional):
-     * string or null. Lifecycle status of the modifier set. Only active sets can be offered to
-     * buyers; archived sets remain readable and cannot be edited. Value enum: "active",
-     * "inactive", "archived". previous_attributes.status.anyOf[1] (Value): string. Lifecycle
-     * status of the modifier set. Only active sets can be offered to buyers; archived sets remain
-     * readable and cannot be edited. Value enum: "active", "inactive", "archived".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.updated_at
-     * (Optional): string or null. When the modifier set or any group it contains last changed, as
-     * an RFC3339 timestamp. previous_attributes.updated_at.anyOf[1] (Value): string. When the
-     * modifier set or any group it contains last changed, as an RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value):
-     * null. previous_attributes.version (Optional): integer or null. Version of the modifier set,
-     * including the groups it contains. previous_attributes.version.anyOf[1] (Value): integer.
-     * Version of the modifier set, including the groups it contains. Format: uint64. minimum: 1.
-     * previous_attributes.version.anyOf[2] (Value): null.
-     */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * created_at (Optional): string. When the modifier set was created, as an RFC3339
-         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". external_reference_id
-         * (Optional): string. Caller-owned identifier for this resource in an external system.
-         * maxLength: 255. Example: "warehouse-1842". merchant_id (Optional): string. Identifier of
-         * the merchant that owns this modifier set. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-         * metadata (Optional): {@link MetadataMap}. Caller-owned metadata. Values can't be empty
-         * strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot
-         * be written through the public API. Caller-owned key-value data stored on a resource.
-         * Keys starting with flint_ are reserved for Flint and are not returned. Writes follow the
-         * limits on MetadataInput and MetadataPatchInput; maps written before those limits may not
-         * satisfy them. modifier_groups (Required): Array of {@link ModifierSetGroup}. Ordered
-         * group entries in this set, including the full content of reusable groups and groups
-         * owned by the set. modifier_groups[] (Value): {@link ModifierSetGroup}. A modifier group
-         * as it appears in a modifier set, with its selection limits, display options, and
-         * per-modifier overrides. modifier_set_id (Required): string. Stable identifier of the
-         * modifier set assigned to catalog items. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". name
-         * (Required): string. Name used to identify this modifier set. status (Required): string.
-         * Lifecycle status of the modifier set. Only active sets can be offered to buyers;
-         * archived sets remain readable and cannot be edited. Value enum: "active", "inactive",
-         * "archived". updated_at (Optional): string. When the modifier set or any group it
-         * contains last changed, as an RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". version (Required): integer. Version of the modifier set,
-         * including the groups it contains. Format: uint64. minimum: 1.
-         */
-        "object": {
-            /**
-             * When the modifier set was created, as an RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z".
-             */
-            "created_at"?: string;
-            /**
-             * Caller-owned identifier for this resource in an external system. maxLength: 255.
-             * Example: "warehouse-1842".
-             */
-            "external_reference_id"?: string;
-            /**
-             * Identifier of the merchant that owns this modifier set. Example:
-             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-             */
-            "merchant_id"?: string;
-            /**
-             * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are
-             * reserved for Flint, are not returned, and cannot be written through the public API.
-             * Caller-owned key-value data stored on a resource. Keys starting with flint_ are
-             * reserved for Flint and are not returned. Writes follow the limits on MetadataInput
-             * and MetadataPatchInput; maps written before those limits may not satisfy them.
-             */
-            "metadata"?: MetadataMap;
-            /**
-             * Ordered group entries in this set, including the full content of reusable groups and
-             * groups owned by the set. [] (Value): {@link ModifierSetGroup}. A modifier group as
-             * it appears in a modifier set, with its selection limits, display options, and
-             * per-modifier overrides.
-             */
-            "modifier_groups": Array<ModifierSetGroup>;
-            /**
-             * Stable identifier of the modifier set assigned to catalog items. Example:
-             * "ms_01KEZF7C007EWZVVFAWVJJM8NR".
-             */
-            "modifier_set_id": string;
-            /** Name used to identify this modifier set. */
-            "name": string;
-            /**
-             * Lifecycle status of the modifier set. Only active sets can be offered to buyers;
-             * archived sets remain readable and cannot be edited. Value enum: "active",
-             * "inactive", "archived".
-             */
-            "status": "active" | "inactive" | "archived" | (string & {});
-            /**
-             * When the modifier set or any group it contains last changed, as an RFC3339
-             * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-             */
-            "updated_at"?: string;
-            /**
-             * Version of the modifier set, including the groups it contains. Format: uint64.
-             * minimum: 1.
-             */
-            "version": number;
-        };
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. created_at (Optional): string or null. When the
-         * modifier set was created, as an RFC3339 timestamp. created_at.anyOf[1] (Value): string.
-         * When the modifier set was created, as an RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. external_reference_id
-         * (Optional): string or null. Caller-owned identifier for this resource in an external
-         * system. external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
-         * resource in an external system. maxLength: 255. Example: "warehouse-1842".
-         * external_reference_id.anyOf[2] (Value): null. merchant_id (Optional): string or null.
-         * Identifier of the merchant that owns this modifier set. merchant_id.anyOf[1] (Value):
-         * string. Identifier of the merchant that owns this modifier set. Example:
-         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. metadata
-         * (Optional): {@link MetadataMap} or null. Caller-owned metadata. Values can't be empty
-         * strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot
-         * be written through the public API. metadata.anyOf[1] (Value): {@link MetadataMap}.
-         * metadata.anyOf[2] (Value): null. modifier_groups (Optional): Array of {@link
-         * ModifierSetGroupPreviousAttributes} or null. Ordered group entries in this set,
-         * including the full content of reusable groups and groups owned by the set.
-         * modifier_groups.anyOf[1] (Value): Array of {@link ModifierSetGroupPreviousAttributes}.
-         * Ordered group entries in this set, including the full content of reusable groups and
-         * groups owned by the set. modifier_groups.anyOf[1][] (Value): {@link
-         * ModifierSetGroupPreviousAttributes}. modifier_groups.anyOf[2] (Value): null.
-         * modifier_set_id (Optional): string or null. Stable identifier of the modifier set
-         * assigned to catalog items. modifier_set_id.anyOf[1] (Value): string. Stable identifier
-         * of the modifier set assigned to catalog items. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR".
-         * modifier_set_id.anyOf[2] (Value): null. name (Optional): string or null. Name used to
-         * identify this modifier set. name.anyOf[1] (Value): string. Name used to identify this
-         * modifier set. name.anyOf[2] (Value): null. status (Optional): string or null. Lifecycle
-         * status of the modifier set. Only active sets can be offered to buyers; archived sets
-         * remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
-         * status.anyOf[1] (Value): string. Lifecycle status of the modifier set. Only active sets
-         * can be offered to buyers; archived sets remain readable and cannot be edited. Value
-         * enum: "active", "inactive", "archived". status.anyOf[2] (Value): null. updated_at
-         * (Optional): string or null. When the modifier set or any group it contains last changed,
-         * as an RFC3339 timestamp. updated_at.anyOf[1] (Value): string. When the modifier set or
-         * any group it contains last changed, as an RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version (Optional): integer
-         * or null. Version of the modifier set, including the groups it contains. version.anyOf[1]
-         * (Value): integer. Version of the modifier set, including the groups it contains. Format:
-         * uint64. minimum: 1. version.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * When the modifier set was created, as an RFC3339 timestamp. anyOf[1] (Value):
-             * string. When the modifier set was created, as an RFC3339 timestamp. Format:
-             * date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
-             * string. Caller-owned identifier for this resource in an external system. maxLength:
-             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
-             */
-            "external_reference_id"?: ((string) | (null));
-            /**
-             * Identifier of the merchant that owns this modifier set. anyOf[1] (Value): string.
-             * Identifier of the merchant that owns this modifier set. Example:
-             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
-             */
-            "merchant_id"?: ((string) | (null));
-            /**
-             * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are
-             * reserved for Flint, are not returned, and cannot be written through the public API.
-             * anyOf[1] (Value): {@link MetadataMap}. anyOf[2] (Value): null.
-             */
-            "metadata"?: ((MetadataMap) | (null));
-            /**
-             * Ordered group entries in this set, including the full content of reusable groups and
-             * groups owned by the set. anyOf[1] (Value): Array of {@link
-             * ModifierSetGroupPreviousAttributes}. Ordered group entries in this set, including
-             * the full content of reusable groups and groups owned by the set. anyOf[1][] (Value):
-             * {@link ModifierSetGroupPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "modifier_groups"?: ((Array<ModifierSetGroupPreviousAttributes>) | (null));
-            /**
-             * Stable identifier of the modifier set assigned to catalog items. anyOf[1] (Value):
-             * string. Stable identifier of the modifier set assigned to catalog items. Example:
-             * "ms_01KEZF7C007EWZVVFAWVJJM8NR". anyOf[2] (Value): null.
-             */
-            "modifier_set_id"?: ((string) | (null));
-            /**
-             * Name used to identify this modifier set. anyOf[1] (Value): string. Name used to
-             * identify this modifier set. anyOf[2] (Value): null.
-             */
-            "name"?: ((string) | (null));
-            /**
-             * Lifecycle status of the modifier set. Only active sets can be offered to buyers;
-             * archived sets remain readable and cannot be edited. Value enum: "active",
-             * "inactive", "archived". anyOf[1] (Value): string. Lifecycle status of the modifier
-             * set. Only active sets can be offered to buyers; archived sets remain readable and
-             * cannot be edited. Value enum: "active", "inactive", "archived". anyOf[2] (Value):
-             * null.
-             */
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            /**
-             * When the modifier set or any group it contains last changed, as an RFC3339
-             * timestamp. anyOf[1] (Value): string. When the modifier set or any group it contains
-             * last changed, as an RFC3339 timestamp. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Version of the modifier set, including the groups it contains. anyOf[1] (Value):
-             * integer. Version of the modifier set, including the groups it contains. Format:
-             * uint64. minimum: 1. anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-        });
-    };
-    /** Value enum: "installed_merchants". */
-    "event_source"?: "installed_merchants" | (string & {});
-    /** Value enum: "modifier_set.updated". */
-    "event_type"?: "modifier_set.updated";
-    /**
-     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
-     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
-     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
-     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
-     * "test", "live". partner_app_install_id (Required): string. The install connecting the
-     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
-     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
-     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-     */
-    "source"?: ({
-        /**
-         * The grant authorizing delivery from this merchant environment. Example:
-         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
-         */
-        "environment_grant_id": string;
-        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-        "merchant_id": string;
-        /**
-         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
-         * "test", "live".
-         */
-        "mode": "test" | "live" | (string & {});
-        /**
-         * The install connecting the merchant to the partner app. Example:
-         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
-         */
-        "partner_app_install_id": string;
-        /**
-         * The sandbox the event came from, present only in test mode. Example:
-         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-         */
-        "sandbox_id"?: string;
-    });
-});
-/**
- * The `modifier_set.updated` webhook payload for the `merchant` event source. Fields shared by
- * merchant webhook payloads.
- */
-export type ModifierSetUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
-     * additional fields. object.created_at (Optional): string. When the modifier set was created,
-     * as an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.external_reference_id (Optional): string. Caller-owned identifier for this resource
-     * in an external system. maxLength: 255. Example: "warehouse-1842". object.merchant_id
-     * (Optional): string. Identifier of the merchant that owns this modifier set. Example:
-     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.metadata (Optional): {@link MetadataMap}.
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data stored on a resource. Keys starting with flint_ are reserved for Flint and
-     * are not returned. Writes follow the limits on MetadataInput and MetadataPatchInput; maps
-     * written before those limits may not satisfy them. object.modifier_groups (Required): Array
-     * of {@link ModifierSetGroup}. Ordered group entries in this set, including the full content
-     * of reusable groups and groups owned by the set. object.modifier_groups[] (Value): {@link
-     * ModifierSetGroup}. A modifier group as it appears in a modifier set, with its selection
-     * limits, display options, and per-modifier overrides. object.modifier_set_id (Required):
-     * string. Stable identifier of the modifier set assigned to catalog items. Example:
-     * "ms_01KEZF7C007EWZVVFAWVJJM8NR". object.name (Required): string. Name used to identify this
-     * modifier set. object.status (Required): string. Lifecycle status of the modifier set. Only
-     * active sets can be offered to buyers; archived sets remain readable and cannot be edited.
-     * Value enum: "active", "inactive", "archived". object.updated_at (Optional): string. When the
-     * modifier set or any group it contains last changed, as an RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". object.version (Required): integer. Version of
-     * the modifier set, including the groups it contains. Format: uint64. minimum: 1.
-     * previous_attributes (Optional): object and {@link ModifierSetPreviousAttributes}. Previous
-     * values of changed top-level fields in data.object, at this delivery's API version. Nested
-     * changes include the whole previous top-level value. A value is null when the field was
-     * absent before the change. Omitted when Flint did not record the previous state, including
-     * synthetic test events. previous_attributes.created_at (Optional): string or null. When the
-     * modifier set was created, as an RFC3339 timestamp. previous_attributes.created_at.anyOf[1]
-     * (Value): string. When the modifier set was created, as an RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
-     * null. previous_attributes.external_reference_id (Optional): string or null. Caller-owned
-     * identifier for this resource in an external system.
-     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
-     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
-     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
-     * previous_attributes.merchant_id (Optional): string or null. Identifier of the merchant that
-     * owns this modifier set. previous_attributes.merchant_id.anyOf[1] (Value): string. Identifier
-     * of the merchant that owns this modifier set. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
-     * (Optional): {@link MetadataMap} or null. Caller-owned metadata. Values can't be empty
-     * strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot be
-     * written through the public API. previous_attributes.metadata.anyOf[1] (Value): {@link
-     * MetadataMap}. previous_attributes.metadata.anyOf[2] (Value): null.
-     * previous_attributes.modifier_groups (Optional): Array of {@link
-     * ModifierSetGroupPreviousAttributes} or null. Ordered group entries in this set, including
-     * the full content of reusable groups and groups owned by the set.
-     * previous_attributes.modifier_groups.anyOf[1] (Value): Array of {@link
-     * ModifierSetGroupPreviousAttributes}. Ordered group entries in this set, including the full
-     * content of reusable groups and groups owned by the set.
-     * previous_attributes.modifier_groups.anyOf[1][] (Value): {@link
-     * ModifierSetGroupPreviousAttributes}. previous_attributes.modifier_groups.anyOf[2] (Value):
-     * null. previous_attributes.modifier_set_id (Optional): string or null. Stable identifier of
-     * the modifier set assigned to catalog items. previous_attributes.modifier_set_id.anyOf[1]
-     * (Value): string. Stable identifier of the modifier set assigned to catalog items. Example:
-     * "ms_01KEZF7C007EWZVVFAWVJJM8NR". previous_attributes.modifier_set_id.anyOf[2] (Value): null.
-     * previous_attributes.name (Optional): string or null. Name used to identify this modifier
-     * set. previous_attributes.name.anyOf[1] (Value): string. Name used to identify this modifier
-     * set. previous_attributes.name.anyOf[2] (Value): null. previous_attributes.status (Optional):
-     * string or null. Lifecycle status of the modifier set. Only active sets can be offered to
-     * buyers; archived sets remain readable and cannot be edited. Value enum: "active",
-     * "inactive", "archived". previous_attributes.status.anyOf[1] (Value): string. Lifecycle
-     * status of the modifier set. Only active sets can be offered to buyers; archived sets remain
-     * readable and cannot be edited. Value enum: "active", "inactive", "archived".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.updated_at
-     * (Optional): string or null. When the modifier set or any group it contains last changed, as
-     * an RFC3339 timestamp. previous_attributes.updated_at.anyOf[1] (Value): string. When the
-     * modifier set or any group it contains last changed, as an RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value):
-     * null. previous_attributes.version (Optional): integer or null. Version of the modifier set,
-     * including the groups it contains. previous_attributes.version.anyOf[1] (Value): integer.
-     * Version of the modifier set, including the groups it contains. Format: uint64. minimum: 1.
-     * previous_attributes.version.anyOf[2] (Value): null.
-     */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * created_at (Optional): string. When the modifier set was created, as an RFC3339
-         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". external_reference_id
-         * (Optional): string. Caller-owned identifier for this resource in an external system.
-         * maxLength: 255. Example: "warehouse-1842". merchant_id (Optional): string. Identifier of
-         * the merchant that owns this modifier set. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-         * metadata (Optional): {@link MetadataMap}. Caller-owned metadata. Values can't be empty
-         * strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot
-         * be written through the public API. Caller-owned key-value data stored on a resource.
-         * Keys starting with flint_ are reserved for Flint and are not returned. Writes follow the
-         * limits on MetadataInput and MetadataPatchInput; maps written before those limits may not
-         * satisfy them. modifier_groups (Required): Array of {@link ModifierSetGroup}. Ordered
-         * group entries in this set, including the full content of reusable groups and groups
-         * owned by the set. modifier_groups[] (Value): {@link ModifierSetGroup}. A modifier group
-         * as it appears in a modifier set, with its selection limits, display options, and
-         * per-modifier overrides. modifier_set_id (Required): string. Stable identifier of the
-         * modifier set assigned to catalog items. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". name
-         * (Required): string. Name used to identify this modifier set. status (Required): string.
-         * Lifecycle status of the modifier set. Only active sets can be offered to buyers;
-         * archived sets remain readable and cannot be edited. Value enum: "active", "inactive",
-         * "archived". updated_at (Optional): string. When the modifier set or any group it
-         * contains last changed, as an RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". version (Required): integer. Version of the modifier set,
-         * including the groups it contains. Format: uint64. minimum: 1.
-         */
-        "object": {
-            /**
-             * When the modifier set was created, as an RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z".
-             */
-            "created_at"?: string;
-            /**
-             * Caller-owned identifier for this resource in an external system. maxLength: 255.
-             * Example: "warehouse-1842".
-             */
-            "external_reference_id"?: string;
-            /**
-             * Identifier of the merchant that owns this modifier set. Example:
-             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-             */
-            "merchant_id"?: string;
-            /**
-             * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are
-             * reserved for Flint, are not returned, and cannot be written through the public API.
-             * Caller-owned key-value data stored on a resource. Keys starting with flint_ are
-             * reserved for Flint and are not returned. Writes follow the limits on MetadataInput
-             * and MetadataPatchInput; maps written before those limits may not satisfy them.
-             */
-            "metadata"?: MetadataMap;
-            /**
-             * Ordered group entries in this set, including the full content of reusable groups and
-             * groups owned by the set. [] (Value): {@link ModifierSetGroup}. A modifier group as
-             * it appears in a modifier set, with its selection limits, display options, and
-             * per-modifier overrides.
-             */
-            "modifier_groups": Array<ModifierSetGroup>;
-            /**
-             * Stable identifier of the modifier set assigned to catalog items. Example:
-             * "ms_01KEZF7C007EWZVVFAWVJJM8NR".
-             */
-            "modifier_set_id": string;
-            /** Name used to identify this modifier set. */
-            "name": string;
-            /**
-             * Lifecycle status of the modifier set. Only active sets can be offered to buyers;
-             * archived sets remain readable and cannot be edited. Value enum: "active",
-             * "inactive", "archived".
-             */
-            "status": "active" | "inactive" | "archived" | (string & {});
-            /**
-             * When the modifier set or any group it contains last changed, as an RFC3339
-             * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-             */
-            "updated_at"?: string;
-            /**
-             * Version of the modifier set, including the groups it contains. Format: uint64.
-             * minimum: 1.
-             */
-            "version": number;
-        };
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. created_at (Optional): string or null. When the
-         * modifier set was created, as an RFC3339 timestamp. created_at.anyOf[1] (Value): string.
-         * When the modifier set was created, as an RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. external_reference_id
-         * (Optional): string or null. Caller-owned identifier for this resource in an external
-         * system. external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
-         * resource in an external system. maxLength: 255. Example: "warehouse-1842".
-         * external_reference_id.anyOf[2] (Value): null. merchant_id (Optional): string or null.
-         * Identifier of the merchant that owns this modifier set. merchant_id.anyOf[1] (Value):
-         * string. Identifier of the merchant that owns this modifier set. Example:
-         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. metadata
-         * (Optional): {@link MetadataMap} or null. Caller-owned metadata. Values can't be empty
-         * strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot
-         * be written through the public API. metadata.anyOf[1] (Value): {@link MetadataMap}.
-         * metadata.anyOf[2] (Value): null. modifier_groups (Optional): Array of {@link
-         * ModifierSetGroupPreviousAttributes} or null. Ordered group entries in this set,
-         * including the full content of reusable groups and groups owned by the set.
-         * modifier_groups.anyOf[1] (Value): Array of {@link ModifierSetGroupPreviousAttributes}.
-         * Ordered group entries in this set, including the full content of reusable groups and
-         * groups owned by the set. modifier_groups.anyOf[1][] (Value): {@link
-         * ModifierSetGroupPreviousAttributes}. modifier_groups.anyOf[2] (Value): null.
-         * modifier_set_id (Optional): string or null. Stable identifier of the modifier set
-         * assigned to catalog items. modifier_set_id.anyOf[1] (Value): string. Stable identifier
-         * of the modifier set assigned to catalog items. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR".
-         * modifier_set_id.anyOf[2] (Value): null. name (Optional): string or null. Name used to
-         * identify this modifier set. name.anyOf[1] (Value): string. Name used to identify this
-         * modifier set. name.anyOf[2] (Value): null. status (Optional): string or null. Lifecycle
-         * status of the modifier set. Only active sets can be offered to buyers; archived sets
-         * remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
-         * status.anyOf[1] (Value): string. Lifecycle status of the modifier set. Only active sets
-         * can be offered to buyers; archived sets remain readable and cannot be edited. Value
-         * enum: "active", "inactive", "archived". status.anyOf[2] (Value): null. updated_at
-         * (Optional): string or null. When the modifier set or any group it contains last changed,
-         * as an RFC3339 timestamp. updated_at.anyOf[1] (Value): string. When the modifier set or
-         * any group it contains last changed, as an RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version (Optional): integer
-         * or null. Version of the modifier set, including the groups it contains. version.anyOf[1]
-         * (Value): integer. Version of the modifier set, including the groups it contains. Format:
-         * uint64. minimum: 1. version.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * When the modifier set was created, as an RFC3339 timestamp. anyOf[1] (Value):
-             * string. When the modifier set was created, as an RFC3339 timestamp. Format:
-             * date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
-             * string. Caller-owned identifier for this resource in an external system. maxLength:
-             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
-             */
-            "external_reference_id"?: ((string) | (null));
-            /**
-             * Identifier of the merchant that owns this modifier set. anyOf[1] (Value): string.
-             * Identifier of the merchant that owns this modifier set. Example:
-             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
-             */
-            "merchant_id"?: ((string) | (null));
-            /**
-             * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are
-             * reserved for Flint, are not returned, and cannot be written through the public API.
-             * anyOf[1] (Value): {@link MetadataMap}. anyOf[2] (Value): null.
-             */
-            "metadata"?: ((MetadataMap) | (null));
-            /**
-             * Ordered group entries in this set, including the full content of reusable groups and
-             * groups owned by the set. anyOf[1] (Value): Array of {@link
-             * ModifierSetGroupPreviousAttributes}. Ordered group entries in this set, including
-             * the full content of reusable groups and groups owned by the set. anyOf[1][] (Value):
-             * {@link ModifierSetGroupPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "modifier_groups"?: ((Array<ModifierSetGroupPreviousAttributes>) | (null));
-            /**
-             * Stable identifier of the modifier set assigned to catalog items. anyOf[1] (Value):
-             * string. Stable identifier of the modifier set assigned to catalog items. Example:
-             * "ms_01KEZF7C007EWZVVFAWVJJM8NR". anyOf[2] (Value): null.
-             */
-            "modifier_set_id"?: ((string) | (null));
-            /**
-             * Name used to identify this modifier set. anyOf[1] (Value): string. Name used to
-             * identify this modifier set. anyOf[2] (Value): null.
-             */
-            "name"?: ((string) | (null));
-            /**
-             * Lifecycle status of the modifier set. Only active sets can be offered to buyers;
-             * archived sets remain readable and cannot be edited. Value enum: "active",
-             * "inactive", "archived". anyOf[1] (Value): string. Lifecycle status of the modifier
-             * set. Only active sets can be offered to buyers; archived sets remain readable and
-             * cannot be edited. Value enum: "active", "inactive", "archived". anyOf[2] (Value):
-             * null.
-             */
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            /**
-             * When the modifier set or any group it contains last changed, as an RFC3339
-             * timestamp. anyOf[1] (Value): string. When the modifier set or any group it contains
-             * last changed, as an RFC3339 timestamp. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Version of the modifier set, including the groups it contains. anyOf[1] (Value):
-             * integer. Version of the modifier set, including the groups it contains. Format:
-             * uint64. minimum: 1. anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-        });
-    };
-    /** Value enum: "merchant". */
-    "event_source"?: "merchant" | (string & {});
-    /** Value enum: "modifier_set.updated". */
-    "event_type"?: "modifier_set.updated";
-});
-export type ModifierSetsCreateParams = (InputValue<CreateModifierSetRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type ModifierSetsDeleteParams = {
-    /**
-     * Optional modifier set version last read by the caller. Format: uint64. minimum: 1. maximum:
-     * 9007199254740991.
-     */
-    "expected_version"?: InputValue<number>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type ModifierSetsGetParams = DisputesAcceptParams;
-export type ModifierSetsListParams = {
-    /**
-     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
-     * 100. Default: 20.
-     */
-    "page_size"?: InputValue<number>;
-    /**
-     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
-     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
-     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
-     * invalid, expired, or mismatched token returns a validation error.
-     */
-    "page_token"?: InputValue<string>;
-    /**
-     * Filter by status. Omitted, the list leaves out archived rows; name archived to include them.
-     * Values are trimmed and deduplicated in first-seen order; empty or unknown entries are
-     * rejected. Values within this filter are ORed; separate filters are ANDed. [] enum: "active",
-     * "inactive", "archived". Value enum: "active", "inactive", "archived". anyOf[1] (Value):
-     * Array of string. minItems: 1. [] enum: "active", "inactive", "archived". anyOf[1][] (Value):
-     * string. Value enum: "active", "inactive", "archived". anyOf[2] (Value): string. Value enum:
-     * "active", "inactive", "archived".
-     */
-    "status"?: InputValue<("active" | "inactive" | "archived") | readonly ("active" | "inactive" | "archived")[]>;
-    /**
-     * Exact-match filter on the caller-owned external reference ID. minLength: 1. maxLength: 255.
-     * Example: "warehouse-1842".
-     */
-    "external_reference_id"?: InputValue<string>;
-    /**
-     * Search across modifier set ID, external reference ID, and name. Text fields match any part
-     * of the value, and %, _ and \ are ordinary characters, not wildcards. IDs match from the
-     * start and need the type prefix, such as ms_01.
-     */
-    "query"?: InputValue<string>;
-    /**
-     * Field to sort by. Defaults to created_at; ties are broken by modifier_set_id. Default:
-     * "created_at". Value enum: "created_at", "updated_at".
-     */
-    "sort_by"?: InputValue<"created_at" | "updated_at">;
-    /** Sort direction. Defaults to desc. Default: "desc". Value enum: "asc", "desc". */
-    "sort_direction"?: InputValue<"asc" | "desc">;
-    /** Inclusive lower bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "created_after"?: InputValue<string | globalThis.Date>;
-    /** Exclusive upper bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "created_before"?: InputValue<string | globalThis.Date>;
-    /** Inclusive lower bound on updated_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "updated_after"?: InputValue<string | globalThis.Date>;
-    /** Exclusive upper bound on updated_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "updated_before"?: InputValue<string | globalThis.Date>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type ModifierSetsUpdateParams = (InputValue<UpdateModifierSetRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
+import type { CreateOnboardingAccessLinkRequestInput } from './types-13.js';
+import type { Merchant } from './types-47.js';
+import type { User } from './types-85.js';
+import type { WebhookPreviousAttributes } from './types-86.js';
+import type { BillingContact } from './types-1.js';
+import type { CheckoutBuyerContact } from './types-6.js';
+import type { CustomFieldAnswer } from './types-17.js';
+import type { DeferredPromotion } from './types-19.js';
+import type { Fulfillment } from './types-29.js';
+import type { InventoryRoutingSource } from './types-36.js';
+import type { MetadataMap } from './types-48.js';
+import type {
+    OrderAuthorizationAmounts,
+    OrderCharge,
+    OrderDeliveryDestination,
+    OrderDeliverySummary,
+    OrderDiscount
+} from './types-50.js';
+import type {
+    OrderGiftCardEstimate,
+    OrderGiftCardSelection,
+    OrderGiftCardSettlement,
+    OrderHandoverReply,
+    OrderLineItem
+} from './types-51.js';
+import type { OrderLoyalty, OrderPaymentAttempt, OrderReturnCreditSettlement, OrderSettlementAmounts, OrderTax } from './types-52.js';
+import type { PaymentCollection } from './types-56.js';
+import type { PricingAmounts } from './types-62.js';
+import type { TicketedEvent } from './types-81.js';
+import type { Tip } from './types-82.js';
 /**
  * Why a money movement action is blocked, with an error code, a message, next steps, and who can
  * resolve it.
@@ -3863,4 +3078,608 @@ export type OnboardingStateResponse = {
      * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
      */
     "request_id": string;
+};
+export type OnboardingVerifyEmailParams = (InputValue<OnboardingVerifyEmailRequestInput>);
+/** The request body for: Verify onboarding email. */
+export type OnboardingVerifyEmailRequest = {
+    /**
+     * ID of the merchant this resource belongs to. minLength: 1. Example:
+     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     */
+    "merchant_id"?: string;
+    /**
+     * The code Flint emailed to the address you sent to `POST /v1/onboarding/start`. minLength: 1.
+     */
+    "verification_code": string;
+    /** The `verification_token` that `POST /v1/onboarding/start` returned. minLength: 1. */
+    "verification_token": string;
+};
+/** The request body for: Verify onboarding email. */
+export type OnboardingVerifyEmailRequestInput = OnboardingVerifyEmailRequest;
+/** A response containing `OnboardingVerifyEmailResult` data. */
+export type OnboardingVerifyEmailResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. The merchant and user
+     * signed in by email verification, with an onboarding session token. Call GET
+     * /v1/onboarding/state for the current onboarding state and next step.
+     */
+    "data": OnboardingVerifyEmailResult;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/**
+ * The merchant and user signed in by email verification, with an onboarding session token. Call
+ * GET /v1/onboarding/state for the current onboarding state and next step.
+ */
+export type OnboardingVerifyEmailResult = {
+    /**
+     * ID of the merchant's default sandbox for testing API calls. Omitted when the merchant has no
+     * default sandbox. Example: "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "default_sandbox_id"?: string;
+    /**
+     * The last instant this session counts as freshly verified, five minutes after verification.
+     * Afterward, it can grant only restricted keys with these scopes: commerce.products.read,
+     * commerce.subscription_plans.read, commerce.bundles.read, commerce.catalog.read. Verify your
+     * email again to grant more access. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "fresh_verification_expires_at": string;
+    /**
+     * The merchant the onboarding session acts for, whether newly provisioned or already
+     * associated with the user. Its readiness describes the default sandbox identified by
+     * default_sandbox_id, matching GET /v1/merchant with this onboarding session. The business
+     * accepting payments.
+     */
+    "merchant": Merchant;
+    /**
+     * Expiry of onboarding_session_token. The token cannot be refreshed; verify the email again to
+     * get a new one. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "onboarding_session_expires_at": string;
+    /**
+     * Bearer token for the verified user's onboarding session. Keep it secret and send it in the
+     * Authorization header for subsequent onboarding calls.
+     */
+    "onboarding_session_token": string;
+    /**
+     * The user signed in by the verified email address. A user with access to merchant accounts.
+     */
+    "user": User;
+};
+export type OpenapiGetSpecParams = {
+    /**
+     * Supported API version in YYYY-MM-DD format, for tools and direct links that can't send
+     * Flint-Version. When both are valid, this selects the returned specification. An invalid
+     * Flint-Version header still returns an error.
+     */
+    "version"?: InputValue<string>;
+};
+export type OpenapiGetSpecResponse = WebhookPreviousAttributes;
+/** A customer's purchase and its payment and fulfillment progress. */
+export type Order = {
+    /**
+     * The payment attempt currently collecting this order. Omitted when no attempt is active or
+     * its collection surface belongs to another caller. An attempt to pay an order.
+     */
+    "active_payment_attempt"?: OrderPaymentAttempt;
+    /**
+     * The earliest open or resolving payment review on this order's counted payments. `null` when
+     * no review is open or resolving. List reviews with GET
+     * /v1/payment-reviews?order_id=&status=open. Omitted for buyer credentials. Always present
+     * with merchant credentials. Example: "rev_01KEZF7C00BVBQ00XDFNKB1EF6".
+     */
+    "active_payment_review_id"?: string | null;
+    /**
+     * The amounts authorized and still capturable on the order's payments. The amounts authorized
+     * and still capturable on an order's payments, with the authorization expiry.
+     */
+    "authorization_amounts"?: OrderAuthorizationAmounts;
+    /**
+     * Spendable cards linked to the customer authorized to use store credit in this checkout.
+     * Available with the headless checkout token for a merchant-named customer or a credential
+     * issued by checkout email confirmation. Omitted when no credit is available. [] (Value):
+     * {@link OrderGiftCardSelection}. A gift card available to pay an order, with its available
+     * balance and the last four characters of its code.
+     */
+    "available_store_credit"?: Array<OrderGiftCardSelection>;
+    /**
+     * Billing name and address from the payment credential used in Checkout or an embedded order
+     * payment. Read the order after payment settles. Omitted for buyer credentials and when no
+     * billing details were recorded. Billing details from the payment credential in Checkout or an
+     * embedded order payment.
+     */
+    "billing_contact"?: BillingContact;
+    /**
+     * Email and phone saved when payment started, from the pay request or checkout session. After
+     * payment, Flint can fill an empty phone field on the linked customer and can also fill an
+     * empty email field for checkout sessions. Buyer contact supplied with payment or saved during
+     * checkout.
+     */
+    "buyer_contact"?: CheckoutBuyerContact;
+    /** A note to the buyer. */
+    "buyer_note"?: string;
+    /**
+     * Charges added to the order, such as delivery or service fees, each with its applied amount,
+     * tax, and refunded amount. [] (Value): {@link OrderCharge}. An additional charge applied to
+     * an order.
+     */
+    "charges": Array<OrderCharge>;
+    /**
+     * IDs of the checkout sessions opened for this order. [] (Value): string. Example:
+     * "cs_01KEZF7C004JRWFW43H037MQRN".
+     */
+    "checkout_session_ids": Array<string>;
+    /**
+     * Your server sets this reference when it creates the checkout session or order. For checkout
+     * started from a payment link or shop, the buyer's browser sets it. Treat a browser-supplied
+     * reference as a claim and verify it before using it to identify the buyer. `null` when no
+     * reference was set. Available only to merchant credentials and in webhooks. Always present
+     * with merchant credentials. minLength: 1. maxLength: 255.
+     */
+    "client_reference"?: string | null;
+    /**
+     * When the order last closed. Present exactly when status is closed. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z".
+     */
+    "closed_at"?: string;
+    /**
+     * Why the order closed. Present exactly when status is closed. Flint returns other for an
+     * unrecognized reason and may add new values. Value enum: "invoice_voided", "paid",
+     * "closed_by_merchant", "checkout_expired", "written_off", "superseded",
+     * "return_resolution_canceled", "other".
+     */
+    "closed_reason"?: "invoice_voided"
+        | "paid"
+        | "closed_by_merchant"
+        | "checkout_expired"
+        | "written_off"
+        | "superseded"
+        | "return_resolution_canceled"
+        | "other"
+        | (string & {});
+    /**
+     * The caller note supplied when closing the order. System closures leave it absent. It is not
+     * shown to the buyer.
+     */
+    "closed_reason_message"?: string;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * The buyer’s answers in question order. Flint records payment link answers when the link is
+     * resolved and session-defined answers when payment starts. Each answer keeps the field’s key,
+     * label, and type from that moment. Session-defined checkboxes appear even when unchecked.
+     * Older payment link orders can instead have answers in metadata as custom_field_<key>.
+     * Deleting the customer removes the answers. Returned only to merchant credentials; omitted
+     * for buyer credentials. Always present with merchant credentials. maxItems: 20. [] (Value):
+     * {@link CustomFieldAnswer}. One answer to a checkout session or payment link question.
+     * `custom_field_type` determines the type of `value`.
+     */
+    "custom_field_answers"?: Array<CustomFieldAnswer>;
+    /**
+     * Customer summary included when `expand` names `customer`; `null` when expanded and no
+     * customer is linked. Present only when `expand` includes `customer`; `null` when expanded and
+     * there is no related customer. anyOf[1] (Value): {@link ExpandedCustomerSummary}. A
+     * customer's summary fields, returned in place of a customer ID when the customer is expanded.
+     * anyOf[2] (Value): null.
+     */
+    "customer"?: ((ExpandedCustomerSummary) | (null));
+    /** ID of the customer this order belongs to. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". */
+    "customer_id"?: string;
+    /**
+     * Promotions accepted at subscription signup. They attach when the subscription is provisioned
+     * and first discount its first charged cycle. They do not discount this order and are separate
+     * from discounts and order totals. Always present; empty when no promotions are deferred. []
+     * (Value): {@link DeferredPromotion}. A promotion accepted at subscription signup for the
+     * subscription's first charged cycle. It does not discount the signup order.
+     */
+    "deferred_promotions": Array<DeferredPromotion>;
+    /**
+     * Method, type and recipient of governing_delivery_selection_id. The address remains in
+     * delivery_destination. Omitted when no shipment or local-delivery selection governs the
+     * order. Method, type and recipient of governing_delivery_selection_id. delivery_destination
+     * contains the resolved address. These values describe the same selection.
+     */
+    "delivery"?: OrderDeliverySummary;
+    /**
+     * The shipment or local-delivery destination committed for this order. Payment freezes this
+     * value; fulfillment recipient changes do not replace it. Omitted for a checkout session
+     * credential that doesn't act for the customer the buyer verified. Where an order is
+     * delivered: the address, the recipient, and where the destination came from.
+     */
+    "delivery_destination"?: OrderDeliveryDestination;
+    /**
+     * Discounts applied to the order, each with its amount, status, and the line items and charges
+     * it covers. [] (Value): {@link OrderDiscount}. A discount applied to an order, with its
+     * amount, status, and the line items and charges it covers. It comes from a manual discount or
+     * a promotion.
+     */
+    "discounts": Array<OrderDiscount>;
+    /**
+     * Aggregate dispute state across the order's counted payment intents, excluding
+     * payment_returned. Always returned to merchant credentials and omitted from buyer reads. Open
+     * states take precedence in this order: needs_response, under_review, inquiry_needs_response,
+     * inquiry_under_review, other. Otherwise the most severe closed state wins: lost, won,
+     * prevented, inquiry_closed; none when no disputes count. List individual cases with GET
+     * /v1/disputes?order_id={order_id}. Always present with merchant credentials. Value enum:
+     * "none", "inquiry_needs_response", "inquiry_under_review", "inquiry_closed",
+     * "needs_response", "under_review", "won", "lost", "prevented", "other".
+     */
+    "dispute_status"?: "none"
+        | "inquiry_needs_response"
+        | "inquiry_under_review"
+        | "inquiry_closed"
+        | "needs_response"
+        | "under_review"
+        | "won"
+        | "lost"
+        | "prevented"
+        | "other"
+        | (string & {});
+    /**
+     * Caller-owned identifier for this resource in an external system. maxLength: 255. Example:
+     * "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Aggregate progress across the order's fulfillment quantities. Units refunded before handoff
+     * are no longer required. Value enum: "not_fulfilled", "partially_fulfilled", "fulfilled",
+     * "canceled", "not_applicable", "closed".
+     */
+    "fulfillment_status"?: "not_fulfilled"
+        | "partially_fulfilled"
+        | "fulfilled"
+        | "canceled"
+        | "not_applicable"
+        | "closed"
+        | (string & {});
+    /**
+     * Fulfillments created for the order, each covering a set of its line items. [] (Value):
+     * {@link Fulfillment}. Work required to deliver an order's items.
+     */
+    "fulfillments": Array<Fulfillment>;
+    /**
+     * An estimate of how the order balance splits between gift cards and the payment processor. An
+     * estimate of how an order total splits between gift cards and the payment processor, and
+     * whether gift cards can pay it.
+     */
+    "gift_card_estimate"?: OrderGiftCardEstimate;
+    /**
+     * The gift card redemptions applied to the order's payments. [] (Value): {@link
+     * OrderGiftCardSettlement}. A gift card redemption applied to an order payment, with the
+     * amount, tip, and gift card.
+     */
+    "gift_card_settlements": Array<OrderGiftCardSettlement>;
+    /**
+     * Whether gift cards can pay for this order now. Gift cards pay only USD orders that still
+     * accept changes, are not subscription purchases, and whose merchant has at least one gift
+     * card that is not closed in this environment. Gift cards cannot fund gift card purchases;
+     * this is false when those purchases leave no amount eligible for gift card tender. Recomputed
+     * on each read; a spent but open card still counts.
+     */
+    "gift_card_tender_enabled": boolean;
+    /**
+     * Gift cards available to pay the order, with each card's available balance. [] (Value):
+     * {@link OrderGiftCardSelection}. A gift card available to pay an order, with its available
+     * balance and the last four characters of its code.
+     */
+    "gift_cards": Array<OrderGiftCardSelection>;
+    /**
+     * ID of the delivery selection that governs this order, including pickup choices without a
+     * delivery destination: the checkout's provisional selection before payment, and the selection
+     * a payment committed after. Read it with GET /v1/delivery-selections/{delivery_selection_id}.
+     * Null when no selection governs the order. While set, change the destination through the
+     * delivery selection. Example: "dsel_01KEZF7C00QC35XBXVXQSCEB2D".
+     */
+    "governing_delivery_selection_id": string | null;
+    /**
+     * How the buyer receives goods at a location in place of a delivery selection. Payment records
+     * a completed carry-out or creates an open pickup. Absent without a handover. An order
+     * handover. Retained carry-out replies can omit the type.
+     */
+    "handover"?: OrderHandoverReply;
+    /**
+     * Whether any quantity is still waiting for handoff. True when fulfillment_status is
+     * not_fulfilled or partially_fulfilled and the order has unassigned quantity or a shipment,
+     * pickup, or local delivery in pending, accepted, scheduled, in_progress, preparing, picked,
+     * packed, or on_hold. Ready shipments and local deliveries still count. Ready pickups,
+     * dispatched fulfillments, and completed fulfillments count as handed over. Failed and no-show
+     * fulfillments count only through quantity they release. This field is computed at read time
+     * and is independent of payment status.
+     */
+    "has_unshipped_quantity"?: boolean;
+    /** A note for your team. Buyer reads leave it out. */
+    "internal_note"?: string;
+    /**
+     * Why inventory could not be committed after payment. The cause remains after resolution.
+     * Omitted when no reason was recorded. Unrecognized reasons are returned as other; new values
+     * may be added. Value enum: "inventory_deduction_failed", "inventory_handoff_failed",
+     * "auto_refund_required", "auto_refund_failed", "policy_resolution_failed", "other".
+     */
+    "inventory_exception_reason"?: "inventory_deduction_failed"
+        | "inventory_handoff_failed"
+        | "auto_refund_required"
+        | "auto_refund_failed"
+        | "policy_resolution_failed"
+        | "other"
+        | (string & {});
+    /**
+     * The merchant note supplied when resolving the inventory exception. It is not shown to the
+     * buyer.
+     */
+    "inventory_exception_resolution_message"?: string;
+    /**
+     * Whether an inventory problem after payment needs attention. Value enum:
+     * "paid_inventory_failed", "resolved".
+     */
+    "inventory_exception_status"?: "paid_inventory_failed" | "resolved" | (string & {});
+    /**
+     * The reservation holding stock for this order, when one exists. Example:
+     * "invr_01KEZF7C0041ENRR0C2NF3AP12".
+     */
+    "inventory_reservation_id"?: string;
+    /**
+     * Where this order's tracked demand is routed. Required before an order containing tracked
+     * variants can hold stock. Where an order, payment link, or reservation routes inventory from:
+     * a fixed Location, an inventory allocation policy, or one policy revision.
+     */
+    "inventory_routing_source"?: InventoryRoutingSource;
+    /**
+     * Present only when `expand` includes `invoice`; `null` when expanded and there is no related
+     * invoice. anyOf[1] (Value): {@link ExpandedInvoiceSummary}. An invoice's summary fields,
+     * including status, due date, and paid, outstanding, and refunded amounts, returned when the
+     * invoice is expanded. anyOf[2] (Value): null.
+     */
+    "invoice"?: ((ExpandedInvoiceSummary) | (null));
+    /**
+     * The invoice associated with this order. Null when the order has no linked invoice. A
+     * replacement invoice updates this ID. Voiding an invoice preserves the link except when a
+     * subscription renewal resumes payment on its order after stock becomes available. Example:
+     * "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
+     */
+    "invoice_id": string | null;
+    /**
+     * Whether the order is on payment terms: its invoice is issued, has a balance, and was due
+     * after the day it was issued. Fulfillment does not wait for payment while this is true. It
+     * follows the invoice, so it changes without advancing the order's `version`. `false` for an
+     * order with no invoice, a draft or voided invoice, an invoice due on receipt, and an invoice
+     * that is paid, credited or written off.
+     */
+    "is_on_payment_terms": boolean;
+    /**
+     * Items the order sells, each with its pricing, tax, and fulfillment quantities. [] (Value):
+     * {@link OrderLineItem}. An item purchased in an order.
+     */
+    "line_items": Array<OrderLineItem>;
+    /**
+     * Loyalty for an active program or a recorded earning decision. Null when there is neither an
+     * active program nor a recorded decision, or when loyalty data is temporarily unavailable.
+     * Points can change without advancing the order version. Order webhooks omit this field. Read
+     * the order for current points, or use loyalty_transaction.created and loyalty_account.updated
+     * to follow postings. anyOf[1] (Value): {@link OrderLoyalty}. Loyalty points earned or
+     * estimated for this order. Example:
+     * {"can_apply_reward":true,"earned_points":null,"estimated_points":42,"loyalty_program_id":"lyp_01KEZF7C0083JRQXG1X4BTTXX3","points_name":{"plural":"beans","singular":"bean"}}.
+     * anyOf[2] (Value): null.
+     */
+    "loyalty"?: ((OrderLoyalty) | (null));
+    /** ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+    "merchant_id": string;
+    /**
+     * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
+     * Caller-owned key-value data stored on a resource. Keys starting with flint_ are reserved for
+     * Flint and are not returned. Writes follow the limits on MetadataInput and
+     * MetadataPatchInput; maps written before those limits may not satisfy them.
+     */
+    "metadata"?: MetadataMap;
+    /**
+     * Unique identifier for this order, prefixed `ord_`. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id": string;
+    /** Human-readable order number for receipts and merchant reference. */
+    "order_number"?: string;
+    /**
+     * How the order was created. invoice means a Quick Pay invoice created the order; attaching an
+     * invoice to an existing order preserves its origin. Value enum: "virtual_terminal",
+     * "payment_link", "shop", "checkout", "api", "subscription", "invoice".
+     */
+    "origin"?: "virtual_terminal"
+        | "payment_link"
+        | "shop"
+        | "checkout"
+        | "api"
+        | "subscription"
+        | "invoice"
+        | (string & {});
+    /**
+     * When the current paid state began, including a final capture that releases the remaining
+     * balance. A reversal that reopens the order clears this timestamp. `null` when
+     * `payment_status` isn't `paid`, including an order whose balance was written off without
+     * being paid. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "paid_at": string | null;
+    /**
+     * Payment options and collection instructions for the order's outstanding balance. Omitted
+     * when collection is unavailable to this caller. Client-side details for collecting payment
+     * from the buyer, such as the Stripe settings to initialize Stripe.js.
+     */
+    "payment_collection"?: PaymentCollection;
+    /**
+     * IDs of the payment intents created to collect this order. [] (Value): string. Example:
+     * "pi_01KEZF7C00G8H9D509YEV22P7R".
+     */
+    "payment_intent_ids": Array<string>;
+    /**
+     * Payment intents included when `expand` names `payment_intents`. [] (Value): {@link
+     * ExpandedPaymentIntentSummary}. A payment intent's summary fields, including amount, status,
+     * and capture method, returned when the payment intent is expanded.
+     */
+    "payment_intents"?: Array<ExpandedPaymentIntentSummary>;
+    /**
+     * Payment link that created this order or started the subscription it renews. Absent for other
+     * orders. Filter GET /v1/orders by payment_link_id to list a link's orders. Example:
+     * "pl_01KEZF7C007WDMA5P9BPZ8J2AM".
+     */
+    "payment_link_id"?: string;
+    /**
+     * Collection progress. Reversing a recorded invoice payment can move this back to unpaid or
+     * partially_paid. An invoice write-off also completes collection without receiving the
+     * written-off amount. Value enum: "unpaid", "partially_paid", "paid".
+     */
+    "payment_status": "unpaid" | "partially_paid" | "paid" | (string & {});
+    /**
+     * The order edit waiting for its balance payment. While it is set, the units that edit removes
+     * can't join a fulfillment and the order refuses another edit. `null` when there is none.
+     * Omitted for buyer credentials. Always present with merchant credentials. Example:
+     * "oed_01KEZF7C00A6BQ4TBGWFDJ944A".
+     */
+    "pending_order_edit_id"?: string | null;
+    /**
+     * When the buyer placed this order on account at checkout. Null when it was not placed on
+     * account. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "placed_on_account_at"?: string | null;
+    /**
+     * Order that paid for this prepaid delivery. Null when this is not a prepaid delivery order.
+     * Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "prepayment_order_id": string | null;
+    /**
+     * The order's money totals: subtotal, discounts, charges, tax, requested tip, and total. The
+     * money totals for an order or invoice: subtotal, discounts, charges, tax, requested tip, and
+     * total.
+     */
+    "pricing_amounts": PricingAmounts;
+    /**
+     * IDs of the refunds that name this order. This includes refunds Flint makes to return a
+     * payment it couldn't accept (`reason` `payment_returned`), which never count toward
+     * `refund_status` or the order's refunded amounts. [] (Value): string. Example:
+     * "ref_01KEZF7C003DTD59WKYHEXYQ1K".
+     */
+    "refund_ids": Array<string>;
+    /**
+     * Refund progress for collected money. Refunds with `reason` `payment_returned` return money
+     * the order never received and don't count. Value enum: "none", "partially_refunded",
+     * "refunded".
+     */
+    "refund_status": "none" | "partially_refunded" | "refunded" | (string & {});
+    /**
+     * Value applied to this order from items the buyer returned, such as an exchange's replacement
+     * order. Included in settlement_amounts.paid_money. [] (Value): {@link
+     * OrderReturnCreditSettlement}. A return credit applied to an order payment, with the amount
+     * and the return and resolution it came from.
+     */
+    "return_credit_settlements": Array<OrderReturnCreditSettlement>;
+    /**
+     * ID of the return resolution that created this order as a replacement. Omitted for orders a
+     * return did not create. Example: "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
+     */
+    "return_resolution_id"?: string;
+    /**
+     * How much of the order has been paid, refunded, credited, written off, and settled as tips,
+     * and what is still outstanding. The bill settlement amounts plus order overpayments, settled
+     * tips, debt discharged by final capture, and value order edits removed. Money collected,
+     * returned, waived, and still owed on a bill.
+     */
+    "settlement_amounts": OrderSettlementAmounts;
+    /**
+     * Instructions for saving a payment method for a subscription order. Omitted when setup is
+     * unavailable. Client guidance for saving a payment method on the merchant's connected
+     * account.
+     */
+    "setup_collection"?: SetupCollection;
+    /** ID of the shop that started checkout. Example: "shop_01KEZF7C005VQBPV4FZHDZPAHE". */
+    "shop_id"?: string;
+    /**
+     * Whether the order still accepts changes and new payments. An order closed as paid reopens if
+     * reversing a recorded invoice payment leaves an outstanding order balance. Refunds,
+     * fulfillment, disputes, returns, and metadata or note edits continue on a closed order. Value
+     * enum: "open", "closed".
+     */
+    "status": "open" | "closed" | (string & {});
+    /**
+     * Subscription summary included when `expand` names `subscription`; `null` when expanded and
+     * this order does not bill a subscription. Present only when `expand` includes `subscription`;
+     * `null` when expanded and there is no related subscription. anyOf[1] (Value): {@link
+     * ExpandedSubscriptionSummary}. A subscription's summary fields, including status, billing
+     * period, and next billing time, returned when the subscription is expanded. anyOf[2] (Value):
+     * null.
+     */
+    "subscription"?: ((ExpandedSubscriptionSummary) | (null));
+    /**
+     * Charged subscription cycle associated with this order. Signup is cycle 1; unpaid retries and
+     * skipped renewals do not advance the cycle. Format: uint64. minimum: 0.
+     */
+    "subscription_cycle"?: number;
+    /**
+     * Time the subscriber changed delivery after this paid renewal was prepared. The order keeps
+     * its committed destination until you correct it or refund and replace it. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z".
+     */
+    "subscription_delivery_changed_at"?: string;
+    /**
+     * Position of this delivery among the deliveries one charge paid for, starting at 2. Null when
+     * this is not a prepaid delivery order. Format: uint32. minimum: 2. maximum: 24.
+     */
+    "subscription_delivery_number": number | null;
+    /**
+     * ID of the subscription this order bills. Absent on an order that isn't from a subscription.
+     * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     */
+    "subscription_id"?: string;
+    /**
+     * Plan summary included when `expand` names `subscription_plan`; `null` when expanded and this
+     * order does not bill a subscription plan. Present only when `expand` includes
+     * `subscription_plan`; `null` when expanded and there is no related subscription plan.
+     * anyOf[1] (Value): {@link ExpandedSubscriptionPlanSummary}. A subscription plan's summary
+     * fields, including name, billing interval, currency, and status, returned when the plan is
+     * expanded. anyOf[2] (Value): null.
+     */
+    "subscription_plan"?: ((ExpandedSubscriptionPlanSummary) | (null));
+    /**
+     * ID of the subscription plan this order bills. Absent on an order that isn't from a
+     * subscription. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
+     */
+    "subscription_plan_id"?: string;
+    /**
+     * Lifecycle actions Flint accepts now, independent of permissions. Includes close when closure
+     * is allowed, and pay while open without an active attempt and with an outstanding balance or
+     * payment-method setup available. Always present with merchant credentials. [] enum: "close",
+     * "pay", "resolve_inventory_exception". [] (Value): string. Value enum: "close", "pay",
+     * "resolve_inventory_exception".
+     */
+    "supported_actions"?: Array<"close" | "pay" | "resolve_inventory_exception" | (string & {})>;
+    /**
+     * The order's tax state: whether tax is enabled, its status, location, exemption, and
+     * per-jurisdiction rows. An order's tax state, including its mode, price mode, status,
+     * location, exemption, and tax breakdowns.
+     */
+    "tax": OrderTax;
+    /**
+     * Event and tickets this order sold through an event payment link. Absent on other orders.
+     * Event details for a ticketed order: name, location, start time, time zone, and the tickets
+     * issued.
+     */
+    "ticketed_event"?: TicketedEvent;
+    /**
+     * Tips on the order, each with its requested, settled, and refunded amounts. A tip cleared
+     * before payment stays listed as canceled. [] (Value): {@link Tip}. A tip on an order, with
+     * its requested, settled, and refunded amounts, status, and how it was paid.
+     */
+    "tips": Array<Tip>;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at": string;
+    /**
+     * Order version for optimistic concurrency. Send this value as the expected version when
+     * changing the order. Increases with every change to the order. Ignore an order webhook
+     * snapshot whose version is lower than one you have already applied. Format: int64.
+     */
+    "version": number;
 };

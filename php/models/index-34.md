@@ -1,19 +1,7 @@
 [Model index](../MODELS.md)
 
-# SubscriptionDeliveryPauseUpcomingInstalledMerchantsEventInput to SubscriptionRenewalPreviewInput
+# SubscriptionEndAfterDateInput to SubscriptionServiceLocationInputCustomerAddressInput
 
-- [SubscriptionDeliveryPauseUpcomingInstalledMerchantsEventInput](SubscriptionDeliveryPauseUpcomingInstalledMerchantsEventInput.md)
-- [SubscriptionDeliveryPauseUpcomingMerchantEventInput](SubscriptionDeliveryPauseUpcomingMerchantEventInput.md)
-- [SubscriptionDeliveryPreviousAttributesInput](SubscriptionDeliveryPreviousAttributesInput.md)
-- [SubscriptionDeliveryRequestInput](SubscriptionDeliveryRequestInput.md)
-- [SubscriptionDeliveryUpdatedInstalledMerchantsEventInput](SubscriptionDeliveryUpdatedInstalledMerchantsEventInput.md)
-- [SubscriptionDeliveryUpdatedMerchantEventInput](SubscriptionDeliveryUpdatedMerchantEventInput.md)
-- [SubscriptionDunningExhaustedInstalledMerchantsEventInput](SubscriptionDunningExhaustedInstalledMerchantsEventInput.md)
-- [SubscriptionDunningExhaustedMerchantEventInput](SubscriptionDunningExhaustedMerchantEventInput.md)
-- [SubscriptionEndAfterInput](SubscriptionEndAfterInput.md)
-- [SubscriptionEndAfterCyclesInput](SubscriptionEndAfterCyclesInput.md)
-- [SubscriptionEndAfterCyclesPreviousAttributesInput](SubscriptionEndAfterCyclesPreviousAttributesInput.md)
-- [SubscriptionEndAfterCyclesRequestInput](SubscriptionEndAfterCyclesRequestInput.md)
 - [SubscriptionEndAfterDateInput](SubscriptionEndAfterDateInput.md)
 - [SubscriptionEndAfterDatePreviousAttributesInput](SubscriptionEndAfterDatePreviousAttributesInput.md)
 - [SubscriptionEndAfterDateRequestInput](SubscriptionEndAfterDateRequestInput.md)
@@ -102,4 +90,16 @@
 - [SubscriptionRenewalEstimateDiscountInput](SubscriptionRenewalEstimateDiscountInput.md)
 - [SubscriptionRenewalEstimateLineItemInput](SubscriptionRenewalEstimateLineItemInput.md)
 - [SubscriptionRenewalPreviewInput](SubscriptionRenewalPreviewInput.md)
+- [SubscriptionRenewalResultInput](SubscriptionRenewalResultInput.md)
+- [SubscriptionRenewalResultResponseInput](SubscriptionRenewalResultResponseInput.md)
+- [SubscriptionRenewalUpcomingInstalledMerchantsEventInput](SubscriptionRenewalUpcomingInstalledMerchantsEventInput.md)
+- [SubscriptionRenewalUpcomingMerchantEventInput](SubscriptionRenewalUpcomingMerchantEventInput.md)
+- [SubscriptionResponseInput](SubscriptionResponseInput.md)
+- [SubscriptionResumedInstalledMerchantsEventInput](SubscriptionResumedInstalledMerchantsEventInput.md)
+- [SubscriptionResumedMerchantEventInput](SubscriptionResumedMerchantEventInput.md)
+- [SubscriptionScheduledPlanChangeInput](SubscriptionScheduledPlanChangeInput.md)
+- [SubscriptionScheduledPlanChangePreviousAttributesInput](SubscriptionScheduledPlanChangePreviousAttributesInput.md)
+- [SubscriptionServiceLocationInput](SubscriptionServiceLocationInput.md)
+- [SubscriptionServiceLocationInputAddressInput](SubscriptionServiceLocationInputAddressInput.md)
+- [SubscriptionServiceLocationInputCustomerAddressInput](SubscriptionServiceLocationInputCustomerAddressInput.md)
 

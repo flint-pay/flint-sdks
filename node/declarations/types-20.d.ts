@@ -1,4 +1,5 @@
 import type {
+    DeliveryBusinessDayRange,
     DeliveryAddressRequest,
     DeliveryAddressRequestInput,
     DeliveryAddressAdvisoryResource,
@@ -43,54 +44,6 @@ import type {
     DeliveryScheduleWindowRulePreviousAttributes,
     DeliveryScheduleWindowRuleRequestInput
 } from './types-25.js';
-/** A local start and end time during which a delivery schedule offers no windows. */
-export type DeliveryBlackoutInterval = {
-    /**
-     * Local date and time the blackout ends, as `YYYY-MM-DDTHH:MM:SS` in the schedule's timezone.
-     * minLength: 1.
-     */
-    "end_local": string;
-    /**
-     * Local date and time the blackout starts, as `YYYY-MM-DDTHH:MM:SS` in the schedule's
-     * timezone. minLength: 1.
-     */
-    "start_local": string;
-};
-export type DeliveryBlackoutIntervalPreviousAttributes = {
-    /**
-     * Local date and time the blackout ends, as `YYYY-MM-DDTHH:MM:SS` in the schedule's timezone.
-     * anyOf[1] (Value): string. Local date and time the blackout ends, as `YYYY-MM-DDTHH:MM:SS` in
-     * the schedule's timezone. minLength: 1. anyOf[2] (Value): null.
-     */
-    "end_local"?: ((string) | (null));
-    /**
-     * Local date and time the blackout starts, as `YYYY-MM-DDTHH:MM:SS` in the schedule's
-     * timezone. anyOf[1] (Value): string. Local date and time the blackout starts, as
-     * `YYYY-MM-DDTHH:MM:SS` in the schedule's timezone. minLength: 1. anyOf[2] (Value): null.
-     */
-    "start_local"?: ((string) | (null));
-};
-/** A local start and end time during which a delivery schedule offers no windows. */
-export type DeliveryBlackoutIntervalRequestInput = DeliveryBlackoutInterval;
-/** A minimum and maximum number of business days, used in transit time estimates. */
-export type DeliveryBusinessDayRange = {
-    /** Most business days, from `minimum` to 365. */
-    "maximum": number;
-    /** Fewest business days, from 0. */
-    "minimum": number;
-};
-export type DeliveryBusinessDayRangePreviousAttributes = {
-    /**
-     * Most business days, from `minimum` to 365. anyOf[1] (Value): integer. Most business days,
-     * from `minimum` to 365. anyOf[2] (Value): null.
-     */
-    "maximum"?: ((number) | (null));
-    /**
-     * Fewest business days, from 0. anyOf[1] (Value): integer. Fewest business days, from 0.
-     * anyOf[2] (Value): null.
-     */
-    "minimum"?: ((number) | (null));
-};
 /** A minimum and maximum number of business days, used in transit time estimates. */
 export type DeliveryBusinessDayRangeRequestInput = DeliveryBusinessDayRange;
 /** The `address` variant of `DeliveryBuyerLocationInput`. */
@@ -4406,4 +4359,150 @@ export type DeliveryExternalPricingStrategy = {
      * and the callback's `preview_enabled` setting are both `true`.
      */
     "preview_enabled"?: boolean;
+};
+export type DeliveryExternalPricingStrategyPreviousAttributes = {
+    /**
+     * ID of the delivery rate callback that supplies the price. anyOf[1] (Value): string. ID of
+     * the delivery rate callback that supplies the price. Example:
+     * "dcb_01KEZF7C00Q4GZ7YPQ60GC4HV1". anyOf[2] (Value): null.
+     */
+    "delivery_rate_callback_id"?: ((string) | (null));
+    /**
+     * ID of the rate callback revision the method uses. anyOf[1] (Value): string. ID of the rate
+     * callback revision the method uses. Example: "dcbr_01KEZF7C003QAPFXXMCHC59T5J". anyOf[2]
+     * (Value): null.
+     */
+    "delivery_rate_callback_revision_id"?: ((string) | (null));
+    /**
+     * Maximum delivery fee by ISO currency code. Each key must equal the Money object's currency.
+     * anyOf[1] (Value): Map of {@link MoneyValuePreviousAttributes}. anyOf[1].* (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "maximum_fee_currency_options"?: ((Record<string, MoneyValuePreviousAttributes>) | (null));
+    /**
+     * Minimum delivery fee by ISO currency code. Each key must equal the Money object's currency.
+     * anyOf[1] (Value): Map of {@link MoneyValuePreviousAttributes}. anyOf[1].* (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "minimum_fee_currency_options"?: ((Record<string, MoneyValuePreviousAttributes>) | (null));
+    /**
+     * Whether delivery previews call the rate callback. Previews call it only when this setting
+     * and the callback's `preview_enabled` setting are both `true`. anyOf[1] (Value): boolean.
+     * Whether delivery previews call the rate callback. Previews call it only when this setting
+     * and the callback's `preview_enabled` setting are both `true`. anyOf[2] (Value): null.
+     */
+    "preview_enabled"?: ((boolean) | (null));
+};
+/** A fixed delivery price, by currency. */
+export type DeliveryFixedPricingStrategy = {
+    /**
+     * Price by ISO 4217 currency code. Each key must equal the currency of its Money value. *
+     * (Value): {@link MoneyValue}. Monetary amount represented as integer minor units plus an ISO
+     * 4217 currency code.
+     */
+    "currency_options": Record<string, MoneyValue>;
+};
+export type DeliveryFixedPricingStrategyPreviousAttributes = {
+    /**
+     * Price by ISO 4217 currency code. Each key must equal the currency of its Money value.
+     * anyOf[1] (Value): Map of {@link MoneyValuePreviousAttributes}. anyOf[1].* (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "currency_options"?: ((Record<string, MoneyValuePreviousAttributes>) | (null));
+};
+/** A fixed delivery price by currency, supplied for a delivery method. */
+export type DeliveryFixedPricingStrategyRequestInput = {
+    /**
+     * Price by ISO 4217 currency code. Each key must equal the currency of its Money value. *
+     * (Value): {@link MoneyValueInput}. Monetary amount represented as integer minor units plus an
+     * ISO 4217 currency code.
+     */
+    "currency_options": Record<string, MoneyValueInput>;
+};
+/**
+ * Details of a local delivery fulfillment: courier, timing window, instructions, and tracking.
+ * Some fields are omitted for credentials that don't act for the verified customer.
+ */
+export type DeliveryFulfillmentDetails = {
+    /** Carrier responsible for the local delivery. */
+    "carrier"?: string;
+    /**
+     * Time at which the courier collected the order. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "courier_pickup_at"?: string;
+    /**
+     * Width of the promised courier pickup window, from 0 to 86400 seconds. Format: int64.
+     * minimum: 0. maximum: 86400.
+     */
+    "courier_pickup_window_duration_seconds"?: number;
+    /** Delivery network or merchant fleet provider handling the job. maxLength: 255. */
+    "courier_provider_name"?: string;
+    /** Buyer-safe support number for the courier or merchant fleet. maxLength: 30. */
+    "courier_support_phone"?: string;
+    /**
+     * When the items were delivered, in RFC3339 format. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "delivered_at"?: string;
+    /**
+     * Time by which the order should be delivered. Passing it does not change status or emit an
+     * event automatically; the merchant decides how to follow up. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "delivery_due_at"?: string;
+    /**
+     * When the delivery was dispatched, in RFC3339 format. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "dispatched_at"?: string;
+    /**
+     * Driver-facing notes for the final handoff. Omitted for a checkout session credential that
+     * doesn't act for the customer the buyer verified. maxLength: 2048.
+     */
+    "dropoff_notes"?: string;
+    /**
+     * Stable delivery job ID owned by the courier or merchant dispatch system. maxLength: 255.
+     * Example: "warehouse-1842".
+     */
+    "external_delivery_id"?: string;
+    /**
+     * Omitted for a checkout session credential that doesn't act for the customer the buyer
+     * verified.
+     */
+    "instructions"?: string;
+    /**
+     * Whether the buyer requested a no-contact handoff. Omitted for a checkout session credential
+     * that doesn't act for the customer the buyer verified.
+     */
+    "no_contact"?: boolean;
+    /**
+     * Expected preparation time before courier pickup, from 0 to 86400 seconds. Format: int64.
+     * minimum: 0. maximum: 86400.
+     */
+    "prep_time_duration_seconds"?: number;
+    /**
+     * Time at which the order became ready for courier pickup. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "ready_at"?: string;
+    /** Delivery service area assigned to this fulfillment. Example: "boston-north". */
+    "service_area_id"?: string;
+    /** Timezone used to display the local delivery window. Uses an IANA time zone name. */
+    "timezone"?: string;
+    /**
+     * Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. Omitted for a
+     * checkout session credential that doesn't act for the customer the buyer verified.
+     */
+    "tracking_url"?: string;
+    /**
+     * End of the promised delivery window, in RFC3339 format. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "window_end_at"?: string;
+    /**
+     * Start of the promised delivery window, in RFC3339 format. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "window_start_at"?: string;
 };

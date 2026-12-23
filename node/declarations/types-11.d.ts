@@ -6,20 +6,16 @@ import type {
     CreateCustomerImportEntriesRequest,
     CreateCustomerImportEntriesRequestInput
 } from './types-10.js';
-import type {
-    CreatePickupFulfillmentDetails,
-    CreatePickupFulfillmentDetailsInput,
-    CreateProductImportEntriesRequest,
-    CreateProductImportEntriesRequestInput
-} from './types-14.js';
+import type { CreatePickupFulfillmentDetails, CreatePickupFulfillmentDetailsInput } from './types-13.js';
 import type { CreateServiceFulfillmentDetails, CreateServiceFulfillmentDetailsInput } from './types-15.js';
 import type {
     FulfillmentLineItemRequest,
     FulfillmentPackagingRequest,
+    FulfillmentRecipientRequest,
     FulfillmentLineItemRequestInput,
-    FulfillmentPackagingRequestInput
+    FulfillmentPackagingRequestInput,
+    FulfillmentRecipientRequestInput
 } from './types-29.js';
-import type { FulfillmentRecipientRequest, FulfillmentRecipientRequestInput, GiftCardFundingSource, GiftCard } from './types-30.js';
 import type { MetadataMap, MetadataRequestInput } from './types-48.js';
 import type {
     GiftCardImportEntryRequest,
@@ -30,6 +26,7 @@ import type {
     GiftCardNotificationRecipientInput,
     GiftCardNotification
 } from './types-31.js';
+import type { GiftCardFundingSource, GiftCard } from './types-30.js';
 import type { MoneyValue, MoneyValueInput } from './types-49.js';
 import type { GiftCardTransaction } from './types-32.js';
 import type { ResponseMeta } from './types-68.js';
@@ -39,250 +36,36 @@ import type {
     Import,
     ImportEntry,
     InventoryAdjustmentConditionChangeLineRequest,
-    InventoryAdjustmentConditionChangeLineRequestInput
+    InventoryAdjustmentConditionChangeLineRequestInput,
+    InventoryAdjustmentQuantityLineRequest,
+    InventoryAdjustmentQuantityLineRequestInput
 } from './types-33.js';
+import type { CreateProductImportEntriesRequest, CreateProductImportEntriesRequestInput } from './types-14.js';
 import type { CreateModifierRequestInput } from './types-12.js';
 import type { TextModifierConfigRequestInput } from './types-81.js';
-import type { InventorySourceSystemRequest, InventorySourceSystemRequestInput } from './types-36.js';
+import type {
+    InventorySourceSystemRequest,
+    InventorySourceSystemRequestInput,
+    InventoryRoutingDemand,
+    InventoryRoutingSourceRequest,
+    InventoryRoutingDemandInput,
+    InventoryRoutingSourceRequestInput,
+    InventoryTransferLineRequest,
+    InventoryTransferLineRequestInput
+} from './types-36.js';
 import type {
     InventoryAdjustmentSetLineRequest,
     InventoryAdjustmentSetLineRequestInput,
-    InventoryAdjustmentQuantityLineRequest,
-    InventoryAdjustmentQuantityLineRequestInput,
     InventoryAllocationConfigurationValue,
     InventoryAllocationPolicyConfigurationRequestInput,
     InventoryBackorderPolicyRequest
 } from './types-34.js';
-import type { InventoryReceiptLineRequest, InventoryReceiptLineRequestInput } from './types-35.js';
-/** The request body for: Create a file. */
-export type CreateFileRequest = {
-    /**
-     * Media type of the image you will upload. Value enum: "image/jpeg", "image/png",
-     * "image/webp".
-     */
-    "content_type": "image/jpeg" | "image/png" | "image/webp" | (string & {});
-    /**
-     * What the image will be used for. Creating or completing merchant_logo and merchant_icon
-     * files changes shared branding and requires a live-mode credential or a Dashboard session in
-     * any selected environment. Test credentials receive 403 FORBIDDEN with reason
-     * live_mode_required. Partner install tokens need the purpose's scope too; merchant_logo and
-     * merchant_icon need merchants.profile.write and a live install token. Value enum: "product",
-     * "product_variant", "bundle", "payment_link", "subscription_plan", "merchant_logo",
-     * "merchant_icon".
-     */
-    "purpose": "product"
-        | "product_variant"
-        | "bundle"
-        | "payment_link"
-        | "subscription_plan"
-        | "merchant_logo"
-        | "merchant_icon"
-        | (string & {});
-    /**
-     * Size of the image you will upload, in bytes, from 1 to 5,242,880 (5 MiB). Format: int64.
-     * minimum: 1. maximum: 5242880.
-     */
-    "size_bytes": number;
-};
-/** The request body for: Create a file. */
-export type CreateFileRequestInput = {
-    /**
-     * Media type of the image you will upload. Value enum: "image/jpeg", "image/png",
-     * "image/webp".
-     */
-    "content_type": "image/jpeg" | "image/png" | "image/webp";
-    /**
-     * What the image will be used for. Creating or completing merchant_logo and merchant_icon
-     * files changes shared branding and requires a live-mode credential or a Dashboard session in
-     * any selected environment. Test credentials receive 403 FORBIDDEN with reason
-     * live_mode_required. Partner install tokens need the purpose's scope too; merchant_logo and
-     * merchant_icon need merchants.profile.write and a live install token. Value enum: "product",
-     * "product_variant", "bundle", "payment_link", "subscription_plan", "merchant_logo",
-     * "merchant_icon".
-     */
-    "purpose": "product"
-        | "product_variant"
-        | "bundle"
-        | "payment_link"
-        | "subscription_plan"
-        | "merchant_logo"
-        | "merchant_icon";
-    /**
-     * Size of the image you will upload, in bytes, from 1 to 5,242,880 (5 MiB). Format: int64.
-     * minimum: 1. maximum: 5242880.
-     */
-    "size_bytes": number;
-};
-/** The request body for: Create fulfillment event. */
-export type CreateFulfillmentEventRequest = {
-    /** Free-form details attached to the event. * (Value): string. minLength: 1. */
-    "custom_details"?: Record<string, string>;
-    /** What kind of event this records. Value enum: "carrier_scan", "custom". */
-    "event_type": "carrier_scan" | "custom" | (string & {});
-    /**
-     * Event identifier assigned by that integration. Flint records a repeated pair of
-     * `external_system` and `external_event_id` once. minLength: 1. Example: "warehouse-1842".
-     */
-    "external_event_id"?: string;
-    /** Status supplied by that integration. minLength: 1. */
-    "external_status"?: string;
-    /** Integration that supplied the event. minLength: 1. */
-    "external_system"?: string;
-    /**
-     * Fulfillment that owns this event. minLength: 1. Example: "ful_01KEZF7C00F24WVSTTWR1FQX5T".
-     */
-    "fulfillment_id": string;
-    /** Where the event happened, such as `Louisville, KY`. minLength: 1. */
-    "location_description"?: string;
-    /** Human-readable text describing the event. minLength: 1. */
-    "message"?: string;
-    /**
-     * Provider event timestamp. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "occurred_at"?: string;
-    /**
-     * Nested package associated with this observational event. Flint resolves and validates its
-     * shipment and fulfillment ownership. minLength: 1. Example: "pkg_01KEZF7C00ZZA16BJCEJBWKJ5R".
-     */
-    "package_id"?: string;
-    /**
-     * Nested shipment associated with this observational event. Flint validates that it belongs to
-     * fulfillment_id. minLength: 1. Example: "shp_01KEZF7C00Q2AFXWXHMCDR3F68".
-     */
-    "shipment_id"?: string;
-};
-/** The request body for: Create fulfillment event. */
-export type CreateFulfillmentEventRequestInput = {
-    /** Free-form details attached to the event. * (Value): string. minLength: 1. */
-    "custom_details"?: Record<string, string>;
-    /** What kind of event this records. Value enum: "carrier_scan", "custom". */
-    "event_type": "carrier_scan" | "custom";
-    /**
-     * Event identifier assigned by that integration. Flint records a repeated pair of
-     * `external_system` and `external_event_id` once. minLength: 1. Example: "warehouse-1842".
-     */
-    "external_event_id"?: string;
-    /** Status supplied by that integration. minLength: 1. */
-    "external_status"?: string;
-    /** Integration that supplied the event. minLength: 1. */
-    "external_system"?: string;
-    /**
-     * Fulfillment that owns this event. minLength: 1. Example: "ful_01KEZF7C00F24WVSTTWR1FQX5T".
-     */
-    "fulfillment_id": string;
-    /** Where the event happened, such as `Louisville, KY`. minLength: 1. */
-    "location_description"?: string;
-    /** Human-readable text describing the event. minLength: 1. */
-    "message"?: string;
-    /**
-     * Provider event timestamp. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "occurred_at"?: string | globalThis.Date;
-    /**
-     * Nested package associated with this observational event. Flint resolves and validates its
-     * shipment and fulfillment ownership. minLength: 1. Example: "pkg_01KEZF7C00ZZA16BJCEJBWKJ5R".
-     */
-    "package_id"?: string;
-    /**
-     * Nested shipment associated with this observational event. Flint validates that it belongs to
-     * fulfillment_id. minLength: 1. Example: "shp_01KEZF7C00Q2AFXWXHMCDR3F68".
-     */
-    "shipment_id"?: string;
-};
-/**
- * Provide at most one fulfillment details object: pickup_details, local_delivery_details,
- * digital_details, or service_details. Shipment execution details belong to shipments and
- * packages.
- */
-export type CreateFulfillmentRequest = ({
-    /**
-     * Customer receiving this fulfillment, when one is set. minLength: 1. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id"?: string;
-    /**
-     * Device used for this fulfillment. It must be active. When location_id is also set, the
-     * device must belong to that Location. minLength: 1. Example:
-     * "dev_01KEZF7C0051ZP8MZSGHP989F6".
-     */
-    "device_id"?: string;
-    /**
-     * Details of a `digital` fulfillment, such as the download link. Digital fulfillment details
-     * you supply when creating a fulfillment: the delivery URL.
-     */
-    "digital_details"?: CreateDigitalFulfillmentDetails;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Order line items, with the quantity of each, that this fulfillment covers. minItems: 1. []
-     * (Value): {@link FulfillmentLineItemRequest}. An order line item and quantity to include when
-     * creating a fulfillment.
-     */
-    "line_items": Array<FulfillmentLineItemRequest>;
-    /**
-     * Details of a `local_delivery` fulfillment, such as the courier's tracking link. Local
-     * delivery details you supply when creating a fulfillment: courier, timing window,
-     * instructions, and tracking.
-     */
-    "local_delivery_details"?: CreateDeliveryFulfillmentDetails;
-    /**
-     * Merchant location responsible for this fulfillment. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Order whose quantities this fulfillment delivers. minLength: 1. Example:
-     * "ord_01KEZF7C0054GQKJ142A8X367A".
-     */
-    "order_id": string;
-    /**
-     * Details of a `pickup` fulfillment. Pickup details you supply when creating a fulfillment:
-     * the pickup address, location, window, instructions, and curbside details.
-     */
-    "pickup_details"?: CreatePickupFulfillmentDetails;
-    /**
-     * Who receives the fulfillment. Recipient details you supply when creating or updating a
-     * fulfillment: name, email, phone, address, and handling instructions.
-     */
-    "recipient"?: FulfillmentRecipientRequest;
-    /**
-     * Details of a `service` fulfillment. Service details you supply when creating a fulfillment:
-     * the scheduled start and end, timezone, and notes.
-     */
-    "service_details"?: CreateServiceFulfillmentDetails;
-    /**
-     * Creates an outbound shipment and packages atomically with a shipment fulfillment.
-     * single_package assigns every submitted line quantity to package; itemized requires explicit
-     * items in each of 1 to 20 packages. Set a package's status to shipped to report handoff in
-     * the same call. Creates an outbound shipment with one package using `packaging:
-     * single_package`, or 1 to 20 packages with explicit items using `packaging: itemized`.
-     * External reference and metadata are optional.
-     */
-    "shipment"?: FulfillmentPackagingRequest;
-    /**
-     * The kind of fulfillment. Value enum: "shipment", "pickup", "local_delivery", "digital",
-     * "service".
-     */
-    "type": "shipment" | "pickup" | "local_delivery" | "digital" | "service" | (string & {});
-})
-    & ((Exclude<CreateFulfillmentRequestShipment & object, readonly unknown[]>)
-    | (Exclude<CreateFulfillmentRequestPickup & object, readonly unknown[]>)
-    | (Exclude<CreateFulfillmentRequestLocalDelivery & object, readonly unknown[]>)
-    | (Exclude<CreateFulfillmentRequestDigital & object, readonly unknown[]>)
-    | (Exclude<CreateFulfillmentRequestService & object, readonly unknown[]>)
-    | (Record<string, unknown>));
+import type {
+    InventoryReceiptLineRequest,
+    InventoryReceiptLineRequestInput,
+    InventoryReservationOwnerRequestInput
+} from './types-35.js';
+import type { LookupLicenseKeyRequest } from './types-43.js';
 /**
  * Provide at most one fulfillment details object: pickup_details, local_delivery_details,
  * digital_details, or service_details. Shipment execution details belong to shipments and
@@ -2928,3 +2711,120 @@ export type CreateInventoryReceiptRequestInput = ({
      */
     "source_system"?: InventorySourceSystemRequestInput;
 });
+/** The request body for: Create inventory reservation. */
+export type CreateInventoryReservationRequest = {
+    /**
+     * Items and quantities to reserve. minItems: 1. maxItems: 100. [] (Value): {@link
+     * InventoryRoutingDemand}. Stock you ask to reserve for one item: the item and quantity, plus
+     * optional Location limits and splitting behavior.
+     */
+    "demands": Array<InventoryRoutingDemand>;
+    /**
+     * Hold deadline, after now and at most 24 hours from now. Defaults to 15 minutes after
+     * creation. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     */
+    "expires_at"?: string;
+    /**
+     * How Flint chooses the Locations that serve the reservation: one fixed Location, an
+     * allocation policy, or a specific policy revision. When omitted, the reservation uses and
+     * stores `settings.inventory.default_routing_source`; without that default the request returns
+     * `400 INVALID_REQUEST` at `inventory_routing_source`. Where you want inventory routed from: a
+     * fixed Location, an inventory allocation policy, or one policy revision, selected by `type`.
+     */
+    "inventory_routing_source"?: InventoryRoutingSourceRequest;
+    /**
+     * Who holds the reservation: a `key` you choose, or an order Flint holds the stock for. The
+     * owner of a merchant inventory reservation you create: your `key` for what holds the stock.
+     */
+    "owner": LookupLicenseKeyRequest;
+};
+/** The request body for: Create inventory reservation. */
+export type CreateInventoryReservationRequestInput = {
+    /**
+     * Items and quantities to reserve. minItems: 1. maxItems: 100. [] (Value): {@link
+     * InventoryRoutingDemandInput}. Stock you ask to reserve for one item: the item and quantity,
+     * plus optional Location limits and splitting behavior.
+     */
+    "demands": Array<InventoryRoutingDemandInput>;
+    /**
+     * Hold deadline, after now and at most 24 hours from now. Defaults to 15 minutes after
+     * creation. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     */
+    "expires_at"?: string | globalThis.Date;
+    /**
+     * How Flint chooses the Locations that serve the reservation: one fixed Location, an
+     * allocation policy, or a specific policy revision. When omitted, the reservation uses and
+     * stores `settings.inventory.default_routing_source`; without that default the request returns
+     * `400 INVALID_REQUEST` at `inventory_routing_source`. Where you want inventory routed from: a
+     * fixed Location, an inventory allocation policy, or one policy revision, selected by `type`.
+     */
+    "inventory_routing_source"?: InventoryRoutingSourceRequestInput;
+    /**
+     * Who holds the reservation: a `key` you choose, or an order Flint holds the stock for. The
+     * owner of a merchant inventory reservation you create: your `key` for what holds the stock.
+     */
+    "owner": InventoryReservationOwnerRequestInput;
+};
+/** The request body for: Create inventory transfer. */
+export type CreateInventoryTransferRequest = {
+    /**
+     * ID of the Location the stock goes to. minLength: 1. Example:
+     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "destination_location_id": string;
+    /**
+     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
+     * 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Items to transfer, from 1 to 100 lines. minItems: 1. maxItems: 100. [] (Value): {@link
+     * InventoryTransferLineRequest}. One line of an inventory transfer you create: an item and the
+     * requested quantity.
+     */
+    "lines": Array<InventoryTransferLineRequest>;
+    /** Free-text note about the transfer. minLength: 1. */
+    "note"?: string;
+    /**
+     * ID of the Location the stock leaves. minLength: 1. Example:
+     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "origin_location_id": string;
+};
+/** The request body for: Create inventory transfer. */
+export type CreateInventoryTransferRequestInput = {
+    /**
+     * ID of the Location the stock goes to. minLength: 1. Example:
+     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "destination_location_id": string;
+    /**
+     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
+     * 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Items to transfer, from 1 to 100 lines. minItems: 1. maxItems: 100. [] (Value): {@link
+     * InventoryTransferLineRequestInput}. One line of an inventory transfer you create: an item
+     * and the requested quantity.
+     */
+    "lines": Array<InventoryTransferLineRequestInput>;
+    /** Free-text note about the transfer. minLength: 1. */
+    "note"?: string;
+    /**
+     * ID of the Location the stock leaves. minLength: 1. Example:
+     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "origin_location_id": string;
+};
+/**
+ * Options for issuing an invoice as you create it. `delivery_mode` chooses how the invoice reaches
+ * its recipient.
+ */
+export type CreateInvoiceIssueRequest = {
+    /**
+     * How the invoice reaches its recipient. Omit it to use merchant_default. Default:
+     * "merchant_default". Value enum: "merchant_default", "email", "caller_managed".
+     */
+    "delivery_mode"?: "merchant_default" | "email" | "caller_managed" | (string & {});
+};

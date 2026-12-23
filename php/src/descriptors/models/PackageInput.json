@@ -1,1 +1,1 @@
-{"shared":"Package","dependencies":["CheckoutBuyerContact","DeferredPromotion","Dimensions","MetadataMap","MoneyValue","OrderSettlementAmounts","Package","PricingAmounts","ReturnShipmentLineItemAllocation","SharedCodec1879","SharedCodec62","SharedCodec63","SignedMoney","Weight"]}
+{"shared":"Package","dependencies":["CheckoutBuyerContact","DeferredPromotion","Dimensions","MetadataMap","MoneyValue","OrderSettlementAmounts","Package","PricingAmounts","ReturnShipmentLineItemAllocation","SharedCodec1878","SharedCodec59","SharedCodec60","SignedMoney","Weight"]}

@@ -1,11 +1,7 @@
 [Model index](../MODELS.md)
 
-# DeliveryPickupAvailabilityLocationSummaryInput to DeliveryRateCallbackConfigurationPatchRequestInput
+# DeliveryPickupDetailsInput to DeliveryRateCallbackConnectionCheckRequestInput
 
-- [DeliveryPickupAvailabilityLocationSummaryInput](DeliveryPickupAvailabilityLocationSummaryInput.md)
-- [DeliveryPickupAvailabilityMaximumDistanceRequestInput](DeliveryPickupAvailabilityMaximumDistanceRequestInput.md)
-- [DeliveryPickupAvailabilityMethodResourceInput](DeliveryPickupAvailabilityMethodResourceInput.md)
-- [DeliveryPickupAvailabilityQuantityResourceInput](DeliveryPickupAvailabilityQuantityResourceInput.md)
 - [DeliveryPickupDetailsInput](DeliveryPickupDetailsInput.md)
 - [DeliveryPickupDetailsPreviousAttributesInput](DeliveryPickupDetailsPreviousAttributesInput.md)
 - [DeliveryPlanInput](DeliveryPlanInput.md)
@@ -102,4 +98,8 @@
 - [DeliveryRateCallbackArchivedMerchantEventInput](DeliveryRateCallbackArchivedMerchantEventInput.md)
 - [DeliveryRateCallbackConfigurationInput](DeliveryRateCallbackConfigurationInput.md)
 - [DeliveryRateCallbackConfigurationPatchRequestInput](DeliveryRateCallbackConfigurationPatchRequestInput.md)
+- [DeliveryRateCallbackConfigurationPreviousAttributesInput](DeliveryRateCallbackConfigurationPreviousAttributesInput.md)
+- [DeliveryRateCallbackConfigurationRequestInput](DeliveryRateCallbackConfigurationRequestInput.md)
+- [DeliveryRateCallbackConnectionCheckInput](DeliveryRateCallbackConnectionCheckInput.md)
+- [DeliveryRateCallbackConnectionCheckRequestInput](DeliveryRateCallbackConnectionCheckRequestInput.md)
 

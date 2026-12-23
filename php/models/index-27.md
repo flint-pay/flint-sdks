@@ -1,14 +1,7 @@
 [Model index](../MODELS.md)
 
-# PayoutSettingsUpdatedMerchantEventInput to ProductVariantRequestInput
+# PendingPaymentActionInput to PromotionAmountOffMethodRequestInput
 
-- [PayoutSettingsUpdatedMerchantEventInput](PayoutSettingsUpdatedMerchantEventInput.md)
-- [PayoutSucceededInstalledMerchantsEventInput](PayoutSucceededInstalledMerchantsEventInput.md)
-- [PayoutSucceededMerchantEventInput](PayoutSucceededMerchantEventInput.md)
-- [PayoutTraceIDInput](PayoutTraceIDInput.md)
-- [PayoutTraceIDPreviousAttributesInput](PayoutTraceIDPreviousAttributesInput.md)
-- [PayoutUpdatedInstalledMerchantsEventInput](PayoutUpdatedInstalledMerchantsEventInput.md)
-- [PayoutUpdatedMerchantEventInput](PayoutUpdatedMerchantEventInput.md)
 - [PendingPaymentActionInput](PendingPaymentActionInput.md)
 - [PendingPaymentActionPaymentIntentSubjectInput](PendingPaymentActionPaymentIntentSubjectInput.md)
 - [PendingPaymentActionPaymentIntentSubjectPreviousAttributesInput](PendingPaymentActionPaymentIntentSubjectPreviousAttributesInput.md)
@@ -32,7 +25,6 @@
 - [PlatformFeeCapRequestInput](PlatformFeeCapRequestInput.md)
 - [PlatformFeeCreatedEventInput](PlatformFeeCreatedEventInput.md)
 - [PlatformFeeListResponseInput](PlatformFeeListResponseInput.md)
-- [PlatformFeeMoneyInput](PlatformFeeMoneyInput.md)
 - [PlatformFeePayoutInput](PlatformFeePayoutInput.md)
 - [PlatformFeePayoutCreatedEventInput](PlatformFeePayoutCreatedEventInput.md)
 - [PlatformFeePayoutFailedEventInput](PlatformFeePayoutFailedEventInput.md)
@@ -102,4 +94,12 @@
 - [ProductVariantMatchInput](ProductVariantMatchInput.md)
 - [ProductVariantPreviousAttributesInput](ProductVariantPreviousAttributesInput.md)
 - [ProductVariantRequestInput](ProductVariantRequestInput.md)
+- [ProductVariantResponseInput](ProductVariantResponseInput.md)
+- [ProductVariantSelectedOptionRequestInput](ProductVariantSelectedOptionRequestInput.md)
+- [ProductVariantUpdatedInstalledMerchantsEventInput](ProductVariantUpdatedInstalledMerchantsEventInput.md)
+- [ProductVariantUpdatedMerchantEventInput](ProductVariantUpdatedMerchantEventInput.md)
+- [PromotionInput](PromotionInput.md)
+- [PromotionAmountOffMethodInput](PromotionAmountOffMethodInput.md)
+- [PromotionAmountOffMethodPreviousAttributesInput](PromotionAmountOffMethodPreviousAttributesInput.md)
+- [PromotionAmountOffMethodRequestInput](PromotionAmountOffMethodRequestInput.md)
 

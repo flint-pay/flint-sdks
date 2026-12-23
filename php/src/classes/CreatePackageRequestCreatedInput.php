@@ -2,7 +2,6 @@
 declare(strict_types=1);
 namespace Flint;
 /**
- * @property-read bool $allow_refunded_units
  * @property-read string $buyer_notification_behavior
  * @property-read string $carrier
  * @property-read DimensionsRequestInput|array<array-key, mixed>|\stdClass $dimensions
@@ -24,14 +23,8 @@ namespace Flint;
  * @property-read WeightRequestInput|array<array-key, mixed>|\stdClass $weight
  * Presence-aware input; omitted fields throw when accessed. */
 final class CreatePackageRequestCreatedInput extends Model {
-    /** @param array{'allow_refunded_units'?: bool, 'buyer_notification_behavior'?: string, 'carrier'?: string, 'dimensions'?: DimensionsRequestInput|array<array-key, mixed>|\stdClass, 'expected_delivery_at'?: string|\DateTimeInterface|null, 'expected_fulfillment_version'?: int, 'external_reference_id'?: string, 'external_system'?: string, 'items'?: list<CreatePackageItemRequestInput|array<array-key, mixed>|\stdClass>, 'label_url'?: string, 'metadata'?: MetadataRequestInput|array<array-key, mixed>|\stdClass, 'return_line_items'?: list<ReturnShipmentLineItemAllocationRequestInput|array<array-key, mixed>|\stdClass>, 'service_code'?: string, 'shipment_id': string, 'shipped_at'?: string|\DateTimeInterface, 'status': string, 'status_reason'?: string, 'tracking_number'?: string, 'tracking_url'?: string, 'weight'?: WeightRequestInput|array<array-key, mixed>|\stdClass}|object $values */
+    /** @param array{'buyer_notification_behavior'?: string, 'carrier'?: string, 'dimensions'?: DimensionsRequestInput|array<array-key, mixed>|\stdClass, 'expected_delivery_at'?: string|\DateTimeInterface|null, 'expected_fulfillment_version'?: int, 'external_reference_id'?: string, 'external_system'?: string, 'items'?: list<CreatePackageItemRequestInput|array<array-key, mixed>|\stdClass>, 'label_url'?: string, 'metadata'?: MetadataRequestInput|array<array-key, mixed>|\stdClass, 'return_line_items'?: list<ReturnShipmentLineItemAllocationRequestInput|array<array-key, mixed>|\stdClass>, 'service_code'?: string, 'shipment_id': string, 'shipped_at'?: string|\DateTimeInterface, 'status': string, 'status_reason'?: string, 'tracking_number'?: string, 'tracking_url'?: string, 'weight'?: WeightRequestInput|array<array-key, mixed>|\stdClass}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CreatePackageRequestCreatedInput')); }
-    /** Set to true to hand over units the buyer no longer paid for. Defaults to false.
-     * @return bool
-     * @throws SdkError When allow_refunded_units is omitted; use hasAllowRefundedUnits() or valueOrDefault().
-     */
-    public function getAllowRefundedUnits(): bool { return $this->get('allow_refunded_units'); }
-    public function hasAllowRefundedUnits(): bool { return $this->has('allow_refunded_units'); }
     /** Controls buyer email handling. Omit or use send to send when recipient, template, and deduplication rules allow it. Use suppress when another system owns buyer messaging. Value enum: "send", "suppress".
      * @return string
      * @throws SdkError When buyer_notification_behavior is omitted; use hasBuyerNotificationBehavior() or valueOrDefault().
@@ -74,7 +67,7 @@ final class CreatePackageRequestCreatedInput extends Model {
      */
     public function getExternalSystem(): string { return $this->get('external_system'); }
     public function hasExternalSystem(): bool { return $this->has('external_system'); }
-    /** Independent package-item collection. Required when status is shipped unless pack_fulfillment_items is true. Inline creation uses the child-create shape and commits atomically; edit items through the package item routes after creation. Each order line and bundle component pair may appear once. minItems: 1. maxItems: 100. [] (Value): {@see CreatePackageItemRequestInput}. The request body for: Create package item.
+    /** Independent package-item collection. Required when status is shipped. Inline creation uses the child-create shape and commits atomically; edit items through the package item routes after creation. Each order line and bundle component pair may appear once. There is no fixed entry limit: to ship a whole fulfillment in one package, list every entry of its line_items at its quantity. minItems: 1. [] (Value): {@see CreatePackageItemRequestInput}. The request body for: Create package item.
      * @return list<CreatePackageItemRequestInput|array<array-key, mixed>|\stdClass>
      * @throws SdkError When items is omitted; use hasItems() or valueOrDefault().
      */

@@ -75,7 +75,7 @@ $result = $client->invoices->cancelPaymentAttempt('inv_01KEZF7C00A5GEBMWHEAJFSAR
 
 ### invoices.collect
 
-Charges the invoice's saved payment method or the supplied saved payment method. Reuse the idempotency key to replay the result. If the request ends with payment_not_started, use a new key to try to collect again.
+Charges the invoice's saved payment method or the supplied saved payment method. If Flint is still verifying an earlier payment, a new collection for any installment returns OPERATION_IN_PROGRESS. Retry the same request after Retry-After. Reuse the idempotency key to replay the result. If the request ends with payment_not_started, use a new key to try to collect again.
 
 `POST /v1/invoices/{invoice_id}/collect`
 
@@ -338,7 +338,7 @@ Body model: [CreateInvoiceManualPaymentRequestInput](../models/CreateInvoiceManu
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `amount_money` | Required | [MoneyValueInput](../models/DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemVariantGiftCardPurchaseFaceValueMoney.md#deliverypreviewresponsedatadeliveryoptionslineitemsitemvariantgiftcardpurchasefacevaluemoney) | Positive amount received outside Flint, in the invoice currency, no more than outstanding_money for an open invoice or written_off_money for an uncollectible invoice. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
+| `amount_money` | Required | [MoneyValueInput](../models/CreateReturnPreviewResponseDataEligibilityResolutionRefundShortfallMoney.md#createreturnpreviewresponsedataeligibilityresolutionrefundshortfallmoney) | Positive amount received outside Flint, in the invoice currency, no more than outstanding_money for an open invoice or written_off_money for an uncollectible invoice. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
 | `expected_invoice_version` | Optional | integer | Expected version of the invoice. Format: `int64`. minimum: `1`. |
 | `note` | Optional | string | Note about the offline payment, up to 4096 characters. minLength: `1`. maxLength: `4096`. |
 | `payment_reference` | Optional | string | Caller-owned check, wire, or bank reference, stored unmodified. minLength: `1`. maxLength: `255`. |

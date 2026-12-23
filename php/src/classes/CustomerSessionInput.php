@@ -2,7 +2,6 @@
 declare(strict_types=1);
 namespace Flint;
 /**
- * @property-read list<string> $capabilities
  * @property-read string|\DateTimeInterface $created_at
  * @property-read string $customer_id
  * @property-read string $customer_session_id
@@ -14,14 +13,8 @@ namespace Flint;
  * @property-read list<string> $supported_actions
  * Presence-aware input; omitted fields throw when accessed. */
 final class CustomerSessionInput extends Model {
-    /** @param array{'capabilities'?: list<string>, 'created_at': string|\DateTimeInterface, 'customer_id': string, 'customer_session_id': string, 'expires_at': string|\DateTimeInterface, 'refresh_token_expires_at': string|\DateTimeInterface, 'revoked_at'?: string|\DateTimeInterface, 'scopes'?: list<string>, 'status': string, 'supported_actions': list<string>, ...}|object $values */
+    /** @param array{'created_at': string|\DateTimeInterface, 'customer_id': string, 'customer_session_id': string, 'expires_at': string|\DateTimeInterface, 'refresh_token_expires_at': string|\DateTimeInterface, 'revoked_at'?: string|\DateTimeInterface, 'scopes': list<string>, 'status': string, 'supported_actions': list<string>, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CustomerSessionInput')); }
-    /** Granted operation capabilities. Default sessions report the full capability catalog. Refresh never widens an explicit grant. [] (Value): string.
-     * @return list<string>
-     * @throws SdkError When capabilities is omitted; use hasCapabilities() or valueOrDefault().
-     */
-    public function getCapabilities(): array { return $this->get('capabilities'); }
-    public function hasCapabilities(): bool { return $this->has('capabilities'); }
     /** When the session was created. Format: date-time. Example: "2026-08-02T16:00:00Z".
      * @return string|\DateTimeInterface
      * @throws SdkError When created_at is omitted; use hasCreatedAt() or valueOrDefault().
@@ -58,7 +51,7 @@ final class CustomerSessionInput extends Model {
      */
     public function getRevokedAt(): string|\DateTimeInterface { return $this->get('revoked_at'); }
     public function hasRevokedAt(): bool { return $this->has('revoked_at'); }
-    /** Granted operation scopes. Default sessions report the full scope catalog. Refresh never widens an explicit grant. uniqueItems: true. [] enum: "account.read", "account.manage", "account.delete", "orders.read", "returns.read", "returns.create", "subscriptions.read", "subscriptions.manage", "payments.create", "payment_methods.read", "payment_methods.manage", "addresses.read", "addresses.manage", "gift_cards.read", "gift_cards.manage", "license_keys.read", "license_keys.manage". [] (Value): string.  Value enum: "account.read", "account.manage", "account.delete", "orders.read", "returns.read", "returns.create", "subscriptions.read", "subscriptions.manage", "payments.create", "payment_methods.read", "payment_methods.manage", "addresses.read", "addresses.manage", "gift_cards.read", "gift_cards.manage", "license_keys.read", "license_keys.manage".
+    /** Granted operation scopes. Default sessions report every scope. Refresh never widens an explicit grant. [] enum: "account.read", "account.manage", "account.delete", "orders.read", "returns.read", "returns.create", "subscriptions.read", "subscriptions.manage", "payments.create", "payment_methods.read", "payment_methods.manage", "addresses.read", "addresses.manage", "gift_cards.read", "gift_cards.manage", "license_keys.read", "license_keys.manage". [] (Value): string.  Value enum: "account.read", "account.manage", "account.delete", "orders.read", "returns.read", "returns.create", "subscriptions.read", "subscriptions.manage", "payments.create", "payment_methods.read", "payment_methods.manage", "addresses.read", "addresses.manage", "gift_cards.read", "gift_cards.manage", "license_keys.read", "license_keys.manage".
      * @return list<string>
      * @throws SdkError When scopes is omitted; use hasScopes() or valueOrDefault().
      */

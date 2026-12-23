@@ -15,7 +15,6 @@ Response model.
 | `evaluation_status` | Optional | string or null | How completely Flint evaluated the candidate delivery methods. Values: `"complete"`, `"incomplete"`, `"degraded"`, `"requires_explicit_quote"`. `evaluation_status`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1evaluation_status). |
 | `expires_at` | Optional | string or null | RFC3339 timestamp. `expires_at`: [declared alternatives](../models/ApiKeyRevokedEvent.md#apikeyrevokedeventdata-fields-1previous_attributescreated_at). |
 | `input_requirements` | Optional | Array of [DeliveryInputRequirementPreviousAttributes](../models/DeliveryInputRequirementPreviousAttributes.md#deliveryinputrequirementpreviousattributes) or null | Inputs the checkout's delivery methods need. Once the checkout has a delivery quote, these are the quote's input_requirements. Before that, they come from the methods alone and name no choice group: the fields in each method's quote_input_fields, and each recipient field a method requires. `input_requirements`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1input_requirements). |
-| `inventory_unavailable` | Optional | boolean or null | True when a required delivery group has no option and a candidate lacks the requested stock. `inventory_unavailable`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1inventory_unavailable). |
 | `merchant_diagnostics` | Optional | Array of [DeliveryMerchantDiagnosticPreviousAttributes](../models/DeliveryMerchantDiagnosticPreviousAttributes.md#deliverymerchantdiagnosticpreviousattributes) or null | Always present with an API key or dashboard credential. `merchant_diagnostics`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1merchant_diagnostics). |
 
 #### CheckoutDerivedDeliveryResourcePreviousAttributes buyer_reasons [] values
@@ -26,9 +25,9 @@ Response model.
 - `"country_not_served"`
 - `"outside_delivery_area"`
 - `"no_pickup_location_nearby"`
+- `"out_of_stock"`
 - `"unavailable_for_these_items"`
 - `"temporarily_unavailable"`
-- `"out_of_stock"`
 
 ### CheckoutDerivedDeliveryResourcePreviousAttributes.buyer_reasons
 
@@ -77,10 +76,6 @@ Declared alternatives: [ApiKeyRevokedEvent.data fields 1.previous_attributes.cre
 ### CheckoutDerivedDeliveryResourcePreviousAttributes.input_requirements
 
 Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.delivery variant 1.input_requirements](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1input_requirements).
-
-### CheckoutDerivedDeliveryResourcePreviousAttributes.inventory_unavailable
-
-Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.delivery variant 1.inventory_unavailable](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1inventory_unavailable).
 
 ### CheckoutDerivedDeliveryResourcePreviousAttributes.merchant_diagnostics
 

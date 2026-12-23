@@ -29,7 +29,6 @@ export type {
     InventoryMovementResponse,
     InventoryMovementsListParams,
     InventoryMovementListResponse,
-    InventoryLevel,
     InventoryLevelsGetParams
 } from '../declarations/types-35.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
@@ -38,7 +37,7 @@ export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode, BackorderPolicy } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
 export type { ResourceReference, ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
-export type { InventoryItem } from '../declarations/types-34.js';
+export type { InventoryItem, InventoryLevel } from '../declarations/types-34.js';
 export type { MetadataMap } from '../declarations/types-48.js';
 export type { InventorySourceSystem } from '../declarations/types-36.js';
 export type { NextAction, MoneyValue } from '../declarations/types-49.js';

@@ -176,7 +176,7 @@ final class SubscriptionsListParams extends Model {
      */
     public function getNextBillingBefore(): string|\DateTimeInterface { return $this->get('next_billing_before'); }
     public function hasNextBillingBefore(): bool { return $this->has('next_billing_before'); }
-    /** True matches subscriptions with a delivery hold, an upcoming delivery hold, an inventory wait, a billing configuration hold, or a delivery-action-required pause, plus past_due subscriptions and active or incomplete subscriptions whose billing date passed more than 24 hours ago without payment. False is the exact complement. Other filters still apply.
+    /** True matches subscriptions with a delivery hold, an upcoming delivery hold, an inventory wait, a billing hold, or a delivery-action-required pause, plus past_due subscriptions and active or incomplete subscriptions whose billing date passed more than 24 hours ago without payment. False is the exact complement. Other filters still apply.
      * @return bool
      * @throws SdkError When needs_attention is omitted; use hasNeedsAttention() or valueOrDefault().
      */

@@ -1,12 +1,7 @@
 [Model index](../MODELS.md)
 
-# InvoiceScheduleAmountSpecificationRemainingBalanceRequestInput to LinkCustomerGuestPurchasesRequestInput
+# InvoiceScheduleDueDateInput to ListReturnReasonsResponseInput
 
-- [InvoiceScheduleAmountSpecificationRemainingBalanceRequestInput](InvoiceScheduleAmountSpecificationRemainingBalanceRequestInput.md)
-- [InvoiceScheduleAmountSpecificationRequestInput](InvoiceScheduleAmountSpecificationRequestInput.md)
-- [InvoiceScheduleDueInput](InvoiceScheduleDueInput.md)
-- [InvoiceScheduleDueAtIssueInput](InvoiceScheduleDueAtIssueInput.md)
-- [InvoiceScheduleDueAtIssuePreviousAttributesInput](InvoiceScheduleDueAtIssuePreviousAttributesInput.md)
 - [InvoiceScheduleDueDateInput](InvoiceScheduleDueDateInput.md)
 - [InvoiceScheduleDueDatePreviousAttributesInput](InvoiceScheduleDueDatePreviousAttributesInput.md)
 - [InvoiceScheduleDueInvoiceDueDateInput](InvoiceScheduleDueInvoiceDueDateInput.md)
@@ -59,8 +54,6 @@
 - [LicenseKeyDisabledMerchantEventInput](LicenseKeyDisabledMerchantEventInput.md)
 - [LicenseKeyExpiredInstalledMerchantsEventInput](LicenseKeyExpiredInstalledMerchantsEventInput.md)
 - [LicenseKeyExpiredMerchantEventInput](LicenseKeyExpiredMerchantEventInput.md)
-- [LicenseKeyInventoryAvailabilityInput](LicenseKeyInventoryAvailabilityInput.md)
-- [LicenseKeyInventoryAvailabilityPreviousAttributesInput](LicenseKeyInventoryAvailabilityPreviousAttributesInput.md)
 - [LicenseKeyListResponseInput](LicenseKeyListResponseInput.md)
 - [LicenseKeyPoolInput](LicenseKeyPoolInput.md)
 - [LicenseKeyPoolAdditionsInput](LicenseKeyPoolAdditionsInput.md)
@@ -102,4 +95,11 @@
 - [LineItemInventorySnapshotInput](LineItemInventorySnapshotInput.md)
 - [LineItemInventorySnapshotPreviousAttributesInput](LineItemInventorySnapshotPreviousAttributesInput.md)
 - [LinkCustomerGuestPurchasesRequestInput](LinkCustomerGuestPurchasesRequestInput.md)
+- [ListReturnActivitiesResponseInput](ListReturnActivitiesResponseInput.md)
+- [ListReturnDispositionsResponseInput](ListReturnDispositionsResponseInput.md)
+- [ListReturnInspectionsResponseInput](ListReturnInspectionsResponseInput.md)
+- [ListReturnLineItemsResponseInput](ListReturnLineItemsResponseInput.md)
+- [ListReturnPoliciesResponseInput](ListReturnPoliciesResponseInput.md)
+- [ListReturnPolicyRevisionsResponseInput](ListReturnPolicyRevisionsResponseInput.md)
+- [ListReturnReasonsResponseInput](ListReturnReasonsResponseInput.md)
 

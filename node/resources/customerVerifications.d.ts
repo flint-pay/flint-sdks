@@ -36,7 +36,7 @@ export type {
 } from '../declarations/types-19.js';
 export type { RequestOptions } from '../declarations/types-67.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
-export type { ClientOptions, ConfirmCustomerVerificationRequestInput, ConfirmCustomerVerificationRequest } from '../declarations/types-8.js';
+export type { ClientOptions, ConfirmCustomerVerificationRequestInput } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
 export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';

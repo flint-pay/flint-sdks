@@ -1,19 +1,7 @@
 [Model index](../MODELS.md)
 
-# TestClockListResponseInput to UpdateProductVariantRequestInput
+# TicketInput to UpdateReturnReplacementLineItemInputCustomInput
 
-- [TestClockListResponseInput](TestClockListResponseInput.md)
-- [TestClockReadyEventInput](TestClockReadyEventInput.md)
-- [TestClockResponseInput](TestClockResponseInput.md)
-- [TextModifierConfigInput](TextModifierConfigInput.md)
-- [TextModifierConfigPatchRequestInput](TextModifierConfigPatchRequestInput.md)
-- [TextModifierConfigPreviousAttributesInput](TextModifierConfigPreviousAttributesInput.md)
-- [TextModifierConfigRequestInput](TextModifierConfigRequestInput.md)
-- [TextModifierRequestInput](TextModifierRequestInput.md)
-- [TextModifierRequestPreviousAttributesInput](TextModifierRequestPreviousAttributesInput.md)
-- [ThemeConfigInput](ThemeConfigInput.md)
-- [ThemeConfigPreviousAttributesInput](ThemeConfigPreviousAttributesInput.md)
-- [ThemeConfigRequestInput](ThemeConfigRequestInput.md)
 - [TicketInput](TicketInput.md)
 - [TicketCheckedInInstalledMerchantsEventInput](TicketCheckedInInstalledMerchantsEventInput.md)
 - [TicketCheckedInMerchantEventInput](TicketCheckedInMerchantEventInput.md)
@@ -102,4 +90,16 @@
 - [UpdateProductOptionValueRequestInput](UpdateProductOptionValueRequestInput.md)
 - [UpdateProductRequestInput](UpdateProductRequestInput.md)
 - [UpdateProductVariantRequestInput](UpdateProductVariantRequestInput.md)
+- [UpdatePromotionCodeRequestInput](UpdatePromotionCodeRequestInput.md)
+- [UpdatePromotionRequestInput](UpdatePromotionRequestInput.md)
+- [UpdateReaderRequestInput](UpdateReaderRequestInput.md)
+- [UpdateRefundRequestInput](UpdateRefundRequestInput.md)
+- [UpdateReturnLineItemRequestInput](UpdateReturnLineItemRequestInput.md)
+- [UpdateReturnLineItemResponseInput](UpdateReturnLineItemResponseInput.md)
+- [UpdateReturnPolicyRequestInput](UpdateReturnPolicyRequestInput.md)
+- [UpdateReturnPolicyResponseInput](UpdateReturnPolicyResponseInput.md)
+- [UpdateReturnReasonRequestInput](UpdateReturnReasonRequestInput.md)
+- [UpdateReturnReasonResponseInput](UpdateReturnReasonResponseInput.md)
+- [UpdateReturnReplacementLineItemInputBundleInput](UpdateReturnReplacementLineItemInputBundleInput.md)
+- [UpdateReturnReplacementLineItemInputCustomInput](UpdateReturnReplacementLineItemInputCustomInput.md)
 

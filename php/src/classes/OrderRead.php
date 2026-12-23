@@ -7,11 +7,9 @@ namespace Flint;
  * @property-read ?OrderAuthorizationAmounts $authorization_amounts
  * @property-read ?list<OrderGiftCardSelection> $available_store_credit
  * @property-read ?BillingContact $billing_contact
- * @property-read ?list<BuyerAction> $buyer_actions
  * @property-read ?CheckoutBuyerContact $buyer_contact
  * @property-read ?string $buyer_note
  * @property-read list<OrderCharge> $charges
- * @property-read ?CheckoutBillingContact $checkout_billing_contact
  * @property-read list<string> $checkout_session_ids
  * @property-read string|null $client_reference
  * @property-read ?string $closed_at
@@ -85,7 +83,7 @@ namespace Flint;
  * @property-read int $version
  * Presence-aware response; omitted optional fields return null. */
 final class OrderRead extends Model {
-    /** @param array{'active_payment_attempt'?: mixed, 'active_payment_review_id'?: string|null, 'authorization_amounts'?: mixed, 'available_store_credit'?: list<mixed>, 'billing_contact'?: mixed, 'buyer_actions'?: list<mixed>, 'buyer_contact'?: mixed, 'buyer_note'?: string, 'charges': list<mixed>, 'checkout_billing_contact'?: mixed, 'checkout_session_ids': list<string>, 'client_reference'?: string|null, 'closed_at'?: string, 'closed_reason'?: string, 'closed_reason_message'?: string, 'created_at': string, 'custom_field_answers'?: list<mixed>, 'customer'?: mixed, 'customer_id'?: string, 'deferred_promotions': list<mixed>, 'delivery'?: mixed, 'delivery_destination'?: mixed, 'discounts': list<mixed>, 'dispute_status'?: string, 'external_reference_id'?: string, 'fulfillment_status'?: string, 'fulfillments': list<mixed>, 'gift_card_estimate'?: mixed, 'gift_card_settlements': list<mixed>, 'gift_card_tender_enabled': bool, 'gift_cards': list<mixed>, 'governing_delivery_selection_id': string|null, 'handover'?: mixed, 'has_unshipped_quantity'?: bool, 'internal_note'?: string, 'inventory_exception_reason'?: string, 'inventory_exception_resolution_message'?: string, 'inventory_exception_status'?: string, 'inventory_reservation_id'?: string, 'inventory_routing_source'?: mixed, 'invoice'?: mixed, 'invoice_id': string|null, 'is_on_payment_terms': bool, 'line_items': list<mixed>, 'loyalty'?: mixed, 'merchant_id': string, 'metadata'?: mixed, 'order_id': string, 'order_number'?: string, 'origin'?: string, 'paid_at': string|null, 'payment_collection'?: mixed, 'payment_intent_ids': list<string>, 'payment_intents'?: list<mixed>, 'payment_link_id'?: string, 'payment_status': string, 'pending_order_edit_id'?: string|null, 'placed_on_account_at'?: string|null, 'prepayment_order_id': string|null, 'pricing_amounts': mixed, 'refund_ids': list<string>, 'refund_status': string, 'return_credit_settlements': list<mixed>, 'return_resolution_id'?: string, 'settlement_amounts': mixed, 'setup_collection'?: mixed, 'shop_id'?: string, 'status': string, 'subscription'?: mixed, 'subscription_cycle'?: int, 'subscription_delivery_changed_at'?: string, 'subscription_delivery_number': int|null, 'subscription_id'?: string, 'subscription_plan'?: mixed, 'subscription_plan_id'?: string, 'supported_actions'?: list<string>, 'tax': mixed, 'ticketed_event'?: mixed, 'tips': list<mixed>, 'updated_at': string, 'version': int, ...}|object $values */
+    /** @param array{'active_payment_attempt'?: mixed, 'active_payment_review_id'?: string|null, 'authorization_amounts'?: mixed, 'available_store_credit'?: list<mixed>, 'billing_contact'?: mixed, 'buyer_contact'?: mixed, 'buyer_note'?: string, 'charges': list<mixed>, 'checkout_session_ids': list<string>, 'client_reference'?: string|null, 'closed_at'?: string, 'closed_reason'?: string, 'closed_reason_message'?: string, 'created_at': string, 'custom_field_answers'?: list<mixed>, 'customer'?: mixed, 'customer_id'?: string, 'deferred_promotions': list<mixed>, 'delivery'?: mixed, 'delivery_destination'?: mixed, 'discounts': list<mixed>, 'dispute_status'?: string, 'external_reference_id'?: string, 'fulfillment_status'?: string, 'fulfillments': list<mixed>, 'gift_card_estimate'?: mixed, 'gift_card_settlements': list<mixed>, 'gift_card_tender_enabled': bool, 'gift_cards': list<mixed>, 'governing_delivery_selection_id': string|null, 'handover'?: mixed, 'has_unshipped_quantity'?: bool, 'internal_note'?: string, 'inventory_exception_reason'?: string, 'inventory_exception_resolution_message'?: string, 'inventory_exception_status'?: string, 'inventory_reservation_id'?: string, 'inventory_routing_source'?: mixed, 'invoice'?: mixed, 'invoice_id': string|null, 'is_on_payment_terms': bool, 'line_items': list<mixed>, 'loyalty'?: mixed, 'merchant_id': string, 'metadata'?: mixed, 'order_id': string, 'order_number'?: string, 'origin'?: string, 'paid_at': string|null, 'payment_collection'?: mixed, 'payment_intent_ids': list<string>, 'payment_intents'?: list<mixed>, 'payment_link_id'?: string, 'payment_status': string, 'pending_order_edit_id'?: string|null, 'placed_on_account_at'?: string|null, 'prepayment_order_id': string|null, 'pricing_amounts': mixed, 'refund_ids': list<string>, 'refund_status': string, 'return_credit_settlements': list<mixed>, 'return_resolution_id'?: string, 'settlement_amounts': mixed, 'setup_collection'?: mixed, 'shop_id'?: string, 'status': string, 'subscription'?: mixed, 'subscription_cycle'?: int, 'subscription_delivery_changed_at'?: string, 'subscription_delivery_number': int|null, 'subscription_id'?: string, 'subscription_plan'?: mixed, 'subscription_plan_id'?: string, 'supported_actions'?: list<string>, 'tax': mixed, 'ticketed_event'?: mixed, 'tips': list<mixed>, 'updated_at': string, 'version': int, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('OrderRead')); }
     /** The payment attempt currently collecting this order. Omitted when no attempt is active or its collection surface belongs to another caller. An attempt to pay an order.
      * @return ?OrderPaymentAttempt
@@ -107,16 +105,11 @@ final class OrderRead extends Model {
      */
     public function getAvailableStoreCredit(): ?array { return $this->get('available_store_credit'); }
     public function hasAvailableStoreCredit(): bool { return $this->has('available_store_credit'); }
-    /** Read the order after payment settles for billing details supplied by its Checkout or embedded payment credential. Omitted for buyer credentials and when no billing details were recorded. Billing details from the payment credential in Checkout or an embedded order payment.
+    /** Billing name and address from the payment credential used in Checkout or an embedded order payment. Read the order after payment settles. Omitted for buyer credentials and when no billing details were recorded. Billing details from the payment credential in Checkout or an embedded order payment.
      * @return ?BillingContact
      */
     public function getBillingContact(): ?BillingContact { return $this->get('billing_contact'); }
     public function hasBillingContact(): bool { return $this->has('billing_contact'); }
-    /** What the buyer can do with the order, in this order: start_return, then resend_receipt. A buyer's read through a customer session on /v1/me, a checkout credential on GET /v1/orders/{order_id}, or Flint's buyer account lists both every time. Merchant order responses omit this field. A list of orders leaves start_return out, since only a read of one order checks return eligibility. start_return is due when the last open return window ends. [] (Value): {@see BuyerAction}. One thing a buyer can do with an order, subscription, invoice or return they read through /v1/me. Show the actions with is_required as what needs the buyer's attention, and the first available action as the primary action on the resource's page in your account.
-     * @return ?list<BuyerAction>
-     */
-    public function getBuyerActions(): ?array { return $this->get('buyer_actions'); }
-    public function hasBuyerActions(): bool { return $this->has('buyer_actions'); }
     /** Email and phone saved when payment started, from the pay request or checkout session. After payment, Flint can fill an empty phone field on the linked customer and can also fill an empty email field for checkout sessions. Buyer contact supplied with payment or saved during checkout.
      * @return ?CheckoutBuyerContact
      */
@@ -132,11 +125,6 @@ final class OrderRead extends Model {
      */
     public function getCharges(): array { return $this->get('charges'); }
     public function hasCharges(): bool { return $this->has('charges'); }
-    /** Read the order after payment settles for billing details supplied by its Checkout or embedded payment credential. Omitted for buyer credentials and when no billing details were recorded. Billing details from the payment credential in Checkout or an embedded order payment.
-     * @return ?CheckoutBillingContact
-     */
-    public function getCheckoutBillingContact(): ?CheckoutBillingContact { return $this->get('checkout_billing_contact'); }
-    public function hasCheckoutBillingContact(): bool { return $this->has('checkout_billing_contact'); }
     /** IDs of the checkout sessions opened for this order. [] (Value): string.
      * @return list<string>
      */

@@ -1,18 +1,7 @@
 [Model index](../MODELS.md)
 
-# CustomerDeletionRequestCreatedEvent to GiftCardRestriction
+# ImportCanceledEvent to GiftCardLoadSourceExternalPayment
 
-- [CustomerDeletionRequestCreatedEvent](CustomerDeletionRequestCreatedEvent.md)
-- [CustomerDeletionRequestFailedEvent](CustomerDeletionRequestFailedEvent.md)
-- [CustomerDeletionRequestProcessingEvent](CustomerDeletionRequestProcessingEvent.md)
-- [CustomerDeletionRequestRejectedEvent](CustomerDeletionRequestRejectedEvent.md)
-- [EnvironmentGrantCreatedEvent](EnvironmentGrantCreatedEvent.md)
-- [EnvironmentGrantRevokedEvent](EnvironmentGrantRevokedEvent.md)
-- [EnvironmentGrantUpdatedEvent](EnvironmentGrantUpdatedEvent.md)
-- [GiftCardImportAllowanceCanceledEvent](GiftCardImportAllowanceCanceledEvent.md)
-- [GiftCardImportAllowanceCreatedEvent](GiftCardImportAllowanceCreatedEvent.md)
-- [GiftCardImportAllowanceExpiredEvent](GiftCardImportAllowanceExpiredEvent.md)
-- [GiftCardImportAllowanceUsedUpEvent](GiftCardImportAllowanceUsedUpEvent.md)
 - [ImportCanceledEvent](ImportCanceledEvent.md)
 - [ImportCompletedEvent](ImportCompletedEvent.md)
 - [MerchantBillingBalanceUpdatedEvent](MerchantBillingBalanceUpdatedEvent.md)
@@ -102,4 +91,15 @@
 - [PartnerAppPlatformProfile](PartnerAppPlatformProfile.md)
 - [PartnerApp](PartnerApp.md)
 - [GiftCardRestriction](GiftCardRestriction.md)
+- [GiftCard](GiftCard.md)
+- [GiftCardFundingLossResolution](GiftCardFundingLossResolution.md)
+- [GiftCardFundingDispute](GiftCardFundingDispute.md)
+- [GiftCardPurchaseRefundValueHold](GiftCardPurchaseRefundValueHold.md)
+- [GiftCardPurchaseRefundRecoveryDestination](GiftCardPurchaseRefundRecoveryDestination.md)
+- [GiftCardPurchaseRefundRecovery](GiftCardPurchaseRefundRecovery.md)
+- [GiftCardPurchaseRefundValueAllocation](GiftCardPurchaseRefundValueAllocation.md)
+- [GiftCardPurchaseRefundAllocation](GiftCardPurchaseRefundAllocation.md)
+- [GiftCardPurchaseRestoration](GiftCardPurchaseRestoration.md)
+- [GiftCardRefundProvenance](GiftCardRefundProvenance.md)
+- [GiftCardLoadSourceExternalPayment](GiftCardLoadSourceExternalPayment.md)
 

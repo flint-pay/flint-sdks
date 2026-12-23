@@ -56,9 +56,10 @@ export type {
     ReturnActor,
     ResourceReferencePreviousAttributes
 } from '../declarations/types-68.js';
-export type { UpdatePayoutSettingsRequestInput } from '../declarations/types-84.js';
+export type { UpdatePayoutSettingsRequestInput } from '../declarations/types-83.js';
 export type { PartnerWebhookEnvelope } from '../declarations/types-55.js';
-export type { WebhookEventSource, WebhookPayoutSettings } from '../declarations/types-86.js';
+export type { WebhookEventSource } from '../declarations/types-85.js';
+export type { WebhookPayoutSettings } from '../declarations/types-86.js';
 export type { MerchantWebhookEnvelope } from '../declarations/types-48.js';
 export type { DisputesAcceptParams } from '../declarations/types-28.js';
 export { makeMoneyValue } from '../declarations/types-96.js';

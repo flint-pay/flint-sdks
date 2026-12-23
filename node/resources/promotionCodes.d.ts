@@ -43,7 +43,8 @@ export type {
     PromotionApplicationMethod,
     PromotionAmountOffMethod,
     PromotionBuyXGetYMethod,
-    PromotionCombinesWith
+    PromotionCombinesWith,
+    PromotionExclusivity
 } from '../declarations/types-63.js';
 export type { RequestOptions } from '../declarations/types-67.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
@@ -61,7 +62,6 @@ export type {
     PromotionRecurrenceOnce,
     PromotionRecurrenceRepeating,
     PromotionRecurrenceForever,
-    PromotionExclusivity,
     PromotionSchedule
 } from '../declarations/types-64.js';
 export type { MoneyValue, NextAction } from '../declarations/types-49.js';

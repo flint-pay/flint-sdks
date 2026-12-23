@@ -6,12 +6,13 @@ namespace Flint;
  * @property-read string|null $background_color
  * @property-read int|null $corner_radius
  * @property-read string|null $font_family
+ * @property-read string|null $header_style
  * @property-read string|null $primary_color
  * @property-read string|null $text_color
  * @property-read string|null $title
  * Presence-aware response; omitted optional fields return null. */
 final class CheckoutThemePreviousAttributes extends Model {
-    /** @param array{'accent_color'?: mixed, 'background_color'?: mixed, 'corner_radius'?: mixed, 'font_family'?: mixed, 'primary_color'?: mixed, 'text_color'?: mixed, 'title'?: mixed, ...}|object $values */
+    /** @param array{'accent_color'?: mixed, 'background_color'?: mixed, 'corner_radius'?: mixed, 'font_family'?: mixed, 'header_style'?: mixed, 'primary_color'?: mixed, 'text_color'?: mixed, 'title'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CheckoutThemePreviousAttributes')); }
     /** Accent color, from the session or link theme, or from branding settings. anyOf[1] (Value): string. Accent color, from the session or link theme, or from branding settings. maxLength: 50. anyOf[2] (Value): null.
      * @return string|null
@@ -33,6 +34,11 @@ final class CheckoutThemePreviousAttributes extends Model {
      */
     public function getFontFamily(): string|null { return $this->get('font_family'); }
     public function hasFontFamily(): bool { return $this->has('font_family'); }
+    /** Header style from branding settings. Returned on checkout sessions and public payment links and shops. Omitted for icon_and_name. A checkout session keeps the style it took at creation. Public payment links and shops use the current setting. Value enum: "icon_and_name", "logo". anyOf[1] (Value): string. Header style from branding settings. Returned on checkout sessions and public payment links and shops. Omitted for icon_and_name. A checkout session keeps the style it took at creation. Public payment links and shops use the current setting. Value enum: "icon_and_name", "logo". anyOf[2] (Value): null.
+     * @return string|null
+     */
+    public function getHeaderStyle(): string|null { return $this->get('header_style'); }
+    public function hasHeaderStyle(): bool { return $this->has('header_style'); }
     /** Primary color, from the session or link theme, or from branding settings. anyOf[1] (Value): string. Primary color, from the session or link theme, or from branding settings. maxLength: 50. anyOf[2] (Value): null.
      * @return string|null
      */

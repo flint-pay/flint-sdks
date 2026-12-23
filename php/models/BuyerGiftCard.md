@@ -8,7 +8,7 @@ Response model.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `available_money` | Required | [MoneyValue](../models/MoneyValue.md#moneyvalue) | The balance minus reserved value: what can be spent now. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
+| `available_money` | Required | [MoneyValue](../models/MoneyValue.md#moneyvalue) | The balance minus reserved value. Check that the card is active before using this amount for a new redemption. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
 | `balance_money` | Required | [MoneyValue](../models/MoneyValue.md#moneyvalue) | The posted balance, including value reserved for redemptions in progress. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
 | `can_remove` | Required | boolean | Whether the buyer can remove the card from their account. True only for current saved access to a card the buyer does not own. |
 | `created_at` | Required | string | RFC3339 timestamp. Format: `date-time`. |

@@ -48,12 +48,12 @@ export type { Credentials } from '../declarations/types-16.js';
 export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { NextAction, MoneyValue } from '../declarations/types-49.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
-export type { UpdateSubscriptionOfferRequestInput } from '../declarations/types-85.js';
+export type { UpdateSubscriptionOfferRequestInput } from '../declarations/types-84.js';
 export type { DisputesAcceptParams } from '../declarations/types-28.js';
-export { makeCreateSubscriptionOfferRequest } from '../declarations/types-92.js';
+export { makeCreateSubscriptionOfferRequest } from '../declarations/types-91.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
 export { makeSubscriptionIntervalOptionRequest } from '../declarations/types-101.js';
-export { makeUpdateSubscriptionOfferRequest } from '../declarations/types-103.js';
+export { makeUpdateSubscriptionOfferRequest } from '../declarations/types-102.js';
 export interface SubscriptionOffersResource {
     /**
  * Create subscription offer. Offer changes affect new signups only. Existing subscriptions keep

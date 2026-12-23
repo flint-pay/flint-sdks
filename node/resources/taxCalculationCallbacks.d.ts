@@ -1,8 +1,8 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
 import type { RequestOptions } from '../declarations/types-67.js';
+import type { TaxCalculationCallback } from '../declarations/types-79.js';
 import type {
-    TaxCalculationCallback,
     TaxCalculationCallbackConnectionCheck,
     TaxCalculationCallbackConnectionCheckResponse,
     TaxCalculationCallbackListResponse,
@@ -40,7 +40,6 @@ export type {
     TaxCalculationCallbackConnectionCheck,
     TaxCalculationCallbackConnectionCheckResponse,
     TaxCalculationCallbacksCreateParams,
-    TaxCalculationCallback,
     TaxCalculationCallbackResponse,
     TaxCalculationCallbacksCreateTestDeliveryParams,
     TaxCalculationCallbackTestDelivery,
@@ -58,6 +57,7 @@ export type {
     TaxCalculationCallbackConfigurationPatchRequestInput
 } from '../declarations/types-80.js';
 export type { RequestOptions } from '../declarations/types-67.js';
+export type { TaxCalculationCallback } from '../declarations/types-79.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';

@@ -14,7 +14,7 @@ final class MerchantUpdatedInstalledMerchantsEventData extends Model {
      */
     public function getActor(): ?ReturnActor { return $this->get('actor'); }
     public function hasActor(): bool { return $this->has('actor'); }
-    /** The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit these fields: `banners`, `timezone_inferred`.
+    /** The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit these fields: `banners`.
      * @return MerchantUpdatedInstalledMerchantsEventDataObject
      */
     public function getObject(): MerchantUpdatedInstalledMerchantsEventDataObject { return $this->get('object'); }

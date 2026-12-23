@@ -8,7 +8,7 @@ Request input.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `available_money` | Required | [MoneyValueInput](../models/MoneyValueInput.md#moneyvalueinput) | The balance minus reserved value: what can be spent now. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
+| `available_money` | Required | [MoneyValueInput](../models/MoneyValueInput.md#moneyvalueinput) | The balance minus reserved value. Check that the card is active before using this amount for a new redemption. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
 | `balance_money` | Required | [MoneyValueInput](../models/MoneyValueInput.md#moneyvalueinput) | The posted balance, including value reserved for redemptions in progress. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
 | `code_source` | Required | string | Origin of the current code: generated means Flint issued a random code; imported means the merchant supplied an existing code during import. Rotating the code resets this to generated. Values: `"generated"`, `"imported"`. |
 | `created_at` | Required | string | RFC3339 timestamp. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |

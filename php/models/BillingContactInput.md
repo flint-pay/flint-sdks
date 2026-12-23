@@ -8,6 +8,6 @@ Request input.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `address` | Required | [AddressInput](../models/AddressInput.md#addressinput) or null | Billing address from the payment credential. Null when unavailable. |
-| `name` | Required | string or null | Billing name from the payment credential. Empty when unavailable. |
+| `address` | Required | [AddressInput](../models/AddressInput.md#addressinput) or null | Billing address from the payment credential. Null when unavailable, such as an ACH bank debit, which records only the account holder's name. |
+| `name` | Required | string or null | Billing name from the payment credential. Null when unavailable, such as a credential that records only an address. |
 

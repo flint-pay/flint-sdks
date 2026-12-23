@@ -24,7 +24,7 @@ final class OrderGiftCardSelectionInput extends Model {
      */
     public function getGiftCardId(): string { return $this->get('gift_card_id'); }
     public function hasGiftCardId(): bool { return $this->has('gift_card_id'); }
-    /** Whether the card is frozen, by the merchant or by a dispute on a payment that funded it. A frozen card offers no value for a new payment, so available_money is zero. A reservation made before the freeze can still capture. Can be true when the selected card also needs its current code. Example: false.
+    /** Frozen flag on retained selections recorded before lifecycle status was available. False leaves the card's lifecycle status unknown. Earlier selections omit both this flag and status.
      * @return bool
      * @throws SdkError When is_frozen is omitted; use hasIsFrozen() or valueOrDefault().
      */
@@ -42,7 +42,7 @@ final class OrderGiftCardSelectionInput extends Model {
      */
     public function getRequiresAuthorization(): bool { return $this->get('requires_authorization'); }
     public function hasRequiresAuthorization(): bool { return $this->has('requires_authorization'); }
-    /** Lifecycle status. Null when the customer who applied the card no longer owns it. Value enum: "pending", "active", "frozen", "closed", null.
+    /** Where the card is in its lifecycle. Only an `active` card offers value: a `frozen` card, frozen by the merchant or by a dispute on a payment that funded it, and a `closed` card have an available_money of zero, though a frozen card's value stays on it. A reservation made before a freeze can still capture. Can be `frozen` when the selected card also needs its current code. Retained selections recorded before lifecycle status was available can omit this field. `null` when the card no longer belongs to the customer who applied it. Apply the card's current code again. Example: "active". Value enum: "pending", "active", "frozen", "closed", null.
      * @return string|null
      * @throws SdkError When status is omitted; use hasStatus() or valueOrDefault().
      */

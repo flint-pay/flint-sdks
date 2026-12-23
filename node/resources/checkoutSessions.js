@@ -5,9 +5,9 @@ export function defaultCredentials() { return configuredDefaultCredentials({"env
 export function workloadIdentityCredentials(options) { return configuredWorkloadIdentityCredentials({"environment":{"apiKey":"FLINT_API_KEY","token":"FLINT_ACCESS_TOKEN"},"mode":"merchant","scheme":"BearerAuth","workloadIdentity":{"credentialParameter":"workload_identity_id","envPrefix":"FLINT","tokenPath":"/v1/oauth/token"}}, options, "https://api.withflintpay.com" ?? undefined); }
 import { runtimeFromPlan, modelFromCodec, isKnownCodec, verifyWebhookFromPlan, verifyWebhookAsyncFromPlan } from '../runtime.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
-import r0 from '../descriptors/resources/checkoutSessions.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
+import r0 from '../descriptors/resources/checkoutSessions.js?sdk=f8a1395fb0776474dd2170888d750d905fc77cfa15ee13aff70881317c000e9c';
 import { DescriptorSource } from '../descriptor-source.js';
-import settings from '../descriptors/settings.js?sdk=4804057c4ee10ad230fbd43a5ad26fba70823ba4fbf3c14e1624ef0fbf114f98';
+import settings from '../descriptors/settings.js?sdk=f8a1395fb0776474dd2170888d750d905fc77cfa15ee13aff70881317c000e9c';
 
 const _sdkDescriptors = new DescriptorSource(settings, {["closeCheckoutSession"]:r0,["confirmCheckoutSessionCustomerVerification"]:r0,["createCheckoutSession"]:r0,["createCheckoutSessionCustomerVerification"]:r0,["createCheckoutSessionMountToken"]:r0,["getCheckoutSession"]:r0,["getCheckoutSessionCustomerVerification"]:r0,["listCheckoutSessionCustomerVerifications"]:r0,["listCheckoutSessions"]:r0,["placeCheckoutSessionOnAccount"]:r0,["updateCheckoutSession"]:r0});
 export class Client {
@@ -266,7 +266,6 @@ export { makeMetadataRequest } from '../models/MetadataRequest.js';
 export { makeMoneyValue } from '../models/MoneyValue.js';
 export { makeOrderLineItemTaxRequest } from '../models/OrderLineItemTaxRequest.js';
 export { makePlaceCheckoutSessionOnAccountRequest } from '../models/PlaceCheckoutSessionOnAccountRequest.js';
-export { makePlatformFeeMoney } from '../models/PlatformFeeMoney.js';
 export { makePlatformFeeRequest } from '../models/PlatformFeeRequest.js';
 export { makePlatformFeeRuleRequest } from '../models/PlatformFeeRuleRequest.js';
 export { makePromotionRefInputPromotionCode } from '../models/PromotionRefInputPromotionCode.js';

@@ -1,13 +1,3 @@
-import type { AddressPreviousAttributes, AddressRequest, AddressRequestInput, AcceptFulfillmentRequestInput } from './types-0.js';
-import type {
-    Fulfillment,
-    FulfillmentChargeLinkPreviousAttributes,
-    FulfillmentHoldPreviousAttributes,
-    FulfillmentLineItemPreviousAttributes,
-    FulfillmentOutcomePreviousAttributes
-} from './types-29.js';
-import type { ResponseMeta } from './types-68.js';
-import type { AutomaticShipmentCompletionSettings, AutomaticShipmentCompletionSettingsRequestInput } from './types-1.js';
 import type { CreatePackageItemRequest, CreatePackageItemRequestInput } from './types-13.js';
 import type { MetadataMap, MetadataRequestInput, MerchantWebhookEnvelope } from './types-48.js';
 import type { PackageCreateRequest, PackageCreateRequestInput } from './types-54.js';
@@ -21,11 +11,20 @@ import type {
     FailFulfillmentRequestInput,
     DisputesAcceptParams
 } from './types-28.js';
+import type {
+    FulfillmentChargeLinkPreviousAttributes,
+    FulfillmentHoldPreviousAttributes,
+    FulfillmentLineItemPreviousAttributes,
+    FulfillmentOutcomePreviousAttributes,
+    FulfillmentRecipientPreviousAttributes
+} from './types-29.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { PickupFulfillmentDetailsPreviousAttributes } from './types-61.js';
-import type { ServiceFulfillmentDetailsPreviousAttributes, ShipmentFulfillmentDetailsPreviousAttributes } from './types-74.js';
+import type { ServiceFulfillmentDetailsPreviousAttributes, ScheduleFulfillmentRequestInput } from './types-73.js';
+import type { ShipmentFulfillmentDetailsPreviousAttributes } from './types-74.js';
 import type { WebhookFulfillment } from './types-86.js';
 import type { InputValue } from '../runtime.js';
+import type { AcceptFulfillmentRequestInput } from './types-0.js';
 import type { CancelFulfillmentRequestInput } from './types-5.js';
 import type { CompleteFulfillmentRequestInput } from './types-8.js';
 import type { CreateFulfillmentRequestInput, CreateGiftCardFundingDispositionRequestInput } from './types-11.js';
@@ -38,153 +37,19 @@ import type {
     MarkFulfillmentReadyRequestInput
 } from './types-45.js';
 import type { ReleaseFulfillmentHoldRequestInput } from './types-67.js';
-import type { ScheduleFulfillmentRequestInput } from './types-73.js';
 import type { UpdateFulfillmentRequestInput } from './types-82.js';
-import type { ReturnDisposition, ReturnInspection, ReturnLineItem } from './types-69.js';
+import type { ResponseMeta, ReturnDisposition } from './types-68.js';
+import type { ReturnInspection, ReturnLineItem } from './types-69.js';
 import type { ReturnPolicy, ReturnPolicyRevision, ReturnReason, ReturnReceipt } from './types-70.js';
 import type { ReturnResolution, ReturnResource } from './types-71.js';
 import type { GiftCardRestriction } from './types-32.js';
 import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-49.js';
 import type {
-    GiftCardFundingSourceFlintManualPayment,
-    GiftCardFundingSourceFlintPayment,
     GiftCardFundingSourceGiftCardPurchaseRefundRecovery,
     GiftCardFundingSourceGiftCardRefund,
     GiftCardFundingSourceImport,
     GiftCardFundingSourceStoreCredit
 } from './types-31.js';
-export type FulfillmentRecipientPreviousAttributes = {
-    /**
-     * Postal address where the recipient receives the items. anyOf[1] (Value): {@link
-     * AddressPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "address"?: ((AddressPreviousAttributes) | (null));
-    /**
-     * Recipient's contact email address. anyOf[1] (Value): string. Recipient's contact email
-     * address. anyOf[2] (Value): null.
-     */
-    "email"?: ((string) | (null));
-    /**
-     * Instructions for handling the recipient's order. For a pickup that checkout creates, this is
-     * the note the buyer left for the store, such as the car to look for. anyOf[1] (Value):
-     * string. Instructions for handling the recipient's order. For a pickup that checkout creates,
-     * this is the note the buyer left for the store, such as the car to look for. anyOf[2]
-     * (Value): null.
-     */
-    "instructions"?: ((string) | (null));
-    /**
-     * Recipient's name for delivery or pickup. anyOf[1] (Value): string. Recipient's name for
-     * delivery or pickup. anyOf[2] (Value): null.
-     */
-    "name"?: ((string) | (null));
-    /**
-     * Recipient's contact phone number. anyOf[1] (Value): string. Recipient's contact phone
-     * number. anyOf[2] (Value): null.
-     */
-    "phone"?: ((string) | (null));
-};
-/**
- * Recipient details you supply when creating or updating a fulfillment: name, email, phone,
- * address, and handling instructions.
- */
-export type FulfillmentRecipientRequest = {
-    /**
-     * Postal address where the recipient receives the items. A complete postal address. State and
-     * postal_code are required for US addresses and optional for other countries. Send null or
-     * omit line2, state, and postal_code when the address has none.
-     */
-    "address"?: AddressRequest;
-    /** Recipient's contact email address. minLength: 1. */
-    "email"?: string;
-    /**
-     * Instructions for handling the recipient's order. For a pickup that checkout creates, this is
-     * the note the buyer left for the store, such as the car to look for. minLength: 1.
-     */
-    "instructions"?: string;
-    /**
-     * Recipient's name for delivery or pickup. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1.
-     */
-    "name"?: string;
-    /** Recipient's contact phone number. minLength: 1. */
-    "phone"?: string;
-};
-/**
- * Recipient details you supply when creating or updating a fulfillment: name, email, phone,
- * address, and handling instructions.
- */
-export type FulfillmentRecipientRequestInput = {
-    /**
-     * Postal address where the recipient receives the items. A complete postal address. State and
-     * postal_code are required for US addresses and optional for other countries. Send null or
-     * omit line2, state, and postal_code when the address has none.
-     */
-    "address"?: AddressRequestInput;
-    /** Recipient's contact email address. minLength: 1. */
-    "email"?: string;
-    /**
-     * Instructions for handling the recipient's order. For a pickup that checkout creates, this is
-     * the note the buyer left for the store, such as the car to look for. minLength: 1.
-     */
-    "instructions"?: string;
-    /**
-     * Recipient's name for delivery or pickup. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1.
-     */
-    "name"?: string;
-    /** Recipient's contact phone number. minLength: 1. */
-    "phone"?: string;
-};
-/** A response containing `Fulfillment` data. */
-export type FulfillmentResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. Work required to deliver
-     * an order's items.
-     */
-    "data": Fulfillment;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** Merchant fulfillment settings for approval and automatic shipment completion. */
-export type FulfillmentSettings = {
-    /**
-     * Whether a new fulfillment must be accepted before it can move into preparation, movement, or
-     * completion. Defaults to false.
-     */
-    "approval_required"?: boolean;
-    /**
-     * Patch object: fields you send are applied, fields you omit are unchanged. Controls automatic
-     * completion of dispatched shipment fulfillments. Patch object: fields you send are applied,
-     * fields you omit are unchanged. Controls when Flint marks a dispatched shipment delivered
-     * automatically. minProperties: 1.
-     */
-    "automatic_shipment_completion"?: AutomaticShipmentCompletionSettings;
-};
-/** Merchant fulfillment settings for approval and automatic shipment completion. */
-export type FulfillmentSettingsRequestInput = {
-    /**
-     * Whether a new fulfillment must be accepted before it can move into preparation, movement, or
-     * completion. Defaults to false.
-     */
-    "approval_required"?: boolean;
-    /**
-     * Patch object: fields you send are applied, fields you omit are unchanged. Controls automatic
-     * completion of dispatched shipment fulfillments. Patch object: fields you send are applied,
-     * fields you omit are unchanged. Controls when Flint marks a dispatched shipment delivered
-     * automatically. minProperties: 1.
-     */
-    "automatic_shipment_completion"?: AutomaticShipmentCompletionSettingsRequestInput;
-};
 /** The `single_package` variant of `FulfillmentPackagingInput`. */
 export type FulfillmentSinglePackageRequest = ({
     /**
@@ -228,31 +93,30 @@ export type FulfillmentSinglePackageRequest = ({
      * [].external_system (Optional): string. Name of the external system that
      * external_reference_id belongs to. External references are not unique. Use Idempotency-Key
      * for retries. minLength: 1. [].items (Required): Array of {@link CreatePackageItemRequest}.
-     * Independent package-item collection. Required when status is shipped unless
-     * pack_fulfillment_items is true. Inline creation uses the child-create shape and commits
-     * atomically; edit items through the package item routes after creation. Each order line and
-     * bundle component pair may appear once. minItems: 1. maxItems: 100. [].items[] (Value):
-     * {@link CreatePackageItemRequest}. The request body for: Create package item. [].label_url
-     * (Optional): string. HTTPS shipping-label URL supplied by your integration. Non-Flint URLs
-     * require external_system for provenance. Flint does not host the label file. minLength: 1.
-     * [].metadata (Optional): {@link MetadataMap}. Caller-owned metadata. Values can't be empty
-     * strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot be
-     * written through the public API. Caller-owned key-value data for a new or replaced map. Omit
-     * it for no metadata. Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points, values
-     * are 1 to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8 bytes.
-     * Values can't be empty strings, and keys starting with flint_ are reserved for Flint.
-     * maxProperties: 50. [].pack_fulfillment_items (Optional): boolean. Put every item in the
-     * fulfillment into this outbound package. Use with status shipped and a single package. Omit
-     * items. Value enum: true. [].return_line_items (Optional): Array of {@link
-     * ReturnResolutionLineItemRequest}. Required for a package on a return shipment: allocates
-     * quantities from the shipment's return_line_items to this parcel. Rejected on outbound
-     * shipments. [].return_line_items[] (Value): {@link ReturnResolutionLineItemRequest}. A Return
-     * line and the quantity to place in a return shipment or package. The enclosing Return or
-     * shipment determines its parent. [].service_code (Optional): string. Carrier's code for the
-     * shipping service used. minLength: 1. [].shipped_at (Optional): string. Package handoff time.
-     * Defaults to request time. Only allowed with status shipped. Format: date-time. minLength: 1.
-     * Example: "2026-08-02T16:00:00Z". [].status (Required): string. Outbound packages can start
-     * as created or shipped. Return packages must start as created, omit items, and include
+     * Independent package-item collection. Required when status is shipped. Inline creation uses
+     * the child-create shape and commits atomically; edit items through the package item routes
+     * after creation. Each order line and bundle component pair may appear once. There is no fixed
+     * entry limit: to ship a whole fulfillment in one package, list every entry of its line_items
+     * at its quantity. minItems: 1. [].items[] (Value): {@link CreatePackageItemRequest}. The
+     * request body for: Create package item. [].label_url (Optional): string. HTTPS shipping-label
+     * URL supplied by your integration. Non-Flint URLs require external_system for provenance.
+     * Flint does not host the label file. minLength: 1. [].metadata (Optional): {@link
+     * MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting with
+     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
+     * API. Caller-owned key-value data for a new or replaced map. Omit it for no metadata. Up to
+     * 50 key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
+     * points, and keys plus values total at most 32768 UTF-8 bytes. Values can't be empty strings,
+     * and keys starting with flint_ are reserved for Flint. maxProperties: 50.
+     * [].return_line_items (Optional): Array of {@link ReturnResolutionLineItemRequest}. Required
+     * for a package on a return shipment: allocates quantities from the shipment's
+     * return_line_items to this parcel. Rejected on outbound shipments. [].return_line_items[]
+     * (Value): {@link ReturnResolutionLineItemRequest}. A Return line and the quantity to place in
+     * a return shipment or package. The enclosing Return or shipment determines its parent.
+     * [].service_code (Optional): string. Carrier's code for the shipping service used. minLength:
+     * 1. [].shipped_at (Optional): string. Package handoff time. Defaults to request time. Only
+     * allowed with status shipped. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z". [].status (Required): string. Outbound packages can start as created
+     * or shipped. Return packages must start as created, omit items, and include
      * return_line_items. Use mark_shipped after the buyer hands over the return package. Value
      * enum: "created", "shipped". [].status_reason (Optional): string. Additional explanation of
      * the package's starting status. minLength: 1. [].tracking_number (Optional): string. Carrier
@@ -268,11 +132,12 @@ export type FulfillmentSinglePackageRequest = ({
      */
     "packages"?: Array<({
         /**
-         * Independent package-item collection. Required when status is shipped unless
-         * pack_fulfillment_items is true. Inline creation uses the child-create shape and commits
-         * atomically; edit items through the package item routes after creation. Each order line
-         * and bundle component pair may appear once. minItems: 1. maxItems: 100. [] (Value):
-         * {@link CreatePackageItemRequest}. The request body for: Create package item.
+         * Independent package-item collection. Required when status is shipped. Inline creation
+         * uses the child-create shape and commits atomically; edit items through the package item
+         * routes after creation. Each order line and bundle component pair may appear once. There
+         * is no fixed entry limit: to ship a whole fulfillment in one package, list every entry of
+         * its line_items at its quantity. minItems: 1. [] (Value): {@link
+         * CreatePackageItemRequest}. The request body for: Create package item.
          */
         "items": Array<CreatePackageItemRequest>;
     })
@@ -324,24 +189,23 @@ export type FulfillmentSinglePackageRequestInput = ({
      * external_reference_id belongs to. External references are not unique. Use Idempotency-Key
      * for retries. minLength: 1. [].items (Required): Array of {@link
      * CreatePackageItemRequestInput}. Independent package-item collection. Required when status is
-     * shipped unless pack_fulfillment_items is true. Inline creation uses the child-create shape
-     * and commits atomically; edit items through the package item routes after creation. Each
-     * order line and bundle component pair may appear once. minItems: 1. maxItems: 100. [].items[]
-     * (Value): {@link CreatePackageItemRequestInput}. The request body for: Create package item.
-     * [].label_url (Optional): string. HTTPS shipping-label URL supplied by your integration.
-     * Non-Flint URLs require external_system for provenance. Flint does not host the label file.
-     * minLength: 1. [].metadata (Optional): {@link MetadataRequestInput}. Caller-owned metadata.
-     * Values can't be empty strings. Keys starting with flint_ are reserved for Flint, are not
-     * returned, and cannot be written through the public API. Caller-owned key-value data for a
-     * new or replaced map. Omit it for no metadata. Up to 50 key-value pairs. Keys are 1 to 256
-     * Unicode code points, values are 1 to 4096 Unicode code points, and keys plus values total at
-     * most 32768 UTF-8 bytes. Values can't be empty strings, and keys starting with flint_ are
-     * reserved for Flint. maxProperties: 50. [].pack_fulfillment_items (Optional): boolean. Put
-     * every item in the fulfillment into this outbound package. Use with status shipped and a
-     * single package. Omit items. Value enum: true. [].return_line_items (Optional): Array of
-     * {@link ReturnShipmentLineItemAllocationRequestInput}. Required for a package on a return
-     * shipment: allocates quantities from the shipment's return_line_items to this parcel.
-     * Rejected on outbound shipments. [].return_line_items[] (Value): {@link
+     * shipped. Inline creation uses the child-create shape and commits atomically; edit items
+     * through the package item routes after creation. Each order line and bundle component pair
+     * may appear once. There is no fixed entry limit: to ship a whole fulfillment in one package,
+     * list every entry of its line_items at its quantity. minItems: 1. [].items[] (Value): {@link
+     * CreatePackageItemRequestInput}. The request body for: Create package item. [].label_url
+     * (Optional): string. HTTPS shipping-label URL supplied by your integration. Non-Flint URLs
+     * require external_system for provenance. Flint does not host the label file. minLength: 1.
+     * [].metadata (Optional): {@link MetadataRequestInput}. Caller-owned metadata. Values can't be
+     * empty strings. Keys starting with flint_ are reserved for Flint, are not returned, and
+     * cannot be written through the public API. Caller-owned key-value data for a new or replaced
+     * map. Omit it for no metadata. Up to 50 key-value pairs. Keys are 1 to 256 Unicode code
+     * points, values are 1 to 4096 Unicode code points, and keys plus values total at most 32768
+     * UTF-8 bytes. Values can't be empty strings, and keys starting with flint_ are reserved for
+     * Flint. maxProperties: 50. [].return_line_items (Optional): Array of {@link
+     * ReturnShipmentLineItemAllocationRequestInput}. Required for a package on a return shipment:
+     * allocates quantities from the shipment's return_line_items to this parcel. Rejected on
+     * outbound shipments. [].return_line_items[] (Value): {@link
      * ReturnShipmentLineItemAllocationRequestInput}. A Return line and the quantity to place in a
      * return shipment or package. The enclosing Return or shipment determines its parent.
      * [].service_code (Optional): string. Carrier's code for the shipping service used. minLength:
@@ -364,11 +228,12 @@ export type FulfillmentSinglePackageRequestInput = ({
      */
     "packages"?: Array<({
         /**
-         * Independent package-item collection. Required when status is shipped unless
-         * pack_fulfillment_items is true. Inline creation uses the child-create shape and commits
-         * atomically; edit items through the package item routes after creation. Each order line
-         * and bundle component pair may appear once. minItems: 1. maxItems: 100. [] (Value):
-         * {@link CreatePackageItemRequestInput}. The request body for: Create package item.
+         * Independent package-item collection. Required when status is shipped. Inline creation
+         * uses the child-create shape and commits atomically; edit items through the package item
+         * routes after creation. Each order line and bundle component pair may appear once. There
+         * is no fixed entry limit: to ship a whole fulfillment in one package, list every entry of
+         * its line_items at its quantity. minItems: 1. [] (Value): {@link
+         * CreatePackageItemRequestInput}. The request body for: Create package item.
          */
         "items": Array<CreatePackageItemRequestInput>;
     })
@@ -748,35 +613,36 @@ export type FulfillmentUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookE
      * null. previous_attributes.status (Optional): string or null. Current fulfillment lifecycle
      * status. Read supported_actions for available transitions. - `pending`: Work has not started
      * and has not been accepted. Approval may be required before work can begin. - `accepted`: The
-     * provider accepted the fulfillment; work has not started. - `on_hold`: Work is paused.
-     * Release the hold to restore active_hold.previous_status, or use a supported forward action.
-     * - `in_progress`: Work has started and is not yet ready or complete. - `ready`: The
-     * fulfillment is ready for pickup, handoff, or completion. - `completed`: All fulfillment work
-     * completed successfully. - `canceled`: The fulfillment was intentionally canceled and will
-     * not continue. - `failed`: The fulfillment could not be completed. Resolve the recorded
-     * reason before creating replacement work. - `scheduled`: The fulfillment is scheduled for its
-     * recorded service or pickup window. - `preparing`: Warehouse or provider preparation is
-     * underway. - `picked`: The assigned items have been picked. - `packed`: The assigned items
-     * have been packed. - `dispatched`: The fulfillment left its origin for delivery or handoff. -
-     * `no_show`: A service appointment was missed. Read outcome for the recorded reason. Value
-     * enum: "pending", "accepted", "on_hold", "in_progress", "ready", "completed", "canceled",
-     * "failed", "scheduled", "preparing", "picked", "packed", "dispatched", "no_show".
-     * previous_attributes.status.anyOf[1] (Value): string. Current fulfillment lifecycle status.
-     * Read supported_actions for available transitions. - `pending`: Work has not started and has
-     * not been accepted. Approval may be required before work can begin. - `accepted`: The
-     * provider accepted the fulfillment; work has not started. - `on_hold`: Work is paused.
-     * Release the hold to restore active_hold.previous_status, or use a supported forward action.
-     * - `in_progress`: Work has started and is not yet ready or complete. - `ready`: The
-     * fulfillment is ready for pickup, handoff, or completion. - `completed`: All fulfillment work
-     * completed successfully. - `canceled`: The fulfillment was intentionally canceled and will
-     * not continue. - `failed`: The fulfillment could not be completed. Resolve the recorded
-     * reason before creating replacement work. - `scheduled`: The fulfillment is scheduled for its
-     * recorded service or pickup window. - `preparing`: Warehouse or provider preparation is
-     * underway. - `picked`: The assigned items have been picked. - `packed`: The assigned items
-     * have been packed. - `dispatched`: The fulfillment left its origin for delivery or handoff. -
-     * `no_show`: A service appointment was missed. Read outcome for the recorded reason. Value
-     * enum: "pending", "accepted", "on_hold", "in_progress", "ready", "completed", "canceled",
-     * "failed", "scheduled", "preparing", "picked", "packed", "dispatched", "no_show".
+     * provider accepted the fulfillment; work has not started. - `on_hold`: A status hold paused
+     * work. Release it to restore active_hold.previous_status, or use a supported forward action.
+     * Refund holds do not set this status. - `in_progress`: Work has started and is not yet ready
+     * or complete. - `ready`: The fulfillment is ready for pickup, handoff, or completion. -
+     * `completed`: All fulfillment work completed successfully. - `canceled`: The fulfillment was
+     * intentionally canceled and will not continue. - `failed`: The fulfillment could not be
+     * completed. Resolve the recorded reason before creating replacement work. - `scheduled`: The
+     * fulfillment is scheduled for its recorded service or pickup window. - `preparing`: Warehouse
+     * or provider preparation is underway. - `picked`: The assigned items have been picked. -
+     * `packed`: The assigned items have been packed. - `dispatched`: The fulfillment left its
+     * origin for delivery or handoff. - `no_show`: A service appointment was missed. Read outcome
+     * for the recorded reason. Value enum: "pending", "accepted", "on_hold", "in_progress",
+     * "ready", "completed", "canceled", "failed", "scheduled", "preparing", "picked", "packed",
+     * "dispatched", "no_show". previous_attributes.status.anyOf[1] (Value): string. Current
+     * fulfillment lifecycle status. Read supported_actions for available transitions. - `pending`:
+     * Work has not started and has not been accepted. Approval may be required before work can
+     * begin. - `accepted`: The provider accepted the fulfillment; work has not started. -
+     * `on_hold`: A status hold paused work. Release it to restore active_hold.previous_status, or
+     * use a supported forward action. Refund holds do not set this status. - `in_progress`: Work
+     * has started and is not yet ready or complete. - `ready`: The fulfillment is ready for
+     * pickup, handoff, or completion. - `completed`: All fulfillment work completed successfully.
+     * - `canceled`: The fulfillment was intentionally canceled and will not continue. - `failed`:
+     * The fulfillment could not be completed. Resolve the recorded reason before creating
+     * replacement work. - `scheduled`: The fulfillment is scheduled for its recorded service or
+     * pickup window. - `preparing`: Warehouse or provider preparation is underway. - `picked`: The
+     * assigned items have been picked. - `packed`: The assigned items have been packed. -
+     * `dispatched`: The fulfillment left its origin for delivery or handoff. - `no_show`: A
+     * service appointment was missed. Read outcome for the recorded reason. Value enum: "pending",
+     * "accepted", "on_hold", "in_progress", "ready", "completed", "canceled", "failed",
+     * "scheduled", "preparing", "picked", "packed", "dispatched", "no_show".
      * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.supported_actions
      * (Optional): Array of string or null. Read-only lifecycle actions accepted now, based on the
      * fulfillment, its order payment status, holds, and shipment progress. Empty when none are
@@ -986,51 +852,52 @@ export type FulfillmentUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookE
          * (Optional): string or null. Current fulfillment lifecycle status. Read supported_actions
          * for available transitions. - `pending`: Work has not started and has not been accepted.
          * Approval may be required before work can begin. - `accepted`: The provider accepted the
-         * fulfillment; work has not started. - `on_hold`: Work is paused. Release the hold to
-         * restore active_hold.previous_status, or use a supported forward action. - `in_progress`:
-         * Work has started and is not yet ready or complete. - `ready`: The fulfillment is ready
-         * for pickup, handoff, or completion. - `completed`: All fulfillment work completed
-         * successfully. - `canceled`: The fulfillment was intentionally canceled and will not
-         * continue. - `failed`: The fulfillment could not be completed. Resolve the recorded
-         * reason before creating replacement work. - `scheduled`: The fulfillment is scheduled for
-         * its recorded service or pickup window. - `preparing`: Warehouse or provider preparation
-         * is underway. - `picked`: The assigned items have been picked. - `packed`: The assigned
-         * items have been packed. - `dispatched`: The fulfillment left its origin for delivery or
-         * handoff. - `no_show`: A service appointment was missed. Read outcome for the recorded
-         * reason. Value enum: "pending", "accepted", "on_hold", "in_progress", "ready",
-         * "completed", "canceled", "failed", "scheduled", "preparing", "picked", "packed",
-         * "dispatched", "no_show". status.anyOf[1] (Value): string. Current fulfillment lifecycle
-         * status. Read supported_actions for available transitions. - `pending`: Work has not
-         * started and has not been accepted. Approval may be required before work can begin. -
-         * `accepted`: The provider accepted the fulfillment; work has not started. - `on_hold`:
-         * Work is paused. Release the hold to restore active_hold.previous_status, or use a
-         * supported forward action. - `in_progress`: Work has started and is not yet ready or
-         * complete. - `ready`: The fulfillment is ready for pickup, handoff, or completion. -
-         * `completed`: All fulfillment work completed successfully. - `canceled`: The fulfillment
-         * was intentionally canceled and will not continue. - `failed`: The fulfillment could not
-         * be completed. Resolve the recorded reason before creating replacement work. -
-         * `scheduled`: The fulfillment is scheduled for its recorded service or pickup window. -
-         * `preparing`: Warehouse or provider preparation is underway. - `picked`: The assigned
-         * items have been picked. - `packed`: The assigned items have been packed. - `dispatched`:
-         * The fulfillment left its origin for delivery or handoff. - `no_show`: A service
-         * appointment was missed. Read outcome for the recorded reason. Value enum: "pending",
-         * "accepted", "on_hold", "in_progress", "ready", "completed", "canceled", "failed",
-         * "scheduled", "preparing", "picked", "packed", "dispatched", "no_show". status.anyOf[2]
-         * (Value): null. supported_actions (Optional): Array of string or null. Read-only
-         * lifecycle actions accepted now, based on the fulfillment, its order payment status,
-         * holds, and shipment progress. Empty when none are available. Values name the verb route
-         * with hyphens replaced by underscores. Always present with merchant credentials. [] enum:
-         * "accept", "cancel", "complete", "dispatch", "fail", "hold", "mark_no_show",
-         * "mark_packed", "mark_picked", "mark_preparing", "mark_ready", "release_hold",
-         * "schedule", "start". supported_actions.anyOf[1] (Value): Array of string. Read-only
-         * lifecycle actions accepted now, based on the fulfillment, its order payment status,
-         * holds, and shipment progress. Empty when none are available. Values name the verb route
-         * with hyphens replaced by underscores. Always present with merchant credentials. [] enum:
-         * "accept", "cancel", "complete", "dispatch", "fail", "hold", "mark_no_show",
-         * "mark_packed", "mark_picked", "mark_preparing", "mark_ready", "release_hold",
-         * "schedule", "start". supported_actions.anyOf[1][] (Value): string. Value enum: "accept",
+         * fulfillment; work has not started. - `on_hold`: A status hold paused work. Release it to
+         * restore active_hold.previous_status, or use a supported forward action. Refund holds do
+         * not set this status. - `in_progress`: Work has started and is not yet ready or complete.
+         * - `ready`: The fulfillment is ready for pickup, handoff, or completion. - `completed`:
+         * All fulfillment work completed successfully. - `canceled`: The fulfillment was
+         * intentionally canceled and will not continue. - `failed`: The fulfillment could not be
+         * completed. Resolve the recorded reason before creating replacement work. - `scheduled`:
+         * The fulfillment is scheduled for its recorded service or pickup window. - `preparing`:
+         * Warehouse or provider preparation is underway. - `picked`: The assigned items have been
+         * picked. - `packed`: The assigned items have been packed. - `dispatched`: The fulfillment
+         * left its origin for delivery or handoff. - `no_show`: A service appointment was missed.
+         * Read outcome for the recorded reason. Value enum: "pending", "accepted", "on_hold",
+         * "in_progress", "ready", "completed", "canceled", "failed", "scheduled", "preparing",
+         * "picked", "packed", "dispatched", "no_show". status.anyOf[1] (Value): string. Current
+         * fulfillment lifecycle status. Read supported_actions for available transitions. -
+         * `pending`: Work has not started and has not been accepted. Approval may be required
+         * before work can begin. - `accepted`: The provider accepted the fulfillment; work has not
+         * started. - `on_hold`: A status hold paused work. Release it to restore
+         * active_hold.previous_status, or use a supported forward action. Refund holds do not set
+         * this status. - `in_progress`: Work has started and is not yet ready or complete. -
+         * `ready`: The fulfillment is ready for pickup, handoff, or completion. - `completed`: All
+         * fulfillment work completed successfully. - `canceled`: The fulfillment was intentionally
+         * canceled and will not continue. - `failed`: The fulfillment could not be completed.
+         * Resolve the recorded reason before creating replacement work. - `scheduled`: The
+         * fulfillment is scheduled for its recorded service or pickup window. - `preparing`:
+         * Warehouse or provider preparation is underway. - `picked`: The assigned items have been
+         * picked. - `packed`: The assigned items have been packed. - `dispatched`: The fulfillment
+         * left its origin for delivery or handoff. - `no_show`: A service appointment was missed.
+         * Read outcome for the recorded reason. Value enum: "pending", "accepted", "on_hold",
+         * "in_progress", "ready", "completed", "canceled", "failed", "scheduled", "preparing",
+         * "picked", "packed", "dispatched", "no_show". status.anyOf[2] (Value): null.
+         * supported_actions (Optional): Array of string or null. Read-only lifecycle actions
+         * accepted now, based on the fulfillment, its order payment status, holds, and shipment
+         * progress. Empty when none are available. Values name the verb route with hyphens
+         * replaced by underscores. Always present with merchant credentials. [] enum: "accept",
          * "cancel", "complete", "dispatch", "fail", "hold", "mark_no_show", "mark_packed",
          * "mark_picked", "mark_preparing", "mark_ready", "release_hold", "schedule", "start".
+         * supported_actions.anyOf[1] (Value): Array of string. Read-only lifecycle actions
+         * accepted now, based on the fulfillment, its order payment status, holds, and shipment
+         * progress. Empty when none are available. Values name the verb route with hyphens
+         * replaced by underscores. Always present with merchant credentials. [] enum: "accept",
+         * "cancel", "complete", "dispatch", "fail", "hold", "mark_no_show", "mark_packed",
+         * "mark_picked", "mark_preparing", "mark_ready", "release_hold", "schedule", "start".
+         * supported_actions.anyOf[1][] (Value): string. Value enum: "accept", "cancel",
+         * "complete", "dispatch", "fail", "hold", "mark_no_show", "mark_packed", "mark_picked",
+         * "mark_preparing", "mark_ready", "release_hold", "schedule", "start".
          * supported_actions.anyOf[2] (Value): null. terminal_at (Optional): string or null. When
          * the fulfillment entered a terminal state: completed, canceled, failed, or no_show. This
          * records the state transition; completed_at records completion evidence supplied for the
@@ -1294,26 +1161,27 @@ export type FulfillmentUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookE
              * Current fulfillment lifecycle status. Read supported_actions for available
              * transitions. - `pending`: Work has not started and has not been accepted. Approval
              * may be required before work can begin. - `accepted`: The provider accepted the
-             * fulfillment; work has not started. - `on_hold`: Work is paused. Release the hold to
-             * restore active_hold.previous_status, or use a supported forward action. -
-             * `in_progress`: Work has started and is not yet ready or complete. - `ready`: The
-             * fulfillment is ready for pickup, handoff, or completion. - `completed`: All
-             * fulfillment work completed successfully. - `canceled`: The fulfillment was
-             * intentionally canceled and will not continue. - `failed`: The fulfillment could not
-             * be completed. Resolve the recorded reason before creating replacement work. -
-             * `scheduled`: The fulfillment is scheduled for its recorded service or pickup window.
-             * - `preparing`: Warehouse or provider preparation is underway. - `picked`: The
-             * assigned items have been picked. - `packed`: The assigned items have been packed. -
-             * `dispatched`: The fulfillment left its origin for delivery or handoff. - `no_show`:
-             * A service appointment was missed. Read outcome for the recorded reason. Value enum:
-             * "pending", "accepted", "on_hold", "in_progress", "ready", "completed", "canceled",
-             * "failed", "scheduled", "preparing", "picked", "packed", "dispatched", "no_show".
-             * anyOf[1] (Value): string. Current fulfillment lifecycle status. Read
-             * supported_actions for available transitions. - `pending`: Work has not started and
-             * has not been accepted. Approval may be required before work can begin. - `accepted`:
-             * The provider accepted the fulfillment; work has not started. - `on_hold`: Work is
-             * paused. Release the hold to restore active_hold.previous_status, or use a supported
-             * forward action. - `in_progress`: Work has started and is not yet ready or complete.
+             * fulfillment; work has not started. - `on_hold`: A status hold paused work. Release
+             * it to restore active_hold.previous_status, or use a supported forward action. Refund
+             * holds do not set this status. - `in_progress`: Work has started and is not yet ready
+             * or complete. - `ready`: The fulfillment is ready for pickup, handoff, or completion.
+             * - `completed`: All fulfillment work completed successfully. - `canceled`: The
+             * fulfillment was intentionally canceled and will not continue. - `failed`: The
+             * fulfillment could not be completed. Resolve the recorded reason before creating
+             * replacement work. - `scheduled`: The fulfillment is scheduled for its recorded
+             * service or pickup window. - `preparing`: Warehouse or provider preparation is
+             * underway. - `picked`: The assigned items have been picked. - `packed`: The assigned
+             * items have been packed. - `dispatched`: The fulfillment left its origin for delivery
+             * or handoff. - `no_show`: A service appointment was missed. Read outcome for the
+             * recorded reason. Value enum: "pending", "accepted", "on_hold", "in_progress",
+             * "ready", "completed", "canceled", "failed", "scheduled", "preparing", "picked",
+             * "packed", "dispatched", "no_show". anyOf[1] (Value): string. Current fulfillment
+             * lifecycle status. Read supported_actions for available transitions. - `pending`:
+             * Work has not started and has not been accepted. Approval may be required before work
+             * can begin. - `accepted`: The provider accepted the fulfillment; work has not
+             * started. - `on_hold`: A status hold paused work. Release it to restore
+             * active_hold.previous_status, or use a supported forward action. Refund holds do not
+             * set this status. - `in_progress`: Work has started and is not yet ready or complete.
              * - `ready`: The fulfillment is ready for pickup, handoff, or completion. -
              * `completed`: All fulfillment work completed successfully. - `canceled`: The
              * fulfillment was intentionally canceled and will not continue. - `failed`: The
@@ -1642,35 +1510,36 @@ export type FulfillmentUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope &
      * null. previous_attributes.status (Optional): string or null. Current fulfillment lifecycle
      * status. Read supported_actions for available transitions. - `pending`: Work has not started
      * and has not been accepted. Approval may be required before work can begin. - `accepted`: The
-     * provider accepted the fulfillment; work has not started. - `on_hold`: Work is paused.
-     * Release the hold to restore active_hold.previous_status, or use a supported forward action.
-     * - `in_progress`: Work has started and is not yet ready or complete. - `ready`: The
-     * fulfillment is ready for pickup, handoff, or completion. - `completed`: All fulfillment work
-     * completed successfully. - `canceled`: The fulfillment was intentionally canceled and will
-     * not continue. - `failed`: The fulfillment could not be completed. Resolve the recorded
-     * reason before creating replacement work. - `scheduled`: The fulfillment is scheduled for its
-     * recorded service or pickup window. - `preparing`: Warehouse or provider preparation is
-     * underway. - `picked`: The assigned items have been picked. - `packed`: The assigned items
-     * have been packed. - `dispatched`: The fulfillment left its origin for delivery or handoff. -
-     * `no_show`: A service appointment was missed. Read outcome for the recorded reason. Value
-     * enum: "pending", "accepted", "on_hold", "in_progress", "ready", "completed", "canceled",
-     * "failed", "scheduled", "preparing", "picked", "packed", "dispatched", "no_show".
-     * previous_attributes.status.anyOf[1] (Value): string. Current fulfillment lifecycle status.
-     * Read supported_actions for available transitions. - `pending`: Work has not started and has
-     * not been accepted. Approval may be required before work can begin. - `accepted`: The
-     * provider accepted the fulfillment; work has not started. - `on_hold`: Work is paused.
-     * Release the hold to restore active_hold.previous_status, or use a supported forward action.
-     * - `in_progress`: Work has started and is not yet ready or complete. - `ready`: The
-     * fulfillment is ready for pickup, handoff, or completion. - `completed`: All fulfillment work
-     * completed successfully. - `canceled`: The fulfillment was intentionally canceled and will
-     * not continue. - `failed`: The fulfillment could not be completed. Resolve the recorded
-     * reason before creating replacement work. - `scheduled`: The fulfillment is scheduled for its
-     * recorded service or pickup window. - `preparing`: Warehouse or provider preparation is
-     * underway. - `picked`: The assigned items have been picked. - `packed`: The assigned items
-     * have been packed. - `dispatched`: The fulfillment left its origin for delivery or handoff. -
-     * `no_show`: A service appointment was missed. Read outcome for the recorded reason. Value
-     * enum: "pending", "accepted", "on_hold", "in_progress", "ready", "completed", "canceled",
-     * "failed", "scheduled", "preparing", "picked", "packed", "dispatched", "no_show".
+     * provider accepted the fulfillment; work has not started. - `on_hold`: A status hold paused
+     * work. Release it to restore active_hold.previous_status, or use a supported forward action.
+     * Refund holds do not set this status. - `in_progress`: Work has started and is not yet ready
+     * or complete. - `ready`: The fulfillment is ready for pickup, handoff, or completion. -
+     * `completed`: All fulfillment work completed successfully. - `canceled`: The fulfillment was
+     * intentionally canceled and will not continue. - `failed`: The fulfillment could not be
+     * completed. Resolve the recorded reason before creating replacement work. - `scheduled`: The
+     * fulfillment is scheduled for its recorded service or pickup window. - `preparing`: Warehouse
+     * or provider preparation is underway. - `picked`: The assigned items have been picked. -
+     * `packed`: The assigned items have been packed. - `dispatched`: The fulfillment left its
+     * origin for delivery or handoff. - `no_show`: A service appointment was missed. Read outcome
+     * for the recorded reason. Value enum: "pending", "accepted", "on_hold", "in_progress",
+     * "ready", "completed", "canceled", "failed", "scheduled", "preparing", "picked", "packed",
+     * "dispatched", "no_show". previous_attributes.status.anyOf[1] (Value): string. Current
+     * fulfillment lifecycle status. Read supported_actions for available transitions. - `pending`:
+     * Work has not started and has not been accepted. Approval may be required before work can
+     * begin. - `accepted`: The provider accepted the fulfillment; work has not started. -
+     * `on_hold`: A status hold paused work. Release it to restore active_hold.previous_status, or
+     * use a supported forward action. Refund holds do not set this status. - `in_progress`: Work
+     * has started and is not yet ready or complete. - `ready`: The fulfillment is ready for
+     * pickup, handoff, or completion. - `completed`: All fulfillment work completed successfully.
+     * - `canceled`: The fulfillment was intentionally canceled and will not continue. - `failed`:
+     * The fulfillment could not be completed. Resolve the recorded reason before creating
+     * replacement work. - `scheduled`: The fulfillment is scheduled for its recorded service or
+     * pickup window. - `preparing`: Warehouse or provider preparation is underway. - `picked`: The
+     * assigned items have been picked. - `packed`: The assigned items have been packed. -
+     * `dispatched`: The fulfillment left its origin for delivery or handoff. - `no_show`: A
+     * service appointment was missed. Read outcome for the recorded reason. Value enum: "pending",
+     * "accepted", "on_hold", "in_progress", "ready", "completed", "canceled", "failed",
+     * "scheduled", "preparing", "picked", "packed", "dispatched", "no_show".
      * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.supported_actions
      * (Optional): Array of string or null. Read-only lifecycle actions accepted now, based on the
      * fulfillment, its order payment status, holds, and shipment progress. Empty when none are
@@ -1880,51 +1749,52 @@ export type FulfillmentUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope &
          * (Optional): string or null. Current fulfillment lifecycle status. Read supported_actions
          * for available transitions. - `pending`: Work has not started and has not been accepted.
          * Approval may be required before work can begin. - `accepted`: The provider accepted the
-         * fulfillment; work has not started. - `on_hold`: Work is paused. Release the hold to
-         * restore active_hold.previous_status, or use a supported forward action. - `in_progress`:
-         * Work has started and is not yet ready or complete. - `ready`: The fulfillment is ready
-         * for pickup, handoff, or completion. - `completed`: All fulfillment work completed
-         * successfully. - `canceled`: The fulfillment was intentionally canceled and will not
-         * continue. - `failed`: The fulfillment could not be completed. Resolve the recorded
-         * reason before creating replacement work. - `scheduled`: The fulfillment is scheduled for
-         * its recorded service or pickup window. - `preparing`: Warehouse or provider preparation
-         * is underway. - `picked`: The assigned items have been picked. - `packed`: The assigned
-         * items have been packed. - `dispatched`: The fulfillment left its origin for delivery or
-         * handoff. - `no_show`: A service appointment was missed. Read outcome for the recorded
-         * reason. Value enum: "pending", "accepted", "on_hold", "in_progress", "ready",
-         * "completed", "canceled", "failed", "scheduled", "preparing", "picked", "packed",
-         * "dispatched", "no_show". status.anyOf[1] (Value): string. Current fulfillment lifecycle
-         * status. Read supported_actions for available transitions. - `pending`: Work has not
-         * started and has not been accepted. Approval may be required before work can begin. -
-         * `accepted`: The provider accepted the fulfillment; work has not started. - `on_hold`:
-         * Work is paused. Release the hold to restore active_hold.previous_status, or use a
-         * supported forward action. - `in_progress`: Work has started and is not yet ready or
-         * complete. - `ready`: The fulfillment is ready for pickup, handoff, or completion. -
-         * `completed`: All fulfillment work completed successfully. - `canceled`: The fulfillment
-         * was intentionally canceled and will not continue. - `failed`: The fulfillment could not
-         * be completed. Resolve the recorded reason before creating replacement work. -
-         * `scheduled`: The fulfillment is scheduled for its recorded service or pickup window. -
-         * `preparing`: Warehouse or provider preparation is underway. - `picked`: The assigned
-         * items have been picked. - `packed`: The assigned items have been packed. - `dispatched`:
-         * The fulfillment left its origin for delivery or handoff. - `no_show`: A service
-         * appointment was missed. Read outcome for the recorded reason. Value enum: "pending",
-         * "accepted", "on_hold", "in_progress", "ready", "completed", "canceled", "failed",
-         * "scheduled", "preparing", "picked", "packed", "dispatched", "no_show". status.anyOf[2]
-         * (Value): null. supported_actions (Optional): Array of string or null. Read-only
-         * lifecycle actions accepted now, based on the fulfillment, its order payment status,
-         * holds, and shipment progress. Empty when none are available. Values name the verb route
-         * with hyphens replaced by underscores. Always present with merchant credentials. [] enum:
-         * "accept", "cancel", "complete", "dispatch", "fail", "hold", "mark_no_show",
-         * "mark_packed", "mark_picked", "mark_preparing", "mark_ready", "release_hold",
-         * "schedule", "start". supported_actions.anyOf[1] (Value): Array of string. Read-only
-         * lifecycle actions accepted now, based on the fulfillment, its order payment status,
-         * holds, and shipment progress. Empty when none are available. Values name the verb route
-         * with hyphens replaced by underscores. Always present with merchant credentials. [] enum:
-         * "accept", "cancel", "complete", "dispatch", "fail", "hold", "mark_no_show",
-         * "mark_packed", "mark_picked", "mark_preparing", "mark_ready", "release_hold",
-         * "schedule", "start". supported_actions.anyOf[1][] (Value): string. Value enum: "accept",
+         * fulfillment; work has not started. - `on_hold`: A status hold paused work. Release it to
+         * restore active_hold.previous_status, or use a supported forward action. Refund holds do
+         * not set this status. - `in_progress`: Work has started and is not yet ready or complete.
+         * - `ready`: The fulfillment is ready for pickup, handoff, or completion. - `completed`:
+         * All fulfillment work completed successfully. - `canceled`: The fulfillment was
+         * intentionally canceled and will not continue. - `failed`: The fulfillment could not be
+         * completed. Resolve the recorded reason before creating replacement work. - `scheduled`:
+         * The fulfillment is scheduled for its recorded service or pickup window. - `preparing`:
+         * Warehouse or provider preparation is underway. - `picked`: The assigned items have been
+         * picked. - `packed`: The assigned items have been packed. - `dispatched`: The fulfillment
+         * left its origin for delivery or handoff. - `no_show`: A service appointment was missed.
+         * Read outcome for the recorded reason. Value enum: "pending", "accepted", "on_hold",
+         * "in_progress", "ready", "completed", "canceled", "failed", "scheduled", "preparing",
+         * "picked", "packed", "dispatched", "no_show". status.anyOf[1] (Value): string. Current
+         * fulfillment lifecycle status. Read supported_actions for available transitions. -
+         * `pending`: Work has not started and has not been accepted. Approval may be required
+         * before work can begin. - `accepted`: The provider accepted the fulfillment; work has not
+         * started. - `on_hold`: A status hold paused work. Release it to restore
+         * active_hold.previous_status, or use a supported forward action. Refund holds do not set
+         * this status. - `in_progress`: Work has started and is not yet ready or complete. -
+         * `ready`: The fulfillment is ready for pickup, handoff, or completion. - `completed`: All
+         * fulfillment work completed successfully. - `canceled`: The fulfillment was intentionally
+         * canceled and will not continue. - `failed`: The fulfillment could not be completed.
+         * Resolve the recorded reason before creating replacement work. - `scheduled`: The
+         * fulfillment is scheduled for its recorded service or pickup window. - `preparing`:
+         * Warehouse or provider preparation is underway. - `picked`: The assigned items have been
+         * picked. - `packed`: The assigned items have been packed. - `dispatched`: The fulfillment
+         * left its origin for delivery or handoff. - `no_show`: A service appointment was missed.
+         * Read outcome for the recorded reason. Value enum: "pending", "accepted", "on_hold",
+         * "in_progress", "ready", "completed", "canceled", "failed", "scheduled", "preparing",
+         * "picked", "packed", "dispatched", "no_show". status.anyOf[2] (Value): null.
+         * supported_actions (Optional): Array of string or null. Read-only lifecycle actions
+         * accepted now, based on the fulfillment, its order payment status, holds, and shipment
+         * progress. Empty when none are available. Values name the verb route with hyphens
+         * replaced by underscores. Always present with merchant credentials. [] enum: "accept",
          * "cancel", "complete", "dispatch", "fail", "hold", "mark_no_show", "mark_packed",
          * "mark_picked", "mark_preparing", "mark_ready", "release_hold", "schedule", "start".
+         * supported_actions.anyOf[1] (Value): Array of string. Read-only lifecycle actions
+         * accepted now, based on the fulfillment, its order payment status, holds, and shipment
+         * progress. Empty when none are available. Values name the verb route with hyphens
+         * replaced by underscores. Always present with merchant credentials. [] enum: "accept",
+         * "cancel", "complete", "dispatch", "fail", "hold", "mark_no_show", "mark_packed",
+         * "mark_picked", "mark_preparing", "mark_ready", "release_hold", "schedule", "start".
+         * supported_actions.anyOf[1][] (Value): string. Value enum: "accept", "cancel",
+         * "complete", "dispatch", "fail", "hold", "mark_no_show", "mark_packed", "mark_picked",
+         * "mark_preparing", "mark_ready", "release_hold", "schedule", "start".
          * supported_actions.anyOf[2] (Value): null. terminal_at (Optional): string or null. When
          * the fulfillment entered a terminal state: completed, canceled, failed, or no_show. This
          * records the state transition; completed_at records completion evidence supplied for the
@@ -2188,26 +2058,27 @@ export type FulfillmentUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope &
              * Current fulfillment lifecycle status. Read supported_actions for available
              * transitions. - `pending`: Work has not started and has not been accepted. Approval
              * may be required before work can begin. - `accepted`: The provider accepted the
-             * fulfillment; work has not started. - `on_hold`: Work is paused. Release the hold to
-             * restore active_hold.previous_status, or use a supported forward action. -
-             * `in_progress`: Work has started and is not yet ready or complete. - `ready`: The
-             * fulfillment is ready for pickup, handoff, or completion. - `completed`: All
-             * fulfillment work completed successfully. - `canceled`: The fulfillment was
-             * intentionally canceled and will not continue. - `failed`: The fulfillment could not
-             * be completed. Resolve the recorded reason before creating replacement work. -
-             * `scheduled`: The fulfillment is scheduled for its recorded service or pickup window.
-             * - `preparing`: Warehouse or provider preparation is underway. - `picked`: The
-             * assigned items have been picked. - `packed`: The assigned items have been packed. -
-             * `dispatched`: The fulfillment left its origin for delivery or handoff. - `no_show`:
-             * A service appointment was missed. Read outcome for the recorded reason. Value enum:
-             * "pending", "accepted", "on_hold", "in_progress", "ready", "completed", "canceled",
-             * "failed", "scheduled", "preparing", "picked", "packed", "dispatched", "no_show".
-             * anyOf[1] (Value): string. Current fulfillment lifecycle status. Read
-             * supported_actions for available transitions. - `pending`: Work has not started and
-             * has not been accepted. Approval may be required before work can begin. - `accepted`:
-             * The provider accepted the fulfillment; work has not started. - `on_hold`: Work is
-             * paused. Release the hold to restore active_hold.previous_status, or use a supported
-             * forward action. - `in_progress`: Work has started and is not yet ready or complete.
+             * fulfillment; work has not started. - `on_hold`: A status hold paused work. Release
+             * it to restore active_hold.previous_status, or use a supported forward action. Refund
+             * holds do not set this status. - `in_progress`: Work has started and is not yet ready
+             * or complete. - `ready`: The fulfillment is ready for pickup, handoff, or completion.
+             * - `completed`: All fulfillment work completed successfully. - `canceled`: The
+             * fulfillment was intentionally canceled and will not continue. - `failed`: The
+             * fulfillment could not be completed. Resolve the recorded reason before creating
+             * replacement work. - `scheduled`: The fulfillment is scheduled for its recorded
+             * service or pickup window. - `preparing`: Warehouse or provider preparation is
+             * underway. - `picked`: The assigned items have been picked. - `packed`: The assigned
+             * items have been packed. - `dispatched`: The fulfillment left its origin for delivery
+             * or handoff. - `no_show`: A service appointment was missed. Read outcome for the
+             * recorded reason. Value enum: "pending", "accepted", "on_hold", "in_progress",
+             * "ready", "completed", "canceled", "failed", "scheduled", "preparing", "picked",
+             * "packed", "dispatched", "no_show". anyOf[1] (Value): string. Current fulfillment
+             * lifecycle status. Read supported_actions for available transitions. - `pending`:
+             * Work has not started and has not been accepted. Approval may be required before work
+             * can begin. - `accepted`: The provider accepted the fulfillment; work has not
+             * started. - `on_hold`: A status hold paused work. Release it to restore
+             * active_hold.previous_status, or use a supported forward action. Refund holds do not
+             * set this status. - `in_progress`: Work has started and is not yet ready or complete.
              * - `ready`: The fulfillment is ready for pickup, handoff, or completion. -
              * `completed`: All fulfillment work completed successfully. - `canceled`: The
              * fulfillment was intentionally canceled and will not continue. - `failed`: The
@@ -2363,7 +2234,6 @@ export type FulfillmentsCancelParams = (InputValue<CancelFulfillmentRequestInput
 };
 export type FulfillmentsCompleteParams = (InputValue<CompleteFulfillmentRequestInput>
     | {
-    "allow_refunded_units"?: never;
     "buyer_notification_behavior"?: never;
     "expected_version"?: never;
     "occurred_at"?: never;
@@ -2412,7 +2282,6 @@ export type FulfillmentsCreateParams = (CreateFulfillmentRequestInput)
 };
 export type FulfillmentsDispatchParams = (InputValue<DispatchFulfillmentRequestInput>
     | {
-    "allow_refunded_units"?: never;
     "buyer_notification_behavior"?: never;
     "expected_version"?: never;
     "occurred_at"?: never;
@@ -3167,8 +3036,9 @@ export type GetReturnResponse = {
  */
 export type GiftCard = {
     /**
-     * The balance minus reserved value: what can be spent now. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code.
+     * The balance minus reserved value. Check that the card is active before using this amount for
+     * a new redemption. Monetary amount represented as integer minor units plus an ISO 4217
+     * currency code.
      */
     "available_money": MoneyValue;
     /**
@@ -3338,68 +3208,70 @@ export type GiftCardCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnve
     /**
      *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
      * additional fields. object.available_money (Required): {@link MoneyValue}. The balance minus
-     * reserved value: what can be spent now. Monetary amount represented as integer minor units
-     * plus an ISO 4217 currency code. object.balance_money (Required): {@link MoneyValue}. The
-     * posted balance, including value reserved for redemptions in progress. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code. object.code_source
-     * (Required): string. Origin of the current code: generated means Flint issued a random code;
-     * imported means the merchant supplied an existing code during import. Rotating the code
-     * resets this to generated. Value enum: "generated", "imported". object.created_at (Required):
-     * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.currency (Required): string. ISO 4217 currency code. minLength: 3. maxLength: 3.
-     * pattern: ^[A-Z]{3}$. Example: "USD". Value enum: "USD". object.customer_id (Required):
-     * string or null. ID of the customer associated with the card. `null` when no customer is
-     * associated. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". object.external_reference_id
-     * (Required): string or null. Caller-owned identifier for this resource in an external system.
-     * `null` when none is set. minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     * object.gift_card_id (Required): string. Unique identifier for this gift card, prefixed
-     * `gc_`. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG". object.idempotency_key (Optional): string
-     * or null. The Idempotency-Key of the request that created this resource. `null` when that
-     * request sent no key, Flint created the resource, the reader isn't the caller that created it
-     * (another app install, a buyer, or the merchant reading an app's or buyer's record), or the
-     * caller that created an older record is unknown. Filter its list with `idempotency_key` to
-     * find it. Recorded payloads, including replayed responses and webhook events, can return
-     * `null`. To find a key that a replay returns as `null`, read the resource.
-     * object.last_loaded_at (Required): string or null. RFC3339 timestamp. `null` when no value
-     * has been loaded onto the card. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.last_redeemed_at (Required): string or null. RFC3339 timestamp. `null` when the card
-     * has never been redeemed. Format: date-time. Example: "2026-08-02T16:00:00Z". object.last4
-     * (Required): string. Last four characters of the card's current code. Letters are uppercase.
-     * minLength: 4. maxLength: 4. object.merchant_id (Required): string. ID of the merchant this
-     * resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.reserved_money
-     * (Required): {@link MoneyValue}. Value held for redemptions in progress. It isn't available
-     * to other payments until the redemption succeeds or is released. Monetary amount represented
-     * as integer minor units plus an ISO 4217 currency code. object.restrictions (Required): Array
-     * of {@link GiftCardRestriction}. The restrictions that keep the card frozen. unfreeze is
-     * supported only when every restriction is merchant_freeze. A funding_dispute with
-     * dispute_status lost needs a gift card funding disposition. object.restrictions[] (Value):
-     * {@link GiftCardRestriction}. A restriction on a gift card, either a merchant freeze or a
-     * funding dispute, with its reason or dispute details. object.status (Required): string. Where
-     * the card is in its lifecycle. Only an `active` card can be spent. Value enum: "pending",
-     * "active", "frozen", "closed". object.supported_actions (Required): Array of string.
-     * Lifecycle actions accepted for the stored card state, independent of the caller's
-     * credentials. Empty when no action is available. [] enum: "adjust_balance", "cash_out",
-     * "close", "freeze", "unfreeze". object.supported_actions[] (Value): string. Value enum:
-     * "adjust_balance", "cash_out", "close", "freeze", "unfreeze". object.updated_at (Required):
-     * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.version (Required): integer. Current version of this resource's owned state. Send it
-     * as `expected_version` when changing the resource to reject a stale write. Format: int64.
+     * reserved value. Check that the card is active before using this amount for a new redemption.
+     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * object.balance_money (Required): {@link MoneyValue}. The posted balance, including value
+     * reserved for redemptions in progress. Monetary amount represented as integer minor units
+     * plus an ISO 4217 currency code. object.code_source (Required): string. Origin of the current
+     * code: generated means Flint issued a random code; imported means the merchant supplied an
+     * existing code during import. Rotating the code resets this to generated. Value enum:
+     * "generated", "imported". object.created_at (Required): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.currency (Required): string. ISO 4217
+     * currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". Value enum:
+     * "USD". object.customer_id (Required): string or null. ID of the customer associated with the
+     * card. `null` when no customer is associated. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     * object.external_reference_id (Required): string or null. Caller-owned identifier for this
+     * resource in an external system. `null` when none is set. minLength: 1. maxLength: 255.
+     * Example: "warehouse-1842". object.gift_card_id (Required): string. Unique identifier for
+     * this gift card, prefixed `gc_`. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     * object.idempotency_key (Optional): string or null. The Idempotency-Key of the request that
+     * created this resource. `null` when that request sent no key, Flint created the resource, the
+     * reader isn't the caller that created it (another app install, a buyer, or the merchant
+     * reading an app's or buyer's record), or the caller that created an older record is unknown.
+     * Filter its list with `idempotency_key` to find it. Recorded payloads, including replayed
+     * responses and webhook events, can return `null`. To find a key that a replay returns as
+     * `null`, read the resource. object.last_loaded_at (Required): string or null. RFC3339
+     * timestamp. `null` when no value has been loaded onto the card. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". object.last_redeemed_at (Required): string or null. RFC3339
+     * timestamp. `null` when the card has never been redeemed. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". object.last4 (Required): string. Last four characters of the card's
+     * current code. Letters are uppercase. minLength: 4. maxLength: 4. object.merchant_id
+     * (Required): string. ID of the merchant this resource belongs to. Example:
+     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.reserved_money (Required): {@link MoneyValue}.
+     * Value held for redemptions in progress. It isn't available to other payments until the
+     * redemption succeeds or is released. Monetary amount represented as integer minor units plus
+     * an ISO 4217 currency code. object.restrictions (Required): Array of {@link
+     * GiftCardRestriction}. The restrictions that keep the card frozen. unfreeze is supported only
+     * when every restriction is merchant_freeze. A funding_dispute with dispute_status lost needs
+     * a gift card funding disposition. object.restrictions[] (Value): {@link GiftCardRestriction}.
+     * A restriction on a gift card, either a merchant freeze or a funding dispute, with its reason
+     * or dispute details. object.status (Required): string. Where the card is in its lifecycle.
+     * Only an `active` card can be spent. Value enum: "pending", "active", "frozen", "closed".
+     * object.supported_actions (Required): Array of string. Lifecycle actions accepted for the
+     * stored card state, independent of the caller's credentials. Empty when no action is
+     * available. [] enum: "adjust_balance", "cash_out", "close", "freeze", "unfreeze".
+     * object.supported_actions[] (Value): string. Value enum: "adjust_balance", "cash_out",
+     * "close", "freeze", "unfreeze". object.updated_at (Required): string. RFC3339 timestamp.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". object.version (Required): integer.
+     * Current version of this resource's owned state. Send it as `expected_version` when changing
+     * the resource to reject a stale write. Format: int64.
      */
     "data"?: {
         /**
          * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * available_money (Required): {@link MoneyValue}. The balance minus reserved value: what
-         * can be spent now. Monetary amount represented as integer minor units plus an ISO 4217
-         * currency code. balance_money (Required): {@link MoneyValue}. The posted balance,
-         * including value reserved for redemptions in progress. Monetary amount represented as
-         * integer minor units plus an ISO 4217 currency code. code_source (Required): string.
-         * Origin of the current code: generated means Flint issued a random code; imported means
-         * the merchant supplied an existing code during import. Rotating the code resets this to
-         * generated. Value enum: "generated", "imported". created_at (Required): string. RFC3339
-         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". currency (Required):
-         * string. ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-         * Example: "USD". Value enum: "USD". customer_id (Required): string or null. ID of the
-         * customer associated with the card. `null` when no customer is associated. Example:
+         * available_money (Required): {@link MoneyValue}. The balance minus reserved value. Check
+         * that the card is active before using this amount for a new redemption. Monetary amount
+         * represented as integer minor units plus an ISO 4217 currency code. balance_money
+         * (Required): {@link MoneyValue}. The posted balance, including value reserved for
+         * redemptions in progress. Monetary amount represented as integer minor units plus an ISO
+         * 4217 currency code. code_source (Required): string. Origin of the current code:
+         * generated means Flint issued a random code; imported means the merchant supplied an
+         * existing code during import. Rotating the code resets this to generated. Value enum:
+         * "generated", "imported". created_at (Required): string. RFC3339 timestamp. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". currency (Required): string. ISO 4217
+         * currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". Value
+         * enum: "USD". customer_id (Required): string or null. ID of the customer associated with
+         * the card. `null` when no customer is associated. Example:
          * "cus_01KEZF7C006X9JK6NZNA2SM9XD". external_reference_id (Required): string or null.
          * Caller-owned identifier for this resource in an external system. `null` when none is
          * set. minLength: 1. maxLength: 255. Example: "warehouse-1842". gift_card_id (Required):
@@ -3438,8 +3310,9 @@ export type GiftCardCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnve
          */
         "object": {
             /**
-             * The balance minus reserved value: what can be spent now. Monetary amount represented
-             * as integer minor units plus an ISO 4217 currency code.
+             * The balance minus reserved value. Check that the card is active before using this
+             * amount for a new redemption. Monetary amount represented as integer minor units plus
+             * an ISO 4217 currency code.
              */
             "available_money": MoneyValue;
             /**
@@ -3588,68 +3461,70 @@ export type GiftCardCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & ob
     /**
      *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
      * additional fields. object.available_money (Required): {@link MoneyValue}. The balance minus
-     * reserved value: what can be spent now. Monetary amount represented as integer minor units
-     * plus an ISO 4217 currency code. object.balance_money (Required): {@link MoneyValue}. The
-     * posted balance, including value reserved for redemptions in progress. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code. object.code_source
-     * (Required): string. Origin of the current code: generated means Flint issued a random code;
-     * imported means the merchant supplied an existing code during import. Rotating the code
-     * resets this to generated. Value enum: "generated", "imported". object.created_at (Required):
-     * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.currency (Required): string. ISO 4217 currency code. minLength: 3. maxLength: 3.
-     * pattern: ^[A-Z]{3}$. Example: "USD". Value enum: "USD". object.customer_id (Required):
-     * string or null. ID of the customer associated with the card. `null` when no customer is
-     * associated. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". object.external_reference_id
-     * (Required): string or null. Caller-owned identifier for this resource in an external system.
-     * `null` when none is set. minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     * object.gift_card_id (Required): string. Unique identifier for this gift card, prefixed
-     * `gc_`. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG". object.idempotency_key (Optional): string
-     * or null. The Idempotency-Key of the request that created this resource. `null` when that
-     * request sent no key, Flint created the resource, the reader isn't the caller that created it
-     * (another app install, a buyer, or the merchant reading an app's or buyer's record), or the
-     * caller that created an older record is unknown. Filter its list with `idempotency_key` to
-     * find it. Recorded payloads, including replayed responses and webhook events, can return
-     * `null`. To find a key that a replay returns as `null`, read the resource.
-     * object.last_loaded_at (Required): string or null. RFC3339 timestamp. `null` when no value
-     * has been loaded onto the card. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.last_redeemed_at (Required): string or null. RFC3339 timestamp. `null` when the card
-     * has never been redeemed. Format: date-time. Example: "2026-08-02T16:00:00Z". object.last4
-     * (Required): string. Last four characters of the card's current code. Letters are uppercase.
-     * minLength: 4. maxLength: 4. object.merchant_id (Required): string. ID of the merchant this
-     * resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.reserved_money
-     * (Required): {@link MoneyValue}. Value held for redemptions in progress. It isn't available
-     * to other payments until the redemption succeeds or is released. Monetary amount represented
-     * as integer minor units plus an ISO 4217 currency code. object.restrictions (Required): Array
-     * of {@link GiftCardRestriction}. The restrictions that keep the card frozen. unfreeze is
-     * supported only when every restriction is merchant_freeze. A funding_dispute with
-     * dispute_status lost needs a gift card funding disposition. object.restrictions[] (Value):
-     * {@link GiftCardRestriction}. A restriction on a gift card, either a merchant freeze or a
-     * funding dispute, with its reason or dispute details. object.status (Required): string. Where
-     * the card is in its lifecycle. Only an `active` card can be spent. Value enum: "pending",
-     * "active", "frozen", "closed". object.supported_actions (Required): Array of string.
-     * Lifecycle actions accepted for the stored card state, independent of the caller's
-     * credentials. Empty when no action is available. [] enum: "adjust_balance", "cash_out",
-     * "close", "freeze", "unfreeze". object.supported_actions[] (Value): string. Value enum:
-     * "adjust_balance", "cash_out", "close", "freeze", "unfreeze". object.updated_at (Required):
-     * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.version (Required): integer. Current version of this resource's owned state. Send it
-     * as `expected_version` when changing the resource to reject a stale write. Format: int64.
+     * reserved value. Check that the card is active before using this amount for a new redemption.
+     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * object.balance_money (Required): {@link MoneyValue}. The posted balance, including value
+     * reserved for redemptions in progress. Monetary amount represented as integer minor units
+     * plus an ISO 4217 currency code. object.code_source (Required): string. Origin of the current
+     * code: generated means Flint issued a random code; imported means the merchant supplied an
+     * existing code during import. Rotating the code resets this to generated. Value enum:
+     * "generated", "imported". object.created_at (Required): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.currency (Required): string. ISO 4217
+     * currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". Value enum:
+     * "USD". object.customer_id (Required): string or null. ID of the customer associated with the
+     * card. `null` when no customer is associated. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     * object.external_reference_id (Required): string or null. Caller-owned identifier for this
+     * resource in an external system. `null` when none is set. minLength: 1. maxLength: 255.
+     * Example: "warehouse-1842". object.gift_card_id (Required): string. Unique identifier for
+     * this gift card, prefixed `gc_`. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     * object.idempotency_key (Optional): string or null. The Idempotency-Key of the request that
+     * created this resource. `null` when that request sent no key, Flint created the resource, the
+     * reader isn't the caller that created it (another app install, a buyer, or the merchant
+     * reading an app's or buyer's record), or the caller that created an older record is unknown.
+     * Filter its list with `idempotency_key` to find it. Recorded payloads, including replayed
+     * responses and webhook events, can return `null`. To find a key that a replay returns as
+     * `null`, read the resource. object.last_loaded_at (Required): string or null. RFC3339
+     * timestamp. `null` when no value has been loaded onto the card. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". object.last_redeemed_at (Required): string or null. RFC3339
+     * timestamp. `null` when the card has never been redeemed. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". object.last4 (Required): string. Last four characters of the card's
+     * current code. Letters are uppercase. minLength: 4. maxLength: 4. object.merchant_id
+     * (Required): string. ID of the merchant this resource belongs to. Example:
+     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.reserved_money (Required): {@link MoneyValue}.
+     * Value held for redemptions in progress. It isn't available to other payments until the
+     * redemption succeeds or is released. Monetary amount represented as integer minor units plus
+     * an ISO 4217 currency code. object.restrictions (Required): Array of {@link
+     * GiftCardRestriction}. The restrictions that keep the card frozen. unfreeze is supported only
+     * when every restriction is merchant_freeze. A funding_dispute with dispute_status lost needs
+     * a gift card funding disposition. object.restrictions[] (Value): {@link GiftCardRestriction}.
+     * A restriction on a gift card, either a merchant freeze or a funding dispute, with its reason
+     * or dispute details. object.status (Required): string. Where the card is in its lifecycle.
+     * Only an `active` card can be spent. Value enum: "pending", "active", "frozen", "closed".
+     * object.supported_actions (Required): Array of string. Lifecycle actions accepted for the
+     * stored card state, independent of the caller's credentials. Empty when no action is
+     * available. [] enum: "adjust_balance", "cash_out", "close", "freeze", "unfreeze".
+     * object.supported_actions[] (Value): string. Value enum: "adjust_balance", "cash_out",
+     * "close", "freeze", "unfreeze". object.updated_at (Required): string. RFC3339 timestamp.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". object.version (Required): integer.
+     * Current version of this resource's owned state. Send it as `expected_version` when changing
+     * the resource to reject a stale write. Format: int64.
      */
     "data"?: {
         /**
          * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * available_money (Required): {@link MoneyValue}. The balance minus reserved value: what
-         * can be spent now. Monetary amount represented as integer minor units plus an ISO 4217
-         * currency code. balance_money (Required): {@link MoneyValue}. The posted balance,
-         * including value reserved for redemptions in progress. Monetary amount represented as
-         * integer minor units plus an ISO 4217 currency code. code_source (Required): string.
-         * Origin of the current code: generated means Flint issued a random code; imported means
-         * the merchant supplied an existing code during import. Rotating the code resets this to
-         * generated. Value enum: "generated", "imported". created_at (Required): string. RFC3339
-         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". currency (Required):
-         * string. ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-         * Example: "USD". Value enum: "USD". customer_id (Required): string or null. ID of the
-         * customer associated with the card. `null` when no customer is associated. Example:
+         * available_money (Required): {@link MoneyValue}. The balance minus reserved value. Check
+         * that the card is active before using this amount for a new redemption. Monetary amount
+         * represented as integer minor units plus an ISO 4217 currency code. balance_money
+         * (Required): {@link MoneyValue}. The posted balance, including value reserved for
+         * redemptions in progress. Monetary amount represented as integer minor units plus an ISO
+         * 4217 currency code. code_source (Required): string. Origin of the current code:
+         * generated means Flint issued a random code; imported means the merchant supplied an
+         * existing code during import. Rotating the code resets this to generated. Value enum:
+         * "generated", "imported". created_at (Required): string. RFC3339 timestamp. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". currency (Required): string. ISO 4217
+         * currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". Value
+         * enum: "USD". customer_id (Required): string or null. ID of the customer associated with
+         * the card. `null` when no customer is associated. Example:
          * "cus_01KEZF7C006X9JK6NZNA2SM9XD". external_reference_id (Required): string or null.
          * Caller-owned identifier for this resource in an external system. `null` when none is
          * set. minLength: 1. maxLength: 255. Example: "warehouse-1842". gift_card_id (Required):
@@ -3688,8 +3563,9 @@ export type GiftCardCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & ob
          */
         "object": {
             /**
-             * The balance minus reserved value: what can be spent now. Monetary amount represented
-             * as integer minor units plus an ISO 4217 currency code.
+             * The balance minus reserved value. Check that the card is active before using this
+             * amount for a new redemption. Monetary amount represented as integer minor units plus
+             * an ISO 4217 currency code.
              */
             "available_money": MoneyValue;
             /**
@@ -4408,4 +4284,353 @@ export type GiftCardFundingSourceExternalPayment = ({
      * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
      */
     "customer_id": string;
+}));
+export type GiftCardFundingSourceExternalPaymentPreviousAttributes = ({
+    /**
+     * ID of the customer the funding is attributed to. Required for `external_payment` and
+     * `flint_manual_payment`; optional for `import`. anyOf[1] (Value): string. ID of the customer
+     * the funding is attributed to. Required for `external_payment` and `flint_manual_payment`;
+     * optional for `import`. minLength: 1. maxLength: 255. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD". anyOf[2] (Value): null.
+     */
+    "customer_id"?: ((string) | (null));
+    /**
+     * Your reference for the payment or import record that funded this value, such as a POS sale
+     * ID. Required; 1 to 255 characters. anyOf[1] (Value): string. Your reference for the payment
+     * or import record that funded this value, such as a POS sale ID. Required; 1 to 255
+     * characters. minLength: 1. maxLength: 255. Example: "warehouse-1842". anyOf[2] (Value): null.
+     */
+    "external_reference_id"?: ((string) | (null));
+    /**
+     * Where the value came from. Value enum: "external_payment". anyOf[1] (Value): string. Where
+     * the value came from. Value enum: "external_payment". anyOf[2] (Value): null.
+     */
+    "funding_source_type"?: (("external_payment" | (string & {})) | (null));
+    /**
+     * ID of the order that funded the value. Required for `flint_manual_payment` and
+     * `store_credit`; not accepted for `external_payment` or `import`. anyOf[1] (Value): string.
+     * ID of the order that funded the value. Required for `flint_manual_payment` and
+     * `store_credit`; not accepted for `external_payment` or `import`. minLength: 1. maxLength:
+     * 255. Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
+     */
+    "order_id"?: ((string) | (null));
+    /**
+     * ID of the manual payment on the order that funded the value. Required for
+     * `flint_manual_payment`. anyOf[1] (Value): string. ID of the manual payment on the order that
+     * funded the value. Required for `flint_manual_payment`. minLength: 1. maxLength: 255.
+     * Example: "omp_01KEZF7C007J18203RBJKB9TYE". anyOf[2] (Value): null.
+     */
+    "order_manual_payment_id"?: ((string) | (null));
+    /**
+     * The original payment for flint_payment or store_credit value. For standalone paid funding,
+     * use a captured payment intent without an order_id. Order-linked payments fund purchased
+     * cards or store credit through their order. anyOf[1] (Value): string. The original payment
+     * for flint_payment or store_credit value. For standalone paid funding, use a captured payment
+     * intent without an order_id. Order-linked payments fund purchased cards or store credit
+     * through their order. minLength: 1. maxLength: 255. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
+     * anyOf[2] (Value): null.
+     */
+    "payment_intent_id"?: ((string) | (null));
+    /**
+     * Refund that issued this value. Present only when funding_source_type is store_credit.
+     * anyOf[1] (Value): string. Refund that issued this value. Present only when
+     * funding_source_type is store_credit. minLength: 1. Example:
+     * "ref_01KEZF7C003DTD59WKYHEXYQ1K". anyOf[2] (Value): null.
+     */
+    "refund_id"?: ((string) | (null));
+})
+    & ({
+    /**
+     * Where the value came from. Value enum: "external_payment". anyOf[1] (Value): any. Where the
+     * value came from. Value enum: "external_payment". anyOf[2] (Value): null.
+     */
+    "funding_source_type"?: ((unknown) | (null) | (unknown));
+});
+/** The `external_payment` variant of `GiftCardFundingSource`. */
+export type GiftCardFundingSourceExternalPaymentRequestInput = ({
+    /**
+     * ID of the customer the funding is attributed to. Required for `external_payment` and
+     * `flint_manual_payment`; optional for `import`. minLength: 1. maxLength: 255. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id": string;
+    /**
+     * Your reference for the payment or import record that funded this value, such as a POS sale
+     * ID. Required; 1 to 255 characters. minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id": string;
+    /** Where the value came from. Value enum: "external_payment". */
+    "funding_source_type": "external_payment";
+    /**
+     * ID of the order that funded the value. Required for `flint_manual_payment` and
+     * `store_credit`; not accepted for `external_payment` or `import`. minLength: 1. maxLength:
+     * 255. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id"?: string;
+    /**
+     * ID of the manual payment on the order that funded the value. Required for
+     * `flint_manual_payment`. minLength: 1. maxLength: 255. Example:
+     * "omp_01KEZF7C007J18203RBJKB9TYE".
+     */
+    "order_manual_payment_id"?: never;
+    /**
+     * The original payment for flint_payment or store_credit value. For standalone paid funding,
+     * use a captured payment intent without an order_id. Order-linked payments fund purchased
+     * cards or store credit through their order. minLength: 1. maxLength: 255. Example:
+     * "pi_01KEZF7C00G8H9D509YEV22P7R".
+     */
+    "payment_intent_id"?: string;
+    /**
+     * Refund that issued this value. Present only when funding_source_type is store_credit.
+     * minLength: 1. Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K".
+     */
+    "refund_id"?: never;
+})
+    & (({
+    /** Where the value came from. Value enum: "external_payment". */
+    "funding_source_type"?: ("external_payment") & ("external_payment");
+    /**
+     * ID of the customer the funding is attributed to. Required for `external_payment` and
+     * `flint_manual_payment`; optional for `import`. minLength: 1. maxLength: 255. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id": string;
+})
+    & (({
+    "payment_intent_id"?: never;
+}) & ({
+    "order_id"?: never;
+})));
+/** The `flint_manual_payment` variant of `GiftCardFundingSource`. */
+export type GiftCardFundingSourceFlintManualPayment = ({
+    /**
+     * ID of the customer the funding is attributed to. Required for `external_payment` and
+     * `flint_manual_payment`; optional for `import`. minLength: 1. maxLength: 255. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id": string;
+    /**
+     * Your reference for the payment or import record that funded this value, such as a POS sale
+     * ID. Required; 1 to 255 characters. minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id": string;
+    /** Where the value came from. Value enum: "flint_manual_payment". */
+    "funding_source_type": "flint_manual_payment" | (string & {});
+    /**
+     * ID of the order that funded the value. Required for `flint_manual_payment` and
+     * `store_credit`; not accepted for `external_payment` or `import`. minLength: 1. maxLength:
+     * 255. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id": string;
+    /**
+     * ID of the manual payment on the order that funded the value. Required for
+     * `flint_manual_payment`. minLength: 1. maxLength: 255. Example:
+     * "omp_01KEZF7C007J18203RBJKB9TYE".
+     */
+    "order_manual_payment_id": string;
+    /**
+     * The original payment for flint_payment or store_credit value. For standalone paid funding,
+     * use a captured payment intent without an order_id. Order-linked payments fund purchased
+     * cards or store credit through their order. minLength: 1. maxLength: 255. Example:
+     * "pi_01KEZF7C00G8H9D509YEV22P7R".
+     */
+    "payment_intent_id"?: string;
+    /**
+     * Refund that issued this value. Present only when funding_source_type is store_credit.
+     * minLength: 1. Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K".
+     */
+    "refund_id"?: string;
+})
+    & (({
+    /** Where the value came from. Value enum: "flint_manual_payment". */
+    "funding_source_type"?: unknown;
+    /**
+     * ID of the manual payment on the order that funded the value. Required for
+     * `flint_manual_payment`. minLength: 1. maxLength: 255. Example:
+     * "omp_01KEZF7C007J18203RBJKB9TYE".
+     */
+    "order_manual_payment_id": string;
+    /**
+     * ID of the order that funded the value. Required for `flint_manual_payment` and
+     * `store_credit`; not accepted for `external_payment` or `import`. minLength: 1. maxLength:
+     * 255. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id": string;
+    /**
+     * ID of the customer the funding is attributed to. Required for `external_payment` and
+     * `flint_manual_payment`; optional for `import`. minLength: 1. maxLength: 255. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id": string;
+}));
+export type GiftCardFundingSourceFlintManualPaymentPreviousAttributes = ({
+    /**
+     * ID of the customer the funding is attributed to. Required for `external_payment` and
+     * `flint_manual_payment`; optional for `import`. anyOf[1] (Value): string. ID of the customer
+     * the funding is attributed to. Required for `external_payment` and `flint_manual_payment`;
+     * optional for `import`. minLength: 1. maxLength: 255. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD". anyOf[2] (Value): null.
+     */
+    "customer_id"?: ((string) | (null));
+    /**
+     * Your reference for the payment or import record that funded this value, such as a POS sale
+     * ID. Required; 1 to 255 characters. anyOf[1] (Value): string. Your reference for the payment
+     * or import record that funded this value, such as a POS sale ID. Required; 1 to 255
+     * characters. minLength: 1. maxLength: 255. Example: "warehouse-1842". anyOf[2] (Value): null.
+     */
+    "external_reference_id"?: ((string) | (null));
+    /**
+     * Where the value came from. Value enum: "flint_manual_payment". anyOf[1] (Value): string.
+     * Where the value came from. Value enum: "flint_manual_payment". anyOf[2] (Value): null.
+     */
+    "funding_source_type"?: (("flint_manual_payment" | (string & {})) | (null));
+    /**
+     * ID of the order that funded the value. Required for `flint_manual_payment` and
+     * `store_credit`; not accepted for `external_payment` or `import`. anyOf[1] (Value): string.
+     * ID of the order that funded the value. Required for `flint_manual_payment` and
+     * `store_credit`; not accepted for `external_payment` or `import`. minLength: 1. maxLength:
+     * 255. Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
+     */
+    "order_id"?: ((string) | (null));
+    /**
+     * ID of the manual payment on the order that funded the value. Required for
+     * `flint_manual_payment`. anyOf[1] (Value): string. ID of the manual payment on the order that
+     * funded the value. Required for `flint_manual_payment`. minLength: 1. maxLength: 255.
+     * Example: "omp_01KEZF7C007J18203RBJKB9TYE". anyOf[2] (Value): null.
+     */
+    "order_manual_payment_id"?: ((string) | (null));
+    /**
+     * The original payment for flint_payment or store_credit value. For standalone paid funding,
+     * use a captured payment intent without an order_id. Order-linked payments fund purchased
+     * cards or store credit through their order. anyOf[1] (Value): string. The original payment
+     * for flint_payment or store_credit value. For standalone paid funding, use a captured payment
+     * intent without an order_id. Order-linked payments fund purchased cards or store credit
+     * through their order. minLength: 1. maxLength: 255. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
+     * anyOf[2] (Value): null.
+     */
+    "payment_intent_id"?: ((string) | (null));
+    /**
+     * Refund that issued this value. Present only when funding_source_type is store_credit.
+     * anyOf[1] (Value): string. Refund that issued this value. Present only when
+     * funding_source_type is store_credit. minLength: 1. Example:
+     * "ref_01KEZF7C003DTD59WKYHEXYQ1K". anyOf[2] (Value): null.
+     */
+    "refund_id"?: ((string) | (null));
+})
+    & ({
+    /**
+     * Where the value came from. Value enum: "flint_manual_payment". anyOf[1] (Value): any. Where
+     * the value came from. Value enum: "flint_manual_payment". anyOf[2] (Value): null.
+     */
+    "funding_source_type"?: ((unknown) | (null) | (unknown));
+});
+/** The `flint_manual_payment` variant of `GiftCardFundingSource`. */
+export type GiftCardFundingSourceFlintManualPaymentRequestInput = ({
+    /**
+     * ID of the customer the funding is attributed to. Required for `external_payment` and
+     * `flint_manual_payment`; optional for `import`. minLength: 1. maxLength: 255. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id": string;
+    /**
+     * Your reference for the payment or import record that funded this value, such as a POS sale
+     * ID. Required; 1 to 255 characters. minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id": string;
+    /** Where the value came from. Value enum: "flint_manual_payment". */
+    "funding_source_type": "flint_manual_payment";
+    /**
+     * ID of the order that funded the value. Required for `flint_manual_payment` and
+     * `store_credit`; not accepted for `external_payment` or `import`. minLength: 1. maxLength:
+     * 255. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id": string;
+    /**
+     * ID of the manual payment on the order that funded the value. Required for
+     * `flint_manual_payment`. minLength: 1. maxLength: 255. Example:
+     * "omp_01KEZF7C007J18203RBJKB9TYE".
+     */
+    "order_manual_payment_id"?: never;
+    /**
+     * The original payment for flint_payment or store_credit value. For standalone paid funding,
+     * use a captured payment intent without an order_id. Order-linked payments fund purchased
+     * cards or store credit through their order. minLength: 1. maxLength: 255. Example:
+     * "pi_01KEZF7C00G8H9D509YEV22P7R".
+     */
+    "payment_intent_id"?: string;
+    /**
+     * Refund that issued this value. Present only when funding_source_type is store_credit.
+     * minLength: 1. Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K".
+     */
+    "refund_id"?: never;
+})
+    & (({
+    /** Where the value came from. Value enum: "flint_manual_payment". */
+    "funding_source_type"?: ("flint_manual_payment") & ("flint_manual_payment");
+    /**
+     * ID of the order that funded the value. Required for `flint_manual_payment` and
+     * `store_credit`; not accepted for `external_payment` or `import`. minLength: 1. maxLength:
+     * 255. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id": string;
+    /**
+     * ID of the customer the funding is attributed to. Required for `external_payment` and
+     * `flint_manual_payment`; optional for `import`. minLength: 1. maxLength: 255. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id": string;
+})
+    & ({
+    "payment_intent_id"?: never;
+}));
+/** The `flint_payment` variant of `GiftCardFundingSource`. */
+export type GiftCardFundingSourceFlintPayment = ({
+    /**
+     * ID of the customer the funding is attributed to. Required for `external_payment` and
+     * `flint_manual_payment`; optional for `import`. minLength: 1. maxLength: 255. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id"?: string;
+    /**
+     * Your reference for the payment or import record that funded this value, such as a POS sale
+     * ID. Required; 1 to 255 characters. minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id": string;
+    /** Where the value came from. Value enum: "flint_payment". */
+    "funding_source_type": "flint_payment" | (string & {});
+    /**
+     * ID of the order that funded the value. Required for `flint_manual_payment` and
+     * `store_credit`; not accepted for `external_payment` or `import`. minLength: 1. maxLength:
+     * 255. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id"?: string;
+    /**
+     * ID of the manual payment on the order that funded the value. Required for
+     * `flint_manual_payment`. minLength: 1. maxLength: 255. Example:
+     * "omp_01KEZF7C007J18203RBJKB9TYE".
+     */
+    "order_manual_payment_id"?: string;
+    /**
+     * The original payment for flint_payment or store_credit value. For standalone paid funding,
+     * use a captured payment intent without an order_id. Order-linked payments fund purchased
+     * cards or store credit through their order. minLength: 1. maxLength: 255. Example:
+     * "pi_01KEZF7C00G8H9D509YEV22P7R".
+     */
+    "payment_intent_id": string;
+    /**
+     * Refund that issued this value. Present only when funding_source_type is store_credit.
+     * minLength: 1. Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K".
+     */
+    "refund_id"?: string;
+})
+    & (({
+    /** Where the value came from. Value enum: "flint_payment". */
+    "funding_source_type"?: unknown;
+    /**
+     * The original payment for flint_payment or store_credit value. For standalone paid funding,
+     * use a captured payment intent without an order_id. Order-linked payments fund purchased
+     * cards or store credit through their order. minLength: 1. maxLength: 255. Example:
+     * "pi_01KEZF7C00G8H9D509YEV22P7R".
+     */
+    "payment_intent_id": string;
 }));

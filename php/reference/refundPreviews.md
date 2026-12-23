@@ -4,7 +4,7 @@
 
 ### refundPreviews.create
 
-Estimates how much an order refund would return to the original payment and gift cards, and how much each selected line contributes. Send an order_id and refund_type amount or targets, with the matching fields. This estimate holds no refundable balance.
+Estimates how much an order refund would return to each original payment intent and gift card, and how much each selected line contributes. Send an order_id and refund_type amount or targets, with the matching fields. This estimate holds no refundable balance.
 
 `POST /v1/refund-previews`
 
@@ -25,7 +25,7 @@ Body model: [OrderRefundPreviewRequestInput](../models/OrderRefundPreviewRequest
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `amount_money` | Optional | [MoneyValueInput](../models/DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemVariantGiftCardPurchaseFaceValueMoney.md#deliverypreviewresponsedatadeliveryoptionslineitemsitemvariantgiftcardpurchasefacevaluemoney) | The total to refund. Required for amount refunds and omitted for targets refunds. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
+| `amount_money` | Optional | [MoneyValueInput](../models/CreateReturnPreviewResponseDataEligibilityResolutionRefundShortfallMoney.md#createreturnpreviewresponsedataeligibilityresolutionrefundshortfallmoney) | The total to refund. Required for amount refunds and omitted for targets refunds. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
 | `charges` | Optional | Array of [RefundChargeInput](../models/RefundChargeInput.md#refundchargeinput) | Order charges to refund. For a targets refund, send at least one line item or charge. Omit for amount refunds. |
 | `line_items` | Optional | Array of [OrderRefundPreviewLineInput](../models/OrderRefundPreviewLineInput.md#orderrefundpreviewlineinput) | Order lines to refund. For a targets refund, send at least one line item or charge. Omit for amount refunds. |
 | `order_id` | Required | string | ID of the order to refund. minLength: `1`. |

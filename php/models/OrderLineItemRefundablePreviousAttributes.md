@@ -9,7 +9,6 @@ Response model.
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `discount_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Remaining discount component. |
-| `gross_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Remaining subtotal before discounts and tax. |
 | `quantity` | Optional | integer or null | Whole-number units remaining for a quantity refund target; fractional quantities are not supported. `quantity`: [declared alternatives](../models/OrderLineItemRefundablePreviousAttributes.md#orderlineitemrefundablepreviousattributesquantity). |
 | `subtotal_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Remaining subtotal before discounts and tax. |
 | `tax_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Remaining tax component. |

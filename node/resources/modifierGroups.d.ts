@@ -61,7 +61,8 @@ export type { ReadinessMerchantAccountSession } from '../declarations/types-65.j
 export type { UpdateModifierGroupRequestInput } from '../declarations/types-83.js';
 export type { DisputesAcceptParams } from '../declarations/types-28.js';
 export type { CreateInlineModifierGroupRequestInput } from '../declarations/types-11.js';
-export { makeCreateInlineModifierGroupRequest, makeCreateModifierGroupRequest, makeCreateModifierRequest } from '../declarations/types-90.js';
+export { makeCreateInlineModifierGroupRequest } from '../declarations/types-89.js';
+export { makeCreateModifierGroupRequest, makeCreateModifierRequest } from '../declarations/types-90.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeModifierRequest, makeMoneyValue } from '../declarations/types-96.js';
 export { makeTextModifierConfigPatchRequest, makeTextModifierConfigRequest } from '../declarations/types-101.js';
 export { makeUpdateModifierGroupRequest } from '../declarations/types-102.js';

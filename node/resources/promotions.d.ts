@@ -42,7 +42,6 @@ export type {
     PromotionRecurrenceOnceRequestInput,
     PromotionRecurrenceRepeatingRequestInput,
     PromotionRecurrenceForeverRequestInput,
-    PromotionCombinesWithRequestInput,
     PromotionExclusivityRequestInput,
     PromotionScheduleRequestInput,
     PromotionPercentOffMethod,
@@ -53,12 +52,8 @@ export type {
     PromotionRecurrenceOnce,
     PromotionRecurrenceRepeating,
     PromotionRecurrenceForever,
-    PromotionExclusivity,
     PromotionSchedule,
-    PromotionExclusivityPatchInput,
-    PromotionSchedulePatchInput,
-    PromotionExclusivityRequest,
-    PromotionExclusivityPatch
+    PromotionSchedulePatchInput
 } from '../declarations/types-64.js';
 export type { RequestOptions } from '../declarations/types-67.js';
 export type {
@@ -67,15 +62,20 @@ export type {
     PromotionAmountOffMethodRequestInput,
     PromotionBuyXGetYMethodRequestInput,
     PromotionCodeRequestInput,
+    PromotionCombinesWithRequestInput,
     PromotionApplicationMethod,
     PromotionAmountOffMethod,
     PromotionBuyXGetYMethod,
     PromotionCode,
     PromotionCodesSummary,
     PromotionCombinesWith,
+    PromotionExclusivity,
     PromotionApplicationMethodPatchInput,
     PromotionCombinesWithPatchInput,
-    PromotionCombinesWithPatch
+    PromotionExclusivityPatchInput,
+    PromotionCombinesWithPatch,
+    PromotionExclusivityRequest,
+    PromotionExclusivityPatch
 } from '../declarations/types-63.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { ClientOptions } from '../declarations/types-8.js';
@@ -109,9 +109,9 @@ export {
     makePromotionRuleGroupRequest,
     makePromotionRuleRequest,
     makePromotionRuleValueRequest,
-    makePromotionSchedulePatch
+    makePromotionSchedulePatch,
+    makePromotionScheduleRequest
 } from '../declarations/types-98.js';
-export { makePromotionScheduleRequest } from '../declarations/types-99.js';
 export { makeUpdatePromotionRequest } from '../declarations/types-102.js';
 export interface PromotionsResource {
     /**

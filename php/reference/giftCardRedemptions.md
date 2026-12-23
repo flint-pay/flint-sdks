@@ -139,7 +139,7 @@ Body model: [CreateGiftCardRedemptionRequestInput](../models/CreateGiftCardRedem
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `amount_money` | Required | [MoneyValueInput](../models/DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemVariantGiftCardPurchaseFaceValueMoney.md#deliverypreviewresponsedatadeliveryoptionslineitemsitemvariantgiftcardpurchasefacevaluemoney) | The amount to redeem from the card. Monetary amount represented as integer minor units plus an ISO 4217 currency code. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
+| `amount_money` | Required | [MoneyValueInput](../models/CreateReturnPreviewResponseDataEligibilityResolutionRefundShortfallMoney.md#createreturnpreviewresponsedataeligibilityresolutionrefundshortfallmoney) | The amount to redeem from the card. Monetary amount represented as integer minor units plus an ISO 4217 currency code. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
 | `capture_mode` | Required | string | Whether the redemption spends the value now or reserves it to capture later. Values: `"automatic"`, `"manual"`. |
 | `expected_gift_card_version` | Optional | integer | The gift card version last read. The command changes this card only when its current version matches. Format: `int64`. minimum: `1`. |
 | `expires_at` | Optional | string | RFC3339 timestamp. Format: `date-time`. minLength: `1`. |

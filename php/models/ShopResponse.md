@@ -26,7 +26,7 @@ Resource, collection, or operation result returned by this request. A hosted cat
 | `delivery_method_ids` | Required | Array of string | An empty array follows checkout settings. Items: Example: `"dmet_01KEZF7C00YSG3X2D1TZJ36TM0"`. |
 | `description` | Required | string or null | Shop description. Null when unset. |
 | `external_reference_id` | Required | string or null | Caller-owned identifier for this resource in an external system. Null when unset. minLength: `1`. maxLength: `255`. Example: `"warehouse-1842"`. |
-| `handle` | Required | string or null | Readable address. Null when a handle has not been assigned. |
+| `handle` | Required | string or null | The current live shop handle. Null when the shop uses its ID in the address. |
 | `image` | Required | [ImageAttachment](../models/ImageAttachment.md#imageattachment) or null | Cover image. Null when unset. `image`: [declared alternatives](../models/ShopResponse.md#shopresponsedataimage). |
 | `inactive_message` | Required | string or null | Inactive message. Null when unset. |
 | `inventory_routing_source` | Required | [InventoryRoutingSource](../models/InventoryRoutingSource.md#inventoryroutingsource) or null | Explicit inventory routing. Null when checkout settings apply. `inventory_routing_source`: [declared alternatives](../models/ShopResponse.md#shopresponsedatainventory_routing_source). |
@@ -43,7 +43,7 @@ Resource, collection, or operation result returned by this request. A hosted cat
 | `tax` | Optional | [CheckoutTaxConfig](../models/CheckoutTaxConfig.md#checkouttaxconfig) | Tax settings for shop checkouts. Omitted when the shop has no override. Whether tax is collected for a checkout session or payment link. |
 | `tip` | Optional | [CheckoutTipConfig](../models/CheckoutTipConfig.md#checkouttipconfig) | Tipping options for the shop. Omitted when the shop has no override. Tip settings for a checkout: whether tips are enabled, the percent or fixed amount options, the default tip, and custom tips. |
 | `updated_at` | Required | string | RFC3339 timestamp. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
-| `url` | Required | string | The hosted shop address. Live shops use the merchant's healthy custom checkout hostname when available. |
+| `url` | Required | string | The hosted address at /shop/{handle} or /shop/{shop_id}. Live shops use the merchant's healthy custom checkout hostname when available. |
 | `version` | Required | integer | Persisted version of this resource's owned state. Expanded resources and external observations can change independently. Format: `uint64`. minimum: `1`. |
 
 ### ShopResponse.data.image
@@ -77,7 +77,7 @@ anyOf variant 2.
 
 Explicit inventory routing. Null when checkout settings apply.
 
-Field definitions: [shared fields](CheckoutSessionResponse.md#checkoutsessionresponsedatainventory_availabilityinventory_routing_source).
+Field definitions: [shared fields](BundleResponse.md#bundleresponsedatainventory_availabilityinventory_routing_source).
 
 ### ShopResponse.data.inventory_routing_source variant 1
 

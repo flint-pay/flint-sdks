@@ -158,12 +158,10 @@ export function projectWebhookSnapshots(schemas) {
 export function webhookConfigPath(root) {
   const api = JSON.parse(readFileSync(join(root, "spec/openapi.json"), "utf8"));
   // Baseline generation reads the profile from the release being rebuilt.
-  const bridgePath = join(root, "spec/profiles/phase-a-bridge.mjs");
-  const bridgeOverrides = {};
-  if (existsSync(bridgePath)) {
-    const { applyPhaseABridge } = createRequire(import.meta.url)(bridgePath);
-    applyPhaseABridge(api);
-    bridgeOverrides["/paths/~1v1~1payment-intents/get/parameters"] = api.paths["/v1/payment-intents"].get.parameters;
+  const retainedPath = join(root, "spec/profiles/retained-replies.mjs");
+  if (existsSync(retainedPath)) {
+    const { applyRetainedReplies } = createRequire(import.meta.url)(retainedPath);
+    applyRetainedReplies(api);
   }
   const schemas = api.components.schemas;
   // Express the refund dependencies with conditionals the generator accepts.
@@ -202,7 +200,6 @@ export function webhookConfigPath(root) {
     include: [],
     overrides: {
       "/components/schemas": projectWebhookSnapshots(schemas),
-      ...bridgeOverrides,
     },
   }));
   writeFileSync(path, JSON.stringify(config));

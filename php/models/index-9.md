@@ -1,11 +1,7 @@
 [Model index](../MODELS.md)
 
-# CustomerEmailPreferencesResponseInput to DeliveryCandidateOutcomeResourceRequiresCheckoutContextInput
+# CustomerListResponseInput to DeliveryChargeTaxCalculationRequestInput
 
-- [CustomerEmailPreferencesResponseInput](CustomerEmailPreferencesResponseInput.md)
-- [CustomerEmailPreferencesUpdatedInstalledMerchantsEventInput](CustomerEmailPreferencesUpdatedInstalledMerchantsEventInput.md)
-- [CustomerEmailPreferencesUpdatedMerchantEventInput](CustomerEmailPreferencesUpdatedMerchantEventInput.md)
-- [CustomerImportEntryRequestInput](CustomerImportEntryRequestInput.md)
 - [CustomerListResponseInput](CustomerListResponseInput.md)
 - [CustomerOnAccountInput](CustomerOnAccountInput.md)
 - [CustomerOnAccountPreviousAttributesInput](CustomerOnAccountPreviousAttributesInput.md)
@@ -102,4 +98,8 @@
 - [DeliveryCandidateOutcomeResourceInputRequiredPreviousAttributesInput](DeliveryCandidateOutcomeResourceInputRequiredPreviousAttributesInput.md)
 - [DeliveryCandidateOutcomeResourcePreviousAttributesInput](DeliveryCandidateOutcomeResourcePreviousAttributesInput.md)
 - [DeliveryCandidateOutcomeResourceRequiresCheckoutContextInput](DeliveryCandidateOutcomeResourceRequiresCheckoutContextInput.md)
+- [DeliveryCandidateOutcomeResourceRequiresCheckoutContextPreviousAttributesInput](DeliveryCandidateOutcomeResourceRequiresCheckoutContextPreviousAttributesInput.md)
+- [DeliveryCandidateOutcomeResourceUnavailableInput](DeliveryCandidateOutcomeResourceUnavailableInput.md)
+- [DeliveryCandidateOutcomeResourceUnavailablePreviousAttributesInput](DeliveryCandidateOutcomeResourceUnavailablePreviousAttributesInput.md)
+- [DeliveryChargeTaxCalculationRequestInput](DeliveryChargeTaxCalculationRequestInput.md)
 

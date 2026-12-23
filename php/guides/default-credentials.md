@@ -1,4 +1,4 @@
-<!-- Package 9.0.0-beta.1; API 2026-12-14 -->
+<!-- Package 9.0.0-beta.2; API 2026-12-14 -->
 
 # Default credentials
 

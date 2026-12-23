@@ -1,16 +1,16 @@
 import type { CategoryReference } from './types-6.js';
 import type { Image } from './types-33.js';
-import type { MoneyValue, MoneyValueInput } from './types-49.js';
-import type { OrderLineItemTax } from './types-52.js';
+import type { MoneyValue, MoneyValueInput, Order } from './types-49.js';
+import type { OrderLineItemTax } from './types-51.js';
 import type { SelectedProductOption } from './types-73.js';
 import type {
     SubscriptionPlanSwapVariant,
     SubscriptionPlanChangePreview,
     SubscriptionPreview,
-    SubscriptionQuantityChangePreview
+    SubscriptionQuantityChangePreview,
+    SubscriptionRenewalPreview
 } from './types-78.js';
 import type { ResponseMeta } from './types-68.js';
-import type { SubscriptionRenewalPreview } from './types-79.js';
 import type { BuyerOrder, BuyerOrderPaymentAttempt } from './types-3.js';
 import type { BuyerSubscription, BuyerSubscriptionLineItem } from './types-4.js';
 import type { BuyerExpandedSubscriptionPlanSummary } from './types-2.js';
@@ -19,260 +19,15 @@ import type { TipPaymentIntentAllocation, TipValueSettlementAllocation } from '.
 import type { ContextSummary } from './types-9.js';
 import type { DeliveryWindowRequest, DeliveryWindowRequestInput } from './types-26.js';
 import type { InventoryProvenanceRequest, InventoryProvenanceRequestInput } from './types-35.js';
-import type { Order, OrderEdit } from './types-50.js';
+import type { OrderEdit } from './types-50.js';
 import type { PayOrderResponse } from './types-56.js';
 import type { GetReturnDispositionResponse, GetReturnResponse, GetReturnResolutionResponse } from './types-30.js';
-/** A line item on a subscription plan. */
-export type BuyerSubscriptionPlanLineItemBundle = ({
-    /**
-     * Whether buyers may adjust this line quantity. Defaults to false. At most one line per plan
-     * may allow adjustment. Default: false.
-     */
-    "allow_quantity_adjustment"?: boolean;
-    /**
-     * ID of the catalog bundle the line sells. Present on a bundle line. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id": string;
-    /**
-     * Catalog categories of the product or bundle, fixed when the line was added. Omitted on
-     * custom lines. [] (Value): {@link CategoryReference}. A reference to a product category by
-     * ID, handle, and name.
-     */
-    "categories"?: Array<CategoryReference>;
-    /**
-     * Description of the line. A variant line uses the product description and a bundle line uses
-     * the bundle description; Flint copied it when the line was added. A custom line uses the
-     * description you sent. Omitted when there is none.
-     */
-    "description"?: string;
-    /**
-     * Primary image of the variant (or its product) or bundle, fixed when the line was added.
-     * Omitted on custom lines and when the item has no image. An image with its URL, size, and alt
-     * text.
-     */
-    "image"?: Image;
-    /**
-     * Maximum buyer quantity. Defaults to 9999. Merchants may set any line quantity from 1 to
-     * 9999. Whole-number quantity; fractional quantities are not supported. Format: int32.
-     * minimum: 1. maximum: 9999. Default: 9999.
-     */
-    "max_quantity"?: number;
-    /**
-     * Minimum buyer quantity. Defaults to 1. The bounds must enclose the plan line quantity.
-     * Whole-number quantity; fractional quantities are not supported. Format: int32. minimum: 1.
-     * maximum: 9999. Default: 1.
-     */
-    "min_quantity"?: number;
-    /**
-     * Name of the line. A variant line uses the product name, followed by the variant name when
-     * the variant has options, and a bundle line uses the bundle name; Flint copied it when the
-     * line was added. A custom line uses the name you sent.
-     */
-    "name"?: string;
-    /**
-     * ID of the product the line's variant belongs to. Present on a variant line; absent on bundle
-     * and custom lines, which have no parent product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
-    "quantity": number;
-    /**
-     * Option values that identify the variant, such as size and color, fixed when the line was
-     * added. Omitted on bundle and custom lines. [] (Value): {@link SelectedProductOption}. An
-     * option and value chosen for a product variant, such as size Large.
-     */
-    "selected_options"?: Array<SelectedProductOption>;
-    /**
-     * SKU of the variant or bundle, fixed when the line was added. Omitted on custom lines and
-     * when the item has no SKU.
-     */
-    "sku"?: string;
-    /**
-     * Unique identifier for this subscription plan line item, prefixed `spli_`. Example:
-     * "spli_01KEZF7C00H9FGC2KBRF82H87N".
-     */
-    "subscription_plan_line_item_id": string;
-    /**
-     * IDs of the variants a subscriber can swap this line to, in the order you set. Empty when
-     * none are set, and always empty on bundle and custom lines. maxItems: 25. uniqueItems: true.
-     * [] (Value): string. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "swap_variant_ids": Array<string>;
-    /**
-     * Current sellable alternatives in swap_variant_ids order, excluding the line's own variant
-     * and variants priced in a different currency. Present on variant lines, including an empty
-     * array. maxItems: 25. [] (Value): {@link SubscriptionPlanSwapVariant}. A variant a subscriber
-     * can swap to on a plan line, with its name, options, and price.
-     */
-    "swap_variants"?: Array<SubscriptionPlanSwapVariant>;
-    /**
-     * How tax applies to the line. A variant line takes its taxable setting and tax category from
-     * the variant, and a bundle line from its components; Flint copied them when the line was
-     * added. A taxable variant or bundle line with no tax category gets your default line item tax
-     * category, or `general`. A custom line has the tax you sent. A line item's tax category and
-     * whether it is taxable.
-     */
-    "tax"?: OrderLineItemTax;
-    /**
-     * How the line is sold: from a catalog variant, from a catalog bundle, or as a custom line.
-     * Value enum: "bundle".
-     */
-    "type": "bundle" | (string & {});
-    /**
-     * Price of one unit in the plan's currency, before modifiers, discounts, and tax. A variant or
-     * bundle line keeps the catalog price from when the line was added. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "unit_price_money"?: MoneyValue;
-    /**
-     * ID of the catalog variant the line sells. Present on a variant line. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-})
-    & (({
-    /**
-     * How the line is sold: from a catalog variant, from a catalog bundle, or as a custom line.
-     * Value enum: "bundle".
-     */
-    "type": "bundle" | (string & {});
-    /**
-     * ID of the catalog bundle the line sells. Present on a bundle line. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id": string;
-}));
-/** A line item on a subscription plan. */
-export type BuyerSubscriptionPlanLineItemCustom = ({
-    /**
-     * Whether buyers may adjust this line quantity. Defaults to false. At most one line per plan
-     * may allow adjustment. Default: false.
-     */
-    "allow_quantity_adjustment"?: boolean;
-    /**
-     * ID of the catalog bundle the line sells. Present on a bundle line. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /**
-     * Catalog categories of the product or bundle, fixed when the line was added. Omitted on
-     * custom lines. [] (Value): {@link CategoryReference}. A reference to a product category by
-     * ID, handle, and name.
-     */
-    "categories"?: Array<CategoryReference>;
-    /**
-     * Description of the line. A variant line uses the product description and a bundle line uses
-     * the bundle description; Flint copied it when the line was added. A custom line uses the
-     * description you sent. Omitted when there is none.
-     */
-    "description"?: string;
-    /**
-     * Primary image of the variant (or its product) or bundle, fixed when the line was added.
-     * Omitted on custom lines and when the item has no image. An image with its URL, size, and alt
-     * text.
-     */
-    "image"?: Image;
-    /**
-     * Maximum buyer quantity. Defaults to 9999. Merchants may set any line quantity from 1 to
-     * 9999. Whole-number quantity; fractional quantities are not supported. Format: int32.
-     * minimum: 1. maximum: 9999. Default: 9999.
-     */
-    "max_quantity"?: number;
-    /**
-     * Minimum buyer quantity. Defaults to 1. The bounds must enclose the plan line quantity.
-     * Whole-number quantity; fractional quantities are not supported. Format: int32. minimum: 1.
-     * maximum: 9999. Default: 1.
-     */
-    "min_quantity"?: number;
-    /**
-     * Name of the line. A variant line uses the product name, followed by the variant name when
-     * the variant has options, and a bundle line uses the bundle name; Flint copied it when the
-     * line was added. A custom line uses the name you sent.
-     */
-    "name": string;
-    /**
-     * ID of the product the line's variant belongs to. Present on a variant line; absent on bundle
-     * and custom lines, which have no parent product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
-    "quantity": number;
-    /**
-     * Option values that identify the variant, such as size and color, fixed when the line was
-     * added. Omitted on bundle and custom lines. [] (Value): {@link SelectedProductOption}. An
-     * option and value chosen for a product variant, such as size Large.
-     */
-    "selected_options"?: Array<SelectedProductOption>;
-    /**
-     * SKU of the variant or bundle, fixed when the line was added. Omitted on custom lines and
-     * when the item has no SKU.
-     */
-    "sku"?: string;
-    /**
-     * Unique identifier for this subscription plan line item, prefixed `spli_`. Example:
-     * "spli_01KEZF7C00H9FGC2KBRF82H87N".
-     */
-    "subscription_plan_line_item_id": string;
-    /**
-     * IDs of the variants a subscriber can swap this line to, in the order you set. Empty when
-     * none are set, and always empty on bundle and custom lines. maxItems: 25. uniqueItems: true.
-     * [] (Value): string. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "swap_variant_ids": Array<string>;
-    /**
-     * Current sellable alternatives in swap_variant_ids order, excluding the line's own variant
-     * and variants priced in a different currency. Present on variant lines, including an empty
-     * array. maxItems: 25. [] (Value): {@link SubscriptionPlanSwapVariant}. A variant a subscriber
-     * can swap to on a plan line, with its name, options, and price.
-     */
-    "swap_variants"?: Array<SubscriptionPlanSwapVariant>;
-    /**
-     * How tax applies to the line. A variant line takes its taxable setting and tax category from
-     * the variant, and a bundle line from its components; Flint copied them when the line was
-     * added. A taxable variant or bundle line with no tax category gets your default line item tax
-     * category, or `general`. A custom line has the tax you sent. A line item's tax category and
-     * whether it is taxable.
-     */
-    "tax"?: OrderLineItemTax;
-    /**
-     * How the line is sold: from a catalog variant, from a catalog bundle, or as a custom line.
-     * Value enum: "custom".
-     */
-    "type": "custom" | (string & {});
-    /**
-     * Price of one unit in the plan's currency, before modifiers, discounts, and tax. A variant or
-     * bundle line keeps the catalog price from when the line was added. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "unit_price_money": MoneyValue;
-    /**
-     * ID of the catalog variant the line sells. Present on a variant line. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-})
-    & (({
-    /**
-     * How the line is sold: from a catalog variant, from a catalog bundle, or as a custom line.
-     * Value enum: "custom".
-     */
-    "type": "custom" | (string & {});
-    /**
-     * Name of the line. A variant line uses the product name, followed by the variant name when
-     * the variant has options, and a bundle line uses the bundle name; Flint copied it when the
-     * line was added. A custom line uses the name you sent.
-     */
-    "name": string;
-    /**
-     * Price of one unit in the plan's currency, before modifiers, discounts, and tax. A variant or
-     * bundle line keeps the catalog price from when the line was added. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "unit_price_money": MoneyValue;
-}));
+import type {
+    ReadinessAction,
+    ReadinessRequirements,
+    ReadinessActionPreviousAttributes,
+    ReadinessRequirementsPreviousAttributes
+} from './types-65.js';
 /** A line item on a subscription plan. */
 export type BuyerSubscriptionPlanLineItemVariant = ({
     /**
@@ -2266,4 +2021,205 @@ export type CancelSubscriptionRequestInput = {
      * "buyer", "merchant", "integration".
      */
     "initiated_by"?: "buyer" | "merchant" | "integration";
+};
+/** Merchant capability readiness for a payment or money movement capability. */
+export type CapabilityReadiness = {
+    /**
+     * Start of the current continuous blocked period, as an RFC 3339 UTC timestamp. A change to
+     * the reason preserves the start. Flint may treat a brief unblock that it didn't publish as
+     * part of the same blocked period. Omitted when the status is not blocked or the start is
+     * unknown. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "blocked_since"?: string | null;
+    /**
+     * Flint-owned capability name. Payment capabilities describe transaction acceptance readiness;
+     * money movement capabilities describe payout and balance movement readiness. Value enum:
+     * "accept_card_payments", "save_payment_methods", "accept_affirm_payments",
+     * "accept_ach_debit_payments", "receive_payouts", "create_standard_payouts",
+     * "manage_payout_destinations", "manage_payout_settings", "accept_apple_pay_payments".
+     */
+    "capability": "accept_card_payments"
+        | "save_payment_methods"
+        | "accept_affirm_payments"
+        | "accept_ach_debit_payments"
+        | "receive_payouts"
+        | "create_standard_payouts"
+        | "manage_payout_destinations"
+        | "manage_payout_settings"
+        | "accept_apple_pay_payments"
+        | (string & {});
+    /**
+     * Product domain this capability belongs to: payments for payment acceptance or money_movement
+     * for balances and payouts. Value enum: "money_movement", "payments".
+     */
+    "domain": "money_movement" | "payments" | (string & {});
+    /**
+     * Actions that can remediate or refresh this capability when Flint can suggest one. []
+     * (Value): {@link ReadinessAction}. A step to advance readiness or complete a recommendation,
+     * with the party who takes it (`owner`) and any required fields.
+     */
+    "next_actions": Array<ReadinessAction>;
+    /**
+     * Merchant requirements that affect this capability. Account information requirements for a
+     * merchant, grouped as currently due, eventually due, past due, and pending verification.
+     */
+    "requirements": ReadinessRequirements;
+    /**
+     * Current readiness status for this capability. Value enum: "ready", "pending", "blocked",
+     * "not_requested", "not_available".
+     */
+    "status": "ready" | "pending" | "blocked" | "not_requested" | "not_available" | (string & {});
+    /**
+     * Why readiness has its current status. MERCHANT_NOT_READY uses onboarding_required for
+     * onboarding_not_started, requirements_due, requirements_past_due and pending_verification,
+     * and platform_review when Flint pauses payments, payouts, or both for its own review. `null`
+     * when no reason applies. Value enum: "provisioning", "onboarding_not_started",
+     * "requirements_due", "requirements_past_due", "pending_verification", "account_rejected",
+     * "disabled_by_platform_policy", "billing_suspended", "platform_review",
+     * "processing_not_enabled", "platform_funding_unavailable", "tax_category_required",
+     * "service_unavailable", "payment_option_access_not_provisioned",
+     * "payment_option_activation_pending", "payment_option_not_in_plan",
+     * "payment_option_not_available", "payment_option_declined_by_processor",
+     * "capability_not_active", "payment_account_disconnected", "managed_externally",
+     * "business_website_required", "other".
+     */
+    "status_reason"?: "provisioning"
+        | "onboarding_not_started"
+        | "requirements_due"
+        | "requirements_past_due"
+        | "pending_verification"
+        | "account_rejected"
+        | "disabled_by_platform_policy"
+        | "billing_suspended"
+        | "platform_review"
+        | "processing_not_enabled"
+        | "platform_funding_unavailable"
+        | "tax_category_required"
+        | "service_unavailable"
+        | "payment_option_access_not_provisioned"
+        | "payment_option_activation_pending"
+        | "payment_option_not_in_plan"
+        | "payment_option_not_available"
+        | "payment_option_declined_by_processor"
+        | "capability_not_active"
+        | "payment_account_disconnected"
+        | "managed_externally"
+        | "business_website_required"
+        | "other"
+        | (string & {});
+};
+export type CapabilityReadinessPreviousAttributes = {
+    /**
+     * Start of the current continuous blocked period, as an RFC 3339 UTC timestamp. A change to
+     * the reason preserves the start. Flint may treat a brief unblock that it didn't publish as
+     * part of the same blocked period. Omitted when the status is not blocked or the start is
+     * unknown. anyOf[1] (Value): string. Start of the current continuous blocked period, as an RFC
+     * 3339 UTC timestamp. A change to the reason preserves the start. Flint may treat a brief
+     * unblock that it didn't publish as part of the same blocked period. Omitted when the status
+     * is not blocked or the start is unknown. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * anyOf[2] (Value): null.
+     */
+    "blocked_since"?: ((string) | (null));
+    /**
+     * Flint-owned capability name. Payment capabilities describe transaction acceptance readiness;
+     * money movement capabilities describe payout and balance movement readiness. Value enum:
+     * "accept_card_payments", "save_payment_methods", "accept_affirm_payments",
+     * "accept_ach_debit_payments", "receive_payouts", "create_standard_payouts",
+     * "manage_payout_destinations", "manage_payout_settings", "accept_apple_pay_payments".
+     * anyOf[1] (Value): string. Flint-owned capability name. Payment capabilities describe
+     * transaction acceptance readiness; money movement capabilities describe payout and balance
+     * movement readiness. Value enum: "accept_card_payments", "save_payment_methods",
+     * "accept_affirm_payments", "accept_ach_debit_payments", "receive_payouts",
+     * "create_standard_payouts", "manage_payout_destinations", "manage_payout_settings",
+     * "accept_apple_pay_payments". anyOf[2] (Value): null.
+     */
+    "capability"?: (("accept_card_payments"
+        | "save_payment_methods"
+        | "accept_affirm_payments"
+        | "accept_ach_debit_payments"
+        | "receive_payouts"
+        | "create_standard_payouts"
+        | "manage_payout_destinations"
+        | "manage_payout_settings"
+        | "accept_apple_pay_payments"
+        | (string & {}))
+        | (null));
+    /**
+     * Product domain this capability belongs to: payments for payment acceptance or money_movement
+     * for balances and payouts. Value enum: "money_movement", "payments". anyOf[1] (Value):
+     * string. Product domain this capability belongs to: payments for payment acceptance or
+     * money_movement for balances and payouts. Value enum: "money_movement", "payments". anyOf[2]
+     * (Value): null.
+     */
+    "domain"?: (("money_movement" | "payments" | (string & {})) | (null));
+    /**
+     * Actions that can remediate or refresh this capability when Flint can suggest one. anyOf[1]
+     * (Value): Array of {@link ReadinessActionPreviousAttributes}. Actions that can remediate or
+     * refresh this capability when Flint can suggest one. anyOf[1][] (Value): {@link
+     * ReadinessActionPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "next_actions"?: ((Array<ReadinessActionPreviousAttributes>) | (null));
+    /**
+     * Merchant requirements that affect this capability. anyOf[1] (Value): {@link
+     * ReadinessRequirementsPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "requirements"?: ((ReadinessRequirementsPreviousAttributes) | (null));
+    /**
+     * Current readiness status for this capability. Value enum: "ready", "pending", "blocked",
+     * "not_requested", "not_available". anyOf[1] (Value): string. Current readiness status for
+     * this capability. Value enum: "ready", "pending", "blocked", "not_requested",
+     * "not_available". anyOf[2] (Value): null.
+     */
+    "status"?: (("ready" | "pending" | "blocked" | "not_requested" | "not_available" | (string & {})) | (null));
+    /**
+     * Why readiness has its current status. MERCHANT_NOT_READY uses onboarding_required for
+     * onboarding_not_started, requirements_due, requirements_past_due and pending_verification,
+     * and platform_review when Flint pauses payments, payouts, or both for its own review. `null`
+     * when no reason applies. Value enum: "provisioning", "onboarding_not_started",
+     * "requirements_due", "requirements_past_due", "pending_verification", "account_rejected",
+     * "disabled_by_platform_policy", "billing_suspended", "platform_review",
+     * "processing_not_enabled", "platform_funding_unavailable", "tax_category_required",
+     * "service_unavailable", "payment_option_access_not_provisioned",
+     * "payment_option_activation_pending", "payment_option_not_in_plan",
+     * "payment_option_not_available", "payment_option_declined_by_processor",
+     * "capability_not_active", "payment_account_disconnected", "managed_externally",
+     * "business_website_required", "other". anyOf[1] (Value): string. Why readiness has its
+     * current status. MERCHANT_NOT_READY uses onboarding_required for onboarding_not_started,
+     * requirements_due, requirements_past_due and pending_verification, and platform_review when
+     * Flint pauses payments, payouts, or both for its own review. `null` when no reason applies.
+     * Value enum: "provisioning", "onboarding_not_started", "requirements_due",
+     * "requirements_past_due", "pending_verification", "account_rejected",
+     * "disabled_by_platform_policy", "billing_suspended", "platform_review",
+     * "processing_not_enabled", "platform_funding_unavailable", "tax_category_required",
+     * "service_unavailable", "payment_option_access_not_provisioned",
+     * "payment_option_activation_pending", "payment_option_not_in_plan",
+     * "payment_option_not_available", "payment_option_declined_by_processor",
+     * "capability_not_active", "payment_account_disconnected", "managed_externally",
+     * "business_website_required", "other". anyOf[2] (Value): null.
+     */
+    "status_reason"?: (("provisioning"
+        | "onboarding_not_started"
+        | "requirements_due"
+        | "requirements_past_due"
+        | "pending_verification"
+        | "account_rejected"
+        | "disabled_by_platform_policy"
+        | "billing_suspended"
+        | "platform_review"
+        | "processing_not_enabled"
+        | "platform_funding_unavailable"
+        | "tax_category_required"
+        | "service_unavailable"
+        | "payment_option_access_not_provisioned"
+        | "payment_option_activation_pending"
+        | "payment_option_not_in_plan"
+        | "payment_option_not_available"
+        | "payment_option_declined_by_processor"
+        | "capability_not_active"
+        | "payment_account_disconnected"
+        | "managed_externally"
+        | "business_website_required"
+        | "other"
+        | (string & {}))
+        | (null));
 };

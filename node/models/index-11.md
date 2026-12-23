@@ -1,12 +1,7 @@
 [Model index](../MODELS.md)
 
-# CreditNoteBalanceUpdatedMerchantEvent to CustomerTaxExemptionCoverageRequestInput
+# CreditNoteCorrectionRequestModelInput to CustomerTaxExemptionResponse
 
-- [CreditNoteBalanceUpdatedMerchantEvent](CreditNoteBalanceUpdatedMerchantEvent.md)
-- [CreditNoteCorrectionRequest](CreditNoteCorrectionRequest.md)
-- [CreditNoteCorrectionRequestAmount](CreditNoteCorrectionRequestAmount.md)
-- [CreditNoteCorrectionRequestAmountPreviousAttributes](CreditNoteCorrectionRequestAmountPreviousAttributes.md)
-- [CreditNoteCorrectionRequestAmountRequestInput](CreditNoteCorrectionRequestAmountRequestInput.md)
 - [CreditNoteCorrectionRequestModelInput](CreditNoteCorrectionRequestModelInput.md)
 - [CreditNoteCorrectionRequestPreviousAttributes](CreditNoteCorrectionRequestPreviousAttributes.md)
 - [CreditNoteCorrectionRequestQuantity](CreditNoteCorrectionRequestQuantity.md)
@@ -102,4 +97,9 @@
 - [CustomerTaxExemptionCoverageAllStatesRequestInput](CustomerTaxExemptionCoverageAllStatesRequestInput.md)
 - [CustomerTaxExemptionCoveragePreviousAttributes](CustomerTaxExemptionCoveragePreviousAttributes.md)
 - [CustomerTaxExemptionCoverageRequestInput](CustomerTaxExemptionCoverageRequestInput.md)
+- [CustomerTaxExemptionCoverageStates](CustomerTaxExemptionCoverageStates.md)
+- [CustomerTaxExemptionCoverageStatesPreviousAttributes](CustomerTaxExemptionCoverageStatesPreviousAttributes.md)
+- [CustomerTaxExemptionCoverageStatesRequestInput](CustomerTaxExemptionCoverageStatesRequestInput.md)
+- [CustomerTaxExemptionListResponse](CustomerTaxExemptionListResponse.md)
+- [CustomerTaxExemptionResponse](CustomerTaxExemptionResponse.md)
 

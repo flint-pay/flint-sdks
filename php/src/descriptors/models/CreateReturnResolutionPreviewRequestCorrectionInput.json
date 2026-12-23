@@ -1,1 +1,1 @@
-{"shared":"CreateReturnResolutionPreviewRequestCorrection","dependencies":["CreateReturnResolutionPreviewRequestCorrection","MoneyValue","ReturnResolutionAdjustmentRequest","SharedCodec125","SharedCodec628","SharedCodec629","SharedCodec633","SharedCodec634"]}
+{"shared":"CreateReturnResolutionPreviewRequestCorrection","dependencies":["CreateReturnResolutionPreviewRequestCorrection","MoneyValue","ReturnResolutionAdjustmentRequest","SharedCodec122","SharedCodec628","SharedCodec629","SharedCodec633","SharedCodec634"]}

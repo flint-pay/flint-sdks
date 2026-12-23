@@ -5,6 +5,7 @@ namespace Flint;
  * @property-read CheckoutDefaultDeliveryMethodsInput|array<array-key, mixed>|\stdClass $default_delivery_methods
  * @property-read int $default_expires_in_seconds
  * @property-read list<string> $enabled_payment_options
+ * @property-read string|null $home_shop_id
  * @property-read bool $promotion_codes_enabled
  * @property-read CheckoutRecoveryEmailSettingsInput|array<array-key, mixed>|\stdClass $recovery_email
  * @property-read bool $require_billing_address
@@ -13,7 +14,7 @@ namespace Flint;
  * @property-read CheckoutSavedPaymentDetailsSettingsInput|array<array-key, mixed>|\stdClass $saved_payment_details
  * Presence-aware input; omitted fields throw when accessed. */
 final class CheckoutSettingsInput extends Model {
-    /** @param array{'default_delivery_methods'?: CheckoutDefaultDeliveryMethodsInput|array<array-key, mixed>|\stdClass, 'default_expires_in_seconds'?: int, 'enabled_payment_options'?: list<string>, 'promotion_codes_enabled'?: bool, 'recovery_email'?: CheckoutRecoveryEmailSettingsInput|array<array-key, mixed>|\stdClass, 'require_billing_address'?: bool, 'require_email'?: bool, 'require_phone'?: bool, 'saved_payment_details'?: CheckoutSavedPaymentDetailsSettingsInput|array<array-key, mixed>|\stdClass, ...}|object $values */
+    /** @param array{'default_delivery_methods'?: CheckoutDefaultDeliveryMethodsInput|array<array-key, mixed>|\stdClass, 'default_expires_in_seconds'?: int, 'enabled_payment_options'?: list<string>, 'home_shop_id'?: string|null, 'promotion_codes_enabled'?: bool, 'recovery_email'?: CheckoutRecoveryEmailSettingsInput|array<array-key, mixed>|\stdClass, 'require_billing_address'?: bool, 'require_email'?: bool, 'require_phone'?: bool, 'saved_payment_details'?: CheckoutSavedPaymentDetailsSettingsInput|array<array-key, mixed>|\stdClass, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CheckoutSettingsInput')); }
     /** Replaced as a whole: send every field you want to keep. Default delivery methods for checkout sessions, payment links, shops, and subscription plans and offers without their own list. Each new checkout pins its assigned methods. Merchant scope only. Replaced as a whole: send every field you want to keep. Omit the object on PATCH to leave it unchanged.
      * @return CheckoutDefaultDeliveryMethodsInput|array<array-key, mixed>|\stdClass
@@ -33,6 +34,12 @@ final class CheckoutSettingsInput extends Model {
      */
     public function getEnabledPaymentOptions(): array { return $this->get('enabled_payment_options'); }
     public function hasEnabledPaymentOptions(): bool { return $this->has('enabled_payment_options'); }
+    /** The live shop that opens at the root of your checkout hostname. Null when none is selected. pattern: ^shop_[0-9A-HJKMNP-TV-Z]{26}$. Example: "shop_01KEZF7C005VQBPV4FZHDZPAHE".
+     * @return string|null
+     * @throws SdkError When home_shop_id is omitted; use hasHomeShopId() or valueOrDefault().
+     */
+    public function getHomeShopId(): string|null { return $this->get('home_shop_id'); }
+    public function hasHomeShopId(): bool { return $this->has('home_shop_id'); }
     /** Merchant default for whether a checkout session's buyer can apply promotion codes, hosted or headless; when unset, hosted checkout offers code entry only while an active code promotion exists in this environment. Read can_apply_promotion_code on the session. Object-level promotion_config.codes_enabled can override it for a session or payment link.
      * @return bool
      * @throws SdkError When promotion_codes_enabled is omitted; use hasPromotionCodesEnabled() or valueOrDefault().

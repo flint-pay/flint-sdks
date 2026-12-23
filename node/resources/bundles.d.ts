@@ -68,7 +68,7 @@ export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declar
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type { SelectedProductOption } from '../declarations/types-73.js';
 export type { UpdateBundleRequestInput, UpdateBundleComponentRequestInput, UpdateBundleComponentRequest } from '../declarations/types-82.js';
-export { makeCreateBundleComponentRequest, makeCreateBundleRequest } from '../declarations/types-89.js';
+export { makeCreateBundleComponentRequest, makeCreateBundleRequest } from '../declarations/types-88.js';
 export { makeImageInputFile, makeImageInputSourceURL, makeImageRequest } from '../declarations/types-94.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
 export { makeUpdateBundleComponentRequest, makeUpdateBundleRequest } from '../declarations/types-101.js';

@@ -34,14 +34,14 @@ export type {
     CustomerDeletionRequestListResponse,
     CustomerDeletionRequestsResolveParams
 } from '../declarations/types-18.js';
-export type { RequestOptions } from '../declarations/types-67.js';
+export type { RequestOptions, ResolveCustomerDeletionRequestInput } from '../declarations/types-67.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreateCustomerDeletionRequestInput, CreateCustomerDeletionRequest } from '../declarations/types-10.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
 export type { ErrorResourceReference } from '../declarations/types-28.js';
-export type { ResponseMeta, ResponseWarning, ResourceReference, ResolveCustomerDeletionRequestInput } from '../declarations/types-68.js';
+export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { NextAction, MoneyValue } from '../declarations/types-49.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export { makeCreateCustomerDeletionRequest } from '../declarations/types-89.js';

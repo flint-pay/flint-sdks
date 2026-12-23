@@ -1,11 +1,7 @@
 [Model index](../MODELS.md)
 
-# CreateNotificationContactRequestInput to CreateSubscriptionDeliveryMigrationRequestInput
+# CreateOrderDiscountManualInput to CreateSubscriptionOfferRequestInput
 
-- [CreateNotificationContactRequestInput](CreateNotificationContactRequestInput.md)
-- [CreateOnboardingAccessLinkRequestInput](CreateOnboardingAccessLinkRequestInput.md)
-- [CreateOrderDiscountInput](CreateOrderDiscountInput.md)
-- [CreateOrderDiscountLoyaltyRewardInput](CreateOrderDiscountLoyaltyRewardInput.md)
 - [CreateOrderDiscountManualInput](CreateOrderDiscountManualInput.md)
 - [CreateOrderDiscountPromotionInput](CreateOrderDiscountPromotionInput.md)
 - [CreateOrderEditRequestInput](CreateOrderEditRequestInput.md)
@@ -102,4 +98,8 @@
 - [CreateSmartReaderRequestInput](CreateSmartReaderRequestInput.md)
 - [CreateSubscriptionAccessLinkRequestInput](CreateSubscriptionAccessLinkRequestInput.md)
 - [CreateSubscriptionDeliveryMigrationRequestInput](CreateSubscriptionDeliveryMigrationRequestInput.md)
+- [CreateSubscriptionLineItemRequestInput](CreateSubscriptionLineItemRequestInput.md)
+- [CreateSubscriptionLineItemRequestBundleInput](CreateSubscriptionLineItemRequestBundleInput.md)
+- [CreateSubscriptionLineItemRequestVariantInput](CreateSubscriptionLineItemRequestVariantInput.md)
+- [CreateSubscriptionOfferRequestInput](CreateSubscriptionOfferRequestInput.md)
 

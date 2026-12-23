@@ -9,37 +9,22 @@ Response model.
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `amount_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | This source's share of the payment's original fee_money, in the same currency. |
-| `partner_app_id` | Optional | string or null | The partner app that charged the platform fee. Present for platform_fee. `partner_app_id`: [declared alternatives](../models/BalanceTransactionFeeDetailPreviousAttributes.md#balancetransactionfeedetailpreviousattributespartner_app_id). |
-| `platform_fee_id` | Optional | string or null | The platform fee charged on this payment. Present for platform_fee. `platform_fee_id`: [declared alternatives](../models/BalanceTransactionFeeDetailPreviousAttributes.md#balancetransactionfeedetailpreviousattributesplatform_fee_id). |
+| `platform_fee_id` | Optional | string or null | The platform fee charged on this payment. Present for platform_fee. The platform fee's partner_app_id names the partner app that charged it. `platform_fee_id`: [declared alternatives](../models/BalanceTransactionFeeDetailPreviousAttributes.md#balancetransactionfeedetailpreviousattributesplatform_fee_id). |
 | `type` | Optional | string or null | Who charged this fee. Values: `"flint"`, `"platform_fee"`, `"processor_fee"`. `type`: [declared alternatives](../models/BalanceTransactionFeeDetailPreviousAttributes.md#balancetransactionfeedetailpreviousattributestype). |
-
-### BalanceTransactionFeeDetailPreviousAttributes.partner_app_id
-
-### BalanceTransactionFeeDetailPreviousAttributes.partner_app_id variant 1
-
-anyOf variant 1: The partner app that charged the platform fee. Present for platform_fee..
-
-- Value shape: string. The partner app that charged the platform fee. Present for platform_fee. 
-
-### BalanceTransactionFeeDetailPreviousAttributes.partner_app_id variant 2
-
-anyOf variant 2.
-
-- Value shape: null. The partner app that charged the platform fee. Present for platform_fee. 
 
 ### BalanceTransactionFeeDetailPreviousAttributes.platform_fee_id
 
 ### BalanceTransactionFeeDetailPreviousAttributes.platform_fee_id variant 1
 
-anyOf variant 1: The platform fee charged on this payment. Present for platform_fee..
+anyOf variant 1: The platform fee charged on this payment. Present for platform_fee. The platform fee's partner_app_id names the partner app that charged it..
 
-- Value shape: string. The platform fee charged on this payment. Present for platform_fee. 
+- Value shape: string. The platform fee charged on this payment. Present for platform_fee. The platform fee's partner_app_id names the partner app that charged it. 
 
 ### BalanceTransactionFeeDetailPreviousAttributes.platform_fee_id variant 2
 
 anyOf variant 2.
 
-- Value shape: null. The platform fee charged on this payment. Present for platform_fee. 
+- Value shape: null. The platform fee charged on this payment. Present for platform_fee. The platform fee's partner_app_id names the partner app that charged it. 
 
 ### BalanceTransactionFeeDetailPreviousAttributes.type
 

@@ -1,11 +1,7 @@
 [Model index](../MODELS.md)
 
-# DeliveryRateCallbackConfigurationPreviousAttributesInput to DeliveryZoneConditionPreviousAttributesInput
+# DeliveryRateCallbackConnectionCheckResponseInput to DeliveryZoneConfigurationRequestInput
 
-- [DeliveryRateCallbackConfigurationPreviousAttributesInput](DeliveryRateCallbackConfigurationPreviousAttributesInput.md)
-- [DeliveryRateCallbackConfigurationRequestInput](DeliveryRateCallbackConfigurationRequestInput.md)
-- [DeliveryRateCallbackConnectionCheckInput](DeliveryRateCallbackConnectionCheckInput.md)
-- [DeliveryRateCallbackConnectionCheckRequestInput](DeliveryRateCallbackConnectionCheckRequestInput.md)
 - [DeliveryRateCallbackConnectionCheckResponseInput](DeliveryRateCallbackConnectionCheckResponseInput.md)
 - [DeliveryRateCallbackCreatedInstalledMerchantsEventInput](DeliveryRateCallbackCreatedInstalledMerchantsEventInput.md)
 - [DeliveryRateCallbackCreatedMerchantEventInput](DeliveryRateCallbackCreatedMerchantEventInput.md)
@@ -102,4 +98,8 @@
 - [DeliveryZoneArchivedMerchantEventInput](DeliveryZoneArchivedMerchantEventInput.md)
 - [DeliveryZoneConditionInput](DeliveryZoneConditionInput.md)
 - [DeliveryZoneConditionPreviousAttributesInput](DeliveryZoneConditionPreviousAttributesInput.md)
+- [DeliveryZoneConditionRequestInput](DeliveryZoneConditionRequestInput.md)
+- [DeliveryZoneConfigurationInput](DeliveryZoneConfigurationInput.md)
+- [DeliveryZoneConfigurationPreviousAttributesInput](DeliveryZoneConfigurationPreviousAttributesInput.md)
+- [DeliveryZoneConfigurationRequestInput](DeliveryZoneConfigurationRequestInput.md)
 

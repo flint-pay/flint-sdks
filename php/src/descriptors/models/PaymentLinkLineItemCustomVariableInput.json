@@ -1,1 +1,1 @@
-{"shared":"PaymentLinkLineItemCustomVariable","dependencies":["InventoryAvailability","MoneyValue","OrderLineItemTax","PaymentLinkLineItemCustomVariable","ProductPriceRange","SharedCodec1559","SharedCodec1560","SharedCodec2421","SharedCodec2427","SharedCodec2429"]}
+{"shared":"PaymentLinkLineItemCustomVariable","dependencies":["InventoryAvailability","MoneyValue","OrderLineItemTax","PaymentLinkLineItemCustomVariable","ProductPriceRange","SharedCodec1558","SharedCodec1559","SharedCodec2418","SharedCodec2424","SharedCodec2426"]}

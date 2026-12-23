@@ -50,7 +50,7 @@ export type { ReadinessMerchantAccountSession } from '../declarations/types-65.j
 export type { RefreshCustomerSessionRequestInput, RefreshCustomerSessionRequest } from '../declarations/types-66.js';
 export { makeCreateCustomerSessionRequest } from '../declarations/types-89.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
-export { makeRefreshCustomerSessionRequest } from '../declarations/types-99.js';
+export { makeRefreshCustomerSessionRequest } from '../declarations/types-98.js';
 export interface CustomerSessionsResource {
     /**
  * Mints a server-side, customer-scoped credential after the merchant has authenticated the buyer.

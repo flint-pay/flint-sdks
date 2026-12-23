@@ -2,7 +2,6 @@
 declare(strict_types=1);
 namespace Flint;
 /**
- * @property-read bool $allow_refunded_units
  * @property-read string $direction
  * @property-read int $expected_fulfillment_version
  * @property-read string $external_reference_id
@@ -14,21 +13,15 @@ namespace Flint;
  * @property-read list<ReturnShipmentLineItemAllocationRequestInput|array<array-key, mixed>|\stdClass> $return_line_items
  * Presence-aware input; omitted fields throw when accessed. */
 final class ShipmentsCreateParams extends Model {
-    /** @param array{'allow_refunded_units'?: bool, 'direction': string, 'expected_fulfillment_version'?: int, 'external_reference_id'?: string, 'external_system'?: string, 'fulfillment_id': string, 'metadata'?: MetadataRequestInput|array<array-key, mixed>|\stdClass, 'packages'?: list<PackageCreateRequestInput|array<array-key, mixed>|\stdClass>, 'return_id'?: string, 'return_line_items'?: list<ReturnShipmentLineItemAllocationRequestInput|array<array-key, mixed>|\stdClass>, 'Flint-Merchant-Id'?: string, 'Flint-Mode'?: string, 'Flint-Sandbox-Id'?: string}|object|array{'allow_refunded_units'?: bool, 'direction': string, 'expected_fulfillment_version'?: int, 'external_reference_id'?: string, 'external_system'?: string, 'fulfillment_id'?: string, 'metadata'?: MetadataRequestInput|array<array-key, mixed>|\stdClass, 'packages'?: list<PackageCreateRequestInput|array<array-key, mixed>|\stdClass>, 'return_id': string, 'return_line_items': list<ReturnShipmentLineItemAllocationRequestInput|array<array-key, mixed>|\stdClass>, 'Flint-Merchant-Id'?: string, 'Flint-Mode'?: string, 'Flint-Sandbox-Id'?: string}|object $values */
+    /** @param array{'direction': string, 'expected_fulfillment_version'?: int, 'external_reference_id'?: string, 'external_system'?: string, 'fulfillment_id': string, 'metadata'?: MetadataRequestInput|array<array-key, mixed>|\stdClass, 'packages'?: list<PackageCreateRequestInput|array<array-key, mixed>|\stdClass>, 'return_id'?: string, 'return_line_items'?: list<ReturnShipmentLineItemAllocationRequestInput|array<array-key, mixed>|\stdClass>, 'Flint-Merchant-Id'?: string, 'Flint-Mode'?: string, 'Flint-Sandbox-Id'?: string}|object|array{'direction': string, 'expected_fulfillment_version'?: int, 'external_reference_id'?: string, 'external_system'?: string, 'fulfillment_id'?: string, 'metadata'?: MetadataRequestInput|array<array-key, mixed>|\stdClass, 'packages'?: list<PackageCreateRequestInput|array<array-key, mixed>|\stdClass>, 'return_id': string, 'return_line_items': list<ReturnShipmentLineItemAllocationRequestInput|array<array-key, mixed>|\stdClass>, 'Flint-Merchant-Id'?: string, 'Flint-Mode'?: string, 'Flint-Sandbox-Id'?: string}|object $values */
     public function __construct(mixed $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ShipmentsCreateParams')); }
-    /** Set to true to hand over units the buyer no longer paid for. Defaults to false.
-     * @return bool
-     * @throws SdkError When allow_refunded_units is omitted; use hasAllowRefundedUnits() or valueOrDefault().
-     */
-    public function getAllowRefundedUnits(): bool { return $this->get('allow_refunded_units'); }
-    public function hasAllowRefundedUnits(): bool { return $this->has('allow_refunded_units'); }
     /** Whether the shipment sends items to the buyer or returns items to the merchant. Value enum: "outbound", "return".
      * @return string
      * @throws SdkError When direction is omitted; use hasDirection() or valueOrDefault().
      */
     public function getDirection(): string { return $this->get('direction'); }
     public function hasDirection(): bool { return $this->has('direction'); }
-    /** Optional version of the owning fulfillment. If the version changed, Flint refuses the request before creating any records. Format: uint64. minimum: 1.
+    /** Optional version of the fulfillment that owns an outbound shipment. If the version changed, Flint refuses the request before creating any records. Not accepted when direction is return. Format: uint64. minimum: 1.
      * @return int
      * @throws SdkError When expected_fulfillment_version is omitted; use hasExpectedFulfillmentVersion() or valueOrDefault().
      */

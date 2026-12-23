@@ -33,7 +33,7 @@ Field definitions: [OrderResponse.data.available_store_credit[]](../models/Order
 
 ### BuyerOrderListResponse.data[].buyer_actions[]
 
-Field definitions: [OrderResponse.data.buyer_actions[]](../models/OrderResponse.md#orderresponsedatabuyer_actions).
+Field definitions: [BuyerReturnResponse.data.buyer_actions[]](../models/BuyerReturnResponse.md#buyerreturnresponsedatabuyer_actions).
 
 ### BuyerOrderListResponse.data[].buyer_contact
 

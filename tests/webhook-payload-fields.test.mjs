@@ -12,7 +12,7 @@ import {
 import { join, resolve } from "node:path";
 import { createHmac } from "node:crypto";
 import { pathToFileURL } from "node:url";
-import { applyPhaseABridge } from "../spec/profiles/phase-a-bridge.mjs";
+import { applyRetainedReplies } from "../spec/profiles/retained-replies.mjs";
 
 const sourceRoot = resolve(import.meta.dirname, "..");
 const root = resolve(process.env.FLINT_SDK_TEST_ROOT ?? sourceRoot);
@@ -20,7 +20,7 @@ const exec = promisify(execFile);
 const api = JSON.parse(
   readFileSync(join(sourceRoot, "spec/openapi.json"), "utf8"),
 );
-applyPhaseABridge(api);
+applyRetainedReplies(api);
 const pascal = (value) =>
   value
     .split(/[._]/)

@@ -1,16 +1,7 @@
 [Model index](../MODELS.md)
 
-# ProductSales to PromotionSchedulePatchInput
+# ProductVariantListResponse to PublicCatalogModifierInputText
 
-- [ProductSales](ProductSales.md)
-- [ProductSalesListResponse](ProductSalesListResponse.md)
-- [ProductUpdatedInstalledMerchantsEvent](ProductUpdatedInstalledMerchantsEvent.md)
-- [ProductUpdatedMerchantEvent](ProductUpdatedMerchantEvent.md)
-- [ProductVariant](ProductVariant.md)
-- [ProductVariantArchivedInstalledMerchantsEvent](ProductVariantArchivedInstalledMerchantsEvent.md)
-- [ProductVariantArchivedMerchantEvent](ProductVariantArchivedMerchantEvent.md)
-- [ProductVariantCreatedInstalledMerchantsEvent](ProductVariantCreatedInstalledMerchantsEvent.md)
-- [ProductVariantCreatedMerchantEvent](ProductVariantCreatedMerchantEvent.md)
 - [ProductVariantListResponse](ProductVariantListResponse.md)
 - [ProductVariantMatch](ProductVariantMatch.md)
 - [ProductVariantPreviousAttributes](ProductVariantPreviousAttributes.md)
@@ -102,4 +93,13 @@
 - [PromotionSchedule](PromotionSchedule.md)
 - [PromotionSchedulePatch](PromotionSchedulePatch.md)
 - [PromotionSchedulePatchInput](PromotionSchedulePatchInput.md)
+- [PromotionSchedulePreviousAttributes](PromotionSchedulePreviousAttributes.md)
+- [PromotionScheduleRequestInput](PromotionScheduleRequestInput.md)
+- [PromotionSettings](PromotionSettings.md)
+- [PromotionSettingsRequestInput](PromotionSettingsRequestInput.md)
+- [PromotionUpdatedInstalledMerchantsEvent](PromotionUpdatedInstalledMerchantsEvent.md)
+- [PromotionUpdatedMerchantEvent](PromotionUpdatedMerchantEvent.md)
+- [PublicCatalogModifierInputCatalog](PublicCatalogModifierInputCatalog.md)
+- [PublicCatalogModifierInputCatalogInput](PublicCatalogModifierInputCatalogInput.md)
+- [PublicCatalogModifierInputText](PublicCatalogModifierInputText.md)
 

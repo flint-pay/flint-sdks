@@ -14,12 +14,11 @@
 | `charge_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Total of the order's service charges after service-charge discounts. `charge_money`: [declared alternatives](../models/PricingAmountsPreviousAttributes.md#pricingamountspreviousattributescharge_money). |
 | `discount_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Total of order and line-item discounts. Service-charge discounts, such as free shipping, are not included; they reduce charge_money. `discount_money`: [declared alternatives](../models/PricingAmountsPreviousAttributes.md#pricingamountspreviousattributesdiscount_money). |
 | `inclusive_tax_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Tax already included in subtotal_money and charge_money. Informational; it is not added again to total_money. `inclusive_tax_money`: [declared alternatives](../models/PricingAmountsPreviousAttributes.md#pricingamountspreviousattributesinclusive_tax_money). |
-| `invoice_late_fee_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Invoice late fees after waivers. Included in total_money on order reads, lists, PayOrder responses, and order webhook snapshots. Omitted when there is no fee. `invoice_late_fee_money`: [declared alternatives](../models/PricingAmountsPreviousAttributes.md#pricingamountspreviousattributesinvoice_late_fee_money). |
-| `late_fee_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Invoice late fees after waivers. Included in total_money on order reads, lists, PayOrder responses, and order webhook snapshots. Omitted when there is no fee. `late_fee_money`: [declared alternatives](../models/PricingAmountsPreviousAttributes.md#pricingamountspreviousattributesinvoice_late_fee_money). |
+| `late_fee_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Invoice late fees after waivers. Included in total_money on order reads, lists, PayOrder responses, and order webhook snapshots. Omitted when there is no fee. Invoices omit it: their late fees are settlement_amounts.late_fee_money, excluded from the invoice's total_money. `late_fee_money`: [declared alternatives](../models/PricingAmountsPreviousAttributes.md#pricingamountspreviousattributeslate_fee_money). |
 | `requested_tip_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Tip money included in the price. After payment, it includes the original settled tip. Each tip reports any refund in its refunded_money field. `requested_tip_money`: [declared alternatives](../models/PricingAmountsPreviousAttributes.md#pricingamountspreviousattributesrequested_tip_money). |
 | `subtotal_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Sum of the line items' subtotal_money: prices with modifiers, before discounts. Lines with tax-inclusive prices include their tax here. `subtotal_money`: [declared alternatives](../models/PricingAmountsPreviousAttributes.md#pricingamountspreviousattributessubtotal_money). |
 | `tax_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Total tax, equal to additive_tax_money + inclusive_tax_money. `tax_money`: [declared alternatives](../models/PricingAmountsPreviousAttributes.md#pricingamountspreviousattributestax_money). |
-| `total_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | subtotal_money - discount_money + charge_money + additive_tax_money + requested_tip_money, floored at zero, plus any invoice_late_fee_money. `total_money`: [declared alternatives](../models/PricingAmountsPreviousAttributes.md#pricingamountspreviousattributestotal_money). |
+| `total_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | subtotal_money - discount_money + charge_money + additive_tax_money + requested_tip_money, floored at zero, plus any late_fee_money. `total_money`: [declared alternatives](../models/PricingAmountsPreviousAttributes.md#pricingamountspreviousattributestotal_money). |
 
 ### PricingAmountsPreviousAttributes.additive_tax_money
 
@@ -129,36 +128,32 @@ Declared alternatives: [BalanceReservePreviousAttributes.reserved_money variant 
 
 Declared alternatives: [BalanceReservePolicyFixedPreviousAttributes.amount_money variant 1.currency](../models/BalanceReservePolicyFixedPreviousAttributes.md#balancereservepolicyfixedpreviousattributesamount_money-variant-1currency).
 
-### PricingAmountsPreviousAttributes.invoice_late_fee_money
+### PricingAmountsPreviousAttributes.late_fee_money
 
-Invoice late fees after waivers. Included in total_money on order reads, lists, PayOrder responses, and order webhook snapshots. Omitted when there is no fee.
+Invoice late fees after waivers. Included in total_money on order reads, lists, PayOrder responses, and order webhook snapshots. Omitted when there is no fee. Invoices omit it: their late fees are settlement_amounts.late_fee_money, excluded from the invoice's total_money.
 
 Field definitions: [shared fields](PromotionRuleValuePreviousAttributes.md#promotionrulevaluepreviousattributes).
 
-### PricingAmountsPreviousAttributes.invoice_late_fee_money variant 1
+### PricingAmountsPreviousAttributes.late_fee_money variant 1
 
 anyOf MoneyValuePreviousAttributes.
 
 - Optional: `amount`, `currency`.
 
-### PricingAmountsPreviousAttributes.invoice_late_fee_money variant 2
+### PricingAmountsPreviousAttributes.late_fee_money variant 2
 
 anyOf variant 2.
 
 - Undeclared: `amount`, `currency`.
-- Value shape: null. Invoice late fees after waivers. Included in total_money on order reads, lists, PayOrder responses, and order webhook snapshots. Omitted when there is no fee. 
+- Value shape: null. Invoice late fees after waivers. Included in total_money on order reads, lists, PayOrder responses, and order webhook snapshots. Omitted when there is no fee. Invoices omit it: their late fees are settlement_amounts.late_fee_money, excluded from the invoice's total_money. 
 
-### PricingAmountsPreviousAttributes.invoice_late_fee_money variant 1.amount
+### PricingAmountsPreviousAttributes.late_fee_money variant 1.amount
 
 Declared alternatives: [BalanceReservePreviousAttributes.reserved_money variant 1.amount](../models/BalanceReservePreviousAttributes.md#balancereservepreviousattributesreserved_money-variant-1amount).
 
-### PricingAmountsPreviousAttributes.invoice_late_fee_money variant 1.currency
+### PricingAmountsPreviousAttributes.late_fee_money variant 1.currency
 
 Declared alternatives: [BalanceReservePolicyFixedPreviousAttributes.amount_money variant 1.currency](../models/BalanceReservePolicyFixedPreviousAttributes.md#balancereservepolicyfixedpreviousattributesamount_money-variant-1currency).
-
-### PricingAmountsPreviousAttributes.late_fee_money
-
-Declared alternatives: [PricingAmountsPreviousAttributes.invoice_late_fee_money](../models/PricingAmountsPreviousAttributes.md#pricingamountspreviousattributesinvoice_late_fee_money).
 
 ### PricingAmountsPreviousAttributes.requested_tip_money
 
@@ -243,7 +238,7 @@ Declared alternatives: [BalanceReservePolicyFixedPreviousAttributes.amount_money
 
 ### PricingAmountsPreviousAttributes.total_money
 
-subtotal_money - discount_money + charge_money + additive_tax_money + requested_tip_money, floored at zero, plus any invoice_late_fee_money.
+subtotal_money - discount_money + charge_money + additive_tax_money + requested_tip_money, floored at zero, plus any late_fee_money.
 
 Field definitions: [shared fields](PromotionRuleValuePreviousAttributes.md#promotionrulevaluepreviousattributes).
 
@@ -258,7 +253,7 @@ anyOf MoneyValuePreviousAttributes.
 anyOf variant 2.
 
 - Undeclared: `amount`, `currency`.
-- Value shape: null. subtotal_money - discount_money + charge_money + additive_tax_money + requested_tip_money, floored at zero, plus any invoice_late_fee_money. 
+- Value shape: null. subtotal_money - discount_money + charge_money + additive_tax_money + requested_tip_money, floored at zero, plus any late_fee_money. 
 
 ### PricingAmountsPreviousAttributes.total_money variant 1.amount
 

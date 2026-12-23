@@ -14,7 +14,7 @@ final class PaymentSourceCredentialStripePaymentMethodInput extends Model {
      */
     public function getCredentialType(): string { return $this->get('credential_type'); }
     public function hasCredentialType(): bool { return $this->has('credential_type'); }
-    /** Stripe credential collected for this payment. payment_method (Required): string. A Stripe PaymentMethod your app created with createPaymentMethod, or a Stripe test payment method such as pm_card_visa in a sandbox. It isn't a Flint saved payment method; send those as payment_method. minLength: 1.
+    /** Stripe credential collected for this payment. payment_method (Required): string. A Stripe PaymentMethod your app created with createPaymentMethod. For sandbox payments, see the supported test payment methods in the [testing guide](/docs/guides/testing). minLength: 1.
      * @return array{'payment_method': string}|object
      * @throws SdkError When stripe is omitted; use hasStripe() or valueOrDefault().
      */

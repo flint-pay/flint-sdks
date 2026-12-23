@@ -70,8 +70,6 @@ export type {
     PartnerAppsRotateSecretParams,
     PartnerAppWithRotatedSecret,
     PartnerAppsUpdateParams,
-    PartnerAppMerchantActionRouting,
-    PartnerAppPaymentSplits,
     PartnerAppPermissionManifestEntry,
     PartnerAppPlatform,
     PartnerAppPlatformCapability,
@@ -85,8 +83,6 @@ export type {
     PartnerAppPermissionManifestEntryRequestInput,
     PartnerAppPlatformProfileRequestInput,
     PartnerEnvironmentGrant,
-    PartnerAppMerchantReadiness,
-    PartnerAppMerchantReadinessAxis,
     PartnerEnvironmentGrantPaymentSplits,
     PartnerAppPlatformContact
 } from '../declarations/types-55.js';
@@ -102,12 +98,16 @@ export type {
     PartnerAppListResponse,
     PartnerAppInstallWithEndedAccess,
     PartnerAppInstallWithEndedAccessResponse,
+    PartnerAppMerchantActionRouting,
+    PartnerAppPaymentSplits,
     PartnerAppCredentialPublicKeyRequestInput,
     PartnerAppCredentialJWKSURLRequestInput,
     PartnerAppCredentialWorkloadIdentityRequestInput,
     PartnerAppCredentialJWKSURL,
     PartnerAppCredentialPublicKey,
     PartnerAppCredentialWorkloadIdentity,
+    PartnerAppMerchantReadiness,
+    PartnerAppMerchantReadinessAxis,
     PartnerAppCredentialPublicKeyRequest
 } from '../declarations/types-54.js';
 export type {
@@ -133,8 +133,8 @@ export type {
 } from '../declarations/types-13.js';
 export type { UpdatePartnerAppRequestInput } from '../declarations/types-83.js';
 export { makeAcceptPartnerAppPlatformTermsRequest } from '../declarations/types-87.js';
+export { makeCreatePartnerAppCredentialJWKSURLRequest } from '../declarations/types-90.js';
 export {
-    makeCreatePartnerAppCredentialJWKSURLRequest,
     makeCreatePartnerAppCredentialPublicKeyRequest,
     makeCreatePartnerAppCredentialRequest,
     makeCreatePartnerAppCredentialWorkloadIdentityRequest,

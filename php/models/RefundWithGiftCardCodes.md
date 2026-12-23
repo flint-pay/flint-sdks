@@ -11,7 +11,6 @@ Response model.
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `amount_money` | Required | [RefundWithGiftCardCodesAmountMoney](../models/RefundWithGiftCardCodesAmountMoney.md#refundwithgiftcardcodesamountmoney) | Total refunded across all tenders, including `refunded_tip_money`. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
-| `canceled_shipment_fulfillment_ids` | Optional | Array of string | Canceled shipment fulfillment IDs on a fully refunded subscription renewal with reason out_of_stock. Present when the caller can read the order and shipment cancellations have been recorded. Read the order for later changes. |
 | `charge_allocations` | Optional | Array of ([RefundWithGiftCardCodesChargeAllocationsItem](../models/RefundWithGiftCardCodesChargeAllocationsItem.md#refundwithgiftcardcodeschargeallocationsitem) and [RefundChargeAllocation](../models/RefundChargeAllocation.md#refundchargeallocation)) | Money returned for each order charge, including subtotal, discount, and tax, combined across payment refunds. |
 | `claimed_credit_note_ids` | Optional | Array of string | Credit notes whose balances the direct refund claimed. Omitted when the refund was issued through a credit note. |
 | `created_at` | Required | string | RFC3339 timestamp. Format: `date-time`. |

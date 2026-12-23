@@ -1,1 +1,1 @@
-{"shared":"LicenseKey","dependencies":["CheckoutBuyerContact","DeferredPromotion","LicenseKey","LicenseKeyRestriction","MetadataMap","MoneyValue","OrderSettlementAmounts","PricingAmounts","SharedCodec1879","SharedCodec188","SharedCodec189","SharedCodec62","SharedCodec63","SignedMoney"]}
+{"shared":"LicenseKey","dependencies":["CheckoutBuyerContact","DeferredPromotion","LicenseKey","LicenseKeyRestriction","MetadataMap","MoneyValue","OrderSettlementAmounts","PricingAmounts","SharedCodec186","SharedCodec187","SharedCodec1878","SharedCodec59","SharedCodec60","SignedMoney"]}

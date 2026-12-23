@@ -2,7 +2,7 @@
 
 ## WebhookMerchant
 
-The resource snapshot, without expansions. Webhooks omit these fields: `banners`, `timezone_inferred`.
+The resource snapshot, without expansions. Webhooks omit these fields: `banners`.
 
 
 
@@ -31,7 +31,7 @@ The resource snapshot, without expansions. Webhooks omit these fields: `banners`
 | `support_email` | Optional | string | Support email address shown to buyers, for example on receipts and checkout. |
 | `support_phone` | Optional | string | Support phone number shown to buyers, in international format such as +12125551234. |
 | `support_url` | Optional | string | Support page shown to buyers. |
-| `timezone` | Optional | string | Business IANA time zone, such as America/New_York. If no zone is saved, GET /v1/merchant returns a zone inferred from live business geography when one is available, and omits the field otherwise. Existing resources keep their saved time zone. |
+| `timezone` | Optional | string | Business IANA time zone, such as America/New_York. When none was set, Flint saves the zone it infers from live business geography (the business address, the live tax legal address, a live Location, or the live payments account country) as soon as it can. Until a zone is saved, GET /v1/merchant returns the zone Flint infers and uses for reporting, and merchant webhooks omit the field. Omitted when no zone can be determined. Existing resources keep their saved time zone. |
 | `updated_at` | Required | string | RFC3339 timestamp. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `version` | Required | integer | Merchant version. Profile, status, and API version changes advance this version, including business name and business type changes synced from the payment provider. Payments account ownership changes also advance the version. Readiness updates alone do not. Format: `int64`. minimum: `1`. |
 | `website_url` | Optional | string | The business's website. |

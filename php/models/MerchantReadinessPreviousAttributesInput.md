@@ -14,7 +14,6 @@ Request input.
 | `payouts` | Optional | [ReadinessAxisPreviousAttributesInput](../models/ReadinessAxisPreviousAttributesInput.md#readinessaxispreviousattributesinput) or null | Readiness to receive payouts. |
 | `recommendations` | Optional | Array of [ReadinessRecommendationPreviousAttributesInput](../models/ReadinessRecommendationPreviousAttributesInput.md#readinessrecommendationpreviousattributesinput) or null | Requirements the payment processor recommends but doesn't need to keep payments and payouts running. They never change readiness status. Empty when there are none. Each code appears once, with `identity_verification` first and the rest ordered by code. `recommendations`: [declared alternatives](../models/MerchantReadinessPreviousAttributesInput.md#merchantreadinesspreviousattributesinputrecommendations). |
 | `requirements` | Optional | [ReadinessRequirementsPreviousAttributesInput](../models/ReadinessRequirementsPreviousAttributesInput.md#readinessrequirementspreviousattributesinput) or null | Account information still needed, grouped by when it is due. Each capability also lists the requirements that affect it. |
-| `review_blocks_captures` | Optional | boolean or null | Whether Flint's review prevents capturing authorized payments. Omitted when capture review status is unavailable. `review_blocks_captures`: [declared alternatives](../models/MerchantReadinessPreviousAttributesInput.md#merchantreadinesspreviousattributesinputreview_blocks_captures). |
 
 ### MerchantReadinessPreviousAttributesInput.capabilities
 
@@ -47,18 +46,4 @@ anyOf variant 1: Requirements the payment processor recommends but doesn't need 
 anyOf variant 2.
 
 - Value shape: null. Requirements the payment processor recommends but doesn't need to keep payments and payouts running. They never change readiness status. Empty when there are none. Each code appears once, with `identity_verification` first and the rest ordered by code. 
-
-### MerchantReadinessPreviousAttributesInput.review_blocks_captures
-
-### MerchantReadinessPreviousAttributesInput.review_blocks_captures variant 1
-
-anyOf variant 1: Whether Flint's review prevents capturing authorized payments. Omitted when capture review status is unavailable..
-
-- Value shape: boolean. Whether Flint's review prevents capturing authorized payments. Omitted when capture review status is unavailable. 
-
-### MerchantReadinessPreviousAttributesInput.review_blocks_captures variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Whether Flint's review prevents capturing authorized payments. Omitted when capture review status is unavailable. 
 

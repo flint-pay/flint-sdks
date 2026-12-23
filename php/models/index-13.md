@@ -1,11 +1,7 @@
 [Model index](../MODELS.md)
 
-# DeliveryZoneConditionRequestInput to FailedPaymentAttemptPreviousAttributesInput
+# DeliveryZoneCreatedInstalledMerchantsEventInput to FraudWarningInput
 
-- [DeliveryZoneConditionRequestInput](DeliveryZoneConditionRequestInput.md)
-- [DeliveryZoneConfigurationInput](DeliveryZoneConfigurationInput.md)
-- [DeliveryZoneConfigurationPreviousAttributesInput](DeliveryZoneConfigurationPreviousAttributesInput.md)
-- [DeliveryZoneConfigurationRequestInput](DeliveryZoneConfigurationRequestInput.md)
 - [DeliveryZoneCreatedInstalledMerchantsEventInput](DeliveryZoneCreatedInstalledMerchantsEventInput.md)
 - [DeliveryZoneCreatedMerchantEventInput](DeliveryZoneCreatedMerchantEventInput.md)
 - [DeliveryZoneListResponseInput](DeliveryZoneListResponseInput.md)
@@ -101,5 +97,9 @@
 - [ExpandedSubscriptionSummaryInput](ExpandedSubscriptionSummaryInput.md)
 - [ExpandedSubscriptionSummaryPreviousAttributesInput](ExpandedSubscriptionSummaryPreviousAttributesInput.md)
 - [FailedPaymentAttemptInput](FailedPaymentAttemptInput.md)
-- [FailedPaymentAttemptPreviousAttributesInput](FailedPaymentAttemptPreviousAttributesInput.md)
+- [FailFulfillmentRequestInput](FailFulfillmentRequestInput.md)
+- [FileInput](FileInput.md)
+- [FileResponseInput](FileResponseInput.md)
+- [FileUploadInput](FileUploadInput.md)
+- [FraudWarningInput](FraudWarningInput.md)
 

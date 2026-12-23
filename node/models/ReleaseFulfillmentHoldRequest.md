@@ -2,7 +2,7 @@
 
 ## ReleaseFulfillmentHoldRequest
 
-Releases a merchant hold and restores the previous fulfillment status. An active payment hold must lift first. Schedules and progress timestamps are preserved and no buyer notification is sent.
+For an on_hold fulfillment, releases the status hold and restores active_hold.previous_status. Otherwise, releases a refund hold for the refunded units currently assigned to the fulfillment and leaves its status unchanged. New refunds can place another hold. Use expected_version to approve the quantities you reviewed. An active payment hold must lift first. Schedules and progress timestamps are preserved and no buyer notification is sent.
 
 
 

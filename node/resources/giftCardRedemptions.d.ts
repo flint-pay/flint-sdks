@@ -62,7 +62,7 @@ export {
     makeCreateGiftCardRedemptionRequest,
     makeCreateGiftCardRedemptionRequestAutomatic,
     makeCreateGiftCardRedemptionRequestManual
-} from '../declarations/types-90.js';
+} from '../declarations/types-89.js';
 export { makeGiftCardVersionRequest } from '../declarations/types-94.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
 export interface GiftCardRedemptionsResource {

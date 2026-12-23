@@ -30,7 +30,9 @@ export type {
     PartnerAppInstall,
     PartnerAppInstallsRevokeParams,
     PartnerAppInstallWithEndedAccess,
-    PartnerAppInstallWithEndedAccessResponse
+    PartnerAppInstallWithEndedAccessResponse,
+    PartnerAppMerchantReadiness,
+    PartnerAppMerchantReadinessAxis
 } from '../declarations/types-54.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { RequestOptions } from '../declarations/types-67.js';
@@ -43,8 +45,6 @@ export type { ReadinessMerchantAccountSession } from '../declarations/types-65.j
 export type {
     PartnerEnvironmentGrant,
     PartnerAppPermissionManifestEntry,
-    PartnerAppMerchantReadiness,
-    PartnerAppMerchantReadinessAxis,
     PartnerEnvironmentGrantPaymentSplits,
     PartnerAppPlatformContact
 } from '../declarations/types-55.js';

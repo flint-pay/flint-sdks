@@ -6,12 +6,9 @@ import type {
     WorkloadIdentitiesDeleteParams,
     WorkloadIdentitiesGetParams,
     WorkloadIdentitiesListParams,
-    WorkloadIdentitiesUpdateParams,
-    WorkloadIdentity,
-    WorkloadIdentityListResponse,
-    WorkloadIdentityResponse,
-    _SdkWithoutIdempotency
-} from '../declarations/types-87.js';
+    WorkloadIdentitiesUpdateParams
+} from '../declarations/types-86.js';
+import type { WorkloadIdentity, WorkloadIdentityListResponse, WorkloadIdentityResponse, _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -28,18 +25,20 @@ export type {
 } from '../runtime.js';
 export type {
     WorkloadIdentitiesCreateParams,
-    WorkloadIdentity,
-    WorkloadIdentityResponse,
     WorkloadIdentitiesDeleteParams,
     WorkloadIdentitiesGetParams,
-    _SdkWithoutIdempotency,
     WorkloadIdentitiesListParams,
+    WorkloadIdentitiesUpdateParams
+} from '../declarations/types-86.js';
+export type { RequestOptions } from '../declarations/types-67.js';
+export type {
+    WorkloadIdentity,
+    WorkloadIdentityResponse,
+    _SdkWithoutIdempotency,
     WorkloadIdentityListResponse,
-    WorkloadIdentitiesUpdateParams,
     WorkloadIdentityClaimConditionRequestInput,
     WorkloadIdentityClaimCondition
 } from '../declarations/types-87.js';
-export type { RequestOptions } from '../declarations/types-67.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreateWorkloadIdentityRequestInput, Credentials } from '../declarations/types-16.js';
 export type { AuthMode } from '../declarations/types-1.js';

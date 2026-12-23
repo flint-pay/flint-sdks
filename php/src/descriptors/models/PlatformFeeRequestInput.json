@@ -1,1 +1,1 @@
-{"shared":"PlatformFeeRequest","dependencies":["PlatformFeeMoney","PlatformFeeRequest"]}
+{"shared":"PlatformFeeRequest","dependencies":["MoneyValue","PlatformFeeRequest"]}

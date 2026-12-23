@@ -1,1 +1,1 @@
-{"shared":"UpdatePaymentIntentRequest","dependencies":["MoneyValue","PlatformFeeMoney","SharedCodec178","SharedCodec3361","SharedCodec3364","UpdatePaymentIntentRequest"]}
+{"shared":"UpdatePaymentIntentRequest","dependencies":["MoneyValue","SharedCodec176","SharedCodec247","SharedCodec3357","SharedCodec3360","UpdatePaymentIntentRequest"]}

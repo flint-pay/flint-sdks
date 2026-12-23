@@ -17,7 +17,7 @@ final class RefundTenderEstimatePaymentIntentInput extends Model {
      */
     public function getAmountMoney(): mixed { return $this->get('amount_money'); }
     public function hasAmountMoney(): bool { return $this->has('amount_money'); }
-    /** Where this share would go. Present on resolution previews. Value enum: "original", "new_gift_card".
+    /** Where this share would go. Present on return resolution previews. Value enum: "original", "new_gift_card".
      * @return string
      * @throws SdkError When destination is omitted; use hasDestination() or valueOrDefault().
      */

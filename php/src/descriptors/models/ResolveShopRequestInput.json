@@ -1,1 +1,1 @@
-{"shared":"ResolveShopRequest","dependencies":["PaymentLinkResolvePrefillRequest","PublicCatalogModifierRequest","PublicCatalogTextModifierRequest","ResolveShopLineItemRequest","ResolveShopRequest","SharedCodec2772","SharedCodec2773","SharedCodec553","SharedCodec555","SharedCodec556"]}
+{"shared":"ResolveShopRequest","dependencies":["PaymentLinkResolvePrefillRequest","PublicCatalogModifierRequest","PublicCatalogTextModifierRequest","ResolveShopLineItemRequest","ResolveShopRequest","SharedCodec2769","SharedCodec2770","SharedCodec553","SharedCodec555","SharedCodec556"]}

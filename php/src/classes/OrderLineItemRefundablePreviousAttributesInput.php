@@ -3,14 +3,13 @@ declare(strict_types=1);
 namespace Flint;
 /**
  * @property-read MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null $discount_money
- * @property-read MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null $gross_money
  * @property-read int|null $quantity
  * @property-read MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null $subtotal_money
  * @property-read MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null $tax_money
  * @property-read MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null $total_money
  * Presence-aware input; omitted fields throw when accessed. */
 final class OrderLineItemRefundablePreviousAttributesInput extends Model {
-    /** @param array{'discount_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'gross_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'quantity'?: int|null, 'subtotal_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'tax_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'total_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, ...}|object $values */
+    /** @param array{'discount_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'quantity'?: int|null, 'subtotal_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'tax_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'total_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('OrderLineItemRefundablePreviousAttributesInput')); }
     /** Remaining discount component. anyOf[1] (Value): {@see MoneyValuePreviousAttributesInput}. anyOf[2] (Value): null.
      * @return MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null
@@ -18,12 +17,6 @@ final class OrderLineItemRefundablePreviousAttributesInput extends Model {
      */
     public function getDiscountMoney(): mixed { return $this->get('discount_money'); }
     public function hasDiscountMoney(): bool { return $this->has('discount_money'); }
-    /** Remaining subtotal before discounts and tax. anyOf[1] (Value): {@see MoneyValuePreviousAttributesInput}. anyOf[2] (Value): null.
-     * @return MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null
-     * @throws SdkError When gross_money is omitted; use hasGrossMoney() or valueOrDefault().
-     */
-    public function getGrossMoney(): mixed { return $this->get('gross_money'); }
-    public function hasGrossMoney(): bool { return $this->has('gross_money'); }
     /** Whole-number units remaining for a quantity refund target; fractional quantities are not supported. anyOf[1] (Value): integer. Whole-number units remaining for a quantity refund target; fractional quantities are not supported. Format: int64. anyOf[2] (Value): null.
      * @return int|null
      * @throws SdkError When quantity is omitted; use hasQuantity() or valueOrDefault().

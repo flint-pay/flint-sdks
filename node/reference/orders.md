@@ -121,7 +121,6 @@ Body model: [ApplyOrderGiftCardRequestInput](../models/ApplyOrderGiftCardRequest
 | `code` | Optional | string | The gift card's code. Case, spaces and hyphens are ignored. minLength: `1`. maxLength: `64`. Input only. |
 | `expected_version` | Optional | integer | Optional order version from the last order read. The mutation fails if the order changed. Format: `int64`. minimum: `1`. |
 | `gift_card_id` | Optional | string | ID of a card in available_store_credit. Use the headless checkout token for the customer you attached to the order, or the credential issued by checkout email confirmation. Send either this field or code. minLength: `1`. pattern: `^gc_[0-9A-HJKMNP-TV-Z]{26}$`. |
-| `store_credit_id` | Optional | string | ID of a card in available_store_credit. Use the headless checkout token for the customer you attached to the order, or the credential issued by checkout email confirmation. Send either this field or code. minLength: `1`. pattern: `^gc_[0-9A-HJKMNP-TV-Z]{26}$`. |
 
 #### orders.applyGiftCard: Gift card code
 
@@ -132,26 +131,8 @@ Body model: [ApplyOrderGiftCardRequestInput](../models/ApplyOrderGiftCardRequest
 | `code` | Required | string | The gift card's code. Case, spaces and hyphens are ignored. minLength: `1`. maxLength: `64`. Input only. |
 | `expected_version` | Optional | integer | Optional order version from the last order read. The mutation fails if the order changed. Format: `int64`. minimum: `1`. |
 | `gift_card_id` | Optional | string | ID of a card in available_store_credit. Use the headless checkout token for the customer you attached to the order, or the credential issued by checkout email confirmation. Send either this field or code. minLength: `1`. pattern: `^gc_[0-9A-HJKMNP-TV-Z]{26}$`. |
-| `store_credit_id` | Optional | string | ID of a card in available_store_credit. Use the headless checkout token for the customer you attached to the order, or the credential issued by checkout email confirmation. Send either this field or code. minLength: `1`. pattern: `^gc_[0-9A-HJKMNP-TV-Z]{26}$`. |
 
-#### orders.applyGiftCard: Store credit ID
-
-
-
-Fields: [orders.applyGiftCard body fields](#ordersapplygiftcard-body-fields).
-
-#### orders.applyGiftCard: variant 1
-
-
-
-| Field | Presence | Type | Description |
-| --- | --- | --- | --- |
-| `code` | Optional | string | The gift card's code. Case, spaces and hyphens are ignored. minLength: `1`. maxLength: `64`. Input only. |
-| `expected_version` | Optional | integer | Optional order version from the last order read. The mutation fails if the order changed. Format: `int64`. minimum: `1`. |
-| `gift_card_id` | Optional | string | ID of a card in available_store_credit. Use the headless checkout token for the customer you attached to the order, or the credential issued by checkout email confirmation. Send either this field or code. minLength: `1`. pattern: `^gc_[0-9A-HJKMNP-TV-Z]{26}$`. |
-| `store_credit_id` | Required | string | ID of a card in available_store_credit. Use the headless checkout token for the customer you attached to the order, or the credential issued by checkout email confirmation. Send either this field or code. minLength: `1`. pattern: `^gc_[0-9A-HJKMNP-TV-Z]{26}$`. |
-
-#### orders.applyGiftCard: variant 2
+#### orders.applyGiftCard: Gift card ID
 
 
 
@@ -160,7 +141,6 @@ Fields: [orders.applyGiftCard body fields](#ordersapplygiftcard-body-fields).
 | `code` | Optional | string | The gift card's code. Case, spaces and hyphens are ignored. minLength: `1`. maxLength: `64`. Input only. |
 | `expected_version` | Optional | integer | Optional order version from the last order read. The mutation fails if the order changed. Format: `int64`. minimum: `1`. |
 | `gift_card_id` | Required | string | ID of a card in available_store_credit. Use the headless checkout token for the customer you attached to the order, or the credential issued by checkout email confirmation. Send either this field or code. minLength: `1`. pattern: `^gc_[0-9A-HJKMNP-TV-Z]{26}$`. |
-| `store_credit_id` | Optional | string | ID of a card in available_store_credit. Use the headless checkout token for the customer you attached to the order, or the credential issued by checkout email confirmation. Send either this field or code. minLength: `1`. pattern: `^gc_[0-9A-HJKMNP-TV-Z]{26}$`. |
 
 #### Response
 
@@ -963,7 +943,7 @@ const result = await client.orders.deleteLineItem("ord_01KEZF7C0054GQKJ142A8X367
 
 ### orders.get
 
-Returns a single order by ID. The total in pricing_amounts.total_money includes any invoice late fees, itemized in pricing_amounts.invoice_late_fee_money. For an invoice with late fees, settlement_amounts.outstanding_money shows the full remaining invoice balance. payment_collection.expected_outstanding_money is the amount the session collects, which can be one installment.
+Returns a single order by ID. The total in pricing_amounts.total_money includes any invoice late fees, itemized in pricing_amounts.late_fee_money. For an invoice with late fees, settlement_amounts.outstanding_money shows the full remaining invoice balance. In an invoice checkout, payment_collection.stripe.elements.amount_money is the amount the session collects through Stripe for the selected installment or balance. Add gift_card_estimate.gift_card_money if the buyer approves that allocation.
 
 `GET /v1/orders/{order_id}`
 

@@ -1,15 +1,13 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { InventoryAdjustment } from '../declarations/types-33.js';
 import type {
+    InventoryAdjustment,
     InventoryAdjustmentListResponse,
     InventoryAdjustmentResponse,
     InventoryAdjustmentResult,
-    InventoryAdjustmentResultResponse,
-    InventoryAdjustmentsCreateParams,
-    InventoryAdjustmentsGetParams,
-    InventoryAdjustmentsListParams
-} from '../declarations/types-34.js';
+    InventoryAdjustmentResultResponse
+} from '../declarations/types-33.js';
+import type { InventoryAdjustmentsCreateParams, InventoryAdjustmentsGetParams, InventoryAdjustmentsListParams } from '../declarations/types-34.js';
 import type { RequestOptions } from '../declarations/types-67.js';
 import type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
@@ -28,19 +26,24 @@ export type {
 } from '../runtime.js';
 export type {
     InventoryAdjustmentsCreateParams,
-    InventoryAdjustmentResult,
-    InventoryAdjustmentResultResponse,
     InventoryAdjustmentsGetParams,
-    InventoryAdjustmentResponse,
     InventoryAdjustmentsListParams,
-    InventoryAdjustmentListResponse,
-    InventoryAdjustmentQuantityLineRequestInput,
     InventoryAdjustmentSetLineRequestInput,
+    InventoryLevel,
     InventoryItem
 } from '../declarations/types-34.js';
 export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { RequestOptions } from '../declarations/types-67.js';
-export type { InventoryAdjustment, InventoryAdjustmentConditionChangeLineRequestInput, InventoryAdjustmentLine } from '../declarations/types-33.js';
+export type {
+    InventoryAdjustmentResult,
+    InventoryAdjustmentResultResponse,
+    InventoryAdjustment,
+    InventoryAdjustmentResponse,
+    InventoryAdjustmentListResponse,
+    InventoryAdjustmentQuantityLineRequestInput,
+    InventoryAdjustmentConditionChangeLineRequestInput,
+    InventoryAdjustmentLine
+} from '../declarations/types-33.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type {
     CreateInventoryAdjustmentRequestInput,
@@ -52,7 +55,6 @@ export type {
 export type { InventorySourceSystemRequestInput, InventorySourceSystem } from '../declarations/types-36.js';
 export type { AuthMode, BackorderPolicy } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
-export type { InventoryLevel } from '../declarations/types-35.js';
 export type { MetadataMap } from '../declarations/types-48.js';
 export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { NextAction, MoneyValue } from '../declarations/types-49.js';

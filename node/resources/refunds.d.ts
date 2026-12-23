@@ -31,11 +31,7 @@ export type {
     RefundWithGiftCardCodes,
     RefundsGetParams,
     RefundsListParams,
-    RefundsUpdateParams,
-    RefundTenderAllocationRequestInput,
-    RefundTenderAllocationInputPaymentIntentInput,
-    RefundTenderAllocationInputGiftCardRedemptionInput,
-    RefundUnissuedGiftCardRecovery
+    RefundsUpdateParams
 } from '../declarations/types-67.js';
 export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type {
@@ -58,6 +54,9 @@ export type {
     RefundAdjustmentReasonRequestInput,
     RefundAdjustmentAuditInput,
     RefundTaxBreakdownRefundInInput,
+    RefundTenderAllocationRequestInput,
+    RefundTenderAllocationInputPaymentIntentInput,
+    RefundTenderAllocationInputGiftCardRedemptionInput,
     RefundChargeAllocation,
     RefundGiftCardCode,
     RefundLineItemAllocation,
@@ -67,7 +66,8 @@ export type {
     RefundLineItemAutomaticRefund,
     RefundLineItemModifierAllocation,
     RefundTaxBreakdownRefund,
-    RefundTenderAllocation
+    RefundTenderAllocation,
+    RefundUnissuedGiftCardRecovery
 } from '../declarations/types-66.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { MoneyValueInput, MoneyValue, NextAction } from '../declarations/types-49.js';
@@ -77,11 +77,10 @@ export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
 export type { ExpandedCustomerSummary, ExpandedOrderSummary, ExpandedPaymentIntentSummary } from '../declarations/types-28.js';
 export type { CategoryReference, CheckoutBuyerContact } from '../declarations/types-6.js';
-export type { SelectedProductOption } from '../declarations/types-73.js';
+export type { SelectedProductOption, SettlementAmounts } from '../declarations/types-73.js';
 export type { DeferredPromotion } from '../declarations/types-19.js';
 export type { PricingAmounts } from '../declarations/types-62.js';
 export type { OrderSettlementAmounts } from '../declarations/types-52.js';
-export type { SettlementAmounts } from '../declarations/types-74.js';
 export type {
     PaymentSourceSummary,
     PaymentSourceAchDebitSummary,
@@ -101,9 +100,8 @@ export {
     makeCreateRefundRequestTargets
 } from '../declarations/types-91.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
+export { makeRefundAdjustmentAudit, makeRefundAdjustmentReasonRequest } from '../declarations/types-98.js';
 export {
-    makeRefundAdjustmentAudit,
-    makeRefundAdjustmentReasonRequest,
     makeRefundCharge,
     makeRefundDestinations,
     makeRefundLineItem,

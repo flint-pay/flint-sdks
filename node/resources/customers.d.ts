@@ -1,8 +1,7 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { Customer, CustomerAccessLink } from '../declarations/types-17.js';
+import type { Customer, CustomerAccessLink, CustomerAccessLinkResponse } from '../declarations/types-17.js';
 import type {
-    CustomerAccessLinkResponse,
     CustomerAddress,
     CustomerAddressListResponse,
     CustomerAddressResponse,
@@ -41,7 +40,7 @@ import type {
     CustomersUpdateTaxExemptionParams
 } from '../declarations/types-19.js';
 import type { EmailChangeRequest, EmailChangeRequestListResponse, EmailChangeRequestResponse } from '../declarations/types-28.js';
-import type { GuestPurchaseLink, GuestPurchaseLinkResponse } from '../declarations/types-33.js';
+import type { GuestPurchaseLink, GuestPurchaseLinkResponse } from '../declarations/types-32.js';
 import type { RequestOptions } from '../declarations/types-67.js';
 import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
@@ -83,10 +82,7 @@ export type {
     CustomersUpdateParams,
     CustomersUpdateAddressParams,
     CustomersUpdateTaxExemptionParams,
-    CustomerTaxExemptionCoverageRequestInput,
-    CustomerTaxExemptionCoverageAllStatesRequestInput,
-    CustomerTaxExemptionCoverageStatesRequestInput,
-    CustomerTaxExemptionCoverageStates
+    CustomerTaxExemptionCoverageStatesRequestInput
 } from '../declarations/types-19.js';
 export type { RequestOptions } from '../declarations/types-67.js';
 export type {
@@ -98,10 +94,15 @@ export type {
     DocumentTaxID,
     DisputesAcceptParams
 } from '../declarations/types-28.js';
-export type { Customer, CustomerAccessLink } from '../declarations/types-17.js';
+export type {
+    Customer,
+    CustomerAccessLink,
+    CustomerAccessLinkResponse,
+    CustomerAccessLinkReturned,
+    CustomerAccessLinkEmailed
+} from '../declarations/types-17.js';
 export type {
     CustomerResponse,
-    CustomerAccessLinkResponse,
     CustomerAddress,
     CustomerAddressResponse,
     CustomerTaxExemption,
@@ -116,13 +117,14 @@ export type {
     CustomerPurchases,
     CustomerReceivables,
     CustomerReceivableBalance,
-    CustomerAccessLinkReturned,
-    CustomerAccessLinkEmailed,
+    CustomerTaxExemptionCoverageRequestInput,
+    CustomerTaxExemptionCoverageAllStatesRequestInput,
     CustomerTaxExemptionCoverage,
-    CustomerTaxExemptionCoverageAllStates
+    CustomerTaxExemptionCoverageAllStates,
+    CustomerTaxExemptionCoverageStates
 } from '../declarations/types-18.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
-export type { GuestPurchaseLink, GuestPurchaseLinkResponse } from '../declarations/types-33.js';
+export type { GuestPurchaseLink, GuestPurchaseLinkResponse } from '../declarations/types-32.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
@@ -139,7 +141,7 @@ export type {
 } from '../declarations/types-10.js';
 export type { AddressRequestInput, Address, AddressRequest } from '../declarations/types-0.js';
 export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-48.js';
-export type { TaxIdentityRequestInput, TaxIdentity, TaxIdentityPatchInput } from '../declarations/types-81.js';
+export type { TaxIdentityRequestInput, TaxIdentity, TaxIdentityPatchInput } from '../declarations/types-80.js';
 export type { CardDetails } from '../declarations/types-6.js';
 export type {
     MarketingConsent,
@@ -147,7 +149,7 @@ export type {
     MarketingConsentGrantRequestInput,
     MarketingConsentWithdrawalRequestInput
 } from '../declarations/types-45.js';
-export type { LinkCustomerGuestPurchasesRequestInput, LinkCustomerGuestPurchasesRequest } from '../declarations/types-43.js';
+export type { LinkCustomerGuestPurchasesRequestInput, LinkCustomerGuestPurchasesRequest } from '../declarations/types-42.js';
 export type {
     UpdateCustomerRequestInput,
     UpdateCustomerAddressRequestInput,
@@ -177,12 +179,13 @@ export {
     makeMetadataRequest,
     makeMoneyValue
 } from '../declarations/types-96.js';
-export { makeTaxIdentityPatch, makeTaxIdentityRequest } from '../declarations/types-101.js';
 export {
+    makeTaxIdentityPatch,
+    makeTaxIdentityRequest,
     makeUpdateCustomerAddressRequest,
     makeUpdateCustomerRequest,
     makeUpdateCustomerTaxExemptionRequest
-} from '../declarations/types-102.js';
+} from '../declarations/types-101.js';
 export interface CustomersResource {
     /**
  * Cancels a pending request and invalidates its link or codes. The customer's email stays

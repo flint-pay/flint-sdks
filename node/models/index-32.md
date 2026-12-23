@@ -1,15 +1,7 @@
 [Model index](../MODELS.md)
 
-# PayoutSettings to ProductResponse
+# PayoutTraceIDPreviousAttributes to ProductVariantCreatedMerchantEvent
 
-- [PayoutSettings](PayoutSettings.md)
-- [PayoutSettingsAutomaticIntervalChange](PayoutSettingsAutomaticIntervalChange.md)
-- [PayoutSettingsResponse](PayoutSettingsResponse.md)
-- [PayoutSettingsUpdatedInstalledMerchantsEvent](PayoutSettingsUpdatedInstalledMerchantsEvent.md)
-- [PayoutSettingsUpdatedMerchantEvent](PayoutSettingsUpdatedMerchantEvent.md)
-- [PayoutSucceededInstalledMerchantsEvent](PayoutSucceededInstalledMerchantsEvent.md)
-- [PayoutSucceededMerchantEvent](PayoutSucceededMerchantEvent.md)
-- [PayoutTraceID](PayoutTraceID.md)
 - [PayoutTraceIDPreviousAttributes](PayoutTraceIDPreviousAttributes.md)
 - [PayoutUpdatedInstalledMerchantsEvent](PayoutUpdatedInstalledMerchantsEvent.md)
 - [PayoutUpdatedMerchantEvent](PayoutUpdatedMerchantEvent.md)
@@ -37,7 +29,6 @@
 - [PlatformFeeCapRequestInput](PlatformFeeCapRequestInput.md)
 - [PlatformFeeCreatedEvent](PlatformFeeCreatedEvent.md)
 - [PlatformFeeListResponse](PlatformFeeListResponse.md)
-- [PlatformFeeMoneyInput](PlatformFeeMoneyInput.md)
 - [PlatformFeePayout](PlatformFeePayout.md)
 - [PlatformFeePayoutCreatedEvent](PlatformFeePayoutCreatedEvent.md)
 - [PlatformFeePayoutFailedEvent](PlatformFeePayoutFailedEvent.md)
@@ -102,4 +93,13 @@
 - [ProductPriceRange](ProductPriceRange.md)
 - [ProductPriceRangePreviousAttributes](ProductPriceRangePreviousAttributes.md)
 - [ProductResponse](ProductResponse.md)
+- [ProductSales](ProductSales.md)
+- [ProductSalesListResponse](ProductSalesListResponse.md)
+- [ProductUpdatedInstalledMerchantsEvent](ProductUpdatedInstalledMerchantsEvent.md)
+- [ProductUpdatedMerchantEvent](ProductUpdatedMerchantEvent.md)
+- [ProductVariant](ProductVariant.md)
+- [ProductVariantArchivedInstalledMerchantsEvent](ProductVariantArchivedInstalledMerchantsEvent.md)
+- [ProductVariantArchivedMerchantEvent](ProductVariantArchivedMerchantEvent.md)
+- [ProductVariantCreatedInstalledMerchantsEvent](ProductVariantCreatedInstalledMerchantsEvent.md)
+- [ProductVariantCreatedMerchantEvent](ProductVariantCreatedMerchantEvent.md)
 

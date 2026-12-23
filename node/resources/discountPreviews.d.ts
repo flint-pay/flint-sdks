@@ -26,15 +26,10 @@ export type {
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { RequestOptions } from '../declarations/types-67.js';
 export type { ClientOptions } from '../declarations/types-8.js';
-export type {
-    PromotionRefRequestInput,
-    PromotionRefInputPromotionIDInput,
-    PromotionRefInputPromotionCodeInput,
-    PromotionExclusivity
-} from '../declarations/types-64.js';
+export type { PromotionRefRequestInput, PromotionRefInputPromotionIDInput, PromotionRefInputPromotionCodeInput } from '../declarations/types-64.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
-export type { PromotionCandidate, PromotionCombinesWith } from '../declarations/types-63.js';
+export type { PromotionCandidate, PromotionCombinesWith, PromotionExclusivity } from '../declarations/types-63.js';
 export type { MoneyValue, NextAction } from '../declarations/types-49.js';
 export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';

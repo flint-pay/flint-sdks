@@ -5,7 +5,6 @@ namespace Flint;
  * @property-read int $attempt_number
  * @property-read string $attempt_status
  * @property-read string|\DateTimeInterface $completed_at
- * @property-read string $delivery_method
  * @property-read string $delivery_status
  * @property-read string $delivery_trigger
  * @property-read int $duration_milliseconds
@@ -24,15 +23,15 @@ namespace Flint;
  * @property-read string $webhook_event_id
  * Presence-aware input; omitted fields throw when accessed. */
 final class WebhookTestEventInput extends Model {
-    /** @param array{'attempt_number'?: int, 'attempt_status'?: string, 'completed_at'?: string|\DateTimeInterface, 'delivery_method'?: string, 'delivery_status'?: string, 'delivery_trigger'?: string, 'duration_milliseconds'?: int, 'error_category'?: string, 'error_summary'?: string, 'reason_message'?: string, 'recommended_action'?: string, 'response_body_excerpt'?: string, 'response_content_type'?: string, 'response_headers'?: array<array-key, string>|\stdClass, 'retryable'?: bool, 'started_at'?: string|\DateTimeInterface, 'status_code'?: int, 'webhook_delivery_attempt_id'?: string, 'webhook_delivery_id'?: string, 'webhook_event_id': string, ...}|object $values */
+    /** @param array{'attempt_number'?: int, 'attempt_status'?: string, 'completed_at'?: string|\DateTimeInterface, 'delivery_status'?: string, 'delivery_trigger'?: string, 'duration_milliseconds'?: int, 'error_category'?: string, 'error_summary'?: string, 'reason_message'?: string, 'recommended_action'?: string, 'response_body_excerpt'?: string, 'response_content_type'?: string, 'response_headers'?: array<array-key, string>|\stdClass, 'retryable'?: bool, 'started_at'?: string|\DateTimeInterface, 'status_code'?: int, 'webhook_delivery_attempt_id'?: string, 'webhook_delivery_id'?: string, 'webhook_event_id': string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('WebhookTestEventInput')); }
-    /** Sequence number of this attempt within the delivery, including automatic and manual attempts. Format: int32.
+    /** Present only when Flint attempted delivery to the endpoint; a listener stream endpoint has no attempt. Sequence number of the attempt within the delivery. Format: int32.
      * @return int
      * @throws SdkError When attempt_number is omitted; use hasAttemptNumber() or valueOrDefault().
      */
     public function getAttemptNumber(): int { return $this->get('attempt_number'); }
     public function hasAttemptNumber(): bool { return $this->has('attempt_number'); }
-    /** Outcome of the individual attempt made by this action. Value enum: "pending", "delivered", "failed".
+    /** Present only when Flint attempted delivery to the endpoint; a listener stream endpoint has no attempt. Outcome of the attempt. Value enum: "pending", "delivered", "failed".
      * @return string
      * @throws SdkError When attempt_status is omitted; use hasAttemptStatus() or valueOrDefault().
      */
@@ -44,43 +43,37 @@ final class WebhookTestEventInput extends Model {
      */
     public function getCompletedAt(): string|\DateTimeInterface { return $this->get('completed_at'); }
     public function hasCompletedAt(): bool { return $this->has('completed_at'); }
-    /** This event is available through the webhook event stream. Value enum: "listener_stream".
-     * @return string
-     * @throws SdkError When delivery_method is omitted; use hasDeliveryMethod() or valueOrDefault().
-     */
-    public function getDeliveryMethod(): string { return $this->get('delivery_method'); }
-    public function hasDeliveryMethod(): bool { return $this->has('delivery_method'); }
-    /** Current state of the delivery after this action. Value enum: "pending", "delivered", "failed", "suppressed".
+    /** Present only when Flint attempted delivery to the endpoint; a listener stream endpoint has no attempt. Current state of the delivery. Value enum: "pending", "delivered", "failed", "suppressed".
      * @return string
      * @throws SdkError When delivery_status is omitted; use hasDeliveryStatus() or valueOrDefault().
      */
     public function getDeliveryStatus(): string { return $this->get('delivery_status'); }
     public function hasDeliveryStatus(): bool { return $this->has('delivery_status'); }
-    /** What caused Flint to make this delivery attempt. Value enum: "automatic_delivery", "automatic_retry", "manual_resend", "manual_delivery", "test_event".
+    /** Present only when Flint attempted delivery to the endpoint; a listener stream endpoint has no attempt. What caused Flint to make the delivery attempt. Value enum: "automatic_delivery", "automatic_retry", "manual_resend", "manual_delivery", "test_event".
      * @return string
      * @throws SdkError When delivery_trigger is omitted; use hasDeliveryTrigger() or valueOrDefault().
      */
     public function getDeliveryTrigger(): string { return $this->get('delivery_trigger'); }
     public function hasDeliveryTrigger(): bool { return $this->has('delivery_trigger'); }
-    /** Duration of this delivery attempt in milliseconds. Format: int64.
+    /** Duration of the delivery attempt in milliseconds. Format: int64.
      * @return int
      * @throws SdkError When duration_milliseconds is omitted; use hasDurationMilliseconds() or valueOrDefault().
      */
     public function getDurationMilliseconds(): int { return $this->get('duration_milliseconds'); }
     public function hasDurationMilliseconds(): bool { return $this->has('duration_milliseconds'); }
-    /** The kind of failure for this attempt. Present only when this attempt's `attempt_status` is `failed`. Value enum: "webhook_timeout", "webhook_dns", "webhook_tls", "webhook_connection", "webhook_blocked_target", "webhook_request", "webhook_redirect", "webhook_http_4xx", "webhook_http_5xx", "webhook_payload_render", "webhook_delivery".
+    /** The kind of failure. Present only when `attempt_status` is `failed`. Value enum: "webhook_timeout", "webhook_dns", "webhook_tls", "webhook_connection", "webhook_blocked_target", "webhook_request", "webhook_redirect", "webhook_http_4xx", "webhook_http_5xx", "webhook_payload_render", "webhook_delivery".
      * @return string
      * @throws SdkError When error_category is omitted; use hasErrorCategory() or valueOrDefault().
      */
     public function getErrorCategory(): string { return $this->get('error_category'); }
     public function hasErrorCategory(): bool { return $this->has('error_category'); }
-    /** A concise explanation of the failure for this attempt. Present only when this attempt's `attempt_status` is `failed`.
+    /** A concise explanation of the failure. Present only when `attempt_status` is `failed`.
      * @return string
      * @throws SdkError When error_summary is omitted; use hasErrorSummary() or valueOrDefault().
      */
     public function getErrorSummary(): string { return $this->get('error_summary'); }
     public function hasErrorSummary(): bool { return $this->has('error_summary'); }
-    /** The note supplied when this action was requested.
+    /** The note recorded with the delivery attempt, when there is one.
      * @return string
      * @throws SdkError When reason_message is omitted; use hasReasonMessage() or valueOrDefault().
      */
@@ -110,7 +103,7 @@ final class WebhookTestEventInput extends Model {
      */
     public function getResponseHeaders(): array|object { return $this->get('response_headers'); }
     public function hasResponseHeaders(): bool { return $this->has('response_headers'); }
-    /** Whether sending this delivery again without changing your endpoint is likely to succeed. While the delivery is pending, Flint retries automatically either way.
+    /** Whether sending this delivery again without changing your endpoint is likely to succeed.
      * @return bool
      * @throws SdkError When retryable is omitted; use hasRetryable() or valueOrDefault().
      */
@@ -128,19 +121,19 @@ final class WebhookTestEventInput extends Model {
      */
     public function getStatusCode(): int { return $this->get('status_code'); }
     public function hasStatusCode(): bool { return $this->has('status_code'); }
-    /** ID of this individual attempt to send the event. Example: "watt_01KEZF7C00RG6XMCAFJB8HH55R".
+    /** Present only when Flint attempted delivery to the endpoint; a listener stream endpoint has no attempt. ID of the attempt to send the event. Example: "watt_01KEZF7C00RG6XMCAFJB8HH55R".
      * @return string
      * @throws SdkError When webhook_delivery_attempt_id is omitted; use hasWebhookDeliveryAttemptId() or valueOrDefault().
      */
     public function getWebhookDeliveryAttemptId(): string { return $this->get('webhook_delivery_attempt_id'); }
     public function hasWebhookDeliveryAttemptId(): bool { return $this->has('webhook_delivery_attempt_id'); }
-    /** ID of the endpoint delivery this attempt belongs to. Example: "wdel_01KEZF7C001DWSNDCDZHCTBN0A".
+    /** Present only when Flint attempted delivery to the endpoint; a listener stream endpoint has no attempt. ID of the endpoint delivery the attempt belongs to. Example: "wdel_01KEZF7C001DWSNDCDZHCTBN0A".
      * @return string
      * @throws SdkError When webhook_delivery_id is omitted; use hasWebhookDeliveryId() or valueOrDefault().
      */
     public function getWebhookDeliveryId(): string { return $this->get('webhook_delivery_id'); }
     public function hasWebhookDeliveryId(): bool { return $this->has('webhook_delivery_id'); }
-    /** ID of the event sent by this attempt. Example: "whev_01KEZF7C00362MS3HV970TRZGS".
+    /** ID of the synthetic webhook event. Example: "whev_01KEZF7C00362MS3HV970TRZGS".
      * @return string
      * @throws SdkError When webhook_event_id is omitted; use hasWebhookEventId() or valueOrDefault().
      */

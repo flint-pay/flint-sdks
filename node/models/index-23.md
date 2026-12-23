@@ -1,13 +1,7 @@
 [Model index](../MODELS.md)
 
-# InvoiceScheduleDueWriteInvoiceDueDateInput to ListReturnInspectionsResponse
+# InvoiceScheduleEntryWriteBalanceInput to Location
 
-- [InvoiceScheduleDueWriteInvoiceDueDateInput](InvoiceScheduleDueWriteInvoiceDueDateInput.md)
-- [InvoiceScheduleEntry](InvoiceScheduleEntry.md)
-- [InvoiceScheduleEntryPreviousAttributes](InvoiceScheduleEntryPreviousAttributes.md)
-- [InvoiceScheduleEntryWrite](InvoiceScheduleEntryWrite.md)
-- [InvoiceScheduleEntryWriteInput](InvoiceScheduleEntryWriteInput.md)
-- [InvoiceScheduleEntryWriteBalance](InvoiceScheduleEntryWriteBalance.md)
 - [InvoiceScheduleEntryWriteBalanceInput](InvoiceScheduleEntryWriteBalanceInput.md)
 - [InvoiceScheduleEntryWriteDeposit](InvoiceScheduleEntryWriteDeposit.md)
 - [InvoiceScheduleEntryWriteDepositInput](InvoiceScheduleEntryWriteDepositInput.md)
@@ -55,8 +49,6 @@
 - [LicenseKeyDisabledMerchantEvent](LicenseKeyDisabledMerchantEvent.md)
 - [LicenseKeyExpiredInstalledMerchantsEvent](LicenseKeyExpiredInstalledMerchantsEvent.md)
 - [LicenseKeyExpiredMerchantEvent](LicenseKeyExpiredMerchantEvent.md)
-- [LicenseKeyInventoryAvailability](LicenseKeyInventoryAvailability.md)
-- [LicenseKeyInventoryAvailabilityPreviousAttributes](LicenseKeyInventoryAvailabilityPreviousAttributes.md)
 - [LicenseKeyListResponse](LicenseKeyListResponse.md)
 - [LicenseKeyPool](LicenseKeyPool.md)
 - [LicenseKeyPoolAdditions](LicenseKeyPoolAdditions.md)
@@ -102,4 +94,12 @@
 - [ListReturnActivitiesResponse](ListReturnActivitiesResponse.md)
 - [ListReturnDispositionsResponse](ListReturnDispositionsResponse.md)
 - [ListReturnInspectionsResponse](ListReturnInspectionsResponse.md)
+- [ListReturnLineItemsResponse](ListReturnLineItemsResponse.md)
+- [ListReturnPoliciesResponse](ListReturnPoliciesResponse.md)
+- [ListReturnPolicyRevisionsResponse](ListReturnPolicyRevisionsResponse.md)
+- [ListReturnReasonsResponse](ListReturnReasonsResponse.md)
+- [ListReturnReceiptsResponse](ListReturnReceiptsResponse.md)
+- [ListReturnResolutionsResponse](ListReturnResolutionsResponse.md)
+- [ListReturnsResponse](ListReturnsResponse.md)
+- [Location](Location.md)
 

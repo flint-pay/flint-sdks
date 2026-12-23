@@ -1,15 +1,7 @@
 [Model index](../MODELS.md)
 
-# PublicShopResponseInput to RememberedBuyerInput
+# QuantityPriceBreakRequestInput to ReopenReturnResponseInput
 
-- [PublicShopResponseInput](PublicShopResponseInput.md)
-- [PublicShopResultInput](PublicShopResultInput.md)
-- [PublishReturnPolicyRevisionRequestInput](PublishReturnPolicyRevisionRequestInput.md)
-- [PublishReturnPolicyRevisionResponseInput](PublishReturnPolicyRevisionResponseInput.md)
-- [PurchasedGiftCardInput](PurchasedGiftCardInput.md)
-- [PurchasedGiftCardPreviousAttributesInput](PurchasedGiftCardPreviousAttributesInput.md)
-- [QuantityPriceBreakInput](QuantityPriceBreakInput.md)
-- [QuantityPriceBreakPreviousAttributesInput](QuantityPriceBreakPreviousAttributesInput.md)
 - [QuantityPriceBreakRequestInput](QuantityPriceBreakRequestInput.md)
 - [QuotaDetailsInput](QuotaDetailsInput.md)
 - [ReaderInput](ReaderInput.md)
@@ -102,4 +94,12 @@
 - [ReleaseReturnResolutionRequestInput](ReleaseReturnResolutionRequestInput.md)
 - [ReleaseReturnResolutionResponseInput](ReleaseReturnResolutionResponseInput.md)
 - [RememberedBuyerInput](RememberedBuyerInput.md)
+- [RememberedBuyerResponseInput](RememberedBuyerResponseInput.md)
+- [RememberedBuyerTokenRequestInput](RememberedBuyerTokenRequestInput.md)
+- [RemoveDiscountsRequestInput](RemoveDiscountsRequestInput.md)
+- [RemoveLicenseKeyPoolKeysRequestInput](RemoveLicenseKeyPoolKeysRequestInput.md)
+- [RemoveSubscriptionPromotionsRequestInput](RemoveSubscriptionPromotionsRequestInput.md)
+- [RenewSubscriptionRequestInput](RenewSubscriptionRequestInput.md)
+- [ReopenReturnRequestInput](ReopenReturnRequestInput.md)
+- [ReopenReturnResponseInput](ReopenReturnResponseInput.md)
 

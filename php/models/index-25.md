@@ -1,14 +1,7 @@
 [Model index](../MODELS.md)
 
-# PaymentCollectionInput to PaymentMethodActivatedMerchantEventInput
+# PaymentErrorSummaryInput to PaymentMethodDomainPaymentOptionStatusInput
 
-- [PaymentCollectionInput](PaymentCollectionInput.md)
-- [PaymentCollectionPreviousAttributesInput](PaymentCollectionPreviousAttributesInput.md)
-- [PaymentCollectionStripeInput](PaymentCollectionStripeInput.md)
-- [PaymentCollectionStripeElementsInput](PaymentCollectionStripeElementsInput.md)
-- [PaymentCollectionStripeElementsPreviousAttributesInput](PaymentCollectionStripeElementsPreviousAttributesInput.md)
-- [PaymentCollectionStripePreviousAttributesInput](PaymentCollectionStripePreviousAttributesInput.md)
-- [PaymentDisputeOutcomeInput](PaymentDisputeOutcomeInput.md)
 - [PaymentErrorSummaryInput](PaymentErrorSummaryInput.md)
 - [PaymentErrorSummaryPreviousAttributesInput](PaymentErrorSummaryPreviousAttributesInput.md)
 - [PaymentFulfillmentHoldInput](PaymentFulfillmentHoldInput.md)
@@ -102,4 +95,11 @@
 - [PaymentMethodInput](PaymentMethodInput.md)
 - [PaymentMethodActivatedInstalledMerchantsEventInput](PaymentMethodActivatedInstalledMerchantsEventInput.md)
 - [PaymentMethodActivatedMerchantEventInput](PaymentMethodActivatedMerchantEventInput.md)
+- [PaymentMethodArchivedInstalledMerchantsEventInput](PaymentMethodArchivedInstalledMerchantsEventInput.md)
+- [PaymentMethodArchivedMerchantEventInput](PaymentMethodArchivedMerchantEventInput.md)
+- [PaymentMethodConsentInput](PaymentMethodConsentInput.md)
+- [PaymentMethodConsentPreviousAttributesInput](PaymentMethodConsentPreviousAttributesInput.md)
+- [PaymentMethodDomainInput](PaymentMethodDomainInput.md)
+- [PaymentMethodDomainListResponseInput](PaymentMethodDomainListResponseInput.md)
+- [PaymentMethodDomainPaymentOptionStatusInput](PaymentMethodDomainPaymentOptionStatusInput.md)
 

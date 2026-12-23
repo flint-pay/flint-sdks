@@ -9,7 +9,7 @@ namespace Flint;
 final class WebhookTestEventResponse extends Model {
     /** @param array{'data': mixed, 'meta'?: mixed, 'request_id': string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('WebhookTestEventResponse')); }
-    /** Resource, collection, or operation result returned by this request.
+    /** Resource, collection, or operation result returned by this request. The synthetic event, and the endpoint delivery attempt when Flint made one. An HTTPS endpoint gets one delivery attempt. A listener stream endpoint gets the event on the webhook event stream for flint listen, which confirms the event was recorded, not that a running listener received it.
      * @return WebhookTestEvent
      */
     public function getData(): WebhookTestEvent { return $this->get('data'); }

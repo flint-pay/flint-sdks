@@ -25,12 +25,12 @@ Body model: [CreateGiftCardLoadRequestInput](../models/CreateGiftCardLoadRequest
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `consideration_money` | Optional | [MoneyValueInput](../models/DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemVariantGiftCardPurchaseFaceValueMoney.md#deliverypreviewresponsedatadeliveryoptionslineitemsitemvariantgiftcardpurchasefacevaluemoney) or null | What the buyer paid for the value, separate from `value_money`. `null` when no payment amount is recorded. |
+| `consideration_money` | Optional | [MoneyValueInput](../models/CreateReturnPreviewResponseDataEligibilityResolutionRefundShortfallMoney.md#createreturnpreviewresponsedataeligibilityresolutionrefundshortfallmoney) or null | What the buyer paid for the value, separate from `value_money`. `null` when no payment amount is recorded. |
 | `expected_gift_card_version` | Optional | integer | The gift card version last read. The command changes this card only when its current version matches. Format: `int64`. minimum: `1`. |
 | `gift_card_id` | Required | string | The gift card to load. minLength: `1`. |
 | `source` | Required | [GiftCardFundingSourceRequestInput](../models/GiftCardFundingSourceInput.md#giftcardfundingsourceinput) | Where the value came from, with your reference for it. Where the value of a gift card load came from, such as an external payment, a Flint payment, an import, or an adjustment, with your reference for it. Where the value of a gift card load came from, such as an external payment, a Flint payment, an import, or an adjustment, with your reference for it. |
 | `source_created_at` | Optional | string | RFC3339 timestamp. Format: `date-time`. minLength: `1`. |
-| `value_money` | Required | [MoneyValueInput](../models/DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemVariantGiftCardPurchaseFaceValueMoney.md#deliverypreviewresponsedatadeliveryoptionslineitemsitemvariantgiftcardpurchasefacevaluemoney) | The face value the load adds to the card. Monetary amount represented as integer minor units plus an ISO 4217 currency code. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
+| `value_money` | Required | [MoneyValueInput](../models/CreateReturnPreviewResponseDataEligibilityResolutionRefundShortfallMoney.md#createreturnpreviewresponsedataeligibilityresolutionrefundshortfallmoney) | The face value the load adds to the card. Monetary amount represented as integer minor units plus an ISO 4217 currency code. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
 
 #### Response
 

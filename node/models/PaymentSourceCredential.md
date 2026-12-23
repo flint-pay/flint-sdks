@@ -65,5 +65,5 @@ Stripe credential collected for this payment.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `payment_method` | Required | string | A Stripe PaymentMethod your app created with createPaymentMethod, or a Stripe test payment method such as pm_card_visa in a sandbox. It isn't a Flint saved payment method; send those as payment_method. minLength: `1`. |
+| `payment_method` | Required | string | A Stripe PaymentMethod your app created with createPaymentMethod. For sandbox payments, see the supported test payment methods in the testing guide. minLength: `1`. |
 

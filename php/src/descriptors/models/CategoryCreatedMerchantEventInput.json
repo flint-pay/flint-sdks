@@ -1,1 +1,1 @@
-{"shared":"CategoryCreatedMerchantEvent","dependencies":["Category","CategoryCreatedMerchantEvent","MetadataMap","ReturnActor","SharedCodec10","SharedCodec11","SharedCodec12","SharedCodec254","SharedCodec255","SharedCodec8","SharedCodec9"]}
+{"shared":"CategoryCreatedMerchantEvent","dependencies":["Category","CategoryCreatedMerchantEvent","MetadataMap","ReturnActor","SharedCodec10","SharedCodec11","SharedCodec12","SharedCodec253","SharedCodec254","SharedCodec8","SharedCodec9"]}

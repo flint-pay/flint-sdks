@@ -727,7 +727,7 @@ const result = await client.me.createLoyaltyAccount({loyalty_program_id: "lyp_01
 
 ### me.createPaymentMethod
 
-Uses the customer identity fixed by the customer session. The request cannot select a customer_id. Returns Stripe.js collection configuration or confirms setup for a collected stripe_payment_method. Complete the handle_next_action action if Flint returns one. A declined card returns status failed with the failure in last_payment_error. A closed store is read-only: commerce changes fail with 409 ACTION_NOT_ALLOWED and reason terminal_status. Receipts and order history remain readable.
+Uses the customer identity fixed by the customer session. The request cannot select a customer_id. Returns Stripe.js collection configuration or confirms setup for a collected card in payment_source. Complete the handle_next_action action if Flint returns one. A declined card returns status failed with the failure in last_payment_error. To attach the card after setup, send subscription_id for the buyer's past-due subscription. A subscription that is not past due at submission returns 409 ACTION_NOT_ALLOWED with reason status_not_reached, or terminal_status for a canceled subscription. A closed store is read-only: commerce changes fail with 409 ACTION_NOT_ALLOWED and reason terminal_status. Receipts and order history remain readable.
 
 `POST /v1/me/payment-methods`
 
@@ -745,11 +745,9 @@ Body model: [SaveMePaymentMethodRequestInput](../models/SaveMePaymentMethodReque
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `bind_subscription_id` | Optional | string | The buyer's past-due subscription to attach the collected card to after setup succeeds. Flint skips binding if the subscription is not past due when requested, is canceled before binding, has a newer card choice, or the confirmed card is unavailable for renewals. Starting a payment retry is a separate request. minLength: `1`. |
-| `payment_source` | Optional | [PaymentSourceCredentialStripePaymentMethodInput](../models/PaymentSourceCredentialStripePaymentMethod.md#paymentsourcecredentialstripepaymentmethod) | The `stripe_payment_method` variant of `PaymentSourceCredential`. |
+| `payment_source` | Optional | [PaymentSourceCredentialStripePaymentMethodInput](../models/PaymentSourceCredentialStripePaymentMethod.md#paymentsourcecredentialstripepaymentmethod) | A card collected on the merchant's Stripe account. Send credential_type stripe_payment_method and the ID returned by stripe.createPaymentMethod in stripe.payment_method. Flint refuses Stripe test aliases such as pm_card_visa on this route, including in a sandbox. Omit to get Stripe.js collection configuration. The `stripe_payment_method` variant of `PaymentSourceCredential`. |
 | `return_url` | Optional | string | HTTPS URL to return the buyer to after issuer authentication. minLength: `1`. |
-| `stripe_payment_method` | Optional | string | A card PaymentMethod collected on the merchant's Stripe account. Omit to prepare the Stripe.js collection configuration. minLength: `1`. |
-| `subscription_id` | Optional | string | The buyer's past-due subscription to attach the collected card to after setup succeeds. Flint skips binding if the subscription is not past due when requested, is canceled before binding, has a newer card choice, or the confirmed card is unavailable for renewals. Starting a payment retry is a separate request. minLength: `1`. |
+| `subscription_id` | Optional | string | The buyer's past-due subscription to attach the card to after setup succeeds. Requires payment_source. If the subscription is outside past_due at submission, Flint returns 409 ACTION_NOT_ALLOWED before saving the card. When Flint attempts attachment, it skips a canceled subscription or a confirmed card that is unavailable for renewals. It also skips attachment if the subscription's payment_method_id differs from the one recorded at submission and the new card is not already attached. Read payment_method_id to verify attachment. Starting a payment retry is a separate request. minLength: `1`. |
 | `type` | Optional | string | Kind of payment method to save. card is the only value and the default. Values: `"card"`. |
 
 #### Response
@@ -1948,7 +1946,7 @@ const result = await client.me.getInvoicePDF("inv_01KEZF7C00A5GEBMWHEAJFSAR4", {
 
 ### me.getOrder
 
-Uses the customer identity fixed by the customer session. The request cannot select a customer_id. Returns one of the buyer's orders. The total in pricing_amounts.total_money includes any invoice late fees, itemized in pricing_amounts.invoice_late_fee_money.
+Uses the customer identity fixed by the customer session. The request cannot select a customer_id. Returns one of the buyer's orders. The total in pricing_amounts.total_money includes any invoice late fees, itemized in pricing_amounts.late_fee_money.
 
 `GET /v1/me/orders/{order_id}`
 

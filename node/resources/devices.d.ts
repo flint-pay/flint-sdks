@@ -49,7 +49,7 @@ export type { ReadinessMerchantAccountSession } from '../declarations/types-65.j
 export type { UpdateDeviceRequestInput } from '../declarations/types-82.js';
 export { makeCreateDeviceRequest } from '../declarations/types-89.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
-export { makeUpdateDeviceRequest } from '../declarations/types-102.js';
+export { makeUpdateDeviceRequest } from '../declarations/types-101.js';
 export interface DevicesResource {
     /**
  * Creates a device. If an active device already has the hardware_fingerprint, fails with

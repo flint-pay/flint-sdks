@@ -85,7 +85,7 @@ final class BuyerReturnPreviewResponseDataEligibilityResolution extends Model {
      */
     public function getReturnedTotalMoney(): BuyerReturnPreviewResponseDataEligibilityResolutionReturnedTotalMoney { return $this->get('returned_total_money'); }
     public function hasReturnedTotalMoney(): bool { return $this->has('returned_total_money'); }
-    /** Estimated amounts by original tender and refund destination. For a replacement return, order_id identifies the order that collected each tender. Empty when no amount is payable. [] (Value): {@see ReturnRefundTenderEstimate}. One original tender and its estimated share of a return refund.
+    /** Estimated amounts by original tender and refund destination. For a replacement return, the order that collected a payment share is the payment intent's order_id. For a gift card share, read each refund's order_id after the resolution runs. Empty when no amount is payable. [] (Value): {@see RefundTenderEstimate}. One original tender and its estimated share of a refund.
      * @return list<BuyerReturnPreviewResponseDataEligibilityResolutionTenderEstimatesItemPaymentIntent|BuyerReturnPreviewResponseDataEligibilityResolutionTenderEstimatesItemGiftCardRedemption|\stdClass>
      */
     public function getTenderEstimates(): array { return $this->get('tender_estimates'); }

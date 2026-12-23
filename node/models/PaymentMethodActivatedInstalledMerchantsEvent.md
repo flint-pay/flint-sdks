@@ -53,7 +53,6 @@ Previous values of changed top-level fields in data.object, at this delivery's A
 | `is_removing` | Optional | boolean or null | Removal is in progress. Show this card as Removing and offer retry with DELETE /v1/payment-methods/{payment_method_id}, or DELETE /v1/me/payment-methods/{payment_method_id} for buyers. Do not offer it for a new payment, subscription, or default. Flint retries abandoned removals automatically. `is_removing`: [declared alternatives](../models/PaymentMethodActivatedInstalledMerchantsEvent.md#paymentmethodactivatedinstalledmerchantseventdataprevious_attributesis_removing). |
 | `last_payment_error` | Optional | [PaymentErrorSummaryPreviousAttributes](../models/PaymentErrorSummaryPreviousAttributes.md#paymenterrorsummarypreviousattributes) or null | The reason a card setup failed, when Flint has recorded it. |
 | `merchant_id` | Optional | string or null | ID of the merchant this resource belongs to. `merchant_id`: [declared alternatives](../models/ApiKeyRevokedEvent.md#apikeyrevokedeventdataprevious_attributesmerchant_id). |
-| `origin` | Optional | string or null | `imported` for a saved card migrated from another processor account or imported from your own payment provider account. Omitted for other cards. Values: `"imported"`. `origin`: [declared alternatives](../models/PaymentMethodActivatedInstalledMerchantsEvent.md#paymentmethodactivatedinstalledmerchantseventdataprevious_attributesorigin). |
 | `payment_method_id` | Optional | string or null | Unique identifier for this payment method, prefixed `pm_`. `payment_method_id`: [declared alternatives](../models/ExpandedPaymentMethodSummaryPreviousAttributes.md#expandedpaymentmethodsummarypreviousattributespayment_method_id). |
 | `saved_with` | Optional | string or null | Where the buyer saved this payment method. Returned on /v1/me/payment-methods responses when Flint wallet support is enabled. Accept future values. Values: `"flint"`, `"store"`. `saved_with`: [declared alternatives](../models/PaymentMethodActivatedInstalledMerchantsEvent.md#paymentmethodactivatedinstalledmerchantseventdataprevious_attributessaved_with). |
 | `status` | Optional | string or null | The saved card lifecycle. Offer the card for a new payment only when status is active and is_removing is false. Treat any other status as not chargeable, including values added later. Values: `"pending"`, `"active"`, `"expired"`, `"archived"`, `"failed"`, `"locked"`. `status`: [declared alternatives](../models/PaymentMethodActivatedInstalledMerchantsEvent.md#paymentmethodactivatedinstalledmerchantseventdataprevious_attributesstatus). |
@@ -114,20 +113,6 @@ anyOf variant 2.
 ### PaymentMethodActivatedInstalledMerchantsEvent.data.previous_attributes.merchant_id
 
 Declared alternatives: [ApiKeyRevokedEvent.data.previous_attributes.merchant_id](../models/ApiKeyRevokedEvent.md#apikeyrevokedeventdataprevious_attributesmerchant_id).
-
-### PaymentMethodActivatedInstalledMerchantsEvent.data.previous_attributes.origin
-
-### PaymentMethodActivatedInstalledMerchantsEvent.data.previous_attributes.origin variant 1
-
-anyOf variant 1: `imported` for a saved card migrated from another processor account or imported from your own payment provider account. Omitted for other cards..
-
-- Value shape: string. `imported` for a saved card migrated from another processor account or imported from your own payment provider account. Omitted for other cards. Values: `"imported"`.
-
-### PaymentMethodActivatedInstalledMerchantsEvent.data.previous_attributes.origin variant 2
-
-anyOf variant 2.
-
-- Value shape: null. `imported` for a saved card migrated from another processor account or imported from your own payment provider account. Omitted for other cards. 
 
 ### PaymentMethodActivatedInstalledMerchantsEvent.data.previous_attributes.payment_method_id
 

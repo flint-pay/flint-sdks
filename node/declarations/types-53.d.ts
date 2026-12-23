@@ -1,12 +1,20 @@
-import type { MoneyValue, MoneyValueInput } from './types-49.js';
-import type { TaxJurisdiction, TaxReverseChargePreviousAttributes } from './types-81.js';
-import type { CustomerTaxExemptionCoverage } from './types-18.js';
 import type {
     CustomerTaxExemptionCoverageRequestInput,
     CustomerTaxExemptionCoveragePreviousAttributes,
-    DeferredPromotionPreviousAttributes,
-    CustomersListAddressesParams
-} from './types-19.js';
+    CustomerTaxExemptionCoverage
+} from './types-18.js';
+import type {
+    OrderTaxExemptionInputCustomer,
+    OrderTaxExemptionInputNone,
+    OrderTaxExemptionInputCustomerInput,
+    OrderTaxExemptionInputNoneInput,
+    OrderTaxAttentionPreviousAttributes,
+    OrderTaxCallbackEvaluationPreviousAttributes,
+    OrderTaxCalculationRequest,
+    OrderTaxCalculationRequestInput,
+    OrderReturnCreditSettlementPreviousAttributes,
+    OrderSettlementAmountsPreviousAttributes
+} from './types-52.js';
 import type {
     Address,
     AddressPreviousAttributes,
@@ -20,17 +28,8 @@ import type {
     DeliveryChargeTaxCalculationRequest,
     DeliveryChargeTaxCalculationRequestModelInput
 } from './types-20.js';
-import type {
-    OrderTaxAttentionPreviousAttributes,
-    OrderTaxCalculationRequest,
-    OrderTaxCalculationRequestInput,
-    OrderLineItemTaxAssignment,
-    OrderLineItemTaxAssignmentInput,
-    OrderLineItemPreviousAttributes,
-    OrderReturnCreditSettlementPreviousAttributes,
-    OrderSettlementAmountsPreviousAttributes
-} from './types-52.js';
-import type { TaxBreakdownPreviousAttributes } from './types-80.js';
+import type { TaxBreakdownPreviousAttributes } from './types-79.js';
+import type { TaxReverseChargePreviousAttributes, TicketedEventPreviousAttributes } from './types-81.js';
 import type {
     OrderChargeTaxAssignment,
     OrderChargeTaxAssignmentInput,
@@ -40,312 +39,55 @@ import type {
     OrderDeliverySummaryPreviousAttributes,
     OrderDiscountPreviousAttributes
 } from './types-50.js';
+import type {
+    OrderLineItemTaxAssignment,
+    OrderLineItemTaxAssignmentInput,
+    OrderGiftCardEstimatePreviousAttributes,
+    OrderGiftCardSelectionPreviousAttributes,
+    OrderGiftCardSettlementPreviousAttributes,
+    OrderHandoverPreviousAttributes,
+    OrderLineItemPreviousAttributes
+} from './types-51.js';
 import type { BillingContactPreviousAttributes } from './types-1.js';
 import type { CheckoutBuyerContactPreviousAttributes } from './types-6.js';
 import type { CustomFieldAnswerPreviousAttributes } from './types-17.js';
+import type { DeferredPromotionPreviousAttributes, CustomersListAddressesParams } from './types-19.js';
 import type {
     ExpandedCustomerSummaryPreviousAttributes,
     ExpandedPaymentIntentSummaryPreviousAttributes,
     ExpandedSubscriptionPlanSummaryPreviousAttributes,
     ExpandedSubscriptionSummaryPreviousAttributes,
-    DisputesAcceptParams
+    DisputesAcceptParams,
+    ExpandedOrderSummary
 } from './types-28.js';
 import type { FulfillmentPreviousAttributes } from './types-29.js';
 import type { InventoryRoutingSourcePreviousAttributes } from './types-36.js';
-import type { MerchantWebhookEnvelope, MetadataMap } from './types-48.js';
-import type {
-    OrderGiftCardEstimatePreviousAttributes,
-    OrderGiftCardSelectionPreviousAttributes,
-    OrderGiftCardSettlementPreviousAttributes,
-    OrderHandoverPreviousAttributes
-} from './types-51.js';
-import type { PartnerWebhookEnvelope } from './types-55.js';
+import type { MerchantWebhookEnvelope, MetadataMap, MetadataRequestInput } from './types-48.js';
+import type { PartnerWebhookEnvelope, PayOrderRequestInput } from './types-55.js';
 import type { PricingAmountsPreviousAttributes } from './types-62.js';
-import type { TicketedEventPreviousAttributes, TipPreviousAttributes } from './types-82.js';
-import type { WebhookOrder } from './types-86.js';
+import type { TipPreviousAttributes } from './types-82.js';
+import type { WebhookOrder, Weight, WeightRequestInput } from './types-86.js';
 import type { InputValue } from '../runtime.js';
 import type { CancelOrderEditRequestInput, CancelOrderPaymentAttemptRequestInput } from './types-5.js';
 import type { CloseOrderRequestInput } from './types-8.js';
 import type { ImportsCancelParams } from './types-33.js';
-import type { CreateOrderEditRequestInput, CreateOrderRequestInput } from './types-13.js';
-import type { PayOrderRequestInput } from './types-56.js';
-import type { RemoveDiscountsRequestInput, RepriceDiscountsRequestInput } from './types-67.js';
-import type { ResolveOrderInventoryExceptionRequestInput, RetryOrderEditRefundRequestInput } from './types-68.js';
-import type { SendOrderReceiptRequestInput } from './types-74.js';
-export type OrderTaxCallbackEvaluationPreviousAttributes = {
-    /**
-     * When Flint saved your callback's answer for the order's current inputs. A change that
-     * recalculates tax with identical inputs after the 15-minute cache updates it; a payment that
-     * confirms an unchanged answer doesn't. Payment calls your callback again when it is more than
-     * 24 hours old. anyOf[1] (Value): string. When Flint saved your callback's answer for the
-     * order's current inputs. A change that recalculates tax with identical inputs after the
-     * 15-minute cache updates it; a payment that confirms an unchanged answer doesn't. Payment
-     * calls your callback again when it is more than 24 hours old. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "evaluated_at"?: ((string) | (null));
-    /**
-     * The evaluation ID (`tce_...`) Flint sent your callback as `tax_calculation_evaluation_id`
-     * and `webhook-id`. Identical inputs keep the same ID. anyOf[1] (Value): string. The
-     * evaluation ID (`tce_...`) Flint sent your callback as `tax_calculation_evaluation_id` and
-     * `webhook-id`. Identical inputs keep the same ID. Example: "tce_01KEZF7C00Z61NNPEAF0CNSXP4".
-     * anyOf[2] (Value): null.
-     */
-    "tax_calculation_evaluation_id"?: ((string) | (null));
-};
-/**
- * One externally supplied order tax component, with its jurisdiction and either a flat amount or a
- * percentage.
- */
-export type OrderTaxComponentRequest = ({
-    /**
-     * How the tax is figured: a percentage of the taxable amount, or a fixed amount. Default:
-     * "flat_amount". Value enum: "flat_amount".
-     */
-    "calculation_type"?: "flat_amount" | (string & {});
-    /**
-     * Flat tax in the order currency. The amount must be at least 1 minor unit; otherwise Flint
-     * fails with `INVALID_REQUEST` and an `INVALID_VALUE` detail on `flat_money`. The amount and
-     * every computed order amount must not exceed 99999999 minor units ($999,999.99 USD). Flint
-     * rejects an input or calculation above this ceiling with INVALID_REQUEST and detail
-     * INVALID_VALUE at the responsible input field. Lower payment option limits can apply.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code. amount
-     * (Required): integer string. Use an integer string (decimal digits), not a floating-point
-     * number. Format: int64. minimum: 1. Amount in the currency's minor unit, such as cents for
-     * USD. Use an integer string (decimal digits), not a floating-point number. Format: int64.
-     * minimum: 0. currency (Required): string. Three-letter uppercase ISO 4217 currency code for
-     * this amount, such as USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-     */
-    "flat_money": ({
-        /**
-         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
-         * minimum: 1.
-         */
-        "amount"?: `${bigint}`;
-    })
-        & (Exclude<MoneyValue & object, readonly unknown[]>);
-    /**
-     * The taxing jurisdiction this component's tax is owed to. The taxing jurisdiction of an
-     * externally supplied tax component, identified by code, level, name, state, and country.
-     */
-    "jurisdiction": TaxJurisdiction;
-    /**
-     * Tax rate in percentage points, from 0 to 100 with up to four decimal places: `6.5` is 6.5%.
-     * Send it with a `percentage` component; a `flat_amount` component doesn't take it.
-     * multipleOf: 0.0001.
-     */
-    "percent"?: number;
-    /**
-     * The kind of tax this component collects. Default: "retail_delivery_fee". Value enum:
-     * "retail_delivery_fee".
-     */
-    "tax_type"?: "retail_delivery_fee" | (string & {});
-});
-/**
- * One externally supplied order tax component, with its jurisdiction and either a flat amount or a
- * percentage.
- */
-export type OrderTaxComponentRequestInput = ({
-    /**
-     * How the tax is figured: a percentage of the taxable amount, or a fixed amount. Default:
-     * "flat_amount". Value enum: "flat_amount".
-     */
-    "calculation_type"?: "flat_amount";
-    /**
-     * Flat tax in the order currency. The amount must be at least 1 minor unit; otherwise Flint
-     * fails with `INVALID_REQUEST` and an `INVALID_VALUE` detail on `flat_money`. The amount and
-     * every computed order amount must not exceed 99999999 minor units ($999,999.99 USD). Flint
-     * rejects an input or calculation above this ceiling with INVALID_REQUEST and detail
-     * INVALID_VALUE at the responsible input field. Lower payment option limits can apply.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code. amount
-     * (Required): integer string. Use an integer string (decimal digits), not a floating-point
-     * number. Format: int64. minimum: 1. Amount in the currency's minor unit, such as cents for
-     * USD. Use an integer string (decimal digits), not a floating-point number. Format: int64.
-     * minimum: 0. currency (Required): string. Three-letter uppercase ISO 4217 currency code for
-     * this amount, such as USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-     */
-    "flat_money": ({
-        /**
-         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
-         * minimum: 1.
-         */
-        "amount"?: `${bigint}` | bigint;
-    })
-        & (Exclude<MoneyValueInput & object, readonly unknown[]>);
-    /**
-     * The taxing jurisdiction this component's tax is owed to. The taxing jurisdiction of an
-     * externally supplied tax component, identified by code, level, name, state, and country.
-     */
-    "jurisdiction": OrderTaxJurisdictionRequestInput;
-    /**
-     * Tax rate in percentage points, from 0 to 100 with up to four decimal places: `6.5` is 6.5%.
-     * Send it with a `percentage` component; a `flat_amount` component doesn't take it.
-     * multipleOf: 0.0001.
-     */
-    "percent"?: number;
-    /**
-     * The kind of tax this component collects. Default: "retail_delivery_fee". Value enum:
-     * "retail_delivery_fee".
-     */
-    "tax_type"?: "retail_delivery_fee";
-})
-    & ({
-    "percent"?: never;
-});
-/**
- * The exemption assessment recorded for an order or invoice, frozen when tax commits. Fields
- * absent from historical snapshots stay omitted.
- */
-export type OrderTaxExemption = {
-    /** Certificate number recorded at assessment. Omitted when none was recorded. */
-    "certificate_number"?: string;
-    /**
-     * Jurisdictions covered by the exemption at assessment. Omitted when no coverage was recorded.
-     * Replaced as a whole: send every field you want to keep. Covers all US states or an explicit
-     * list of US states and DC.
-     */
-    "coverage"?: CustomerTaxExemptionCoverage;
-    /**
-     * ID of the customer the exemption was assessed from, when one was linked. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id"?: string;
-    /**
-     * Customer exemption record used for this assessment. Omitted for blanket flags, order
-     * declarations, and older snapshots. Example: "ctex_01KEZF7C009N0YTK0NMWP1XZPW".
-     */
-    "customer_tax_exemption_id"?: string;
-    /**
-     * Last day of the selected record's exemption, inclusive. Omitted when no end date was
-     * recorded. Format: date. Example: "2026-08-02".
-     */
-    "end_date"?: string;
-    /**
-     * Merchant-only reference to supporting evidence recorded at assessment. Buyer views omit it.
-     * Never printed on buyer documents.
-     */
-    "evidence_reference"?: string;
-    /**
-     * Exemption reason recorded at assessment. Omitted when no reason was recorded. Value enum:
-     * "federal_government", "state_or_local_government", "tribal_government", "foreign_diplomat",
-     * "charitable_organization", "religious_organization", "educational_organization", "resale",
-     * "agricultural_production", "industrial_production", "direct_pay_permit", "direct_mail",
-     * "other".
-     */
-    "reason"?: "federal_government"
-        | "state_or_local_government"
-        | "tribal_government"
-        | "foreign_diplomat"
-        | "charitable_organization"
-        | "religious_organization"
-        | "educational_organization"
-        | "resale"
-        | "agricultural_production"
-        | "industrial_production"
-        | "direct_pay_permit"
-        | "direct_mail"
-        | "other"
-        | (string & {});
-    /**
-     * The source of the tax exemption assessment. Omitted when the source has not been
-     * established. Value enum: "none", "customer", "order".
-     */
-    "source"?: "none" | "customer" | "order" | (string & {});
-    /**
-     * First day of the selected record's exemption, inclusive. Omitted when no date was recorded.
-     * Format: date. Example: "2026-08-02".
-     */
-    "start_date"?: string;
-    /**
-     * Whether an exemption applied to this sale. An exempt sale has zero tax and taxability_reason
-     * customer_exempt.
-     */
-    "tax_exempt": boolean;
-};
-/**
- * Replaced as a whole: send every field you want to keep. Choose customer assessment, no
- * exemption, or a one-off order declaration. Write-only: responses return the exemption that
- * applied in tax.exemption, not this selection. Cannot change after tax commits; a change returns
- * 409 ACTION_NOT_ALLOWED with reason payment_collected.
- */
-export type OrderTaxExemptionInputCustomer = ({}) & (({
-    /** Value enum: "customer". */
-    "type"?: "customer" | (string & {});
-}));
-/**
- * Replaced as a whole: send every field you want to keep. Choose customer assessment, no
- * exemption, or a one-off order declaration. Write-only: responses return the exemption that
- * applied in tax.exemption, not this selection. Cannot change after tax commits; a change returns
- * 409 ACTION_NOT_ALLOWED with reason payment_collected.
- */
-export type OrderTaxExemptionInputCustomerInput = ({
-    /**
-     * Required selector. customer uses the linked customer; none ignores customer exemptions;
-     * order supplies a declaration. Value enum: "customer".
-     */
-    "type": "customer";
-})
-    & (({
-    /** Value enum: "customer". */
-    "type"?: "customer";
-})
-    & (({
-    "reason"?: never;
-})
-    & ({
-    "coverage"?: never;
-})
-    & ({
-    "certificate_number"?: never;
-})
-    & ({
-    "description"?: never;
-})
-    & ({
-    "evidence_reference"?: never;
-})));
-/**
- * Replaced as a whole: send every field you want to keep. Choose customer assessment, no
- * exemption, or a one-off order declaration. Write-only: responses return the exemption that
- * applied in tax.exemption, not this selection. Cannot change after tax commits; a change returns
- * 409 ACTION_NOT_ALLOWED with reason payment_collected.
- */
-export type OrderTaxExemptionInputNone = ({}) & (({
-    /** Value enum: "none". */
-    "type"?: "none" | (string & {});
-}));
-/**
- * Replaced as a whole: send every field you want to keep. Choose customer assessment, no
- * exemption, or a one-off order declaration. Write-only: responses return the exemption that
- * applied in tax.exemption, not this selection. Cannot change after tax commits; a change returns
- * 409 ACTION_NOT_ALLOWED with reason payment_collected.
- */
-export type OrderTaxExemptionInputNoneInput = ({
-    /**
-     * Required selector. customer uses the linked customer; none ignores customer exemptions;
-     * order supplies a declaration. Value enum: "none".
-     */
-    "type": "none";
-})
-    & (({
-    /** Value enum: "none". */
-    "type"?: "none";
-})
-    & (({
-    "reason"?: never;
-})
-    & ({
-    "coverage"?: never;
-})
-    & ({
-    "certificate_number"?: never;
-})
-    & ({
-    "description"?: never;
-})
-    & ({
-    "evidence_reference"?: never;
-})));
+import type {
+    CreateOrderEditRequestInput,
+    CreateOrderRequestInput,
+    CreatePackageItemRequest,
+    CreatePackageItemRequestInput
+} from './types-13.js';
+import type {
+    RemoveDiscountsRequestInput,
+    RepriceDiscountsRequestInput,
+    ResolveOrderInventoryExceptionRequestInput
+} from './types-67.js';
+import type { RetryOrderEditRefundRequestInput } from './types-68.js';
+import type { SendOrderReceiptRequestInput } from './types-73.js';
+import type { UpdateOrderChargeRequestInput, UpdateLineItemRequestInput, UpdateOrderRequestInput } from './types-83.js';
+import type { Dimensions, DimensionsRequestInput } from './types-27.js';
+import type { ReturnHandoffRequirementLineItem } from './types-69.js';
+import type { ReturnResolutionLineItemRequest, ReturnShipmentLineItemAllocationRequestInput } from './types-71.js';
 /**
  * Replaced as a whole: send every field you want to keep. Choose customer assessment, no
  * exemption, or a one-off order declaration. Write-only: responses return the exemption that
@@ -1237,12 +979,10 @@ export type OrderUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, re
             & ({
             "active_payment_review_id"?: ((string) | (null));
             "authorization_amounts"?: ((OrderAuthorizationAmountsPreviousAttributes) | (null));
-            "available_store_credit"?: ((Array<OrderGiftCardSelectionPreviousAttributes>) | (null));
             "billing_contact"?: ((BillingContactPreviousAttributes) | (null));
             "buyer_contact"?: ((CheckoutBuyerContactPreviousAttributes) | (null));
             "buyer_note"?: ((string) | (null));
             "charges"?: ((Array<OrderChargePreviousAttributes>) | (null));
-            "checkout_billing_contact"?: ((BillingContactPreviousAttributes) | (null));
             "checkout_session_ids"?: ((Array<string>) | (null));
             "client_reference"?: ((string) | (null));
             "closed_at"?: ((string) | (null));
@@ -1373,12 +1113,10 @@ export type OrderUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, re
             & ({
             "active_payment_review_id"?: ((string) | (null));
             "authorization_amounts"?: ((OrderAuthorizationAmountsPreviousAttributes) | (null));
-            "available_store_credit"?: ((Array<OrderGiftCardSelectionPreviousAttributes>) | (null));
             "billing_contact"?: ((BillingContactPreviousAttributes) | (null));
             "buyer_contact"?: ((CheckoutBuyerContactPreviousAttributes) | (null));
             "buyer_note"?: ((string) | (null));
             "charges"?: ((Array<OrderChargePreviousAttributes>) | (null));
-            "checkout_billing_contact"?: ((BillingContactPreviousAttributes) | (null));
             "checkout_session_ids"?: ((Array<string>) | (null));
             "client_reference"?: ((string) | (null));
             "closed_at"?: ((string) | (null));
@@ -1517,44 +1255,32 @@ export type OrderUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelop
     & ({
     /**
      *  object (Required): {@link WebhookOrder}. The resource snapshot, without expansions.
-     * Webhooks omit these fields: `buyer_actions`, `active_payment_attempt`, `payment_collection`,
-     * `setup_collection`, `invoice`, `loyalty`. previous_attributes (Optional): object. Previous
-     * values of changed top-level fields in data.object, at this delivery's API version. Nested
-     * changes include the whole previous top-level value. A value is null when the field was
-     * absent before the change. Omitted when Flint did not record the previous state, including
-     * synthetic test events. previous_attributes.active_payment_review_id (Optional): string or
-     * null. The earliest open or resolving payment review on this order's counted payments. `null`
-     * when no review is open or resolving. List reviews with GET
-     * /v1/payment-reviews?order_id=&status=open. Omitted for buyer credentials. Always present
-     * with merchant credentials. previous_attributes.active_payment_review_id.anyOf[1] (Value):
-     * string. The earliest open or resolving payment review on this order's counted payments.
-     * `null` when no review is open or resolving. List reviews with GET
-     * /v1/payment-reviews?order_id=&status=open. Omitted for buyer credentials. Always present
-     * with merchant credentials. Example: "rev_01KEZF7C00BVBQ00XDFNKB1EF6".
-     * previous_attributes.active_payment_review_id.anyOf[2] (Value): null.
-     * previous_attributes.authorization_amounts (Optional): {@link
+     * Webhooks omit these fields: `active_payment_attempt`, `payment_collection`,
+     * `setup_collection`, `invoice`, `loyalty`, `available_store_credit`. previous_attributes
+     * (Optional): object. Previous values of changed top-level fields in data.object, at this
+     * delivery's API version. Nested changes include the whole previous top-level value. A value
+     * is null when the field was absent before the change. Omitted when Flint did not record the
+     * previous state, including synthetic test events.
+     * previous_attributes.active_payment_review_id (Optional): string or null. The earliest open
+     * or resolving payment review on this order's counted payments. `null` when no review is open
+     * or resolving. List reviews with GET /v1/payment-reviews?order_id=&status=open. Omitted for
+     * buyer credentials. Always present with merchant credentials.
+     * previous_attributes.active_payment_review_id.anyOf[1] (Value): string. The earliest open or
+     * resolving payment review on this order's counted payments. `null` when no review is open or
+     * resolving. List reviews with GET /v1/payment-reviews?order_id=&status=open. Omitted for
+     * buyer credentials. Always present with merchant credentials. Example:
+     * "rev_01KEZF7C00BVBQ00XDFNKB1EF6". previous_attributes.active_payment_review_id.anyOf[2]
+     * (Value): null. previous_attributes.authorization_amounts (Optional): {@link
      * OrderAuthorizationAmountsPreviousAttributes} or null. The amounts authorized and still
      * capturable on the order's payments. previous_attributes.authorization_amounts.anyOf[1]
      * (Value): {@link OrderAuthorizationAmountsPreviousAttributes}.
      * previous_attributes.authorization_amounts.anyOf[2] (Value): null.
-     * previous_attributes.available_store_credit (Optional): Array of {@link
-     * OrderGiftCardSelectionPreviousAttributes} or null. Spendable cards linked to the customer
-     * authorized to use store credit in this checkout. Available with the headless checkout token
-     * for a merchant-named customer or a credential issued by checkout email confirmation. Omitted
-     * when no credit is available. previous_attributes.available_store_credit.anyOf[1] (Value):
-     * Array of {@link OrderGiftCardSelectionPreviousAttributes}. Spendable cards linked to the
-     * customer authorized to use store credit in this checkout. Available with the headless
-     * checkout token for a merchant-named customer or a credential issued by checkout email
-     * confirmation. Omitted when no credit is available.
-     * previous_attributes.available_store_credit.anyOf[1][] (Value): {@link
-     * OrderGiftCardSelectionPreviousAttributes}.
-     * previous_attributes.available_store_credit.anyOf[2] (Value): null.
      * previous_attributes.billing_contact (Optional): {@link BillingContactPreviousAttributes} or
-     * null. Read the order after payment settles for billing details supplied by its Checkout or
-     * embedded payment credential. Omitted for buyer credentials and when no billing details were
-     * recorded. previous_attributes.billing_contact.anyOf[1] (Value): {@link
-     * BillingContactPreviousAttributes}. previous_attributes.billing_contact.anyOf[2] (Value):
-     * null. previous_attributes.buyer_contact (Optional): {@link
+     * null. Billing name and address from the payment credential used in Checkout or an embedded
+     * order payment. Read the order after payment settles. Omitted for buyer credentials and when
+     * no billing details were recorded. previous_attributes.billing_contact.anyOf[1] (Value):
+     * {@link BillingContactPreviousAttributes}. previous_attributes.billing_contact.anyOf[2]
+     * (Value): null. previous_attributes.buyer_contact (Optional): {@link
      * CheckoutBuyerContactPreviousAttributes} or null. Email and phone saved when payment started,
      * from the pay request or checkout session. After payment, Flint can fill an empty phone field
      * on the linked customer and can also fill an empty email field for checkout sessions.
@@ -1569,15 +1295,8 @@ export type OrderUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelop
      * OrderChargePreviousAttributes}. Charges added to the order, such as delivery or service
      * fees, each with its applied amount, tax, and refunded amount.
      * previous_attributes.charges.anyOf[1][] (Value): {@link OrderChargePreviousAttributes}.
-     * previous_attributes.charges.anyOf[2] (Value): null.
-     * previous_attributes.checkout_billing_contact (Optional): {@link
-     * BillingContactPreviousAttributes} or null. Read the order after payment settles for billing
-     * details supplied by its Checkout or embedded payment credential. Omitted for buyer
-     * credentials and when no billing details were recorded.
-     * previous_attributes.checkout_billing_contact.anyOf[1] (Value): {@link
-     * BillingContactPreviousAttributes}. previous_attributes.checkout_billing_contact.anyOf[2]
-     * (Value): null. previous_attributes.checkout_session_ids (Optional): Array of string or null.
-     * IDs of the checkout sessions opened for this order.
+     * previous_attributes.charges.anyOf[2] (Value): null. previous_attributes.checkout_session_ids
+     * (Optional): Array of string or null. IDs of the checkout sessions opened for this order.
      * previous_attributes.checkout_session_ids.anyOf[1] (Value): Array of string. IDs of the
      * checkout sessions opened for this order. previous_attributes.checkout_session_ids.anyOf[1][]
      * (Value): string. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
@@ -2054,9 +1773,9 @@ export type OrderUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelop
      */
     "data"?: {
         /**
-         * The resource snapshot, without expansions. Webhooks omit these fields: `buyer_actions`,
+         * The resource snapshot, without expansions. Webhooks omit these fields:
          * `active_payment_attempt`, `payment_collection`, `setup_collection`, `invoice`,
-         * `loyalty`.
+         * `loyalty`, `available_store_credit`.
          */
         "object": WebhookOrder;
         /**
@@ -2076,26 +1795,15 @@ export type OrderUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelop
          * {@link OrderAuthorizationAmountsPreviousAttributes} or null. The amounts authorized and
          * still capturable on the order's payments. authorization_amounts.anyOf[1] (Value): {@link
          * OrderAuthorizationAmountsPreviousAttributes}. authorization_amounts.anyOf[2] (Value):
-         * null. available_store_credit (Optional): Array of {@link
-         * OrderGiftCardSelectionPreviousAttributes} or null. Spendable cards linked to the
-         * customer authorized to use store credit in this checkout. Available with the headless
-         * checkout token for a merchant-named customer or a credential issued by checkout email
-         * confirmation. Omitted when no credit is available. available_store_credit.anyOf[1]
-         * (Value): Array of {@link OrderGiftCardSelectionPreviousAttributes}. Spendable cards
-         * linked to the customer authorized to use store credit in this checkout. Available with
-         * the headless checkout token for a merchant-named customer or a credential issued by
-         * checkout email confirmation. Omitted when no credit is available.
-         * available_store_credit.anyOf[1][] (Value): {@link
-         * OrderGiftCardSelectionPreviousAttributes}. available_store_credit.anyOf[2] (Value):
-         * null. billing_contact (Optional): {@link BillingContactPreviousAttributes} or null. Read
-         * the order after payment settles for billing details supplied by its Checkout or embedded
-         * payment credential. Omitted for buyer credentials and when no billing details were
-         * recorded. billing_contact.anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
-         * billing_contact.anyOf[2] (Value): null. buyer_contact (Optional): {@link
-         * CheckoutBuyerContactPreviousAttributes} or null. Email and phone saved when payment
-         * started, from the pay request or checkout session. After payment, Flint can fill an
-         * empty phone field on the linked customer and can also fill an empty email field for
-         * checkout sessions. buyer_contact.anyOf[1] (Value): {@link
+         * null. billing_contact (Optional): {@link BillingContactPreviousAttributes} or null.
+         * Billing name and address from the payment credential used in Checkout or an embedded
+         * order payment. Read the order after payment settles. Omitted for buyer credentials and
+         * when no billing details were recorded. billing_contact.anyOf[1] (Value): {@link
+         * BillingContactPreviousAttributes}. billing_contact.anyOf[2] (Value): null. buyer_contact
+         * (Optional): {@link CheckoutBuyerContactPreviousAttributes} or null. Email and phone
+         * saved when payment started, from the pay request or checkout session. After payment,
+         * Flint can fill an empty phone field on the linked customer and can also fill an empty
+         * email field for checkout sessions. buyer_contact.anyOf[1] (Value): {@link
          * CheckoutBuyerContactPreviousAttributes}. buyer_contact.anyOf[2] (Value): null.
          * buyer_note (Optional): string or null. A note to the buyer. buyer_note.anyOf[1] (Value):
          * string. A note to the buyer. buyer_note.anyOf[2] (Value): null. charges (Optional):
@@ -2104,15 +1812,10 @@ export type OrderUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelop
          * charges.anyOf[1] (Value): Array of {@link OrderChargePreviousAttributes}. Charges added
          * to the order, such as delivery or service fees, each with its applied amount, tax, and
          * refunded amount. charges.anyOf[1][] (Value): {@link OrderChargePreviousAttributes}.
-         * charges.anyOf[2] (Value): null. checkout_billing_contact (Optional): {@link
-         * BillingContactPreviousAttributes} or null. Read the order after payment settles for
-         * billing details supplied by its Checkout or embedded payment credential. Omitted for
-         * buyer credentials and when no billing details were recorded.
-         * checkout_billing_contact.anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
-         * checkout_billing_contact.anyOf[2] (Value): null. checkout_session_ids (Optional): Array
-         * of string or null. IDs of the checkout sessions opened for this order.
-         * checkout_session_ids.anyOf[1] (Value): Array of string. IDs of the checkout sessions
-         * opened for this order. checkout_session_ids.anyOf[1][] (Value): string. Example:
+         * charges.anyOf[2] (Value): null. checkout_session_ids (Optional): Array of string or
+         * null. IDs of the checkout sessions opened for this order. checkout_session_ids.anyOf[1]
+         * (Value): Array of string. IDs of the checkout sessions opened for this order.
+         * checkout_session_ids.anyOf[1][] (Value): string. Example:
          * "cs_01KEZF7C004JRWFW43H037MQRN". checkout_session_ids.anyOf[2] (Value): null.
          * client_reference (Optional): string or null. Your server sets this reference when it
          * creates the checkout session or order. For checkout started from a payment link or shop,
@@ -2556,22 +2259,10 @@ export type OrderUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelop
              */
             "authorization_amounts"?: ((OrderAuthorizationAmountsPreviousAttributes) | (null));
             /**
-             * Spendable cards linked to the customer authorized to use store credit in this
-             * checkout. Available with the headless checkout token for a merchant-named customer
-             * or a credential issued by checkout email confirmation. Omitted when no credit is
-             * available. anyOf[1] (Value): Array of {@link
-             * OrderGiftCardSelectionPreviousAttributes}. Spendable cards linked to the customer
-             * authorized to use store credit in this checkout. Available with the headless
-             * checkout token for a merchant-named customer or a credential issued by checkout
-             * email confirmation. Omitted when no credit is available. anyOf[1][] (Value): {@link
-             * OrderGiftCardSelectionPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "available_store_credit"?: ((Array<OrderGiftCardSelectionPreviousAttributes>) | (null));
-            /**
-             * Read the order after payment settles for billing details supplied by its Checkout or
-             * embedded payment credential. Omitted for buyer credentials and when no billing
-             * details were recorded. anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
-             * anyOf[2] (Value): null.
+             * Billing name and address from the payment credential used in Checkout or an embedded
+             * order payment. Read the order after payment settles. Omitted for buyer credentials
+             * and when no billing details were recorded. anyOf[1] (Value): {@link
+             * BillingContactPreviousAttributes}. anyOf[2] (Value): null.
              */
             "billing_contact"?: ((BillingContactPreviousAttributes) | (null));
             /**
@@ -2594,13 +2285,6 @@ export type OrderUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelop
              * (Value): {@link OrderChargePreviousAttributes}. anyOf[2] (Value): null.
              */
             "charges"?: ((Array<OrderChargePreviousAttributes>) | (null));
-            /**
-             * Read the order after payment settles for billing details supplied by its Checkout or
-             * embedded payment credential. Omitted for buyer credentials and when no billing
-             * details were recorded. anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
-             * anyOf[2] (Value): null.
-             */
-            "checkout_billing_contact"?: ((BillingContactPreviousAttributes) | (null));
             /**
              * IDs of the checkout sessions opened for this order. anyOf[1] (Value): Array of
              * string. IDs of the checkout sessions opened for this order. anyOf[1][] (Value):
@@ -3286,44 +2970,32 @@ export type OrderUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & objec
     & ({
     /**
      *  object (Required): {@link WebhookOrder}. The resource snapshot, without expansions.
-     * Webhooks omit these fields: `buyer_actions`, `active_payment_attempt`, `payment_collection`,
-     * `setup_collection`, `invoice`, `loyalty`. previous_attributes (Optional): object. Previous
-     * values of changed top-level fields in data.object, at this delivery's API version. Nested
-     * changes include the whole previous top-level value. A value is null when the field was
-     * absent before the change. Omitted when Flint did not record the previous state, including
-     * synthetic test events. previous_attributes.active_payment_review_id (Optional): string or
-     * null. The earliest open or resolving payment review on this order's counted payments. `null`
-     * when no review is open or resolving. List reviews with GET
-     * /v1/payment-reviews?order_id=&status=open. Omitted for buyer credentials. Always present
-     * with merchant credentials. previous_attributes.active_payment_review_id.anyOf[1] (Value):
-     * string. The earliest open or resolving payment review on this order's counted payments.
-     * `null` when no review is open or resolving. List reviews with GET
-     * /v1/payment-reviews?order_id=&status=open. Omitted for buyer credentials. Always present
-     * with merchant credentials. Example: "rev_01KEZF7C00BVBQ00XDFNKB1EF6".
-     * previous_attributes.active_payment_review_id.anyOf[2] (Value): null.
-     * previous_attributes.authorization_amounts (Optional): {@link
+     * Webhooks omit these fields: `active_payment_attempt`, `payment_collection`,
+     * `setup_collection`, `invoice`, `loyalty`, `available_store_credit`. previous_attributes
+     * (Optional): object. Previous values of changed top-level fields in data.object, at this
+     * delivery's API version. Nested changes include the whole previous top-level value. A value
+     * is null when the field was absent before the change. Omitted when Flint did not record the
+     * previous state, including synthetic test events.
+     * previous_attributes.active_payment_review_id (Optional): string or null. The earliest open
+     * or resolving payment review on this order's counted payments. `null` when no review is open
+     * or resolving. List reviews with GET /v1/payment-reviews?order_id=&status=open. Omitted for
+     * buyer credentials. Always present with merchant credentials.
+     * previous_attributes.active_payment_review_id.anyOf[1] (Value): string. The earliest open or
+     * resolving payment review on this order's counted payments. `null` when no review is open or
+     * resolving. List reviews with GET /v1/payment-reviews?order_id=&status=open. Omitted for
+     * buyer credentials. Always present with merchant credentials. Example:
+     * "rev_01KEZF7C00BVBQ00XDFNKB1EF6". previous_attributes.active_payment_review_id.anyOf[2]
+     * (Value): null. previous_attributes.authorization_amounts (Optional): {@link
      * OrderAuthorizationAmountsPreviousAttributes} or null. The amounts authorized and still
      * capturable on the order's payments. previous_attributes.authorization_amounts.anyOf[1]
      * (Value): {@link OrderAuthorizationAmountsPreviousAttributes}.
      * previous_attributes.authorization_amounts.anyOf[2] (Value): null.
-     * previous_attributes.available_store_credit (Optional): Array of {@link
-     * OrderGiftCardSelectionPreviousAttributes} or null. Spendable cards linked to the customer
-     * authorized to use store credit in this checkout. Available with the headless checkout token
-     * for a merchant-named customer or a credential issued by checkout email confirmation. Omitted
-     * when no credit is available. previous_attributes.available_store_credit.anyOf[1] (Value):
-     * Array of {@link OrderGiftCardSelectionPreviousAttributes}. Spendable cards linked to the
-     * customer authorized to use store credit in this checkout. Available with the headless
-     * checkout token for a merchant-named customer or a credential issued by checkout email
-     * confirmation. Omitted when no credit is available.
-     * previous_attributes.available_store_credit.anyOf[1][] (Value): {@link
-     * OrderGiftCardSelectionPreviousAttributes}.
-     * previous_attributes.available_store_credit.anyOf[2] (Value): null.
      * previous_attributes.billing_contact (Optional): {@link BillingContactPreviousAttributes} or
-     * null. Read the order after payment settles for billing details supplied by its Checkout or
-     * embedded payment credential. Omitted for buyer credentials and when no billing details were
-     * recorded. previous_attributes.billing_contact.anyOf[1] (Value): {@link
-     * BillingContactPreviousAttributes}. previous_attributes.billing_contact.anyOf[2] (Value):
-     * null. previous_attributes.buyer_contact (Optional): {@link
+     * null. Billing name and address from the payment credential used in Checkout or an embedded
+     * order payment. Read the order after payment settles. Omitted for buyer credentials and when
+     * no billing details were recorded. previous_attributes.billing_contact.anyOf[1] (Value):
+     * {@link BillingContactPreviousAttributes}. previous_attributes.billing_contact.anyOf[2]
+     * (Value): null. previous_attributes.buyer_contact (Optional): {@link
      * CheckoutBuyerContactPreviousAttributes} or null. Email and phone saved when payment started,
      * from the pay request or checkout session. After payment, Flint can fill an empty phone field
      * on the linked customer and can also fill an empty email field for checkout sessions.
@@ -3338,15 +3010,8 @@ export type OrderUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & objec
      * OrderChargePreviousAttributes}. Charges added to the order, such as delivery or service
      * fees, each with its applied amount, tax, and refunded amount.
      * previous_attributes.charges.anyOf[1][] (Value): {@link OrderChargePreviousAttributes}.
-     * previous_attributes.charges.anyOf[2] (Value): null.
-     * previous_attributes.checkout_billing_contact (Optional): {@link
-     * BillingContactPreviousAttributes} or null. Read the order after payment settles for billing
-     * details supplied by its Checkout or embedded payment credential. Omitted for buyer
-     * credentials and when no billing details were recorded.
-     * previous_attributes.checkout_billing_contact.anyOf[1] (Value): {@link
-     * BillingContactPreviousAttributes}. previous_attributes.checkout_billing_contact.anyOf[2]
-     * (Value): null. previous_attributes.checkout_session_ids (Optional): Array of string or null.
-     * IDs of the checkout sessions opened for this order.
+     * previous_attributes.charges.anyOf[2] (Value): null. previous_attributes.checkout_session_ids
+     * (Optional): Array of string or null. IDs of the checkout sessions opened for this order.
      * previous_attributes.checkout_session_ids.anyOf[1] (Value): Array of string. IDs of the
      * checkout sessions opened for this order. previous_attributes.checkout_session_ids.anyOf[1][]
      * (Value): string. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
@@ -3823,9 +3488,9 @@ export type OrderUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & objec
      */
     "data"?: {
         /**
-         * The resource snapshot, without expansions. Webhooks omit these fields: `buyer_actions`,
+         * The resource snapshot, without expansions. Webhooks omit these fields:
          * `active_payment_attempt`, `payment_collection`, `setup_collection`, `invoice`,
-         * `loyalty`.
+         * `loyalty`, `available_store_credit`.
          */
         "object": WebhookOrder;
         /**
@@ -3845,26 +3510,15 @@ export type OrderUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & objec
          * {@link OrderAuthorizationAmountsPreviousAttributes} or null. The amounts authorized and
          * still capturable on the order's payments. authorization_amounts.anyOf[1] (Value): {@link
          * OrderAuthorizationAmountsPreviousAttributes}. authorization_amounts.anyOf[2] (Value):
-         * null. available_store_credit (Optional): Array of {@link
-         * OrderGiftCardSelectionPreviousAttributes} or null. Spendable cards linked to the
-         * customer authorized to use store credit in this checkout. Available with the headless
-         * checkout token for a merchant-named customer or a credential issued by checkout email
-         * confirmation. Omitted when no credit is available. available_store_credit.anyOf[1]
-         * (Value): Array of {@link OrderGiftCardSelectionPreviousAttributes}. Spendable cards
-         * linked to the customer authorized to use store credit in this checkout. Available with
-         * the headless checkout token for a merchant-named customer or a credential issued by
-         * checkout email confirmation. Omitted when no credit is available.
-         * available_store_credit.anyOf[1][] (Value): {@link
-         * OrderGiftCardSelectionPreviousAttributes}. available_store_credit.anyOf[2] (Value):
-         * null. billing_contact (Optional): {@link BillingContactPreviousAttributes} or null. Read
-         * the order after payment settles for billing details supplied by its Checkout or embedded
-         * payment credential. Omitted for buyer credentials and when no billing details were
-         * recorded. billing_contact.anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
-         * billing_contact.anyOf[2] (Value): null. buyer_contact (Optional): {@link
-         * CheckoutBuyerContactPreviousAttributes} or null. Email and phone saved when payment
-         * started, from the pay request or checkout session. After payment, Flint can fill an
-         * empty phone field on the linked customer and can also fill an empty email field for
-         * checkout sessions. buyer_contact.anyOf[1] (Value): {@link
+         * null. billing_contact (Optional): {@link BillingContactPreviousAttributes} or null.
+         * Billing name and address from the payment credential used in Checkout or an embedded
+         * order payment. Read the order after payment settles. Omitted for buyer credentials and
+         * when no billing details were recorded. billing_contact.anyOf[1] (Value): {@link
+         * BillingContactPreviousAttributes}. billing_contact.anyOf[2] (Value): null. buyer_contact
+         * (Optional): {@link CheckoutBuyerContactPreviousAttributes} or null. Email and phone
+         * saved when payment started, from the pay request or checkout session. After payment,
+         * Flint can fill an empty phone field on the linked customer and can also fill an empty
+         * email field for checkout sessions. buyer_contact.anyOf[1] (Value): {@link
          * CheckoutBuyerContactPreviousAttributes}. buyer_contact.anyOf[2] (Value): null.
          * buyer_note (Optional): string or null. A note to the buyer. buyer_note.anyOf[1] (Value):
          * string. A note to the buyer. buyer_note.anyOf[2] (Value): null. charges (Optional):
@@ -3873,15 +3527,10 @@ export type OrderUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & objec
          * charges.anyOf[1] (Value): Array of {@link OrderChargePreviousAttributes}. Charges added
          * to the order, such as delivery or service fees, each with its applied amount, tax, and
          * refunded amount. charges.anyOf[1][] (Value): {@link OrderChargePreviousAttributes}.
-         * charges.anyOf[2] (Value): null. checkout_billing_contact (Optional): {@link
-         * BillingContactPreviousAttributes} or null. Read the order after payment settles for
-         * billing details supplied by its Checkout or embedded payment credential. Omitted for
-         * buyer credentials and when no billing details were recorded.
-         * checkout_billing_contact.anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
-         * checkout_billing_contact.anyOf[2] (Value): null. checkout_session_ids (Optional): Array
-         * of string or null. IDs of the checkout sessions opened for this order.
-         * checkout_session_ids.anyOf[1] (Value): Array of string. IDs of the checkout sessions
-         * opened for this order. checkout_session_ids.anyOf[1][] (Value): string. Example:
+         * charges.anyOf[2] (Value): null. checkout_session_ids (Optional): Array of string or
+         * null. IDs of the checkout sessions opened for this order. checkout_session_ids.anyOf[1]
+         * (Value): Array of string. IDs of the checkout sessions opened for this order.
+         * checkout_session_ids.anyOf[1][] (Value): string. Example:
          * "cs_01KEZF7C004JRWFW43H037MQRN". checkout_session_ids.anyOf[2] (Value): null.
          * client_reference (Optional): string or null. Your server sets this reference when it
          * creates the checkout session or order. For checkout started from a payment link or shop,
@@ -4325,22 +3974,10 @@ export type OrderUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & objec
              */
             "authorization_amounts"?: ((OrderAuthorizationAmountsPreviousAttributes) | (null));
             /**
-             * Spendable cards linked to the customer authorized to use store credit in this
-             * checkout. Available with the headless checkout token for a merchant-named customer
-             * or a credential issued by checkout email confirmation. Omitted when no credit is
-             * available. anyOf[1] (Value): Array of {@link
-             * OrderGiftCardSelectionPreviousAttributes}. Spendable cards linked to the customer
-             * authorized to use store credit in this checkout. Available with the headless
-             * checkout token for a merchant-named customer or a credential issued by checkout
-             * email confirmation. Omitted when no credit is available. anyOf[1][] (Value): {@link
-             * OrderGiftCardSelectionPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "available_store_credit"?: ((Array<OrderGiftCardSelectionPreviousAttributes>) | (null));
-            /**
-             * Read the order after payment settles for billing details supplied by its Checkout or
-             * embedded payment credential. Omitted for buyer credentials and when no billing
-             * details were recorded. anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
-             * anyOf[2] (Value): null.
+             * Billing name and address from the payment credential used in Checkout or an embedded
+             * order payment. Read the order after payment settles. Omitted for buyer credentials
+             * and when no billing details were recorded. anyOf[1] (Value): {@link
+             * BillingContactPreviousAttributes}. anyOf[2] (Value): null.
              */
             "billing_contact"?: ((BillingContactPreviousAttributes) | (null));
             /**
@@ -4363,13 +4000,6 @@ export type OrderUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & objec
              * (Value): {@link OrderChargePreviousAttributes}. anyOf[2] (Value): null.
              */
             "charges"?: ((Array<OrderChargePreviousAttributes>) | (null));
-            /**
-             * Read the order after payment settles for billing details supplied by its Checkout or
-             * embedded payment credential. Omitted for buyer credentials and when no billing
-             * details were recorded. anyOf[1] (Value): {@link BillingContactPreviousAttributes}.
-             * anyOf[2] (Value): null.
-             */
-            "checkout_billing_contact"?: ((BillingContactPreviousAttributes) | (null));
             /**
              * IDs of the checkout sessions opened for this order. anyOf[1] (Value): Array of
              * string. IDs of the checkout sessions opened for this order. anyOf[1][] (Value):
@@ -5981,3 +5611,588 @@ export type OrdersSendReceiptParams = (InputValue<SendOrderReceiptRequestInput> 
      */
     "Flint-Sandbox-Id"?: InputValue<string>;
 };
+export type OrdersUpdateChargeParams = (InputValue<UpdateOrderChargeRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type OrdersUpdateLineItemParams = (InputValue<UpdateLineItemRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type OrdersUpdateParams = (InputValue<UpdateOrderRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+/** A package within a shipment. */
+export type Package = {
+    /** Carrier transporting the package. */
+    "carrier"?: string;
+    /** Creation timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /** Package delivery timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "delivered_at"?: string;
+    /**
+     * Physical length, width, and height of the package. Package or item dimensions as `length`,
+     * `width`, and `height` in the given `unit`.
+     */
+    "dimensions"?: Dimensions;
+    /**
+     * When the carrier or merchant expects this package to arrive. Null when no estimate is set.
+     * Retained after delivery as history. This estimate is separate from the fulfillment's
+     * promised shipment window. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "expected_delivery_at"?: string | null;
+    /**
+     * Caller-owned identifier for this resource in an external system. Requires external_system.
+     * External references are not unique. Use Idempotency-Key for retries. maxLength: 255.
+     * Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Name of the external system that external_reference_id belongs to. External references are
+     * not unique. Use Idempotency-Key for retries.
+     */
+    "external_system"?: string;
+    /** Fulfillment whose items are in the package. Example: "ful_01KEZF7C00F24WVSTTWR1FQX5T". */
+    "fulfillment_id": string;
+    /**
+     * HTTPS shipping-label URL supplied by your integration. Non-Flint URLs require
+     * external_system for provenance. Flint does not host the label file. Omitted for a checkout
+     * session credential that doesn't act for the customer the buyer verified.
+     */
+    "label_url"?: string;
+    /**
+     * Caller-owned key-value metadata associated with the package. Caller-owned key-value data
+     * stored on a resource. Keys starting with flint_ are reserved for Flint and are not returned.
+     * Writes follow the limits on MetadataInput and MetadataPatchInput; maps written before those
+     * limits may not satisfy them.
+     */
+    "metadata"?: MetadataMap;
+    /**
+     * Order summary returned when the order relationship is expanded. Present only when `expand`
+     * includes `order`; `null` when expanded and there is no related order. anyOf[1] (Value):
+     * {@link ExpandedOrderSummary}. An order's summary fields, including status, payment and
+     * refund status, and pricing and settlement amounts, returned when the order is expanded.
+     * anyOf[2] (Value): null.
+     */
+    "order"?: ((ExpandedOrderSummary) | (null));
+    /** Order whose items are in the package. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
+    "order_id": string;
+    /** Stable identifier of the package. Example: "pkg_01KEZF7C00ZZA16BJCEJBWKJ5R". */
+    "package_id": string;
+    /**
+     * Return this package belongs to. Present only on packages of return shipments. Example:
+     * "ret_01KEZF7C00PG93650ZKVQNGF7X".
+     */
+    "return_id"?: string;
+    /**
+     * Return line quantities allocated to this parcel. Present only on packages of return
+     * shipments. [] (Value): {@link ReturnHandoffRequirementLineItem}. A return line and the
+     * quantity placed in a return shipment or package.
+     */
+    "return_line_items"?: Array<ReturnHandoffRequirementLineItem>;
+    /** Carrier service used for the package. */
+    "service_code"?: string;
+    /** Shipment carrying this package. Example: "shp_01KEZF7C00Q2AFXWXHMCDR3F68". */
+    "shipment_id": string;
+    /** Package handoff timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "shipped_at"?: string;
+    /**
+     * Current package lifecycle state. Package states are the source used to derive shipment
+     * status. - `created`: The package record exists but has not been packed or handed off. -
+     * `packed`: The package is packed and awaiting carrier handoff. - `shipped`: The package was
+     * handed to the carrier. - `in_transit`: The carrier is moving the package through its
+     * network. - `out_for_delivery`: The package is on its final delivery route. - `delivered`:
+     * The carrier reported successful delivery. - `delivery_attempted`: The carrier attempted
+     * delivery but did not complete it. Follow the carrier instructions before retrying delivery.
+     * - `exception`: A carrier exception is blocking normal progress. Resolve the carrier-reported
+     * issue. - `returned`: The package was returned toward or to its origin. - `voided`: The
+     * package was voided and will not continue through delivery. Value enum: "created", "packed",
+     * "shipped", "in_transit", "out_for_delivery", "delivered", "delivery_attempted", "exception",
+     * "returned", "voided".
+     */
+    "status": "created"
+        | "packed"
+        | "shipped"
+        | "in_transit"
+        | "out_for_delivery"
+        | "delivered"
+        | "delivery_attempted"
+        | "exception"
+        | "returned"
+        | "voided"
+        | (string & {});
+    /** Additional explanation of the package's current status. */
+    "status_reason"?: string;
+    /**
+     * Lifecycle actions Flint accepts now. mark_in_transit can repeat while in transit to refresh
+     * expected_delivery_at. [] enum: "mark_delivered", "mark_delivery_attempted",
+     * "mark_exception", "mark_in_transit", "mark_out_for_delivery", "mark_packed",
+     * "mark_returned", "mark_shipped", "void". [] (Value): string. Value enum: "mark_delivered",
+     * "mark_delivery_attempted", "mark_exception", "mark_in_transit", "mark_out_for_delivery",
+     * "mark_packed", "mark_returned", "mark_shipped", "void".
+     */
+    "supported_actions": Array<"mark_delivered"
+        | "mark_delivery_attempted"
+        | "mark_exception"
+        | "mark_in_transit"
+        | "mark_out_for_delivery"
+        | "mark_packed"
+        | "mark_returned"
+        | "mark_shipped"
+        | "void"
+        | (string & {})>;
+    /**
+     * Omitted for a checkout session credential that doesn't act for the customer the buyer
+     * verified.
+     */
+    "tracking_number"?: string;
+    /**
+     * Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. Omitted for a
+     * checkout session credential that doesn't act for the customer the buyer verified.
+     */
+    "tracking_url"?: string;
+    /** Last update timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at": string;
+    /** Monotonic package version for expected_version checks. Format: uint64. minimum: 1. */
+    "version": number;
+    /**
+     * Physical weight of the package. A weight value in grams, kilograms, ounces, or pounds, used
+     * in delivery profile configuration.
+     */
+    "weight"?: Weight;
+};
+/**
+ * Package to create inline with its enclosing shipment or fulfillment. Set status to created
+ * before handoff, or shipped to report handoff during creation.
+ */
+export type PackageCreateInputCreated = ({
+    /**
+     * Controls buyer email handling. Omit or use send to send when recipient, template, and
+     * deduplication rules allow it. Use suppress when another system owns buyer messaging. Value
+     * enum: "send", "suppress".
+     */
+    "buyer_notification_behavior"?: "send" | "suppress" | (string & {});
+    /** Carrier that handles the package. minLength: 1. */
+    "carrier"?: string;
+    /**
+     * Dimensions of the package. Package or item dimensions as `length`, `width`, and `height` in
+     * the given `unit`.
+     */
+    "dimensions"?: Dimensions;
+    /**
+     * When the carrier or merchant expects this package to arrive. Past dates are allowed. Send
+     * null to clear it; omit to leave it unchanged on updates and transitions. Format: date-time.
+     * minLength: 1. Example: "2026-08-02T16:00:00Z".
+     */
+    "expected_delivery_at"?: string | null;
+    /**
+     * Caller-owned identifier for this resource in an external system. Requires external_system.
+     * External references are not unique. Use Idempotency-Key for retries. minLength: 1.
+     * maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Name of the external system that external_reference_id belongs to. External references are
+     * not unique. Use Idempotency-Key for retries. minLength: 1.
+     */
+    "external_system"?: string;
+    /**
+     * Independent package-item collection. Required when status is shipped. Inline creation uses
+     * the child-create shape and commits atomically; edit items through the package item routes
+     * after creation. Each order line and bundle component pair may appear once. There is no fixed
+     * entry limit: to ship a whole fulfillment in one package, list every entry of its line_items
+     * at its quantity. minItems: 1. [] (Value): {@link CreatePackageItemRequest}. The request body
+     * for: Create package item.
+     */
+    "items"?: Array<CreatePackageItemRequest>;
+    /**
+     * HTTPS shipping-label URL supplied by your integration. Non-Flint URLs require
+     * external_system for provenance. Flint does not host the label file. minLength: 1.
+     */
+    "label_url"?: string;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataMap;
+    /**
+     * Required for a package on a return shipment: allocates quantities from the shipment's
+     * return_line_items to this parcel. Rejected on outbound shipments. [] (Value): {@link
+     * ReturnResolutionLineItemRequest}. A Return line and the quantity to place in a return
+     * shipment or package. The enclosing Return or shipment determines its parent.
+     */
+    "return_line_items"?: Array<ReturnResolutionLineItemRequest>;
+    /** Carrier's code for the shipping service used. minLength: 1. */
+    "service_code"?: string;
+    /**
+     * Package handoff time. Defaults to request time. Only allowed with status shipped. Format:
+     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     */
+    "shipped_at"?: string;
+    /**
+     * Outbound packages can start as created or shipped. Return packages must start as created,
+     * omit items, and include return_line_items. Use mark_shipped after the buyer hands over the
+     * return package. Value enum: "created".
+     */
+    "status": "created" | (string & {});
+    /**
+     * Explanation of the package's status, kept as the package's `status_reason`. At most 500
+     * characters. `null` is the same as omitting the field. minLength: 1.
+     */
+    "status_reason"?: string;
+    /** Carrier tracking number for the package. minLength: 1. */
+    "tracking_number"?: string;
+    /** Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. minLength: 1. */
+    "tracking_url"?: string;
+    /**
+     * Weight of the package. A weight value in grams, kilograms, ounces, or pounds, used in
+     * delivery profile configuration.
+     */
+    "weight"?: Weight;
+});
+/**
+ * Package to create inline with its enclosing shipment or fulfillment. Set status to created
+ * before handoff, or shipped to report handoff during creation.
+ */
+export type PackageCreateInputCreatedInput = ({
+    /**
+     * Controls buyer email handling. Omit or use send to send when recipient, template, and
+     * deduplication rules allow it. Use suppress when another system owns buyer messaging. Value
+     * enum: "send", "suppress".
+     */
+    "buyer_notification_behavior"?: "send" | "suppress";
+    /** Carrier that handles the package. minLength: 1. */
+    "carrier"?: string;
+    /**
+     * Dimensions of the package. Package or item dimensions as `length`, `width`, and `height` in
+     * the given `unit`.
+     */
+    "dimensions"?: DimensionsRequestInput;
+    /**
+     * When the carrier or merchant expects this package to arrive. Past dates are allowed. Send
+     * null to clear it; omit to leave it unchanged on updates and transitions. Format: date-time.
+     * minLength: 1. Example: "2026-08-02T16:00:00Z".
+     */
+    "expected_delivery_at"?: string | globalThis.Date | null;
+    /**
+     * Caller-owned identifier for this resource in an external system. Requires external_system.
+     * External references are not unique. Use Idempotency-Key for retries. minLength: 1.
+     * maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Name of the external system that external_reference_id belongs to. External references are
+     * not unique. Use Idempotency-Key for retries. minLength: 1.
+     */
+    "external_system"?: string;
+    /**
+     * Independent package-item collection. Required when status is shipped. Inline creation uses
+     * the child-create shape and commits atomically; edit items through the package item routes
+     * after creation. Each order line and bundle component pair may appear once. There is no fixed
+     * entry limit: to ship a whole fulfillment in one package, list every entry of its line_items
+     * at its quantity. minItems: 1. [] (Value): {@link CreatePackageItemRequestInput}. The request
+     * body for: Create package item.
+     */
+    "items"?: Array<CreatePackageItemRequestInput>;
+    /**
+     * HTTPS shipping-label URL supplied by your integration. Non-Flint URLs require
+     * external_system for provenance. Flint does not host the label file. minLength: 1.
+     */
+    "label_url"?: string;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataRequestInput;
+    /**
+     * Required for a package on a return shipment: allocates quantities from the shipment's
+     * return_line_items to this parcel. Rejected on outbound shipments. [] (Value): {@link
+     * ReturnShipmentLineItemAllocationRequestInput}. A Return line and the quantity to place in a
+     * return shipment or package. The enclosing Return or shipment determines its parent.
+     */
+    "return_line_items"?: Array<ReturnShipmentLineItemAllocationRequestInput>;
+    /** Carrier's code for the shipping service used. minLength: 1. */
+    "service_code"?: string;
+    /**
+     * Package handoff time. Defaults to request time. Only allowed with status shipped. Format:
+     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     */
+    "shipped_at"?: string | globalThis.Date;
+    /**
+     * Outbound packages can start as created or shipped. Return packages must start as created,
+     * omit items, and include return_line_items. Use mark_shipped after the buyer hands over the
+     * return package. Value enum: "created".
+     */
+    "status": "created";
+    /**
+     * Explanation of the package's status, kept as the package's `status_reason`. At most 500
+     * characters. `null` is the same as omitting the field. minLength: 1.
+     */
+    "status_reason"?: string;
+    /** Carrier tracking number for the package. minLength: 1. */
+    "tracking_number"?: string;
+    /** Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. minLength: 1. */
+    "tracking_url"?: string;
+    /**
+     * Weight of the package. A weight value in grams, kilograms, ounces, or pounds, used in
+     * delivery profile configuration.
+     */
+    "weight"?: WeightRequestInput;
+})
+    & (({
+    "shipped_at"?: never;
+}))
+    & (({
+    "buyer_notification_behavior"?: never;
+}));
+/**
+ * Package to create inline with its enclosing shipment or fulfillment. Set status to created
+ * before handoff, or shipped to report handoff during creation.
+ */
+export type PackageCreateInputShipped = ({
+    /**
+     * Controls buyer email handling. Omit or use send to send when recipient, template, and
+     * deduplication rules allow it. Use suppress when another system owns buyer messaging. Value
+     * enum: "send", "suppress".
+     */
+    "buyer_notification_behavior"?: "send" | "suppress" | (string & {});
+    /** Carrier that handles the package. minLength: 1. */
+    "carrier"?: string;
+    /**
+     * Dimensions of the package. Package or item dimensions as `length`, `width`, and `height` in
+     * the given `unit`.
+     */
+    "dimensions"?: Dimensions;
+    /**
+     * When the carrier or merchant expects this package to arrive. Past dates are allowed. Send
+     * null to clear it; omit to leave it unchanged on updates and transitions. Format: date-time.
+     * minLength: 1. Example: "2026-08-02T16:00:00Z".
+     */
+    "expected_delivery_at"?: string | null;
+    /**
+     * Caller-owned identifier for this resource in an external system. Requires external_system.
+     * External references are not unique. Use Idempotency-Key for retries. minLength: 1.
+     * maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Name of the external system that external_reference_id belongs to. External references are
+     * not unique. Use Idempotency-Key for retries. minLength: 1.
+     */
+    "external_system"?: string;
+    /**
+     * Independent package-item collection. Required when status is shipped. Inline creation uses
+     * the child-create shape and commits atomically; edit items through the package item routes
+     * after creation. Each order line and bundle component pair may appear once. There is no fixed
+     * entry limit: to ship a whole fulfillment in one package, list every entry of its line_items
+     * at its quantity. minItems: 1. [] (Value): {@link CreatePackageItemRequest}. The request body
+     * for: Create package item.
+     */
+    "items": Array<CreatePackageItemRequest>;
+    /**
+     * HTTPS shipping-label URL supplied by your integration. Non-Flint URLs require
+     * external_system for provenance. Flint does not host the label file. minLength: 1.
+     */
+    "label_url"?: string;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataMap;
+    /**
+     * Required for a package on a return shipment: allocates quantities from the shipment's
+     * return_line_items to this parcel. Rejected on outbound shipments. [] (Value): {@link
+     * ReturnResolutionLineItemRequest}. A Return line and the quantity to place in a return
+     * shipment or package. The enclosing Return or shipment determines its parent.
+     */
+    "return_line_items"?: Array<ReturnResolutionLineItemRequest>;
+    /** Carrier's code for the shipping service used. minLength: 1. */
+    "service_code"?: string;
+    /**
+     * Package handoff time. Defaults to request time. Only allowed with status shipped. Format:
+     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     */
+    "shipped_at"?: string;
+    /**
+     * Outbound packages can start as created or shipped. Return packages must start as created,
+     * omit items, and include return_line_items. Use mark_shipped after the buyer hands over the
+     * return package. Value enum: "shipped".
+     */
+    "status": "shipped" | (string & {});
+    /**
+     * Explanation of the package's status, kept as the package's `status_reason` and recorded as
+     * the reason on the shipped status change. At most 500 characters. `null` is the same as
+     * omitting the field. minLength: 1.
+     */
+    "status_reason"?: string;
+    /** Carrier tracking number for the package. minLength: 1. */
+    "tracking_number"?: string;
+    /** Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. minLength: 1. */
+    "tracking_url"?: string;
+    /**
+     * Weight of the package. A weight value in grams, kilograms, ounces, or pounds, used in
+     * delivery profile configuration.
+     */
+    "weight"?: Weight;
+});
+/**
+ * Package to create inline with its enclosing shipment or fulfillment. Set status to created
+ * before handoff, or shipped to report handoff during creation.
+ */
+export type PackageCreateInputShippedInput = ({
+    /**
+     * Controls buyer email handling. Omit or use send to send when recipient, template, and
+     * deduplication rules allow it. Use suppress when another system owns buyer messaging. Value
+     * enum: "send", "suppress".
+     */
+    "buyer_notification_behavior"?: "send" | "suppress";
+    /** Carrier that handles the package. minLength: 1. */
+    "carrier"?: string;
+    /**
+     * Dimensions of the package. Package or item dimensions as `length`, `width`, and `height` in
+     * the given `unit`.
+     */
+    "dimensions"?: DimensionsRequestInput;
+    /**
+     * When the carrier or merchant expects this package to arrive. Past dates are allowed. Send
+     * null to clear it; omit to leave it unchanged on updates and transitions. Format: date-time.
+     * minLength: 1. Example: "2026-08-02T16:00:00Z".
+     */
+    "expected_delivery_at"?: string | globalThis.Date | null;
+    /**
+     * Caller-owned identifier for this resource in an external system. Requires external_system.
+     * External references are not unique. Use Idempotency-Key for retries. minLength: 1.
+     * maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Name of the external system that external_reference_id belongs to. External references are
+     * not unique. Use Idempotency-Key for retries. minLength: 1.
+     */
+    "external_system"?: string;
+    /**
+     * Independent package-item collection. Required when status is shipped. Inline creation uses
+     * the child-create shape and commits atomically; edit items through the package item routes
+     * after creation. Each order line and bundle component pair may appear once. There is no fixed
+     * entry limit: to ship a whole fulfillment in one package, list every entry of its line_items
+     * at its quantity. minItems: 1. [] (Value): {@link CreatePackageItemRequestInput}. The request
+     * body for: Create package item.
+     */
+    "items": Array<CreatePackageItemRequestInput>;
+    /**
+     * HTTPS shipping-label URL supplied by your integration. Non-Flint URLs require
+     * external_system for provenance. Flint does not host the label file. minLength: 1.
+     */
+    "label_url"?: string;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataRequestInput;
+    /**
+     * Required for a package on a return shipment: allocates quantities from the shipment's
+     * return_line_items to this parcel. Rejected on outbound shipments. [] (Value): {@link
+     * ReturnShipmentLineItemAllocationRequestInput}. A Return line and the quantity to place in a
+     * return shipment or package. The enclosing Return or shipment determines its parent.
+     */
+    "return_line_items"?: Array<ReturnShipmentLineItemAllocationRequestInput>;
+    /** Carrier's code for the shipping service used. minLength: 1. */
+    "service_code"?: string;
+    /**
+     * Package handoff time. Defaults to request time. Only allowed with status shipped. Format:
+     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     */
+    "shipped_at"?: string | globalThis.Date;
+    /**
+     * Outbound packages can start as created or shipped. Return packages must start as created,
+     * omit items, and include return_line_items. Use mark_shipped after the buyer hands over the
+     * return package. Value enum: "shipped".
+     */
+    "status": "shipped";
+    /**
+     * Explanation of the package's status, kept as the package's `status_reason` and recorded as
+     * the reason on the shipped status change. At most 500 characters. `null` is the same as
+     * omitting the field. minLength: 1.
+     */
+    "status_reason"?: string;
+    /** Carrier tracking number for the package. minLength: 1. */
+    "tracking_number"?: string;
+    /** Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. minLength: 1. */
+    "tracking_url"?: string;
+    /**
+     * Weight of the package. A weight value in grams, kilograms, ounces, or pounds, used in
+     * delivery profile configuration.
+     */
+    "weight"?: WeightRequestInput;
+})
+    & (({
+    "return_line_items"?: never;
+}));

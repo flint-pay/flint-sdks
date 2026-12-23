@@ -1,12 +1,7 @@
 [Model index](../MODELS.md)
 
-# InventoryReservationReleasedInstalledMerchantsEventInput to InvoiceLateFeeWaivedInstalledMerchantsEventInput
+# InventoryReservationUpdatedInstalledMerchantsEventInput to InvoiceManualPaymentInput
 
-- [InventoryReservationReleasedInstalledMerchantsEventInput](InventoryReservationReleasedInstalledMerchantsEventInput.md)
-- [InventoryReservationReleasedMerchantEventInput](InventoryReservationReleasedMerchantEventInput.md)
-- [InventoryReservationResponseInput](InventoryReservationResponseInput.md)
-- [InventoryReservationResultInput](InventoryReservationResultInput.md)
-- [InventoryReservationResultResponseInput](InventoryReservationResultResponseInput.md)
 - [InventoryReservationUpdatedInstalledMerchantsEventInput](InventoryReservationUpdatedInstalledMerchantsEventInput.md)
 - [InventoryReservationUpdatedMerchantEventInput](InventoryReservationUpdatedMerchantEventInput.md)
 - [InventoryRoutingDemandInput](InventoryRoutingDemandInput.md)
@@ -102,4 +97,9 @@
 - [InvoiceLateFeePreviousAttributesInput](InvoiceLateFeePreviousAttributesInput.md)
 - [InvoiceLateFeesListResponseInput](InvoiceLateFeesListResponseInput.md)
 - [InvoiceLateFeeWaivedInstalledMerchantsEventInput](InvoiceLateFeeWaivedInstalledMerchantsEventInput.md)
+- [InvoiceLateFeeWaivedMerchantEventInput](InvoiceLateFeeWaivedMerchantEventInput.md)
+- [InvoiceLineItemInput](InvoiceLineItemInput.md)
+- [InvoiceLineItemPreviousAttributesInput](InvoiceLineItemPreviousAttributesInput.md)
+- [InvoiceListResponseInput](InvoiceListResponseInput.md)
+- [InvoiceManualPaymentInput](InvoiceManualPaymentInput.md)
 

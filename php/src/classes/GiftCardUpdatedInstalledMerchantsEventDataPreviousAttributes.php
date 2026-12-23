@@ -25,7 +25,7 @@ namespace Flint;
 final class GiftCardUpdatedInstalledMerchantsEventDataPreviousAttributes extends Model {
     /** @param array{'available_money'?: mixed, 'balance_money'?: mixed, 'code_source'?: mixed, 'created_at'?: mixed, 'currency'?: mixed, 'customer_id'?: mixed, 'external_reference_id'?: mixed, 'gift_card_id'?: mixed, 'idempotency_key'?: mixed, 'last_loaded_at'?: mixed, 'last_redeemed_at'?: mixed, 'last4'?: mixed, 'merchant_id'?: mixed, 'reserved_money'?: mixed, 'restrictions'?: mixed, 'status'?: mixed, 'supported_actions'?: mixed, 'updated_at'?: mixed, 'version'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('GiftCardUpdatedInstalledMerchantsEventDataPreviousAttributes')); }
-    /** The balance minus reserved value: what can be spent now. anyOf[1] (Value): {@see MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+    /** The balance minus reserved value. Check that the card is active before using this amount for a new redemption. anyOf[1] (Value): {@see MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
      * @return MoneyValuePreviousAttributes|null
      */
     public function getAvailableMoney(): MoneyValuePreviousAttributes|null { return $this->get('available_money'); }

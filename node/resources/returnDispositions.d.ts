@@ -3,11 +3,10 @@ import type { CancelReturnDispositionResponse } from '../declarations/types-5.js
 import type { ClientOptions } from '../declarations/types-8.js';
 import type { CreateReturnDispositionResponse } from '../declarations/types-14.js';
 import type { GetReturnDispositionResponse } from '../declarations/types-30.js';
-import type { ListReturnDispositionsResponse } from '../declarations/types-43.js';
+import type { ListReturnDispositionsResponse } from '../declarations/types-42.js';
 import type { RequestOptions } from '../declarations/types-67.js';
-import type { RetryReturnDispositionResponse } from '../declarations/types-68.js';
+import type { RetryReturnDispositionResponse, ReturnDisposition } from '../declarations/types-68.js';
 import type {
-    ReturnDisposition,
     ReturnDispositionsCancelParams,
     ReturnDispositionsCreateParams,
     ReturnDispositionsGetParams,
@@ -31,13 +30,21 @@ export type {
 } from '../runtime.js';
 export type {
     ReturnDispositionsCancelParams,
-    ReturnDisposition,
     ReturnDispositionsCreateParams,
     ReturnDispositionsGetParams,
     ReturnDispositionsListParams,
     ReturnDispositionsRetryParams
 } from '../declarations/types-69.js';
 export type { RequestOptions } from '../declarations/types-67.js';
+export type {
+    ReturnDisposition,
+    RetryReturnDispositionResponse,
+    ReturnActor,
+    ResponseMeta,
+    ResponseWarning,
+    ResourceReference,
+    RetryReturnDispositionRequestInput
+} from '../declarations/types-68.js';
 export type { CancelReturnDispositionResponse, CancelReturnDispositionRequestInput } from '../declarations/types-5.js';
 export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type {
@@ -47,15 +54,7 @@ export type {
     CreateReturnDispositionRequestInspectionLineInput
 } from '../declarations/types-14.js';
 export type { GetReturnDispositionResponse } from '../declarations/types-30.js';
-export type { ListReturnDispositionsResponse } from '../declarations/types-43.js';
-export type {
-    RetryReturnDispositionResponse,
-    ReturnActor,
-    ResponseMeta,
-    ResponseWarning,
-    ResourceReference,
-    RetryReturnDispositionRequestInput
-} from '../declarations/types-68.js';
+export type { ListReturnDispositionsResponse } from '../declarations/types-42.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
@@ -63,7 +62,7 @@ export type { MetadataMap, MetadataRequestInput } from '../declarations/types-48
 export type { NextAction, MoneyValue } from '../declarations/types-49.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type { DisputesAcceptParams } from '../declarations/types-28.js';
-export { makeCancelReturnDispositionRequest } from '../declarations/types-88.js';
+export { makeCancelReturnDispositionRequest } from '../declarations/types-87.js';
 export {
     makeCreateReturnDispositionRequest,
     makeCreateReturnDispositionRequestInspectionLine,

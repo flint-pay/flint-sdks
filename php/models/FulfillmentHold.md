@@ -12,7 +12,7 @@ Response model.
 | `display_reason` | Optional | string | Explanation of the hold suitable for display to the merchant. |
 | `held_by` | Optional | string | Actor that placed the fulfillment on hold. |
 | `initiated_by` | Required | string | Who placed this hold: merchant for the merchant or its integration, or flint for a Flint payment hold. Values: `"merchant"`, `"flint"`. |
-| `previous_status` | Required | string | Status before this hold. Never on_hold or terminal. The release_hold action restores this status. Values: `"pending"`, `"accepted"`, `"in_progress"`, `"ready"`, `"scheduled"`, `"preparing"`, `"picked"`, `"packed"`, `"dispatched"`. |
+| `previous_status` | Required | string | Status before this hold. Never on_hold or terminal. Releasing this status hold restores the previous status. Release a separate refund hold afterward if needed. Values: `"pending"`, `"accepted"`, `"in_progress"`, `"ready"`, `"scheduled"`, `"preparing"`, `"picked"`, `"packed"`, `"dispatched"`. |
 | `reason` | Required | string | Machine-readable reason fulfillment work is paused. Values: `"payment_review"`, `"inventory_issue"`, `"address_issue"`, `"customer_request"`, `"provider_issue"`, `"scheduling_issue"`, `"fraud_review"`, `"other"`. |
 | `reason_notes` | Optional | string | Additional notes explaining the hold. |
 

@@ -11,10 +11,11 @@ namespace Flint;
  * @property-read ?string $reader_id
  * @property-read ?string $selected_payment_option
  * @property-read string $status
+ * @property-read ?list<string> $supported_actions
  * @property-read MoneyValue $tip_money
  * Presence-aware response; omitted optional fields return null. */
 final class PaymentAttemptPaymentIntent extends Model {
-    /** @param array{'amount_money': mixed, 'authorization_expires_at'?: string, 'capturable_money'?: mixed, 'captured_money'?: mixed, 'last_payment_error'?: mixed, 'payment_intent_id': string, 'reader_id'?: string, 'selected_payment_option'?: string, 'status': string, 'tip_money': mixed, ...}|object $values */
+    /** @param array{'amount_money': mixed, 'authorization_expires_at'?: string, 'capturable_money'?: mixed, 'captured_money'?: mixed, 'last_payment_error'?: mixed, 'payment_intent_id': string, 'reader_id'?: string, 'selected_payment_option'?: string, 'status': string, 'supported_actions'?: list<string>, 'tip_money': mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PaymentAttemptPaymentIntent')); }
     /** The amount requested from the buyer, including any tip_money. Capturing doesn't change it: after a partial capture it still shows the requested amount, and captured_money shows what was collected. On a standalone payment intent, PATCH can change it only before the first confirmation attempt. An amount_money or tip_money change that leaves too little for stored splits returns LIMIT_EXCEEDED at the changed field with minimum_money. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValue
@@ -61,6 +62,11 @@ final class PaymentAttemptPaymentIntent extends Model {
      */
     public function getStatus(): string { return $this->get('status'); }
     public function hasStatus(): bool { return $this->has('status'); }
+    /** Actions available on the corresponding PaymentIntent, including whether capture is available during merchant review. An attempt's historical legs list no actions. Present on merchant reads. Always present with merchant credentials. [] enum: "confirm", "capture", "cancel". [] (Value): string.  Value enum: "confirm", "capture", "cancel".
+     * @return ?list<string>
+     */
+    public function getSupportedActions(): ?array { return $this->get('supported_actions'); }
+    public function hasSupportedActions(): bool { return $this->has('supported_actions'); }
     /** The part of `amount_money` that is a tip. Zero when the payment carries no tip. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValue
      */

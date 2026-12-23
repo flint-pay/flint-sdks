@@ -9,7 +9,6 @@ namespace Flint;
  * @property-read ?bool $can_apply_promotion_code
  * @property-read ?bool $can_identify_customer
  * @property-read ?bool $can_place_on_account
- * @property-read ?bool $can_retry_refunded_signup
  * @property-read ?bool $can_save_payment_method
  * @property-read ?bool $can_save_payment_method_with_phone
  * @property-read ?BuyerOrder $checkout_order
@@ -27,7 +26,6 @@ namespace Flint;
  * @property-read string $expires_at
  * @property-read ?int $expires_in_seconds
  * @property-read ?CheckoutGiftCardChallenge $gift_card_challenge
- * @property-read ?LicenseKeyInventoryAvailability $inventory_availability
  * @property-read ?string $invoice_id
  * @property-read ?bool $is_in_recovery
  * @property-read ?CheckoutLegalConfig $legal
@@ -76,7 +74,7 @@ namespace Flint;
  * @property-read ?int $version
  * Presence-aware response; omitted optional fields return null. */
 final class ResolvedShopCheckout extends Model {
-    /** @param array{'active_payment_attempt'?: mixed, 'buyer_contact'?: mixed, 'buyer_fields'?: mixed, 'can_apply_customer_prices'?: bool, 'can_apply_promotion_code'?: bool, 'can_identify_customer'?: bool, 'can_place_on_account'?: bool, 'can_retry_refunded_signup'?: bool, 'can_save_payment_method'?: bool, 'can_save_payment_method_with_phone'?: bool, 'checkout_order'?: mixed, 'checkout_session_id': string, 'completion_outcome'?: string|null, 'created_at'?: string, 'custom_fields'?: list<mixed>, 'custom_text'?: mixed, 'customer_account_url'?: string, 'customer_id'?: string, 'customer_prefill'?: mixed, 'delivery'?: mixed, 'delivery_method_ids'?: list<string>, 'delivery_selection_required'?: bool, 'expires_at': string, 'expires_in_seconds'?: int, 'gift_card_challenge'?: mixed, 'inventory_availability'?: mixed, 'invoice_id'?: string, 'is_in_recovery'?: bool, 'legal'?: mixed, 'merchant_icon'?: mixed, 'merchant_id'?: string, 'merchant_logo'?: mixed, 'merchant_name'?: string, 'merchant_support'?: mixed, 'on_account_invoice_id'?: string, 'on_account_terms'?: mixed, 'on_account_unavailable_reason'?: string|null, 'order_id': string, 'pay_to_new_address_requires_verification'?: bool, 'payment_collection'?: mixed, 'payment_intent_ids'?: list<string>, 'payment_link_id'?: string, 'payment_link_image'?: mixed, 'payment_method_save'?: mixed, 'payment_return_url'?: string, 'payments'?: mixed, 'prefill'?: mixed, 'problems'?: list<mixed>, 'promotion_config'?: mixed, 'recovery_expires_at'?: string|null, 'recovery_payment_attempt_id'?: string, 'redirects'?: mixed, 'refunds'?: list<mixed>, 'save_payment_method_requires_verification'?: bool, 'save_payment_method_types'?: list<string>, 'setup_collection'?: mixed, 'shop_id': string, 'show_flint_mark'?: bool, 'status': string, 'subscription_ids'?: list<string>, 'subscription_plan_id'?: string, 'subscription_terms'?: mixed, 'superseding_checkout_session_id'?: string, 'surface'?: string, 'tax'?: mixed, 'terminal_reason'?: string, 'theme'?: mixed, 'tip'?: mixed, 'type': string, 'updated_at'?: string, 'url': string, 'version'?: int, ...}|object $values */
+    /** @param array{'active_payment_attempt'?: mixed, 'buyer_contact'?: mixed, 'buyer_fields'?: mixed, 'can_apply_customer_prices'?: bool, 'can_apply_promotion_code'?: bool, 'can_identify_customer'?: bool, 'can_place_on_account'?: bool, 'can_save_payment_method'?: bool, 'can_save_payment_method_with_phone'?: bool, 'checkout_order'?: mixed, 'checkout_session_id': string, 'completion_outcome'?: string|null, 'created_at'?: string, 'custom_fields'?: list<mixed>, 'custom_text'?: mixed, 'customer_account_url'?: string, 'customer_id'?: string, 'customer_prefill'?: mixed, 'delivery'?: mixed, 'delivery_method_ids'?: list<string>, 'delivery_selection_required'?: bool, 'expires_at': string, 'expires_in_seconds'?: int, 'gift_card_challenge'?: mixed, 'invoice_id'?: string, 'is_in_recovery'?: bool, 'legal'?: mixed, 'merchant_icon'?: mixed, 'merchant_id'?: string, 'merchant_logo'?: mixed, 'merchant_name'?: string, 'merchant_support'?: mixed, 'on_account_invoice_id'?: string, 'on_account_terms'?: mixed, 'on_account_unavailable_reason'?: string|null, 'order_id': string, 'pay_to_new_address_requires_verification'?: bool, 'payment_collection'?: mixed, 'payment_intent_ids'?: list<string>, 'payment_link_id'?: string, 'payment_link_image'?: mixed, 'payment_method_save'?: mixed, 'payment_return_url'?: string, 'payments'?: mixed, 'prefill'?: mixed, 'problems'?: list<mixed>, 'promotion_config'?: mixed, 'recovery_expires_at'?: string|null, 'recovery_payment_attempt_id'?: string, 'redirects'?: mixed, 'refunds'?: list<mixed>, 'save_payment_method_requires_verification'?: bool, 'save_payment_method_types'?: list<string>, 'setup_collection'?: mixed, 'shop_id': string, 'show_flint_mark'?: bool, 'status': string, 'subscription_ids'?: list<string>, 'subscription_plan_id'?: string, 'subscription_terms'?: mixed, 'superseding_checkout_session_id'?: string, 'surface'?: string, 'tax'?: mixed, 'terminal_reason'?: string, 'theme'?: mixed, 'tip'?: mixed, 'type': string, 'updated_at'?: string, 'url': string, 'version'?: int, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ResolvedShopCheckout')); }
     /** The payment attempt now collecting this checkout's order, the same attempt as the order's active_payment_attempt. Read it to recover after losing a pay response, and resume it only when is_resumable is true. Omitted when no attempt is active. Pending actions that open a URL are left out; the pay response carries them. An attempt to pay an order.
      * @return ?BuyerOrderPaymentAttempt
@@ -113,11 +111,6 @@ final class ResolvedShopCheckout extends Model {
      */
     public function getCanPlaceOnAccount(): ?bool { return $this->get('can_place_on_account'); }
     public function hasCanPlaceOnAccount(): bool { return $this->has('can_place_on_account'); }
-    /** True when this open checkout can offer another card for an unpaid subscription signup after the earlier payment was fully refunded. Omitted when the buyer cannot retry or when Flint cannot read eligibility. Present only on single-session GET responses. PayOrder verifies the refund before accepting a new payment. Returned only to the checkout credential; never in webhook payloads.
-     * @return ?bool
-     */
-    public function getCanRetryRefundedSignup(): ?bool { return $this->get('can_retry_refunded_signup'); }
-    public function hasCanRetryRefundedSignup(): bool { return $this->has('can_retry_refunded_signup'); }
     /** Whether checkout offers the buyer the option to save the card they type for faster checkout at this merchant. When true, PayOrder accepts save_payment_method: true for one newly collected card. False when the merchant turned checkout.saved_payment_details off, customer accounts are merchant hosted, card is not an available payment option, the checkout collects an invoice, a subscription, or a return, or the checkout acts for no customer and Flint cannot email the buyer a verification code. Returned only to the checkout credential; never in webhook payloads.
      * @return ?bool
      */
@@ -203,11 +196,6 @@ final class ResolvedShopCheckout extends Model {
      */
     public function getGiftCardChallenge(): ?CheckoutGiftCardChallenge { return $this->get('gift_card_challenge'); }
     public function hasGiftCardChallenge(): bool { return $this->has('gift_card_challenge'); }
-    /** Stock for order lines that use imported license keys. Returned when reading an open or partially paid checkout session or launching an open session, while the order remains open and has not been paid in full. Keys held for the order count as available. For each pool, Flint divides available keys by the most keys any one line needs per unit, then rounds down. Components of a bundle that use the same pool count together. Flint checks each pool against the order's total demand. It reports the pool with the fewest purchase units within the highest-priority status, in order of out_of_stock, low_stock, then in_stock. This check holds no stock. Current stock of imported license keys for a purchase. Generated keys have no pool stock limit.
-     * @return ?LicenseKeyInventoryAvailability
-     */
-    public function getInventoryAvailability(): ?LicenseKeyInventoryAvailability { return $this->get('inventory_availability'); }
-    public function hasInventoryAvailability(): bool { return $this->has('inventory_availability'); }
     /** ID of the invoice a session of type invoice collects payment for.
      * @return ?string
      */
@@ -313,7 +301,7 @@ final class ResolvedShopCheckout extends Model {
      */
     public function getPrefill(): ?CheckoutPrefill { return $this->get('prefill'); }
     public function hasPrefill(): bool { return $this->has('prefill'); }
-    /** Named conditions that affect checkout completion. Follow each problem's remediation action instead of reconstructing delivery lifecycle rules in the client. payment_in_progress means another payment for the order must finish before this checkout can complete. When Flint cannot read the checkout's delivery, the read still succeeds and reports delivery_unreadable; its remediation says whether reading the session again can succeed, and its next action's reason_code names the error. [] (Value): {@see BuyerCheckoutProblemResource}. A checkout problem shown to the buyer, including whether it blocks completion and how to resolve it.
+    /** Named conditions that affect checkout completion. Follow each problem's remediation action instead of reconstructing delivery lifecycle rules in the client. payment_in_progress means another payment for the order must finish before this checkout can complete. out_of_stock means the order's requested quantities exceed the stock available as of this read; webhooks omit it. When Flint cannot read the checkout's delivery, the read still succeeds and reports delivery_unreadable; its remediation says whether reading the session again can succeed, and its next action's reason_code names the error. [] (Value): {@see BuyerCheckoutProblemResource}. A checkout problem shown to the buyer, including whether it blocks completion and how to resolve it.
      * @return ?list<BuyerCheckoutProblemResource>
      */
     public function getProblems(): ?array { return $this->get('problems'); }
@@ -408,7 +396,7 @@ final class ResolvedShopCheckout extends Model {
      */
     public function getTerminalReason(): ?string { return $this->get('terminal_reason'); }
     public function hasTerminalReason(): bool { return $this->has('terminal_reason'); }
-    /** The theme checkout renders with: your branding settings, with the session's `title`, `primary_color`, and `accent_color` over them. A session sets only those three; the other fields come from branding settings. Omitted when neither sets a value. Colors, corner radius, font family, and title that style a checkout, taken from the session or link theme or the merchant's branding settings.
+    /** The theme checkout renders with: your branding settings at creation, with the session's `title`, `primary_color`, and `accent_color` over them. A session sets only those three. A logo choice can be the only field in the theme. The default header style alone leaves the theme omitted. Presentation settings for a hosted buyer page, drawn from the merchant's branding and any overrides for that page.
      * @return ?CheckoutTheme
      */
     public function getTheme(): ?CheckoutTheme { return $this->get('theme'); }

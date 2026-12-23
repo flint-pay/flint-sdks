@@ -1,7 +1,6 @@
 import type {
-    File,
-    DisputesAcceptParams,
     ExpandedPaymentIntentSummary,
+    FraudWarning,
     ExpandedPaymentIntentSummaryPreviousAttributes,
     ExpandedOrderSummary,
     ExpandedPackageSummary,
@@ -10,160 +9,30 @@ import type {
     ExpandedPackageSummaryPreviousAttributes,
     ExpandedShipmentSummaryPreviousAttributes
 } from './types-28.js';
+import type { MerchantWebhookEnvelope, MetadataMap, MetadataRequestInput } from './types-48.js';
+import type { PartnerWebhookEnvelope } from './types-55.js';
+import type { WebhookSnapshotDispute, WebhookFulfillment } from './types-86.js';
 import type { ResponseMeta } from './types-68.js';
-import type { InputValue } from '../runtime.js';
-import type { ImportsCancelParams } from './types-33.js';
-import type { CreateFileRequestInput, CreateFulfillmentEventRequestInput } from './types-11.js';
+import type { MoneyValue, MoneyValuePreviousAttributes } from './types-49.js';
 import type {
-    Dispute,
     DisputePreviousAttributes,
     DigitalFulfillmentDetails,
     DigitalFulfillmentDetailsPreviousAttributes
 } from './types-27.js';
-import type { MerchantWebhookEnvelope, MetadataMap, MetadataRequestInput } from './types-48.js';
-import type { PartnerWebhookEnvelope } from './types-55.js';
-import type { WebhookSnapshotDispute, WebhookFulfillment } from './types-86.js';
-import type { MoneyValue, MoneyValuePreviousAttributes } from './types-49.js';
-import type { DeliveryFulfillmentDetails, DeliveryFulfillmentDetailsPreviousAttributes } from './types-21.js';
+import type { InputValue } from '../runtime.js';
+import type { DeliveryFulfillmentDetails } from './types-20.js';
 import type { PickupFulfillmentDetails, PickupFulfillmentDetailsPreviousAttributes } from './types-61.js';
-import type {
-    ServiceFulfillmentDetails,
-    ShipmentFulfillmentDetails,
-    ServiceFulfillmentDetailsPreviousAttributes,
-    ShipmentFulfillmentDetailsPreviousAttributes
-} from './types-74.js';
-import type {
-    FulfillmentRecipientPreviousAttributes,
-    FulfillmentSinglePackageRequest,
-    FulfillmentSinglePackageRequestInput
-} from './types-30.js';
+import type { ServiceFulfillmentDetails, ServiceFulfillmentDetailsPreviousAttributes } from './types-73.js';
+import type { ShipmentFulfillmentDetails, ShipmentFulfillmentDetailsPreviousAttributes } from './types-74.js';
+import type { DeliveryFulfillmentDetailsPreviousAttributes } from './types-21.js';
+import type { CreateFulfillmentEventRequestInput } from './types-10.js';
 import type { CreatePackageItemRequest, CreatePackageItemRequestInput } from './types-13.js';
 import type { PackageCreateRequest, PackageCreateRequestInput } from './types-54.js';
 import type { SinglePackageCreateRequest, SinglePackageCreateRequestInput } from './types-75.js';
 import type { OrderLineItemModifier, OrderLineItemModifierPreviousAttributes } from './types-51.js';
-import type { Address } from './types-0.js';
-/** A response containing `File` data. */
-export type FileResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. An image uploaded to
-     * Flint. Create the file, PUT its bytes to upload.url with upload.headers, then complete it.
-     * Attach a ready file with images[].file_id on a catalog resource or file_id in a branding
-     * image field. A ready unattached file expires after 24 hours; attachment removes that
-     * deadline. Each upload has its own file_id, including uploads of identical bytes.
-     */
-    "data": File;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/**
- * The signed upload target for a file: the URL, HTTP method, headers to send, and when the URL
- * expires.
- */
-export type FileUpload = {
-    /**
-     * When the signed upload URL expires, 15 minutes after creation. Create a new file if it
-     * expires. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "expires_at": string;
-    /** Headers to send verbatim with the upload. * (Value): string. */
-    "headers": Record<string, string>;
-    /** HTTP method to upload the bytes with. Value enum: "PUT". */
-    "method": "PUT" | (string & {});
-    /**
-     * A signed upload target. Send the bytes with method and headers verbatim; keep the URL out of
-     * logs. Returned only to the credential that created it, and omitted when another credential
-     * replays the request. Format: uri. Example: "https://example.com/receipt".
-     */
-    "url"?: string;
-};
-export type FilesCompleteParams = ImportsCancelParams;
-export type FilesCreateParams = (InputValue<CreateFileRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type FilesGetParams = DisputesAcceptParams;
-/** A notice that a payment may be fraudulent. */
-export type FraudWarning = {
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /**
-     * Present only when `expand` includes `dispute`; `null` when expanded and there is no related
-     * dispute. anyOf[1] (Value): {@link Dispute}. A challenge to a collected payment. anyOf[2]
-     * (Value): null.
-     */
-    "dispute"?: ((Dispute) | (null));
-    /**
-     * The dispute that opened on this payment after the warning. `null` when no dispute has
-     * opened. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD".
-     */
-    "dispute_id": string | null;
-    /**
-     * The kind of fraud the card network reported. Value enum: "card_never_received",
-     * "fraudulent_card_application", "made_with_counterfeit_card", "made_with_lost_card",
-     * "made_with_stolen_card", "unauthorized_use_of_card", "other".
-     */
-    "fraud_type": "card_never_received"
-        | "fraudulent_card_application"
-        | "made_with_counterfeit_card"
-        | "made_with_lost_card"
-        | "made_with_stolen_card"
-        | "unauthorized_use_of_card"
-        | "other"
-        | (string & {});
-    /**
-     * Unique identifier for this fraud warning, prefixed `frw_`. Example:
-     * "frw_01KEZF7C00WD6W4TAFS0FH851W".
-     */
-    "fraud_warning_id": string;
-    /**
-     * true until the payment is refunded in full, a dispute opens on it, or the card network marks
-     * the warning resolved; after that it stays false. A partial refund doesn't change it.
-     */
-    "is_actionable": boolean;
-    /**
-     * Present only when `expand` includes `payment_intent`; `null` when expanded and there is no
-     * related payment intent. anyOf[1] (Value): {@link ExpandedPaymentIntentSummary}. A payment
-     * intent's summary fields, including amount, status, and capture method, returned when the
-     * payment intent is expanded. anyOf[2] (Value): null.
-     */
-    "payment_intent"?: ((ExpandedPaymentIntentSummary) | (null));
-    /** ID of the payment the warning is about. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". */
-    "payment_intent_id": string;
-    /**
-     * The payment's amount, buyer email, and card, for recognizing it. Payment details shown on a
-     * public fraud warning: amount, buyer email, card brand, and last four digits.
-     */
-    "payment_summary": FraudWarningPaymentSummary;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "reported_at": string;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "updated_at": string;
-};
+import type { FulfillmentSinglePackageRequest, FulfillmentSinglePackageRequestInput } from './types-30.js';
+import type { Address, AddressPreviousAttributes, AddressRequest, AddressRequestInput } from './types-0.js';
+import type { AutomaticShipmentCompletionSettings, AutomaticShipmentCompletionSettingsRequestInput } from './types-1.js';
 export type FraudWarningCreatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
     & ({
     "data"?: {
@@ -1705,19 +1574,19 @@ export type Fulfillment = {
      * Current fulfillment lifecycle status. Read supported_actions for available transitions. -
      * `pending`: Work has not started and has not been accepted. Approval may be required before
      * work can begin. - `accepted`: The provider accepted the fulfillment; work has not started. -
-     * `on_hold`: Work is paused. Release the hold to restore active_hold.previous_status, or use a
-     * supported forward action. - `in_progress`: Work has started and is not yet ready or
-     * complete. - `ready`: The fulfillment is ready for pickup, handoff, or completion. -
-     * `completed`: All fulfillment work completed successfully. - `canceled`: The fulfillment was
-     * intentionally canceled and will not continue. - `failed`: The fulfillment could not be
-     * completed. Resolve the recorded reason before creating replacement work. - `scheduled`: The
-     * fulfillment is scheduled for its recorded service or pickup window. - `preparing`: Warehouse
-     * or provider preparation is underway. - `picked`: The assigned items have been picked. -
-     * `packed`: The assigned items have been packed. - `dispatched`: The fulfillment left its
-     * origin for delivery or handoff. - `no_show`: A service appointment was missed. Read outcome
-     * for the recorded reason. Value enum: "pending", "accepted", "on_hold", "in_progress",
-     * "ready", "completed", "canceled", "failed", "scheduled", "preparing", "picked", "packed",
-     * "dispatched", "no_show".
+     * `on_hold`: A status hold paused work. Release it to restore active_hold.previous_status, or
+     * use a supported forward action. Refund holds do not set this status. - `in_progress`: Work
+     * has started and is not yet ready or complete. - `ready`: The fulfillment is ready for
+     * pickup, handoff, or completion. - `completed`: All fulfillment work completed successfully.
+     * - `canceled`: The fulfillment was intentionally canceled and will not continue. - `failed`:
+     * The fulfillment could not be completed. Resolve the recorded reason before creating
+     * replacement work. - `scheduled`: The fulfillment is scheduled for its recorded service or
+     * pickup window. - `preparing`: Warehouse or provider preparation is underway. - `picked`: The
+     * assigned items have been picked. - `packed`: The assigned items have been packed. -
+     * `dispatched`: The fulfillment left its origin for delivery or handoff. - `no_show`: A
+     * service appointment was missed. Read outcome for the recorded reason. Value enum: "pending",
+     * "accepted", "on_hold", "in_progress", "ready", "completed", "canceled", "failed",
+     * "scheduled", "preparing", "picked", "packed", "dispatched", "no_show".
      */
     "status": "pending"
         | "accepted"
@@ -2147,35 +2016,36 @@ export type FulfillmentCanceledInstalledMerchantsEvent = (Exclude<PartnerWebhook
      * null. previous_attributes.status (Optional): string or null. Current fulfillment lifecycle
      * status. Read supported_actions for available transitions. - `pending`: Work has not started
      * and has not been accepted. Approval may be required before work can begin. - `accepted`: The
-     * provider accepted the fulfillment; work has not started. - `on_hold`: Work is paused.
-     * Release the hold to restore active_hold.previous_status, or use a supported forward action.
-     * - `in_progress`: Work has started and is not yet ready or complete. - `ready`: The
-     * fulfillment is ready for pickup, handoff, or completion. - `completed`: All fulfillment work
-     * completed successfully. - `canceled`: The fulfillment was intentionally canceled and will
-     * not continue. - `failed`: The fulfillment could not be completed. Resolve the recorded
-     * reason before creating replacement work. - `scheduled`: The fulfillment is scheduled for its
-     * recorded service or pickup window. - `preparing`: Warehouse or provider preparation is
-     * underway. - `picked`: The assigned items have been picked. - `packed`: The assigned items
-     * have been packed. - `dispatched`: The fulfillment left its origin for delivery or handoff. -
-     * `no_show`: A service appointment was missed. Read outcome for the recorded reason. Value
-     * enum: "pending", "accepted", "on_hold", "in_progress", "ready", "completed", "canceled",
-     * "failed", "scheduled", "preparing", "picked", "packed", "dispatched", "no_show".
-     * previous_attributes.status.anyOf[1] (Value): string. Current fulfillment lifecycle status.
-     * Read supported_actions for available transitions. - `pending`: Work has not started and has
-     * not been accepted. Approval may be required before work can begin. - `accepted`: The
-     * provider accepted the fulfillment; work has not started. - `on_hold`: Work is paused.
-     * Release the hold to restore active_hold.previous_status, or use a supported forward action.
-     * - `in_progress`: Work has started and is not yet ready or complete. - `ready`: The
-     * fulfillment is ready for pickup, handoff, or completion. - `completed`: All fulfillment work
-     * completed successfully. - `canceled`: The fulfillment was intentionally canceled and will
-     * not continue. - `failed`: The fulfillment could not be completed. Resolve the recorded
-     * reason before creating replacement work. - `scheduled`: The fulfillment is scheduled for its
-     * recorded service or pickup window. - `preparing`: Warehouse or provider preparation is
-     * underway. - `picked`: The assigned items have been picked. - `packed`: The assigned items
-     * have been packed. - `dispatched`: The fulfillment left its origin for delivery or handoff. -
-     * `no_show`: A service appointment was missed. Read outcome for the recorded reason. Value
-     * enum: "pending", "accepted", "on_hold", "in_progress", "ready", "completed", "canceled",
-     * "failed", "scheduled", "preparing", "picked", "packed", "dispatched", "no_show".
+     * provider accepted the fulfillment; work has not started. - `on_hold`: A status hold paused
+     * work. Release it to restore active_hold.previous_status, or use a supported forward action.
+     * Refund holds do not set this status. - `in_progress`: Work has started and is not yet ready
+     * or complete. - `ready`: The fulfillment is ready for pickup, handoff, or completion. -
+     * `completed`: All fulfillment work completed successfully. - `canceled`: The fulfillment was
+     * intentionally canceled and will not continue. - `failed`: The fulfillment could not be
+     * completed. Resolve the recorded reason before creating replacement work. - `scheduled`: The
+     * fulfillment is scheduled for its recorded service or pickup window. - `preparing`: Warehouse
+     * or provider preparation is underway. - `picked`: The assigned items have been picked. -
+     * `packed`: The assigned items have been packed. - `dispatched`: The fulfillment left its
+     * origin for delivery or handoff. - `no_show`: A service appointment was missed. Read outcome
+     * for the recorded reason. Value enum: "pending", "accepted", "on_hold", "in_progress",
+     * "ready", "completed", "canceled", "failed", "scheduled", "preparing", "picked", "packed",
+     * "dispatched", "no_show". previous_attributes.status.anyOf[1] (Value): string. Current
+     * fulfillment lifecycle status. Read supported_actions for available transitions. - `pending`:
+     * Work has not started and has not been accepted. Approval may be required before work can
+     * begin. - `accepted`: The provider accepted the fulfillment; work has not started. -
+     * `on_hold`: A status hold paused work. Release it to restore active_hold.previous_status, or
+     * use a supported forward action. Refund holds do not set this status. - `in_progress`: Work
+     * has started and is not yet ready or complete. - `ready`: The fulfillment is ready for
+     * pickup, handoff, or completion. - `completed`: All fulfillment work completed successfully.
+     * - `canceled`: The fulfillment was intentionally canceled and will not continue. - `failed`:
+     * The fulfillment could not be completed. Resolve the recorded reason before creating
+     * replacement work. - `scheduled`: The fulfillment is scheduled for its recorded service or
+     * pickup window. - `preparing`: Warehouse or provider preparation is underway. - `picked`: The
+     * assigned items have been picked. - `packed`: The assigned items have been packed. -
+     * `dispatched`: The fulfillment left its origin for delivery or handoff. - `no_show`: A
+     * service appointment was missed. Read outcome for the recorded reason. Value enum: "pending",
+     * "accepted", "on_hold", "in_progress", "ready", "completed", "canceled", "failed",
+     * "scheduled", "preparing", "picked", "packed", "dispatched", "no_show".
      * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.supported_actions
      * (Optional): Array of string or null. Read-only lifecycle actions accepted now, based on the
      * fulfillment, its order payment status, holds, and shipment progress. Empty when none are
@@ -2385,51 +2255,52 @@ export type FulfillmentCanceledInstalledMerchantsEvent = (Exclude<PartnerWebhook
          * (Optional): string or null. Current fulfillment lifecycle status. Read supported_actions
          * for available transitions. - `pending`: Work has not started and has not been accepted.
          * Approval may be required before work can begin. - `accepted`: The provider accepted the
-         * fulfillment; work has not started. - `on_hold`: Work is paused. Release the hold to
-         * restore active_hold.previous_status, or use a supported forward action. - `in_progress`:
-         * Work has started and is not yet ready or complete. - `ready`: The fulfillment is ready
-         * for pickup, handoff, or completion. - `completed`: All fulfillment work completed
-         * successfully. - `canceled`: The fulfillment was intentionally canceled and will not
-         * continue. - `failed`: The fulfillment could not be completed. Resolve the recorded
-         * reason before creating replacement work. - `scheduled`: The fulfillment is scheduled for
-         * its recorded service or pickup window. - `preparing`: Warehouse or provider preparation
-         * is underway. - `picked`: The assigned items have been picked. - `packed`: The assigned
-         * items have been packed. - `dispatched`: The fulfillment left its origin for delivery or
-         * handoff. - `no_show`: A service appointment was missed. Read outcome for the recorded
-         * reason. Value enum: "pending", "accepted", "on_hold", "in_progress", "ready",
-         * "completed", "canceled", "failed", "scheduled", "preparing", "picked", "packed",
-         * "dispatched", "no_show". status.anyOf[1] (Value): string. Current fulfillment lifecycle
-         * status. Read supported_actions for available transitions. - `pending`: Work has not
-         * started and has not been accepted. Approval may be required before work can begin. -
-         * `accepted`: The provider accepted the fulfillment; work has not started. - `on_hold`:
-         * Work is paused. Release the hold to restore active_hold.previous_status, or use a
-         * supported forward action. - `in_progress`: Work has started and is not yet ready or
-         * complete. - `ready`: The fulfillment is ready for pickup, handoff, or completion. -
-         * `completed`: All fulfillment work completed successfully. - `canceled`: The fulfillment
-         * was intentionally canceled and will not continue. - `failed`: The fulfillment could not
-         * be completed. Resolve the recorded reason before creating replacement work. -
-         * `scheduled`: The fulfillment is scheduled for its recorded service or pickup window. -
-         * `preparing`: Warehouse or provider preparation is underway. - `picked`: The assigned
-         * items have been picked. - `packed`: The assigned items have been packed. - `dispatched`:
-         * The fulfillment left its origin for delivery or handoff. - `no_show`: A service
-         * appointment was missed. Read outcome for the recorded reason. Value enum: "pending",
-         * "accepted", "on_hold", "in_progress", "ready", "completed", "canceled", "failed",
-         * "scheduled", "preparing", "picked", "packed", "dispatched", "no_show". status.anyOf[2]
-         * (Value): null. supported_actions (Optional): Array of string or null. Read-only
-         * lifecycle actions accepted now, based on the fulfillment, its order payment status,
-         * holds, and shipment progress. Empty when none are available. Values name the verb route
-         * with hyphens replaced by underscores. Always present with merchant credentials. [] enum:
-         * "accept", "cancel", "complete", "dispatch", "fail", "hold", "mark_no_show",
-         * "mark_packed", "mark_picked", "mark_preparing", "mark_ready", "release_hold",
-         * "schedule", "start". supported_actions.anyOf[1] (Value): Array of string. Read-only
-         * lifecycle actions accepted now, based on the fulfillment, its order payment status,
-         * holds, and shipment progress. Empty when none are available. Values name the verb route
-         * with hyphens replaced by underscores. Always present with merchant credentials. [] enum:
-         * "accept", "cancel", "complete", "dispatch", "fail", "hold", "mark_no_show",
-         * "mark_packed", "mark_picked", "mark_preparing", "mark_ready", "release_hold",
-         * "schedule", "start". supported_actions.anyOf[1][] (Value): string. Value enum: "accept",
+         * fulfillment; work has not started. - `on_hold`: A status hold paused work. Release it to
+         * restore active_hold.previous_status, or use a supported forward action. Refund holds do
+         * not set this status. - `in_progress`: Work has started and is not yet ready or complete.
+         * - `ready`: The fulfillment is ready for pickup, handoff, or completion. - `completed`:
+         * All fulfillment work completed successfully. - `canceled`: The fulfillment was
+         * intentionally canceled and will not continue. - `failed`: The fulfillment could not be
+         * completed. Resolve the recorded reason before creating replacement work. - `scheduled`:
+         * The fulfillment is scheduled for its recorded service or pickup window. - `preparing`:
+         * Warehouse or provider preparation is underway. - `picked`: The assigned items have been
+         * picked. - `packed`: The assigned items have been packed. - `dispatched`: The fulfillment
+         * left its origin for delivery or handoff. - `no_show`: A service appointment was missed.
+         * Read outcome for the recorded reason. Value enum: "pending", "accepted", "on_hold",
+         * "in_progress", "ready", "completed", "canceled", "failed", "scheduled", "preparing",
+         * "picked", "packed", "dispatched", "no_show". status.anyOf[1] (Value): string. Current
+         * fulfillment lifecycle status. Read supported_actions for available transitions. -
+         * `pending`: Work has not started and has not been accepted. Approval may be required
+         * before work can begin. - `accepted`: The provider accepted the fulfillment; work has not
+         * started. - `on_hold`: A status hold paused work. Release it to restore
+         * active_hold.previous_status, or use a supported forward action. Refund holds do not set
+         * this status. - `in_progress`: Work has started and is not yet ready or complete. -
+         * `ready`: The fulfillment is ready for pickup, handoff, or completion. - `completed`: All
+         * fulfillment work completed successfully. - `canceled`: The fulfillment was intentionally
+         * canceled and will not continue. - `failed`: The fulfillment could not be completed.
+         * Resolve the recorded reason before creating replacement work. - `scheduled`: The
+         * fulfillment is scheduled for its recorded service or pickup window. - `preparing`:
+         * Warehouse or provider preparation is underway. - `picked`: The assigned items have been
+         * picked. - `packed`: The assigned items have been packed. - `dispatched`: The fulfillment
+         * left its origin for delivery or handoff. - `no_show`: A service appointment was missed.
+         * Read outcome for the recorded reason. Value enum: "pending", "accepted", "on_hold",
+         * "in_progress", "ready", "completed", "canceled", "failed", "scheduled", "preparing",
+         * "picked", "packed", "dispatched", "no_show". status.anyOf[2] (Value): null.
+         * supported_actions (Optional): Array of string or null. Read-only lifecycle actions
+         * accepted now, based on the fulfillment, its order payment status, holds, and shipment
+         * progress. Empty when none are available. Values name the verb route with hyphens
+         * replaced by underscores. Always present with merchant credentials. [] enum: "accept",
          * "cancel", "complete", "dispatch", "fail", "hold", "mark_no_show", "mark_packed",
          * "mark_picked", "mark_preparing", "mark_ready", "release_hold", "schedule", "start".
+         * supported_actions.anyOf[1] (Value): Array of string. Read-only lifecycle actions
+         * accepted now, based on the fulfillment, its order payment status, holds, and shipment
+         * progress. Empty when none are available. Values name the verb route with hyphens
+         * replaced by underscores. Always present with merchant credentials. [] enum: "accept",
+         * "cancel", "complete", "dispatch", "fail", "hold", "mark_no_show", "mark_packed",
+         * "mark_picked", "mark_preparing", "mark_ready", "release_hold", "schedule", "start".
+         * supported_actions.anyOf[1][] (Value): string. Value enum: "accept", "cancel",
+         * "complete", "dispatch", "fail", "hold", "mark_no_show", "mark_packed", "mark_picked",
+         * "mark_preparing", "mark_ready", "release_hold", "schedule", "start".
          * supported_actions.anyOf[2] (Value): null. terminal_at (Optional): string or null. When
          * the fulfillment entered a terminal state: completed, canceled, failed, or no_show. This
          * records the state transition; completed_at records completion evidence supplied for the
@@ -2693,26 +2564,27 @@ export type FulfillmentCanceledInstalledMerchantsEvent = (Exclude<PartnerWebhook
              * Current fulfillment lifecycle status. Read supported_actions for available
              * transitions. - `pending`: Work has not started and has not been accepted. Approval
              * may be required before work can begin. - `accepted`: The provider accepted the
-             * fulfillment; work has not started. - `on_hold`: Work is paused. Release the hold to
-             * restore active_hold.previous_status, or use a supported forward action. -
-             * `in_progress`: Work has started and is not yet ready or complete. - `ready`: The
-             * fulfillment is ready for pickup, handoff, or completion. - `completed`: All
-             * fulfillment work completed successfully. - `canceled`: The fulfillment was
-             * intentionally canceled and will not continue. - `failed`: The fulfillment could not
-             * be completed. Resolve the recorded reason before creating replacement work. -
-             * `scheduled`: The fulfillment is scheduled for its recorded service or pickup window.
-             * - `preparing`: Warehouse or provider preparation is underway. - `picked`: The
-             * assigned items have been picked. - `packed`: The assigned items have been packed. -
-             * `dispatched`: The fulfillment left its origin for delivery or handoff. - `no_show`:
-             * A service appointment was missed. Read outcome for the recorded reason. Value enum:
-             * "pending", "accepted", "on_hold", "in_progress", "ready", "completed", "canceled",
-             * "failed", "scheduled", "preparing", "picked", "packed", "dispatched", "no_show".
-             * anyOf[1] (Value): string. Current fulfillment lifecycle status. Read
-             * supported_actions for available transitions. - `pending`: Work has not started and
-             * has not been accepted. Approval may be required before work can begin. - `accepted`:
-             * The provider accepted the fulfillment; work has not started. - `on_hold`: Work is
-             * paused. Release the hold to restore active_hold.previous_status, or use a supported
-             * forward action. - `in_progress`: Work has started and is not yet ready or complete.
+             * fulfillment; work has not started. - `on_hold`: A status hold paused work. Release
+             * it to restore active_hold.previous_status, or use a supported forward action. Refund
+             * holds do not set this status. - `in_progress`: Work has started and is not yet ready
+             * or complete. - `ready`: The fulfillment is ready for pickup, handoff, or completion.
+             * - `completed`: All fulfillment work completed successfully. - `canceled`: The
+             * fulfillment was intentionally canceled and will not continue. - `failed`: The
+             * fulfillment could not be completed. Resolve the recorded reason before creating
+             * replacement work. - `scheduled`: The fulfillment is scheduled for its recorded
+             * service or pickup window. - `preparing`: Warehouse or provider preparation is
+             * underway. - `picked`: The assigned items have been picked. - `packed`: The assigned
+             * items have been packed. - `dispatched`: The fulfillment left its origin for delivery
+             * or handoff. - `no_show`: A service appointment was missed. Read outcome for the
+             * recorded reason. Value enum: "pending", "accepted", "on_hold", "in_progress",
+             * "ready", "completed", "canceled", "failed", "scheduled", "preparing", "picked",
+             * "packed", "dispatched", "no_show". anyOf[1] (Value): string. Current fulfillment
+             * lifecycle status. Read supported_actions for available transitions. - `pending`:
+             * Work has not started and has not been accepted. Approval may be required before work
+             * can begin. - `accepted`: The provider accepted the fulfillment; work has not
+             * started. - `on_hold`: A status hold paused work. Release it to restore
+             * active_hold.previous_status, or use a supported forward action. Refund holds do not
+             * set this status. - `in_progress`: Work has started and is not yet ready or complete.
              * - `ready`: The fulfillment is ready for pickup, handoff, or completion. -
              * `completed`: All fulfillment work completed successfully. - `canceled`: The
              * fulfillment was intentionally canceled and will not continue. - `failed`: The
@@ -3041,35 +2913,36 @@ export type FulfillmentCanceledMerchantEvent = (Exclude<MerchantWebhookEnvelope 
      * null. previous_attributes.status (Optional): string or null. Current fulfillment lifecycle
      * status. Read supported_actions for available transitions. - `pending`: Work has not started
      * and has not been accepted. Approval may be required before work can begin. - `accepted`: The
-     * provider accepted the fulfillment; work has not started. - `on_hold`: Work is paused.
-     * Release the hold to restore active_hold.previous_status, or use a supported forward action.
-     * - `in_progress`: Work has started and is not yet ready or complete. - `ready`: The
-     * fulfillment is ready for pickup, handoff, or completion. - `completed`: All fulfillment work
-     * completed successfully. - `canceled`: The fulfillment was intentionally canceled and will
-     * not continue. - `failed`: The fulfillment could not be completed. Resolve the recorded
-     * reason before creating replacement work. - `scheduled`: The fulfillment is scheduled for its
-     * recorded service or pickup window. - `preparing`: Warehouse or provider preparation is
-     * underway. - `picked`: The assigned items have been picked. - `packed`: The assigned items
-     * have been packed. - `dispatched`: The fulfillment left its origin for delivery or handoff. -
-     * `no_show`: A service appointment was missed. Read outcome for the recorded reason. Value
-     * enum: "pending", "accepted", "on_hold", "in_progress", "ready", "completed", "canceled",
-     * "failed", "scheduled", "preparing", "picked", "packed", "dispatched", "no_show".
-     * previous_attributes.status.anyOf[1] (Value): string. Current fulfillment lifecycle status.
-     * Read supported_actions for available transitions. - `pending`: Work has not started and has
-     * not been accepted. Approval may be required before work can begin. - `accepted`: The
-     * provider accepted the fulfillment; work has not started. - `on_hold`: Work is paused.
-     * Release the hold to restore active_hold.previous_status, or use a supported forward action.
-     * - `in_progress`: Work has started and is not yet ready or complete. - `ready`: The
-     * fulfillment is ready for pickup, handoff, or completion. - `completed`: All fulfillment work
-     * completed successfully. - `canceled`: The fulfillment was intentionally canceled and will
-     * not continue. - `failed`: The fulfillment could not be completed. Resolve the recorded
-     * reason before creating replacement work. - `scheduled`: The fulfillment is scheduled for its
-     * recorded service or pickup window. - `preparing`: Warehouse or provider preparation is
-     * underway. - `picked`: The assigned items have been picked. - `packed`: The assigned items
-     * have been packed. - `dispatched`: The fulfillment left its origin for delivery or handoff. -
-     * `no_show`: A service appointment was missed. Read outcome for the recorded reason. Value
-     * enum: "pending", "accepted", "on_hold", "in_progress", "ready", "completed", "canceled",
-     * "failed", "scheduled", "preparing", "picked", "packed", "dispatched", "no_show".
+     * provider accepted the fulfillment; work has not started. - `on_hold`: A status hold paused
+     * work. Release it to restore active_hold.previous_status, or use a supported forward action.
+     * Refund holds do not set this status. - `in_progress`: Work has started and is not yet ready
+     * or complete. - `ready`: The fulfillment is ready for pickup, handoff, or completion. -
+     * `completed`: All fulfillment work completed successfully. - `canceled`: The fulfillment was
+     * intentionally canceled and will not continue. - `failed`: The fulfillment could not be
+     * completed. Resolve the recorded reason before creating replacement work. - `scheduled`: The
+     * fulfillment is scheduled for its recorded service or pickup window. - `preparing`: Warehouse
+     * or provider preparation is underway. - `picked`: The assigned items have been picked. -
+     * `packed`: The assigned items have been packed. - `dispatched`: The fulfillment left its
+     * origin for delivery or handoff. - `no_show`: A service appointment was missed. Read outcome
+     * for the recorded reason. Value enum: "pending", "accepted", "on_hold", "in_progress",
+     * "ready", "completed", "canceled", "failed", "scheduled", "preparing", "picked", "packed",
+     * "dispatched", "no_show". previous_attributes.status.anyOf[1] (Value): string. Current
+     * fulfillment lifecycle status. Read supported_actions for available transitions. - `pending`:
+     * Work has not started and has not been accepted. Approval may be required before work can
+     * begin. - `accepted`: The provider accepted the fulfillment; work has not started. -
+     * `on_hold`: A status hold paused work. Release it to restore active_hold.previous_status, or
+     * use a supported forward action. Refund holds do not set this status. - `in_progress`: Work
+     * has started and is not yet ready or complete. - `ready`: The fulfillment is ready for
+     * pickup, handoff, or completion. - `completed`: All fulfillment work completed successfully.
+     * - `canceled`: The fulfillment was intentionally canceled and will not continue. - `failed`:
+     * The fulfillment could not be completed. Resolve the recorded reason before creating
+     * replacement work. - `scheduled`: The fulfillment is scheduled for its recorded service or
+     * pickup window. - `preparing`: Warehouse or provider preparation is underway. - `picked`: The
+     * assigned items have been picked. - `packed`: The assigned items have been packed. -
+     * `dispatched`: The fulfillment left its origin for delivery or handoff. - `no_show`: A
+     * service appointment was missed. Read outcome for the recorded reason. Value enum: "pending",
+     * "accepted", "on_hold", "in_progress", "ready", "completed", "canceled", "failed",
+     * "scheduled", "preparing", "picked", "packed", "dispatched", "no_show".
      * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.supported_actions
      * (Optional): Array of string or null. Read-only lifecycle actions accepted now, based on the
      * fulfillment, its order payment status, holds, and shipment progress. Empty when none are
@@ -3279,51 +3152,52 @@ export type FulfillmentCanceledMerchantEvent = (Exclude<MerchantWebhookEnvelope 
          * (Optional): string or null. Current fulfillment lifecycle status. Read supported_actions
          * for available transitions. - `pending`: Work has not started and has not been accepted.
          * Approval may be required before work can begin. - `accepted`: The provider accepted the
-         * fulfillment; work has not started. - `on_hold`: Work is paused. Release the hold to
-         * restore active_hold.previous_status, or use a supported forward action. - `in_progress`:
-         * Work has started and is not yet ready or complete. - `ready`: The fulfillment is ready
-         * for pickup, handoff, or completion. - `completed`: All fulfillment work completed
-         * successfully. - `canceled`: The fulfillment was intentionally canceled and will not
-         * continue. - `failed`: The fulfillment could not be completed. Resolve the recorded
-         * reason before creating replacement work. - `scheduled`: The fulfillment is scheduled for
-         * its recorded service or pickup window. - `preparing`: Warehouse or provider preparation
-         * is underway. - `picked`: The assigned items have been picked. - `packed`: The assigned
-         * items have been packed. - `dispatched`: The fulfillment left its origin for delivery or
-         * handoff. - `no_show`: A service appointment was missed. Read outcome for the recorded
-         * reason. Value enum: "pending", "accepted", "on_hold", "in_progress", "ready",
-         * "completed", "canceled", "failed", "scheduled", "preparing", "picked", "packed",
-         * "dispatched", "no_show". status.anyOf[1] (Value): string. Current fulfillment lifecycle
-         * status. Read supported_actions for available transitions. - `pending`: Work has not
-         * started and has not been accepted. Approval may be required before work can begin. -
-         * `accepted`: The provider accepted the fulfillment; work has not started. - `on_hold`:
-         * Work is paused. Release the hold to restore active_hold.previous_status, or use a
-         * supported forward action. - `in_progress`: Work has started and is not yet ready or
-         * complete. - `ready`: The fulfillment is ready for pickup, handoff, or completion. -
-         * `completed`: All fulfillment work completed successfully. - `canceled`: The fulfillment
-         * was intentionally canceled and will not continue. - `failed`: The fulfillment could not
-         * be completed. Resolve the recorded reason before creating replacement work. -
-         * `scheduled`: The fulfillment is scheduled for its recorded service or pickup window. -
-         * `preparing`: Warehouse or provider preparation is underway. - `picked`: The assigned
-         * items have been picked. - `packed`: The assigned items have been packed. - `dispatched`:
-         * The fulfillment left its origin for delivery or handoff. - `no_show`: A service
-         * appointment was missed. Read outcome for the recorded reason. Value enum: "pending",
-         * "accepted", "on_hold", "in_progress", "ready", "completed", "canceled", "failed",
-         * "scheduled", "preparing", "picked", "packed", "dispatched", "no_show". status.anyOf[2]
-         * (Value): null. supported_actions (Optional): Array of string or null. Read-only
-         * lifecycle actions accepted now, based on the fulfillment, its order payment status,
-         * holds, and shipment progress. Empty when none are available. Values name the verb route
-         * with hyphens replaced by underscores. Always present with merchant credentials. [] enum:
-         * "accept", "cancel", "complete", "dispatch", "fail", "hold", "mark_no_show",
-         * "mark_packed", "mark_picked", "mark_preparing", "mark_ready", "release_hold",
-         * "schedule", "start". supported_actions.anyOf[1] (Value): Array of string. Read-only
-         * lifecycle actions accepted now, based on the fulfillment, its order payment status,
-         * holds, and shipment progress. Empty when none are available. Values name the verb route
-         * with hyphens replaced by underscores. Always present with merchant credentials. [] enum:
-         * "accept", "cancel", "complete", "dispatch", "fail", "hold", "mark_no_show",
-         * "mark_packed", "mark_picked", "mark_preparing", "mark_ready", "release_hold",
-         * "schedule", "start". supported_actions.anyOf[1][] (Value): string. Value enum: "accept",
+         * fulfillment; work has not started. - `on_hold`: A status hold paused work. Release it to
+         * restore active_hold.previous_status, or use a supported forward action. Refund holds do
+         * not set this status. - `in_progress`: Work has started and is not yet ready or complete.
+         * - `ready`: The fulfillment is ready for pickup, handoff, or completion. - `completed`:
+         * All fulfillment work completed successfully. - `canceled`: The fulfillment was
+         * intentionally canceled and will not continue. - `failed`: The fulfillment could not be
+         * completed. Resolve the recorded reason before creating replacement work. - `scheduled`:
+         * The fulfillment is scheduled for its recorded service or pickup window. - `preparing`:
+         * Warehouse or provider preparation is underway. - `picked`: The assigned items have been
+         * picked. - `packed`: The assigned items have been packed. - `dispatched`: The fulfillment
+         * left its origin for delivery or handoff. - `no_show`: A service appointment was missed.
+         * Read outcome for the recorded reason. Value enum: "pending", "accepted", "on_hold",
+         * "in_progress", "ready", "completed", "canceled", "failed", "scheduled", "preparing",
+         * "picked", "packed", "dispatched", "no_show". status.anyOf[1] (Value): string. Current
+         * fulfillment lifecycle status. Read supported_actions for available transitions. -
+         * `pending`: Work has not started and has not been accepted. Approval may be required
+         * before work can begin. - `accepted`: The provider accepted the fulfillment; work has not
+         * started. - `on_hold`: A status hold paused work. Release it to restore
+         * active_hold.previous_status, or use a supported forward action. Refund holds do not set
+         * this status. - `in_progress`: Work has started and is not yet ready or complete. -
+         * `ready`: The fulfillment is ready for pickup, handoff, or completion. - `completed`: All
+         * fulfillment work completed successfully. - `canceled`: The fulfillment was intentionally
+         * canceled and will not continue. - `failed`: The fulfillment could not be completed.
+         * Resolve the recorded reason before creating replacement work. - `scheduled`: The
+         * fulfillment is scheduled for its recorded service or pickup window. - `preparing`:
+         * Warehouse or provider preparation is underway. - `picked`: The assigned items have been
+         * picked. - `packed`: The assigned items have been packed. - `dispatched`: The fulfillment
+         * left its origin for delivery or handoff. - `no_show`: A service appointment was missed.
+         * Read outcome for the recorded reason. Value enum: "pending", "accepted", "on_hold",
+         * "in_progress", "ready", "completed", "canceled", "failed", "scheduled", "preparing",
+         * "picked", "packed", "dispatched", "no_show". status.anyOf[2] (Value): null.
+         * supported_actions (Optional): Array of string or null. Read-only lifecycle actions
+         * accepted now, based on the fulfillment, its order payment status, holds, and shipment
+         * progress. Empty when none are available. Values name the verb route with hyphens
+         * replaced by underscores. Always present with merchant credentials. [] enum: "accept",
          * "cancel", "complete", "dispatch", "fail", "hold", "mark_no_show", "mark_packed",
          * "mark_picked", "mark_preparing", "mark_ready", "release_hold", "schedule", "start".
+         * supported_actions.anyOf[1] (Value): Array of string. Read-only lifecycle actions
+         * accepted now, based on the fulfillment, its order payment status, holds, and shipment
+         * progress. Empty when none are available. Values name the verb route with hyphens
+         * replaced by underscores. Always present with merchant credentials. [] enum: "accept",
+         * "cancel", "complete", "dispatch", "fail", "hold", "mark_no_show", "mark_packed",
+         * "mark_picked", "mark_preparing", "mark_ready", "release_hold", "schedule", "start".
+         * supported_actions.anyOf[1][] (Value): string. Value enum: "accept", "cancel",
+         * "complete", "dispatch", "fail", "hold", "mark_no_show", "mark_packed", "mark_picked",
+         * "mark_preparing", "mark_ready", "release_hold", "schedule", "start".
          * supported_actions.anyOf[2] (Value): null. terminal_at (Optional): string or null. When
          * the fulfillment entered a terminal state: completed, canceled, failed, or no_show. This
          * records the state transition; completed_at records completion evidence supplied for the
@@ -3587,26 +3461,27 @@ export type FulfillmentCanceledMerchantEvent = (Exclude<MerchantWebhookEnvelope 
              * Current fulfillment lifecycle status. Read supported_actions for available
              * transitions. - `pending`: Work has not started and has not been accepted. Approval
              * may be required before work can begin. - `accepted`: The provider accepted the
-             * fulfillment; work has not started. - `on_hold`: Work is paused. Release the hold to
-             * restore active_hold.previous_status, or use a supported forward action. -
-             * `in_progress`: Work has started and is not yet ready or complete. - `ready`: The
-             * fulfillment is ready for pickup, handoff, or completion. - `completed`: All
-             * fulfillment work completed successfully. - `canceled`: The fulfillment was
-             * intentionally canceled and will not continue. - `failed`: The fulfillment could not
-             * be completed. Resolve the recorded reason before creating replacement work. -
-             * `scheduled`: The fulfillment is scheduled for its recorded service or pickup window.
-             * - `preparing`: Warehouse or provider preparation is underway. - `picked`: The
-             * assigned items have been picked. - `packed`: The assigned items have been packed. -
-             * `dispatched`: The fulfillment left its origin for delivery or handoff. - `no_show`:
-             * A service appointment was missed. Read outcome for the recorded reason. Value enum:
-             * "pending", "accepted", "on_hold", "in_progress", "ready", "completed", "canceled",
-             * "failed", "scheduled", "preparing", "picked", "packed", "dispatched", "no_show".
-             * anyOf[1] (Value): string. Current fulfillment lifecycle status. Read
-             * supported_actions for available transitions. - `pending`: Work has not started and
-             * has not been accepted. Approval may be required before work can begin. - `accepted`:
-             * The provider accepted the fulfillment; work has not started. - `on_hold`: Work is
-             * paused. Release the hold to restore active_hold.previous_status, or use a supported
-             * forward action. - `in_progress`: Work has started and is not yet ready or complete.
+             * fulfillment; work has not started. - `on_hold`: A status hold paused work. Release
+             * it to restore active_hold.previous_status, or use a supported forward action. Refund
+             * holds do not set this status. - `in_progress`: Work has started and is not yet ready
+             * or complete. - `ready`: The fulfillment is ready for pickup, handoff, or completion.
+             * - `completed`: All fulfillment work completed successfully. - `canceled`: The
+             * fulfillment was intentionally canceled and will not continue. - `failed`: The
+             * fulfillment could not be completed. Resolve the recorded reason before creating
+             * replacement work. - `scheduled`: The fulfillment is scheduled for its recorded
+             * service or pickup window. - `preparing`: Warehouse or provider preparation is
+             * underway. - `picked`: The assigned items have been picked. - `packed`: The assigned
+             * items have been packed. - `dispatched`: The fulfillment left its origin for delivery
+             * or handoff. - `no_show`: A service appointment was missed. Read outcome for the
+             * recorded reason. Value enum: "pending", "accepted", "on_hold", "in_progress",
+             * "ready", "completed", "canceled", "failed", "scheduled", "preparing", "picked",
+             * "packed", "dispatched", "no_show". anyOf[1] (Value): string. Current fulfillment
+             * lifecycle status. Read supported_actions for available transitions. - `pending`:
+             * Work has not started and has not been accepted. Approval may be required before work
+             * can begin. - `accepted`: The provider accepted the fulfillment; work has not
+             * started. - `on_hold`: A status hold paused work. Release it to restore
+             * active_hold.previous_status, or use a supported forward action. Refund holds do not
+             * set this status. - `in_progress`: Work has started and is not yet ready or complete.
              * - `ready`: The fulfillment is ready for pickup, handoff, or completion. -
              * `completed`: All fulfillment work completed successfully. - `canceled`: The
              * fulfillment was intentionally canceled and will not continue. - `failed`: The
@@ -4095,35 +3970,36 @@ export type FulfillmentCompletedInstalledMerchantsEvent = (Exclude<PartnerWebhoo
      * null. previous_attributes.status (Optional): string or null. Current fulfillment lifecycle
      * status. Read supported_actions for available transitions. - `pending`: Work has not started
      * and has not been accepted. Approval may be required before work can begin. - `accepted`: The
-     * provider accepted the fulfillment; work has not started. - `on_hold`: Work is paused.
-     * Release the hold to restore active_hold.previous_status, or use a supported forward action.
-     * - `in_progress`: Work has started and is not yet ready or complete. - `ready`: The
-     * fulfillment is ready for pickup, handoff, or completion. - `completed`: All fulfillment work
-     * completed successfully. - `canceled`: The fulfillment was intentionally canceled and will
-     * not continue. - `failed`: The fulfillment could not be completed. Resolve the recorded
-     * reason before creating replacement work. - `scheduled`: The fulfillment is scheduled for its
-     * recorded service or pickup window. - `preparing`: Warehouse or provider preparation is
-     * underway. - `picked`: The assigned items have been picked. - `packed`: The assigned items
-     * have been packed. - `dispatched`: The fulfillment left its origin for delivery or handoff. -
-     * `no_show`: A service appointment was missed. Read outcome for the recorded reason. Value
-     * enum: "pending", "accepted", "on_hold", "in_progress", "ready", "completed", "canceled",
-     * "failed", "scheduled", "preparing", "picked", "packed", "dispatched", "no_show".
-     * previous_attributes.status.anyOf[1] (Value): string. Current fulfillment lifecycle status.
-     * Read supported_actions for available transitions. - `pending`: Work has not started and has
-     * not been accepted. Approval may be required before work can begin. - `accepted`: The
-     * provider accepted the fulfillment; work has not started. - `on_hold`: Work is paused.
-     * Release the hold to restore active_hold.previous_status, or use a supported forward action.
-     * - `in_progress`: Work has started and is not yet ready or complete. - `ready`: The
-     * fulfillment is ready for pickup, handoff, or completion. - `completed`: All fulfillment work
-     * completed successfully. - `canceled`: The fulfillment was intentionally canceled and will
-     * not continue. - `failed`: The fulfillment could not be completed. Resolve the recorded
-     * reason before creating replacement work. - `scheduled`: The fulfillment is scheduled for its
-     * recorded service or pickup window. - `preparing`: Warehouse or provider preparation is
-     * underway. - `picked`: The assigned items have been picked. - `packed`: The assigned items
-     * have been packed. - `dispatched`: The fulfillment left its origin for delivery or handoff. -
-     * `no_show`: A service appointment was missed. Read outcome for the recorded reason. Value
-     * enum: "pending", "accepted", "on_hold", "in_progress", "ready", "completed", "canceled",
-     * "failed", "scheduled", "preparing", "picked", "packed", "dispatched", "no_show".
+     * provider accepted the fulfillment; work has not started. - `on_hold`: A status hold paused
+     * work. Release it to restore active_hold.previous_status, or use a supported forward action.
+     * Refund holds do not set this status. - `in_progress`: Work has started and is not yet ready
+     * or complete. - `ready`: The fulfillment is ready for pickup, handoff, or completion. -
+     * `completed`: All fulfillment work completed successfully. - `canceled`: The fulfillment was
+     * intentionally canceled and will not continue. - `failed`: The fulfillment could not be
+     * completed. Resolve the recorded reason before creating replacement work. - `scheduled`: The
+     * fulfillment is scheduled for its recorded service or pickup window. - `preparing`: Warehouse
+     * or provider preparation is underway. - `picked`: The assigned items have been picked. -
+     * `packed`: The assigned items have been packed. - `dispatched`: The fulfillment left its
+     * origin for delivery or handoff. - `no_show`: A service appointment was missed. Read outcome
+     * for the recorded reason. Value enum: "pending", "accepted", "on_hold", "in_progress",
+     * "ready", "completed", "canceled", "failed", "scheduled", "preparing", "picked", "packed",
+     * "dispatched", "no_show". previous_attributes.status.anyOf[1] (Value): string. Current
+     * fulfillment lifecycle status. Read supported_actions for available transitions. - `pending`:
+     * Work has not started and has not been accepted. Approval may be required before work can
+     * begin. - `accepted`: The provider accepted the fulfillment; work has not started. -
+     * `on_hold`: A status hold paused work. Release it to restore active_hold.previous_status, or
+     * use a supported forward action. Refund holds do not set this status. - `in_progress`: Work
+     * has started and is not yet ready or complete. - `ready`: The fulfillment is ready for
+     * pickup, handoff, or completion. - `completed`: All fulfillment work completed successfully.
+     * - `canceled`: The fulfillment was intentionally canceled and will not continue. - `failed`:
+     * The fulfillment could not be completed. Resolve the recorded reason before creating
+     * replacement work. - `scheduled`: The fulfillment is scheduled for its recorded service or
+     * pickup window. - `preparing`: Warehouse or provider preparation is underway. - `picked`: The
+     * assigned items have been picked. - `packed`: The assigned items have been packed. -
+     * `dispatched`: The fulfillment left its origin for delivery or handoff. - `no_show`: A
+     * service appointment was missed. Read outcome for the recorded reason. Value enum: "pending",
+     * "accepted", "on_hold", "in_progress", "ready", "completed", "canceled", "failed",
+     * "scheduled", "preparing", "picked", "packed", "dispatched", "no_show".
      * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.supported_actions
      * (Optional): Array of string or null. Read-only lifecycle actions accepted now, based on the
      * fulfillment, its order payment status, holds, and shipment progress. Empty when none are
@@ -4333,51 +4209,52 @@ export type FulfillmentCompletedInstalledMerchantsEvent = (Exclude<PartnerWebhoo
          * (Optional): string or null. Current fulfillment lifecycle status. Read supported_actions
          * for available transitions. - `pending`: Work has not started and has not been accepted.
          * Approval may be required before work can begin. - `accepted`: The provider accepted the
-         * fulfillment; work has not started. - `on_hold`: Work is paused. Release the hold to
-         * restore active_hold.previous_status, or use a supported forward action. - `in_progress`:
-         * Work has started and is not yet ready or complete. - `ready`: The fulfillment is ready
-         * for pickup, handoff, or completion. - `completed`: All fulfillment work completed
-         * successfully. - `canceled`: The fulfillment was intentionally canceled and will not
-         * continue. - `failed`: The fulfillment could not be completed. Resolve the recorded
-         * reason before creating replacement work. - `scheduled`: The fulfillment is scheduled for
-         * its recorded service or pickup window. - `preparing`: Warehouse or provider preparation
-         * is underway. - `picked`: The assigned items have been picked. - `packed`: The assigned
-         * items have been packed. - `dispatched`: The fulfillment left its origin for delivery or
-         * handoff. - `no_show`: A service appointment was missed. Read outcome for the recorded
-         * reason. Value enum: "pending", "accepted", "on_hold", "in_progress", "ready",
-         * "completed", "canceled", "failed", "scheduled", "preparing", "picked", "packed",
-         * "dispatched", "no_show". status.anyOf[1] (Value): string. Current fulfillment lifecycle
-         * status. Read supported_actions for available transitions. - `pending`: Work has not
-         * started and has not been accepted. Approval may be required before work can begin. -
-         * `accepted`: The provider accepted the fulfillment; work has not started. - `on_hold`:
-         * Work is paused. Release the hold to restore active_hold.previous_status, or use a
-         * supported forward action. - `in_progress`: Work has started and is not yet ready or
-         * complete. - `ready`: The fulfillment is ready for pickup, handoff, or completion. -
-         * `completed`: All fulfillment work completed successfully. - `canceled`: The fulfillment
-         * was intentionally canceled and will not continue. - `failed`: The fulfillment could not
-         * be completed. Resolve the recorded reason before creating replacement work. -
-         * `scheduled`: The fulfillment is scheduled for its recorded service or pickup window. -
-         * `preparing`: Warehouse or provider preparation is underway. - `picked`: The assigned
-         * items have been picked. - `packed`: The assigned items have been packed. - `dispatched`:
-         * The fulfillment left its origin for delivery or handoff. - `no_show`: A service
-         * appointment was missed. Read outcome for the recorded reason. Value enum: "pending",
-         * "accepted", "on_hold", "in_progress", "ready", "completed", "canceled", "failed",
-         * "scheduled", "preparing", "picked", "packed", "dispatched", "no_show". status.anyOf[2]
-         * (Value): null. supported_actions (Optional): Array of string or null. Read-only
-         * lifecycle actions accepted now, based on the fulfillment, its order payment status,
-         * holds, and shipment progress. Empty when none are available. Values name the verb route
-         * with hyphens replaced by underscores. Always present with merchant credentials. [] enum:
-         * "accept", "cancel", "complete", "dispatch", "fail", "hold", "mark_no_show",
-         * "mark_packed", "mark_picked", "mark_preparing", "mark_ready", "release_hold",
-         * "schedule", "start". supported_actions.anyOf[1] (Value): Array of string. Read-only
-         * lifecycle actions accepted now, based on the fulfillment, its order payment status,
-         * holds, and shipment progress. Empty when none are available. Values name the verb route
-         * with hyphens replaced by underscores. Always present with merchant credentials. [] enum:
-         * "accept", "cancel", "complete", "dispatch", "fail", "hold", "mark_no_show",
-         * "mark_packed", "mark_picked", "mark_preparing", "mark_ready", "release_hold",
-         * "schedule", "start". supported_actions.anyOf[1][] (Value): string. Value enum: "accept",
+         * fulfillment; work has not started. - `on_hold`: A status hold paused work. Release it to
+         * restore active_hold.previous_status, or use a supported forward action. Refund holds do
+         * not set this status. - `in_progress`: Work has started and is not yet ready or complete.
+         * - `ready`: The fulfillment is ready for pickup, handoff, or completion. - `completed`:
+         * All fulfillment work completed successfully. - `canceled`: The fulfillment was
+         * intentionally canceled and will not continue. - `failed`: The fulfillment could not be
+         * completed. Resolve the recorded reason before creating replacement work. - `scheduled`:
+         * The fulfillment is scheduled for its recorded service or pickup window. - `preparing`:
+         * Warehouse or provider preparation is underway. - `picked`: The assigned items have been
+         * picked. - `packed`: The assigned items have been packed. - `dispatched`: The fulfillment
+         * left its origin for delivery or handoff. - `no_show`: A service appointment was missed.
+         * Read outcome for the recorded reason. Value enum: "pending", "accepted", "on_hold",
+         * "in_progress", "ready", "completed", "canceled", "failed", "scheduled", "preparing",
+         * "picked", "packed", "dispatched", "no_show". status.anyOf[1] (Value): string. Current
+         * fulfillment lifecycle status. Read supported_actions for available transitions. -
+         * `pending`: Work has not started and has not been accepted. Approval may be required
+         * before work can begin. - `accepted`: The provider accepted the fulfillment; work has not
+         * started. - `on_hold`: A status hold paused work. Release it to restore
+         * active_hold.previous_status, or use a supported forward action. Refund holds do not set
+         * this status. - `in_progress`: Work has started and is not yet ready or complete. -
+         * `ready`: The fulfillment is ready for pickup, handoff, or completion. - `completed`: All
+         * fulfillment work completed successfully. - `canceled`: The fulfillment was intentionally
+         * canceled and will not continue. - `failed`: The fulfillment could not be completed.
+         * Resolve the recorded reason before creating replacement work. - `scheduled`: The
+         * fulfillment is scheduled for its recorded service or pickup window. - `preparing`:
+         * Warehouse or provider preparation is underway. - `picked`: The assigned items have been
+         * picked. - `packed`: The assigned items have been packed. - `dispatched`: The fulfillment
+         * left its origin for delivery or handoff. - `no_show`: A service appointment was missed.
+         * Read outcome for the recorded reason. Value enum: "pending", "accepted", "on_hold",
+         * "in_progress", "ready", "completed", "canceled", "failed", "scheduled", "preparing",
+         * "picked", "packed", "dispatched", "no_show". status.anyOf[2] (Value): null.
+         * supported_actions (Optional): Array of string or null. Read-only lifecycle actions
+         * accepted now, based on the fulfillment, its order payment status, holds, and shipment
+         * progress. Empty when none are available. Values name the verb route with hyphens
+         * replaced by underscores. Always present with merchant credentials. [] enum: "accept",
          * "cancel", "complete", "dispatch", "fail", "hold", "mark_no_show", "mark_packed",
          * "mark_picked", "mark_preparing", "mark_ready", "release_hold", "schedule", "start".
+         * supported_actions.anyOf[1] (Value): Array of string. Read-only lifecycle actions
+         * accepted now, based on the fulfillment, its order payment status, holds, and shipment
+         * progress. Empty when none are available. Values name the verb route with hyphens
+         * replaced by underscores. Always present with merchant credentials. [] enum: "accept",
+         * "cancel", "complete", "dispatch", "fail", "hold", "mark_no_show", "mark_packed",
+         * "mark_picked", "mark_preparing", "mark_ready", "release_hold", "schedule", "start".
+         * supported_actions.anyOf[1][] (Value): string. Value enum: "accept", "cancel",
+         * "complete", "dispatch", "fail", "hold", "mark_no_show", "mark_packed", "mark_picked",
+         * "mark_preparing", "mark_ready", "release_hold", "schedule", "start".
          * supported_actions.anyOf[2] (Value): null. terminal_at (Optional): string or null. When
          * the fulfillment entered a terminal state: completed, canceled, failed, or no_show. This
          * records the state transition; completed_at records completion evidence supplied for the
@@ -4641,26 +4518,27 @@ export type FulfillmentCompletedInstalledMerchantsEvent = (Exclude<PartnerWebhoo
              * Current fulfillment lifecycle status. Read supported_actions for available
              * transitions. - `pending`: Work has not started and has not been accepted. Approval
              * may be required before work can begin. - `accepted`: The provider accepted the
-             * fulfillment; work has not started. - `on_hold`: Work is paused. Release the hold to
-             * restore active_hold.previous_status, or use a supported forward action. -
-             * `in_progress`: Work has started and is not yet ready or complete. - `ready`: The
-             * fulfillment is ready for pickup, handoff, or completion. - `completed`: All
-             * fulfillment work completed successfully. - `canceled`: The fulfillment was
-             * intentionally canceled and will not continue. - `failed`: The fulfillment could not
-             * be completed. Resolve the recorded reason before creating replacement work. -
-             * `scheduled`: The fulfillment is scheduled for its recorded service or pickup window.
-             * - `preparing`: Warehouse or provider preparation is underway. - `picked`: The
-             * assigned items have been picked. - `packed`: The assigned items have been packed. -
-             * `dispatched`: The fulfillment left its origin for delivery or handoff. - `no_show`:
-             * A service appointment was missed. Read outcome for the recorded reason. Value enum:
-             * "pending", "accepted", "on_hold", "in_progress", "ready", "completed", "canceled",
-             * "failed", "scheduled", "preparing", "picked", "packed", "dispatched", "no_show".
-             * anyOf[1] (Value): string. Current fulfillment lifecycle status. Read
-             * supported_actions for available transitions. - `pending`: Work has not started and
-             * has not been accepted. Approval may be required before work can begin. - `accepted`:
-             * The provider accepted the fulfillment; work has not started. - `on_hold`: Work is
-             * paused. Release the hold to restore active_hold.previous_status, or use a supported
-             * forward action. - `in_progress`: Work has started and is not yet ready or complete.
+             * fulfillment; work has not started. - `on_hold`: A status hold paused work. Release
+             * it to restore active_hold.previous_status, or use a supported forward action. Refund
+             * holds do not set this status. - `in_progress`: Work has started and is not yet ready
+             * or complete. - `ready`: The fulfillment is ready for pickup, handoff, or completion.
+             * - `completed`: All fulfillment work completed successfully. - `canceled`: The
+             * fulfillment was intentionally canceled and will not continue. - `failed`: The
+             * fulfillment could not be completed. Resolve the recorded reason before creating
+             * replacement work. - `scheduled`: The fulfillment is scheduled for its recorded
+             * service or pickup window. - `preparing`: Warehouse or provider preparation is
+             * underway. - `picked`: The assigned items have been picked. - `packed`: The assigned
+             * items have been packed. - `dispatched`: The fulfillment left its origin for delivery
+             * or handoff. - `no_show`: A service appointment was missed. Read outcome for the
+             * recorded reason. Value enum: "pending", "accepted", "on_hold", "in_progress",
+             * "ready", "completed", "canceled", "failed", "scheduled", "preparing", "picked",
+             * "packed", "dispatched", "no_show". anyOf[1] (Value): string. Current fulfillment
+             * lifecycle status. Read supported_actions for available transitions. - `pending`:
+             * Work has not started and has not been accepted. Approval may be required before work
+             * can begin. - `accepted`: The provider accepted the fulfillment; work has not
+             * started. - `on_hold`: A status hold paused work. Release it to restore
+             * active_hold.previous_status, or use a supported forward action. Refund holds do not
+             * set this status. - `in_progress`: Work has started and is not yet ready or complete.
              * - `ready`: The fulfillment is ready for pickup, handoff, or completion. -
              * `completed`: All fulfillment work completed successfully. - `canceled`: The
              * fulfillment was intentionally canceled and will not continue. - `failed`: The
@@ -4989,35 +4867,36 @@ export type FulfillmentCompletedMerchantEvent = (Exclude<MerchantWebhookEnvelope
      * null. previous_attributes.status (Optional): string or null. Current fulfillment lifecycle
      * status. Read supported_actions for available transitions. - `pending`: Work has not started
      * and has not been accepted. Approval may be required before work can begin. - `accepted`: The
-     * provider accepted the fulfillment; work has not started. - `on_hold`: Work is paused.
-     * Release the hold to restore active_hold.previous_status, or use a supported forward action.
-     * - `in_progress`: Work has started and is not yet ready or complete. - `ready`: The
-     * fulfillment is ready for pickup, handoff, or completion. - `completed`: All fulfillment work
-     * completed successfully. - `canceled`: The fulfillment was intentionally canceled and will
-     * not continue. - `failed`: The fulfillment could not be completed. Resolve the recorded
-     * reason before creating replacement work. - `scheduled`: The fulfillment is scheduled for its
-     * recorded service or pickup window. - `preparing`: Warehouse or provider preparation is
-     * underway. - `picked`: The assigned items have been picked. - `packed`: The assigned items
-     * have been packed. - `dispatched`: The fulfillment left its origin for delivery or handoff. -
-     * `no_show`: A service appointment was missed. Read outcome for the recorded reason. Value
-     * enum: "pending", "accepted", "on_hold", "in_progress", "ready", "completed", "canceled",
-     * "failed", "scheduled", "preparing", "picked", "packed", "dispatched", "no_show".
-     * previous_attributes.status.anyOf[1] (Value): string. Current fulfillment lifecycle status.
-     * Read supported_actions for available transitions. - `pending`: Work has not started and has
-     * not been accepted. Approval may be required before work can begin. - `accepted`: The
-     * provider accepted the fulfillment; work has not started. - `on_hold`: Work is paused.
-     * Release the hold to restore active_hold.previous_status, or use a supported forward action.
-     * - `in_progress`: Work has started and is not yet ready or complete. - `ready`: The
-     * fulfillment is ready for pickup, handoff, or completion. - `completed`: All fulfillment work
-     * completed successfully. - `canceled`: The fulfillment was intentionally canceled and will
-     * not continue. - `failed`: The fulfillment could not be completed. Resolve the recorded
-     * reason before creating replacement work. - `scheduled`: The fulfillment is scheduled for its
-     * recorded service or pickup window. - `preparing`: Warehouse or provider preparation is
-     * underway. - `picked`: The assigned items have been picked. - `packed`: The assigned items
-     * have been packed. - `dispatched`: The fulfillment left its origin for delivery or handoff. -
-     * `no_show`: A service appointment was missed. Read outcome for the recorded reason. Value
-     * enum: "pending", "accepted", "on_hold", "in_progress", "ready", "completed", "canceled",
-     * "failed", "scheduled", "preparing", "picked", "packed", "dispatched", "no_show".
+     * provider accepted the fulfillment; work has not started. - `on_hold`: A status hold paused
+     * work. Release it to restore active_hold.previous_status, or use a supported forward action.
+     * Refund holds do not set this status. - `in_progress`: Work has started and is not yet ready
+     * or complete. - `ready`: The fulfillment is ready for pickup, handoff, or completion. -
+     * `completed`: All fulfillment work completed successfully. - `canceled`: The fulfillment was
+     * intentionally canceled and will not continue. - `failed`: The fulfillment could not be
+     * completed. Resolve the recorded reason before creating replacement work. - `scheduled`: The
+     * fulfillment is scheduled for its recorded service or pickup window. - `preparing`: Warehouse
+     * or provider preparation is underway. - `picked`: The assigned items have been picked. -
+     * `packed`: The assigned items have been packed. - `dispatched`: The fulfillment left its
+     * origin for delivery or handoff. - `no_show`: A service appointment was missed. Read outcome
+     * for the recorded reason. Value enum: "pending", "accepted", "on_hold", "in_progress",
+     * "ready", "completed", "canceled", "failed", "scheduled", "preparing", "picked", "packed",
+     * "dispatched", "no_show". previous_attributes.status.anyOf[1] (Value): string. Current
+     * fulfillment lifecycle status. Read supported_actions for available transitions. - `pending`:
+     * Work has not started and has not been accepted. Approval may be required before work can
+     * begin. - `accepted`: The provider accepted the fulfillment; work has not started. -
+     * `on_hold`: A status hold paused work. Release it to restore active_hold.previous_status, or
+     * use a supported forward action. Refund holds do not set this status. - `in_progress`: Work
+     * has started and is not yet ready or complete. - `ready`: The fulfillment is ready for
+     * pickup, handoff, or completion. - `completed`: All fulfillment work completed successfully.
+     * - `canceled`: The fulfillment was intentionally canceled and will not continue. - `failed`:
+     * The fulfillment could not be completed. Resolve the recorded reason before creating
+     * replacement work. - `scheduled`: The fulfillment is scheduled for its recorded service or
+     * pickup window. - `preparing`: Warehouse or provider preparation is underway. - `picked`: The
+     * assigned items have been picked. - `packed`: The assigned items have been packed. -
+     * `dispatched`: The fulfillment left its origin for delivery or handoff. - `no_show`: A
+     * service appointment was missed. Read outcome for the recorded reason. Value enum: "pending",
+     * "accepted", "on_hold", "in_progress", "ready", "completed", "canceled", "failed",
+     * "scheduled", "preparing", "picked", "packed", "dispatched", "no_show".
      * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.supported_actions
      * (Optional): Array of string or null. Read-only lifecycle actions accepted now, based on the
      * fulfillment, its order payment status, holds, and shipment progress. Empty when none are
@@ -5227,51 +5106,52 @@ export type FulfillmentCompletedMerchantEvent = (Exclude<MerchantWebhookEnvelope
          * (Optional): string or null. Current fulfillment lifecycle status. Read supported_actions
          * for available transitions. - `pending`: Work has not started and has not been accepted.
          * Approval may be required before work can begin. - `accepted`: The provider accepted the
-         * fulfillment; work has not started. - `on_hold`: Work is paused. Release the hold to
-         * restore active_hold.previous_status, or use a supported forward action. - `in_progress`:
-         * Work has started and is not yet ready or complete. - `ready`: The fulfillment is ready
-         * for pickup, handoff, or completion. - `completed`: All fulfillment work completed
-         * successfully. - `canceled`: The fulfillment was intentionally canceled and will not
-         * continue. - `failed`: The fulfillment could not be completed. Resolve the recorded
-         * reason before creating replacement work. - `scheduled`: The fulfillment is scheduled for
-         * its recorded service or pickup window. - `preparing`: Warehouse or provider preparation
-         * is underway. - `picked`: The assigned items have been picked. - `packed`: The assigned
-         * items have been packed. - `dispatched`: The fulfillment left its origin for delivery or
-         * handoff. - `no_show`: A service appointment was missed. Read outcome for the recorded
-         * reason. Value enum: "pending", "accepted", "on_hold", "in_progress", "ready",
-         * "completed", "canceled", "failed", "scheduled", "preparing", "picked", "packed",
-         * "dispatched", "no_show". status.anyOf[1] (Value): string. Current fulfillment lifecycle
-         * status. Read supported_actions for available transitions. - `pending`: Work has not
-         * started and has not been accepted. Approval may be required before work can begin. -
-         * `accepted`: The provider accepted the fulfillment; work has not started. - `on_hold`:
-         * Work is paused. Release the hold to restore active_hold.previous_status, or use a
-         * supported forward action. - `in_progress`: Work has started and is not yet ready or
-         * complete. - `ready`: The fulfillment is ready for pickup, handoff, or completion. -
-         * `completed`: All fulfillment work completed successfully. - `canceled`: The fulfillment
-         * was intentionally canceled and will not continue. - `failed`: The fulfillment could not
-         * be completed. Resolve the recorded reason before creating replacement work. -
-         * `scheduled`: The fulfillment is scheduled for its recorded service or pickup window. -
-         * `preparing`: Warehouse or provider preparation is underway. - `picked`: The assigned
-         * items have been picked. - `packed`: The assigned items have been packed. - `dispatched`:
-         * The fulfillment left its origin for delivery or handoff. - `no_show`: A service
-         * appointment was missed. Read outcome for the recorded reason. Value enum: "pending",
-         * "accepted", "on_hold", "in_progress", "ready", "completed", "canceled", "failed",
-         * "scheduled", "preparing", "picked", "packed", "dispatched", "no_show". status.anyOf[2]
-         * (Value): null. supported_actions (Optional): Array of string or null. Read-only
-         * lifecycle actions accepted now, based on the fulfillment, its order payment status,
-         * holds, and shipment progress. Empty when none are available. Values name the verb route
-         * with hyphens replaced by underscores. Always present with merchant credentials. [] enum:
-         * "accept", "cancel", "complete", "dispatch", "fail", "hold", "mark_no_show",
-         * "mark_packed", "mark_picked", "mark_preparing", "mark_ready", "release_hold",
-         * "schedule", "start". supported_actions.anyOf[1] (Value): Array of string. Read-only
-         * lifecycle actions accepted now, based on the fulfillment, its order payment status,
-         * holds, and shipment progress. Empty when none are available. Values name the verb route
-         * with hyphens replaced by underscores. Always present with merchant credentials. [] enum:
-         * "accept", "cancel", "complete", "dispatch", "fail", "hold", "mark_no_show",
-         * "mark_packed", "mark_picked", "mark_preparing", "mark_ready", "release_hold",
-         * "schedule", "start". supported_actions.anyOf[1][] (Value): string. Value enum: "accept",
+         * fulfillment; work has not started. - `on_hold`: A status hold paused work. Release it to
+         * restore active_hold.previous_status, or use a supported forward action. Refund holds do
+         * not set this status. - `in_progress`: Work has started and is not yet ready or complete.
+         * - `ready`: The fulfillment is ready for pickup, handoff, or completion. - `completed`:
+         * All fulfillment work completed successfully. - `canceled`: The fulfillment was
+         * intentionally canceled and will not continue. - `failed`: The fulfillment could not be
+         * completed. Resolve the recorded reason before creating replacement work. - `scheduled`:
+         * The fulfillment is scheduled for its recorded service or pickup window. - `preparing`:
+         * Warehouse or provider preparation is underway. - `picked`: The assigned items have been
+         * picked. - `packed`: The assigned items have been packed. - `dispatched`: The fulfillment
+         * left its origin for delivery or handoff. - `no_show`: A service appointment was missed.
+         * Read outcome for the recorded reason. Value enum: "pending", "accepted", "on_hold",
+         * "in_progress", "ready", "completed", "canceled", "failed", "scheduled", "preparing",
+         * "picked", "packed", "dispatched", "no_show". status.anyOf[1] (Value): string. Current
+         * fulfillment lifecycle status. Read supported_actions for available transitions. -
+         * `pending`: Work has not started and has not been accepted. Approval may be required
+         * before work can begin. - `accepted`: The provider accepted the fulfillment; work has not
+         * started. - `on_hold`: A status hold paused work. Release it to restore
+         * active_hold.previous_status, or use a supported forward action. Refund holds do not set
+         * this status. - `in_progress`: Work has started and is not yet ready or complete. -
+         * `ready`: The fulfillment is ready for pickup, handoff, or completion. - `completed`: All
+         * fulfillment work completed successfully. - `canceled`: The fulfillment was intentionally
+         * canceled and will not continue. - `failed`: The fulfillment could not be completed.
+         * Resolve the recorded reason before creating replacement work. - `scheduled`: The
+         * fulfillment is scheduled for its recorded service or pickup window. - `preparing`:
+         * Warehouse or provider preparation is underway. - `picked`: The assigned items have been
+         * picked. - `packed`: The assigned items have been packed. - `dispatched`: The fulfillment
+         * left its origin for delivery or handoff. - `no_show`: A service appointment was missed.
+         * Read outcome for the recorded reason. Value enum: "pending", "accepted", "on_hold",
+         * "in_progress", "ready", "completed", "canceled", "failed", "scheduled", "preparing",
+         * "picked", "packed", "dispatched", "no_show". status.anyOf[2] (Value): null.
+         * supported_actions (Optional): Array of string or null. Read-only lifecycle actions
+         * accepted now, based on the fulfillment, its order payment status, holds, and shipment
+         * progress. Empty when none are available. Values name the verb route with hyphens
+         * replaced by underscores. Always present with merchant credentials. [] enum: "accept",
          * "cancel", "complete", "dispatch", "fail", "hold", "mark_no_show", "mark_packed",
          * "mark_picked", "mark_preparing", "mark_ready", "release_hold", "schedule", "start".
+         * supported_actions.anyOf[1] (Value): Array of string. Read-only lifecycle actions
+         * accepted now, based on the fulfillment, its order payment status, holds, and shipment
+         * progress. Empty when none are available. Values name the verb route with hyphens
+         * replaced by underscores. Always present with merchant credentials. [] enum: "accept",
+         * "cancel", "complete", "dispatch", "fail", "hold", "mark_no_show", "mark_packed",
+         * "mark_picked", "mark_preparing", "mark_ready", "release_hold", "schedule", "start".
+         * supported_actions.anyOf[1][] (Value): string. Value enum: "accept", "cancel",
+         * "complete", "dispatch", "fail", "hold", "mark_no_show", "mark_packed", "mark_picked",
+         * "mark_preparing", "mark_ready", "release_hold", "schedule", "start".
          * supported_actions.anyOf[2] (Value): null. terminal_at (Optional): string or null. When
          * the fulfillment entered a terminal state: completed, canceled, failed, or no_show. This
          * records the state transition; completed_at records completion evidence supplied for the
@@ -5535,26 +5415,27 @@ export type FulfillmentCompletedMerchantEvent = (Exclude<MerchantWebhookEnvelope
              * Current fulfillment lifecycle status. Read supported_actions for available
              * transitions. - `pending`: Work has not started and has not been accepted. Approval
              * may be required before work can begin. - `accepted`: The provider accepted the
-             * fulfillment; work has not started. - `on_hold`: Work is paused. Release the hold to
-             * restore active_hold.previous_status, or use a supported forward action. -
-             * `in_progress`: Work has started and is not yet ready or complete. - `ready`: The
-             * fulfillment is ready for pickup, handoff, or completion. - `completed`: All
-             * fulfillment work completed successfully. - `canceled`: The fulfillment was
-             * intentionally canceled and will not continue. - `failed`: The fulfillment could not
-             * be completed. Resolve the recorded reason before creating replacement work. -
-             * `scheduled`: The fulfillment is scheduled for its recorded service or pickup window.
-             * - `preparing`: Warehouse or provider preparation is underway. - `picked`: The
-             * assigned items have been picked. - `packed`: The assigned items have been packed. -
-             * `dispatched`: The fulfillment left its origin for delivery or handoff. - `no_show`:
-             * A service appointment was missed. Read outcome for the recorded reason. Value enum:
-             * "pending", "accepted", "on_hold", "in_progress", "ready", "completed", "canceled",
-             * "failed", "scheduled", "preparing", "picked", "packed", "dispatched", "no_show".
-             * anyOf[1] (Value): string. Current fulfillment lifecycle status. Read
-             * supported_actions for available transitions. - `pending`: Work has not started and
-             * has not been accepted. Approval may be required before work can begin. - `accepted`:
-             * The provider accepted the fulfillment; work has not started. - `on_hold`: Work is
-             * paused. Release the hold to restore active_hold.previous_status, or use a supported
-             * forward action. - `in_progress`: Work has started and is not yet ready or complete.
+             * fulfillment; work has not started. - `on_hold`: A status hold paused work. Release
+             * it to restore active_hold.previous_status, or use a supported forward action. Refund
+             * holds do not set this status. - `in_progress`: Work has started and is not yet ready
+             * or complete. - `ready`: The fulfillment is ready for pickup, handoff, or completion.
+             * - `completed`: All fulfillment work completed successfully. - `canceled`: The
+             * fulfillment was intentionally canceled and will not continue. - `failed`: The
+             * fulfillment could not be completed. Resolve the recorded reason before creating
+             * replacement work. - `scheduled`: The fulfillment is scheduled for its recorded
+             * service or pickup window. - `preparing`: Warehouse or provider preparation is
+             * underway. - `picked`: The assigned items have been picked. - `packed`: The assigned
+             * items have been packed. - `dispatched`: The fulfillment left its origin for delivery
+             * or handoff. - `no_show`: A service appointment was missed. Read outcome for the
+             * recorded reason. Value enum: "pending", "accepted", "on_hold", "in_progress",
+             * "ready", "completed", "canceled", "failed", "scheduled", "preparing", "picked",
+             * "packed", "dispatched", "no_show". anyOf[1] (Value): string. Current fulfillment
+             * lifecycle status. Read supported_actions for available transitions. - `pending`:
+             * Work has not started and has not been accepted. Approval may be required before work
+             * can begin. - `accepted`: The provider accepted the fulfillment; work has not
+             * started. - `on_hold`: A status hold paused work. Release it to restore
+             * active_hold.previous_status, or use a supported forward action. Refund holds do not
+             * set this status. - `in_progress`: Work has started and is not yet ready or complete.
              * - `ready`: The fulfillment is ready for pickup, handoff, or completion. -
              * `completed`: All fulfillment work completed successfully. - `canceled`: The
              * fulfillment was intentionally canceled and will not continue. - `failed`: The
@@ -7351,35 +7232,36 @@ export type FulfillmentFailedInstalledMerchantsEvent = (Exclude<PartnerWebhookEn
      * null. previous_attributes.status (Optional): string or null. Current fulfillment lifecycle
      * status. Read supported_actions for available transitions. - `pending`: Work has not started
      * and has not been accepted. Approval may be required before work can begin. - `accepted`: The
-     * provider accepted the fulfillment; work has not started. - `on_hold`: Work is paused.
-     * Release the hold to restore active_hold.previous_status, or use a supported forward action.
-     * - `in_progress`: Work has started and is not yet ready or complete. - `ready`: The
-     * fulfillment is ready for pickup, handoff, or completion. - `completed`: All fulfillment work
-     * completed successfully. - `canceled`: The fulfillment was intentionally canceled and will
-     * not continue. - `failed`: The fulfillment could not be completed. Resolve the recorded
-     * reason before creating replacement work. - `scheduled`: The fulfillment is scheduled for its
-     * recorded service or pickup window. - `preparing`: Warehouse or provider preparation is
-     * underway. - `picked`: The assigned items have been picked. - `packed`: The assigned items
-     * have been packed. - `dispatched`: The fulfillment left its origin for delivery or handoff. -
-     * `no_show`: A service appointment was missed. Read outcome for the recorded reason. Value
-     * enum: "pending", "accepted", "on_hold", "in_progress", "ready", "completed", "canceled",
-     * "failed", "scheduled", "preparing", "picked", "packed", "dispatched", "no_show".
-     * previous_attributes.status.anyOf[1] (Value): string. Current fulfillment lifecycle status.
-     * Read supported_actions for available transitions. - `pending`: Work has not started and has
-     * not been accepted. Approval may be required before work can begin. - `accepted`: The
-     * provider accepted the fulfillment; work has not started. - `on_hold`: Work is paused.
-     * Release the hold to restore active_hold.previous_status, or use a supported forward action.
-     * - `in_progress`: Work has started and is not yet ready or complete. - `ready`: The
-     * fulfillment is ready for pickup, handoff, or completion. - `completed`: All fulfillment work
-     * completed successfully. - `canceled`: The fulfillment was intentionally canceled and will
-     * not continue. - `failed`: The fulfillment could not be completed. Resolve the recorded
-     * reason before creating replacement work. - `scheduled`: The fulfillment is scheduled for its
-     * recorded service or pickup window. - `preparing`: Warehouse or provider preparation is
-     * underway. - `picked`: The assigned items have been picked. - `packed`: The assigned items
-     * have been packed. - `dispatched`: The fulfillment left its origin for delivery or handoff. -
-     * `no_show`: A service appointment was missed. Read outcome for the recorded reason. Value
-     * enum: "pending", "accepted", "on_hold", "in_progress", "ready", "completed", "canceled",
-     * "failed", "scheduled", "preparing", "picked", "packed", "dispatched", "no_show".
+     * provider accepted the fulfillment; work has not started. - `on_hold`: A status hold paused
+     * work. Release it to restore active_hold.previous_status, or use a supported forward action.
+     * Refund holds do not set this status. - `in_progress`: Work has started and is not yet ready
+     * or complete. - `ready`: The fulfillment is ready for pickup, handoff, or completion. -
+     * `completed`: All fulfillment work completed successfully. - `canceled`: The fulfillment was
+     * intentionally canceled and will not continue. - `failed`: The fulfillment could not be
+     * completed. Resolve the recorded reason before creating replacement work. - `scheduled`: The
+     * fulfillment is scheduled for its recorded service or pickup window. - `preparing`: Warehouse
+     * or provider preparation is underway. - `picked`: The assigned items have been picked. -
+     * `packed`: The assigned items have been packed. - `dispatched`: The fulfillment left its
+     * origin for delivery or handoff. - `no_show`: A service appointment was missed. Read outcome
+     * for the recorded reason. Value enum: "pending", "accepted", "on_hold", "in_progress",
+     * "ready", "completed", "canceled", "failed", "scheduled", "preparing", "picked", "packed",
+     * "dispatched", "no_show". previous_attributes.status.anyOf[1] (Value): string. Current
+     * fulfillment lifecycle status. Read supported_actions for available transitions. - `pending`:
+     * Work has not started and has not been accepted. Approval may be required before work can
+     * begin. - `accepted`: The provider accepted the fulfillment; work has not started. -
+     * `on_hold`: A status hold paused work. Release it to restore active_hold.previous_status, or
+     * use a supported forward action. Refund holds do not set this status. - `in_progress`: Work
+     * has started and is not yet ready or complete. - `ready`: The fulfillment is ready for
+     * pickup, handoff, or completion. - `completed`: All fulfillment work completed successfully.
+     * - `canceled`: The fulfillment was intentionally canceled and will not continue. - `failed`:
+     * The fulfillment could not be completed. Resolve the recorded reason before creating
+     * replacement work. - `scheduled`: The fulfillment is scheduled for its recorded service or
+     * pickup window. - `preparing`: Warehouse or provider preparation is underway. - `picked`: The
+     * assigned items have been picked. - `packed`: The assigned items have been packed. -
+     * `dispatched`: The fulfillment left its origin for delivery or handoff. - `no_show`: A
+     * service appointment was missed. Read outcome for the recorded reason. Value enum: "pending",
+     * "accepted", "on_hold", "in_progress", "ready", "completed", "canceled", "failed",
+     * "scheduled", "preparing", "picked", "packed", "dispatched", "no_show".
      * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.supported_actions
      * (Optional): Array of string or null. Read-only lifecycle actions accepted now, based on the
      * fulfillment, its order payment status, holds, and shipment progress. Empty when none are
@@ -7589,51 +7471,52 @@ export type FulfillmentFailedInstalledMerchantsEvent = (Exclude<PartnerWebhookEn
          * (Optional): string or null. Current fulfillment lifecycle status. Read supported_actions
          * for available transitions. - `pending`: Work has not started and has not been accepted.
          * Approval may be required before work can begin. - `accepted`: The provider accepted the
-         * fulfillment; work has not started. - `on_hold`: Work is paused. Release the hold to
-         * restore active_hold.previous_status, or use a supported forward action. - `in_progress`:
-         * Work has started and is not yet ready or complete. - `ready`: The fulfillment is ready
-         * for pickup, handoff, or completion. - `completed`: All fulfillment work completed
-         * successfully. - `canceled`: The fulfillment was intentionally canceled and will not
-         * continue. - `failed`: The fulfillment could not be completed. Resolve the recorded
-         * reason before creating replacement work. - `scheduled`: The fulfillment is scheduled for
-         * its recorded service or pickup window. - `preparing`: Warehouse or provider preparation
-         * is underway. - `picked`: The assigned items have been picked. - `packed`: The assigned
-         * items have been packed. - `dispatched`: The fulfillment left its origin for delivery or
-         * handoff. - `no_show`: A service appointment was missed. Read outcome for the recorded
-         * reason. Value enum: "pending", "accepted", "on_hold", "in_progress", "ready",
-         * "completed", "canceled", "failed", "scheduled", "preparing", "picked", "packed",
-         * "dispatched", "no_show". status.anyOf[1] (Value): string. Current fulfillment lifecycle
-         * status. Read supported_actions for available transitions. - `pending`: Work has not
-         * started and has not been accepted. Approval may be required before work can begin. -
-         * `accepted`: The provider accepted the fulfillment; work has not started. - `on_hold`:
-         * Work is paused. Release the hold to restore active_hold.previous_status, or use a
-         * supported forward action. - `in_progress`: Work has started and is not yet ready or
-         * complete. - `ready`: The fulfillment is ready for pickup, handoff, or completion. -
-         * `completed`: All fulfillment work completed successfully. - `canceled`: The fulfillment
-         * was intentionally canceled and will not continue. - `failed`: The fulfillment could not
-         * be completed. Resolve the recorded reason before creating replacement work. -
-         * `scheduled`: The fulfillment is scheduled for its recorded service or pickup window. -
-         * `preparing`: Warehouse or provider preparation is underway. - `picked`: The assigned
-         * items have been picked. - `packed`: The assigned items have been packed. - `dispatched`:
-         * The fulfillment left its origin for delivery or handoff. - `no_show`: A service
-         * appointment was missed. Read outcome for the recorded reason. Value enum: "pending",
-         * "accepted", "on_hold", "in_progress", "ready", "completed", "canceled", "failed",
-         * "scheduled", "preparing", "picked", "packed", "dispatched", "no_show". status.anyOf[2]
-         * (Value): null. supported_actions (Optional): Array of string or null. Read-only
-         * lifecycle actions accepted now, based on the fulfillment, its order payment status,
-         * holds, and shipment progress. Empty when none are available. Values name the verb route
-         * with hyphens replaced by underscores. Always present with merchant credentials. [] enum:
-         * "accept", "cancel", "complete", "dispatch", "fail", "hold", "mark_no_show",
-         * "mark_packed", "mark_picked", "mark_preparing", "mark_ready", "release_hold",
-         * "schedule", "start". supported_actions.anyOf[1] (Value): Array of string. Read-only
-         * lifecycle actions accepted now, based on the fulfillment, its order payment status,
-         * holds, and shipment progress. Empty when none are available. Values name the verb route
-         * with hyphens replaced by underscores. Always present with merchant credentials. [] enum:
-         * "accept", "cancel", "complete", "dispatch", "fail", "hold", "mark_no_show",
-         * "mark_packed", "mark_picked", "mark_preparing", "mark_ready", "release_hold",
-         * "schedule", "start". supported_actions.anyOf[1][] (Value): string. Value enum: "accept",
+         * fulfillment; work has not started. - `on_hold`: A status hold paused work. Release it to
+         * restore active_hold.previous_status, or use a supported forward action. Refund holds do
+         * not set this status. - `in_progress`: Work has started and is not yet ready or complete.
+         * - `ready`: The fulfillment is ready for pickup, handoff, or completion. - `completed`:
+         * All fulfillment work completed successfully. - `canceled`: The fulfillment was
+         * intentionally canceled and will not continue. - `failed`: The fulfillment could not be
+         * completed. Resolve the recorded reason before creating replacement work. - `scheduled`:
+         * The fulfillment is scheduled for its recorded service or pickup window. - `preparing`:
+         * Warehouse or provider preparation is underway. - `picked`: The assigned items have been
+         * picked. - `packed`: The assigned items have been packed. - `dispatched`: The fulfillment
+         * left its origin for delivery or handoff. - `no_show`: A service appointment was missed.
+         * Read outcome for the recorded reason. Value enum: "pending", "accepted", "on_hold",
+         * "in_progress", "ready", "completed", "canceled", "failed", "scheduled", "preparing",
+         * "picked", "packed", "dispatched", "no_show". status.anyOf[1] (Value): string. Current
+         * fulfillment lifecycle status. Read supported_actions for available transitions. -
+         * `pending`: Work has not started and has not been accepted. Approval may be required
+         * before work can begin. - `accepted`: The provider accepted the fulfillment; work has not
+         * started. - `on_hold`: A status hold paused work. Release it to restore
+         * active_hold.previous_status, or use a supported forward action. Refund holds do not set
+         * this status. - `in_progress`: Work has started and is not yet ready or complete. -
+         * `ready`: The fulfillment is ready for pickup, handoff, or completion. - `completed`: All
+         * fulfillment work completed successfully. - `canceled`: The fulfillment was intentionally
+         * canceled and will not continue. - `failed`: The fulfillment could not be completed.
+         * Resolve the recorded reason before creating replacement work. - `scheduled`: The
+         * fulfillment is scheduled for its recorded service or pickup window. - `preparing`:
+         * Warehouse or provider preparation is underway. - `picked`: The assigned items have been
+         * picked. - `packed`: The assigned items have been packed. - `dispatched`: The fulfillment
+         * left its origin for delivery or handoff. - `no_show`: A service appointment was missed.
+         * Read outcome for the recorded reason. Value enum: "pending", "accepted", "on_hold",
+         * "in_progress", "ready", "completed", "canceled", "failed", "scheduled", "preparing",
+         * "picked", "packed", "dispatched", "no_show". status.anyOf[2] (Value): null.
+         * supported_actions (Optional): Array of string or null. Read-only lifecycle actions
+         * accepted now, based on the fulfillment, its order payment status, holds, and shipment
+         * progress. Empty when none are available. Values name the verb route with hyphens
+         * replaced by underscores. Always present with merchant credentials. [] enum: "accept",
          * "cancel", "complete", "dispatch", "fail", "hold", "mark_no_show", "mark_packed",
          * "mark_picked", "mark_preparing", "mark_ready", "release_hold", "schedule", "start".
+         * supported_actions.anyOf[1] (Value): Array of string. Read-only lifecycle actions
+         * accepted now, based on the fulfillment, its order payment status, holds, and shipment
+         * progress. Empty when none are available. Values name the verb route with hyphens
+         * replaced by underscores. Always present with merchant credentials. [] enum: "accept",
+         * "cancel", "complete", "dispatch", "fail", "hold", "mark_no_show", "mark_packed",
+         * "mark_picked", "mark_preparing", "mark_ready", "release_hold", "schedule", "start".
+         * supported_actions.anyOf[1][] (Value): string. Value enum: "accept", "cancel",
+         * "complete", "dispatch", "fail", "hold", "mark_no_show", "mark_packed", "mark_picked",
+         * "mark_preparing", "mark_ready", "release_hold", "schedule", "start".
          * supported_actions.anyOf[2] (Value): null. terminal_at (Optional): string or null. When
          * the fulfillment entered a terminal state: completed, canceled, failed, or no_show. This
          * records the state transition; completed_at records completion evidence supplied for the
@@ -7897,26 +7780,27 @@ export type FulfillmentFailedInstalledMerchantsEvent = (Exclude<PartnerWebhookEn
              * Current fulfillment lifecycle status. Read supported_actions for available
              * transitions. - `pending`: Work has not started and has not been accepted. Approval
              * may be required before work can begin. - `accepted`: The provider accepted the
-             * fulfillment; work has not started. - `on_hold`: Work is paused. Release the hold to
-             * restore active_hold.previous_status, or use a supported forward action. -
-             * `in_progress`: Work has started and is not yet ready or complete. - `ready`: The
-             * fulfillment is ready for pickup, handoff, or completion. - `completed`: All
-             * fulfillment work completed successfully. - `canceled`: The fulfillment was
-             * intentionally canceled and will not continue. - `failed`: The fulfillment could not
-             * be completed. Resolve the recorded reason before creating replacement work. -
-             * `scheduled`: The fulfillment is scheduled for its recorded service or pickup window.
-             * - `preparing`: Warehouse or provider preparation is underway. - `picked`: The
-             * assigned items have been picked. - `packed`: The assigned items have been packed. -
-             * `dispatched`: The fulfillment left its origin for delivery or handoff. - `no_show`:
-             * A service appointment was missed. Read outcome for the recorded reason. Value enum:
-             * "pending", "accepted", "on_hold", "in_progress", "ready", "completed", "canceled",
-             * "failed", "scheduled", "preparing", "picked", "packed", "dispatched", "no_show".
-             * anyOf[1] (Value): string. Current fulfillment lifecycle status. Read
-             * supported_actions for available transitions. - `pending`: Work has not started and
-             * has not been accepted. Approval may be required before work can begin. - `accepted`:
-             * The provider accepted the fulfillment; work has not started. - `on_hold`: Work is
-             * paused. Release the hold to restore active_hold.previous_status, or use a supported
-             * forward action. - `in_progress`: Work has started and is not yet ready or complete.
+             * fulfillment; work has not started. - `on_hold`: A status hold paused work. Release
+             * it to restore active_hold.previous_status, or use a supported forward action. Refund
+             * holds do not set this status. - `in_progress`: Work has started and is not yet ready
+             * or complete. - `ready`: The fulfillment is ready for pickup, handoff, or completion.
+             * - `completed`: All fulfillment work completed successfully. - `canceled`: The
+             * fulfillment was intentionally canceled and will not continue. - `failed`: The
+             * fulfillment could not be completed. Resolve the recorded reason before creating
+             * replacement work. - `scheduled`: The fulfillment is scheduled for its recorded
+             * service or pickup window. - `preparing`: Warehouse or provider preparation is
+             * underway. - `picked`: The assigned items have been picked. - `packed`: The assigned
+             * items have been packed. - `dispatched`: The fulfillment left its origin for delivery
+             * or handoff. - `no_show`: A service appointment was missed. Read outcome for the
+             * recorded reason. Value enum: "pending", "accepted", "on_hold", "in_progress",
+             * "ready", "completed", "canceled", "failed", "scheduled", "preparing", "picked",
+             * "packed", "dispatched", "no_show". anyOf[1] (Value): string. Current fulfillment
+             * lifecycle status. Read supported_actions for available transitions. - `pending`:
+             * Work has not started and has not been accepted. Approval may be required before work
+             * can begin. - `accepted`: The provider accepted the fulfillment; work has not
+             * started. - `on_hold`: A status hold paused work. Release it to restore
+             * active_hold.previous_status, or use a supported forward action. Refund holds do not
+             * set this status. - `in_progress`: Work has started and is not yet ready or complete.
              * - `ready`: The fulfillment is ready for pickup, handoff, or completion. -
              * `completed`: All fulfillment work completed successfully. - `canceled`: The
              * fulfillment was intentionally canceled and will not continue. - `failed`: The
@@ -8245,35 +8129,36 @@ export type FulfillmentFailedMerchantEvent = (Exclude<MerchantWebhookEnvelope & 
      * null. previous_attributes.status (Optional): string or null. Current fulfillment lifecycle
      * status. Read supported_actions for available transitions. - `pending`: Work has not started
      * and has not been accepted. Approval may be required before work can begin. - `accepted`: The
-     * provider accepted the fulfillment; work has not started. - `on_hold`: Work is paused.
-     * Release the hold to restore active_hold.previous_status, or use a supported forward action.
-     * - `in_progress`: Work has started and is not yet ready or complete. - `ready`: The
-     * fulfillment is ready for pickup, handoff, or completion. - `completed`: All fulfillment work
-     * completed successfully. - `canceled`: The fulfillment was intentionally canceled and will
-     * not continue. - `failed`: The fulfillment could not be completed. Resolve the recorded
-     * reason before creating replacement work. - `scheduled`: The fulfillment is scheduled for its
-     * recorded service or pickup window. - `preparing`: Warehouse or provider preparation is
-     * underway. - `picked`: The assigned items have been picked. - `packed`: The assigned items
-     * have been packed. - `dispatched`: The fulfillment left its origin for delivery or handoff. -
-     * `no_show`: A service appointment was missed. Read outcome for the recorded reason. Value
-     * enum: "pending", "accepted", "on_hold", "in_progress", "ready", "completed", "canceled",
-     * "failed", "scheduled", "preparing", "picked", "packed", "dispatched", "no_show".
-     * previous_attributes.status.anyOf[1] (Value): string. Current fulfillment lifecycle status.
-     * Read supported_actions for available transitions. - `pending`: Work has not started and has
-     * not been accepted. Approval may be required before work can begin. - `accepted`: The
-     * provider accepted the fulfillment; work has not started. - `on_hold`: Work is paused.
-     * Release the hold to restore active_hold.previous_status, or use a supported forward action.
-     * - `in_progress`: Work has started and is not yet ready or complete. - `ready`: The
-     * fulfillment is ready for pickup, handoff, or completion. - `completed`: All fulfillment work
-     * completed successfully. - `canceled`: The fulfillment was intentionally canceled and will
-     * not continue. - `failed`: The fulfillment could not be completed. Resolve the recorded
-     * reason before creating replacement work. - `scheduled`: The fulfillment is scheduled for its
-     * recorded service or pickup window. - `preparing`: Warehouse or provider preparation is
-     * underway. - `picked`: The assigned items have been picked. - `packed`: The assigned items
-     * have been packed. - `dispatched`: The fulfillment left its origin for delivery or handoff. -
-     * `no_show`: A service appointment was missed. Read outcome for the recorded reason. Value
-     * enum: "pending", "accepted", "on_hold", "in_progress", "ready", "completed", "canceled",
-     * "failed", "scheduled", "preparing", "picked", "packed", "dispatched", "no_show".
+     * provider accepted the fulfillment; work has not started. - `on_hold`: A status hold paused
+     * work. Release it to restore active_hold.previous_status, or use a supported forward action.
+     * Refund holds do not set this status. - `in_progress`: Work has started and is not yet ready
+     * or complete. - `ready`: The fulfillment is ready for pickup, handoff, or completion. -
+     * `completed`: All fulfillment work completed successfully. - `canceled`: The fulfillment was
+     * intentionally canceled and will not continue. - `failed`: The fulfillment could not be
+     * completed. Resolve the recorded reason before creating replacement work. - `scheduled`: The
+     * fulfillment is scheduled for its recorded service or pickup window. - `preparing`: Warehouse
+     * or provider preparation is underway. - `picked`: The assigned items have been picked. -
+     * `packed`: The assigned items have been packed. - `dispatched`: The fulfillment left its
+     * origin for delivery or handoff. - `no_show`: A service appointment was missed. Read outcome
+     * for the recorded reason. Value enum: "pending", "accepted", "on_hold", "in_progress",
+     * "ready", "completed", "canceled", "failed", "scheduled", "preparing", "picked", "packed",
+     * "dispatched", "no_show". previous_attributes.status.anyOf[1] (Value): string. Current
+     * fulfillment lifecycle status. Read supported_actions for available transitions. - `pending`:
+     * Work has not started and has not been accepted. Approval may be required before work can
+     * begin. - `accepted`: The provider accepted the fulfillment; work has not started. -
+     * `on_hold`: A status hold paused work. Release it to restore active_hold.previous_status, or
+     * use a supported forward action. Refund holds do not set this status. - `in_progress`: Work
+     * has started and is not yet ready or complete. - `ready`: The fulfillment is ready for
+     * pickup, handoff, or completion. - `completed`: All fulfillment work completed successfully.
+     * - `canceled`: The fulfillment was intentionally canceled and will not continue. - `failed`:
+     * The fulfillment could not be completed. Resolve the recorded reason before creating
+     * replacement work. - `scheduled`: The fulfillment is scheduled for its recorded service or
+     * pickup window. - `preparing`: Warehouse or provider preparation is underway. - `picked`: The
+     * assigned items have been picked. - `packed`: The assigned items have been packed. -
+     * `dispatched`: The fulfillment left its origin for delivery or handoff. - `no_show`: A
+     * service appointment was missed. Read outcome for the recorded reason. Value enum: "pending",
+     * "accepted", "on_hold", "in_progress", "ready", "completed", "canceled", "failed",
+     * "scheduled", "preparing", "picked", "packed", "dispatched", "no_show".
      * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.supported_actions
      * (Optional): Array of string or null. Read-only lifecycle actions accepted now, based on the
      * fulfillment, its order payment status, holds, and shipment progress. Empty when none are
@@ -8483,51 +8368,52 @@ export type FulfillmentFailedMerchantEvent = (Exclude<MerchantWebhookEnvelope & 
          * (Optional): string or null. Current fulfillment lifecycle status. Read supported_actions
          * for available transitions. - `pending`: Work has not started and has not been accepted.
          * Approval may be required before work can begin. - `accepted`: The provider accepted the
-         * fulfillment; work has not started. - `on_hold`: Work is paused. Release the hold to
-         * restore active_hold.previous_status, or use a supported forward action. - `in_progress`:
-         * Work has started and is not yet ready or complete. - `ready`: The fulfillment is ready
-         * for pickup, handoff, or completion. - `completed`: All fulfillment work completed
-         * successfully. - `canceled`: The fulfillment was intentionally canceled and will not
-         * continue. - `failed`: The fulfillment could not be completed. Resolve the recorded
-         * reason before creating replacement work. - `scheduled`: The fulfillment is scheduled for
-         * its recorded service or pickup window. - `preparing`: Warehouse or provider preparation
-         * is underway. - `picked`: The assigned items have been picked. - `packed`: The assigned
-         * items have been packed. - `dispatched`: The fulfillment left its origin for delivery or
-         * handoff. - `no_show`: A service appointment was missed. Read outcome for the recorded
-         * reason. Value enum: "pending", "accepted", "on_hold", "in_progress", "ready",
-         * "completed", "canceled", "failed", "scheduled", "preparing", "picked", "packed",
-         * "dispatched", "no_show". status.anyOf[1] (Value): string. Current fulfillment lifecycle
-         * status. Read supported_actions for available transitions. - `pending`: Work has not
-         * started and has not been accepted. Approval may be required before work can begin. -
-         * `accepted`: The provider accepted the fulfillment; work has not started. - `on_hold`:
-         * Work is paused. Release the hold to restore active_hold.previous_status, or use a
-         * supported forward action. - `in_progress`: Work has started and is not yet ready or
-         * complete. - `ready`: The fulfillment is ready for pickup, handoff, or completion. -
-         * `completed`: All fulfillment work completed successfully. - `canceled`: The fulfillment
-         * was intentionally canceled and will not continue. - `failed`: The fulfillment could not
-         * be completed. Resolve the recorded reason before creating replacement work. -
-         * `scheduled`: The fulfillment is scheduled for its recorded service or pickup window. -
-         * `preparing`: Warehouse or provider preparation is underway. - `picked`: The assigned
-         * items have been picked. - `packed`: The assigned items have been packed. - `dispatched`:
-         * The fulfillment left its origin for delivery or handoff. - `no_show`: A service
-         * appointment was missed. Read outcome for the recorded reason. Value enum: "pending",
-         * "accepted", "on_hold", "in_progress", "ready", "completed", "canceled", "failed",
-         * "scheduled", "preparing", "picked", "packed", "dispatched", "no_show". status.anyOf[2]
-         * (Value): null. supported_actions (Optional): Array of string or null. Read-only
-         * lifecycle actions accepted now, based on the fulfillment, its order payment status,
-         * holds, and shipment progress. Empty when none are available. Values name the verb route
-         * with hyphens replaced by underscores. Always present with merchant credentials. [] enum:
-         * "accept", "cancel", "complete", "dispatch", "fail", "hold", "mark_no_show",
-         * "mark_packed", "mark_picked", "mark_preparing", "mark_ready", "release_hold",
-         * "schedule", "start". supported_actions.anyOf[1] (Value): Array of string. Read-only
-         * lifecycle actions accepted now, based on the fulfillment, its order payment status,
-         * holds, and shipment progress. Empty when none are available. Values name the verb route
-         * with hyphens replaced by underscores. Always present with merchant credentials. [] enum:
-         * "accept", "cancel", "complete", "dispatch", "fail", "hold", "mark_no_show",
-         * "mark_packed", "mark_picked", "mark_preparing", "mark_ready", "release_hold",
-         * "schedule", "start". supported_actions.anyOf[1][] (Value): string. Value enum: "accept",
+         * fulfillment; work has not started. - `on_hold`: A status hold paused work. Release it to
+         * restore active_hold.previous_status, or use a supported forward action. Refund holds do
+         * not set this status. - `in_progress`: Work has started and is not yet ready or complete.
+         * - `ready`: The fulfillment is ready for pickup, handoff, or completion. - `completed`:
+         * All fulfillment work completed successfully. - `canceled`: The fulfillment was
+         * intentionally canceled and will not continue. - `failed`: The fulfillment could not be
+         * completed. Resolve the recorded reason before creating replacement work. - `scheduled`:
+         * The fulfillment is scheduled for its recorded service or pickup window. - `preparing`:
+         * Warehouse or provider preparation is underway. - `picked`: The assigned items have been
+         * picked. - `packed`: The assigned items have been packed. - `dispatched`: The fulfillment
+         * left its origin for delivery or handoff. - `no_show`: A service appointment was missed.
+         * Read outcome for the recorded reason. Value enum: "pending", "accepted", "on_hold",
+         * "in_progress", "ready", "completed", "canceled", "failed", "scheduled", "preparing",
+         * "picked", "packed", "dispatched", "no_show". status.anyOf[1] (Value): string. Current
+         * fulfillment lifecycle status. Read supported_actions for available transitions. -
+         * `pending`: Work has not started and has not been accepted. Approval may be required
+         * before work can begin. - `accepted`: The provider accepted the fulfillment; work has not
+         * started. - `on_hold`: A status hold paused work. Release it to restore
+         * active_hold.previous_status, or use a supported forward action. Refund holds do not set
+         * this status. - `in_progress`: Work has started and is not yet ready or complete. -
+         * `ready`: The fulfillment is ready for pickup, handoff, or completion. - `completed`: All
+         * fulfillment work completed successfully. - `canceled`: The fulfillment was intentionally
+         * canceled and will not continue. - `failed`: The fulfillment could not be completed.
+         * Resolve the recorded reason before creating replacement work. - `scheduled`: The
+         * fulfillment is scheduled for its recorded service or pickup window. - `preparing`:
+         * Warehouse or provider preparation is underway. - `picked`: The assigned items have been
+         * picked. - `packed`: The assigned items have been packed. - `dispatched`: The fulfillment
+         * left its origin for delivery or handoff. - `no_show`: A service appointment was missed.
+         * Read outcome for the recorded reason. Value enum: "pending", "accepted", "on_hold",
+         * "in_progress", "ready", "completed", "canceled", "failed", "scheduled", "preparing",
+         * "picked", "packed", "dispatched", "no_show". status.anyOf[2] (Value): null.
+         * supported_actions (Optional): Array of string or null. Read-only lifecycle actions
+         * accepted now, based on the fulfillment, its order payment status, holds, and shipment
+         * progress. Empty when none are available. Values name the verb route with hyphens
+         * replaced by underscores. Always present with merchant credentials. [] enum: "accept",
          * "cancel", "complete", "dispatch", "fail", "hold", "mark_no_show", "mark_packed",
          * "mark_picked", "mark_preparing", "mark_ready", "release_hold", "schedule", "start".
+         * supported_actions.anyOf[1] (Value): Array of string. Read-only lifecycle actions
+         * accepted now, based on the fulfillment, its order payment status, holds, and shipment
+         * progress. Empty when none are available. Values name the verb route with hyphens
+         * replaced by underscores. Always present with merchant credentials. [] enum: "accept",
+         * "cancel", "complete", "dispatch", "fail", "hold", "mark_no_show", "mark_packed",
+         * "mark_picked", "mark_preparing", "mark_ready", "release_hold", "schedule", "start".
+         * supported_actions.anyOf[1][] (Value): string. Value enum: "accept", "cancel",
+         * "complete", "dispatch", "fail", "hold", "mark_no_show", "mark_packed", "mark_picked",
+         * "mark_preparing", "mark_ready", "release_hold", "schedule", "start".
          * supported_actions.anyOf[2] (Value): null. terminal_at (Optional): string or null. When
          * the fulfillment entered a terminal state: completed, canceled, failed, or no_show. This
          * records the state transition; completed_at records completion evidence supplied for the
@@ -8791,26 +8677,27 @@ export type FulfillmentFailedMerchantEvent = (Exclude<MerchantWebhookEnvelope & 
              * Current fulfillment lifecycle status. Read supported_actions for available
              * transitions. - `pending`: Work has not started and has not been accepted. Approval
              * may be required before work can begin. - `accepted`: The provider accepted the
-             * fulfillment; work has not started. - `on_hold`: Work is paused. Release the hold to
-             * restore active_hold.previous_status, or use a supported forward action. -
-             * `in_progress`: Work has started and is not yet ready or complete. - `ready`: The
-             * fulfillment is ready for pickup, handoff, or completion. - `completed`: All
-             * fulfillment work completed successfully. - `canceled`: The fulfillment was
-             * intentionally canceled and will not continue. - `failed`: The fulfillment could not
-             * be completed. Resolve the recorded reason before creating replacement work. -
-             * `scheduled`: The fulfillment is scheduled for its recorded service or pickup window.
-             * - `preparing`: Warehouse or provider preparation is underway. - `picked`: The
-             * assigned items have been picked. - `packed`: The assigned items have been packed. -
-             * `dispatched`: The fulfillment left its origin for delivery or handoff. - `no_show`:
-             * A service appointment was missed. Read outcome for the recorded reason. Value enum:
-             * "pending", "accepted", "on_hold", "in_progress", "ready", "completed", "canceled",
-             * "failed", "scheduled", "preparing", "picked", "packed", "dispatched", "no_show".
-             * anyOf[1] (Value): string. Current fulfillment lifecycle status. Read
-             * supported_actions for available transitions. - `pending`: Work has not started and
-             * has not been accepted. Approval may be required before work can begin. - `accepted`:
-             * The provider accepted the fulfillment; work has not started. - `on_hold`: Work is
-             * paused. Release the hold to restore active_hold.previous_status, or use a supported
-             * forward action. - `in_progress`: Work has started and is not yet ready or complete.
+             * fulfillment; work has not started. - `on_hold`: A status hold paused work. Release
+             * it to restore active_hold.previous_status, or use a supported forward action. Refund
+             * holds do not set this status. - `in_progress`: Work has started and is not yet ready
+             * or complete. - `ready`: The fulfillment is ready for pickup, handoff, or completion.
+             * - `completed`: All fulfillment work completed successfully. - `canceled`: The
+             * fulfillment was intentionally canceled and will not continue. - `failed`: The
+             * fulfillment could not be completed. Resolve the recorded reason before creating
+             * replacement work. - `scheduled`: The fulfillment is scheduled for its recorded
+             * service or pickup window. - `preparing`: Warehouse or provider preparation is
+             * underway. - `picked`: The assigned items have been picked. - `packed`: The assigned
+             * items have been packed. - `dispatched`: The fulfillment left its origin for delivery
+             * or handoff. - `no_show`: A service appointment was missed. Read outcome for the
+             * recorded reason. Value enum: "pending", "accepted", "on_hold", "in_progress",
+             * "ready", "completed", "canceled", "failed", "scheduled", "preparing", "picked",
+             * "packed", "dispatched", "no_show". anyOf[1] (Value): string. Current fulfillment
+             * lifecycle status. Read supported_actions for available transitions. - `pending`:
+             * Work has not started and has not been accepted. Approval may be required before work
+             * can begin. - `accepted`: The provider accepted the fulfillment; work has not
+             * started. - `on_hold`: A status hold paused work. Release it to restore
+             * active_hold.previous_status, or use a supported forward action. Refund holds do not
+             * set this status. - `in_progress`: Work has started and is not yet ready or complete.
              * - `ready`: The fulfillment is ready for pickup, handoff, or completion. -
              * `completed`: All fulfillment work completed successfully. - `canceled`: The
              * fulfillment was intentionally canceled and will not continue. - `failed`: The
@@ -8924,9 +8811,10 @@ export type FulfillmentHold = {
      */
     "initiated_by": "merchant" | "flint" | (string & {});
     /**
-     * Status before this hold. Never on_hold or terminal. The release_hold action restores this
-     * status. Value enum: "pending", "accepted", "in_progress", "ready", "scheduled", "preparing",
-     * "picked", "packed", "dispatched".
+     * Status before this hold. Never on_hold or terminal. Releasing this status hold restores the
+     * previous status. Release a separate refund hold afterward if needed. Value enum: "pending",
+     * "accepted", "in_progress", "ready", "scheduled", "preparing", "picked", "packed",
+     * "dispatched".
      */
     "previous_status": "pending"
         | "accepted"
@@ -8979,12 +8867,13 @@ export type FulfillmentHoldPreviousAttributes = {
      */
     "initiated_by"?: (("merchant" | "flint" | (string & {})) | (null));
     /**
-     * Status before this hold. Never on_hold or terminal. The release_hold action restores this
-     * status. Value enum: "pending", "accepted", "in_progress", "ready", "scheduled", "preparing",
-     * "picked", "packed", "dispatched". anyOf[1] (Value): string. Status before this hold. Never
-     * on_hold or terminal. The release_hold action restores this status. Value enum: "pending",
+     * Status before this hold. Never on_hold or terminal. Releasing this status hold restores the
+     * previous status. Release a separate refund hold afterward if needed. Value enum: "pending",
      * "accepted", "in_progress", "ready", "scheduled", "preparing", "picked", "packed",
-     * "dispatched". anyOf[2] (Value): null.
+     * "dispatched". anyOf[1] (Value): string. Status before this hold. Never on_hold or terminal.
+     * Releasing this status hold restores the previous status. Release a separate refund hold
+     * afterward if needed. Value enum: "pending", "accepted", "in_progress", "ready", "scheduled",
+     * "preparing", "picked", "packed", "dispatched". anyOf[2] (Value): null.
      */
     "previous_status"?: (("pending"
         | "accepted"
@@ -9064,31 +8953,30 @@ export type FulfillmentItemizedPackagesRequest = ({
      * [].external_system (Optional): string. Name of the external system that
      * external_reference_id belongs to. External references are not unique. Use Idempotency-Key
      * for retries. minLength: 1. [].items (Required): Array of {@link CreatePackageItemRequest}.
-     * Independent package-item collection. Required when status is shipped unless
-     * pack_fulfillment_items is true. Inline creation uses the child-create shape and commits
-     * atomically; edit items through the package item routes after creation. Each order line and
-     * bundle component pair may appear once. minItems: 1. maxItems: 100. [].items[] (Value):
-     * {@link CreatePackageItemRequest}. The request body for: Create package item. [].label_url
-     * (Optional): string. HTTPS shipping-label URL supplied by your integration. Non-Flint URLs
-     * require external_system for provenance. Flint does not host the label file. minLength: 1.
-     * [].metadata (Optional): {@link MetadataMap}. Caller-owned metadata. Values can't be empty
-     * strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot be
-     * written through the public API. Caller-owned key-value data for a new or replaced map. Omit
-     * it for no metadata. Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points, values
-     * are 1 to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8 bytes.
-     * Values can't be empty strings, and keys starting with flint_ are reserved for Flint.
-     * maxProperties: 50. [].pack_fulfillment_items (Optional): boolean. Put every item in the
-     * fulfillment into this outbound package. Use with status shipped and a single package. Omit
-     * items. Value enum: true. [].return_line_items (Optional): Array of {@link
-     * ReturnResolutionLineItemRequest}. Required for a package on a return shipment: allocates
-     * quantities from the shipment's return_line_items to this parcel. Rejected on outbound
-     * shipments. [].return_line_items[] (Value): {@link ReturnResolutionLineItemRequest}. A Return
-     * line and the quantity to place in a return shipment or package. The enclosing Return or
-     * shipment determines its parent. [].service_code (Optional): string. Carrier's code for the
-     * shipping service used. minLength: 1. [].shipped_at (Optional): string. Package handoff time.
-     * Defaults to request time. Only allowed with status shipped. Format: date-time. minLength: 1.
-     * Example: "2026-08-02T16:00:00Z". [].status (Required): string. Outbound packages can start
-     * as created or shipped. Return packages must start as created, omit items, and include
+     * Independent package-item collection. Required when status is shipped. Inline creation uses
+     * the child-create shape and commits atomically; edit items through the package item routes
+     * after creation. Each order line and bundle component pair may appear once. There is no fixed
+     * entry limit: to ship a whole fulfillment in one package, list every entry of its line_items
+     * at its quantity. minItems: 1. [].items[] (Value): {@link CreatePackageItemRequest}. The
+     * request body for: Create package item. [].label_url (Optional): string. HTTPS shipping-label
+     * URL supplied by your integration. Non-Flint URLs require external_system for provenance.
+     * Flint does not host the label file. minLength: 1. [].metadata (Optional): {@link
+     * MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting with
+     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
+     * API. Caller-owned key-value data for a new or replaced map. Omit it for no metadata. Up to
+     * 50 key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
+     * points, and keys plus values total at most 32768 UTF-8 bytes. Values can't be empty strings,
+     * and keys starting with flint_ are reserved for Flint. maxProperties: 50.
+     * [].return_line_items (Optional): Array of {@link ReturnResolutionLineItemRequest}. Required
+     * for a package on a return shipment: allocates quantities from the shipment's
+     * return_line_items to this parcel. Rejected on outbound shipments. [].return_line_items[]
+     * (Value): {@link ReturnResolutionLineItemRequest}. A Return line and the quantity to place in
+     * a return shipment or package. The enclosing Return or shipment determines its parent.
+     * [].service_code (Optional): string. Carrier's code for the shipping service used. minLength:
+     * 1. [].shipped_at (Optional): string. Package handoff time. Defaults to request time. Only
+     * allowed with status shipped. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z". [].status (Required): string. Outbound packages can start as created
+     * or shipped. Return packages must start as created, omit items, and include
      * return_line_items. Use mark_shipped after the buyer hands over the return package. Value
      * enum: "created", "shipped". [].status_reason (Optional): string. Additional explanation of
      * the package's starting status. minLength: 1. [].tracking_number (Optional): string. Carrier
@@ -9104,11 +8992,12 @@ export type FulfillmentItemizedPackagesRequest = ({
      */
     "packages": Array<({
         /**
-         * Independent package-item collection. Required when status is shipped unless
-         * pack_fulfillment_items is true. Inline creation uses the child-create shape and commits
-         * atomically; edit items through the package item routes after creation. Each order line
-         * and bundle component pair may appear once. minItems: 1. maxItems: 100. [] (Value):
-         * {@link CreatePackageItemRequest}. The request body for: Create package item.
+         * Independent package-item collection. Required when status is shipped. Inline creation
+         * uses the child-create shape and commits atomically; edit items through the package item
+         * routes after creation. Each order line and bundle component pair may appear once. There
+         * is no fixed entry limit: to ship a whole fulfillment in one package, list every entry of
+         * its line_items at its quantity. minItems: 1. [] (Value): {@link
+         * CreatePackageItemRequest}. The request body for: Create package item.
          */
         "items": Array<CreatePackageItemRequest>;
     })
@@ -9160,24 +9049,23 @@ export type FulfillmentItemizedPackagesRequestInput = ({
      * external_reference_id belongs to. External references are not unique. Use Idempotency-Key
      * for retries. minLength: 1. [].items (Required): Array of {@link
      * CreatePackageItemRequestInput}. Independent package-item collection. Required when status is
-     * shipped unless pack_fulfillment_items is true. Inline creation uses the child-create shape
-     * and commits atomically; edit items through the package item routes after creation. Each
-     * order line and bundle component pair may appear once. minItems: 1. maxItems: 100. [].items[]
-     * (Value): {@link CreatePackageItemRequestInput}. The request body for: Create package item.
-     * [].label_url (Optional): string. HTTPS shipping-label URL supplied by your integration.
-     * Non-Flint URLs require external_system for provenance. Flint does not host the label file.
-     * minLength: 1. [].metadata (Optional): {@link MetadataRequestInput}. Caller-owned metadata.
-     * Values can't be empty strings. Keys starting with flint_ are reserved for Flint, are not
-     * returned, and cannot be written through the public API. Caller-owned key-value data for a
-     * new or replaced map. Omit it for no metadata. Up to 50 key-value pairs. Keys are 1 to 256
-     * Unicode code points, values are 1 to 4096 Unicode code points, and keys plus values total at
-     * most 32768 UTF-8 bytes. Values can't be empty strings, and keys starting with flint_ are
-     * reserved for Flint. maxProperties: 50. [].pack_fulfillment_items (Optional): boolean. Put
-     * every item in the fulfillment into this outbound package. Use with status shipped and a
-     * single package. Omit items. Value enum: true. [].return_line_items (Optional): Array of
-     * {@link ReturnShipmentLineItemAllocationRequestInput}. Required for a package on a return
-     * shipment: allocates quantities from the shipment's return_line_items to this parcel.
-     * Rejected on outbound shipments. [].return_line_items[] (Value): {@link
+     * shipped. Inline creation uses the child-create shape and commits atomically; edit items
+     * through the package item routes after creation. Each order line and bundle component pair
+     * may appear once. There is no fixed entry limit: to ship a whole fulfillment in one package,
+     * list every entry of its line_items at its quantity. minItems: 1. [].items[] (Value): {@link
+     * CreatePackageItemRequestInput}. The request body for: Create package item. [].label_url
+     * (Optional): string. HTTPS shipping-label URL supplied by your integration. Non-Flint URLs
+     * require external_system for provenance. Flint does not host the label file. minLength: 1.
+     * [].metadata (Optional): {@link MetadataRequestInput}. Caller-owned metadata. Values can't be
+     * empty strings. Keys starting with flint_ are reserved for Flint, are not returned, and
+     * cannot be written through the public API. Caller-owned key-value data for a new or replaced
+     * map. Omit it for no metadata. Up to 50 key-value pairs. Keys are 1 to 256 Unicode code
+     * points, values are 1 to 4096 Unicode code points, and keys plus values total at most 32768
+     * UTF-8 bytes. Values can't be empty strings, and keys starting with flint_ are reserved for
+     * Flint. maxProperties: 50. [].return_line_items (Optional): Array of {@link
+     * ReturnShipmentLineItemAllocationRequestInput}. Required for a package on a return shipment:
+     * allocates quantities from the shipment's return_line_items to this parcel. Rejected on
+     * outbound shipments. [].return_line_items[] (Value): {@link
      * ReturnShipmentLineItemAllocationRequestInput}. A Return line and the quantity to place in a
      * return shipment or package. The enclosing Return or shipment determines its parent.
      * [].service_code (Optional): string. Carrier's code for the shipping service used. minLength:
@@ -9200,11 +9088,12 @@ export type FulfillmentItemizedPackagesRequestInput = ({
      */
     "packages": Array<({
         /**
-         * Independent package-item collection. Required when status is shipped unless
-         * pack_fulfillment_items is true. Inline creation uses the child-create shape and commits
-         * atomically; edit items through the package item routes after creation. Each order line
-         * and bundle component pair may appear once. minItems: 1. maxItems: 100. [] (Value):
-         * {@link CreatePackageItemRequestInput}. The request body for: Create package item.
+         * Independent package-item collection. Required when status is shipped. Inline creation
+         * uses the child-create shape and commits atomically; edit items through the package item
+         * routes after creation. Each order line and bundle component pair may appear once. There
+         * is no fixed entry limit: to ship a whole fulfillment in one package, list every entry of
+         * its line_items at its quantity. minItems: 1. [] (Value): {@link
+         * CreatePackageItemRequestInput}. The request body for: Create package item.
          */
         "items": Array<CreatePackageItemRequestInput>;
     })
@@ -9247,7 +9136,7 @@ export type FulfillmentLineItem = {
      * units for bundle components, and fractional quantities are not supported. Format: int64.
      * minimum: 0.
      */
-    "refunded_quantity"?: number;
+    "refunded_quantity": number;
 };
 export type FulfillmentLineItemPreviousAttributes = {
     /**
@@ -9745,31 +9634,30 @@ export type FulfillmentPackagingRequest = ({
      * [].external_system (Optional): string. Name of the external system that
      * external_reference_id belongs to. External references are not unique. Use Idempotency-Key
      * for retries. minLength: 1. [].items (Required): Array of {@link CreatePackageItemRequest}.
-     * Independent package-item collection. Required when status is shipped unless
-     * pack_fulfillment_items is true. Inline creation uses the child-create shape and commits
-     * atomically; edit items through the package item routes after creation. Each order line and
-     * bundle component pair may appear once. minItems: 1. maxItems: 100. [].items[] (Value):
-     * {@link CreatePackageItemRequest}. The request body for: Create package item. [].label_url
-     * (Optional): string. HTTPS shipping-label URL supplied by your integration. Non-Flint URLs
-     * require external_system for provenance. Flint does not host the label file. minLength: 1.
-     * [].metadata (Optional): {@link MetadataMap}. Caller-owned metadata. Values can't be empty
-     * strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot be
-     * written through the public API. Caller-owned key-value data for a new or replaced map. Omit
-     * it for no metadata. Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points, values
-     * are 1 to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8 bytes.
-     * Values can't be empty strings, and keys starting with flint_ are reserved for Flint.
-     * maxProperties: 50. [].pack_fulfillment_items (Optional): boolean. Put every item in the
-     * fulfillment into this outbound package. Use with status shipped and a single package. Omit
-     * items. Value enum: true. [].return_line_items (Optional): Array of {@link
-     * ReturnResolutionLineItemRequest}. Required for a package on a return shipment: allocates
-     * quantities from the shipment's return_line_items to this parcel. Rejected on outbound
-     * shipments. [].return_line_items[] (Value): {@link ReturnResolutionLineItemRequest}. A Return
-     * line and the quantity to place in a return shipment or package. The enclosing Return or
-     * shipment determines its parent. [].service_code (Optional): string. Carrier's code for the
-     * shipping service used. minLength: 1. [].shipped_at (Optional): string. Package handoff time.
-     * Defaults to request time. Only allowed with status shipped. Format: date-time. minLength: 1.
-     * Example: "2026-08-02T16:00:00Z". [].status (Required): string. Outbound packages can start
-     * as created or shipped. Return packages must start as created, omit items, and include
+     * Independent package-item collection. Required when status is shipped. Inline creation uses
+     * the child-create shape and commits atomically; edit items through the package item routes
+     * after creation. Each order line and bundle component pair may appear once. There is no fixed
+     * entry limit: to ship a whole fulfillment in one package, list every entry of its line_items
+     * at its quantity. minItems: 1. [].items[] (Value): {@link CreatePackageItemRequest}. The
+     * request body for: Create package item. [].label_url (Optional): string. HTTPS shipping-label
+     * URL supplied by your integration. Non-Flint URLs require external_system for provenance.
+     * Flint does not host the label file. minLength: 1. [].metadata (Optional): {@link
+     * MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting with
+     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
+     * API. Caller-owned key-value data for a new or replaced map. Omit it for no metadata. Up to
+     * 50 key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
+     * points, and keys plus values total at most 32768 UTF-8 bytes. Values can't be empty strings,
+     * and keys starting with flint_ are reserved for Flint. maxProperties: 50.
+     * [].return_line_items (Optional): Array of {@link ReturnResolutionLineItemRequest}. Required
+     * for a package on a return shipment: allocates quantities from the shipment's
+     * return_line_items to this parcel. Rejected on outbound shipments. [].return_line_items[]
+     * (Value): {@link ReturnResolutionLineItemRequest}. A Return line and the quantity to place in
+     * a return shipment or package. The enclosing Return or shipment determines its parent.
+     * [].service_code (Optional): string. Carrier's code for the shipping service used. minLength:
+     * 1. [].shipped_at (Optional): string. Package handoff time. Defaults to request time. Only
+     * allowed with status shipped. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z". [].status (Required): string. Outbound packages can start as created
+     * or shipped. Return packages must start as created, omit items, and include
      * return_line_items. Use mark_shipped after the buyer hands over the return package. Value
      * enum: "created", "shipped". [].status_reason (Optional): string. Additional explanation of
      * the package's starting status. minLength: 1. [].tracking_number (Optional): string. Carrier
@@ -9785,11 +9673,12 @@ export type FulfillmentPackagingRequest = ({
      */
     "packages"?: Array<({
         /**
-         * Independent package-item collection. Required when status is shipped unless
-         * pack_fulfillment_items is true. Inline creation uses the child-create shape and commits
-         * atomically; edit items through the package item routes after creation. Each order line
-         * and bundle component pair may appear once. minItems: 1. maxItems: 100. [] (Value):
-         * {@link CreatePackageItemRequest}. The request body for: Create package item.
+         * Independent package-item collection. Required when status is shipped. Inline creation
+         * uses the child-create shape and commits atomically; edit items through the package item
+         * routes after creation. Each order line and bundle component pair may appear once. There
+         * is no fixed entry limit: to ship a whole fulfillment in one package, list every entry of
+         * its line_items at its quantity. minItems: 1. [] (Value): {@link
+         * CreatePackageItemRequest}. The request body for: Create package item.
          */
         "items": Array<CreatePackageItemRequest>;
     })
@@ -9848,24 +9737,23 @@ export type FulfillmentPackagingRequestInput = ({
      * external_reference_id belongs to. External references are not unique. Use Idempotency-Key
      * for retries. minLength: 1. [].items (Required): Array of {@link
      * CreatePackageItemRequestInput}. Independent package-item collection. Required when status is
-     * shipped unless pack_fulfillment_items is true. Inline creation uses the child-create shape
-     * and commits atomically; edit items through the package item routes after creation. Each
-     * order line and bundle component pair may appear once. minItems: 1. maxItems: 100. [].items[]
-     * (Value): {@link CreatePackageItemRequestInput}. The request body for: Create package item.
-     * [].label_url (Optional): string. HTTPS shipping-label URL supplied by your integration.
-     * Non-Flint URLs require external_system for provenance. Flint does not host the label file.
-     * minLength: 1. [].metadata (Optional): {@link MetadataRequestInput}. Caller-owned metadata.
-     * Values can't be empty strings. Keys starting with flint_ are reserved for Flint, are not
-     * returned, and cannot be written through the public API. Caller-owned key-value data for a
-     * new or replaced map. Omit it for no metadata. Up to 50 key-value pairs. Keys are 1 to 256
-     * Unicode code points, values are 1 to 4096 Unicode code points, and keys plus values total at
-     * most 32768 UTF-8 bytes. Values can't be empty strings, and keys starting with flint_ are
-     * reserved for Flint. maxProperties: 50. [].pack_fulfillment_items (Optional): boolean. Put
-     * every item in the fulfillment into this outbound package. Use with status shipped and a
-     * single package. Omit items. Value enum: true. [].return_line_items (Optional): Array of
-     * {@link ReturnShipmentLineItemAllocationRequestInput}. Required for a package on a return
-     * shipment: allocates quantities from the shipment's return_line_items to this parcel.
-     * Rejected on outbound shipments. [].return_line_items[] (Value): {@link
+     * shipped. Inline creation uses the child-create shape and commits atomically; edit items
+     * through the package item routes after creation. Each order line and bundle component pair
+     * may appear once. There is no fixed entry limit: to ship a whole fulfillment in one package,
+     * list every entry of its line_items at its quantity. minItems: 1. [].items[] (Value): {@link
+     * CreatePackageItemRequestInput}. The request body for: Create package item. [].label_url
+     * (Optional): string. HTTPS shipping-label URL supplied by your integration. Non-Flint URLs
+     * require external_system for provenance. Flint does not host the label file. minLength: 1.
+     * [].metadata (Optional): {@link MetadataRequestInput}. Caller-owned metadata. Values can't be
+     * empty strings. Keys starting with flint_ are reserved for Flint, are not returned, and
+     * cannot be written through the public API. Caller-owned key-value data for a new or replaced
+     * map. Omit it for no metadata. Up to 50 key-value pairs. Keys are 1 to 256 Unicode code
+     * points, values are 1 to 4096 Unicode code points, and keys plus values total at most 32768
+     * UTF-8 bytes. Values can't be empty strings, and keys starting with flint_ are reserved for
+     * Flint. maxProperties: 50. [].return_line_items (Optional): Array of {@link
+     * ReturnShipmentLineItemAllocationRequestInput}. Required for a package on a return shipment:
+     * allocates quantities from the shipment's return_line_items to this parcel. Rejected on
+     * outbound shipments. [].return_line_items[] (Value): {@link
      * ReturnShipmentLineItemAllocationRequestInput}. A Return line and the quantity to place in a
      * return shipment or package. The enclosing Return or shipment determines its parent.
      * [].service_code (Optional): string. Carrier's code for the shipping service used. minLength:
@@ -9888,11 +9776,12 @@ export type FulfillmentPackagingRequestInput = ({
      */
     "packages"?: Array<({
         /**
-         * Independent package-item collection. Required when status is shipped unless
-         * pack_fulfillment_items is true. Inline creation uses the child-create shape and commits
-         * atomically; edit items through the package item routes after creation. Each order line
-         * and bundle component pair may appear once. minItems: 1. maxItems: 100. [] (Value):
-         * {@link CreatePackageItemRequestInput}. The request body for: Create package item.
+         * Independent package-item collection. Required when status is shipped. Inline creation
+         * uses the child-create shape and commits atomically; edit items through the package item
+         * routes after creation. Each order line and bundle component pair may appear once. There
+         * is no fixed entry limit: to ship a whole fulfillment in one package, list every entry of
+         * its line_items at its quantity. minItems: 1. [] (Value): {@link
+         * CreatePackageItemRequestInput}. The request body for: Create package item.
          */
         "items": Array<CreatePackageItemRequestInput>;
     })
@@ -10142,24 +10031,25 @@ export type FulfillmentPreviousAttributes = {
      * Current fulfillment lifecycle status. Read supported_actions for available transitions. -
      * `pending`: Work has not started and has not been accepted. Approval may be required before
      * work can begin. - `accepted`: The provider accepted the fulfillment; work has not started. -
-     * `on_hold`: Work is paused. Release the hold to restore active_hold.previous_status, or use a
-     * supported forward action. - `in_progress`: Work has started and is not yet ready or
-     * complete. - `ready`: The fulfillment is ready for pickup, handoff, or completion. -
-     * `completed`: All fulfillment work completed successfully. - `canceled`: The fulfillment was
-     * intentionally canceled and will not continue. - `failed`: The fulfillment could not be
-     * completed. Resolve the recorded reason before creating replacement work. - `scheduled`: The
-     * fulfillment is scheduled for its recorded service or pickup window. - `preparing`: Warehouse
-     * or provider preparation is underway. - `picked`: The assigned items have been picked. -
-     * `packed`: The assigned items have been packed. - `dispatched`: The fulfillment left its
-     * origin for delivery or handoff. - `no_show`: A service appointment was missed. Read outcome
-     * for the recorded reason. Value enum: "pending", "accepted", "on_hold", "in_progress",
-     * "ready", "completed", "canceled", "failed", "scheduled", "preparing", "picked", "packed",
-     * "dispatched", "no_show". anyOf[1] (Value): string. Current fulfillment lifecycle status.
-     * Read supported_actions for available transitions. - `pending`: Work has not started and has
-     * not been accepted. Approval may be required before work can begin. - `accepted`: The
-     * provider accepted the fulfillment; work has not started. - `on_hold`: Work is paused.
-     * Release the hold to restore active_hold.previous_status, or use a supported forward action.
-     * - `in_progress`: Work has started and is not yet ready or complete. - `ready`: The
+     * `on_hold`: A status hold paused work. Release it to restore active_hold.previous_status, or
+     * use a supported forward action. Refund holds do not set this status. - `in_progress`: Work
+     * has started and is not yet ready or complete. - `ready`: The fulfillment is ready for
+     * pickup, handoff, or completion. - `completed`: All fulfillment work completed successfully.
+     * - `canceled`: The fulfillment was intentionally canceled and will not continue. - `failed`:
+     * The fulfillment could not be completed. Resolve the recorded reason before creating
+     * replacement work. - `scheduled`: The fulfillment is scheduled for its recorded service or
+     * pickup window. - `preparing`: Warehouse or provider preparation is underway. - `picked`: The
+     * assigned items have been picked. - `packed`: The assigned items have been packed. -
+     * `dispatched`: The fulfillment left its origin for delivery or handoff. - `no_show`: A
+     * service appointment was missed. Read outcome for the recorded reason. Value enum: "pending",
+     * "accepted", "on_hold", "in_progress", "ready", "completed", "canceled", "failed",
+     * "scheduled", "preparing", "picked", "packed", "dispatched", "no_show". anyOf[1] (Value):
+     * string. Current fulfillment lifecycle status. Read supported_actions for available
+     * transitions. - `pending`: Work has not started and has not been accepted. Approval may be
+     * required before work can begin. - `accepted`: The provider accepted the fulfillment; work
+     * has not started. - `on_hold`: A status hold paused work. Release it to restore
+     * active_hold.previous_status, or use a supported forward action. Refund holds do not set this
+     * status. - `in_progress`: Work has started and is not yet ready or complete. - `ready`: The
      * fulfillment is ready for pickup, handoff, or completion. - `completed`: All fulfillment work
      * completed successfully. - `canceled`: The fulfillment was intentionally canceled and will
      * not continue. - `failed`: The fulfillment could not be completed. Resolve the recorded
@@ -10273,4 +10163,136 @@ export type FulfillmentRecipient = {
     "name"?: string;
     /** Recipient's contact phone number. */
     "phone"?: string;
+};
+export type FulfillmentRecipientPreviousAttributes = {
+    /**
+     * Postal address where the recipient receives the items. anyOf[1] (Value): {@link
+     * AddressPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "address"?: ((AddressPreviousAttributes) | (null));
+    /**
+     * Recipient's contact email address. anyOf[1] (Value): string. Recipient's contact email
+     * address. anyOf[2] (Value): null.
+     */
+    "email"?: ((string) | (null));
+    /**
+     * Instructions for handling the recipient's order. For a pickup that checkout creates, this is
+     * the note the buyer left for the store, such as the car to look for. anyOf[1] (Value):
+     * string. Instructions for handling the recipient's order. For a pickup that checkout creates,
+     * this is the note the buyer left for the store, such as the car to look for. anyOf[2]
+     * (Value): null.
+     */
+    "instructions"?: ((string) | (null));
+    /**
+     * Recipient's name for delivery or pickup. anyOf[1] (Value): string. Recipient's name for
+     * delivery or pickup. anyOf[2] (Value): null.
+     */
+    "name"?: ((string) | (null));
+    /**
+     * Recipient's contact phone number. anyOf[1] (Value): string. Recipient's contact phone
+     * number. anyOf[2] (Value): null.
+     */
+    "phone"?: ((string) | (null));
+};
+/**
+ * Recipient details you supply when creating or updating a fulfillment: name, email, phone,
+ * address, and handling instructions.
+ */
+export type FulfillmentRecipientRequest = {
+    /**
+     * Postal address where the recipient receives the items. A complete postal address. State and
+     * postal_code are required for US addresses and optional for other countries. Send null or
+     * omit line2, state, and postal_code when the address has none.
+     */
+    "address"?: AddressRequest;
+    /** Recipient's contact email address. minLength: 1. */
+    "email"?: string;
+    /**
+     * Instructions for handling the recipient's order. For a pickup that checkout creates, this is
+     * the note the buyer left for the store, such as the car to look for. minLength: 1.
+     */
+    "instructions"?: string;
+    /**
+     * Recipient's name for delivery or pickup. Surrounding whitespace is trimmed before length
+     * validation. A supplied value cannot be blank; use null where clearing is supported.
+     * minLength: 1.
+     */
+    "name"?: string;
+    /** Recipient's contact phone number. minLength: 1. */
+    "phone"?: string;
+};
+/**
+ * Recipient details you supply when creating or updating a fulfillment: name, email, phone,
+ * address, and handling instructions.
+ */
+export type FulfillmentRecipientRequestInput = {
+    /**
+     * Postal address where the recipient receives the items. A complete postal address. State and
+     * postal_code are required for US addresses and optional for other countries. Send null or
+     * omit line2, state, and postal_code when the address has none.
+     */
+    "address"?: AddressRequestInput;
+    /** Recipient's contact email address. minLength: 1. */
+    "email"?: string;
+    /**
+     * Instructions for handling the recipient's order. For a pickup that checkout creates, this is
+     * the note the buyer left for the store, such as the car to look for. minLength: 1.
+     */
+    "instructions"?: string;
+    /**
+     * Recipient's name for delivery or pickup. Surrounding whitespace is trimmed before length
+     * validation. A supplied value cannot be blank; use null where clearing is supported.
+     * minLength: 1.
+     */
+    "name"?: string;
+    /** Recipient's contact phone number. minLength: 1. */
+    "phone"?: string;
+};
+/** A response containing `Fulfillment` data. */
+export type FulfillmentResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. Work required to deliver
+     * an order's items.
+     */
+    "data": Fulfillment;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** Merchant fulfillment settings for approval and automatic shipment completion. */
+export type FulfillmentSettings = {
+    /**
+     * Whether a new fulfillment must be accepted before it can move into preparation, movement, or
+     * completion. Defaults to false.
+     */
+    "approval_required"?: boolean;
+    /**
+     * Patch object: fields you send are applied, fields you omit are unchanged. Controls automatic
+     * completion of dispatched shipment fulfillments. Patch object: fields you send are applied,
+     * fields you omit are unchanged. Controls when Flint marks a dispatched shipment delivered
+     * automatically. minProperties: 1.
+     */
+    "automatic_shipment_completion"?: AutomaticShipmentCompletionSettings;
+};
+/** Merchant fulfillment settings for approval and automatic shipment completion. */
+export type FulfillmentSettingsRequestInput = {
+    /**
+     * Whether a new fulfillment must be accepted before it can move into preparation, movement, or
+     * completion. Defaults to false.
+     */
+    "approval_required"?: boolean;
+    /**
+     * Patch object: fields you send are applied, fields you omit are unchanged. Controls automatic
+     * completion of dispatched shipment fulfillments. Patch object: fields you send are applied,
+     * fields you omit are unchanged. Controls when Flint marks a dispatched shipment delivered
+     * automatically. minProperties: 1.
+     */
+    "automatic_shipment_completion"?: AutomaticShipmentCompletionSettingsRequestInput;
 };

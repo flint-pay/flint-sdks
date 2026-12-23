@@ -1,8 +1,12 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
 import type { RequestOptions } from '../declarations/types-67.js';
-import type { Ticket, TicketListResponse, TicketLookup, TicketLookupResponse, TicketResponse } from '../declarations/types-81.js';
 import type {
+    Ticket,
+    TicketListResponse,
+    TicketLookup,
+    TicketLookupResponse,
+    TicketResponse,
     TicketWithAdmissionCode,
     TicketWithAdmissionCodeResponse,
     TicketsCheckInParams,
@@ -11,9 +15,9 @@ import type {
     TicketsLookupParams,
     TicketsRotateCodeParams,
     TicketsUndoCheckInParams,
-    TicketsUpdateParams,
-    TicketsVoidParams
-} from '../declarations/types-82.js';
+    TicketsUpdateParams
+} from '../declarations/types-81.js';
+import type { TicketsVoidParams } from '../declarations/types-82.js';
 import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
@@ -31,27 +35,25 @@ export type {
 } from '../runtime.js';
 export type {
     TicketsCheckInParams,
+    Ticket,
+    TicketResponse,
     TicketsGetParams,
     TicketsListParams,
+    TicketListResponse,
     TicketsLookupParams,
+    TicketLookup,
+    TicketLookupResponse,
     TicketsRotateCodeParams,
     TicketWithAdmissionCode,
     TicketWithAdmissionCodeResponse,
     TicketsUndoCheckInParams,
     TicketsUpdateParams,
-    TicketsVoidParams
-} from '../declarations/types-82.js';
-export type { RequestOptions } from '../declarations/types-67.js';
-export type {
-    Ticket,
-    TicketResponse,
-    TicketListResponse,
-    TicketLookup,
-    TicketLookupResponse,
     TicketLookupEvent,
     TicketVersionRequestInput
 } from '../declarations/types-81.js';
+export type { RequestOptions } from '../declarations/types-67.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
+export type { TicketsVoidParams } from '../declarations/types-82.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CheckInTicketRequestInput, CheckoutBuyerContact, CheckInTicketRequest } from '../declarations/types-6.js';
 export type { AuthMode } from '../declarations/types-1.js';
@@ -61,13 +63,14 @@ export type { DeferredPromotion } from '../declarations/types-19.js';
 export type { PricingAmounts } from '../declarations/types-62.js';
 export type { MoneyValue, NextAction } from '../declarations/types-49.js';
 export type { OrderSettlementAmounts } from '../declarations/types-52.js';
-export type { SettlementAmounts } from '../declarations/types-74.js';
+export type { SettlementAmounts } from '../declarations/types-73.js';
 export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type { LookupTicketRequestInput, LookupTicketRequest } from '../declarations/types-43.js';
 export type { UpdateTicketRequestInput, UpdateTicketRequest } from '../declarations/types-85.js';
 export { makeCheckInTicketRequest } from '../declarations/types-88.js';
-export { makeLookupTicketRequest, makeMoneyValue } from '../declarations/types-96.js';
+export { makeLookupTicketRequest } from '../declarations/types-95.js';
+export { makeMoneyValue } from '../declarations/types-96.js';
 export { makeTicketVersionRequest } from '../declarations/types-101.js';
 export { makeUpdateTicketRequest } from '../declarations/types-103.js';
 export interface TicketsResource {

@@ -1,19 +1,7 @@
 [Model index](../MODELS.md)
 
-# ReturnUnverifiedItemInput to ShopListingPatchInputProductInput
+# RiskListItemInput to SignedWebhookEndpointDeliveryResponseInput
 
-- [ReturnUnverifiedItemInput](ReturnUnverifiedItemInput.md)
-- [ReturnUnverifiedItemPreviousAttributesInput](ReturnUnverifiedItemPreviousAttributesInput.md)
-- [ReturnUpdatedInstalledMerchantsEventInput](ReturnUpdatedInstalledMerchantsEventInput.md)
-- [ReturnUpdatedMerchantEventInput](ReturnUpdatedMerchantEventInput.md)
-- [ReturnWindowInput](ReturnWindowInput.md)
-- [ReturnWindowRequestInput](ReturnWindowRequestInput.md)
-- [RevealLicenseKeyRequestInput](RevealLicenseKeyRequestInput.md)
-- [ReverseInvoiceManualPaymentRequestInput](ReverseInvoiceManualPaymentRequestInput.md)
-- [RiskAttributeInput](RiskAttributeInput.md)
-- [RiskAttributeRegistryInput](RiskAttributeRegistryInput.md)
-- [RiskAttributeRegistryResponseInput](RiskAttributeRegistryResponseInput.md)
-- [RiskListInput](RiskListInput.md)
 - [RiskListItemInput](RiskListItemInput.md)
 - [RiskListItemAdditionInput](RiskListItemAdditionInput.md)
 - [RiskListItemListResponseInput](RiskListItemListResponseInput.md)
@@ -102,4 +90,16 @@
 - [ShopListingListResponseInput](ShopListingListResponseInput.md)
 - [ShopListingPatchInputBundleInput](ShopListingPatchInputBundleInput.md)
 - [ShopListingPatchInputProductInput](ShopListingPatchInputProductInput.md)
+- [ShopListingPatchRequestInput](ShopListingPatchRequestInput.md)
+- [ShopListingRequestInput](ShopListingRequestInput.md)
+- [ShopListResponseInput](ShopListResponseInput.md)
+- [ShopPaymentPatchRequestInput](ShopPaymentPatchRequestInput.md)
+- [ShopResponseInput](ShopResponseInput.md)
+- [ShopUpdatedInstalledMerchantsEventInput](ShopUpdatedInstalledMerchantsEventInput.md)
+- [ShopUpdatedMerchantEventInput](ShopUpdatedMerchantEventInput.md)
+- [SignedMoneyInput](SignedMoneyInput.md)
+- [SignedMoneyPreviousAttributesInput](SignedMoneyPreviousAttributesInput.md)
+- [SignedMoneyRequestInput](SignedMoneyRequestInput.md)
+- [SignedWebhookEndpointDeliveryInput](SignedWebhookEndpointDeliveryInput.md)
+- [SignedWebhookEndpointDeliveryResponseInput](SignedWebhookEndpointDeliveryResponseInput.md)
 

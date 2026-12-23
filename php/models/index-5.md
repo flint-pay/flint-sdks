@@ -1,11 +1,7 @@
 [Model index](../MODELS.md)
 
-# CheckoutSessionExpiredMerchantEventInput to CreateCustomerImportEntriesRequestInput
+# CheckoutSessionLaunchResponseInput to CreateCustomerVerificationRequestInput
 
-- [CheckoutSessionExpiredMerchantEventInput](CheckoutSessionExpiredMerchantEventInput.md)
-- [CheckoutSessionInvalidatedInstalledMerchantsEventInput](CheckoutSessionInvalidatedInstalledMerchantsEventInput.md)
-- [CheckoutSessionInvalidatedMerchantEventInput](CheckoutSessionInvalidatedMerchantEventInput.md)
-- [CheckoutSessionLaunchInput](CheckoutSessionLaunchInput.md)
 - [CheckoutSessionLaunchResponseInput](CheckoutSessionLaunchResponseInput.md)
 - [CheckoutSessionListResponseInput](CheckoutSessionListResponseInput.md)
 - [CheckoutSessionPaidInstalledMerchantsEventInput](CheckoutSessionPaidInstalledMerchantsEventInput.md)
@@ -102,4 +98,8 @@
 - [CreateCustomerAddressRequestInput](CreateCustomerAddressRequestInput.md)
 - [CreateCustomerDeletionRequestInput](CreateCustomerDeletionRequestInput.md)
 - [CreateCustomerImportEntriesRequestInput](CreateCustomerImportEntriesRequestInput.md)
+- [CreateCustomerRequestInput](CreateCustomerRequestInput.md)
+- [CreateCustomerSessionRequestInput](CreateCustomerSessionRequestInput.md)
+- [CreateCustomerTaxExemptionRequestInput](CreateCustomerTaxExemptionRequestInput.md)
+- [CreateCustomerVerificationRequestInput](CreateCustomerVerificationRequestInput.md)
 

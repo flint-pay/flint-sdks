@@ -1,12 +1,7 @@
 [Model index](../MODELS.md)
 
-# CreateInventoryCountRequestInput to CreateOrderLineItemVariant
+# CreateInventoryReservationRequest to CreateOrderTipAmount
 
-- [CreateInventoryCountRequestInput](CreateInventoryCountRequestInput.md)
-- [CreateInventoryItemRequest](CreateInventoryItemRequest.md)
-- [CreateInventoryItemRequestInput](CreateInventoryItemRequestInput.md)
-- [CreateInventoryReceiptRequest](CreateInventoryReceiptRequest.md)
-- [CreateInventoryReceiptRequestInput](CreateInventoryReceiptRequestInput.md)
 - [CreateInventoryReservationRequest](CreateInventoryReservationRequest.md)
 - [CreateInventoryReservationRequestInput](CreateInventoryReservationRequestInput.md)
 - [CreateInventoryTransferRequest](CreateInventoryTransferRequest.md)
@@ -102,4 +97,9 @@
 - [CreateOrderLineItemRequest](CreateOrderLineItemRequest.md)
 - [CreateOrderLineItemRequestInput](CreateOrderLineItemRequestInput.md)
 - [CreateOrderLineItemVariant](CreateOrderLineItemVariant.md)
+- [CreateOrderRequest](CreateOrderRequest.md)
+- [CreateOrderRequestInput](CreateOrderRequestInput.md)
+- [CreateOrderTip](CreateOrderTip.md)
+- [CreateOrderTipInput](CreateOrderTipInput.md)
+- [CreateOrderTipAmount](CreateOrderTipAmount.md)
 

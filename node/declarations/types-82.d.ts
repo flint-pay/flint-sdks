@@ -1,21 +1,20 @@
-import type { ExpandedOrderSummary, ExpandedOrderSummaryPreviousAttributes } from './types-28.js';
-import type { MerchantWebhookEnvelope, MetadataMap, MetadataPatchRequest, MetadataPatchRequestInput } from './types-48.js';
-import type { PartnerWebhookEnvelope } from './types-55.js';
-import type { ReturnActor, ResponseMeta } from './types-68.js';
-import type { Ticket, TicketVersionRequestInput, TaxIdentityPatch, TaxIdentityPatchInput } from './types-81.js';
 import type { InputValue } from '../runtime.js';
-import type { CheckInTicketRequestInput } from './types-6.js';
-import type { LookupTicketRequestInput } from './types-43.js';
-import type { UpdateTicketRequestInput } from './types-85.js';
+import type { TicketsRotateCodeParams } from './types-81.js';
+import type { MetadataMap, MetadataPatchRequest, MetadataPatchRequestInput } from './types-48.js';
 import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-49.js';
 import type { CloseGiftCardRequest, CheckoutSubscriptionTermsRequest, CheckoutSubscriptionTermsRequestInput } from './types-8.js';
 import type { ImageRequest, ImageRequestInput } from './types-33.js';
 import type { CheckoutSessionBuyerContactRequest, CheckoutSessionBuyerContactRequestInput } from './types-7.js';
 import type { CreditNoteLineItemRequest, CreditNoteLineItemRequestInput } from './types-17.js';
 import type { AddressRequest, AddressRequestInput } from './types-0.js';
-import type { CustomerOnAccountRequest, CustomerOnAccountRequestInput, CustomerTaxExemptionCoverage } from './types-18.js';
+import type {
+    CustomerOnAccountRequest,
+    CustomerOnAccountRequestInput,
+    CustomerTaxExemptionCoverage,
+    CustomerTaxExemptionCoverageRequestInput
+} from './types-18.js';
 import type { MarketingConsentRequest, MarketingConsentRequestInput } from './types-45.js';
-import type { CustomerTaxExemptionCoverageRequestInput } from './types-19.js';
+import type { TaxIdentityPatch, TaxIdentityPatchInput } from './types-80.js';
 import type {
     DeliveryLocationSetConfiguration,
     DeliveryLocationSetConfigurationInput,
@@ -29,1349 +28,20 @@ import type {
 } from './types-24.js';
 import type { WebhookSigningMethod, WebhookSigningMethodInput } from './types-86.js';
 import type { DeliveryZoneConfigurationRequest, DeliveryZoneConfigurationRequestInput } from './types-26.js';
-import type { FulfillmentRecipientRequest, FulfillmentRecipientRequestInput } from './types-30.js';
+import type { FulfillmentRecipientRequest, FulfillmentRecipientRequestInput } from './types-29.js';
+import type { UpdatePickupFulfillmentDetails, UpdatePickupFulfillmentDetailsInput } from './types-83.js';
+import type { UpdateServiceFulfillmentDetails, UpdateServiceFulfillmentDetailsInput } from './types-84.js';
 import type {
-    UpdatePickupFulfillmentDetails,
-    UpdateServiceFulfillmentDetails,
-    UpdatePickupFulfillmentDetailsInput,
-    UpdateServiceFulfillmentDetailsInput
-} from './types-84.js';
-export type TicketVoidedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "actor"?: ReturnActor;
-        "object": {
-            "admission_code"?: string;
-            "admission_code_last4": string;
-            "attendee_name": string | null;
-            "check_in_method": (("admission_code" | "manual" | (string & {})) | (null));
-            "checked_in_at": string | null;
-            "created_at": string;
-            "order"?: ExpandedOrderSummary;
-            "order_id": string;
-            "order_line_item_id": string;
-            "payment_link_id": string;
-            "payment_link_line_item_key"?: string;
-            "status": "issued" | "checked_in" | "voided" | (string & {});
-            "supported_actions": Array<"check_in" | "undo_check_in" | "void" | (string & {})>;
-            "ticket_id": string;
-            "ticket_number": string;
-            "tier_name"?: string;
-            "updated_at": string;
-            "version": number;
-            "voided_at": string | null;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "admission_code"?: ((string) | (null));
-            "admission_code_last4"?: ((string) | (null));
-            "attendee_name"?: ((string) | (null));
-            "check_in_method"?: (("admission_code" | "manual" | (string & {})) | (null));
-            "checked_in_at"?: ((string) | (null));
-            "created_at"?: ((string) | (null));
-            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
-            "order_id"?: ((string) | (null));
-            "order_line_item_id"?: ((string) | (null));
-            "payment_link_id"?: ((string) | (null));
-            "payment_link_line_item_key"?: ((string) | (null));
-            "status"?: (("issued" | "checked_in" | "voided" | (string & {})) | (null));
-            "supported_actions"?: ((Array<"check_in" | "undo_check_in" | "void" | (string & {})>) | (null));
-            "ticket_id"?: ((string) | (null));
-            "ticket_number"?: ((string) | (null));
-            "tier_name"?: ((string) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-            "voided_at"?: ((string) | (null));
-        });
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "ticket.voided";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "actor"?: ReturnActor;
-        "object": {
-            "admission_code"?: string;
-            "admission_code_last4": string;
-            "attendee_name": string | null;
-            "check_in_method": (("admission_code" | "manual" | (string & {})) | (null));
-            "checked_in_at": string | null;
-            "created_at": string;
-            "order"?: ExpandedOrderSummary;
-            "order_id": string;
-            "order_line_item_id": string;
-            "payment_link_id": string;
-            "payment_link_line_item_key"?: string;
-            "status": "issued" | "checked_in" | "voided" | (string & {});
-            "supported_actions": Array<"check_in" | "undo_check_in" | "void" | (string & {})>;
-            "ticket_id": string;
-            "ticket_number": string;
-            "tier_name"?: string;
-            "updated_at": string;
-            "version": number;
-            "voided_at": string | null;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "admission_code"?: ((string) | (null));
-            "admission_code_last4"?: ((string) | (null));
-            "attendee_name"?: ((string) | (null));
-            "check_in_method"?: (("admission_code" | "manual" | (string & {})) | (null));
-            "checked_in_at"?: ((string) | (null));
-            "created_at"?: ((string) | (null));
-            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
-            "order_id"?: ((string) | (null));
-            "order_line_item_id"?: ((string) | (null));
-            "payment_link_id"?: ((string) | (null));
-            "payment_link_line_item_key"?: ((string) | (null));
-            "status"?: (("issued" | "checked_in" | "voided" | (string & {})) | (null));
-            "supported_actions"?: ((Array<"check_in" | "undo_check_in" | "void" | (string & {})>) | (null));
-            "ticket_id"?: ((string) | (null));
-            "ticket_number"?: ((string) | (null));
-            "tier_name"?: ((string) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-            "voided_at"?: ((string) | (null));
-        });
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "ticket.voided";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "ticket.voided";
-});
-/**
- * The `ticket.voided` webhook payload for the `installed_merchants` event source. Fields shared by
- * partner webhook payloads.
- */
-export type TicketVoidedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  actor (Optional): {@link ReturnActor}. Who caused this event, captured when the change
-     * commits. Omitted when the event predates actor attribution or attribution is unavailable.
-     * Who performed a return action: a buyer, merchant, integration, or the system, with an
-     * optional ID. object (Required): object. The resource snapshot, without expansions. Webhooks
-     * omit no additional fields. object.admission_code (Optional): string. The ticket's
-     * 16-character Crockford base32 admission code, the value its QR code holds. A bearer secret:
-     * only the paid checkout session's own paying credential receives it, on its own order's
-     * tickets that aren't voided. A checkout credential from a launch URL a merchant reads or
-     * requests after payment never does. Returned only to the checkout credential; never in
-     * webhook payloads. minLength: 16. object.admission_code_last4 (Required): string. Last four
-     * characters of the current admission code. object.attendee_name (Required): string or null.
-     * Optional attendee name. Null when not supplied. minLength: 1. maxLength: 200.
-     * object.check_in_method (Required): string or null. How the ticket was admitted. Voiding a
-     * ticket preserves its check-in method. Null when there is no check-in on record. Value enum:
-     * "admission_code", "manual". object.check_in_method.anyOf[1] (Value): string. Value enum:
-     * "admission_code", "manual". object.check_in_method.anyOf[2] (Value): null.
-     * object.checked_in_at (Required): string or null. When the ticket was admitted. Voiding a
-     * ticket preserves its check-in time. Null when there is no check-in on record. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". object.created_at (Required): string. When the
-     * ticket was issued. Format: date-time. Example: "2026-08-02T16:00:00Z". object.order
-     * (Optional): {@link ExpandedOrderSummary}. Order summary, present only with expand=order.
-     * Requires commerce.orders.read. An order's summary fields, including status, payment and
-     * refund status, and pricing and settlement amounts, returned when the order is expanded.
-     * object.order_id (Required): string. The order that purchased this ticket. Example:
-     * "ord_01KEZF7C0054GQKJ142A8X367A". object.order_line_item_id (Required): string. The
-     * purchased ticket tier. Example: "li_01KEZF7C008YPRCK7VDKTGWR31". object.payment_link_id
-     * (Required): string. The event payment link. Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM".
-     * object.payment_link_line_item_key (Optional): string. The payment link's line item key at
-     * purchase. Use it with payment_link_id to identify the tier when names repeat. Omitted when
-     * the order line has no stored key. object.status (Required): string. The admission lifecycle.
-     * Value enum: "issued", "checked_in", "voided". object.supported_actions (Required): Array of
-     * string. Actions currently offered for this ticket. [] enum: "check_in", "undo_check_in",
-     * "void". object.supported_actions[] (Value): string. Value enum: "check_in", "undo_check_in",
-     * "void". object.ticket_id (Required): string. Unique ticket identity with the tkt_ prefix.
-     * Example: "tkt_01KEZF7C00AWVKS6GAX8RMEBZ8". object.ticket_number (Required): string. The
-     * event prefix and sequence, such as GAL001. Numbers are never reused and do not authorize
-     * entry. object.tier_name (Optional): string. Name of the ticket tier on the purchased order
-     * line. object.updated_at (Required): string. When the ticket last changed. Format: date-time.
-     * Example: "2026-08-02T16:00:00Z". object.version (Required): integer. Persisted version of
-     * this resource's owned state. Expanded resources and external observations can change
-     * independently. Format: uint64. minimum: 1. object.voided_at (Required): string or null. When
-     * the ticket was permanently voided. Null when the ticket has not been voided. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes (Optional): object. Previous
-     * values of changed top-level fields in data.object, at this delivery's API version. Nested
-     * changes include the whole previous top-level value. A value is null when the field was
-     * absent before the change. Omitted when Flint did not record the previous state, including
-     * synthetic test events. previous_attributes.admission_code (Optional): string or null. The
-     * ticket's 16-character Crockford base32 admission code, the value its QR code holds. A bearer
-     * secret: only the paid checkout session's own paying credential receives it, on its own
-     * order's tickets that aren't voided. A checkout credential from a launch URL a merchant reads
-     * or requests after payment never does. Returned only to the checkout credential; never in
-     * webhook payloads. previous_attributes.admission_code.anyOf[1] (Value): string. The ticket's
-     * 16-character Crockford base32 admission code, the value its QR code holds. A bearer secret:
-     * only the paid checkout session's own paying credential receives it, on its own order's
-     * tickets that aren't voided. A checkout credential from a launch URL a merchant reads or
-     * requests after payment never does. Returned only to the checkout credential; never in
-     * webhook payloads. minLength: 16. previous_attributes.admission_code.anyOf[2] (Value): null.
-     * previous_attributes.admission_code_last4 (Optional): string or null. Last four characters of
-     * the current admission code. previous_attributes.admission_code_last4.anyOf[1] (Value):
-     * string. Last four characters of the current admission code.
-     * previous_attributes.admission_code_last4.anyOf[2] (Value): null.
-     * previous_attributes.attendee_name (Optional): string or null. Optional attendee name. Null
-     * when not supplied. previous_attributes.attendee_name.anyOf[1] (Value): string. Optional
-     * attendee name. Null when not supplied. minLength: 1. maxLength: 200.
-     * previous_attributes.attendee_name.anyOf[2] (Value): null.
-     * previous_attributes.check_in_method (Optional): string or null. How the ticket was admitted.
-     * Voiding a ticket preserves its check-in method. Null when there is no check-in on record.
-     * Value enum: "admission_code", "manual". previous_attributes.check_in_method.anyOf[1]
-     * (Value): string. Value enum: "admission_code", "manual".
-     * previous_attributes.check_in_method.anyOf[2] (Value): null.
-     * previous_attributes.checked_in_at (Optional): string or null. When the ticket was admitted.
-     * Voiding a ticket preserves its check-in time. Null when there is no check-in on record.
-     * previous_attributes.checked_in_at.anyOf[1] (Value): string. When the ticket was admitted.
-     * Voiding a ticket preserves its check-in time. Null when there is no check-in on record.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.checked_in_at.anyOf[2] (Value): null. previous_attributes.created_at
-     * (Optional): string or null. When the ticket was issued.
-     * previous_attributes.created_at.anyOf[1] (Value): string. When the ticket was issued. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
-     * null. previous_attributes.order (Optional): {@link ExpandedOrderSummaryPreviousAttributes}
-     * or null. Order summary, present only with expand=order. Requires commerce.orders.read.
-     * previous_attributes.order.anyOf[1] (Value): {@link ExpandedOrderSummaryPreviousAttributes}.
-     * previous_attributes.order.anyOf[2] (Value): null. previous_attributes.order_id (Optional):
-     * string or null. The order that purchased this ticket. previous_attributes.order_id.anyOf[1]
-     * (Value): string. The order that purchased this ticket. Example:
-     * "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.order_id.anyOf[2] (Value): null.
-     * previous_attributes.order_line_item_id (Optional): string or null. The purchased ticket
-     * tier. previous_attributes.order_line_item_id.anyOf[1] (Value): string. The purchased ticket
-     * tier. Example: "li_01KEZF7C008YPRCK7VDKTGWR31".
-     * previous_attributes.order_line_item_id.anyOf[2] (Value): null.
-     * previous_attributes.payment_link_id (Optional): string or null. The event payment link.
-     * previous_attributes.payment_link_id.anyOf[1] (Value): string. The event payment link.
-     * Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM". previous_attributes.payment_link_id.anyOf[2]
-     * (Value): null. previous_attributes.payment_link_line_item_key (Optional): string or null.
-     * The payment link's line item key at purchase. Use it with payment_link_id to identify the
-     * tier when names repeat. Omitted when the order line has no stored key.
-     * previous_attributes.payment_link_line_item_key.anyOf[1] (Value): string. The payment link's
-     * line item key at purchase. Use it with payment_link_id to identify the tier when names
-     * repeat. Omitted when the order line has no stored key.
-     * previous_attributes.payment_link_line_item_key.anyOf[2] (Value): null.
-     * previous_attributes.status (Optional): string or null. The admission lifecycle. Value enum:
-     * "issued", "checked_in", "voided". previous_attributes.status.anyOf[1] (Value): string. The
-     * admission lifecycle. Value enum: "issued", "checked_in", "voided".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.supported_actions
-     * (Optional): Array of string or null. Actions currently offered for this ticket. [] enum:
-     * "check_in", "undo_check_in", "void". previous_attributes.supported_actions.anyOf[1] (Value):
-     * Array of string. Actions currently offered for this ticket. [] enum: "check_in",
-     * "undo_check_in", "void". previous_attributes.supported_actions.anyOf[1][] (Value): string.
-     * Value enum: "check_in", "undo_check_in", "void".
-     * previous_attributes.supported_actions.anyOf[2] (Value): null. previous_attributes.ticket_id
-     * (Optional): string or null. Unique ticket identity with the tkt_ prefix.
-     * previous_attributes.ticket_id.anyOf[1] (Value): string. Unique ticket identity with the tkt_
-     * prefix. Example: "tkt_01KEZF7C00AWVKS6GAX8RMEBZ8". previous_attributes.ticket_id.anyOf[2]
-     * (Value): null. previous_attributes.ticket_number (Optional): string or null. The event
-     * prefix and sequence, such as GAL001. Numbers are never reused and do not authorize entry.
-     * previous_attributes.ticket_number.anyOf[1] (Value): string. The event prefix and sequence,
-     * such as GAL001. Numbers are never reused and do not authorize entry.
-     * previous_attributes.ticket_number.anyOf[2] (Value): null. previous_attributes.tier_name
-     * (Optional): string or null. Name of the ticket tier on the purchased order line.
-     * previous_attributes.tier_name.anyOf[1] (Value): string. Name of the ticket tier on the
-     * purchased order line. previous_attributes.tier_name.anyOf[2] (Value): null.
-     * previous_attributes.updated_at (Optional): string or null. When the ticket last changed.
-     * previous_attributes.updated_at.anyOf[1] (Value): string. When the ticket last changed.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2]
-     * (Value): null. previous_attributes.version (Optional): integer or null. Persisted version of
-     * this resource's owned state. Expanded resources and external observations can change
-     * independently. previous_attributes.version.anyOf[1] (Value): integer. Persisted version of
-     * this resource's owned state. Expanded resources and external observations can change
-     * independently. Format: uint64. minimum: 1. previous_attributes.version.anyOf[2] (Value):
-     * null. previous_attributes.voided_at (Optional): string or null. When the ticket was
-     * permanently voided. Null when the ticket has not been voided.
-     * previous_attributes.voided_at.anyOf[1] (Value): string. When the ticket was permanently
-     * voided. Null when the ticket has not been voided. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.voided_at.anyOf[2] (Value): null.
-     */
-    "data"?: {
-        /**
-         * Who caused this event, captured when the change commits. Omitted when the event predates
-         * actor attribution or attribution is unavailable. Who performed a return action: a buyer,
-         * merchant, integration, or the system, with an optional ID.
-         */
-        "actor"?: ReturnActor;
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * admission_code (Optional): string. The ticket's 16-character Crockford base32 admission
-         * code, the value its QR code holds. A bearer secret: only the paid checkout session's own
-         * paying credential receives it, on its own order's tickets that aren't voided. A checkout
-         * credential from a launch URL a merchant reads or requests after payment never does.
-         * Returned only to the checkout credential; never in webhook payloads. minLength: 16.
-         * admission_code_last4 (Required): string. Last four characters of the current admission
-         * code. attendee_name (Required): string or null. Optional attendee name. Null when not
-         * supplied. minLength: 1. maxLength: 200. check_in_method (Required): string or null. How
-         * the ticket was admitted. Voiding a ticket preserves its check-in method. Null when there
-         * is no check-in on record. Value enum: "admission_code", "manual".
-         * check_in_method.anyOf[1] (Value): string. Value enum: "admission_code", "manual".
-         * check_in_method.anyOf[2] (Value): null. checked_in_at (Required): string or null. When
-         * the ticket was admitted. Voiding a ticket preserves its check-in time. Null when there
-         * is no check-in on record. Format: date-time. Example: "2026-08-02T16:00:00Z". created_at
-         * (Required): string. When the ticket was issued. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". order (Optional): {@link ExpandedOrderSummary}. Order summary,
-         * present only with expand=order. Requires commerce.orders.read. An order's summary
-         * fields, including status, payment and refund status, and pricing and settlement amounts,
-         * returned when the order is expanded. order_id (Required): string. The order that
-         * purchased this ticket. Example: "ord_01KEZF7C0054GQKJ142A8X367A". order_line_item_id
-         * (Required): string. The purchased ticket tier. Example: "li_01KEZF7C008YPRCK7VDKTGWR31".
-         * payment_link_id (Required): string. The event payment link. Example:
-         * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". payment_link_line_item_key (Optional): string. The
-         * payment link's line item key at purchase. Use it with payment_link_id to identify the
-         * tier when names repeat. Omitted when the order line has no stored key. status
-         * (Required): string. The admission lifecycle. Value enum: "issued", "checked_in",
-         * "voided". supported_actions (Required): Array of string. Actions currently offered for
-         * this ticket. [] enum: "check_in", "undo_check_in", "void". supported_actions[] (Value):
-         * string. Value enum: "check_in", "undo_check_in", "void". ticket_id (Required): string.
-         * Unique ticket identity with the tkt_ prefix. Example: "tkt_01KEZF7C00AWVKS6GAX8RMEBZ8".
-         * ticket_number (Required): string. The event prefix and sequence, such as GAL001. Numbers
-         * are never reused and do not authorize entry. tier_name (Optional): string. Name of the
-         * ticket tier on the purchased order line. updated_at (Required): string. When the ticket
-         * last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". version (Required):
-         * integer. Persisted version of this resource's owned state. Expanded resources and
-         * external observations can change independently. Format: uint64. minimum: 1. voided_at
-         * (Required): string or null. When the ticket was permanently voided. Null when the ticket
-         * has not been voided. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         */
-        "object": {
-            /**
-             * The ticket's 16-character Crockford base32 admission code, the value its QR code
-             * holds. A bearer secret: only the paid checkout session's own paying credential
-             * receives it, on its own order's tickets that aren't voided. A checkout credential
-             * from a launch URL a merchant reads or requests after payment never does. Returned
-             * only to the checkout credential; never in webhook payloads. minLength: 16.
-             */
-            "admission_code"?: string;
-            /** Last four characters of the current admission code. */
-            "admission_code_last4": string;
-            /** Optional attendee name. Null when not supplied. minLength: 1. maxLength: 200. */
-            "attendee_name": string | null;
-            /**
-             * How the ticket was admitted. Voiding a ticket preserves its check-in method. Null
-             * when there is no check-in on record. Value enum: "admission_code", "manual".
-             * anyOf[1] (Value): string. Value enum: "admission_code", "manual". anyOf[2] (Value):
-             * null.
-             */
-            "check_in_method": (("admission_code" | "manual" | (string & {})) | (null));
-            /**
-             * When the ticket was admitted. Voiding a ticket preserves its check-in time. Null
-             * when there is no check-in on record. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z".
-             */
-            "checked_in_at": string | null;
-            /** When the ticket was issued. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "created_at": string;
-            /**
-             * Order summary, present only with expand=order. Requires commerce.orders.read. An
-             * order's summary fields, including status, payment and refund status, and pricing and
-             * settlement amounts, returned when the order is expanded.
-             */
-            "order"?: ExpandedOrderSummary;
-            /** The order that purchased this ticket. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
-            "order_id": string;
-            /** The purchased ticket tier. Example: "li_01KEZF7C008YPRCK7VDKTGWR31". */
-            "order_line_item_id": string;
-            /** The event payment link. Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM". */
-            "payment_link_id": string;
-            /**
-             * The payment link's line item key at purchase. Use it with payment_link_id to
-             * identify the tier when names repeat. Omitted when the order line has no stored key.
-             */
-            "payment_link_line_item_key"?: string;
-            /** The admission lifecycle. Value enum: "issued", "checked_in", "voided". */
-            "status": "issued" | "checked_in" | "voided" | (string & {});
-            /**
-             * Actions currently offered for this ticket. [] enum: "check_in", "undo_check_in",
-             * "void". [] (Value): string. Value enum: "check_in", "undo_check_in", "void".
-             */
-            "supported_actions": Array<"check_in" | "undo_check_in" | "void" | (string & {})>;
-            /**
-             * Unique ticket identity with the tkt_ prefix. Example:
-             * "tkt_01KEZF7C00AWVKS6GAX8RMEBZ8".
-             */
-            "ticket_id": string;
-            /**
-             * The event prefix and sequence, such as GAL001. Numbers are never reused and do not
-             * authorize entry.
-             */
-            "ticket_number": string;
-            /** Name of the ticket tier on the purchased order line. */
-            "tier_name"?: string;
-            /** When the ticket last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "updated_at": string;
-            /**
-             * Persisted version of this resource's owned state. Expanded resources and external
-             * observations can change independently. Format: uint64. minimum: 1.
-             */
-            "version": number;
-            /**
-             * When the ticket was permanently voided. Null when the ticket has not been voided.
-             * Format: date-time. Example: "2026-08-02T16:00:00Z".
-             */
-            "voided_at": string | null;
-        };
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. admission_code (Optional): string or null. The
-         * ticket's 16-character Crockford base32 admission code, the value its QR code holds. A
-         * bearer secret: only the paid checkout session's own paying credential receives it, on
-         * its own order's tickets that aren't voided. A checkout credential from a launch URL a
-         * merchant reads or requests after payment never does. Returned only to the checkout
-         * credential; never in webhook payloads. admission_code.anyOf[1] (Value): string. The
-         * ticket's 16-character Crockford base32 admission code, the value its QR code holds. A
-         * bearer secret: only the paid checkout session's own paying credential receives it, on
-         * its own order's tickets that aren't voided. A checkout credential from a launch URL a
-         * merchant reads or requests after payment never does. Returned only to the checkout
-         * credential; never in webhook payloads. minLength: 16. admission_code.anyOf[2] (Value):
-         * null. admission_code_last4 (Optional): string or null. Last four characters of the
-         * current admission code. admission_code_last4.anyOf[1] (Value): string. Last four
-         * characters of the current admission code. admission_code_last4.anyOf[2] (Value): null.
-         * attendee_name (Optional): string or null. Optional attendee name. Null when not
-         * supplied. attendee_name.anyOf[1] (Value): string. Optional attendee name. Null when not
-         * supplied. minLength: 1. maxLength: 200. attendee_name.anyOf[2] (Value): null.
-         * check_in_method (Optional): string or null. How the ticket was admitted. Voiding a
-         * ticket preserves its check-in method. Null when there is no check-in on record. Value
-         * enum: "admission_code", "manual". check_in_method.anyOf[1] (Value): string. Value enum:
-         * "admission_code", "manual". check_in_method.anyOf[2] (Value): null. checked_in_at
-         * (Optional): string or null. When the ticket was admitted. Voiding a ticket preserves its
-         * check-in time. Null when there is no check-in on record. checked_in_at.anyOf[1] (Value):
-         * string. When the ticket was admitted. Voiding a ticket preserves its check-in time. Null
-         * when there is no check-in on record. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * checked_in_at.anyOf[2] (Value): null. created_at (Optional): string or null. When the
-         * ticket was issued. created_at.anyOf[1] (Value): string. When the ticket was issued.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
-         * order (Optional): {@link ExpandedOrderSummaryPreviousAttributes} or null. Order summary,
-         * present only with expand=order. Requires commerce.orders.read. order.anyOf[1] (Value):
-         * {@link ExpandedOrderSummaryPreviousAttributes}. order.anyOf[2] (Value): null. order_id
-         * (Optional): string or null. The order that purchased this ticket. order_id.anyOf[1]
-         * (Value): string. The order that purchased this ticket. Example:
-         * "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null. order_line_item_id
-         * (Optional): string or null. The purchased ticket tier. order_line_item_id.anyOf[1]
-         * (Value): string. The purchased ticket tier. Example: "li_01KEZF7C008YPRCK7VDKTGWR31".
-         * order_line_item_id.anyOf[2] (Value): null. payment_link_id (Optional): string or null.
-         * The event payment link. payment_link_id.anyOf[1] (Value): string. The event payment
-         * link. Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM". payment_link_id.anyOf[2] (Value): null.
-         * payment_link_line_item_key (Optional): string or null. The payment link's line item key
-         * at purchase. Use it with payment_link_id to identify the tier when names repeat. Omitted
-         * when the order line has no stored key. payment_link_line_item_key.anyOf[1] (Value):
-         * string. The payment link's line item key at purchase. Use it with payment_link_id to
-         * identify the tier when names repeat. Omitted when the order line has no stored key.
-         * payment_link_line_item_key.anyOf[2] (Value): null. status (Optional): string or null.
-         * The admission lifecycle. Value enum: "issued", "checked_in", "voided". status.anyOf[1]
-         * (Value): string. The admission lifecycle. Value enum: "issued", "checked_in", "voided".
-         * status.anyOf[2] (Value): null. supported_actions (Optional): Array of string or null.
-         * Actions currently offered for this ticket. [] enum: "check_in", "undo_check_in", "void".
-         * supported_actions.anyOf[1] (Value): Array of string. Actions currently offered for this
-         * ticket. [] enum: "check_in", "undo_check_in", "void". supported_actions.anyOf[1][]
-         * (Value): string. Value enum: "check_in", "undo_check_in", "void".
-         * supported_actions.anyOf[2] (Value): null. ticket_id (Optional): string or null. Unique
-         * ticket identity with the tkt_ prefix. ticket_id.anyOf[1] (Value): string. Unique ticket
-         * identity with the tkt_ prefix. Example: "tkt_01KEZF7C00AWVKS6GAX8RMEBZ8".
-         * ticket_id.anyOf[2] (Value): null. ticket_number (Optional): string or null. The event
-         * prefix and sequence, such as GAL001. Numbers are never reused and do not authorize
-         * entry. ticket_number.anyOf[1] (Value): string. The event prefix and sequence, such as
-         * GAL001. Numbers are never reused and do not authorize entry. ticket_number.anyOf[2]
-         * (Value): null. tier_name (Optional): string or null. Name of the ticket tier on the
-         * purchased order line. tier_name.anyOf[1] (Value): string. Name of the ticket tier on the
-         * purchased order line. tier_name.anyOf[2] (Value): null. updated_at (Optional): string or
-         * null. When the ticket last changed. updated_at.anyOf[1] (Value): string. When the ticket
-         * last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2]
-         * (Value): null. version (Optional): integer or null. Persisted version of this resource's
-         * owned state. Expanded resources and external observations can change independently.
-         * version.anyOf[1] (Value): integer. Persisted version of this resource's owned state.
-         * Expanded resources and external observations can change independently. Format: uint64.
-         * minimum: 1. version.anyOf[2] (Value): null. voided_at (Optional): string or null. When
-         * the ticket was permanently voided. Null when the ticket has not been voided.
-         * voided_at.anyOf[1] (Value): string. When the ticket was permanently voided. Null when
-         * the ticket has not been voided. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * voided_at.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * The ticket's 16-character Crockford base32 admission code, the value its QR code
-             * holds. A bearer secret: only the paid checkout session's own paying credential
-             * receives it, on its own order's tickets that aren't voided. A checkout credential
-             * from a launch URL a merchant reads or requests after payment never does. Returned
-             * only to the checkout credential; never in webhook payloads. anyOf[1] (Value):
-             * string. The ticket's 16-character Crockford base32 admission code, the value its QR
-             * code holds. A bearer secret: only the paid checkout session's own paying credential
-             * receives it, on its own order's tickets that aren't voided. A checkout credential
-             * from a launch URL a merchant reads or requests after payment never does. Returned
-             * only to the checkout credential; never in webhook payloads. minLength: 16. anyOf[2]
-             * (Value): null.
-             */
-            "admission_code"?: ((string) | (null));
-            /**
-             * Last four characters of the current admission code. anyOf[1] (Value): string. Last
-             * four characters of the current admission code. anyOf[2] (Value): null.
-             */
-            "admission_code_last4"?: ((string) | (null));
-            /**
-             * Optional attendee name. Null when not supplied. anyOf[1] (Value): string. Optional
-             * attendee name. Null when not supplied. minLength: 1. maxLength: 200. anyOf[2]
-             * (Value): null.
-             */
-            "attendee_name"?: ((string) | (null));
-            /**
-             * How the ticket was admitted. Voiding a ticket preserves its check-in method. Null
-             * when there is no check-in on record. Value enum: "admission_code", "manual".
-             * anyOf[1] (Value): string. Value enum: "admission_code", "manual". anyOf[2] (Value):
-             * null.
-             */
-            "check_in_method"?: (("admission_code" | "manual" | (string & {})) | (null));
-            /**
-             * When the ticket was admitted. Voiding a ticket preserves its check-in time. Null
-             * when there is no check-in on record. anyOf[1] (Value): string. When the ticket was
-             * admitted. Voiding a ticket preserves its check-in time. Null when there is no
-             * check-in on record. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2]
-             * (Value): null.
-             */
-            "checked_in_at"?: ((string) | (null));
-            /**
-             * When the ticket was issued. anyOf[1] (Value): string. When the ticket was issued.
-             * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * Order summary, present only with expand=order. Requires commerce.orders.read.
-             * anyOf[1] (Value): {@link ExpandedOrderSummaryPreviousAttributes}. anyOf[2] (Value):
-             * null.
-             */
-            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
-            /**
-             * The order that purchased this ticket. anyOf[1] (Value): string. The order that
-             * purchased this ticket. Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value):
-             * null.
-             */
-            "order_id"?: ((string) | (null));
-            /**
-             * The purchased ticket tier. anyOf[1] (Value): string. The purchased ticket tier.
-             * Example: "li_01KEZF7C008YPRCK7VDKTGWR31". anyOf[2] (Value): null.
-             */
-            "order_line_item_id"?: ((string) | (null));
-            /**
-             * The event payment link. anyOf[1] (Value): string. The event payment link. Example:
-             * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". anyOf[2] (Value): null.
-             */
-            "payment_link_id"?: ((string) | (null));
-            /**
-             * The payment link's line item key at purchase. Use it with payment_link_id to
-             * identify the tier when names repeat. Omitted when the order line has no stored key.
-             * anyOf[1] (Value): string. The payment link's line item key at purchase. Use it with
-             * payment_link_id to identify the tier when names repeat. Omitted when the order line
-             * has no stored key. anyOf[2] (Value): null.
-             */
-            "payment_link_line_item_key"?: ((string) | (null));
-            /**
-             * The admission lifecycle. Value enum: "issued", "checked_in", "voided". anyOf[1]
-             * (Value): string. The admission lifecycle. Value enum: "issued", "checked_in",
-             * "voided". anyOf[2] (Value): null.
-             */
-            "status"?: (("issued" | "checked_in" | "voided" | (string & {})) | (null));
-            /**
-             * Actions currently offered for this ticket. [] enum: "check_in", "undo_check_in",
-             * "void". anyOf[1] (Value): Array of string. Actions currently offered for this
-             * ticket. [] enum: "check_in", "undo_check_in", "void". anyOf[1][] (Value): string.
-             * Value enum: "check_in", "undo_check_in", "void". anyOf[2] (Value): null.
-             */
-            "supported_actions"?: ((Array<"check_in" | "undo_check_in" | "void" | (string & {})>) | (null));
-            /**
-             * Unique ticket identity with the tkt_ prefix. anyOf[1] (Value): string. Unique ticket
-             * identity with the tkt_ prefix. Example: "tkt_01KEZF7C00AWVKS6GAX8RMEBZ8". anyOf[2]
-             * (Value): null.
-             */
-            "ticket_id"?: ((string) | (null));
-            /**
-             * The event prefix and sequence, such as GAL001. Numbers are never reused and do not
-             * authorize entry. anyOf[1] (Value): string. The event prefix and sequence, such as
-             * GAL001. Numbers are never reused and do not authorize entry. anyOf[2] (Value): null.
-             */
-            "ticket_number"?: ((string) | (null));
-            /**
-             * Name of the ticket tier on the purchased order line. anyOf[1] (Value): string. Name
-             * of the ticket tier on the purchased order line. anyOf[2] (Value): null.
-             */
-            "tier_name"?: ((string) | (null));
-            /**
-             * When the ticket last changed. anyOf[1] (Value): string. When the ticket last
-             * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Persisted version of this resource's owned state. Expanded resources and external
-             * observations can change independently. anyOf[1] (Value): integer. Persisted version
-             * of this resource's owned state. Expanded resources and external observations can
-             * change independently. Format: uint64. minimum: 1. anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-            /**
-             * When the ticket was permanently voided. Null when the ticket has not been voided.
-             * anyOf[1] (Value): string. When the ticket was permanently voided. Null when the
-             * ticket has not been voided. Format: date-time. Example: "2026-08-02T16:00:00Z".
-             * anyOf[2] (Value): null.
-             */
-            "voided_at"?: ((string) | (null));
-        });
-    };
-    /** Value enum: "installed_merchants". */
-    "event_source"?: "installed_merchants" | (string & {});
-    /** Value enum: "ticket.voided". */
-    "event_type"?: "ticket.voided";
-    /**
-     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
-     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
-     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
-     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
-     * "test", "live". partner_app_install_id (Required): string. The install connecting the
-     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
-     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
-     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-     */
-    "source"?: ({
-        /**
-         * The grant authorizing delivery from this merchant environment. Example:
-         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
-         */
-        "environment_grant_id": string;
-        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-        "merchant_id": string;
-        /**
-         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
-         * "test", "live".
-         */
-        "mode": "test" | "live" | (string & {});
-        /**
-         * The install connecting the merchant to the partner app. Example:
-         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
-         */
-        "partner_app_install_id": string;
-        /**
-         * The sandbox the event came from, present only in test mode. Example:
-         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-         */
-        "sandbox_id"?: string;
-    });
-});
-/**
- * The `ticket.voided` webhook payload for the `merchant` event source. Fields shared by merchant
- * webhook payloads.
- */
-export type TicketVoidedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  actor (Optional): {@link ReturnActor}. Who caused this event, captured when the change
-     * commits. Omitted when the event predates actor attribution or attribution is unavailable.
-     * Who performed a return action: a buyer, merchant, integration, or the system, with an
-     * optional ID. object (Required): object. The resource snapshot, without expansions. Webhooks
-     * omit no additional fields. object.admission_code (Optional): string. The ticket's
-     * 16-character Crockford base32 admission code, the value its QR code holds. A bearer secret:
-     * only the paid checkout session's own paying credential receives it, on its own order's
-     * tickets that aren't voided. A checkout credential from a launch URL a merchant reads or
-     * requests after payment never does. Returned only to the checkout credential; never in
-     * webhook payloads. minLength: 16. object.admission_code_last4 (Required): string. Last four
-     * characters of the current admission code. object.attendee_name (Required): string or null.
-     * Optional attendee name. Null when not supplied. minLength: 1. maxLength: 200.
-     * object.check_in_method (Required): string or null. How the ticket was admitted. Voiding a
-     * ticket preserves its check-in method. Null when there is no check-in on record. Value enum:
-     * "admission_code", "manual". object.check_in_method.anyOf[1] (Value): string. Value enum:
-     * "admission_code", "manual". object.check_in_method.anyOf[2] (Value): null.
-     * object.checked_in_at (Required): string or null. When the ticket was admitted. Voiding a
-     * ticket preserves its check-in time. Null when there is no check-in on record. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". object.created_at (Required): string. When the
-     * ticket was issued. Format: date-time. Example: "2026-08-02T16:00:00Z". object.order
-     * (Optional): {@link ExpandedOrderSummary}. Order summary, present only with expand=order.
-     * Requires commerce.orders.read. An order's summary fields, including status, payment and
-     * refund status, and pricing and settlement amounts, returned when the order is expanded.
-     * object.order_id (Required): string. The order that purchased this ticket. Example:
-     * "ord_01KEZF7C0054GQKJ142A8X367A". object.order_line_item_id (Required): string. The
-     * purchased ticket tier. Example: "li_01KEZF7C008YPRCK7VDKTGWR31". object.payment_link_id
-     * (Required): string. The event payment link. Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM".
-     * object.payment_link_line_item_key (Optional): string. The payment link's line item key at
-     * purchase. Use it with payment_link_id to identify the tier when names repeat. Omitted when
-     * the order line has no stored key. object.status (Required): string. The admission lifecycle.
-     * Value enum: "issued", "checked_in", "voided". object.supported_actions (Required): Array of
-     * string. Actions currently offered for this ticket. [] enum: "check_in", "undo_check_in",
-     * "void". object.supported_actions[] (Value): string. Value enum: "check_in", "undo_check_in",
-     * "void". object.ticket_id (Required): string. Unique ticket identity with the tkt_ prefix.
-     * Example: "tkt_01KEZF7C00AWVKS6GAX8RMEBZ8". object.ticket_number (Required): string. The
-     * event prefix and sequence, such as GAL001. Numbers are never reused and do not authorize
-     * entry. object.tier_name (Optional): string. Name of the ticket tier on the purchased order
-     * line. object.updated_at (Required): string. When the ticket last changed. Format: date-time.
-     * Example: "2026-08-02T16:00:00Z". object.version (Required): integer. Persisted version of
-     * this resource's owned state. Expanded resources and external observations can change
-     * independently. Format: uint64. minimum: 1. object.voided_at (Required): string or null. When
-     * the ticket was permanently voided. Null when the ticket has not been voided. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes (Optional): object. Previous
-     * values of changed top-level fields in data.object, at this delivery's API version. Nested
-     * changes include the whole previous top-level value. A value is null when the field was
-     * absent before the change. Omitted when Flint did not record the previous state, including
-     * synthetic test events. previous_attributes.admission_code (Optional): string or null. The
-     * ticket's 16-character Crockford base32 admission code, the value its QR code holds. A bearer
-     * secret: only the paid checkout session's own paying credential receives it, on its own
-     * order's tickets that aren't voided. A checkout credential from a launch URL a merchant reads
-     * or requests after payment never does. Returned only to the checkout credential; never in
-     * webhook payloads. previous_attributes.admission_code.anyOf[1] (Value): string. The ticket's
-     * 16-character Crockford base32 admission code, the value its QR code holds. A bearer secret:
-     * only the paid checkout session's own paying credential receives it, on its own order's
-     * tickets that aren't voided. A checkout credential from a launch URL a merchant reads or
-     * requests after payment never does. Returned only to the checkout credential; never in
-     * webhook payloads. minLength: 16. previous_attributes.admission_code.anyOf[2] (Value): null.
-     * previous_attributes.admission_code_last4 (Optional): string or null. Last four characters of
-     * the current admission code. previous_attributes.admission_code_last4.anyOf[1] (Value):
-     * string. Last four characters of the current admission code.
-     * previous_attributes.admission_code_last4.anyOf[2] (Value): null.
-     * previous_attributes.attendee_name (Optional): string or null. Optional attendee name. Null
-     * when not supplied. previous_attributes.attendee_name.anyOf[1] (Value): string. Optional
-     * attendee name. Null when not supplied. minLength: 1. maxLength: 200.
-     * previous_attributes.attendee_name.anyOf[2] (Value): null.
-     * previous_attributes.check_in_method (Optional): string or null. How the ticket was admitted.
-     * Voiding a ticket preserves its check-in method. Null when there is no check-in on record.
-     * Value enum: "admission_code", "manual". previous_attributes.check_in_method.anyOf[1]
-     * (Value): string. Value enum: "admission_code", "manual".
-     * previous_attributes.check_in_method.anyOf[2] (Value): null.
-     * previous_attributes.checked_in_at (Optional): string or null. When the ticket was admitted.
-     * Voiding a ticket preserves its check-in time. Null when there is no check-in on record.
-     * previous_attributes.checked_in_at.anyOf[1] (Value): string. When the ticket was admitted.
-     * Voiding a ticket preserves its check-in time. Null when there is no check-in on record.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.checked_in_at.anyOf[2] (Value): null. previous_attributes.created_at
-     * (Optional): string or null. When the ticket was issued.
-     * previous_attributes.created_at.anyOf[1] (Value): string. When the ticket was issued. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
-     * null. previous_attributes.order (Optional): {@link ExpandedOrderSummaryPreviousAttributes}
-     * or null. Order summary, present only with expand=order. Requires commerce.orders.read.
-     * previous_attributes.order.anyOf[1] (Value): {@link ExpandedOrderSummaryPreviousAttributes}.
-     * previous_attributes.order.anyOf[2] (Value): null. previous_attributes.order_id (Optional):
-     * string or null. The order that purchased this ticket. previous_attributes.order_id.anyOf[1]
-     * (Value): string. The order that purchased this ticket. Example:
-     * "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.order_id.anyOf[2] (Value): null.
-     * previous_attributes.order_line_item_id (Optional): string or null. The purchased ticket
-     * tier. previous_attributes.order_line_item_id.anyOf[1] (Value): string. The purchased ticket
-     * tier. Example: "li_01KEZF7C008YPRCK7VDKTGWR31".
-     * previous_attributes.order_line_item_id.anyOf[2] (Value): null.
-     * previous_attributes.payment_link_id (Optional): string or null. The event payment link.
-     * previous_attributes.payment_link_id.anyOf[1] (Value): string. The event payment link.
-     * Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM". previous_attributes.payment_link_id.anyOf[2]
-     * (Value): null. previous_attributes.payment_link_line_item_key (Optional): string or null.
-     * The payment link's line item key at purchase. Use it with payment_link_id to identify the
-     * tier when names repeat. Omitted when the order line has no stored key.
-     * previous_attributes.payment_link_line_item_key.anyOf[1] (Value): string. The payment link's
-     * line item key at purchase. Use it with payment_link_id to identify the tier when names
-     * repeat. Omitted when the order line has no stored key.
-     * previous_attributes.payment_link_line_item_key.anyOf[2] (Value): null.
-     * previous_attributes.status (Optional): string or null. The admission lifecycle. Value enum:
-     * "issued", "checked_in", "voided". previous_attributes.status.anyOf[1] (Value): string. The
-     * admission lifecycle. Value enum: "issued", "checked_in", "voided".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.supported_actions
-     * (Optional): Array of string or null. Actions currently offered for this ticket. [] enum:
-     * "check_in", "undo_check_in", "void". previous_attributes.supported_actions.anyOf[1] (Value):
-     * Array of string. Actions currently offered for this ticket. [] enum: "check_in",
-     * "undo_check_in", "void". previous_attributes.supported_actions.anyOf[1][] (Value): string.
-     * Value enum: "check_in", "undo_check_in", "void".
-     * previous_attributes.supported_actions.anyOf[2] (Value): null. previous_attributes.ticket_id
-     * (Optional): string or null. Unique ticket identity with the tkt_ prefix.
-     * previous_attributes.ticket_id.anyOf[1] (Value): string. Unique ticket identity with the tkt_
-     * prefix. Example: "tkt_01KEZF7C00AWVKS6GAX8RMEBZ8". previous_attributes.ticket_id.anyOf[2]
-     * (Value): null. previous_attributes.ticket_number (Optional): string or null. The event
-     * prefix and sequence, such as GAL001. Numbers are never reused and do not authorize entry.
-     * previous_attributes.ticket_number.anyOf[1] (Value): string. The event prefix and sequence,
-     * such as GAL001. Numbers are never reused and do not authorize entry.
-     * previous_attributes.ticket_number.anyOf[2] (Value): null. previous_attributes.tier_name
-     * (Optional): string or null. Name of the ticket tier on the purchased order line.
-     * previous_attributes.tier_name.anyOf[1] (Value): string. Name of the ticket tier on the
-     * purchased order line. previous_attributes.tier_name.anyOf[2] (Value): null.
-     * previous_attributes.updated_at (Optional): string or null. When the ticket last changed.
-     * previous_attributes.updated_at.anyOf[1] (Value): string. When the ticket last changed.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2]
-     * (Value): null. previous_attributes.version (Optional): integer or null. Persisted version of
-     * this resource's owned state. Expanded resources and external observations can change
-     * independently. previous_attributes.version.anyOf[1] (Value): integer. Persisted version of
-     * this resource's owned state. Expanded resources and external observations can change
-     * independently. Format: uint64. minimum: 1. previous_attributes.version.anyOf[2] (Value):
-     * null. previous_attributes.voided_at (Optional): string or null. When the ticket was
-     * permanently voided. Null when the ticket has not been voided.
-     * previous_attributes.voided_at.anyOf[1] (Value): string. When the ticket was permanently
-     * voided. Null when the ticket has not been voided. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.voided_at.anyOf[2] (Value): null.
-     */
-    "data"?: {
-        /**
-         * Who caused this event, captured when the change commits. Omitted when the event predates
-         * actor attribution or attribution is unavailable. Who performed a return action: a buyer,
-         * merchant, integration, or the system, with an optional ID.
-         */
-        "actor"?: ReturnActor;
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * admission_code (Optional): string. The ticket's 16-character Crockford base32 admission
-         * code, the value its QR code holds. A bearer secret: only the paid checkout session's own
-         * paying credential receives it, on its own order's tickets that aren't voided. A checkout
-         * credential from a launch URL a merchant reads or requests after payment never does.
-         * Returned only to the checkout credential; never in webhook payloads. minLength: 16.
-         * admission_code_last4 (Required): string. Last four characters of the current admission
-         * code. attendee_name (Required): string or null. Optional attendee name. Null when not
-         * supplied. minLength: 1. maxLength: 200. check_in_method (Required): string or null. How
-         * the ticket was admitted. Voiding a ticket preserves its check-in method. Null when there
-         * is no check-in on record. Value enum: "admission_code", "manual".
-         * check_in_method.anyOf[1] (Value): string. Value enum: "admission_code", "manual".
-         * check_in_method.anyOf[2] (Value): null. checked_in_at (Required): string or null. When
-         * the ticket was admitted. Voiding a ticket preserves its check-in time. Null when there
-         * is no check-in on record. Format: date-time. Example: "2026-08-02T16:00:00Z". created_at
-         * (Required): string. When the ticket was issued. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". order (Optional): {@link ExpandedOrderSummary}. Order summary,
-         * present only with expand=order. Requires commerce.orders.read. An order's summary
-         * fields, including status, payment and refund status, and pricing and settlement amounts,
-         * returned when the order is expanded. order_id (Required): string. The order that
-         * purchased this ticket. Example: "ord_01KEZF7C0054GQKJ142A8X367A". order_line_item_id
-         * (Required): string. The purchased ticket tier. Example: "li_01KEZF7C008YPRCK7VDKTGWR31".
-         * payment_link_id (Required): string. The event payment link. Example:
-         * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". payment_link_line_item_key (Optional): string. The
-         * payment link's line item key at purchase. Use it with payment_link_id to identify the
-         * tier when names repeat. Omitted when the order line has no stored key. status
-         * (Required): string. The admission lifecycle. Value enum: "issued", "checked_in",
-         * "voided". supported_actions (Required): Array of string. Actions currently offered for
-         * this ticket. [] enum: "check_in", "undo_check_in", "void". supported_actions[] (Value):
-         * string. Value enum: "check_in", "undo_check_in", "void". ticket_id (Required): string.
-         * Unique ticket identity with the tkt_ prefix. Example: "tkt_01KEZF7C00AWVKS6GAX8RMEBZ8".
-         * ticket_number (Required): string. The event prefix and sequence, such as GAL001. Numbers
-         * are never reused and do not authorize entry. tier_name (Optional): string. Name of the
-         * ticket tier on the purchased order line. updated_at (Required): string. When the ticket
-         * last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". version (Required):
-         * integer. Persisted version of this resource's owned state. Expanded resources and
-         * external observations can change independently. Format: uint64. minimum: 1. voided_at
-         * (Required): string or null. When the ticket was permanently voided. Null when the ticket
-         * has not been voided. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         */
-        "object": {
-            /**
-             * The ticket's 16-character Crockford base32 admission code, the value its QR code
-             * holds. A bearer secret: only the paid checkout session's own paying credential
-             * receives it, on its own order's tickets that aren't voided. A checkout credential
-             * from a launch URL a merchant reads or requests after payment never does. Returned
-             * only to the checkout credential; never in webhook payloads. minLength: 16.
-             */
-            "admission_code"?: string;
-            /** Last four characters of the current admission code. */
-            "admission_code_last4": string;
-            /** Optional attendee name. Null when not supplied. minLength: 1. maxLength: 200. */
-            "attendee_name": string | null;
-            /**
-             * How the ticket was admitted. Voiding a ticket preserves its check-in method. Null
-             * when there is no check-in on record. Value enum: "admission_code", "manual".
-             * anyOf[1] (Value): string. Value enum: "admission_code", "manual". anyOf[2] (Value):
-             * null.
-             */
-            "check_in_method": (("admission_code" | "manual" | (string & {})) | (null));
-            /**
-             * When the ticket was admitted. Voiding a ticket preserves its check-in time. Null
-             * when there is no check-in on record. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z".
-             */
-            "checked_in_at": string | null;
-            /** When the ticket was issued. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "created_at": string;
-            /**
-             * Order summary, present only with expand=order. Requires commerce.orders.read. An
-             * order's summary fields, including status, payment and refund status, and pricing and
-             * settlement amounts, returned when the order is expanded.
-             */
-            "order"?: ExpandedOrderSummary;
-            /** The order that purchased this ticket. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
-            "order_id": string;
-            /** The purchased ticket tier. Example: "li_01KEZF7C008YPRCK7VDKTGWR31". */
-            "order_line_item_id": string;
-            /** The event payment link. Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM". */
-            "payment_link_id": string;
-            /**
-             * The payment link's line item key at purchase. Use it with payment_link_id to
-             * identify the tier when names repeat. Omitted when the order line has no stored key.
-             */
-            "payment_link_line_item_key"?: string;
-            /** The admission lifecycle. Value enum: "issued", "checked_in", "voided". */
-            "status": "issued" | "checked_in" | "voided" | (string & {});
-            /**
-             * Actions currently offered for this ticket. [] enum: "check_in", "undo_check_in",
-             * "void". [] (Value): string. Value enum: "check_in", "undo_check_in", "void".
-             */
-            "supported_actions": Array<"check_in" | "undo_check_in" | "void" | (string & {})>;
-            /**
-             * Unique ticket identity with the tkt_ prefix. Example:
-             * "tkt_01KEZF7C00AWVKS6GAX8RMEBZ8".
-             */
-            "ticket_id": string;
-            /**
-             * The event prefix and sequence, such as GAL001. Numbers are never reused and do not
-             * authorize entry.
-             */
-            "ticket_number": string;
-            /** Name of the ticket tier on the purchased order line. */
-            "tier_name"?: string;
-            /** When the ticket last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "updated_at": string;
-            /**
-             * Persisted version of this resource's owned state. Expanded resources and external
-             * observations can change independently. Format: uint64. minimum: 1.
-             */
-            "version": number;
-            /**
-             * When the ticket was permanently voided. Null when the ticket has not been voided.
-             * Format: date-time. Example: "2026-08-02T16:00:00Z".
-             */
-            "voided_at": string | null;
-        };
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. admission_code (Optional): string or null. The
-         * ticket's 16-character Crockford base32 admission code, the value its QR code holds. A
-         * bearer secret: only the paid checkout session's own paying credential receives it, on
-         * its own order's tickets that aren't voided. A checkout credential from a launch URL a
-         * merchant reads or requests after payment never does. Returned only to the checkout
-         * credential; never in webhook payloads. admission_code.anyOf[1] (Value): string. The
-         * ticket's 16-character Crockford base32 admission code, the value its QR code holds. A
-         * bearer secret: only the paid checkout session's own paying credential receives it, on
-         * its own order's tickets that aren't voided. A checkout credential from a launch URL a
-         * merchant reads or requests after payment never does. Returned only to the checkout
-         * credential; never in webhook payloads. minLength: 16. admission_code.anyOf[2] (Value):
-         * null. admission_code_last4 (Optional): string or null. Last four characters of the
-         * current admission code. admission_code_last4.anyOf[1] (Value): string. Last four
-         * characters of the current admission code. admission_code_last4.anyOf[2] (Value): null.
-         * attendee_name (Optional): string or null. Optional attendee name. Null when not
-         * supplied. attendee_name.anyOf[1] (Value): string. Optional attendee name. Null when not
-         * supplied. minLength: 1. maxLength: 200. attendee_name.anyOf[2] (Value): null.
-         * check_in_method (Optional): string or null. How the ticket was admitted. Voiding a
-         * ticket preserves its check-in method. Null when there is no check-in on record. Value
-         * enum: "admission_code", "manual". check_in_method.anyOf[1] (Value): string. Value enum:
-         * "admission_code", "manual". check_in_method.anyOf[2] (Value): null. checked_in_at
-         * (Optional): string or null. When the ticket was admitted. Voiding a ticket preserves its
-         * check-in time. Null when there is no check-in on record. checked_in_at.anyOf[1] (Value):
-         * string. When the ticket was admitted. Voiding a ticket preserves its check-in time. Null
-         * when there is no check-in on record. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * checked_in_at.anyOf[2] (Value): null. created_at (Optional): string or null. When the
-         * ticket was issued. created_at.anyOf[1] (Value): string. When the ticket was issued.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
-         * order (Optional): {@link ExpandedOrderSummaryPreviousAttributes} or null. Order summary,
-         * present only with expand=order. Requires commerce.orders.read. order.anyOf[1] (Value):
-         * {@link ExpandedOrderSummaryPreviousAttributes}. order.anyOf[2] (Value): null. order_id
-         * (Optional): string or null. The order that purchased this ticket. order_id.anyOf[1]
-         * (Value): string. The order that purchased this ticket. Example:
-         * "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null. order_line_item_id
-         * (Optional): string or null. The purchased ticket tier. order_line_item_id.anyOf[1]
-         * (Value): string. The purchased ticket tier. Example: "li_01KEZF7C008YPRCK7VDKTGWR31".
-         * order_line_item_id.anyOf[2] (Value): null. payment_link_id (Optional): string or null.
-         * The event payment link. payment_link_id.anyOf[1] (Value): string. The event payment
-         * link. Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM". payment_link_id.anyOf[2] (Value): null.
-         * payment_link_line_item_key (Optional): string or null. The payment link's line item key
-         * at purchase. Use it with payment_link_id to identify the tier when names repeat. Omitted
-         * when the order line has no stored key. payment_link_line_item_key.anyOf[1] (Value):
-         * string. The payment link's line item key at purchase. Use it with payment_link_id to
-         * identify the tier when names repeat. Omitted when the order line has no stored key.
-         * payment_link_line_item_key.anyOf[2] (Value): null. status (Optional): string or null.
-         * The admission lifecycle. Value enum: "issued", "checked_in", "voided". status.anyOf[1]
-         * (Value): string. The admission lifecycle. Value enum: "issued", "checked_in", "voided".
-         * status.anyOf[2] (Value): null. supported_actions (Optional): Array of string or null.
-         * Actions currently offered for this ticket. [] enum: "check_in", "undo_check_in", "void".
-         * supported_actions.anyOf[1] (Value): Array of string. Actions currently offered for this
-         * ticket. [] enum: "check_in", "undo_check_in", "void". supported_actions.anyOf[1][]
-         * (Value): string. Value enum: "check_in", "undo_check_in", "void".
-         * supported_actions.anyOf[2] (Value): null. ticket_id (Optional): string or null. Unique
-         * ticket identity with the tkt_ prefix. ticket_id.anyOf[1] (Value): string. Unique ticket
-         * identity with the tkt_ prefix. Example: "tkt_01KEZF7C00AWVKS6GAX8RMEBZ8".
-         * ticket_id.anyOf[2] (Value): null. ticket_number (Optional): string or null. The event
-         * prefix and sequence, such as GAL001. Numbers are never reused and do not authorize
-         * entry. ticket_number.anyOf[1] (Value): string. The event prefix and sequence, such as
-         * GAL001. Numbers are never reused and do not authorize entry. ticket_number.anyOf[2]
-         * (Value): null. tier_name (Optional): string or null. Name of the ticket tier on the
-         * purchased order line. tier_name.anyOf[1] (Value): string. Name of the ticket tier on the
-         * purchased order line. tier_name.anyOf[2] (Value): null. updated_at (Optional): string or
-         * null. When the ticket last changed. updated_at.anyOf[1] (Value): string. When the ticket
-         * last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2]
-         * (Value): null. version (Optional): integer or null. Persisted version of this resource's
-         * owned state. Expanded resources and external observations can change independently.
-         * version.anyOf[1] (Value): integer. Persisted version of this resource's owned state.
-         * Expanded resources and external observations can change independently. Format: uint64.
-         * minimum: 1. version.anyOf[2] (Value): null. voided_at (Optional): string or null. When
-         * the ticket was permanently voided. Null when the ticket has not been voided.
-         * voided_at.anyOf[1] (Value): string. When the ticket was permanently voided. Null when
-         * the ticket has not been voided. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * voided_at.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * The ticket's 16-character Crockford base32 admission code, the value its QR code
-             * holds. A bearer secret: only the paid checkout session's own paying credential
-             * receives it, on its own order's tickets that aren't voided. A checkout credential
-             * from a launch URL a merchant reads or requests after payment never does. Returned
-             * only to the checkout credential; never in webhook payloads. anyOf[1] (Value):
-             * string. The ticket's 16-character Crockford base32 admission code, the value its QR
-             * code holds. A bearer secret: only the paid checkout session's own paying credential
-             * receives it, on its own order's tickets that aren't voided. A checkout credential
-             * from a launch URL a merchant reads or requests after payment never does. Returned
-             * only to the checkout credential; never in webhook payloads. minLength: 16. anyOf[2]
-             * (Value): null.
-             */
-            "admission_code"?: ((string) | (null));
-            /**
-             * Last four characters of the current admission code. anyOf[1] (Value): string. Last
-             * four characters of the current admission code. anyOf[2] (Value): null.
-             */
-            "admission_code_last4"?: ((string) | (null));
-            /**
-             * Optional attendee name. Null when not supplied. anyOf[1] (Value): string. Optional
-             * attendee name. Null when not supplied. minLength: 1. maxLength: 200. anyOf[2]
-             * (Value): null.
-             */
-            "attendee_name"?: ((string) | (null));
-            /**
-             * How the ticket was admitted. Voiding a ticket preserves its check-in method. Null
-             * when there is no check-in on record. Value enum: "admission_code", "manual".
-             * anyOf[1] (Value): string. Value enum: "admission_code", "manual". anyOf[2] (Value):
-             * null.
-             */
-            "check_in_method"?: (("admission_code" | "manual" | (string & {})) | (null));
-            /**
-             * When the ticket was admitted. Voiding a ticket preserves its check-in time. Null
-             * when there is no check-in on record. anyOf[1] (Value): string. When the ticket was
-             * admitted. Voiding a ticket preserves its check-in time. Null when there is no
-             * check-in on record. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2]
-             * (Value): null.
-             */
-            "checked_in_at"?: ((string) | (null));
-            /**
-             * When the ticket was issued. anyOf[1] (Value): string. When the ticket was issued.
-             * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * Order summary, present only with expand=order. Requires commerce.orders.read.
-             * anyOf[1] (Value): {@link ExpandedOrderSummaryPreviousAttributes}. anyOf[2] (Value):
-             * null.
-             */
-            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
-            /**
-             * The order that purchased this ticket. anyOf[1] (Value): string. The order that
-             * purchased this ticket. Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value):
-             * null.
-             */
-            "order_id"?: ((string) | (null));
-            /**
-             * The purchased ticket tier. anyOf[1] (Value): string. The purchased ticket tier.
-             * Example: "li_01KEZF7C008YPRCK7VDKTGWR31". anyOf[2] (Value): null.
-             */
-            "order_line_item_id"?: ((string) | (null));
-            /**
-             * The event payment link. anyOf[1] (Value): string. The event payment link. Example:
-             * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". anyOf[2] (Value): null.
-             */
-            "payment_link_id"?: ((string) | (null));
-            /**
-             * The payment link's line item key at purchase. Use it with payment_link_id to
-             * identify the tier when names repeat. Omitted when the order line has no stored key.
-             * anyOf[1] (Value): string. The payment link's line item key at purchase. Use it with
-             * payment_link_id to identify the tier when names repeat. Omitted when the order line
-             * has no stored key. anyOf[2] (Value): null.
-             */
-            "payment_link_line_item_key"?: ((string) | (null));
-            /**
-             * The admission lifecycle. Value enum: "issued", "checked_in", "voided". anyOf[1]
-             * (Value): string. The admission lifecycle. Value enum: "issued", "checked_in",
-             * "voided". anyOf[2] (Value): null.
-             */
-            "status"?: (("issued" | "checked_in" | "voided" | (string & {})) | (null));
-            /**
-             * Actions currently offered for this ticket. [] enum: "check_in", "undo_check_in",
-             * "void". anyOf[1] (Value): Array of string. Actions currently offered for this
-             * ticket. [] enum: "check_in", "undo_check_in", "void". anyOf[1][] (Value): string.
-             * Value enum: "check_in", "undo_check_in", "void". anyOf[2] (Value): null.
-             */
-            "supported_actions"?: ((Array<"check_in" | "undo_check_in" | "void" | (string & {})>) | (null));
-            /**
-             * Unique ticket identity with the tkt_ prefix. anyOf[1] (Value): string. Unique ticket
-             * identity with the tkt_ prefix. Example: "tkt_01KEZF7C00AWVKS6GAX8RMEBZ8". anyOf[2]
-             * (Value): null.
-             */
-            "ticket_id"?: ((string) | (null));
-            /**
-             * The event prefix and sequence, such as GAL001. Numbers are never reused and do not
-             * authorize entry. anyOf[1] (Value): string. The event prefix and sequence, such as
-             * GAL001. Numbers are never reused and do not authorize entry. anyOf[2] (Value): null.
-             */
-            "ticket_number"?: ((string) | (null));
-            /**
-             * Name of the ticket tier on the purchased order line. anyOf[1] (Value): string. Name
-             * of the ticket tier on the purchased order line. anyOf[2] (Value): null.
-             */
-            "tier_name"?: ((string) | (null));
-            /**
-             * When the ticket last changed. anyOf[1] (Value): string. When the ticket last
-             * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Persisted version of this resource's owned state. Expanded resources and external
-             * observations can change independently. anyOf[1] (Value): integer. Persisted version
-             * of this resource's owned state. Expanded resources and external observations can
-             * change independently. Format: uint64. minimum: 1. anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-            /**
-             * When the ticket was permanently voided. Null when the ticket has not been voided.
-             * anyOf[1] (Value): string. When the ticket was permanently voided. Null when the
-             * ticket has not been voided. Format: date-time. Example: "2026-08-02T16:00:00Z".
-             * anyOf[2] (Value): null.
-             */
-            "voided_at"?: ((string) | (null));
-        });
-    };
-    /** Value enum: "merchant". */
-    "event_source"?: "merchant" | (string & {});
-    /** Value enum: "ticket.voided". */
-    "event_type"?: "ticket.voided";
-});
-/**
- * A ticket with the admission code a rotation just minted. An individual admission, a top-level
- * child of an order. Merchant reads and webhooks never include the bearer admission code.
- */
-export type TicketWithAdmissionCode = (Exclude<Ticket & object, readonly unknown[]>)
-    & ({
-    /**
-     * The new bearer admission code, formatted as XXXX-XXXX-XXXX-XXXX. Returned only by the
-     * rotation that minted it, and by a retry of that rotation within 24 hours while the ticket is
-     * unchanged; omitted otherwise. Encode it in a QR code without hyphens, and treat it like a
-     * password. minLength: 19. maxLength: 19.
-     */
-    "admission_code"?: string;
-});
-/** A response containing `TicketWithAdmissionCode` data. */
-export type TicketWithAdmissionCodeResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. A ticket with the
-     * admission code a rotation just minted. An individual admission, a top-level child of an
-     * order. Merchant reads and webhooks never include the bearer admission code.
-     */
-    "data": TicketWithAdmissionCode;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/**
- * Event details for a ticketed order: name, location, start time, time zone, and the tickets
- * issued.
- */
-export type TicketedEvent = {
-    /** Where the event takes place. */
-    "location"?: string;
-    /** Event name when the order was placed. */
-    "name": string;
-    /**
-     * When the event starts. RFC 3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "starts_at"?: string;
-    /**
-     * Ticket numbers issued for this order. Empty while ticket_status is pending. [] (Value):
-     * string.
-     */
-    "ticket_numbers": Array<string>;
-    /** Whether the order's tickets are issued. Value enum: "pending", "issued", "voided". */
-    "ticket_status": "pending" | "issued" | "voided" | (string & {});
-    /** IANA time zone Flint shows the event in. */
-    "timezone"?: string;
-};
-export type TicketedEventPreviousAttributes = {
-    /**
-     * Where the event takes place. anyOf[1] (Value): string. Where the event takes place. anyOf[2]
-     * (Value): null.
-     */
-    "location"?: ((string) | (null));
-    /**
-     * Event name when the order was placed. anyOf[1] (Value): string. Event name when the order
-     * was placed. anyOf[2] (Value): null.
-     */
-    "name"?: ((string) | (null));
-    /**
-     * When the event starts. RFC 3339 timestamp. anyOf[1] (Value): string. When the event starts.
-     * RFC 3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value):
-     * null.
-     */
-    "starts_at"?: ((string) | (null));
-    /**
-     * Ticket numbers issued for this order. Empty while ticket_status is pending. anyOf[1]
-     * (Value): Array of string. Ticket numbers issued for this order. Empty while ticket_status is
-     * pending. anyOf[1][] (Value): string. anyOf[2] (Value): null.
-     */
-    "ticket_numbers"?: ((Array<string>) | (null));
-    /**
-     * Whether the order's tickets are issued. Value enum: "pending", "issued", "voided". anyOf[1]
-     * (Value): string. Whether the order's tickets are issued. Value enum: "pending", "issued",
-     * "voided". anyOf[2] (Value): null.
-     */
-    "ticket_status"?: (("pending" | "issued" | "voided" | (string & {})) | (null));
-    /**
-     * IANA time zone Flint shows the event in. anyOf[1] (Value): string. IANA time zone Flint
-     * shows the event in. anyOf[2] (Value): null.
-     */
-    "timezone"?: ((string) | (null));
-};
-export type TicketsCheckInParams = (InputValue<CheckInTicketRequestInput>);
-export type TicketsGetParams = {
-    /**
-     * Include related objects in the response. Supported expansions: order. Include the order
-     * summary. Limits: at most 10 unique expand paths per request. Checkout session credentials
-     * cannot use expand on this route. [] enum: "order". Value enum: "order". anyOf[1] (Value):
-     * Array of string. [] enum: "order". anyOf[1][] (Value): string. Value enum: "order". anyOf[2]
-     * (Value): string. Value enum: "order".
-     */
-    "expand"?: InputValue<("order") | readonly ("order")[]>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type TicketsListParams = {
-    /**
-     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
-     * 100. Default: 20.
-     */
-    "page_size"?: InputValue<number>;
-    /**
-     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
-     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
-     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
-     * invalid, expired, or mismatched token returns a validation error.
-     */
-    "page_token"?: InputValue<string>;
-    /**
-     * Only tickets for this event payment link. pattern: ^pl_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "pl_01KEZF7C007WDMA5P9BPZ8J2AM".
-     */
-    "payment_link_id"?: InputValue<string>;
-    /**
-     * Only tickets belonging to this order. pattern: ^ord_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "ord_01KEZF7C0054GQKJ142A8X367A".
-     */
-    "order_id"?: InputValue<string>;
-    /**
-     * Filter by ticket status. Values are trimmed and deduplicated in first-seen order; empty or
-     * unknown entries are rejected. Values within this filter are ORed; separate filters are
-     * ANDed. [] enum: "issued", "checked_in", "voided". Value enum: "issued", "checked_in",
-     * "voided". anyOf[1] (Value): Array of string. minItems: 1. [] enum: "issued", "checked_in",
-     * "voided". anyOf[1][] (Value): string. Value enum: "issued", "checked_in", "voided". anyOf[2]
-     * (Value): string. Value enum: "issued", "checked_in", "voided".
-     */
-    "status"?: InputValue<("issued" | "checked_in" | "voided") | readonly ("issued" | "checked_in" | "voided")[]>;
-    /**
-     * Case-insensitive text search across ticket number, attendee name, buyer name and buyer
-     * email. For Dashboard check-in staff it matches ticket number and attendee name only.
-     */
-    "query"?: InputValue<string>;
-    /**
-     * Field to sort by. Defaults to created_at; ties are broken by ticket_id. Default:
-     * "created_at". Value enum: "created_at", "attendee_name".
-     */
-    "sort_by"?: InputValue<"created_at" | "attendee_name">;
-    /** Sort direction. Defaults to desc. Default: "desc". Value enum: "asc", "desc". */
-    "sort_direction"?: InputValue<"asc" | "desc">;
-    /**
-     * Inclusive lower bound on checked_in_at. Format: date-time. Example: "2026-03-17T14:30:00Z".
-     */
-    "checked_in_after"?: InputValue<string | globalThis.Date>;
-    /**
-     * Exclusive upper bound on checked_in_at. Format: date-time. Example: "2026-03-17T14:30:00Z".
-     */
-    "checked_in_before"?: InputValue<string | globalThis.Date>;
-    /**
-     * Include related objects in the response. Supported expansions: order. Include the requested
-     * related resources using scoped batch reads for this page. Each relationship requires its
-     * existing target read scopes. Expansion changes the representation without changing
-     * pagination tokens. Limits: at most 10 unique expand paths per request. Checkout session
-     * credentials cannot use expand on this route. [] enum: "order". Value enum: "order". anyOf[1]
-     * (Value): Array of string. [] enum: "order". anyOf[1][] (Value): string. Value enum: "order".
-     * anyOf[2] (Value): string. Value enum: "order".
-     */
-    "expand"?: InputValue<("order") | readonly ("order")[]>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type TicketsLookupParams = (InputValue<LookupTicketRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type TicketsRotateCodeParams = (InputValue<TicketVersionRequestInput>);
-export type TicketsUndoCheckInParams = TicketsRotateCodeParams;
-export type TicketsUpdateParams = (InputValue<UpdateTicketRequestInput>);
+    InventoryAllocationConfigurationValue,
+    InventoryAllocationPolicyConfigurationRequestInput,
+    InventoryCountObservationRequest,
+    InventoryCountObservationRequestInput,
+    InventoryBackorderPolicyRequest,
+    InventoryBackorderPolicyRequestInput
+} from './types-34.js';
+import type { InventorySourceSystemRequest, InventorySourceSystemRequestInput } from './types-36.js';
+import type { InvoiceLateFeePolicy } from './types-38.js';
+import type { InvoicePaymentTermCalculation } from './types-39.js';
 export type TicketsVoidParams = TicketsRotateCodeParams;
 /**
  * A tip on an order, with its requested, settled, and refunded amounts, status, and how it was
@@ -5417,4 +4087,413 @@ export type UpdateGiftCardRequest = {
      * association; null clears it. minLength: 1. maxLength: 255. Example: "warehouse-1842".
      */
     "external_reference_id"?: string | null;
+};
+/** The request body for: Update a gift card. minProperties: 1. */
+export type UpdateGiftCardRequestInput = UpdateGiftCardRequest;
+/** The request body for: Update inventory allocation policy. minProperties: 1. */
+export type UpdateInventoryAllocationPolicyRequest = ({
+    /**
+     * Requires expected_version. Routing rules for an inventory allocation policy: ranked groups
+     * of Locations, whether demand can be split, and how many Locations one assignment may use.
+     */
+    "configuration"?: InventoryAllocationConfigurationValue;
+    /** Required when any of these fields is present: configuration. Format: uint64. minimum: 1. */
+    "expected_version"?: number;
+    /**
+     * Caller-owned identifier for this resource in an external system. Send null to clear it.
+     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string | null;
+    /**
+     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
+     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
+     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
+     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
+     * API. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to a caller-owned metadata map.
+     * Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes the
+     * key, and an empty object makes no change; send null for the whole field to clear all
+     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
+     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
+     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
+     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
+     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
+     * (Value): null.
+     */
+    "metadata"?: ((MetadataPatchRequest) | (null));
+    /**
+     * Merchant-facing policy name. Surrounding whitespace is trimmed before length validation. A
+     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
+     */
+    "name"?: string;
+    /**
+     * New status for the allocation policy. Omit it to leave the status unchanged. Value enum:
+     * "active", "inactive".
+     */
+    "status"?: "active" | "inactive" | (string & {});
+});
+/** The request body for: Update inventory allocation policy. minProperties: 1. */
+export type UpdateInventoryAllocationPolicyRequestInput = ({
+    /**
+     * Requires expected_version. Routing rules for an inventory allocation policy: ranked groups
+     * of Locations, whether demand can be split, and how many Locations one assignment may use.
+     */
+    "configuration"?: InventoryAllocationPolicyConfigurationRequestInput;
+    /** Required when any of these fields is present: configuration. Format: uint64. minimum: 1. */
+    "expected_version"?: number;
+    /**
+     * Caller-owned identifier for this resource in an external system. Send null to clear it.
+     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string | null;
+    /**
+     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
+     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
+     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
+     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
+     * API. anyOf[1] (Value): {@link MetadataPatchRequestInput}. Changes to a caller-owned metadata
+     * map. Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes
+     * the key, and an empty object makes no change; send null for the whole field to clear all
+     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
+     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
+     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
+     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
+     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
+     * (Value): null.
+     */
+    "metadata"?: ((MetadataPatchRequestInput) | (null));
+    /**
+     * Merchant-facing policy name. Surrounding whitespace is trimmed before length validation. A
+     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
+     */
+    "name"?: string;
+    /**
+     * New status for the allocation policy. Omit it to leave the status unchanged. Value enum:
+     * "active", "inactive".
+     */
+    "status"?: "active" | "inactive";
+});
+/** The request body for: Update inventory count. minProperties: 1. */
+export type UpdateInventoryCountRequest = ({
+    /**
+     * Version last read from the resource returned in `data` (the primary resource for a result
+     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
+     * the operation and fields being changed. Format: uint64. minimum: 1.
+     */
+    "expected_version": number;
+    /**
+     * Your identifier for the actor who recorded the event. Don't put secrets in this field.
+     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_actor_id"?: string;
+    /**
+     * Complete replacement containing every count item exactly once. Every physical version must
+     * match current stock or the entire save is refused. Recount affected items before submitting
+     * fresh fences. minItems: 1. maxItems: 100. [] (Value): {@link
+     * InventoryCountObservationRequest}. A counted quantity for one item in an inventory count,
+     * with the physical version it was read at.
+     */
+    "observations": Array<InventoryCountObservationRequest>;
+    /**
+     * When the event occurred, at most 5 minutes in the future. Required when source_system.type
+     * is pos, wms, erp, or other. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "occurred_at"?: string;
+    /**
+     * System the change came from, such as a point-of-sale or warehouse system. The source system
+     * you report for an inventory event, such as manual, pos, wms, erp, or other, with your
+     * identifier when it applies.
+     */
+    "source_system"?: InventorySourceSystemRequest;
+});
+/** The request body for: Update inventory count. minProperties: 1. */
+export type UpdateInventoryCountRequestInput = ({
+    /**
+     * Version last read from the resource returned in `data` (the primary resource for a result
+     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
+     * the operation and fields being changed. Format: uint64. minimum: 1.
+     */
+    "expected_version": number;
+    /**
+     * Your identifier for the actor who recorded the event. Don't put secrets in this field.
+     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_actor_id"?: string;
+    /**
+     * Complete replacement containing every count item exactly once. Every physical version must
+     * match current stock or the entire save is refused. Recount affected items before submitting
+     * fresh fences. minItems: 1. maxItems: 100. [] (Value): {@link
+     * InventoryCountObservationRequestInput}. A counted quantity for one item in an inventory
+     * count, with the physical version it was read at.
+     */
+    "observations": Array<InventoryCountObservationRequestInput>;
+    /**
+     * When the event occurred, at most 5 minutes in the future. Required when source_system.type
+     * is pos, wms, erp, or other. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "occurred_at"?: string | globalThis.Date;
+    /**
+     * System the change came from, such as a point-of-sale or warehouse system. The source system
+     * you report for an inventory event, such as manual, pos, wms, erp, or other, with your
+     * identifier when it applies.
+     */
+    "source_system"?: InventorySourceSystemRequestInput;
+});
+/** The request body for: Update inventory item. minProperties: 1. */
+export type UpdateInventoryItemRequest = {
+    /**
+     * Backorder settings to apply to this inventory item. Patch object: fields you send are
+     * applied, fields you omit are unchanged. minProperties: 1.
+     */
+    "backorder"?: InventoryBackorderPolicyRequest;
+    /** Send null to clear it. minLength: 1. */
+    "barcode"?: string | null;
+    /**
+     * Version last read from the resource returned in `data` (the primary resource for a result
+     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
+     * the operation and fields being changed. Format: uint64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * Caller-owned identifier for this resource in an external system. Send null to clear it.
+     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string | null;
+    /**
+     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
+     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
+     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
+     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
+     * API. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to a caller-owned metadata map.
+     * Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes the
+     * key, and an empty object makes no change; send null for the whole field to clear all
+     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
+     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
+     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
+     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
+     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
+     * (Value): null.
+     */
+    "metadata"?: ((MetadataPatchRequest) | (null));
+    /**
+     * Merchant-facing inventory item name. Surrounding whitespace is trimmed before length
+     * validation. A supplied value cannot be blank; use null where clearing is supported.
+     * minLength: 1.
+     */
+    "name"?: string;
+    /** Send null to clear it. minLength: 1. */
+    "sku"?: string | null;
+    /**
+     * New status for the inventory item. Omit it to leave the status unchanged. Value enum:
+     * "active", "inactive".
+     */
+    "status"?: "active" | "inactive" | (string & {});
+};
+/** The request body for: Update inventory item. minProperties: 1. */
+export type UpdateInventoryItemRequestInput = {
+    /**
+     * Backorder settings to apply to this inventory item. Patch object: fields you send are
+     * applied, fields you omit are unchanged. minProperties: 1.
+     */
+    "backorder"?: InventoryBackorderPolicyRequestInput;
+    /** Send null to clear it. minLength: 1. */
+    "barcode"?: string | null;
+    /**
+     * Version last read from the resource returned in `data` (the primary resource for a result
+     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
+     * the operation and fields being changed. Format: uint64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * Caller-owned identifier for this resource in an external system. Send null to clear it.
+     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string | null;
+    /**
+     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
+     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
+     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
+     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
+     * API. anyOf[1] (Value): {@link MetadataPatchRequestInput}. Changes to a caller-owned metadata
+     * map. Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes
+     * the key, and an empty object makes no change; send null for the whole field to clear all
+     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
+     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
+     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
+     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
+     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
+     * (Value): null.
+     */
+    "metadata"?: ((MetadataPatchRequestInput) | (null));
+    /**
+     * Merchant-facing inventory item name. Surrounding whitespace is trimmed before length
+     * validation. A supplied value cannot be blank; use null where clearing is supported.
+     * minLength: 1.
+     */
+    "name"?: string;
+    /** Send null to clear it. minLength: 1. */
+    "sku"?: string | null;
+    /**
+     * New status for the inventory item. Omit it to leave the status unchanged. Value enum:
+     * "active", "inactive".
+     */
+    "status"?: "active" | "inactive";
+};
+/** The request body for: Update inventory level. minProperties: 1. */
+export type UpdateInventoryLevelRequest = {
+    /** Format: int64. minimum: 1. */
+    "expected_version"?: number;
+    /**
+     * Whole-number quantity; fractional quantities are not supported. Format: int64. minimum: 0.
+     */
+    "safety_stock_quantity": number;
+};
+/** The request body for: Update inventory level. minProperties: 1. */
+export type UpdateInventoryLevelRequestInput = UpdateInventoryLevelRequest;
+/** The request body for: Update inventory reservation. minProperties: 1. */
+export type UpdateInventoryReservationRequest = {
+    /**
+     * Version last read from the resource returned in `data` (the primary resource for a result
+     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
+     * the operation and fields being changed. Format: uint64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * New hold deadline: after now and at most 24 hours from now. It can be earlier or later than
+     * the current deadline. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     */
+    "expires_at": string;
+};
+/** The request body for: Update inventory reservation. minProperties: 1. */
+export type UpdateInventoryReservationRequestInput = {
+    /**
+     * Version last read from the resource returned in `data` (the primary resource for a result
+     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
+     * the operation and fields being changed. Format: uint64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * New hold deadline: after now and at most 24 hours from now. It can be earlier or later than
+     * the current deadline. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     */
+    "expires_at": string | globalThis.Date;
+};
+/** The request body for: Update inventory transfer. minProperties: 1. */
+export type UpdateInventoryTransferRequest = ({
+    /** Required when any of these fields is present: lines. Format: uint64. minimum: 1. */
+    "expected_version"?: number;
+    /**
+     * Caller-owned identifier for this resource in an external system. Send null to clear it.
+     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string | null;
+    /**
+     * Replace the transfer's owned lines collection atomically. Lines have no lifecycle outside
+     * this transfer. Include every line to keep, with its inventory_transfer_line_id; omit it to
+     * remove it. Lines with departed or canceled quantity must remain. Requires expected_version
+     * when present. minItems: 1. maxItems: 100. [] (Value): object. [].condition (Optional):
+     * string. Condition of the units being moved. Default: "sellable". Value enum: "sellable",
+     * "quality_control", "damaged", "quarantined". [].inventory_item_id (Required): string. ID of
+     * the inventory item to move. minLength: 1. Example: "invi_01KEZF7C00A6YEM25MTHW2MPZY".
+     * [].inventory_transfer_line_id (Optional): string. Existing line in this transfer. Omit to
+     * add a line. minLength: 1. Example: "invtrln_01KEZF7C00CK297J6QVV5J0PFV".
+     * [].requested_quantity (Required): integer. Units to move from the origin. Format: int64.
+     * minimum: 1.
+     */
+    "lines"?: Array<{
+        /**
+         * Condition of the units being moved. Default: "sellable". Value enum: "sellable",
+         * "quality_control", "damaged", "quarantined".
+         */
+        "condition"?: "sellable" | "quality_control" | "damaged" | "quarantined" | (string & {});
+        /**
+         * ID of the inventory item to move. minLength: 1. Example:
+         * "invi_01KEZF7C00A6YEM25MTHW2MPZY".
+         */
+        "inventory_item_id": string;
+        /**
+         * Existing line in this transfer. Omit to add a line. minLength: 1. Example:
+         * "invtrln_01KEZF7C00CK297J6QVV5J0PFV".
+         */
+        "inventory_transfer_line_id"?: string;
+        /** Units to move from the origin. Format: int64. minimum: 1. */
+        "requested_quantity": number;
+    }>;
+    /** Send null to clear it. minLength: 1. */
+    "note"?: string | null;
+});
+/** The request body for: Update inventory transfer. minProperties: 1. */
+export type UpdateInventoryTransferRequestInput = ({
+    /** Required when any of these fields is present: lines. Format: uint64. minimum: 1. */
+    "expected_version"?: number;
+    /**
+     * Caller-owned identifier for this resource in an external system. Send null to clear it.
+     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string | null;
+    /**
+     * Replace the transfer's owned lines collection atomically. Lines have no lifecycle outside
+     * this transfer. Include every line to keep, with its inventory_transfer_line_id; omit it to
+     * remove it. Lines with departed or canceled quantity must remain. Requires expected_version
+     * when present. minItems: 1. maxItems: 100. [] (Value): object. [].condition (Optional):
+     * string. Condition of the units being moved. Default: "sellable". Value enum: "sellable",
+     * "quality_control", "damaged", "quarantined". [].inventory_item_id (Required): string. ID of
+     * the inventory item to move. minLength: 1. Example: "invi_01KEZF7C00A6YEM25MTHW2MPZY".
+     * [].inventory_transfer_line_id (Optional): string. Existing line in this transfer. Omit to
+     * add a line. minLength: 1. Example: "invtrln_01KEZF7C00CK297J6QVV5J0PFV".
+     * [].requested_quantity (Required): integer. Units to move from the origin. Format: int64.
+     * minimum: 1.
+     */
+    "lines"?: Array<{
+        /**
+         * Condition of the units being moved. Default: "sellable". Value enum: "sellable",
+         * "quality_control", "damaged", "quarantined".
+         */
+        "condition"?: "sellable" | "quality_control" | "damaged" | "quarantined";
+        /**
+         * ID of the inventory item to move. minLength: 1. Example:
+         * "invi_01KEZF7C00A6YEM25MTHW2MPZY".
+         */
+        "inventory_item_id": string;
+        /**
+         * Existing line in this transfer. Omit to add a line. minLength: 1. Example:
+         * "invtrln_01KEZF7C00CK297J6QVV5J0PFV".
+         */
+        "inventory_transfer_line_id"?: string;
+        /** Units to move from the origin. Format: int64. minimum: 1. */
+        "requested_quantity": number;
+    }>;
+    /** Send null to clear it. minLength: 1. */
+    "note"?: string | null;
+});
+/** The request body for: Update invoice payment term. minProperties: 1. */
+export type UpdateInvoicePaymentTermRequest = {
+    /**
+     * Rule used to calculate the invoice's due date when it is issued. Required on create; omit it
+     * on update to preserve the current rule. How an invoice due date is calculated from payment
+     * terms, such as on receipt, net days, or a day of the month.
+     */
+    "calculation"?: InvoicePaymentTermCalculation;
+    /** Optional version last read by the caller. Format: uint32. minimum: 1. */
+    "expected_version"?: number;
+    /**
+     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
+     * 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * One-time late fee policy for unpaid invoices using this term. Omit it to use no late fee on
+     * create or preserve the current policy on update; send null on update to remove it. anyOf[1]
+     * (Value): {@link InvoiceLateFeePolicy}. A late fee for overdue invoices: a fixed amount or a
+     * percentage, a grace period in days, and whether Flint applies it automatically. anyOf[2]
+     * (Value): null.
+     */
+    "late_fee_policy"?: ((InvoiceLateFeePolicy) | (null) | (unknown));
+    /**
+     * Name of the payment term shown on invoices. Required on create; omit it on update to
+     * preserve the current name. Surrounding whitespace is trimmed before length validation. A
+     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
+     */
+    "name"?: string;
 };

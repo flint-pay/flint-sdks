@@ -1,1 +1,1 @@
-{"shared":"OrderEditPreview","dependencies":["MoneyValue","OrderEditChargeRefund","OrderEditPreview","OrderEditPreviewAddition","OrderEditRemoval","SignedMoney"]}
+{"shared":"OrderEditPreview","dependencies":["MoneyValue","OrderEditChargeRefund","OrderEditPreview","OrderEditPreviewAddition","OrderEditRemoval"]}

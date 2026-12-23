@@ -15,6 +15,58 @@ What changed, most common first:
 - [Credentials](#credentials): a credential option passed empty throws instead of falling back to the environment.
 - [Type names](#type-names), [examples](#examples-and-the-default-host), [packaging](#packaging) and [API contract changes](#api-contract-changes-in-800).
 
+## Changes in 9.0.0-beta.2
+
+Deploy this version only after every reply and webhook delivery in the retired shapes has been processed. Flint serves recorded replies, retries and resends under the current names, but a delivery your system stored itself in the old shape doesn't decode with this version.
+
+Renamed response fields:
+
+| Model | Before | Now |
+| --- | --- | --- |
+| `OrderLineItemRefundable` | `gross_money` | `subtotal_money` |
+| `Order`, `WebhookOrder` | `checkout_billing_contact` | `billing_contact`, whose `name` can be null |
+| `OrderGiftCardSelection` | `is_frozen` | `status`. Recorded selections can still carry `is_frozen` |
+| `PricingAmounts` | `invoice_late_fee_money` | `late_fee_money` |
+| `SubscriptionBillingHold` | `detected_at`, `retry_at` | `started_at`; read the retry from the subscription's `next_retry_at` |
+| `FailedPaymentAttempt` | `decline_code`, `card_brand`, `card_last4`, `card_country` | `failure_code` and `card` |
+| `BuyerInvoice` | `autopay_failure_reason` | `last_payment_error` |
+| `CustomerSession`, `BuyerCustomerSession` | `capabilities` | `scopes` |
+| `ReturnLineItem`, `BuyerReturnLineItem` | `requested_variant` | `requested_variant_id` |
+| `CatalogSalePrice` | `per_unit` | `is_per_unit` |
+| `PublicPaymentLinkResult`, `PublicShopResult` | `sale_prices_refresh_at` | `sale_prices_expires_at` |
+| `ShopListing` | `resolved_image_url` | `resolved_image` |
+| `OrderRefundPreview` | `original_payment_money`, `original_gift_card_money` | `tender_estimates` |
+
+Removed response fields:
+
+- `Order.buyer_actions`, and `available_store_credit` on webhook orders. Read `available_store_credit` from the order.
+- `refundable` on `BuyerOrderLineItem`, `refundable_money` on `BuyerOrderCharge`, and `refunded_quantity` on `BuyerFulfillmentLineItem`.
+- `failed_attempts` and `failed_attempt_count` on `WebhookPaymentIntent`. Read them with `paymentIntents.get`, using merchant credentials.
+- `can_retry_refunded_signup` and `inventory_availability` on checkout sessions, and `inventory_unavailable` on delivery quotes. Read the `out_of_stock` checkout problem and the `out_of_stock` buyer reason.
+- `has_replacement_renewal_card` on subscriptions. To offer a past-due buyer Pay, read the subscription's `retry_payment` buyer action and `outstanding_money`.
+- `is_before_sales_start` on public payment links. Compare `payment_link.sales_start_at` with the current time.
+- `canceling` and `billing_hold` in `SubscriptionCounts`. `active` includes both.
+- `review_blocks_captures` on `MerchantReadiness`. A payment or order leg lists `capture` in `supported_actions` when you can capture it.
+- `Merchant.timezone_inferred`, `PaymentMethod.origin`, `PaymentRisk.processor_dashboard_url`, `BalanceTransactionFeeDetail.partner_app_id`, `StripePaymentClientAction.on_behalf_of`, `PaymentCollection.expected_outstanding_money`, `InvoiceSettlementAmounts.billed_total_money`, `OrderEdit.small_balance_adjustment_money`, `RefundWithGiftCardCodes.canceled_shipment_fulfillment_ids`, `FailedPaymentAttempt.shop_id`, and `required_money`, `required_roles` and `role` on `ErrorDetail`.
+
+Request changes:
+
+| Method | Before | Now |
+| --- | --- | --- |
+| `customerSessions.create` | `capabilities` | `scopes` |
+| `orders.applyGiftCard` | `store_credit_id` | `gift_card_id` |
+| `subscriptions.create`, `subscriptionPreviews.create` | `billing_start.period_ends_at` | `billing_start.period_end_at` |
+| `paymentMethods.create`, `me.createPaymentMethod` | `stripe_payment_method` | `payment_source` |
+| `me.createPaymentMethod` | `bind_subscription_id` | `subscription_id` |
+| Return create, add line and update line | `requested_variant` | `requested_variant_id` |
+| `paymentIntents.list` | `decline_code` | `failure_code` |
+| Shipment and package create | `pack_fulfillment_items` | `items`, listing every line of the fulfillment |
+| Fulfillment and package transitions | `allow_refunded_units` | `fulfillments.releaseHold` before the transition |
+| `giftCards.lookup` | `include_inactive` | Omit it |
+| `paymentLinks.update` | `notify_ticket_holders` | Omit it. Flint always emails ticket holders |
+
+`webhookEndpoints.createTestEvent` returns one `WebhookTestEvent` model. It always has `webhook_event_id`, and it has the delivery attempt fields only when Flint made an attempt.
+
 ## Changes in 8.0.0
 
 - Webhook endpoints keep their existing API version until you update them. Verify and decode test deliveries for the date each endpoint pins before upgrading its receiver.

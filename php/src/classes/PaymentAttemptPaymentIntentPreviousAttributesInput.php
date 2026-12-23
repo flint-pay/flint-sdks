@@ -11,10 +11,11 @@ namespace Flint;
  * @property-read string|null $reader_id
  * @property-read string|null $selected_payment_option
  * @property-read string|null $status
+ * @property-read list<string>|null $supported_actions
  * @property-read MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null $tip_money
  * Presence-aware input; omitted fields throw when accessed. */
 final class PaymentAttemptPaymentIntentPreviousAttributesInput extends Model {
-    /** @param array{'amount_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'authorization_expires_at'?: string|\DateTimeInterface|null, 'capturable_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'captured_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'last_payment_error'?: PaymentErrorSummaryPreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'payment_intent_id'?: string|null, 'reader_id'?: string|null, 'selected_payment_option'?: string|null, 'status'?: string|null, 'tip_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, ...}|object $values */
+    /** @param array{'amount_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'authorization_expires_at'?: string|\DateTimeInterface|null, 'capturable_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'captured_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'last_payment_error'?: PaymentErrorSummaryPreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'payment_intent_id'?: string|null, 'reader_id'?: string|null, 'selected_payment_option'?: string|null, 'status'?: string|null, 'supported_actions'?: list<string>|null, 'tip_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PaymentAttemptPaymentIntentPreviousAttributesInput')); }
     /** The amount requested from the buyer, including any tip_money. Capturing doesn't change it: after a partial capture it still shows the requested amount, and captured_money shows what was collected. On a standalone payment intent, PATCH can change it only before the first confirmation attempt. An amount_money or tip_money change that leaves too little for stored splits returns LIMIT_EXCEEDED at the changed field with minimum_money. anyOf[1] (Value): {@see MoneyValuePreviousAttributesInput}. anyOf[2] (Value): null.
      * @return MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null
@@ -70,6 +71,12 @@ final class PaymentAttemptPaymentIntentPreviousAttributesInput extends Model {
      */
     public function getStatus(): mixed { return $this->get('status'); }
     public function hasStatus(): bool { return $this->has('status'); }
+    /** Actions available on the corresponding PaymentIntent, including whether capture is available during merchant review. An attempt's historical legs list no actions. Present on merchant reads. Always present with merchant credentials. [] enum: "confirm", "capture", "cancel". anyOf[1] (Value): Array of string. Actions available on the corresponding PaymentIntent, including whether capture is available during merchant review. An attempt's historical legs list no actions. Present on merchant reads. Always present with merchant credentials. [] enum: "confirm", "capture", "cancel". anyOf[1][] (Value): string.  Value enum: "confirm", "capture", "cancel". anyOf[2] (Value): null.
+     * @return list<string>|null
+     * @throws SdkError When supported_actions is omitted; use hasSupportedActions() or valueOrDefault().
+     */
+    public function getSupportedActions(): mixed { return $this->get('supported_actions'); }
+    public function hasSupportedActions(): bool { return $this->has('supported_actions'); }
     /** The part of `amount_money` that is a tip. Zero when the payment carries no tip. anyOf[1] (Value): {@see MoneyValuePreviousAttributesInput}. anyOf[2] (Value): null.
      * @return MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null
      * @throws SdkError When tip_money is omitted; use hasTipMoney() or valueOrDefault().

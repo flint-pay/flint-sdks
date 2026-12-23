@@ -1,5 +1,3 @@
-import type { ReadinessAction, ReadinessActionPreviousAttributes } from './types-65.js';
-import type { ReadinessRequirements, ReadinessRequirementsPreviousAttributes } from './types-66.js';
 import type { MoneyValue, MoneyValueInput } from './types-49.js';
 import type { PlatformFeeRequest, PlatformFeeRequestInput } from './types-61.js';
 import type { SplitReversalRequest } from './types-75.js';
@@ -12,13 +10,8 @@ import type { DisputesAcceptParams } from './types-28.js';
 import type { UpdateCategoryRequestInput } from './types-82.js';
 import type { MetadataMap, MerchantWebhookEnvelope } from './types-48.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
-import type {
-    SubscriptionQuantityChangeLineItemRequest,
-    SubscriptionQuantityChangeLineItemRequestInput,
-    SubscriptionPlanChangeLineItemRequest,
-    SubscriptionPlanChangeLineItemRequestInput
-} from './types-78.js';
-import type { Address } from './types-0.js';
+import type { SubscriptionQuantityChangeLineItemRequest, SubscriptionQuantityChangeLineItemRequestInput } from './types-78.js';
+import type { SubscriptionPlanChangeLineItemRequest, SubscriptionPlanChangeLineItemRequestInput } from './types-77.js';
 import type {
     CheckoutMarketingOptIn,
     CheckoutMarketingOptInPatchRequest,
@@ -26,209 +19,14 @@ import type {
     CheckoutMarketingOptInPreviousAttributes,
     CheckoutMarketingOptInInput
 } from './types-7.js';
-import type { DeliveryInputRequirement, DeliveryMerchantDiagnostic } from './types-21.js';
-import type { DeliveryQuoteChoiceGroupResource } from './types-24.js';
-/** Merchant capability readiness for a payment or money movement capability. */
-export type CapabilityReadiness = {
-    /**
-     * Start of the current continuous blocked period, as an RFC 3339 UTC timestamp. A change to
-     * the reason preserves the start. Flint may treat a brief unblock that it didn't publish as
-     * part of the same blocked period. Omitted when the status is not blocked or the start is
-     * unknown. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "blocked_since"?: string | null;
-    /**
-     * Flint-owned capability name. Payment capabilities describe transaction acceptance readiness;
-     * money movement capabilities describe payout and balance movement readiness. Value enum:
-     * "accept_card_payments", "save_payment_methods", "accept_affirm_payments",
-     * "accept_ach_debit_payments", "receive_payouts", "create_standard_payouts",
-     * "manage_payout_destinations", "manage_payout_settings", "accept_apple_pay_payments".
-     */
-    "capability": "accept_card_payments"
-        | "save_payment_methods"
-        | "accept_affirm_payments"
-        | "accept_ach_debit_payments"
-        | "receive_payouts"
-        | "create_standard_payouts"
-        | "manage_payout_destinations"
-        | "manage_payout_settings"
-        | "accept_apple_pay_payments"
-        | (string & {});
-    /**
-     * Product domain this capability belongs to: payments for payment acceptance or money_movement
-     * for balances and payouts. Value enum: "money_movement", "payments".
-     */
-    "domain": "money_movement" | "payments" | (string & {});
-    /**
-     * Actions that can remediate or refresh this capability when Flint can suggest one. []
-     * (Value): {@link ReadinessAction}. A step to advance readiness or complete a recommendation,
-     * with the party who takes it (`owner`) and any required fields.
-     */
-    "next_actions": Array<ReadinessAction>;
-    /**
-     * Merchant requirements that affect this capability. Account information requirements for a
-     * merchant, grouped as currently due, eventually due, past due, and pending verification.
-     */
-    "requirements": ReadinessRequirements;
-    /**
-     * Current readiness status for this capability. Value enum: "ready", "pending", "blocked",
-     * "not_requested", "not_available".
-     */
-    "status": "ready" | "pending" | "blocked" | "not_requested" | "not_available" | (string & {});
-    /**
-     * Why readiness has its current status. MERCHANT_NOT_READY uses onboarding_required for
-     * onboarding_not_started, requirements_due, requirements_past_due and pending_verification,
-     * and platform_review when Flint pauses payments, payouts, or both for its own review. `null`
-     * when no reason applies. Value enum: "provisioning", "onboarding_not_started",
-     * "requirements_due", "requirements_past_due", "pending_verification", "account_rejected",
-     * "disabled_by_platform_policy", "billing_suspended", "platform_review",
-     * "processing_not_enabled", "platform_funding_unavailable", "tax_category_required",
-     * "service_unavailable", "payment_option_access_not_provisioned",
-     * "payment_option_activation_pending", "payment_option_not_in_plan",
-     * "payment_option_not_available", "payment_option_declined_by_processor",
-     * "capability_not_active", "payment_account_disconnected", "managed_externally",
-     * "business_website_required", "other".
-     */
-    "status_reason"?: "provisioning"
-        | "onboarding_not_started"
-        | "requirements_due"
-        | "requirements_past_due"
-        | "pending_verification"
-        | "account_rejected"
-        | "disabled_by_platform_policy"
-        | "billing_suspended"
-        | "platform_review"
-        | "processing_not_enabled"
-        | "platform_funding_unavailable"
-        | "tax_category_required"
-        | "service_unavailable"
-        | "payment_option_access_not_provisioned"
-        | "payment_option_activation_pending"
-        | "payment_option_not_in_plan"
-        | "payment_option_not_available"
-        | "payment_option_declined_by_processor"
-        | "capability_not_active"
-        | "payment_account_disconnected"
-        | "managed_externally"
-        | "business_website_required"
-        | "other"
-        | (string & {});
-};
-export type CapabilityReadinessPreviousAttributes = {
-    /**
-     * Start of the current continuous blocked period, as an RFC 3339 UTC timestamp. A change to
-     * the reason preserves the start. Flint may treat a brief unblock that it didn't publish as
-     * part of the same blocked period. Omitted when the status is not blocked or the start is
-     * unknown. anyOf[1] (Value): string. Start of the current continuous blocked period, as an RFC
-     * 3339 UTC timestamp. A change to the reason preserves the start. Flint may treat a brief
-     * unblock that it didn't publish as part of the same blocked period. Omitted when the status
-     * is not blocked or the start is unknown. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * anyOf[2] (Value): null.
-     */
-    "blocked_since"?: ((string) | (null));
-    /**
-     * Flint-owned capability name. Payment capabilities describe transaction acceptance readiness;
-     * money movement capabilities describe payout and balance movement readiness. Value enum:
-     * "accept_card_payments", "save_payment_methods", "accept_affirm_payments",
-     * "accept_ach_debit_payments", "receive_payouts", "create_standard_payouts",
-     * "manage_payout_destinations", "manage_payout_settings", "accept_apple_pay_payments".
-     * anyOf[1] (Value): string. Flint-owned capability name. Payment capabilities describe
-     * transaction acceptance readiness; money movement capabilities describe payout and balance
-     * movement readiness. Value enum: "accept_card_payments", "save_payment_methods",
-     * "accept_affirm_payments", "accept_ach_debit_payments", "receive_payouts",
-     * "create_standard_payouts", "manage_payout_destinations", "manage_payout_settings",
-     * "accept_apple_pay_payments". anyOf[2] (Value): null.
-     */
-    "capability"?: (("accept_card_payments"
-        | "save_payment_methods"
-        | "accept_affirm_payments"
-        | "accept_ach_debit_payments"
-        | "receive_payouts"
-        | "create_standard_payouts"
-        | "manage_payout_destinations"
-        | "manage_payout_settings"
-        | "accept_apple_pay_payments"
-        | (string & {}))
-        | (null));
-    /**
-     * Product domain this capability belongs to: payments for payment acceptance or money_movement
-     * for balances and payouts. Value enum: "money_movement", "payments". anyOf[1] (Value):
-     * string. Product domain this capability belongs to: payments for payment acceptance or
-     * money_movement for balances and payouts. Value enum: "money_movement", "payments". anyOf[2]
-     * (Value): null.
-     */
-    "domain"?: (("money_movement" | "payments" | (string & {})) | (null));
-    /**
-     * Actions that can remediate or refresh this capability when Flint can suggest one. anyOf[1]
-     * (Value): Array of {@link ReadinessActionPreviousAttributes}. Actions that can remediate or
-     * refresh this capability when Flint can suggest one. anyOf[1][] (Value): {@link
-     * ReadinessActionPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "next_actions"?: ((Array<ReadinessActionPreviousAttributes>) | (null));
-    /**
-     * Merchant requirements that affect this capability. anyOf[1] (Value): {@link
-     * ReadinessRequirementsPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "requirements"?: ((ReadinessRequirementsPreviousAttributes) | (null));
-    /**
-     * Current readiness status for this capability. Value enum: "ready", "pending", "blocked",
-     * "not_requested", "not_available". anyOf[1] (Value): string. Current readiness status for
-     * this capability. Value enum: "ready", "pending", "blocked", "not_requested",
-     * "not_available". anyOf[2] (Value): null.
-     */
-    "status"?: (("ready" | "pending" | "blocked" | "not_requested" | "not_available" | (string & {})) | (null));
-    /**
-     * Why readiness has its current status. MERCHANT_NOT_READY uses onboarding_required for
-     * onboarding_not_started, requirements_due, requirements_past_due and pending_verification,
-     * and platform_review when Flint pauses payments, payouts, or both for its own review. `null`
-     * when no reason applies. Value enum: "provisioning", "onboarding_not_started",
-     * "requirements_due", "requirements_past_due", "pending_verification", "account_rejected",
-     * "disabled_by_platform_policy", "billing_suspended", "platform_review",
-     * "processing_not_enabled", "platform_funding_unavailable", "tax_category_required",
-     * "service_unavailable", "payment_option_access_not_provisioned",
-     * "payment_option_activation_pending", "payment_option_not_in_plan",
-     * "payment_option_not_available", "payment_option_declined_by_processor",
-     * "capability_not_active", "payment_account_disconnected", "managed_externally",
-     * "business_website_required", "other". anyOf[1] (Value): string. Why readiness has its
-     * current status. MERCHANT_NOT_READY uses onboarding_required for onboarding_not_started,
-     * requirements_due, requirements_past_due and pending_verification, and platform_review when
-     * Flint pauses payments, payouts, or both for its own review. `null` when no reason applies.
-     * Value enum: "provisioning", "onboarding_not_started", "requirements_due",
-     * "requirements_past_due", "pending_verification", "account_rejected",
-     * "disabled_by_platform_policy", "billing_suspended", "platform_review",
-     * "processing_not_enabled", "platform_funding_unavailable", "tax_category_required",
-     * "service_unavailable", "payment_option_access_not_provisioned",
-     * "payment_option_activation_pending", "payment_option_not_in_plan",
-     * "payment_option_not_available", "payment_option_declined_by_processor",
-     * "capability_not_active", "payment_account_disconnected", "managed_externally",
-     * "business_website_required", "other". anyOf[2] (Value): null.
-     */
-    "status_reason"?: (("provisioning"
-        | "onboarding_not_started"
-        | "requirements_due"
-        | "requirements_past_due"
-        | "pending_verification"
-        | "account_rejected"
-        | "disabled_by_platform_policy"
-        | "billing_suspended"
-        | "platform_review"
-        | "processing_not_enabled"
-        | "platform_funding_unavailable"
-        | "tax_category_required"
-        | "service_unavailable"
-        | "payment_option_access_not_provisioned"
-        | "payment_option_activation_pending"
-        | "payment_option_not_in_plan"
-        | "payment_option_not_available"
-        | "payment_option_declined_by_processor"
-        | "capability_not_active"
-        | "payment_account_disconnected"
-        | "managed_externally"
-        | "business_website_required"
-        | "other"
-        | (string & {}))
-        | (null));
-};
+import type { Address } from './types-0.js';
+import type {
+    DeliveryInputRequirement,
+    DeliveryMerchantDiagnostic,
+    DeliveryInputRequirementPreviousAttributes,
+    DeliveryMerchantDiagnosticPreviousAttributes
+} from './types-21.js';
+import type { DeliveryQuoteChoiceGroupResource, DeliveryQuoteChoiceGroupResourcePreviousAttributes } from './types-24.js';
 /** The request body for: Capture payment intent. */
 export type CapturePaymentIntentRequest = {
     /**
@@ -635,25 +433,19 @@ export type CatalogSalePrice = {
      * still matches original_price_money. When false, use it only for the given quantity and
      * original price.
      */
-    "is_per_unit"?: boolean;
+    "is_per_unit": boolean;
     /**
      * Catalog price before automatic promotions for the given quantity. Monetary amount
      * represented as integer minor units plus an ISO 4217 currency code.
      */
     "original_price_money": MoneyValue;
     /**
-     * When true, multiply the preview by your line quantity if its current catalog unit price
-     * still matches original_price_money. When false, use it only for the given quantity and
-     * original price.
-     */
-    "per_unit"?: boolean;
-    /**
      * Buyer-facing names of the automatic promotions included in the sale price. [] (Value):
      * string.
      */
     "promotion_names": Array<string>;
     /**
-     * The line quantity this preview prices, or one when per_unit is true. Flint prices whole
+     * The line quantity this preview prices, or one when is_per_unit is true. Flint prices whole
      * units because fractional quantities are not supported. Format: int64.
      */
     "quantity": number;
@@ -2662,21 +2454,6 @@ export type CheckInTicketRequest = {
 };
 /** An optional admission code to verify and an optional version fence. */
 export type CheckInTicketRequestInput = CheckInTicketRequest;
-/** Billing details from the payment credential in Checkout or an embedded order payment. */
-export type CheckoutBillingContact = {
-    /**
-     * Billing address from the payment credential. Null when unavailable. anyOf[1] (Value): {@link
-     * Address}. A postal address. Every address has country. Addresses Flint checked as complete
-     * (customer and saved addresses, merchant, location, invoice, order delivery destination, tax
-     * identity, fulfillment recipient and pickup addresses) always have line1 and city, and US
-     * ones always have state and postal_code. Delivery quote destinations, buyer locations and
-     * postal-code tax locations hold only what was provided, such as postal_code and country.
-     * anyOf[2] (Value): null.
-     */
-    "address": ((Address) | (null));
-    /** Billing name from the payment credential. Empty when unavailable. */
-    "name": string;
-};
 /** Buyer contact supplied with payment or saved during checkout. */
 export type CheckoutBuyerContact = {
     /**
@@ -3129,11 +2906,11 @@ export type CheckoutDerivedDeliveryResource = {
      * Buyer-safe reasons a choice group has no available option. Groups with an available option
      * contribute no reasons. Merchant configuration details are never included. [] enum:
      * "address_required", "address_incomplete", "address_needs_review", "country_not_served",
-     * "outside_delivery_area", "no_pickup_location_nearby", "unavailable_for_these_items",
-     * "temporarily_unavailable", "out_of_stock". [] (Value): string. Value enum:
+     * "outside_delivery_area", "no_pickup_location_nearby", "out_of_stock",
+     * "unavailable_for_these_items", "temporarily_unavailable". [] (Value): string. Value enum:
      * "address_required", "address_incomplete", "address_needs_review", "country_not_served",
-     * "outside_delivery_area", "no_pickup_location_nearby", "unavailable_for_these_items",
-     * "temporarily_unavailable", "out_of_stock".
+     * "outside_delivery_area", "no_pickup_location_nearby", "out_of_stock",
+     * "unavailable_for_these_items", "temporarily_unavailable".
      */
     "buyer_reasons": Array<"address_required"
         | "address_incomplete"
@@ -3141,9 +2918,9 @@ export type CheckoutDerivedDeliveryResource = {
         | "country_not_served"
         | "outside_delivery_area"
         | "no_pickup_location_nearby"
+        | "out_of_stock"
         | "unavailable_for_these_items"
         | "temporarily_unavailable"
-        | "out_of_stock"
         | (string & {})>;
     /**
      * Groups of order items that each choose their own delivery option. Empty until the checkout
@@ -3180,13 +2957,116 @@ export type CheckoutDerivedDeliveryResource = {
      */
     "input_requirements": Array<DeliveryInputRequirement>;
     /**
-     * True when a required delivery group has no option and a candidate lacks the requested stock.
-     */
-    "inventory_unavailable"?: boolean;
-    /**
      * Always present with an API key or dashboard credential. [] (Value): {@link
      * DeliveryMerchantDiagnostic}. A merchant-only diagnostic explaining why a delivery method
      * produced no option, with its outcome, recommended action, and eligibility mismatches.
      */
     "merchant_diagnostics"?: Array<DeliveryMerchantDiagnostic>;
+};
+export type CheckoutDerivedDeliveryResourcePreviousAttributes = {
+    /**
+     * Buyer-safe reasons a choice group has no available option. Groups with an available option
+     * contribute no reasons. Merchant configuration details are never included. [] enum:
+     * "address_required", "address_incomplete", "address_needs_review", "country_not_served",
+     * "outside_delivery_area", "no_pickup_location_nearby", "out_of_stock",
+     * "unavailable_for_these_items", "temporarily_unavailable". anyOf[1] (Value): Array of string.
+     * Buyer-safe reasons a choice group has no available option. Groups with an available option
+     * contribute no reasons. Merchant configuration details are never included. [] enum:
+     * "address_required", "address_incomplete", "address_needs_review", "country_not_served",
+     * "outside_delivery_area", "no_pickup_location_nearby", "out_of_stock",
+     * "unavailable_for_these_items", "temporarily_unavailable". anyOf[1][] (Value): string. Value
+     * enum: "address_required", "address_incomplete", "address_needs_review",
+     * "country_not_served", "outside_delivery_area", "no_pickup_location_nearby", "out_of_stock",
+     * "unavailable_for_these_items", "temporarily_unavailable". anyOf[2] (Value): null.
+     */
+    "buyer_reasons"?: ((Array<"address_required"
+        | "address_incomplete"
+        | "address_needs_review"
+        | "country_not_served"
+        | "outside_delivery_area"
+        | "no_pickup_location_nearby"
+        | "out_of_stock"
+        | "unavailable_for_these_items"
+        | "temporarily_unavailable"
+        | (string & {})>)
+        | (null));
+    /**
+     * Groups of order items that each choose their own delivery option. Empty until the checkout
+     * has a delivery quote. anyOf[1] (Value): Array of {@link
+     * DeliveryQuoteChoiceGroupResourcePreviousAttributes}. Groups of order items that each choose
+     * their own delivery option. Empty until the checkout has a delivery quote. anyOf[1][]
+     * (Value): {@link DeliveryQuoteChoiceGroupResourcePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "choice_groups"?: ((Array<DeliveryQuoteChoiceGroupResourcePreviousAttributes>) | (null));
+    /**
+     * ID of the checkout's current delivery quote. Omitted until the checkout has one. anyOf[1]
+     * (Value): string. ID of the checkout's current delivery quote. Omitted until the checkout has
+     * one. Example: "dqt_01KEZF7C009EB1AVCDJBN4BBVV". anyOf[2] (Value): null.
+     */
+    "delivery_quote_id"?: ((string) | (null));
+    /**
+     * Current delivery selection ID after reconciliation. `null` when no selection is current.
+     * Assert this value with expected_delivery_selection_id on checkout delivery writes. anyOf[1]
+     * (Value): string. Current delivery selection ID after reconciliation. `null` when no
+     * selection is current. Assert this value with expected_delivery_selection_id on checkout
+     * delivery writes. Example: "dsel_01KEZF7C00QC35XBXVXQSCEB2D". anyOf[2] (Value): null.
+     */
+    "delivery_selection_id"?: ((string) | (null));
+    /**
+     * How completely Flint evaluated the candidate delivery methods. Value enum: "complete",
+     * "incomplete", "degraded", "requires_explicit_quote". anyOf[1] (Value): string. How
+     * completely Flint evaluated the candidate delivery methods. Value enum: "complete",
+     * "incomplete", "degraded", "requires_explicit_quote". anyOf[2] (Value): null.
+     */
+    "evaluation_status"?: (("complete" | "incomplete" | "degraded" | "requires_explicit_quote" | (string & {})) | (null));
+    /**
+     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "expires_at"?: ((string) | (null));
+    /**
+     * Inputs the checkout's delivery methods need. Once the checkout has a delivery quote, these
+     * are the quote's input_requirements. Before that, they come from the methods alone and name
+     * no choice group: the fields in each method's quote_input_fields, and each recipient field a
+     * method requires. anyOf[1] (Value): Array of {@link
+     * DeliveryInputRequirementPreviousAttributes}. Inputs the checkout's delivery methods need.
+     * Once the checkout has a delivery quote, these are the quote's input_requirements. Before
+     * that, they come from the methods alone and name no choice group: the fields in each method's
+     * quote_input_fields, and each recipient field a method requires. anyOf[1][] (Value): {@link
+     * DeliveryInputRequirementPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "input_requirements"?: ((Array<DeliveryInputRequirementPreviousAttributes>) | (null));
+    /**
+     * Always present with an API key or dashboard credential. anyOf[1] (Value): Array of {@link
+     * DeliveryMerchantDiagnosticPreviousAttributes}. Always present with an API key or dashboard
+     * credential. anyOf[1][] (Value): {@link DeliveryMerchantDiagnosticPreviousAttributes}.
+     * anyOf[2] (Value): null.
+     */
+    "merchant_diagnostics"?: ((Array<DeliveryMerchantDiagnosticPreviousAttributes>) | (null));
+};
+/** A URL to load in an iframe when applying a gift card returns `GIFT_CARD_CHALLENGE_REQUIRED`. */
+export type CheckoutGiftCardChallenge = {
+    /**
+     * Load this URL in an iframe on page_origin when applying a gift card returns
+     * GIFT_CARD_CHALLENGE_REQUIRED. On a hosted session, Flint's checkout loads it for you, so you
+     * don't need to do anything. The page posts a single-use proof to your page; send it in
+     * Flint-Gift-Card-Challenge. Treat the URL as opaque. It stays the same for the session and
+     * stops working when the session ends. Format: uri. Example: "https://example.com/receipt".
+     */
+    "url": string;
+};
+export type CheckoutGiftCardChallengePreviousAttributes = {
+    /**
+     * Load this URL in an iframe on page_origin when applying a gift card returns
+     * GIFT_CARD_CHALLENGE_REQUIRED. On a hosted session, Flint's checkout loads it for you, so you
+     * don't need to do anything. The page posts a single-use proof to your page; send it in
+     * Flint-Gift-Card-Challenge. Treat the URL as opaque. It stays the same for the session and
+     * stops working when the session ends. anyOf[1] (Value): string. Load this URL in an iframe on
+     * page_origin when applying a gift card returns GIFT_CARD_CHALLENGE_REQUIRED. On a hosted
+     * session, Flint's checkout loads it for you, so you don't need to do anything. The page posts
+     * a single-use proof to your page; send it in Flint-Gift-Card-Challenge. Treat the URL as
+     * opaque. It stays the same for the session and stops working when the session ends. Format:
+     * uri. Example: "https://example.com/receipt". anyOf[2] (Value): null.
+     */
+    "url"?: ((string) | (null));
 };

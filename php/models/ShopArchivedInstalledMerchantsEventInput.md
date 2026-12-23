@@ -51,7 +51,7 @@ Previous values of changed top-level fields in data.object, at this delivery's A
 | `delivery_method_ids` | Optional | Array of string or null | An empty array follows checkout settings. `delivery_method_ids`: [declared alternatives](../models/ShopArchivedInstalledMerchantsEventInput.md#shoparchivedinstalledmerchantseventinputdataprevious_attributesdelivery_method_ids). |
 | `description` | Optional | string or null | Shop description. Null when unset. `description`: [declared alternatives](../models/ShopArchivedInstalledMerchantsEventInput.md#shoparchivedinstalledmerchantseventinputdataprevious_attributesdescription). |
 | `external_reference_id` | Optional | string or null | Caller-owned identifier for this resource in an external system. Null when unset. `external_reference_id`: [declared alternatives](../models/ShopArchivedInstalledMerchantsEventInput.md#shoparchivedinstalledmerchantseventinputdataprevious_attributesexternal_reference_id). |
-| `handle` | Optional | string or null | Readable address. Null when a handle has not been assigned. `handle`: [declared alternatives](../models/ShopArchivedInstalledMerchantsEventInput.md#shoparchivedinstalledmerchantseventinputdataprevious_attributeshandle). |
+| `handle` | Optional | string or null | The current live shop handle. Null when the shop uses its ID in the address. `handle`: [declared alternatives](../models/ShopArchivedInstalledMerchantsEventInput.md#shoparchivedinstalledmerchantseventinputdataprevious_attributeshandle). |
 | `image` | Optional | [ImageAttachmentPreviousAttributesInput](../models/ImageAttachmentPreviousAttributesInput.md#imageattachmentpreviousattributesinput) or null | Cover image. Null when unset. |
 | `inactive_message` | Optional | string or null | Inactive message. Null when unset. `inactive_message`: [declared alternatives](../models/ShopArchivedInstalledMerchantsEventInput.md#shoparchivedinstalledmerchantseventinputdataprevious_attributesinactive_message). |
 | `inventory_routing_source` | Optional | [InventoryRoutingSourcePreviousAttributesInput](../models/InventoryRoutingSourcePreviousAttributesInput.md#inventoryroutingsourcepreviousattributesinput) or null | Explicit inventory routing. Null when checkout settings apply. |
@@ -68,7 +68,7 @@ Previous values of changed top-level fields in data.object, at this delivery's A
 | `tax` | Optional | [CheckoutTaxConfigPreviousAttributesInput](../models/CheckoutTaxConfigPreviousAttributesInput.md#checkouttaxconfigpreviousattributesinput) or null | Tax settings for shop checkouts. Omitted when the shop has no override. |
 | `tip` | Optional | [CheckoutTipConfigPreviousAttributesInput](../models/CheckoutTipConfigPreviousAttributesInput.md#checkouttipconfigpreviousattributesinput) or null | Tipping options for the shop. Omitted when the shop has no override. |
 | `updated_at` | Optional | string or null | RFC3339 timestamp. `updated_at`: [declared alternatives](../models/ApiKeyRevokedEventInput.md#apikeyrevokedeventinputdataprevious_attributescreated_at). |
-| `url` | Optional | string or null | The hosted shop address. Live shops use the merchant's healthy custom checkout hostname when available. `url`: [declared alternatives](../models/ShopArchivedInstalledMerchantsEventInput.md#shoparchivedinstalledmerchantseventinputdataprevious_attributesurl). |
+| `url` | Optional | string or null | The hosted address at /shop/{handle} or /shop/{shop_id}. Live shops use the merchant's healthy custom checkout hostname when available. `url`: [declared alternatives](../models/ShopArchivedInstalledMerchantsEventInput.md#shoparchivedinstalledmerchantseventinputdataprevious_attributesurl). |
 | `version` | Optional | integer or null | Persisted version of this resource's owned state. Expanded resources and external observations can change independently. `version`: [declared alternatives](../models/BuyerExpandedPaymentIntentSummaryPreviousAttributesInput.md#buyerexpandedpaymentintentsummarypreviousattributesinputversion). |
 
 ### ShopArchivedInstalledMerchantsEventInput.data.previous_attributes.checkout_session_expires_in_seconds
@@ -149,15 +149,15 @@ anyOf variant 2.
 
 ### ShopArchivedInstalledMerchantsEventInput.data.previous_attributes.handle variant 1
 
-anyOf variant 1: Readable address. Null when a handle has not been assigned..
+anyOf variant 1: The current live shop handle. Null when the shop uses its ID in the address..
 
-- Value shape: string. Readable address. Null when a handle has not been assigned. 
+- Value shape: string. The current live shop handle. Null when the shop uses its ID in the address. 
 
 ### ShopArchivedInstalledMerchantsEventInput.data.previous_attributes.handle variant 2
 
 anyOf variant 2.
 
-- Value shape: null. Readable address. Null when a handle has not been assigned. 
+- Value shape: null. The current live shop handle. Null when the shop uses its ID in the address. 
 
 ### ShopArchivedInstalledMerchantsEventInput.data.previous_attributes.inactive_message
 
@@ -241,15 +241,15 @@ Declared alternatives: [ApiKeyRevokedEventInput.data.previous_attributes.created
 
 ### ShopArchivedInstalledMerchantsEventInput.data.previous_attributes.url variant 1
 
-anyOf variant 1: The hosted shop address. Live shops use the merchant's healthy custom checkout hostname when available..
+anyOf variant 1: The hosted address at /shop/{handle} or /shop/{shop_id}. Live shops use the merchant's healthy custom checkout hostname when available..
 
-- Value shape: string. The hosted shop address. Live shops use the merchant's healthy custom checkout hostname when available. 
+- Value shape: string. The hosted address at /shop/{handle} or /shop/{shop_id}. Live shops use the merchant's healthy custom checkout hostname when available. 
 
 ### ShopArchivedInstalledMerchantsEventInput.data.previous_attributes.url variant 2
 
 anyOf variant 2.
 
-- Value shape: null. The hosted shop address. Live shops use the merchant's healthy custom checkout hostname when available. 
+- Value shape: null. The hosted address at /shop/{handle} or /shop/{shop_id}. Live shops use the merchant's healthy custom checkout hostname when available. 
 
 ### ShopArchivedInstalledMerchantsEventInput.data.previous_attributes.version
 

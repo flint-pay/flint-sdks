@@ -1,19 +1,7 @@
 [Model index](../MODELS.md)
 
-# ShopListingPatchRequestInput to SubscriptionDeliveryOptionInput
+# SignWebhookEndpointDeliveryRequestInput to SubscriptionEndAfterCyclesRequestInput
 
-- [ShopListingPatchRequestInput](ShopListingPatchRequestInput.md)
-- [ShopListingRequestInput](ShopListingRequestInput.md)
-- [ShopListResponseInput](ShopListResponseInput.md)
-- [ShopPaymentPatchRequestInput](ShopPaymentPatchRequestInput.md)
-- [ShopResponseInput](ShopResponseInput.md)
-- [ShopUpdatedInstalledMerchantsEventInput](ShopUpdatedInstalledMerchantsEventInput.md)
-- [ShopUpdatedMerchantEventInput](ShopUpdatedMerchantEventInput.md)
-- [SignedMoneyInput](SignedMoneyInput.md)
-- [SignedMoneyPreviousAttributesInput](SignedMoneyPreviousAttributesInput.md)
-- [SignedMoneyRequestInput](SignedMoneyRequestInput.md)
-- [SignedWebhookEndpointDeliveryInput](SignedWebhookEndpointDeliveryInput.md)
-- [SignedWebhookEndpointDeliveryResponseInput](SignedWebhookEndpointDeliveryResponseInput.md)
 - [SignWebhookEndpointDeliveryRequestInput](SignWebhookEndpointDeliveryRequestInput.md)
 - [SimulateDisputeRequestInput](SimulateDisputeRequestInput.md)
 - [SimulateMerchantRequestInput](SimulateMerchantRequestInput.md)
@@ -102,4 +90,16 @@
 - [SubscriptionDeliveryMigrationListResponseInput](SubscriptionDeliveryMigrationListResponseInput.md)
 - [SubscriptionDeliveryMigrationResponseInput](SubscriptionDeliveryMigrationResponseInput.md)
 - [SubscriptionDeliveryOptionInput](SubscriptionDeliveryOptionInput.md)
+- [SubscriptionDeliveryPauseUpcomingInstalledMerchantsEventInput](SubscriptionDeliveryPauseUpcomingInstalledMerchantsEventInput.md)
+- [SubscriptionDeliveryPauseUpcomingMerchantEventInput](SubscriptionDeliveryPauseUpcomingMerchantEventInput.md)
+- [SubscriptionDeliveryPreviousAttributesInput](SubscriptionDeliveryPreviousAttributesInput.md)
+- [SubscriptionDeliveryRequestInput](SubscriptionDeliveryRequestInput.md)
+- [SubscriptionDeliveryUpdatedInstalledMerchantsEventInput](SubscriptionDeliveryUpdatedInstalledMerchantsEventInput.md)
+- [SubscriptionDeliveryUpdatedMerchantEventInput](SubscriptionDeliveryUpdatedMerchantEventInput.md)
+- [SubscriptionDunningExhaustedInstalledMerchantsEventInput](SubscriptionDunningExhaustedInstalledMerchantsEventInput.md)
+- [SubscriptionDunningExhaustedMerchantEventInput](SubscriptionDunningExhaustedMerchantEventInput.md)
+- [SubscriptionEndAfterInput](SubscriptionEndAfterInput.md)
+- [SubscriptionEndAfterCyclesInput](SubscriptionEndAfterCyclesInput.md)
+- [SubscriptionEndAfterCyclesPreviousAttributesInput](SubscriptionEndAfterCyclesPreviousAttributesInput.md)
+- [SubscriptionEndAfterCyclesRequestInput](SubscriptionEndAfterCyclesRequestInput.md)
 

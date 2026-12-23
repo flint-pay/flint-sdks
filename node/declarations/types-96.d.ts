@@ -1,20 +1,5 @@
 import type { InputValue, Model } from '../runtime.js';
 import type {
-    LocationCoordinateRequestInput,
-    LookupEmailPreferencesRequestInput,
-    LookupGiftCardRequestInput,
-    LookupLicenseKeyRequestInput,
-    LookupTicketRequestInput,
-    LoyaltyEarningRuleCreateRequestInput,
-    LoyaltyEarningRuleUpdateRequestInput,
-    LoyaltyEarningScheduleRequestInput,
-    LoyaltyEnrollmentEarningRuleCreateRequestInput,
-    LoyaltyEnrollmentEarningRuleUpdateRequestInput
-} from './types-43.js';
-import type {
-    LoyaltyItemEarningRuleCreateRequestInput,
-    LoyaltyItemEarningRuleUpdateRequestInput,
-    LoyaltyOrderEarningRuleCreateRequestInput,
     LoyaltyOrderEarningRuleUpdateRequestInput,
     LoyaltyPointsNameRequestInput,
     LoyaltyRewardAmountOffMethodRequestInput,
@@ -22,10 +7,10 @@ import type {
     LoyaltyRewardBuyXGetYMethodRequestInput,
     LoyaltyRewardDiscountRequestInput,
     LoyaltyRewardPercentOffMethodRequestInput,
-    LoyaltyRewardPreviewRequestInput
+    LoyaltyRewardPreviewRequestInput,
+    LoyaltyRewardRefRequestInput
 } from './types-44.js';
 import type {
-    LoyaltyRewardRefRequestInput,
     LoyaltySpendEarningRuleCreateRequestInput,
     LoyaltySpendEarningRuleUpdateRequestInput,
     ManualDiscountRequestInput,
@@ -49,11 +34,11 @@ import type {
 import type {
     MerchantAccountSessionCreateRequestInput,
     MerchantAccountSessionRefreshRequestInput,
-    MerchantSignupOwnerRequestInput
+    MerchantSignupOwnerRequestInput,
+    MerchantSignupTermsAcceptanceRequestInput,
+    MerchantSignupVersionRequestInput
 } from './types-47.js';
 import type {
-    MerchantSignupTermsAcceptanceRequestInput,
-    MerchantSignupVersionRequestInput,
     MetadataPatchRequestInput,
     MetadataRequestInput,
     ModifierOverrideRequestInput,
@@ -73,23 +58,23 @@ import type {
     OAuthTokenRequestTokenExchangeInput,
     OnboardingAdvanceRequestInput,
     OnboardingProfileRequestInput,
-    OnboardingStartRequestInput
+    OnboardingStartRequestInput,
+    OnboardingVerifyEmailRequestInput
 } from './types-49.js';
-export declare function makeLocationCoordinateRequest(value: InputValue<LocationCoordinateRequestInput>): Model<LocationCoordinateRequestInput>;
-export declare function makeLookupEmailPreferencesRequest(value: InputValue<LookupEmailPreferencesRequestInput>): Model<LookupEmailPreferencesRequestInput>;
-export declare function makeLookupGiftCardRequest(value: InputValue<LookupGiftCardRequestInput>): Model<LookupGiftCardRequestInput>;
-export declare function makeLookupLicenseKeyRequest(value: InputValue<LookupLicenseKeyRequestInput>): Model<LookupLicenseKeyRequestInput>;
-export declare function makeLookupTicketRequest(value: InputValue<LookupTicketRequestInput>): Model<LookupTicketRequestInput>;
-export declare function makeLoyaltyEarningRuleCreateRequest(value: InputValue<Exclude<LoyaltyEarningRuleCreateRequestInput & object, readonly unknown[]>>): Model<Exclude<LoyaltyEarningRuleCreateRequestInput & object, readonly unknown[]>>;
-export declare function makeLoyaltyEarningRuleCreateRequest(value: InputValue<LoyaltyEarningRuleCreateRequestInput>): Model<LoyaltyEarningRuleCreateRequestInput>;
-export declare function makeLoyaltyEarningRuleUpdateRequest(value: InputValue<Exclude<LoyaltyEarningRuleUpdateRequestInput & object, readonly unknown[]>>): Model<Exclude<LoyaltyEarningRuleUpdateRequestInput & object, readonly unknown[]>>;
-export declare function makeLoyaltyEarningRuleUpdateRequest(value: InputValue<LoyaltyEarningRuleUpdateRequestInput>): Model<LoyaltyEarningRuleUpdateRequestInput>;
-export declare function makeLoyaltyEarningScheduleRequest(value: InputValue<LoyaltyEarningScheduleRequestInput>): Model<LoyaltyEarningScheduleRequestInput>;
-export declare function makeLoyaltyEnrollmentEarningRuleCreateRequest(value: InputValue<LoyaltyEnrollmentEarningRuleCreateRequestInput>): Model<LoyaltyEnrollmentEarningRuleCreateRequestInput>;
-export declare function makeLoyaltyEnrollmentEarningRuleUpdateRequest(value: InputValue<LoyaltyEnrollmentEarningRuleUpdateRequestInput>): Model<LoyaltyEnrollmentEarningRuleUpdateRequestInput>;
-export declare function makeLoyaltyItemEarningRuleCreateRequest(value: InputValue<LoyaltyItemEarningRuleCreateRequestInput>): Model<LoyaltyItemEarningRuleCreateRequestInput>;
-export declare function makeLoyaltyItemEarningRuleUpdateRequest(value: InputValue<LoyaltyItemEarningRuleUpdateRequestInput>): Model<LoyaltyItemEarningRuleUpdateRequestInput>;
-export declare function makeLoyaltyOrderEarningRuleCreateRequest(value: InputValue<LoyaltyOrderEarningRuleCreateRequestInput>): Model<LoyaltyOrderEarningRuleCreateRequestInput>;
+import type {
+    OrderCalculatedChargeTaxRequestInput,
+    OrderCalculatedLineItemTaxRequestInput,
+    OrderChargeInputAmountInput,
+    OrderChargeInputPercentInput,
+    OrderChargeRequestInput,
+    OrderChargeTaxAssignmentInput,
+    OrderDeliveryDestinationRecipientRequestInput,
+    OrderDeliveryDestinationRequestInput,
+    OrderDeliveryRequestInput,
+    OrderDraftLineItemInventoryDemandRequestInput,
+    OrderDraftLineItemTaxCalculationRequestModelInput,
+    OrderDraftLineItemTaxRequestModelInput
+} from './types-50.js';
 export declare function makeLoyaltyOrderEarningRuleUpdateRequest(value: InputValue<LoyaltyOrderEarningRuleUpdateRequestInput>): Model<LoyaltyOrderEarningRuleUpdateRequestInput>;
 export declare function makeLoyaltyPointsNameRequest(value: InputValue<LoyaltyPointsNameRequestInput>): Model<LoyaltyPointsNameRequestInput>;
 export declare function makeLoyaltyRewardAmountOffMethodRequest(value: InputValue<LoyaltyRewardAmountOffMethodRequestInput>): Model<LoyaltyRewardAmountOffMethodRequestInput>;
@@ -142,3 +127,16 @@ export declare function makeOAuthTokenRequestTokenExchange(value: InputValue<OAu
 export declare function makeOnboardingAdvanceRequest(value: InputValue<OnboardingAdvanceRequestInput>): Model<OnboardingAdvanceRequestInput>;
 export declare function makeOnboardingProfileRequest(value: InputValue<OnboardingProfileRequestInput>): Model<OnboardingProfileRequestInput>;
 export declare function makeOnboardingStartRequest(value: InputValue<OnboardingStartRequestInput>): Model<OnboardingStartRequestInput>;
+export declare function makeOnboardingVerifyEmailRequest(value: InputValue<OnboardingVerifyEmailRequestInput>): Model<OnboardingVerifyEmailRequestInput>;
+export declare function makeOrderCalculatedChargeTaxRequest(value: InputValue<OrderCalculatedChargeTaxRequestInput>): Model<OrderCalculatedChargeTaxRequestInput>;
+export declare function makeOrderCalculatedLineItemTaxRequest(value: InputValue<OrderCalculatedLineItemTaxRequestInput>): Model<OrderCalculatedLineItemTaxRequestInput>;
+export declare function makeOrderChargeInputAmount(value: InputValue<OrderChargeInputAmountInput>): Model<OrderChargeInputAmountInput>;
+export declare function makeOrderChargeInputPercent(value: InputValue<OrderChargeInputPercentInput>): Model<OrderChargeInputPercentInput>;
+export declare function makeOrderChargeRequest(value: InputValue<OrderChargeRequestInput>): Model<OrderChargeRequestInput>;
+export declare function makeOrderChargeTaxAssignment(value: InputValue<OrderChargeTaxAssignmentInput>): Model<OrderChargeTaxAssignmentInput>;
+export declare function makeOrderDeliveryDestinationRecipientRequest(value: InputValue<OrderDeliveryDestinationRecipientRequestInput>): Model<OrderDeliveryDestinationRecipientRequestInput>;
+export declare function makeOrderDeliveryDestinationRequest(value: InputValue<OrderDeliveryDestinationRequestInput>): Model<OrderDeliveryDestinationRequestInput>;
+export declare function makeOrderDeliveryRequest(value: InputValue<OrderDeliveryRequestInput>): Model<OrderDeliveryRequestInput>;
+export declare function makeOrderDraftLineItemInventoryDemandRequest(value: InputValue<OrderDraftLineItemInventoryDemandRequestInput>): Model<OrderDraftLineItemInventoryDemandRequestInput>;
+export declare function makeOrderDraftLineItemTaxCalculationRequestModel(value: InputValue<OrderDraftLineItemTaxCalculationRequestModelInput>): Model<OrderDraftLineItemTaxCalculationRequestModelInput>;
+export declare function makeOrderDraftLineItemTaxRequestModel(value: InputValue<OrderDraftLineItemTaxRequestModelInput>): Model<OrderDraftLineItemTaxRequestModelInput>;

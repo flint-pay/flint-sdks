@@ -1,18 +1,7 @@
 [Model index](../MODELS.md)
 
-# DeliveryProfileResponse to DecideReturnResponse
+# FulfillmentEventResourceResponse to WebhookEndpointResponse
 
-- [DeliveryProfileResponse](DeliveryProfileResponse.md)
-- [DeliveryQuoteResponse](DeliveryQuoteResponse.md)
-- [DeliveryRateCallbackWithSecretResponse](DeliveryRateCallbackWithSecretResponse.md)
-- [DeliveryRateCallbackTestDeliveryResponse](DeliveryRateCallbackTestDeliveryResponse.md)
-- [DeliveryRevocationResponse](DeliveryRevocationResponse.md)
-- [DeliverySelectionResultResponse](DeliverySelectionResultResponse.md)
-- [DeliveryZoneResponse](DeliveryZoneResponse.md)
-- [DemoSessionResponse](DemoSessionResponse.md)
-- [DeviceResponse](DeviceResponse.md)
-- [DiscountPreviewResponse](DiscountPreviewResponse.md)
-- [DisputeResponseSessionResponse](DisputeResponseSessionResponse.md)
 - [FulfillmentEventResourceResponse](FulfillmentEventResourceResponse.md)
 - [CreateGiftCardResultResponse](CreateGiftCardResultResponse.md)
 - [GiftCardFundingDispositionResponse](GiftCardFundingDispositionResponse.md)
@@ -102,4 +91,15 @@
 - [WebhookTestEventResponse](WebhookTestEventResponse.md)
 - [WorkloadIdentityResponse](WorkloadIdentityResponse.md)
 - [DecideReturnResponse](DecideReturnResponse.md)
+- [DecideReturnInspectionLineItemResponse](DecideReturnInspectionLineItemResponse.md)
+- [DeliveryRateCallbackResponse](DeliveryRateCallbackResponse.md)
+- [BuyerPaymentMethodResponse](BuyerPaymentMethodResponse.md)
+- [PaymentMethodResponse](PaymentMethodResponse.md)
+- [PayoutDestinationResponse](PayoutDestinationResponse.md)
+- [DeleteReturnLineItemResponse](DeleteReturnLineItemResponse.md)
+- [DeleteReturnPolicyResponse](DeleteReturnPolicyResponse.md)
+- [DeleteReturnReasonResponse](DeleteReturnReasonResponse.md)
+- [RiskListItemResponse](RiskListItemResponse.md)
+- [SandboxResponse](SandboxResponse.md)
+- [WebhookEndpointResponse](WebhookEndpointResponse.md)
 

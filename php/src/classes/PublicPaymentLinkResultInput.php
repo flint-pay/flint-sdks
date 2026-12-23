@@ -4,7 +4,6 @@ namespace Flint;
 /**
  * @property-read string|\DateTimeInterface $checkout_start_due_at
  * @property-read CheckoutThemeInput|array<array-key, mixed>|\stdClass $checkout_theme
- * @property-read bool $is_before_sales_start
  * @property-read bool $is_past_sales_end
  * @property-read bool $is_sold_out
  * @property-read ImageInput|array<array-key, mixed>|\stdClass $merchant_icon
@@ -17,12 +16,11 @@ namespace Flint;
  * @property-read string|\DateTimeInterface $resolution_context_expires_at
  * @property-read list<PublicResolvedLineItemInfoInput|array<array-key, mixed>|\stdClass> $resolved_line_items
  * @property-read string|\DateTimeInterface $sale_prices_expires_at
- * @property-read string|\DateTimeInterface $sale_prices_refresh_at
  * @property-read bool $show_flint_mark
  * @property-read PaymentLinkSubscriptionPreviewInput|array<array-key, mixed>|\stdClass $subscription_preview
  * Presence-aware input; omitted fields throw when accessed. */
 final class PublicPaymentLinkResultInput extends Model {
-    /** @param array{'checkout_start_due_at': string|\DateTimeInterface, 'checkout_theme'?: CheckoutThemeInput|array<array-key, mixed>|\stdClass, 'is_before_sales_start'?: bool, 'is_past_sales_end': bool, 'is_sold_out': bool, 'merchant_icon'?: ImageInput|array<array-key, mixed>|\stdClass, 'merchant_logo'?: ImageInput|array<array-key, mixed>|\stdClass, 'merchant_name'?: string, 'merchant_support'?: CheckoutMerchantSupportInput|array<array-key, mixed>|\stdClass, 'payment_link': PublicPaymentLinkInput|array<array-key, mixed>|\stdClass, 'remaining_quantity'?: int, 'resolution_context': string, 'resolution_context_expires_at': string|\DateTimeInterface, 'resolved_line_items'?: list<PublicResolvedLineItemInfoInput|array<array-key, mixed>|\stdClass>, 'sale_prices_expires_at'?: string|\DateTimeInterface, 'sale_prices_refresh_at'?: string|\DateTimeInterface, 'show_flint_mark': bool, 'subscription_preview'?: PaymentLinkSubscriptionPreviewInput|array<array-key, mixed>|\stdClass, ...}|object $values */
+    /** @param array{'checkout_start_due_at': string|\DateTimeInterface, 'checkout_theme'?: CheckoutThemeInput|array<array-key, mixed>|\stdClass, 'is_past_sales_end': bool, 'is_sold_out': bool, 'merchant_icon'?: ImageInput|array<array-key, mixed>|\stdClass, 'merchant_logo'?: ImageInput|array<array-key, mixed>|\stdClass, 'merchant_name'?: string, 'merchant_support'?: CheckoutMerchantSupportInput|array<array-key, mixed>|\stdClass, 'payment_link': PublicPaymentLinkInput|array<array-key, mixed>|\stdClass, 'remaining_quantity'?: int, 'resolution_context': string, 'resolution_context_expires_at': string|\DateTimeInterface, 'resolved_line_items'?: list<PublicResolvedLineItemInfoInput|array<array-key, mixed>|\stdClass>, 'sale_prices_expires_at'?: string|\DateTimeInterface, 'show_flint_mark': bool, 'subscription_preview'?: PaymentLinkSubscriptionPreviewInput|array<array-key, mixed>|\stdClass, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PublicPaymentLinkResultInput')); }
     /** Start a new checkout before this instant. At or after it, read the public payment link again for a new resolution_context; its credential expiry is resolution_context_expires_at. Format: date-time. Example: "2026-08-02T16:00:00Z".
      * @return string|\DateTimeInterface
@@ -30,18 +28,12 @@ final class PublicPaymentLinkResultInput extends Model {
      */
     public function getCheckoutStartDueAt(): string|\DateTimeInterface { return $this->get('checkout_start_due_at'); }
     public function hasCheckoutStartDueAt(): bool { return $this->has('checkout_start_due_at'); }
-    /** The theme a checkout opened from this link uses: your checkout branding settings, with the link's own `theme` over them. Use it to style a page that leads to the checkout. `payment_link.theme` is the link's own theme alone. Omitted when neither sets a value. It includes the branding settings' `background_color`, `text_color`, `font_family`, and `corner_radius`. Colors, corner radius, font family, and title that style a checkout, taken from the session or link theme or the merchant's branding settings.
+    /** The theme a new checkout opened from this link uses. It combines your current branding settings with the link's own theme. Use it to style a page that leads to checkout. `payment_link.theme` holds the link's own overrides. A logo choice can be the only field in `checkout_theme`. The default header style alone leaves it omitted. Presentation settings for a hosted buyer page, drawn from the merchant's branding and any overrides for that page.
      * @return CheckoutThemeInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When checkout_theme is omitted; use hasCheckoutTheme() or valueOrDefault().
      */
     public function getCheckoutTheme(): mixed { return $this->get('checkout_theme'); }
     public function hasCheckoutTheme(): bool { return $this->has('checkout_theme'); }
-    /** True before the payment link’s scheduled sales start. Omitted otherwise.
-     * @return bool
-     * @throws SdkError When is_before_sales_start is omitted; use hasIsBeforeSalesStart() or valueOrDefault().
-     */
-    public function getIsBeforeSalesStart(): bool { return $this->get('is_before_sales_start'); }
-    public function hasIsBeforeSalesStart(): bool { return $this->has('is_before_sales_start'); }
     /** True when the link's sales end has passed: payment_link.sales_end_at, or event_config.event_at for an event link without sales_end_at. Resolve then fails with `ACTION_NOT_ALLOWED` and reason `not_offered`.
      * @return bool
      * @throws SdkError When is_past_sales_end is omitted; use hasIsPastSalesEnd() or valueOrDefault().
@@ -108,18 +100,12 @@ final class PublicPaymentLinkResultInput extends Model {
      */
     public function getResolvedLineItems(): array { return $this->get('resolved_line_items'); }
     public function hasResolvedLineItems(): bool { return $this->has('resolved_line_items'); }
-    /** When to reread this page for the next scheduled automatic line promotion start or end. Omitted when no change is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+    /** When the sale prices in this response expire, at the next scheduled automatic line promotion start or end. Read the page again at that time. Omitted when no change is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
      * @return string|\DateTimeInterface
      * @throws SdkError When sale_prices_expires_at is omitted; use hasSalePricesExpiresAt() or valueOrDefault().
      */
     public function getSalePricesExpiresAt(): string|\DateTimeInterface { return $this->get('sale_prices_expires_at'); }
     public function hasSalePricesExpiresAt(): bool { return $this->has('sale_prices_expires_at'); }
-    /** When to reread this page for the next scheduled automatic line promotion start or end. Omitted when no change is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * @return string|\DateTimeInterface
-     * @throws SdkError When sale_prices_refresh_at is omitted; use hasSalePricesRefreshAt() or valueOrDefault().
-     */
-    public function getSalePricesRefreshAt(): string|\DateTimeInterface { return $this->get('sale_prices_refresh_at'); }
-    public function hasSalePricesRefreshAt(): bool { return $this->has('sale_prices_refresh_at'); }
     /** Whether Flint's hosted pages show the Powered by Flint mark for this merchant. `false` when the merchant's agreement with Flint removes it.
      * @return bool
      * @throws SdkError When show_flint_mark is omitted; use hasShowFlintMark() or valueOrDefault().

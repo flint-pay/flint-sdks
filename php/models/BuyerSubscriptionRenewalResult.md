@@ -32,7 +32,7 @@ Field definitions: [OrderResponse.data.available_store_credit[]](../models/Order
 
 ### BuyerSubscriptionRenewalResult.order.buyer_actions[]
 
-Field definitions: [OrderResponse.data.buyer_actions[]](../models/OrderResponse.md#orderresponsedatabuyer_actions).
+Field definitions: [BuyerReturnResponse.data.buyer_actions[]](../models/BuyerReturnResponse.md#buyerreturnresponsedatabuyer_actions).
 
 ### BuyerSubscriptionRenewalResult.order.buyer_contact
 
@@ -128,7 +128,7 @@ Field definitions: [BuyerSubscriptionResponse.data.billing_hold](../models/Buyer
 
 ### BuyerSubscriptionRenewalResult.subscription.buyer_actions[]
 
-Field definitions: [OrderResponse.data.buyer_actions[]](../models/OrderResponse.md#orderresponsedatabuyer_actions).
+Field definitions: [BuyerReturnResponse.data.buyer_actions[]](../models/BuyerReturnResponse.md#buyerreturnresponsedatabuyer_actions).
 
 ### BuyerSubscriptionRenewalResult.subscription.cancellation_details
 

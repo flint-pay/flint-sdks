@@ -25,7 +25,7 @@ final class BuyerReturnPreviewResponseDataEligibilityEligibilityLineItemsItemExc
      */
     public function getUnitPriceMoney(): BuyerReturnPreviewResponseDataEligibilityEligibilityLineItemsItemExchangeVariantsItemUnitPriceMoney { return $this->get('unit_price_money'); }
     public function hasUnitPriceMoney(): bool { return $this->has('unit_price_money'); }
-    /** Catalog variant ID to send as requested_variant.
+    /** Catalog variant ID to send as requested_variant_id.
      * @return string
      */
     public function getVariantId(): string { return $this->get('variant_id'); }

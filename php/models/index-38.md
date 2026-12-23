@@ -1,17 +1,7 @@
 [Model index](../MODELS.md)
 
-# WebhookSnapshotInventoryTransferInput to DeliveryPreviewResponse
+# WebhookSnapshotReturnDispositionInput to DisputeResponseSessionResponse
 
-- [WebhookSnapshotInventoryTransferInput](WebhookSnapshotInventoryTransferInput.md)
-- [WebhookSnapshotInvoiceManualPaymentInput](WebhookSnapshotInvoiceManualPaymentInput.md)
-- [WebhookSnapshotInvoicePaymentAttemptInput](WebhookSnapshotInvoicePaymentAttemptInput.md)
-- [WebhookSnapshotLicenseKeyInput](WebhookSnapshotLicenseKeyInput.md)
-- [WebhookSnapshotOrderPaymentAttemptInput](WebhookSnapshotOrderPaymentAttemptInput.md)
-- [WebhookSnapshotOrderPaymentAttemptPreviousAttributesInput](WebhookSnapshotOrderPaymentAttemptPreviousAttributesInput.md)
-- [WebhookSnapshotPayoutInput](WebhookSnapshotPayoutInput.md)
-- [WebhookSnapshotRefundInput](WebhookSnapshotRefundInput.md)
-- [WebhookSnapshotRefundPreviousAttributesInput](WebhookSnapshotRefundPreviousAttributesInput.md)
-- [WebhookSnapshotReturnInput](WebhookSnapshotReturnInput.md)
 - [WebhookSnapshotReturnDispositionInput](WebhookSnapshotReturnDispositionInput.md)
 - [WebhookSnapshotReturnInspectionInput](WebhookSnapshotReturnInspectionInput.md)
 - [WebhookSnapshotReturnLineItemInput](WebhookSnapshotReturnLineItemInput.md)
@@ -46,7 +36,6 @@
 - [PaymentReviewResponse](PaymentReviewResponse.md)
 - [DeliveryProfileAssignmentResponse](DeliveryProfileAssignmentResponse.md)
 - [CLIDeviceResponse](CLIDeviceResponse.md)
-- [BlockFailedAttemptSignalsResponse](BlockFailedAttemptSignalsResponse.md)
 - [EmailChangeRequestResponse](EmailChangeRequestResponse.md)
 - [GiftCardNotificationResponse](GiftCardNotificationResponse.md)
 - [GiftCardRedemptionResultResponse](GiftCardRedemptionResultResponse.md)
@@ -102,4 +91,15 @@
 - [DeliveryLocationSetResponse](DeliveryLocationSetResponse.md)
 - [DeliveryMethodResponse](DeliveryMethodResponse.md)
 - [DeliveryPreviewResponse](DeliveryPreviewResponse.md)
+- [DeliveryProfileResponse](DeliveryProfileResponse.md)
+- [DeliveryQuoteResponse](DeliveryQuoteResponse.md)
+- [DeliveryRateCallbackWithSecretResponse](DeliveryRateCallbackWithSecretResponse.md)
+- [DeliveryRateCallbackTestDeliveryResponse](DeliveryRateCallbackTestDeliveryResponse.md)
+- [DeliveryRevocationResponse](DeliveryRevocationResponse.md)
+- [DeliverySelectionResultResponse](DeliverySelectionResultResponse.md)
+- [DeliveryZoneResponse](DeliveryZoneResponse.md)
+- [DemoSessionResponse](DemoSessionResponse.md)
+- [DeviceResponse](DeviceResponse.md)
+- [DiscountPreviewResponse](DiscountPreviewResponse.md)
+- [DisputeResponseSessionResponse](DisputeResponseSessionResponse.md)
 

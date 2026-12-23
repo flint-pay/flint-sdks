@@ -1,13 +1,13 @@
 # Pinned SDK inputs
 
-`openapi.json` is the complete, unmodified public versioned API snapshot at the Flint `main` revision in `../sdk.lock.json` and exported with Flint’s `cmd/public-openapi-json`. The lock also records the artifact path, API date, and SHA-256. The export contains 802 operations. The packages select 801 operations, including the five form-encoded CLI/OAuth operations. `authorizePartnerInstall` is a browser consent redirect and remains excluded. The partner OAuth helpers build its URL. The inventory test checks every selected operation and explicit exclusion.
+`openapi.json` is the complete, unmodified public versioned API snapshot at the Flint `main` revision in `../sdk.lock.json` and exported with Flint’s `cmd/public-openapi-json`. The lock also records the artifact path, API date, and SHA-256. The export contains 803 operations. The packages select 802 operations, including the five form-encoded CLI/OAuth operations. `authorizePartnerInstall` is a browser consent redirect and remains excluded. The partner OAuth helpers build its URL. The inventory test checks every selected operation and explicit exclusion.
 
 The profiles and synthetic HTTP/model cases originated in `flint-pay/sdk-generator` revision `314de2ee5975e3a5cc7cf385babd23b84eb489fa`, `tests/providers/flint/`. Historical provenance is retained independently of this source pin. The pinned generator supports callback and negative query constructs, recursively partial webhook previous values, and validation hints for currency casing and list page size. The checked-in packages now represent the complete selected prerelease. Webhook snapshots and previous attributes use resource projections that omit fields absent from deliveries; GET resource models retain those fields. The standard OpenAPI projections are consumed by the pinned generator without provider-specific omission handling. Prereleases use Flint `main` and publish to npm `next`. Stable releases pin the backend commit deployed to production.
 
-The [phase A bridge overlay](profiles/phase-a-bridge.mjs) layers the cleanup
-contract onto the pinned export before generation and webhook snapshot
-projection. It keeps both response shapes and the original request
-spellings available while the API changes roll out.
+[`profiles/retained-replies.mjs`](profiles/retained-replies.mjs) makes fields optional
+when replies and webhook snapshots recorded before the API required them can omit them,
+and types a handover whose `type` a retained carry-out reply leaves out. Generation and webhook
+snapshot projection both apply it; the pinned export stays unmodified.
 
 The common profile uses path-derived operation names and positional path IDs with flat params for every method, including union request bodies. It removes deprecated aliases. Integer counters use native numbers; integers inside `Money` remain exact strings. Scalar query values are accepted where the API takes an array. Error fields are read from the API's `error` object, and `IDEMPOTENCY_KEY_IN_PROGRESS` identifies a pending outcome. `../scripts/profiles.mjs` derives retries and idempotency settings from each operation's idempotency class, and 150 s attempt timeouts / 300 s deadlines from the `payment` and `external_provider_action` route classes. Optional-key writes get an SDK-minted `flint-sdk-` key reused across retries, required-key writes need the caller's saved key, and operations without a key header send none. GETs and keyed writes make up to 3 attempts; the generated `RUNTIME.md` describes the retry and outcome rules.
 

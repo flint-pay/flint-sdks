@@ -1,34 +1,16 @@
 import type { InputValue, Model } from '../runtime.js';
 import type {
-    PromotionScheduleRequestInput,
-    PromotionSettingsRequestInput,
-    PublicCatalogModifierInputCatalogInput,
-    PublicCatalogModifierInputTextInput
-} from './types-64.js';
-import type {
-    PublicCatalogModifierRequestInput,
-    PublicCatalogTextModifierRequestInput,
-    PublishReturnPolicyRevisionRequestInput,
-    QuantityPriceBreakRequestInput,
-    ReaderPaymentSourceTipInput
-} from './types-65.js';
-import type {
-    ReceiptSettingsPatchInput,
-    ReceiveInventoryTransferRequestInput,
-    RefreshCustomerSessionRequestInput,
-    RefundAdjustmentAuditInput,
-    RefundAdjustmentReasonRequestInput,
     RefundChargeInput,
     RefundDestinationsInput,
     RefundLineItemInput,
     RefundLineItemAdjustmentInInput,
     RefundLineItemAdjustmentRefundInInput,
-    RefundTaxBreakdownRefundInInput
-} from './types-66.js';
-import type {
+    RefundTaxBreakdownRefundInInput,
     RefundTenderAllocationInputGiftCardRedemptionInput,
     RefundTenderAllocationInputPaymentIntentInput,
-    RefundTenderAllocationRequestInput,
+    RefundTenderAllocationRequestInput
+} from './types-66.js';
+import type {
     ReleaseFulfillmentHoldRequestInput,
     ReleaseInventoryReservationRequestInput,
     ReleaseLicenseKeyActivationRequestInput,
@@ -40,15 +22,15 @@ import type {
     RenewSubscriptionRequestInput,
     ReopenReturnRequestInput,
     ReportInventoryTransferLossRequestInput,
-    RepriceDiscountsRequestInput
-} from './types-67.js';
-import type {
+    RepriceDiscountsRequestInput,
     ResendLicenseKeyRequestInput,
     ResendWebhookDeliveryRequestInput,
     ResetDemoSessionRequestInput,
     ResolveCustomerDeletionRequestInput,
     ResolveOrderInventoryExceptionRequestInput,
-    ResolvePaymentLinkLineItemModifiersInput,
+    ResolvePaymentLinkLineItemModifiersInput
+} from './types-67.js';
+import type {
     ResolvePaymentLinkRequestInput,
     ResolveShopLineItemRequestInput,
     ResolveShopRequestInput,
@@ -64,10 +46,10 @@ import type {
     ReturnEligibilitySelectionRequestInput,
     ReturnInspectionLineItemRequestInput,
     ReturnInventoryTransferToOriginRequestInput,
-    ReturnLineDecisionInput
+    ReturnLineDecisionInput,
+    ReturnLineItemRequestInput
 } from './types-69.js';
 import type {
-    ReturnLineItemRequestInput,
     ReturnPolicyRevisionInputIneligibleInput,
     ReturnPolicyRevisionInputReturnableInput,
     ReturnPolicyRevisionRequestInput,
@@ -75,22 +57,24 @@ import type {
     ReturnPolicyScopeIncludeRequestInput,
     ReturnPolicyScopeRequestInput,
     ReturnProcessDecisionInput,
-    ReturnProcessDispositionRequestInput
+    ReturnProcessDispositionRequestInput,
+    ReturnProcessInspectionRequestInput,
+    ReturnProcessReceiptRequestInput,
+    ReturnProcessResolutionRequestInput,
+    ReturnReceiptLineItemInputExcessInput,
+    ReturnReceiptLineItemInputMatchedInput,
+    ReturnReceiptLineItemInputUnverifiedInput,
+    ReturnReceiptLineItemRequestInput
 } from './types-70.js';
-export declare function makePromotionScheduleRequest(value: InputValue<PromotionScheduleRequestInput>): Model<PromotionScheduleRequestInput>;
-export declare function makePromotionSettingsRequest(value: InputValue<PromotionSettingsRequestInput>): Model<PromotionSettingsRequestInput>;
-export declare function makePublicCatalogModifierInputCatalog(value: InputValue<PublicCatalogModifierInputCatalogInput>): Model<PublicCatalogModifierInputCatalogInput>;
-export declare function makePublicCatalogModifierInputText(value: InputValue<PublicCatalogModifierInputTextInput>): Model<PublicCatalogModifierInputTextInput>;
-export declare function makePublicCatalogModifierRequest(value: InputValue<PublicCatalogModifierRequestInput>): Model<PublicCatalogModifierRequestInput>;
-export declare function makePublicCatalogTextModifierRequest(value: InputValue<PublicCatalogTextModifierRequestInput>): Model<PublicCatalogTextModifierRequestInput>;
-export declare function makePublishReturnPolicyRevisionRequest(value: InputValue<PublishReturnPolicyRevisionRequestInput>): Model<PublishReturnPolicyRevisionRequestInput>;
-export declare function makeQuantityPriceBreakRequest(value: InputValue<QuantityPriceBreakRequestInput>): Model<QuantityPriceBreakRequestInput>;
-export declare function makeReaderPaymentSourceTip(value: InputValue<ReaderPaymentSourceTipInput>): Model<ReaderPaymentSourceTipInput>;
-export declare function makeReceiptSettingsPatch(value: InputValue<ReceiptSettingsPatchInput>): Model<ReceiptSettingsPatchInput>;
-export declare function makeReceiveInventoryTransferRequest(value: InputValue<ReceiveInventoryTransferRequestInput>): Model<ReceiveInventoryTransferRequestInput>;
-export declare function makeRefreshCustomerSessionRequest(value: InputValue<RefreshCustomerSessionRequestInput>): Model<RefreshCustomerSessionRequestInput>;
-export declare function makeRefundAdjustmentAudit(value: InputValue<RefundAdjustmentAuditInput>): Model<RefundAdjustmentAuditInput>;
-export declare function makeRefundAdjustmentReasonRequest(value: InputValue<RefundAdjustmentReasonRequestInput>): Model<RefundAdjustmentReasonRequestInput>;
+import type {
+    ReturnReplacementLineItemInputBundleInput,
+    ReturnReplacementLineItemInputCustomInput,
+    ReturnReplacementLineItemInputVariantInput,
+    ReturnReplacementLineItemRequestInput,
+    ReturnResolutionAdjustmentRequestInput,
+    ReturnResolutionLineItemRequestInput,
+    ReturnRestockingFeePolicyRequestInput
+} from './types-71.js';
 export declare function makeRefundCharge(value: InputValue<RefundChargeInput>): Model<RefundChargeInput>;
 export declare function makeRefundDestinations(value: InputValue<RefundDestinationsInput>): Model<RefundDestinationsInput>;
 export declare function makeRefundLineItem(value: InputValue<RefundLineItemInput>): Model<RefundLineItemInput>;
@@ -142,3 +126,17 @@ export declare function makeReturnPolicyScopeIncludeRequest(value: InputValue<Re
 export declare function makeReturnPolicyScopeRequest(value: InputValue<ReturnPolicyScopeRequestInput>): Model<ReturnPolicyScopeRequestInput>;
 export declare function makeReturnProcessDecision(value: InputValue<ReturnProcessDecisionInput>): Model<ReturnProcessDecisionInput>;
 export declare function makeReturnProcessDispositionRequest(value: InputValue<ReturnProcessDispositionRequestInput>): Model<ReturnProcessDispositionRequestInput>;
+export declare function makeReturnProcessInspectionRequest(value: InputValue<ReturnProcessInspectionRequestInput>): Model<ReturnProcessInspectionRequestInput>;
+export declare function makeReturnProcessReceiptRequest(value: InputValue<ReturnProcessReceiptRequestInput>): Model<ReturnProcessReceiptRequestInput>;
+export declare function makeReturnProcessResolutionRequest(value: InputValue<ReturnProcessResolutionRequestInput>): Model<ReturnProcessResolutionRequestInput>;
+export declare function makeReturnReceiptLineItemInputExcess(value: InputValue<ReturnReceiptLineItemInputExcessInput>): Model<ReturnReceiptLineItemInputExcessInput>;
+export declare function makeReturnReceiptLineItemInputMatched(value: InputValue<ReturnReceiptLineItemInputMatchedInput>): Model<ReturnReceiptLineItemInputMatchedInput>;
+export declare function makeReturnReceiptLineItemInputUnverified(value: InputValue<ReturnReceiptLineItemInputUnverifiedInput>): Model<ReturnReceiptLineItemInputUnverifiedInput>;
+export declare function makeReturnReceiptLineItemRequest(value: InputValue<ReturnReceiptLineItemRequestInput>): Model<ReturnReceiptLineItemRequestInput>;
+export declare function makeReturnReplacementLineItemInputBundle(value: InputValue<ReturnReplacementLineItemInputBundleInput>): Model<ReturnReplacementLineItemInputBundleInput>;
+export declare function makeReturnReplacementLineItemInputCustom(value: InputValue<ReturnReplacementLineItemInputCustomInput>): Model<ReturnReplacementLineItemInputCustomInput>;
+export declare function makeReturnReplacementLineItemInputVariant(value: InputValue<ReturnReplacementLineItemInputVariantInput>): Model<ReturnReplacementLineItemInputVariantInput>;
+export declare function makeReturnReplacementLineItemRequest(value: InputValue<ReturnReplacementLineItemRequestInput>): Model<ReturnReplacementLineItemRequestInput>;
+export declare function makeReturnResolutionAdjustmentRequest(value: InputValue<ReturnResolutionAdjustmentRequestInput>): Model<ReturnResolutionAdjustmentRequestInput>;
+export declare function makeReturnResolutionLineItemRequest(value: InputValue<ReturnResolutionLineItemRequestInput>): Model<ReturnResolutionLineItemRequestInput>;
+export declare function makeReturnRestockingFeePolicyRequest(value: InputValue<ReturnRestockingFeePolicyRequestInput>): Model<ReturnRestockingFeePolicyRequestInput>;

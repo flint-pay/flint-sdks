@@ -1,18 +1,7 @@
 [Model index](../MODELS.md)
 
-# DeliveryLocationSetListResponse to PaymentSplitListResponse
+# FulfillmentEventListResponse to ProductSalesListResponse
 
-- [DeliveryLocationSetListResponse](DeliveryLocationSetListResponse.md)
-- [DeliveryMethodListResponse](DeliveryMethodListResponse.md)
-- [DeliveryProfileListResponse](DeliveryProfileListResponse.md)
-- [DeliveryQuoteListResponse](DeliveryQuoteListResponse.md)
-- [DeliveryRateCallbackListResponse](DeliveryRateCallbackListResponse.md)
-- [DeliveryRevocationListResponse](DeliveryRevocationListResponse.md)
-- [DeliverySelectionListResponse](DeliverySelectionListResponse.md)
-- [DeliveryZoneListResponse](DeliveryZoneListResponse.md)
-- [DeviceListResponse](DeviceListResponse.md)
-- [DisputeListResponse](DisputeListResponse.md)
-- [FraudWarningListResponse](FraudWarningListResponse.md)
 - [FulfillmentEventListResponse](FulfillmentEventListResponse.md)
 - [FulfillmentNotificationListResponse](FulfillmentNotificationListResponse.md)
 - [FulfillmentListResponse](FulfillmentListResponse.md)
@@ -102,4 +91,15 @@
 - [PaymentMethodListResponse](PaymentMethodListResponse.md)
 - [PaymentReviewListResponse](PaymentReviewListResponse.md)
 - [PaymentSplitListResponse](PaymentSplitListResponse.md)
+- [PayoutDestinationListResponse](PayoutDestinationListResponse.md)
+- [PayoutListResponse](PayoutListResponse.md)
+- [PlatformFeeBalanceListResponse](PlatformFeeBalanceListResponse.md)
+- [PlatformFeeBalanceTransactionListResponse](PlatformFeeBalanceTransactionListResponse.md)
+- [PlatformFeePayoutListResponse](PlatformFeePayoutListResponse.md)
+- [PlatformFeeListResponse](PlatformFeeListResponse.md)
+- [PriceListPriceListResponse](PriceListPriceListResponse.md)
+- [PriceListListResponse](PriceListListResponse.md)
+- [ProductOptionListResponse](ProductOptionListResponse.md)
+- [ProductListResponse](ProductListResponse.md)
+- [ProductSalesListResponse](ProductSalesListResponse.md)
 

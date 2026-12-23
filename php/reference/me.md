@@ -732,7 +732,7 @@ $result = $client->me->createLoyaltyAccount([
 
 ### me.createPaymentMethod
 
-Uses the customer identity fixed by the customer session. The request cannot select a customer_id. Returns Stripe.js collection configuration or confirms setup for a collected stripe_payment_method. Complete the handle_next_action action if Flint returns one. A declined card returns status failed with the failure in last_payment_error. A closed store is read-only: commerce changes fail with 409 ACTION_NOT_ALLOWED and reason terminal_status. Receipts and order history remain readable.
+Uses the customer identity fixed by the customer session. The request cannot select a customer_id. Returns Stripe.js collection configuration or confirms setup for a collected card in payment_source. Complete the handle_next_action action if Flint returns one. A declined card returns status failed with the failure in last_payment_error. To attach the card after setup, send subscription_id for the buyer's past-due subscription. A subscription that is not past due at submission returns 409 ACTION_NOT_ALLOWED with reason status_not_reached, or terminal_status for a canceled subscription. A closed store is read-only: commerce changes fail with 409 ACTION_NOT_ALLOWED and reason terminal_status. Receipts and order history remain readable.
 
 `POST /v1/me/payment-methods`
 
@@ -750,11 +750,9 @@ Body model: [SaveMePaymentMethodRequestInput](../models/SaveMePaymentMethodReque
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `bind_subscription_id` | Optional | string | The buyer's past-due subscription to attach the collected card to after setup succeeds. Flint skips binding if the subscription is not past due when requested, is canceled before binding, has a newer card choice, or the confirmed card is unavailable for renewals. Starting a payment retry is a separate request. minLength: `1`. |
-| `payment_source` | Optional | [PaymentSourceCredentialStripePaymentMethodInput](../models/PaymentSourceCredentialStripePaymentMethodInput.md#paymentsourcecredentialstripepaymentmethodinput) | The `stripe_payment_method` variant of `PaymentSourceCredential`. |
+| `payment_source` | Optional | [PaymentSourceCredentialStripePaymentMethodInput](../models/PaymentSourceCredentialStripePaymentMethodInput.md#paymentsourcecredentialstripepaymentmethodinput) | A card collected on the merchant's Stripe account. Send credential_type stripe_payment_method and the ID returned by stripe.createPaymentMethod in stripe.payment_method. Flint refuses Stripe test aliases such as pm_card_visa on this route, including in a sandbox. Omit to get Stripe.js collection configuration. The `stripe_payment_method` variant of `PaymentSourceCredential`. |
 | `return_url` | Optional | string | HTTPS URL to return the buyer to after issuer authentication. minLength: `1`. |
-| `stripe_payment_method` | Optional | string | A card PaymentMethod collected on the merchant's Stripe account. Omit to prepare the Stripe.js collection configuration. minLength: `1`. |
-| `subscription_id` | Optional | string | The buyer's past-due subscription to attach the collected card to after setup succeeds. Flint skips binding if the subscription is not past due when requested, is canceled before binding, has a newer card choice, or the confirmed card is unavailable for renewals. Starting a payment retry is a separate request. minLength: `1`. |
+| `subscription_id` | Optional | string | The buyer's past-due subscription to attach the card to after setup succeeds. Requires payment_source. If the subscription is outside past_due at submission, Flint returns 409 ACTION_NOT_ALLOWED before saving the card. When Flint attempts attachment, it skips a canceled subscription or a confirmed card that is unavailable for renewals. It also skips attachment if the subscription's payment_method_id differs from the one recorded at submission and the new card is not already attached. Read payment_method_id to verify attachment. Starting a payment retry is a separate request. minLength: `1`. |
 | `type` | Optional | string | Kind of payment method to save. card is the only value and the default. Values: `"card"`. |
 
 #### Response
@@ -1187,13 +1185,13 @@ Estimated pricing for a subscription plan change, including the recurring item s
 | `billing_interval` | Required | string | Unit of the billing period the subscription would have after the change. Read with `billing_interval_count`. Values: `"daily"`, `"weekly"`, `"monthly"`, `"yearly"`. |
 | `billing_interval_count` | Required | integer | Number of `billing_interval` units between charges after the change. Format: `int32`. |
 | `billing_starts` | Required | string | When the change takes effect and bills, as the request set it. Each value says what happens to the current period and to the charge. Values: `"now"`, `"next_renewal"`, `"period_end"`, `"prorated_now"`. |
-| `credit_adjustment_money` | Required | [MoneyValue](../models/DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemVariantGiftCardPurchaseFaceValueMoney.md#deliverypreviewresponsedatadeliveryoptionslineitemsitemvariantgiftcardpurchasefacevaluemoney) or null | Unused paid item time credited against the new charge when billing_starts is now or prorated_now. Null when billing_starts is next_renewal or period_end. |
+| `credit_adjustment_money` | Required | [MoneyValue](../models/CreateReturnPreviewResponseDataEligibilityResolutionRefundShortfallMoney.md#createreturnpreviewresponsedataeligibilityresolutionrefundshortfallmoney) or null | Unused paid item time credited against the new charge when billing_starts is now or prorated_now. Null when billing_starts is next_renewal or period_end. |
 | `deliveries_per_period` | Required | integer | Deliveries paid for by one billing period, from 1 to 24. One when no separate delivery cadence is set. Prices of lines that ship are per delivery. Format: `int32`. minimum: `1`. maximum: `24`. |
 | `delivery_interval` | Required | string or null | Delivery cadence frozen from the plan. Null when no separate delivery cadence is set; one delivery is made per billing period. Values: `"daily"`, `"weekly"`, `"monthly"`, `"yearly"`, `null`. |
 | `delivery_interval_count` | Required | integer or null | Number of delivery intervals between deliveries. Null when no separate delivery cadence is set. Format: `int32`. minimum: `1`. |
 | `effective_at` | Required | string or null | When the plan is expected to take effect. Null when no billing time is scheduled. Format: `date-time`. |
 | `mode` | Required | string | The preview kind. Every plan change preview has the same value. Values: `"plan_change"`. |
-| `recurring_subtotal_money` | Required | [MoneyValue](../models/DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemVariantGiftCardPurchaseFaceValueMoney.md#deliverypreviewresponsedatadeliveryoptionslineitemsitemvariantgiftcardpurchasefacevaluemoney) | The recurring charge for one billing period's items on the new plan, including modifiers and quantities, before discounts, shipping, and tax. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
+| `recurring_subtotal_money` | Required | [MoneyValue](../models/CreateReturnPreviewResponseDataEligibilityResolutionRefundShortfallMoney.md#createreturnpreviewresponsedataeligibilityresolutionrefundshortfallmoney) | The recurring charge for one billing period's items on the new plan, including modifiers and quantities, before discounts, shipping, and tax. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
 | `renewal` | Required | [SubscriptionRenewalEstimate](../models/SubscriptionRenewalEstimate.md#subscriptionrenewalestimate) | Estimate of the charge the change produces: item subtotal, discounts (including any credit for unused time), shipping, tax, and total. Estimated pricing and billing time for a subscription renewal, including items, discounts, shipping, and tax. |
 | `subscription_id` | Required | string | ID of the subscription the change was previewed for. |
 | `subscription_plan_id` | Required | string | ID of the plan the subscription would move to. |
@@ -1205,7 +1203,7 @@ Estimated pricing for a quantity change that keeps the billing period and anchor
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `billing_starts` | Required | string | When this quantity change is billed. Values: `"prorated_now"`. |
-| `credit_adjustment_money` | Required | [MoneyValue](../models/DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemVariantGiftCardPurchaseFaceValueMoney.md#deliverypreviewresponsedatadeliveryoptionslineitemsitemvariantgiftcardpurchasefacevaluemoney) or null | Credit for unused paid subscription time applied to this estimate. Null when there is no paid period to credit. |
+| `credit_adjustment_money` | Required | [MoneyValue](../models/CreateReturnPreviewResponseDataEligibilityResolutionRefundShortfallMoney.md#createreturnpreviewresponsedataeligibilityresolutionrefundshortfallmoney) or null | Credit for unused paid subscription time applied to this estimate. Null when there is no paid period to credit. |
 | `deliveries_per_period` | Required | integer | Deliveries paid for by one billing period, from 1 to 24. One when no separate delivery cadence is set. Prices of lines that ship are per delivery. Format: `int32`. minimum: `1`. maximum: `24`. |
 | `delivery_interval` | Required | string or null | Delivery cadence frozen from the plan. Null when no separate delivery cadence is set; one delivery is made per billing period. Values: `"daily"`, `"weekly"`, `"monthly"`, `"yearly"`, `null`. |
 | `delivery_interval_count` | Required | integer or null | Number of delivery intervals between deliveries. Null when no separate delivery cadence is set. Format: `int32`. minimum: `1`. |
@@ -1213,7 +1211,7 @@ Estimated pricing for a quantity change that keeps the billing period and anchor
 | `interval` | Required | string | The subscription billing interval after the quantity change. Values: `"daily"`, `"weekly"`, `"monthly"`, `"yearly"`. |
 | `interval_count` | Required | integer | The number of interval units in each billing period. Format: `int32`. |
 | `mode` | Required | string | The kind of subscription pricing estimate. Values: `"quantity_change"`. |
-| `recurring_subtotal_money` | Required | [MoneyValue](../models/DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemVariantGiftCardPurchaseFaceValueMoney.md#deliverypreviewresponsedatadeliveryoptionslineitemsitemvariantgiftcardpurchasefacevaluemoney) | The full-period recurring item subtotal after the quantity change, before discounts, tax, or shipping. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
+| `recurring_subtotal_money` | Required | [MoneyValue](../models/CreateReturnPreviewResponseDataEligibilityResolutionRefundShortfallMoney.md#createreturnpreviewresponsedataeligibilityresolutionrefundshortfallmoney) | The full-period recurring item subtotal after the quantity change, before discounts, tax, or shipping. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
 | `renewal` | Required | [SubscriptionRenewalEstimate](../models/SubscriptionRenewalEstimate.md#subscriptionrenewalestimate) | Estimated charge for this quantity change, including proration, unused-time credit, discounts, and tax. Estimated pricing and billing time for a subscription renewal, including items, discounts, shipping, and tax. |
 | `subscription_id` | Required | string | The subscription whose quantities were estimated. |
 
@@ -1948,7 +1946,7 @@ $result = $client->me->getInvoicePDF('inv_01KEZF7C00A5GEBMWHEAJFSAR4', [], new R
 
 ### me.getOrder
 
-Uses the customer identity fixed by the customer session. The request cannot select a customer_id. Returns one of the buyer's orders. The total in pricing_amounts.total_money includes any invoice late fees, itemized in pricing_amounts.invoice_late_fee_money.
+Uses the customer identity fixed by the customer session. The request cannot select a customer_id. Returns one of the buyer's orders. The total in pricing_amounts.total_money includes any invoice late fees, itemized in pricing_amounts.late_fee_money.
 
 `GET /v1/me/orders/{order_id}`
 

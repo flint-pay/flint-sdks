@@ -31,6 +31,7 @@ Body model: [CreateShopRequestInput](../models/CreateShopRequestInput.md#creates
 | `delivery_method_ids` | Optional | Array of string | The complete selection. Send an empty array to follow checkout settings. maxItems: `25`. uniqueItems: `true`. Items: Delivery method ID. minLength: `1`. pattern: `^dmet_[0-9A-HJKMNP-TV-Z]{26}$`. |
 | `description` | Optional | string or null | Shop description. Send null to clear it. minLength: `1`. maxLength: `2048`. |
 | `external_reference_id` | Optional | string or null | Caller-owned identifier for this resource in an external system. Send null to clear it. minLength: `1`. maxLength: `255`. |
+| `handle` | Optional | string | A live shop handle. Use 3 to 40 lowercase letters or digits with optional single hyphens between words. Previous handles stay with the shop. minLength: `3`. maxLength: `40`. pattern: `^[a-z0-9]+(-[a-z0-9]+)*$`. |
 | `image` | Optional | [ImageRequestInput](../models/ImageRequestInput.md#imagerequestinput) or null | Replaced as a whole: send every field you want to keep. Cover image. Send null to remove every value you set in this section. |
 | `inactive_message` | Optional | string or null | Inactive message. Send null to clear it. minLength: `1`. maxLength: `500`. |
 | `inventory_routing_source` | Optional | [InventoryRoutingSourceRequestInput](../models/InventoryRoutingSourceRequestInput.md#inventoryroutingsourcerequestinput) or null | Replaced as a whole: send every field you want to keep. Inventory routing. Send null to remove every value you set in this section. |
@@ -514,6 +515,7 @@ Body model: [UpdateShopRequestInput](../models/UpdateShopRequestInput.md#updates
 | `description` | Optional | string or null | Shop description. Send null to clear it. minLength: `1`. maxLength: `2048`. |
 | `expected_version` | Optional | integer | Required when any of these fields is present: listings, delivery_method_ids. Format: `uint64`. minimum: `1`. |
 | `external_reference_id` | Optional | string or null | Caller-owned identifier for this resource in an external system. Send null to clear it. minLength: `1`. maxLength: `255`. |
+| `handle` | Optional | string | A live shop handle. Use 3 to 40 lowercase letters or digits with optional single hyphens between words. Previous handles stay with the shop. minLength: `3`. maxLength: `40`. pattern: `^[a-z0-9]+(-[a-z0-9]+)*$`. |
 | `image` | Optional | [ImageRequestInput](../models/ImageRequestInput.md#imagerequestinput) or null | Replaced as a whole: send every field you want to keep. Cover image. Send null to remove every value you set in this section. |
 | `inactive_message` | Optional | string or null | Inactive message. Send null to clear it. minLength: `1`. maxLength: `500`. |
 | `inventory_routing_source` | Optional | [InventoryRoutingSourceRequestInput](../models/InventoryRoutingSourceRequestInput.md#inventoryroutingsourcerequestinput) or null | Replaced as a whole: send every field you want to keep. Inventory routing. Send null to remove every value you set in this section. |

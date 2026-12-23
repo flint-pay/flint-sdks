@@ -1,39 +1,41 @@
 import type {
-    SubscriptionBillingScheduleUpdateInputExternal,
-    SubscriptionBillingHoldPreviousAttributes,
-    SubscriptionBillingScheduleRequest,
-    SubscriptionBillingScheduleRequestInput,
-    SubscriptionAddressVerification
-} from './types-75.js';
-import type {
     ExpandedCustomerSummaryPreviousAttributes,
     ExpandedPaymentMethodSummaryPreviousAttributes,
     ExpandedSubscriptionPlanSummaryPreviousAttributes,
     DisputesAcceptParams
 } from './types-28.js';
-import type { MerchantWebhookEnvelope, MetadataMap, MetadataRequestInput } from './types-48.js';
+import type { MetadataMap, MerchantWebhookEnvelope, MetadataRequestInput } from './types-48.js';
 import type { MoneyValuePreviousAttributes, MoneyValue } from './types-49.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { PaymentErrorSummaryPreviousAttributes } from './types-56.js';
 import type { PlatformFeeRulePreviousAttributes } from './types-61.js';
 import type { ReturnActor, ResponseMeta } from './types-68.js';
 import type {
-    SubscriptionDeliveryPreviousAttributes,
+    SubscriptionBillingHoldPreviousAttributes,
+    SubscriptionBillingScheduleRequest,
+    SubscriptionBillingStartRequest,
+    SubscriptionBillingScheduleRequestInput,
+    SubscriptionBillingStartRequestInput,
+    SubscriptionAddressVerification,
+    SubscriptionAddressVerificationPreviousAttributes
+} from './types-75.js';
+import type {
     SubscriptionEndAfterPreviousAttributes,
     SubscriptionGiftRecipientPreviousAttributes,
     SubscriptionIntervalOptionPreviousAttributes,
     SubscriptionInventoryWaitPreviousAttributes,
     SubscriptionLineItemPreviousAttributes,
     SubscriptionPausedDeliveryHoldPreviousAttributes,
-    SubscriptionDeliveryRequest,
     SubscriptionEndAfterRequest,
     SubscriptionGiftRecipientRequest,
-    SubscriptionDeliveryRequestInput,
     SubscriptionEndAfterRequestInput,
-    SubscriptionGiftRecipientRequestInput
+    SubscriptionGiftRecipientRequestInput,
+    SubscriptionEndAfterDate
 } from './types-77.js';
 import type {
     SubscriptionPromotionPreviousAttributes,
+    SubscriptionRenewalEstimateDiscount,
+    SubscriptionRenewalEstimateLineItem,
     SubscriptionPreviewError,
     SubscriptionPromotionRequest,
     SubscriptionPromotionRequestInput
@@ -43,8 +45,6 @@ import type {
     SubscriptionServiceLocationPreviousAttributes,
     SubscriptionTaxPreviousAttributes,
     SubscriptionUpcomingDeliveryHoldPreviousAttributes,
-    SubscriptionRenewalEstimateDiscount,
-    SubscriptionRenewalEstimateLineItem,
     SubscriptionServiceLocationRequest,
     SubscriptionTaxRequest,
     SubscriptionTermsRequest,
@@ -52,399 +52,12 @@ import type {
     SubscriptionTaxRequestInput,
     SubscriptionTermsRequestInput
 } from './types-79.js';
-import type { WebhookSubscription } from './types-87.js';
-import type { DeliveryRecipientResource } from './types-25.js';
+import type { WebhookSubscription } from './types-86.js';
+import type { DeliveryRecipientResource, DeliveryRecipientResourcePreviousAttributes } from './types-25.js';
 import type { Address, AddressRequestInput } from './types-0.js';
 import type { InputValue } from '../runtime.js';
 import type { CreateSubscriptionDeliveryMigrationRequestInput } from './types-15.js';
-/** The `external` variant of `SubscriptionBillingScheduleUpdateInput`. */
-export type SubscriptionBillingScheduleUpdateInputExternalInput = {
-    /**
-     * Future date at which Flint attempts the next charge. Omit to preserve the date or send null
-     * to clear it. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "next_billing_at"?: string | globalThis.Date | null;
-    /** Who supplies billing dates after this update. Value enum: "external". */
-    "owner": "external";
-};
-/** The `flint` variant of `SubscriptionBillingScheduleUpdateInput`. */
-export type SubscriptionBillingScheduleUpdateInputFlint = {
-    /**
-     * UTC day of the month used for monthly and yearly billing. Overrides the day inferred from a
-     * moved next_billing_at. Format: int32. minimum: 1. maximum: 31.
-     */
-    "billing_anchor_day"?: number;
-    /**
-     * Future date at which Flint attempts the next charge. Format: date-time. minLength: 1.
-     * Example: "2026-08-02T16:00:00Z".
-     */
-    "next_billing_at": string;
-    /** Who supplies billing dates after this update. Value enum: "flint". */
-    "owner": "flint" | (string & {});
-};
-/** The `flint` variant of `SubscriptionBillingScheduleUpdateInput`. */
-export type SubscriptionBillingScheduleUpdateInputFlintInput = {
-    /**
-     * UTC day of the month used for monthly and yearly billing. Overrides the day inferred from a
-     * moved next_billing_at. Format: int32. minimum: 1. maximum: 31.
-     */
-    "billing_anchor_day"?: number;
-    /**
-     * Future date at which Flint attempts the next charge. Format: date-time. minLength: 1.
-     * Example: "2026-08-02T16:00:00Z".
-     */
-    "next_billing_at": string | globalThis.Date;
-    /** Who supplies billing dates after this update. Value enum: "flint". */
-    "owner": "flint";
-};
-/** A closed owner-specific billing schedule update. */
-export type SubscriptionBillingScheduleUpdateRequest = ((SubscriptionBillingScheduleUpdateInputFlint)
-    | (SubscriptionBillingScheduleUpdateInputExternal)
-    | (Record<string, unknown>));
-/** A closed owner-specific billing schedule update. */
-export type SubscriptionBillingScheduleUpdateRequestInput = ((SubscriptionBillingScheduleUpdateInputFlintInput)
-    | (SubscriptionBillingScheduleUpdateInputExternalInput));
-/** The `immediate` variant of `SubscriptionBillingStartInput`. */
-export type SubscriptionBillingStartInputImmediate = {
-    /** Starts billing now, with the plan trial when configured. Value enum: "immediate". */
-    "type": "immediate" | (string & {});
-};
-/** The `immediate` variant of `SubscriptionBillingStartInput`. */
-export type SubscriptionBillingStartInputImmediateInput = {
-    /** Starts billing now, with the plan trial when configured. Value enum: "immediate". */
-    "type": "immediate";
-};
-/** The `imported` variant of `SubscriptionBillingStartInput`. */
-export type SubscriptionBillingStartInputImported = {
-    /**
-     * Billing cycles already charged on the previous billing system, including the current
-     * imported period. Defaults to 1 and must be at least 1. The subscription starts with this
-     * completed_cycles count; its next renewal has subscription_cycle one higher. minimum: 1.
-     * Default: 1.
-     */
-    "completed_cycles"?: number;
-    /**
-     * When the paid period ends on the previous system. Must be in the future. Send this when you
-     * know the next charge time. Otherwise, Flint adds one billing interval to period_started_at,
-     * using the store time zone for monthly and yearly intervals. Format: date-time. minLength: 1.
-     * Example: "2026-08-02T16:00:00Z".
-     */
-    "period_end_at"?: string;
-    /**
-     * When the paid period ends on the previous system. Must be in the future. Send this when you
-     * know the next charge time. Otherwise, Flint adds one billing interval to period_started_at,
-     * using the store time zone for monthly and yearly intervals. Format: date-time. minLength: 1.
-     * Example: "2026-08-02T16:00:00Z".
-     */
-    "period_ends_at"?: string;
-    /**
-     * Start of the already-running billing period being imported. Format: date-time. minLength: 1.
-     * Example: "2026-08-02T16:00:00Z".
-     */
-    "period_started_at": string;
-    /** Continues a billing period already paid for on another system. Value enum: "imported". */
-    "type": "imported" | (string & {});
-};
-/** The `imported` variant of `SubscriptionBillingStartInput`. */
-export type SubscriptionBillingStartInputImportedInput = {
-    /**
-     * Billing cycles already charged on the previous billing system, including the current
-     * imported period. Defaults to 1 and must be at least 1. The subscription starts with this
-     * completed_cycles count; its next renewal has subscription_cycle one higher. minimum: 1.
-     * Default: 1.
-     */
-    "completed_cycles"?: number;
-    /**
-     * When the paid period ends on the previous system. Must be in the future. Send this when you
-     * know the next charge time. Otherwise, Flint adds one billing interval to period_started_at,
-     * using the store time zone for monthly and yearly intervals. Format: date-time. minLength: 1.
-     * Example: "2026-08-02T16:00:00Z".
-     */
-    "period_end_at"?: string | globalThis.Date;
-    /**
-     * When the paid period ends on the previous system. Must be in the future. Send this when you
-     * know the next charge time. Otherwise, Flint adds one billing interval to period_started_at,
-     * using the store time zone for monthly and yearly intervals. Format: date-time. minLength: 1.
-     * Example: "2026-08-02T16:00:00Z".
-     */
-    "period_ends_at"?: string | globalThis.Date;
-    /**
-     * Start of the already-running billing period being imported. Format: date-time. minLength: 1.
-     * Example: "2026-08-02T16:00:00Z".
-     */
-    "period_started_at": string | globalThis.Date;
-    /** Continues a billing period already paid for on another system. Value enum: "imported". */
-    "type": "imported";
-};
-/** The `scheduled` variant of `SubscriptionBillingStartInput`. */
-export type SubscriptionBillingStartInputScheduled = {
-    /**
-     * Future instant when the first billing period starts. Format: date-time. minLength: 1.
-     * Example: "2026-08-02T16:00:00Z".
-     */
-    "starts_at": string;
-    /** Starts the first billing period at starts_at. Value enum: "scheduled". */
-    "type": "scheduled" | (string & {});
-};
-/** The `scheduled` variant of `SubscriptionBillingStartInput`. */
-export type SubscriptionBillingStartInputScheduledInput = {
-    /**
-     * Future instant when the first billing period starts. Format: date-time. minLength: 1.
-     * Example: "2026-08-02T16:00:00Z".
-     */
-    "starts_at": string | globalThis.Date;
-    /** Starts the first billing period at starts_at. Value enum: "scheduled". */
-    "type": "scheduled";
-};
-/** How billing begins. Send exactly one closed tagged-union branch. */
-export type SubscriptionBillingStartRequest = ((SubscriptionBillingStartInputImmediate)
-    | (SubscriptionBillingStartInputScheduled)
-    | (SubscriptionBillingStartInputImported)
-    | (Record<string, unknown>));
-/** How billing begins. Send exactly one closed tagged-union branch. */
-export type SubscriptionBillingStartRequestInput = ((SubscriptionBillingStartInputImmediateInput)
-    | (SubscriptionBillingStartInputScheduledInput)
-    | (SubscriptionBillingStartInputImportedInput));
-export type SubscriptionCanceledEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "actor"?: ReturnActor;
-        "object": WebhookSubscription;
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "billing_anchor_day"?: ((number) | (null));
-            "billing_hold"?: ((SubscriptionBillingHoldPreviousAttributes) | (null));
-            "billing_interval"?: (("daily" | "weekly" | "monthly" | "yearly" | (string & {})) | (null));
-            "billing_interval_count"?: ((number) | (null));
-            "billing_interval_options"?: ((Array<SubscriptionIntervalOptionPreviousAttributes>) | (null));
-            "billing_schedule_owner"?: (("flint" | "external" | (string & {})) | (null));
-            "billing_schedule_waiting_started_at"?: ((string) | (null));
-            "cancel_at_period_end"?: ((boolean) | (null));
-            "canceled_at"?: ((string) | (null));
-            "cancellation_details"?: ((SubscriptionCancellationDetailsPreviousAttributes) | (null));
-            "cancellation_reason"?: (("buyer"
-                | "merchant"
-                | "integration"
-                | "payment_failed"
-                | "other"
-                | "end_after_reached"
-                | "signup_order_refunded"
-                | (string & {}))
-                | (null));
-            "checkout_session_id"?: ((string) | (null));
-            "client_reference"?: ((string) | (null));
-            "completed_cycles"?: ((number) | (null));
-            "contract_end_at"?: ((string) | (null));
-            "contract_start_at"?: ((string) | (null));
-            "created_at"?: ((string) | (null));
-            "current_period_end_at"?: ((string) | (null));
-            "current_period_start_at"?: ((string) | (null));
-            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
-            "customer_id"?: ((string) | (null));
-            "deliveries_per_period"?: ((number) | (null));
-            "delivery"?: ((SubscriptionDeliveryPreviousAttributes) | (null));
-            "delivery_hold"?: ((SubscriptionDeliveryHoldPreviousAttributes) | (null));
-            "delivery_interval"?: (("daily" | "weekly" | "monthly" | "yearly" | null | (string & {})) | (null));
-            "delivery_interval_count"?: ((number) | (null));
-            "early_termination_fee_money"?: ((MoneyValuePreviousAttributes) | (null));
-            "end_after"?: (((((SubscriptionEndAfterPreviousAttributes) | (null) | (unknown)))) | (null) | (unknown));
-            "expires_at"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "gift_recipient"?: ((SubscriptionGiftRecipientPreviousAttributes) | (null));
-            "has_replacement_renewal_card"?: ((boolean) | (null));
-            "idempotency_key"?: ((string) | (null));
-            "inventory_wait"?: ((SubscriptionInventoryWaitPreviousAttributes) | (null));
-            "is_awaiting_billing_schedule"?: ((boolean) | (null));
-            "last_payment_error"?: ((PaymentErrorSummaryPreviousAttributes) | (null));
-            "line_items"?: ((Array<SubscriptionLineItemPreviousAttributes>) | (null));
-            "merchant_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "missed_billing_at"?: ((string) | (null));
-            "next_billing_at"?: ((string) | (null));
-            "next_delivery_at"?: ((string) | (null));
-            "next_retry_at"?: ((string) | (null));
-            "open_renewal_order_id"?: ((string) | (null));
-            "outstanding_money"?: ((MoneyValuePreviousAttributes) | (null));
-            "pause_reason"?: (("buyer" | "delivery_action_required" | "merchant" | "payment_failed" | (string & {})) | (null));
-            "paused_at"?: ((string) | (null));
-            "paused_delivery_hold"?: ((SubscriptionPausedDeliveryHoldPreviousAttributes) | (null));
-            "payment_link_id"?: ((string) | (null));
-            "payment_method"?: ((ExpandedPaymentMethodSummaryPreviousAttributes) | (null));
-            "payment_method_due_at"?: ((string) | (null));
-            "payment_method_id"?: ((string) | (null));
-            "platform_fee_rule"?: ((PlatformFeeRulePreviousAttributes) | (null));
-            "promotions"?: ((Array<SubscriptionPromotionPreviousAttributes>) | (null));
-            "prorate_first_period"?: ((boolean) | (null));
-            "recurring_subtotal_money"?: ((MoneyValuePreviousAttributes) | (null));
-            "remaining_cycles"?: ((number) | (null));
-            "remaining_prepaid_deliveries"?: ((number) | (null));
-            "resume_requested_at"?: ((string) | (null));
-            "scheduled_cancel_at"?: ((string) | (null));
-            "scheduled_plan_change"?: ((SubscriptionScheduledPlanChangePreviousAttributes) | (null));
-            "scheduled_promotions"?: ((Array<SubscriptionPromotionPreviousAttributes>) | (null));
-            "scheduled_resume_at"?: ((string) | (null));
-            "service_location"?: ((SubscriptionServiceLocationPreviousAttributes) | (null));
-            "starts_at"?: ((string) | (null));
-            "status"?: (("trialing"
-                | "active"
-                | "paused"
-                | "past_due"
-                | "canceled"
-                | "incomplete"
-                | "scheduled"
-                | (string & {}))
-                | (null));
-            "subscription_id"?: ((string) | (null));
-            "subscription_plan"?: ((ExpandedSubscriptionPlanSummaryPreviousAttributes) | (null));
-            "subscription_plan_id"?: ((string) | (null));
-            "supported_actions"?: ((Array<"cancel"
-                | "pause"
-                | "resume"
-                | "skip_cycle"
-                | "renew"
-                | "change_plan"
-                | "change_quantity"
-                | (string & {})>)
-                | (null));
-            "tax"?: ((SubscriptionTaxPreviousAttributes) | (null));
-            "terms_type"?: (("subscription_plan" | "subscription_offer" | (string & {})) | (null));
-            "test_clock_id"?: ((string) | (null));
-            "trial_end_at"?: ((string) | (null));
-            "upcoming_delivery_hold"?: ((SubscriptionUpcomingDeliveryHoldPreviousAttributes) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "subscription.canceled";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "actor"?: ReturnActor;
-        "object": WebhookSubscription;
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "billing_anchor_day"?: ((number) | (null));
-            "billing_hold"?: ((SubscriptionBillingHoldPreviousAttributes) | (null));
-            "billing_interval"?: (("daily" | "weekly" | "monthly" | "yearly" | (string & {})) | (null));
-            "billing_interval_count"?: ((number) | (null));
-            "billing_interval_options"?: ((Array<SubscriptionIntervalOptionPreviousAttributes>) | (null));
-            "billing_schedule_owner"?: (("flint" | "external" | (string & {})) | (null));
-            "billing_schedule_waiting_started_at"?: ((string) | (null));
-            "cancel_at_period_end"?: ((boolean) | (null));
-            "canceled_at"?: ((string) | (null));
-            "cancellation_details"?: ((SubscriptionCancellationDetailsPreviousAttributes) | (null));
-            "cancellation_reason"?: (("buyer"
-                | "merchant"
-                | "integration"
-                | "payment_failed"
-                | "other"
-                | "end_after_reached"
-                | "signup_order_refunded"
-                | (string & {}))
-                | (null));
-            "checkout_session_id"?: ((string) | (null));
-            "client_reference"?: ((string) | (null));
-            "completed_cycles"?: ((number) | (null));
-            "contract_end_at"?: ((string) | (null));
-            "contract_start_at"?: ((string) | (null));
-            "created_at"?: ((string) | (null));
-            "current_period_end_at"?: ((string) | (null));
-            "current_period_start_at"?: ((string) | (null));
-            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
-            "customer_id"?: ((string) | (null));
-            "deliveries_per_period"?: ((number) | (null));
-            "delivery"?: ((SubscriptionDeliveryPreviousAttributes) | (null));
-            "delivery_hold"?: ((SubscriptionDeliveryHoldPreviousAttributes) | (null));
-            "delivery_interval"?: (("daily" | "weekly" | "monthly" | "yearly" | null | (string & {})) | (null));
-            "delivery_interval_count"?: ((number) | (null));
-            "early_termination_fee_money"?: ((MoneyValuePreviousAttributes) | (null));
-            "end_after"?: (((((SubscriptionEndAfterPreviousAttributes) | (null) | (unknown)))) | (null) | (unknown));
-            "expires_at"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "gift_recipient"?: ((SubscriptionGiftRecipientPreviousAttributes) | (null));
-            "has_replacement_renewal_card"?: ((boolean) | (null));
-            "idempotency_key"?: ((string) | (null));
-            "inventory_wait"?: ((SubscriptionInventoryWaitPreviousAttributes) | (null));
-            "is_awaiting_billing_schedule"?: ((boolean) | (null));
-            "last_payment_error"?: ((PaymentErrorSummaryPreviousAttributes) | (null));
-            "line_items"?: ((Array<SubscriptionLineItemPreviousAttributes>) | (null));
-            "merchant_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "missed_billing_at"?: ((string) | (null));
-            "next_billing_at"?: ((string) | (null));
-            "next_delivery_at"?: ((string) | (null));
-            "next_retry_at"?: ((string) | (null));
-            "open_renewal_order_id"?: ((string) | (null));
-            "outstanding_money"?: ((MoneyValuePreviousAttributes) | (null));
-            "pause_reason"?: (("buyer" | "delivery_action_required" | "merchant" | "payment_failed" | (string & {})) | (null));
-            "paused_at"?: ((string) | (null));
-            "paused_delivery_hold"?: ((SubscriptionPausedDeliveryHoldPreviousAttributes) | (null));
-            "payment_link_id"?: ((string) | (null));
-            "payment_method"?: ((ExpandedPaymentMethodSummaryPreviousAttributes) | (null));
-            "payment_method_due_at"?: ((string) | (null));
-            "payment_method_id"?: ((string) | (null));
-            "platform_fee_rule"?: ((PlatformFeeRulePreviousAttributes) | (null));
-            "promotions"?: ((Array<SubscriptionPromotionPreviousAttributes>) | (null));
-            "prorate_first_period"?: ((boolean) | (null));
-            "recurring_subtotal_money"?: ((MoneyValuePreviousAttributes) | (null));
-            "remaining_cycles"?: ((number) | (null));
-            "remaining_prepaid_deliveries"?: ((number) | (null));
-            "resume_requested_at"?: ((string) | (null));
-            "scheduled_cancel_at"?: ((string) | (null));
-            "scheduled_plan_change"?: ((SubscriptionScheduledPlanChangePreviousAttributes) | (null));
-            "scheduled_promotions"?: ((Array<SubscriptionPromotionPreviousAttributes>) | (null));
-            "scheduled_resume_at"?: ((string) | (null));
-            "service_location"?: ((SubscriptionServiceLocationPreviousAttributes) | (null));
-            "starts_at"?: ((string) | (null));
-            "status"?: (("trialing"
-                | "active"
-                | "paused"
-                | "past_due"
-                | "canceled"
-                | "incomplete"
-                | "scheduled"
-                | (string & {}))
-                | (null));
-            "subscription_id"?: ((string) | (null));
-            "subscription_plan"?: ((ExpandedSubscriptionPlanSummaryPreviousAttributes) | (null));
-            "subscription_plan_id"?: ((string) | (null));
-            "supported_actions"?: ((Array<"cancel"
-                | "pause"
-                | "resume"
-                | "skip_cycle"
-                | "renew"
-                | "change_plan"
-                | "change_quantity"
-                | (string & {})>)
-                | (null));
-            "tax"?: ((SubscriptionTaxPreviousAttributes) | (null));
-            "terms_type"?: (("subscription_plan" | "subscription_offer" | (string & {})) | (null));
-            "test_clock_id"?: ((string) | (null));
-            "trial_end_at"?: ((string) | (null));
-            "upcoming_delivery_hold"?: ((SubscriptionUpcomingDeliveryHoldPreviousAttributes) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "subscription.canceled";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "subscription.canceled";
-});
+import type { DeliverySelectionRecipientRequest, DeliverySelectionRecipientRequestInput } from './types-26.js';
 /**
  * The `subscription.canceled` webhook payload for the `installed_merchants` event source. Fields
  * shared by partner webhook payloads.
@@ -466,8 +79,10 @@ export type SubscriptionCanceledInstalledMerchantsEvent = (Exclude<PartnerWebhoo
      * day of the month used for monthly and yearly billing. Applies only to Flint-owned schedules.
      * Format: int32. minimum: 1. maximum: 31. previous_attributes.billing_anchor_day.anyOf[2]
      * (Value): null. previous_attributes.billing_hold (Optional): {@link
-     * SubscriptionBillingHoldPreviousAttributes} or null. Why billing is delayed, with the first
-     * detection time. Flint retries automatically without starting payment recovery. Cleared when
+     * SubscriptionBillingHoldPreviousAttributes} or null. Why billing is delayed, and since when.
+     * Not a card decline: payment recovery hasn't started. When Flint retries on its own,
+     * next_retry_at holds the time. A short automatic retry after a temporary issue is not a
+     * billing hold: the subscription keeps its status, with next_retry_at set. Cleared when
      * billing succeeds, the schedule is replaced, the subscription is paused or canceled, or a
      * card decline starts payment recovery. Customer-session responses use a separate billing_hold
      * shape with a buyer-safe reason. previous_attributes.billing_hold.anyOf[1] (Value): {@link
@@ -683,12 +298,6 @@ export type SubscriptionCanceledInstalledMerchantsEvent = (Exclude<PartnerWebhoo
      * ends and when the purchaser's data is erased. Null when the subscription isn't a gift.
      * previous_attributes.gift_recipient.anyOf[1] (Value): {@link
      * SubscriptionGiftRecipientPreviousAttributes}. previous_attributes.gift_recipient.anyOf[2]
-     * (Value): null. previous_attributes.has_replacement_renewal_card (Optional): boolean or null.
-     * Present and true when a positive renewal balance remains and the latest failed payment used
-     * a different saved card from the one currently bound.
-     * previous_attributes.has_replacement_renewal_card.anyOf[1] (Value): boolean. Present and true
-     * when a positive renewal balance remains and the latest failed payment used a different saved
-     * card from the one currently bound. previous_attributes.has_replacement_renewal_card.anyOf[2]
      * (Value): null. previous_attributes.idempotency_key (Optional): string or null. The
      * Idempotency-Key of the request that created this resource. `null` when that request sent no
      * key, Flint created the resource, the reader isn't the caller that created it (another app
@@ -768,11 +377,15 @@ export type SubscriptionCanceledInstalledMerchantsEvent = (Exclude<PartnerWebhoo
      * delivery order is due, shifted by a timed pause. Null when the subscription has an
      * indefinite pause, no delivery is scheduled, or the subscription is canceled. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.next_delivery_at.anyOf[2]
-     * (Value): null. previous_attributes.next_retry_at (Optional): string or null. Recorded
-     * automatic payment retry time. Null when no retry time is available.
-     * previous_attributes.next_retry_at.anyOf[1] (Value): string. Recorded automatic payment retry
-     * time. Null when no retry time is available. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.next_retry_at.anyOf[2] (Value): null.
+     * (Value): null. previous_attributes.next_retry_at (Optional): string or null. When Flint next
+     * retries billing automatically: a failed payment's retry, a first payment's retry, a short
+     * retry after a temporary issue, or a retry after a Flint review or restriction (see
+     * billing_hold). Null when no automatic retry is scheduled.
+     * previous_attributes.next_retry_at.anyOf[1] (Value): string. When Flint next retries billing
+     * automatically: a failed payment's retry, a first payment's retry, a short retry after a
+     * temporary issue, or a retry after a Flint review or restriction (see billing_hold). Null
+     * when no automatic retry is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.next_retry_at.anyOf[2] (Value): null.
      * previous_attributes.open_renewal_order_id (Optional): string or null. ID of the latest paid
      * subscription order whose shipment has not been dispatched, including a signup order created
      * by subscription billing. The order keeps its committed delivery destination after preference
@@ -1049,8 +662,10 @@ export type SubscriptionCanceledInstalledMerchantsEvent = (Exclude<PartnerWebhoo
          * monthly and yearly billing. Applies only to Flint-owned schedules. Format: int32.
          * minimum: 1. maximum: 31. billing_anchor_day.anyOf[2] (Value): null. billing_hold
          * (Optional): {@link SubscriptionBillingHoldPreviousAttributes} or null. Why billing is
-         * delayed, with the first detection time. Flint retries automatically without starting
-         * payment recovery. Cleared when billing succeeds, the schedule is replaced, the
+         * delayed, and since when. Not a card decline: payment recovery hasn't started. When Flint
+         * retries on its own, next_retry_at holds the time. A short automatic retry after a
+         * temporary issue is not a billing hold: the subscription keeps its status, with
+         * next_retry_at set. Cleared when billing succeeds, the schedule is replaced, the
          * subscription is paused or canceled, or a card decline starts payment recovery.
          * Customer-session responses use a separate billing_hold shape with a buyer-safe reason.
          * billing_hold.anyOf[1] (Value): {@link SubscriptionBillingHoldPreviousAttributes}.
@@ -1244,28 +859,23 @@ export type SubscriptionCanceledInstalledMerchantsEvent = (Exclude<PartnerWebhoo
          * subscription ends and when the purchaser's data is erased. Null when the subscription
          * isn't a gift. gift_recipient.anyOf[1] (Value): {@link
          * SubscriptionGiftRecipientPreviousAttributes}. gift_recipient.anyOf[2] (Value): null.
-         * has_replacement_renewal_card (Optional): boolean or null. Present and true when a
-         * positive renewal balance remains and the latest failed payment used a different saved
-         * card from the one currently bound. has_replacement_renewal_card.anyOf[1] (Value):
-         * boolean. Present and true when a positive renewal balance remains and the latest failed
-         * payment used a different saved card from the one currently bound.
-         * has_replacement_renewal_card.anyOf[2] (Value): null. idempotency_key (Optional): string
-         * or null. The Idempotency-Key of the request that created this resource. `null` when that
-         * request sent no key, Flint created the resource, the reader isn't the caller that
-         * created it (another app install, a buyer, or the merchant reading an app's or buyer's
-         * record), or the caller that created an older record is unknown. Filter its list with
-         * `idempotency_key` to find it. Recorded payloads, including replayed responses and
-         * webhook events, can return `null`. To find a key that a replay returns as `null`, read
-         * the resource. Buyer sessions on routes shared with merchants get `null`. `/v1/me`
-         * responses do not include this field. idempotency_key.anyOf[1] (Value): string. The
-         * Idempotency-Key of the request that created this resource. `null` when that request sent
-         * no key, Flint created the resource, the reader isn't the caller that created it (another
-         * app install, a buyer, or the merchant reading an app's or buyer's record), or the caller
-         * that created an older record is unknown. Filter its list with `idempotency_key` to find
-         * it. Recorded payloads, including replayed responses and webhook events, can return
-         * `null`. To find a key that a replay returns as `null`, read the resource. Buyer sessions
-         * on routes shared with merchants get `null`. `/v1/me` responses do not include this
-         * field. idempotency_key.anyOf[2] (Value): null. inventory_wait (Optional): {@link
+         * idempotency_key (Optional): string or null. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
+         * merchants get `null`. `/v1/me` responses do not include this field.
+         * idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
+         * merchants get `null`. `/v1/me` responses do not include this field.
+         * idempotency_key.anyOf[2] (Value): null. inventory_wait (Optional): {@link
          * SubscriptionInventoryWaitPreviousAttributes} or null. Renewal or prepaid delivery
          * waiting for stock. Buyers receive only started_at. inventory_wait.anyOf[1] (Value):
          * {@link SubscriptionInventoryWaitPreviousAttributes}. inventory_wait.anyOf[2] (Value):
@@ -1320,19 +930,22 @@ export type SubscriptionCanceledInstalledMerchantsEvent = (Exclude<PartnerWebhoo
          * When the next prepaid delivery order is due, shifted by a timed pause. Null when the
          * subscription has an indefinite pause, no delivery is scheduled, or the subscription is
          * canceled. Format: date-time. Example: "2026-08-02T16:00:00Z". next_delivery_at.anyOf[2]
-         * (Value): null. next_retry_at (Optional): string or null. Recorded automatic payment
-         * retry time. Null when no retry time is available. next_retry_at.anyOf[1] (Value):
-         * string. Recorded automatic payment retry time. Null when no retry time is available.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". next_retry_at.anyOf[2] (Value):
-         * null. open_renewal_order_id (Optional): string or null. ID of the latest paid
-         * subscription order whose shipment has not been dispatched, including a signup order
-         * created by subscription billing. The order keeps its committed delivery destination
-         * after preference changes and cancellation. Absent when no such order exists.
-         * open_renewal_order_id.anyOf[1] (Value): string. ID of the latest paid subscription order
-         * whose shipment has not been dispatched, including a signup order created by subscription
-         * billing. The order keeps its committed delivery destination after preference changes and
-         * cancellation. Absent when no such order exists. Example:
-         * "ord_01KEZF7C0054GQKJ142A8X367A". open_renewal_order_id.anyOf[2] (Value): null.
+         * (Value): null. next_retry_at (Optional): string or null. When Flint next retries billing
+         * automatically: a failed payment's retry, a first payment's retry, a short retry after a
+         * temporary issue, or a retry after a Flint review or restriction (see billing_hold). Null
+         * when no automatic retry is scheduled. next_retry_at.anyOf[1] (Value): string. When Flint
+         * next retries billing automatically: a failed payment's retry, a first payment's retry, a
+         * short retry after a temporary issue, or a retry after a Flint review or restriction (see
+         * billing_hold). Null when no automatic retry is scheduled. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". next_retry_at.anyOf[2] (Value): null. open_renewal_order_id
+         * (Optional): string or null. ID of the latest paid subscription order whose shipment has
+         * not been dispatched, including a signup order created by subscription billing. The order
+         * keeps its committed delivery destination after preference changes and cancellation.
+         * Absent when no such order exists. open_renewal_order_id.anyOf[1] (Value): string. ID of
+         * the latest paid subscription order whose shipment has not been dispatched, including a
+         * signup order created by subscription billing. The order keeps its committed delivery
+         * destination after preference changes and cancellation. Absent when no such order exists.
+         * Example: "ord_01KEZF7C0054GQKJ142A8X367A". open_renewal_order_id.anyOf[2] (Value): null.
          * outstanding_money (Optional): {@link MoneyValuePreviousAttributes} or null. Unpaid
          * balance of the failed renewal order, including tax, shipping and discounts, after
          * payments and credits. Present only while status is past_due and a positive balance
@@ -1566,11 +1179,13 @@ export type SubscriptionCanceledInstalledMerchantsEvent = (Exclude<PartnerWebhoo
              */
             "billing_anchor_day"?: ((number) | (null));
             /**
-             * Why billing is delayed, with the first detection time. Flint retries automatically
-             * without starting payment recovery. Cleared when billing succeeds, the schedule is
-             * replaced, the subscription is paused or canceled, or a card decline starts payment
-             * recovery. Customer-session responses use a separate billing_hold shape with a
-             * buyer-safe reason. anyOf[1] (Value): {@link
+             * Why billing is delayed, and since when. Not a card decline: payment recovery hasn't
+             * started. When Flint retries on its own, next_retry_at holds the time. A short
+             * automatic retry after a temporary issue is not a billing hold: the subscription
+             * keeps its status, with next_retry_at set. Cleared when billing succeeds, the
+             * schedule is replaced, the subscription is paused or canceled, or a card decline
+             * starts payment recovery. Customer-session responses use a separate billing_hold
+             * shape with a buyer-safe reason. anyOf[1] (Value): {@link
              * SubscriptionBillingHoldPreviousAttributes}. anyOf[2] (Value): null.
              */
             "billing_hold"?: ((SubscriptionBillingHoldPreviousAttributes) | (null));
@@ -1842,14 +1457,6 @@ export type SubscriptionCanceledInstalledMerchantsEvent = (Exclude<PartnerWebhoo
              */
             "gift_recipient"?: ((SubscriptionGiftRecipientPreviousAttributes) | (null));
             /**
-             * Present and true when a positive renewal balance remains and the latest failed
-             * payment used a different saved card from the one currently bound. anyOf[1] (Value):
-             * boolean. Present and true when a positive renewal balance remains and the latest
-             * failed payment used a different saved card from the one currently bound. anyOf[2]
-             * (Value): null.
-             */
-            "has_replacement_renewal_card"?: ((boolean) | (null));
-            /**
              * The Idempotency-Key of the request that created this resource. `null` when that
              * request sent no key, Flint created the resource, the reader isn't the caller that
              * created it (another app install, a buyer, or the merchant reading an app's or
@@ -1947,10 +1554,14 @@ export type SubscriptionCanceledInstalledMerchantsEvent = (Exclude<PartnerWebhoo
              */
             "next_delivery_at"?: ((string) | (null));
             /**
-             * Recorded automatic payment retry time. Null when no retry time is available.
-             * anyOf[1] (Value): string. Recorded automatic payment retry time. Null when no retry
-             * time is available. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2]
-             * (Value): null.
+             * When Flint next retries billing automatically: a failed payment's retry, a first
+             * payment's retry, a short retry after a temporary issue, or a retry after a Flint
+             * review or restriction (see billing_hold). Null when no automatic retry is scheduled.
+             * anyOf[1] (Value): string. When Flint next retries billing automatically: a failed
+             * payment's retry, a first payment's retry, a short retry after a temporary issue, or
+             * a retry after a Flint review or restriction (see billing_hold). Null when no
+             * automatic retry is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             * anyOf[2] (Value): null.
              */
             "next_retry_at"?: ((string) | (null));
             /**
@@ -2340,8 +1951,10 @@ export type SubscriptionCanceledMerchantEvent = (Exclude<MerchantWebhookEnvelope
      * day of the month used for monthly and yearly billing. Applies only to Flint-owned schedules.
      * Format: int32. minimum: 1. maximum: 31. previous_attributes.billing_anchor_day.anyOf[2]
      * (Value): null. previous_attributes.billing_hold (Optional): {@link
-     * SubscriptionBillingHoldPreviousAttributes} or null. Why billing is delayed, with the first
-     * detection time. Flint retries automatically without starting payment recovery. Cleared when
+     * SubscriptionBillingHoldPreviousAttributes} or null. Why billing is delayed, and since when.
+     * Not a card decline: payment recovery hasn't started. When Flint retries on its own,
+     * next_retry_at holds the time. A short automatic retry after a temporary issue is not a
+     * billing hold: the subscription keeps its status, with next_retry_at set. Cleared when
      * billing succeeds, the schedule is replaced, the subscription is paused or canceled, or a
      * card decline starts payment recovery. Customer-session responses use a separate billing_hold
      * shape with a buyer-safe reason. previous_attributes.billing_hold.anyOf[1] (Value): {@link
@@ -2557,12 +2170,6 @@ export type SubscriptionCanceledMerchantEvent = (Exclude<MerchantWebhookEnvelope
      * ends and when the purchaser's data is erased. Null when the subscription isn't a gift.
      * previous_attributes.gift_recipient.anyOf[1] (Value): {@link
      * SubscriptionGiftRecipientPreviousAttributes}. previous_attributes.gift_recipient.anyOf[2]
-     * (Value): null. previous_attributes.has_replacement_renewal_card (Optional): boolean or null.
-     * Present and true when a positive renewal balance remains and the latest failed payment used
-     * a different saved card from the one currently bound.
-     * previous_attributes.has_replacement_renewal_card.anyOf[1] (Value): boolean. Present and true
-     * when a positive renewal balance remains and the latest failed payment used a different saved
-     * card from the one currently bound. previous_attributes.has_replacement_renewal_card.anyOf[2]
      * (Value): null. previous_attributes.idempotency_key (Optional): string or null. The
      * Idempotency-Key of the request that created this resource. `null` when that request sent no
      * key, Flint created the resource, the reader isn't the caller that created it (another app
@@ -2642,11 +2249,15 @@ export type SubscriptionCanceledMerchantEvent = (Exclude<MerchantWebhookEnvelope
      * delivery order is due, shifted by a timed pause. Null when the subscription has an
      * indefinite pause, no delivery is scheduled, or the subscription is canceled. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.next_delivery_at.anyOf[2]
-     * (Value): null. previous_attributes.next_retry_at (Optional): string or null. Recorded
-     * automatic payment retry time. Null when no retry time is available.
-     * previous_attributes.next_retry_at.anyOf[1] (Value): string. Recorded automatic payment retry
-     * time. Null when no retry time is available. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.next_retry_at.anyOf[2] (Value): null.
+     * (Value): null. previous_attributes.next_retry_at (Optional): string or null. When Flint next
+     * retries billing automatically: a failed payment's retry, a first payment's retry, a short
+     * retry after a temporary issue, or a retry after a Flint review or restriction (see
+     * billing_hold). Null when no automatic retry is scheduled.
+     * previous_attributes.next_retry_at.anyOf[1] (Value): string. When Flint next retries billing
+     * automatically: a failed payment's retry, a first payment's retry, a short retry after a
+     * temporary issue, or a retry after a Flint review or restriction (see billing_hold). Null
+     * when no automatic retry is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.next_retry_at.anyOf[2] (Value): null.
      * previous_attributes.open_renewal_order_id (Optional): string or null. ID of the latest paid
      * subscription order whose shipment has not been dispatched, including a signup order created
      * by subscription billing. The order keeps its committed delivery destination after preference
@@ -2923,8 +2534,10 @@ export type SubscriptionCanceledMerchantEvent = (Exclude<MerchantWebhookEnvelope
          * monthly and yearly billing. Applies only to Flint-owned schedules. Format: int32.
          * minimum: 1. maximum: 31. billing_anchor_day.anyOf[2] (Value): null. billing_hold
          * (Optional): {@link SubscriptionBillingHoldPreviousAttributes} or null. Why billing is
-         * delayed, with the first detection time. Flint retries automatically without starting
-         * payment recovery. Cleared when billing succeeds, the schedule is replaced, the
+         * delayed, and since when. Not a card decline: payment recovery hasn't started. When Flint
+         * retries on its own, next_retry_at holds the time. A short automatic retry after a
+         * temporary issue is not a billing hold: the subscription keeps its status, with
+         * next_retry_at set. Cleared when billing succeeds, the schedule is replaced, the
          * subscription is paused or canceled, or a card decline starts payment recovery.
          * Customer-session responses use a separate billing_hold shape with a buyer-safe reason.
          * billing_hold.anyOf[1] (Value): {@link SubscriptionBillingHoldPreviousAttributes}.
@@ -3118,28 +2731,23 @@ export type SubscriptionCanceledMerchantEvent = (Exclude<MerchantWebhookEnvelope
          * subscription ends and when the purchaser's data is erased. Null when the subscription
          * isn't a gift. gift_recipient.anyOf[1] (Value): {@link
          * SubscriptionGiftRecipientPreviousAttributes}. gift_recipient.anyOf[2] (Value): null.
-         * has_replacement_renewal_card (Optional): boolean or null. Present and true when a
-         * positive renewal balance remains and the latest failed payment used a different saved
-         * card from the one currently bound. has_replacement_renewal_card.anyOf[1] (Value):
-         * boolean. Present and true when a positive renewal balance remains and the latest failed
-         * payment used a different saved card from the one currently bound.
-         * has_replacement_renewal_card.anyOf[2] (Value): null. idempotency_key (Optional): string
-         * or null. The Idempotency-Key of the request that created this resource. `null` when that
-         * request sent no key, Flint created the resource, the reader isn't the caller that
-         * created it (another app install, a buyer, or the merchant reading an app's or buyer's
-         * record), or the caller that created an older record is unknown. Filter its list with
-         * `idempotency_key` to find it. Recorded payloads, including replayed responses and
-         * webhook events, can return `null`. To find a key that a replay returns as `null`, read
-         * the resource. Buyer sessions on routes shared with merchants get `null`. `/v1/me`
-         * responses do not include this field. idempotency_key.anyOf[1] (Value): string. The
-         * Idempotency-Key of the request that created this resource. `null` when that request sent
-         * no key, Flint created the resource, the reader isn't the caller that created it (another
-         * app install, a buyer, or the merchant reading an app's or buyer's record), or the caller
-         * that created an older record is unknown. Filter its list with `idempotency_key` to find
-         * it. Recorded payloads, including replayed responses and webhook events, can return
-         * `null`. To find a key that a replay returns as `null`, read the resource. Buyer sessions
-         * on routes shared with merchants get `null`. `/v1/me` responses do not include this
-         * field. idempotency_key.anyOf[2] (Value): null. inventory_wait (Optional): {@link
+         * idempotency_key (Optional): string or null. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
+         * merchants get `null`. `/v1/me` responses do not include this field.
+         * idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
+         * merchants get `null`. `/v1/me` responses do not include this field.
+         * idempotency_key.anyOf[2] (Value): null. inventory_wait (Optional): {@link
          * SubscriptionInventoryWaitPreviousAttributes} or null. Renewal or prepaid delivery
          * waiting for stock. Buyers receive only started_at. inventory_wait.anyOf[1] (Value):
          * {@link SubscriptionInventoryWaitPreviousAttributes}. inventory_wait.anyOf[2] (Value):
@@ -3194,19 +2802,22 @@ export type SubscriptionCanceledMerchantEvent = (Exclude<MerchantWebhookEnvelope
          * When the next prepaid delivery order is due, shifted by a timed pause. Null when the
          * subscription has an indefinite pause, no delivery is scheduled, or the subscription is
          * canceled. Format: date-time. Example: "2026-08-02T16:00:00Z". next_delivery_at.anyOf[2]
-         * (Value): null. next_retry_at (Optional): string or null. Recorded automatic payment
-         * retry time. Null when no retry time is available. next_retry_at.anyOf[1] (Value):
-         * string. Recorded automatic payment retry time. Null when no retry time is available.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". next_retry_at.anyOf[2] (Value):
-         * null. open_renewal_order_id (Optional): string or null. ID of the latest paid
-         * subscription order whose shipment has not been dispatched, including a signup order
-         * created by subscription billing. The order keeps its committed delivery destination
-         * after preference changes and cancellation. Absent when no such order exists.
-         * open_renewal_order_id.anyOf[1] (Value): string. ID of the latest paid subscription order
-         * whose shipment has not been dispatched, including a signup order created by subscription
-         * billing. The order keeps its committed delivery destination after preference changes and
-         * cancellation. Absent when no such order exists. Example:
-         * "ord_01KEZF7C0054GQKJ142A8X367A". open_renewal_order_id.anyOf[2] (Value): null.
+         * (Value): null. next_retry_at (Optional): string or null. When Flint next retries billing
+         * automatically: a failed payment's retry, a first payment's retry, a short retry after a
+         * temporary issue, or a retry after a Flint review or restriction (see billing_hold). Null
+         * when no automatic retry is scheduled. next_retry_at.anyOf[1] (Value): string. When Flint
+         * next retries billing automatically: a failed payment's retry, a first payment's retry, a
+         * short retry after a temporary issue, or a retry after a Flint review or restriction (see
+         * billing_hold). Null when no automatic retry is scheduled. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". next_retry_at.anyOf[2] (Value): null. open_renewal_order_id
+         * (Optional): string or null. ID of the latest paid subscription order whose shipment has
+         * not been dispatched, including a signup order created by subscription billing. The order
+         * keeps its committed delivery destination after preference changes and cancellation.
+         * Absent when no such order exists. open_renewal_order_id.anyOf[1] (Value): string. ID of
+         * the latest paid subscription order whose shipment has not been dispatched, including a
+         * signup order created by subscription billing. The order keeps its committed delivery
+         * destination after preference changes and cancellation. Absent when no such order exists.
+         * Example: "ord_01KEZF7C0054GQKJ142A8X367A". open_renewal_order_id.anyOf[2] (Value): null.
          * outstanding_money (Optional): {@link MoneyValuePreviousAttributes} or null. Unpaid
          * balance of the failed renewal order, including tax, shipping and discounts, after
          * payments and credits. Present only while status is past_due and a positive balance
@@ -3440,11 +3051,13 @@ export type SubscriptionCanceledMerchantEvent = (Exclude<MerchantWebhookEnvelope
              */
             "billing_anchor_day"?: ((number) | (null));
             /**
-             * Why billing is delayed, with the first detection time. Flint retries automatically
-             * without starting payment recovery. Cleared when billing succeeds, the schedule is
-             * replaced, the subscription is paused or canceled, or a card decline starts payment
-             * recovery. Customer-session responses use a separate billing_hold shape with a
-             * buyer-safe reason. anyOf[1] (Value): {@link
+             * Why billing is delayed, and since when. Not a card decline: payment recovery hasn't
+             * started. When Flint retries on its own, next_retry_at holds the time. A short
+             * automatic retry after a temporary issue is not a billing hold: the subscription
+             * keeps its status, with next_retry_at set. Cleared when billing succeeds, the
+             * schedule is replaced, the subscription is paused or canceled, or a card decline
+             * starts payment recovery. Customer-session responses use a separate billing_hold
+             * shape with a buyer-safe reason. anyOf[1] (Value): {@link
              * SubscriptionBillingHoldPreviousAttributes}. anyOf[2] (Value): null.
              */
             "billing_hold"?: ((SubscriptionBillingHoldPreviousAttributes) | (null));
@@ -3716,14 +3329,6 @@ export type SubscriptionCanceledMerchantEvent = (Exclude<MerchantWebhookEnvelope
              */
             "gift_recipient"?: ((SubscriptionGiftRecipientPreviousAttributes) | (null));
             /**
-             * Present and true when a positive renewal balance remains and the latest failed
-             * payment used a different saved card from the one currently bound. anyOf[1] (Value):
-             * boolean. Present and true when a positive renewal balance remains and the latest
-             * failed payment used a different saved card from the one currently bound. anyOf[2]
-             * (Value): null.
-             */
-            "has_replacement_renewal_card"?: ((boolean) | (null));
-            /**
              * The Idempotency-Key of the request that created this resource. `null` when that
              * request sent no key, Flint created the resource, the reader isn't the caller that
              * created it (another app install, a buyer, or the merchant reading an app's or
@@ -3821,10 +3426,14 @@ export type SubscriptionCanceledMerchantEvent = (Exclude<MerchantWebhookEnvelope
              */
             "next_delivery_at"?: ((string) | (null));
             /**
-             * Recorded automatic payment retry time. Null when no retry time is available.
-             * anyOf[1] (Value): string. Recorded automatic payment retry time. Null when no retry
-             * time is available. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2]
-             * (Value): null.
+             * When Flint next retries billing automatically: a failed payment's retry, a first
+             * payment's retry, a short retry after a temporary issue, or a retry after a Flint
+             * review or restriction (see billing_hold). Null when no automatic retry is scheduled.
+             * anyOf[1] (Value): string. When Flint next retries billing automatically: a failed
+             * payment's retry, a first payment's retry, a short retry after a temporary issue, or
+             * a retry after a Flint review or restriction (see billing_hold). Null when no
+             * automatic retry is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             * anyOf[2] (Value): null.
              */
             "next_retry_at"?: ((string) | (null));
             /**
@@ -4278,7 +3887,6 @@ export type SubscriptionCancellationScheduledEvent = ((((Exclude<MerchantWebhook
             "expires_at"?: ((string) | (null));
             "external_reference_id"?: ((string) | (null));
             "gift_recipient"?: ((SubscriptionGiftRecipientPreviousAttributes) | (null));
-            "has_replacement_renewal_card"?: ((boolean) | (null));
             "idempotency_key"?: ((string) | (null));
             "inventory_wait"?: ((SubscriptionInventoryWaitPreviousAttributes) | (null));
             "is_awaiting_billing_schedule"?: ((boolean) | (null));
@@ -4393,7 +4001,6 @@ export type SubscriptionCancellationScheduledEvent = ((((Exclude<MerchantWebhook
             "expires_at"?: ((string) | (null));
             "external_reference_id"?: ((string) | (null));
             "gift_recipient"?: ((SubscriptionGiftRecipientPreviousAttributes) | (null));
-            "has_replacement_renewal_card"?: ((boolean) | (null));
             "idempotency_key"?: ((string) | (null));
             "inventory_wait"?: ((SubscriptionInventoryWaitPreviousAttributes) | (null));
             "is_awaiting_billing_schedule"?: ((boolean) | (null));
@@ -4491,8 +4098,10 @@ export type SubscriptionCancellationScheduledInstalledMerchantsEvent = (Exclude<
      * day of the month used for monthly and yearly billing. Applies only to Flint-owned schedules.
      * Format: int32. minimum: 1. maximum: 31. previous_attributes.billing_anchor_day.anyOf[2]
      * (Value): null. previous_attributes.billing_hold (Optional): {@link
-     * SubscriptionBillingHoldPreviousAttributes} or null. Why billing is delayed, with the first
-     * detection time. Flint retries automatically without starting payment recovery. Cleared when
+     * SubscriptionBillingHoldPreviousAttributes} or null. Why billing is delayed, and since when.
+     * Not a card decline: payment recovery hasn't started. When Flint retries on its own,
+     * next_retry_at holds the time. A short automatic retry after a temporary issue is not a
+     * billing hold: the subscription keeps its status, with next_retry_at set. Cleared when
      * billing succeeds, the schedule is replaced, the subscription is paused or canceled, or a
      * card decline starts payment recovery. Customer-session responses use a separate billing_hold
      * shape with a buyer-safe reason. previous_attributes.billing_hold.anyOf[1] (Value): {@link
@@ -4708,12 +4317,6 @@ export type SubscriptionCancellationScheduledInstalledMerchantsEvent = (Exclude<
      * ends and when the purchaser's data is erased. Null when the subscription isn't a gift.
      * previous_attributes.gift_recipient.anyOf[1] (Value): {@link
      * SubscriptionGiftRecipientPreviousAttributes}. previous_attributes.gift_recipient.anyOf[2]
-     * (Value): null. previous_attributes.has_replacement_renewal_card (Optional): boolean or null.
-     * Present and true when a positive renewal balance remains and the latest failed payment used
-     * a different saved card from the one currently bound.
-     * previous_attributes.has_replacement_renewal_card.anyOf[1] (Value): boolean. Present and true
-     * when a positive renewal balance remains and the latest failed payment used a different saved
-     * card from the one currently bound. previous_attributes.has_replacement_renewal_card.anyOf[2]
      * (Value): null. previous_attributes.idempotency_key (Optional): string or null. The
      * Idempotency-Key of the request that created this resource. `null` when that request sent no
      * key, Flint created the resource, the reader isn't the caller that created it (another app
@@ -4793,11 +4396,15 @@ export type SubscriptionCancellationScheduledInstalledMerchantsEvent = (Exclude<
      * delivery order is due, shifted by a timed pause. Null when the subscription has an
      * indefinite pause, no delivery is scheduled, or the subscription is canceled. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.next_delivery_at.anyOf[2]
-     * (Value): null. previous_attributes.next_retry_at (Optional): string or null. Recorded
-     * automatic payment retry time. Null when no retry time is available.
-     * previous_attributes.next_retry_at.anyOf[1] (Value): string. Recorded automatic payment retry
-     * time. Null when no retry time is available. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.next_retry_at.anyOf[2] (Value): null.
+     * (Value): null. previous_attributes.next_retry_at (Optional): string or null. When Flint next
+     * retries billing automatically: a failed payment's retry, a first payment's retry, a short
+     * retry after a temporary issue, or a retry after a Flint review or restriction (see
+     * billing_hold). Null when no automatic retry is scheduled.
+     * previous_attributes.next_retry_at.anyOf[1] (Value): string. When Flint next retries billing
+     * automatically: a failed payment's retry, a first payment's retry, a short retry after a
+     * temporary issue, or a retry after a Flint review or restriction (see billing_hold). Null
+     * when no automatic retry is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.next_retry_at.anyOf[2] (Value): null.
      * previous_attributes.open_renewal_order_id (Optional): string or null. ID of the latest paid
      * subscription order whose shipment has not been dispatched, including a signup order created
      * by subscription billing. The order keeps its committed delivery destination after preference
@@ -5074,8 +4681,10 @@ export type SubscriptionCancellationScheduledInstalledMerchantsEvent = (Exclude<
          * monthly and yearly billing. Applies only to Flint-owned schedules. Format: int32.
          * minimum: 1. maximum: 31. billing_anchor_day.anyOf[2] (Value): null. billing_hold
          * (Optional): {@link SubscriptionBillingHoldPreviousAttributes} or null. Why billing is
-         * delayed, with the first detection time. Flint retries automatically without starting
-         * payment recovery. Cleared when billing succeeds, the schedule is replaced, the
+         * delayed, and since when. Not a card decline: payment recovery hasn't started. When Flint
+         * retries on its own, next_retry_at holds the time. A short automatic retry after a
+         * temporary issue is not a billing hold: the subscription keeps its status, with
+         * next_retry_at set. Cleared when billing succeeds, the schedule is replaced, the
          * subscription is paused or canceled, or a card decline starts payment recovery.
          * Customer-session responses use a separate billing_hold shape with a buyer-safe reason.
          * billing_hold.anyOf[1] (Value): {@link SubscriptionBillingHoldPreviousAttributes}.
@@ -5269,28 +4878,23 @@ export type SubscriptionCancellationScheduledInstalledMerchantsEvent = (Exclude<
          * subscription ends and when the purchaser's data is erased. Null when the subscription
          * isn't a gift. gift_recipient.anyOf[1] (Value): {@link
          * SubscriptionGiftRecipientPreviousAttributes}. gift_recipient.anyOf[2] (Value): null.
-         * has_replacement_renewal_card (Optional): boolean or null. Present and true when a
-         * positive renewal balance remains and the latest failed payment used a different saved
-         * card from the one currently bound. has_replacement_renewal_card.anyOf[1] (Value):
-         * boolean. Present and true when a positive renewal balance remains and the latest failed
-         * payment used a different saved card from the one currently bound.
-         * has_replacement_renewal_card.anyOf[2] (Value): null. idempotency_key (Optional): string
-         * or null. The Idempotency-Key of the request that created this resource. `null` when that
-         * request sent no key, Flint created the resource, the reader isn't the caller that
-         * created it (another app install, a buyer, or the merchant reading an app's or buyer's
-         * record), or the caller that created an older record is unknown. Filter its list with
-         * `idempotency_key` to find it. Recorded payloads, including replayed responses and
-         * webhook events, can return `null`. To find a key that a replay returns as `null`, read
-         * the resource. Buyer sessions on routes shared with merchants get `null`. `/v1/me`
-         * responses do not include this field. idempotency_key.anyOf[1] (Value): string. The
-         * Idempotency-Key of the request that created this resource. `null` when that request sent
-         * no key, Flint created the resource, the reader isn't the caller that created it (another
-         * app install, a buyer, or the merchant reading an app's or buyer's record), or the caller
-         * that created an older record is unknown. Filter its list with `idempotency_key` to find
-         * it. Recorded payloads, including replayed responses and webhook events, can return
-         * `null`. To find a key that a replay returns as `null`, read the resource. Buyer sessions
-         * on routes shared with merchants get `null`. `/v1/me` responses do not include this
-         * field. idempotency_key.anyOf[2] (Value): null. inventory_wait (Optional): {@link
+         * idempotency_key (Optional): string or null. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
+         * merchants get `null`. `/v1/me` responses do not include this field.
+         * idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
+         * merchants get `null`. `/v1/me` responses do not include this field.
+         * idempotency_key.anyOf[2] (Value): null. inventory_wait (Optional): {@link
          * SubscriptionInventoryWaitPreviousAttributes} or null. Renewal or prepaid delivery
          * waiting for stock. Buyers receive only started_at. inventory_wait.anyOf[1] (Value):
          * {@link SubscriptionInventoryWaitPreviousAttributes}. inventory_wait.anyOf[2] (Value):
@@ -5345,19 +4949,22 @@ export type SubscriptionCancellationScheduledInstalledMerchantsEvent = (Exclude<
          * When the next prepaid delivery order is due, shifted by a timed pause. Null when the
          * subscription has an indefinite pause, no delivery is scheduled, or the subscription is
          * canceled. Format: date-time. Example: "2026-08-02T16:00:00Z". next_delivery_at.anyOf[2]
-         * (Value): null. next_retry_at (Optional): string or null. Recorded automatic payment
-         * retry time. Null when no retry time is available. next_retry_at.anyOf[1] (Value):
-         * string. Recorded automatic payment retry time. Null when no retry time is available.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". next_retry_at.anyOf[2] (Value):
-         * null. open_renewal_order_id (Optional): string or null. ID of the latest paid
-         * subscription order whose shipment has not been dispatched, including a signup order
-         * created by subscription billing. The order keeps its committed delivery destination
-         * after preference changes and cancellation. Absent when no such order exists.
-         * open_renewal_order_id.anyOf[1] (Value): string. ID of the latest paid subscription order
-         * whose shipment has not been dispatched, including a signup order created by subscription
-         * billing. The order keeps its committed delivery destination after preference changes and
-         * cancellation. Absent when no such order exists. Example:
-         * "ord_01KEZF7C0054GQKJ142A8X367A". open_renewal_order_id.anyOf[2] (Value): null.
+         * (Value): null. next_retry_at (Optional): string or null. When Flint next retries billing
+         * automatically: a failed payment's retry, a first payment's retry, a short retry after a
+         * temporary issue, or a retry after a Flint review or restriction (see billing_hold). Null
+         * when no automatic retry is scheduled. next_retry_at.anyOf[1] (Value): string. When Flint
+         * next retries billing automatically: a failed payment's retry, a first payment's retry, a
+         * short retry after a temporary issue, or a retry after a Flint review or restriction (see
+         * billing_hold). Null when no automatic retry is scheduled. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". next_retry_at.anyOf[2] (Value): null. open_renewal_order_id
+         * (Optional): string or null. ID of the latest paid subscription order whose shipment has
+         * not been dispatched, including a signup order created by subscription billing. The order
+         * keeps its committed delivery destination after preference changes and cancellation.
+         * Absent when no such order exists. open_renewal_order_id.anyOf[1] (Value): string. ID of
+         * the latest paid subscription order whose shipment has not been dispatched, including a
+         * signup order created by subscription billing. The order keeps its committed delivery
+         * destination after preference changes and cancellation. Absent when no such order exists.
+         * Example: "ord_01KEZF7C0054GQKJ142A8X367A". open_renewal_order_id.anyOf[2] (Value): null.
          * outstanding_money (Optional): {@link MoneyValuePreviousAttributes} or null. Unpaid
          * balance of the failed renewal order, including tax, shipping and discounts, after
          * payments and credits. Present only while status is past_due and a positive balance
@@ -5591,11 +5198,13 @@ export type SubscriptionCancellationScheduledInstalledMerchantsEvent = (Exclude<
              */
             "billing_anchor_day"?: ((number) | (null));
             /**
-             * Why billing is delayed, with the first detection time. Flint retries automatically
-             * without starting payment recovery. Cleared when billing succeeds, the schedule is
-             * replaced, the subscription is paused or canceled, or a card decline starts payment
-             * recovery. Customer-session responses use a separate billing_hold shape with a
-             * buyer-safe reason. anyOf[1] (Value): {@link
+             * Why billing is delayed, and since when. Not a card decline: payment recovery hasn't
+             * started. When Flint retries on its own, next_retry_at holds the time. A short
+             * automatic retry after a temporary issue is not a billing hold: the subscription
+             * keeps its status, with next_retry_at set. Cleared when billing succeeds, the
+             * schedule is replaced, the subscription is paused or canceled, or a card decline
+             * starts payment recovery. Customer-session responses use a separate billing_hold
+             * shape with a buyer-safe reason. anyOf[1] (Value): {@link
              * SubscriptionBillingHoldPreviousAttributes}. anyOf[2] (Value): null.
              */
             "billing_hold"?: ((SubscriptionBillingHoldPreviousAttributes) | (null));
@@ -5867,14 +5476,6 @@ export type SubscriptionCancellationScheduledInstalledMerchantsEvent = (Exclude<
              */
             "gift_recipient"?: ((SubscriptionGiftRecipientPreviousAttributes) | (null));
             /**
-             * Present and true when a positive renewal balance remains and the latest failed
-             * payment used a different saved card from the one currently bound. anyOf[1] (Value):
-             * boolean. Present and true when a positive renewal balance remains and the latest
-             * failed payment used a different saved card from the one currently bound. anyOf[2]
-             * (Value): null.
-             */
-            "has_replacement_renewal_card"?: ((boolean) | (null));
-            /**
              * The Idempotency-Key of the request that created this resource. `null` when that
              * request sent no key, Flint created the resource, the reader isn't the caller that
              * created it (another app install, a buyer, or the merchant reading an app's or
@@ -5972,10 +5573,14 @@ export type SubscriptionCancellationScheduledInstalledMerchantsEvent = (Exclude<
              */
             "next_delivery_at"?: ((string) | (null));
             /**
-             * Recorded automatic payment retry time. Null when no retry time is available.
-             * anyOf[1] (Value): string. Recorded automatic payment retry time. Null when no retry
-             * time is available. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2]
-             * (Value): null.
+             * When Flint next retries billing automatically: a failed payment's retry, a first
+             * payment's retry, a short retry after a temporary issue, or a retry after a Flint
+             * review or restriction (see billing_hold). Null when no automatic retry is scheduled.
+             * anyOf[1] (Value): string. When Flint next retries billing automatically: a failed
+             * payment's retry, a first payment's retry, a short retry after a temporary issue, or
+             * a retry after a Flint review or restriction (see billing_hold). Null when no
+             * automatic retry is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             * anyOf[2] (Value): null.
              */
             "next_retry_at"?: ((string) | (null));
             /**
@@ -6365,8 +5970,10 @@ export type SubscriptionCancellationScheduledMerchantEvent = (Exclude<MerchantWe
      * day of the month used for monthly and yearly billing. Applies only to Flint-owned schedules.
      * Format: int32. minimum: 1. maximum: 31. previous_attributes.billing_anchor_day.anyOf[2]
      * (Value): null. previous_attributes.billing_hold (Optional): {@link
-     * SubscriptionBillingHoldPreviousAttributes} or null. Why billing is delayed, with the first
-     * detection time. Flint retries automatically without starting payment recovery. Cleared when
+     * SubscriptionBillingHoldPreviousAttributes} or null. Why billing is delayed, and since when.
+     * Not a card decline: payment recovery hasn't started. When Flint retries on its own,
+     * next_retry_at holds the time. A short automatic retry after a temporary issue is not a
+     * billing hold: the subscription keeps its status, with next_retry_at set. Cleared when
      * billing succeeds, the schedule is replaced, the subscription is paused or canceled, or a
      * card decline starts payment recovery. Customer-session responses use a separate billing_hold
      * shape with a buyer-safe reason. previous_attributes.billing_hold.anyOf[1] (Value): {@link
@@ -6582,12 +6189,6 @@ export type SubscriptionCancellationScheduledMerchantEvent = (Exclude<MerchantWe
      * ends and when the purchaser's data is erased. Null when the subscription isn't a gift.
      * previous_attributes.gift_recipient.anyOf[1] (Value): {@link
      * SubscriptionGiftRecipientPreviousAttributes}. previous_attributes.gift_recipient.anyOf[2]
-     * (Value): null. previous_attributes.has_replacement_renewal_card (Optional): boolean or null.
-     * Present and true when a positive renewal balance remains and the latest failed payment used
-     * a different saved card from the one currently bound.
-     * previous_attributes.has_replacement_renewal_card.anyOf[1] (Value): boolean. Present and true
-     * when a positive renewal balance remains and the latest failed payment used a different saved
-     * card from the one currently bound. previous_attributes.has_replacement_renewal_card.anyOf[2]
      * (Value): null. previous_attributes.idempotency_key (Optional): string or null. The
      * Idempotency-Key of the request that created this resource. `null` when that request sent no
      * key, Flint created the resource, the reader isn't the caller that created it (another app
@@ -6667,11 +6268,15 @@ export type SubscriptionCancellationScheduledMerchantEvent = (Exclude<MerchantWe
      * delivery order is due, shifted by a timed pause. Null when the subscription has an
      * indefinite pause, no delivery is scheduled, or the subscription is canceled. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.next_delivery_at.anyOf[2]
-     * (Value): null. previous_attributes.next_retry_at (Optional): string or null. Recorded
-     * automatic payment retry time. Null when no retry time is available.
-     * previous_attributes.next_retry_at.anyOf[1] (Value): string. Recorded automatic payment retry
-     * time. Null when no retry time is available. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.next_retry_at.anyOf[2] (Value): null.
+     * (Value): null. previous_attributes.next_retry_at (Optional): string or null. When Flint next
+     * retries billing automatically: a failed payment's retry, a first payment's retry, a short
+     * retry after a temporary issue, or a retry after a Flint review or restriction (see
+     * billing_hold). Null when no automatic retry is scheduled.
+     * previous_attributes.next_retry_at.anyOf[1] (Value): string. When Flint next retries billing
+     * automatically: a failed payment's retry, a first payment's retry, a short retry after a
+     * temporary issue, or a retry after a Flint review or restriction (see billing_hold). Null
+     * when no automatic retry is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.next_retry_at.anyOf[2] (Value): null.
      * previous_attributes.open_renewal_order_id (Optional): string or null. ID of the latest paid
      * subscription order whose shipment has not been dispatched, including a signup order created
      * by subscription billing. The order keeps its committed delivery destination after preference
@@ -6948,8 +6553,10 @@ export type SubscriptionCancellationScheduledMerchantEvent = (Exclude<MerchantWe
          * monthly and yearly billing. Applies only to Flint-owned schedules. Format: int32.
          * minimum: 1. maximum: 31. billing_anchor_day.anyOf[2] (Value): null. billing_hold
          * (Optional): {@link SubscriptionBillingHoldPreviousAttributes} or null. Why billing is
-         * delayed, with the first detection time. Flint retries automatically without starting
-         * payment recovery. Cleared when billing succeeds, the schedule is replaced, the
+         * delayed, and since when. Not a card decline: payment recovery hasn't started. When Flint
+         * retries on its own, next_retry_at holds the time. A short automatic retry after a
+         * temporary issue is not a billing hold: the subscription keeps its status, with
+         * next_retry_at set. Cleared when billing succeeds, the schedule is replaced, the
          * subscription is paused or canceled, or a card decline starts payment recovery.
          * Customer-session responses use a separate billing_hold shape with a buyer-safe reason.
          * billing_hold.anyOf[1] (Value): {@link SubscriptionBillingHoldPreviousAttributes}.
@@ -7143,28 +6750,23 @@ export type SubscriptionCancellationScheduledMerchantEvent = (Exclude<MerchantWe
          * subscription ends and when the purchaser's data is erased. Null when the subscription
          * isn't a gift. gift_recipient.anyOf[1] (Value): {@link
          * SubscriptionGiftRecipientPreviousAttributes}. gift_recipient.anyOf[2] (Value): null.
-         * has_replacement_renewal_card (Optional): boolean or null. Present and true when a
-         * positive renewal balance remains and the latest failed payment used a different saved
-         * card from the one currently bound. has_replacement_renewal_card.anyOf[1] (Value):
-         * boolean. Present and true when a positive renewal balance remains and the latest failed
-         * payment used a different saved card from the one currently bound.
-         * has_replacement_renewal_card.anyOf[2] (Value): null. idempotency_key (Optional): string
-         * or null. The Idempotency-Key of the request that created this resource. `null` when that
-         * request sent no key, Flint created the resource, the reader isn't the caller that
-         * created it (another app install, a buyer, or the merchant reading an app's or buyer's
-         * record), or the caller that created an older record is unknown. Filter its list with
-         * `idempotency_key` to find it. Recorded payloads, including replayed responses and
-         * webhook events, can return `null`. To find a key that a replay returns as `null`, read
-         * the resource. Buyer sessions on routes shared with merchants get `null`. `/v1/me`
-         * responses do not include this field. idempotency_key.anyOf[1] (Value): string. The
-         * Idempotency-Key of the request that created this resource. `null` when that request sent
-         * no key, Flint created the resource, the reader isn't the caller that created it (another
-         * app install, a buyer, or the merchant reading an app's or buyer's record), or the caller
-         * that created an older record is unknown. Filter its list with `idempotency_key` to find
-         * it. Recorded payloads, including replayed responses and webhook events, can return
-         * `null`. To find a key that a replay returns as `null`, read the resource. Buyer sessions
-         * on routes shared with merchants get `null`. `/v1/me` responses do not include this
-         * field. idempotency_key.anyOf[2] (Value): null. inventory_wait (Optional): {@link
+         * idempotency_key (Optional): string or null. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
+         * merchants get `null`. `/v1/me` responses do not include this field.
+         * idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
+         * merchants get `null`. `/v1/me` responses do not include this field.
+         * idempotency_key.anyOf[2] (Value): null. inventory_wait (Optional): {@link
          * SubscriptionInventoryWaitPreviousAttributes} or null. Renewal or prepaid delivery
          * waiting for stock. Buyers receive only started_at. inventory_wait.anyOf[1] (Value):
          * {@link SubscriptionInventoryWaitPreviousAttributes}. inventory_wait.anyOf[2] (Value):
@@ -7219,19 +6821,22 @@ export type SubscriptionCancellationScheduledMerchantEvent = (Exclude<MerchantWe
          * When the next prepaid delivery order is due, shifted by a timed pause. Null when the
          * subscription has an indefinite pause, no delivery is scheduled, or the subscription is
          * canceled. Format: date-time. Example: "2026-08-02T16:00:00Z". next_delivery_at.anyOf[2]
-         * (Value): null. next_retry_at (Optional): string or null. Recorded automatic payment
-         * retry time. Null when no retry time is available. next_retry_at.anyOf[1] (Value):
-         * string. Recorded automatic payment retry time. Null when no retry time is available.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". next_retry_at.anyOf[2] (Value):
-         * null. open_renewal_order_id (Optional): string or null. ID of the latest paid
-         * subscription order whose shipment has not been dispatched, including a signup order
-         * created by subscription billing. The order keeps its committed delivery destination
-         * after preference changes and cancellation. Absent when no such order exists.
-         * open_renewal_order_id.anyOf[1] (Value): string. ID of the latest paid subscription order
-         * whose shipment has not been dispatched, including a signup order created by subscription
-         * billing. The order keeps its committed delivery destination after preference changes and
-         * cancellation. Absent when no such order exists. Example:
-         * "ord_01KEZF7C0054GQKJ142A8X367A". open_renewal_order_id.anyOf[2] (Value): null.
+         * (Value): null. next_retry_at (Optional): string or null. When Flint next retries billing
+         * automatically: a failed payment's retry, a first payment's retry, a short retry after a
+         * temporary issue, or a retry after a Flint review or restriction (see billing_hold). Null
+         * when no automatic retry is scheduled. next_retry_at.anyOf[1] (Value): string. When Flint
+         * next retries billing automatically: a failed payment's retry, a first payment's retry, a
+         * short retry after a temporary issue, or a retry after a Flint review or restriction (see
+         * billing_hold). Null when no automatic retry is scheduled. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". next_retry_at.anyOf[2] (Value): null. open_renewal_order_id
+         * (Optional): string or null. ID of the latest paid subscription order whose shipment has
+         * not been dispatched, including a signup order created by subscription billing. The order
+         * keeps its committed delivery destination after preference changes and cancellation.
+         * Absent when no such order exists. open_renewal_order_id.anyOf[1] (Value): string. ID of
+         * the latest paid subscription order whose shipment has not been dispatched, including a
+         * signup order created by subscription billing. The order keeps its committed delivery
+         * destination after preference changes and cancellation. Absent when no such order exists.
+         * Example: "ord_01KEZF7C0054GQKJ142A8X367A". open_renewal_order_id.anyOf[2] (Value): null.
          * outstanding_money (Optional): {@link MoneyValuePreviousAttributes} or null. Unpaid
          * balance of the failed renewal order, including tax, shipping and discounts, after
          * payments and credits. Present only while status is past_due and a positive balance
@@ -7465,11 +7070,13 @@ export type SubscriptionCancellationScheduledMerchantEvent = (Exclude<MerchantWe
              */
             "billing_anchor_day"?: ((number) | (null));
             /**
-             * Why billing is delayed, with the first detection time. Flint retries automatically
-             * without starting payment recovery. Cleared when billing succeeds, the schedule is
-             * replaced, the subscription is paused or canceled, or a card decline starts payment
-             * recovery. Customer-session responses use a separate billing_hold shape with a
-             * buyer-safe reason. anyOf[1] (Value): {@link
+             * Why billing is delayed, and since when. Not a card decline: payment recovery hasn't
+             * started. When Flint retries on its own, next_retry_at holds the time. A short
+             * automatic retry after a temporary issue is not a billing hold: the subscription
+             * keeps its status, with next_retry_at set. Cleared when billing succeeds, the
+             * schedule is replaced, the subscription is paused or canceled, or a card decline
+             * starts payment recovery. Customer-session responses use a separate billing_hold
+             * shape with a buyer-safe reason. anyOf[1] (Value): {@link
              * SubscriptionBillingHoldPreviousAttributes}. anyOf[2] (Value): null.
              */
             "billing_hold"?: ((SubscriptionBillingHoldPreviousAttributes) | (null));
@@ -7741,14 +7348,6 @@ export type SubscriptionCancellationScheduledMerchantEvent = (Exclude<MerchantWe
              */
             "gift_recipient"?: ((SubscriptionGiftRecipientPreviousAttributes) | (null));
             /**
-             * Present and true when a positive renewal balance remains and the latest failed
-             * payment used a different saved card from the one currently bound. anyOf[1] (Value):
-             * boolean. Present and true when a positive renewal balance remains and the latest
-             * failed payment used a different saved card from the one currently bound. anyOf[2]
-             * (Value): null.
-             */
-            "has_replacement_renewal_card"?: ((boolean) | (null));
-            /**
              * The Idempotency-Key of the request that created this resource. `null` when that
              * request sent no key, Flint created the resource, the reader isn't the caller that
              * created it (another app install, a buyer, or the merchant reading an app's or
@@ -7846,10 +7445,14 @@ export type SubscriptionCancellationScheduledMerchantEvent = (Exclude<MerchantWe
              */
             "next_delivery_at"?: ((string) | (null));
             /**
-             * Recorded automatic payment retry time. Null when no retry time is available.
-             * anyOf[1] (Value): string. Recorded automatic payment retry time. Null when no retry
-             * time is available. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2]
-             * (Value): null.
+             * When Flint next retries billing automatically: a failed payment's retry, a first
+             * payment's retry, a short retry after a temporary issue, or a retry after a Flint
+             * review or restriction (see billing_hold). Null when no automatic retry is scheduled.
+             * anyOf[1] (Value): string. When Flint next retries billing automatically: a failed
+             * payment's retry, a first payment's retry, a short retry after a temporary issue, or
+             * a retry after a Flint review or restriction (see billing_hold). Null when no
+             * automatic retry is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             * anyOf[2] (Value): null.
              */
             "next_retry_at"?: ((string) | (null));
             /**
@@ -8259,25 +7862,15 @@ export type SubscriptionChargeEstimate = {
     "total_money": MoneyValue;
 };
 /**
- * Delivery usage counts by stored status, with separate subsets for active subscriptions that are
- * canceling or on billing hold.
+ * Delivery usage counts by stored status. active includes subscriptions scheduled to cancel or on
+ * a billing hold.
  */
 export type SubscriptionCounts = {
     /**
-     * Number of subscriptions with the stored status `active`, including the canceling and
-     * billing_hold subsets. Format: int64.
+     * Number of subscriptions with the stored status `active`, including those scheduled to cancel
+     * or on a billing hold. Format: int64.
      */
     "active": number;
-    /**
-     * Number of active subscriptions with billing on hold or being retried, excluding scheduled
-     * cancellations. Format: int64.
-     */
-    "billing_hold"?: number;
-    /**
-     * Number of active subscriptions scheduled to cancel at the end of their current period.
-     * Format: int64.
-     */
-    "canceling"?: number;
     /** Number of counted subscriptions with status `past_due`. Format: int64. */
     "past_due": number;
     /** Number of counted subscriptions with status `paused`. Format: int64. */
@@ -8285,25 +7878,12 @@ export type SubscriptionCounts = {
 };
 export type SubscriptionCountsPreviousAttributes = {
     /**
-     * Number of subscriptions with the stored status `active`, including the canceling and
-     * billing_hold subsets. anyOf[1] (Value): integer. Number of subscriptions with the stored
-     * status `active`, including the canceling and billing_hold subsets. Format: int64. anyOf[2]
-     * (Value): null.
+     * Number of subscriptions with the stored status `active`, including those scheduled to cancel
+     * or on a billing hold. anyOf[1] (Value): integer. Number of subscriptions with the stored
+     * status `active`, including those scheduled to cancel or on a billing hold. Format: int64.
+     * anyOf[2] (Value): null.
      */
     "active"?: ((number) | (null));
-    /**
-     * Number of active subscriptions with billing on hold or being retried, excluding scheduled
-     * cancellations. anyOf[1] (Value): integer. Number of active subscriptions with billing on
-     * hold or being retried, excluding scheduled cancellations. Format: int64. anyOf[2] (Value):
-     * null.
-     */
-    "billing_hold"?: ((number) | (null));
-    /**
-     * Number of active subscriptions scheduled to cancel at the end of their current period.
-     * anyOf[1] (Value): integer. Number of active subscriptions scheduled to cancel at the end of
-     * their current period. Format: int64. anyOf[2] (Value): null.
-     */
-    "canceling"?: ((number) | (null));
     /**
      * Number of counted subscriptions with status `past_due`. anyOf[1] (Value): integer. Number of
      * counted subscriptions with status `past_due`. Format: int64. anyOf[2] (Value): null.
@@ -8717,7 +8297,6 @@ export type SubscriptionCycleSkippedEvent = ((((Exclude<MerchantWebhookEnvelope 
             "expires_at"?: ((string) | (null));
             "external_reference_id"?: ((string) | (null));
             "gift_recipient"?: ((SubscriptionGiftRecipientPreviousAttributes) | (null));
-            "has_replacement_renewal_card"?: ((boolean) | (null));
             "idempotency_key"?: ((string) | (null));
             "inventory_wait"?: ((SubscriptionInventoryWaitPreviousAttributes) | (null));
             "is_awaiting_billing_schedule"?: ((boolean) | (null));
@@ -8832,7 +8411,6 @@ export type SubscriptionCycleSkippedEvent = ((((Exclude<MerchantWebhookEnvelope 
             "expires_at"?: ((string) | (null));
             "external_reference_id"?: ((string) | (null));
             "gift_recipient"?: ((SubscriptionGiftRecipientPreviousAttributes) | (null));
-            "has_replacement_renewal_card"?: ((boolean) | (null));
             "idempotency_key"?: ((string) | (null));
             "inventory_wait"?: ((SubscriptionInventoryWaitPreviousAttributes) | (null));
             "is_awaiting_billing_schedule"?: ((boolean) | (null));
@@ -8930,8 +8508,10 @@ export type SubscriptionCycleSkippedInstalledMerchantsEvent = (Exclude<PartnerWe
      * day of the month used for monthly and yearly billing. Applies only to Flint-owned schedules.
      * Format: int32. minimum: 1. maximum: 31. previous_attributes.billing_anchor_day.anyOf[2]
      * (Value): null. previous_attributes.billing_hold (Optional): {@link
-     * SubscriptionBillingHoldPreviousAttributes} or null. Why billing is delayed, with the first
-     * detection time. Flint retries automatically without starting payment recovery. Cleared when
+     * SubscriptionBillingHoldPreviousAttributes} or null. Why billing is delayed, and since when.
+     * Not a card decline: payment recovery hasn't started. When Flint retries on its own,
+     * next_retry_at holds the time. A short automatic retry after a temporary issue is not a
+     * billing hold: the subscription keeps its status, with next_retry_at set. Cleared when
      * billing succeeds, the schedule is replaced, the subscription is paused or canceled, or a
      * card decline starts payment recovery. Customer-session responses use a separate billing_hold
      * shape with a buyer-safe reason. previous_attributes.billing_hold.anyOf[1] (Value): {@link
@@ -9147,12 +8727,6 @@ export type SubscriptionCycleSkippedInstalledMerchantsEvent = (Exclude<PartnerWe
      * ends and when the purchaser's data is erased. Null when the subscription isn't a gift.
      * previous_attributes.gift_recipient.anyOf[1] (Value): {@link
      * SubscriptionGiftRecipientPreviousAttributes}. previous_attributes.gift_recipient.anyOf[2]
-     * (Value): null. previous_attributes.has_replacement_renewal_card (Optional): boolean or null.
-     * Present and true when a positive renewal balance remains and the latest failed payment used
-     * a different saved card from the one currently bound.
-     * previous_attributes.has_replacement_renewal_card.anyOf[1] (Value): boolean. Present and true
-     * when a positive renewal balance remains and the latest failed payment used a different saved
-     * card from the one currently bound. previous_attributes.has_replacement_renewal_card.anyOf[2]
      * (Value): null. previous_attributes.idempotency_key (Optional): string or null. The
      * Idempotency-Key of the request that created this resource. `null` when that request sent no
      * key, Flint created the resource, the reader isn't the caller that created it (another app
@@ -9232,11 +8806,15 @@ export type SubscriptionCycleSkippedInstalledMerchantsEvent = (Exclude<PartnerWe
      * delivery order is due, shifted by a timed pause. Null when the subscription has an
      * indefinite pause, no delivery is scheduled, or the subscription is canceled. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.next_delivery_at.anyOf[2]
-     * (Value): null. previous_attributes.next_retry_at (Optional): string or null. Recorded
-     * automatic payment retry time. Null when no retry time is available.
-     * previous_attributes.next_retry_at.anyOf[1] (Value): string. Recorded automatic payment retry
-     * time. Null when no retry time is available. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.next_retry_at.anyOf[2] (Value): null.
+     * (Value): null. previous_attributes.next_retry_at (Optional): string or null. When Flint next
+     * retries billing automatically: a failed payment's retry, a first payment's retry, a short
+     * retry after a temporary issue, or a retry after a Flint review or restriction (see
+     * billing_hold). Null when no automatic retry is scheduled.
+     * previous_attributes.next_retry_at.anyOf[1] (Value): string. When Flint next retries billing
+     * automatically: a failed payment's retry, a first payment's retry, a short retry after a
+     * temporary issue, or a retry after a Flint review or restriction (see billing_hold). Null
+     * when no automatic retry is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.next_retry_at.anyOf[2] (Value): null.
      * previous_attributes.open_renewal_order_id (Optional): string or null. ID of the latest paid
      * subscription order whose shipment has not been dispatched, including a signup order created
      * by subscription billing. The order keeps its committed delivery destination after preference
@@ -9513,8 +9091,10 @@ export type SubscriptionCycleSkippedInstalledMerchantsEvent = (Exclude<PartnerWe
          * monthly and yearly billing. Applies only to Flint-owned schedules. Format: int32.
          * minimum: 1. maximum: 31. billing_anchor_day.anyOf[2] (Value): null. billing_hold
          * (Optional): {@link SubscriptionBillingHoldPreviousAttributes} or null. Why billing is
-         * delayed, with the first detection time. Flint retries automatically without starting
-         * payment recovery. Cleared when billing succeeds, the schedule is replaced, the
+         * delayed, and since when. Not a card decline: payment recovery hasn't started. When Flint
+         * retries on its own, next_retry_at holds the time. A short automatic retry after a
+         * temporary issue is not a billing hold: the subscription keeps its status, with
+         * next_retry_at set. Cleared when billing succeeds, the schedule is replaced, the
          * subscription is paused or canceled, or a card decline starts payment recovery.
          * Customer-session responses use a separate billing_hold shape with a buyer-safe reason.
          * billing_hold.anyOf[1] (Value): {@link SubscriptionBillingHoldPreviousAttributes}.
@@ -9708,28 +9288,23 @@ export type SubscriptionCycleSkippedInstalledMerchantsEvent = (Exclude<PartnerWe
          * subscription ends and when the purchaser's data is erased. Null when the subscription
          * isn't a gift. gift_recipient.anyOf[1] (Value): {@link
          * SubscriptionGiftRecipientPreviousAttributes}. gift_recipient.anyOf[2] (Value): null.
-         * has_replacement_renewal_card (Optional): boolean or null. Present and true when a
-         * positive renewal balance remains and the latest failed payment used a different saved
-         * card from the one currently bound. has_replacement_renewal_card.anyOf[1] (Value):
-         * boolean. Present and true when a positive renewal balance remains and the latest failed
-         * payment used a different saved card from the one currently bound.
-         * has_replacement_renewal_card.anyOf[2] (Value): null. idempotency_key (Optional): string
-         * or null. The Idempotency-Key of the request that created this resource. `null` when that
-         * request sent no key, Flint created the resource, the reader isn't the caller that
-         * created it (another app install, a buyer, or the merchant reading an app's or buyer's
-         * record), or the caller that created an older record is unknown. Filter its list with
-         * `idempotency_key` to find it. Recorded payloads, including replayed responses and
-         * webhook events, can return `null`. To find a key that a replay returns as `null`, read
-         * the resource. Buyer sessions on routes shared with merchants get `null`. `/v1/me`
-         * responses do not include this field. idempotency_key.anyOf[1] (Value): string. The
-         * Idempotency-Key of the request that created this resource. `null` when that request sent
-         * no key, Flint created the resource, the reader isn't the caller that created it (another
-         * app install, a buyer, or the merchant reading an app's or buyer's record), or the caller
-         * that created an older record is unknown. Filter its list with `idempotency_key` to find
-         * it. Recorded payloads, including replayed responses and webhook events, can return
-         * `null`. To find a key that a replay returns as `null`, read the resource. Buyer sessions
-         * on routes shared with merchants get `null`. `/v1/me` responses do not include this
-         * field. idempotency_key.anyOf[2] (Value): null. inventory_wait (Optional): {@link
+         * idempotency_key (Optional): string or null. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
+         * merchants get `null`. `/v1/me` responses do not include this field.
+         * idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
+         * merchants get `null`. `/v1/me` responses do not include this field.
+         * idempotency_key.anyOf[2] (Value): null. inventory_wait (Optional): {@link
          * SubscriptionInventoryWaitPreviousAttributes} or null. Renewal or prepaid delivery
          * waiting for stock. Buyers receive only started_at. inventory_wait.anyOf[1] (Value):
          * {@link SubscriptionInventoryWaitPreviousAttributes}. inventory_wait.anyOf[2] (Value):
@@ -9784,19 +9359,22 @@ export type SubscriptionCycleSkippedInstalledMerchantsEvent = (Exclude<PartnerWe
          * When the next prepaid delivery order is due, shifted by a timed pause. Null when the
          * subscription has an indefinite pause, no delivery is scheduled, or the subscription is
          * canceled. Format: date-time. Example: "2026-08-02T16:00:00Z". next_delivery_at.anyOf[2]
-         * (Value): null. next_retry_at (Optional): string or null. Recorded automatic payment
-         * retry time. Null when no retry time is available. next_retry_at.anyOf[1] (Value):
-         * string. Recorded automatic payment retry time. Null when no retry time is available.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". next_retry_at.anyOf[2] (Value):
-         * null. open_renewal_order_id (Optional): string or null. ID of the latest paid
-         * subscription order whose shipment has not been dispatched, including a signup order
-         * created by subscription billing. The order keeps its committed delivery destination
-         * after preference changes and cancellation. Absent when no such order exists.
-         * open_renewal_order_id.anyOf[1] (Value): string. ID of the latest paid subscription order
-         * whose shipment has not been dispatched, including a signup order created by subscription
-         * billing. The order keeps its committed delivery destination after preference changes and
-         * cancellation. Absent when no such order exists. Example:
-         * "ord_01KEZF7C0054GQKJ142A8X367A". open_renewal_order_id.anyOf[2] (Value): null.
+         * (Value): null. next_retry_at (Optional): string or null. When Flint next retries billing
+         * automatically: a failed payment's retry, a first payment's retry, a short retry after a
+         * temporary issue, or a retry after a Flint review or restriction (see billing_hold). Null
+         * when no automatic retry is scheduled. next_retry_at.anyOf[1] (Value): string. When Flint
+         * next retries billing automatically: a failed payment's retry, a first payment's retry, a
+         * short retry after a temporary issue, or a retry after a Flint review or restriction (see
+         * billing_hold). Null when no automatic retry is scheduled. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". next_retry_at.anyOf[2] (Value): null. open_renewal_order_id
+         * (Optional): string or null. ID of the latest paid subscription order whose shipment has
+         * not been dispatched, including a signup order created by subscription billing. The order
+         * keeps its committed delivery destination after preference changes and cancellation.
+         * Absent when no such order exists. open_renewal_order_id.anyOf[1] (Value): string. ID of
+         * the latest paid subscription order whose shipment has not been dispatched, including a
+         * signup order created by subscription billing. The order keeps its committed delivery
+         * destination after preference changes and cancellation. Absent when no such order exists.
+         * Example: "ord_01KEZF7C0054GQKJ142A8X367A". open_renewal_order_id.anyOf[2] (Value): null.
          * outstanding_money (Optional): {@link MoneyValuePreviousAttributes} or null. Unpaid
          * balance of the failed renewal order, including tax, shipping and discounts, after
          * payments and credits. Present only while status is past_due and a positive balance
@@ -10030,11 +9608,13 @@ export type SubscriptionCycleSkippedInstalledMerchantsEvent = (Exclude<PartnerWe
              */
             "billing_anchor_day"?: ((number) | (null));
             /**
-             * Why billing is delayed, with the first detection time. Flint retries automatically
-             * without starting payment recovery. Cleared when billing succeeds, the schedule is
-             * replaced, the subscription is paused or canceled, or a card decline starts payment
-             * recovery. Customer-session responses use a separate billing_hold shape with a
-             * buyer-safe reason. anyOf[1] (Value): {@link
+             * Why billing is delayed, and since when. Not a card decline: payment recovery hasn't
+             * started. When Flint retries on its own, next_retry_at holds the time. A short
+             * automatic retry after a temporary issue is not a billing hold: the subscription
+             * keeps its status, with next_retry_at set. Cleared when billing succeeds, the
+             * schedule is replaced, the subscription is paused or canceled, or a card decline
+             * starts payment recovery. Customer-session responses use a separate billing_hold
+             * shape with a buyer-safe reason. anyOf[1] (Value): {@link
              * SubscriptionBillingHoldPreviousAttributes}. anyOf[2] (Value): null.
              */
             "billing_hold"?: ((SubscriptionBillingHoldPreviousAttributes) | (null));
@@ -10306,14 +9886,6 @@ export type SubscriptionCycleSkippedInstalledMerchantsEvent = (Exclude<PartnerWe
              */
             "gift_recipient"?: ((SubscriptionGiftRecipientPreviousAttributes) | (null));
             /**
-             * Present and true when a positive renewal balance remains and the latest failed
-             * payment used a different saved card from the one currently bound. anyOf[1] (Value):
-             * boolean. Present and true when a positive renewal balance remains and the latest
-             * failed payment used a different saved card from the one currently bound. anyOf[2]
-             * (Value): null.
-             */
-            "has_replacement_renewal_card"?: ((boolean) | (null));
-            /**
              * The Idempotency-Key of the request that created this resource. `null` when that
              * request sent no key, Flint created the resource, the reader isn't the caller that
              * created it (another app install, a buyer, or the merchant reading an app's or
@@ -10411,10 +9983,14 @@ export type SubscriptionCycleSkippedInstalledMerchantsEvent = (Exclude<PartnerWe
              */
             "next_delivery_at"?: ((string) | (null));
             /**
-             * Recorded automatic payment retry time. Null when no retry time is available.
-             * anyOf[1] (Value): string. Recorded automatic payment retry time. Null when no retry
-             * time is available. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2]
-             * (Value): null.
+             * When Flint next retries billing automatically: a failed payment's retry, a first
+             * payment's retry, a short retry after a temporary issue, or a retry after a Flint
+             * review or restriction (see billing_hold). Null when no automatic retry is scheduled.
+             * anyOf[1] (Value): string. When Flint next retries billing automatically: a failed
+             * payment's retry, a first payment's retry, a short retry after a temporary issue, or
+             * a retry after a Flint review or restriction (see billing_hold). Null when no
+             * automatic retry is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             * anyOf[2] (Value): null.
              */
             "next_retry_at"?: ((string) | (null));
             /**
@@ -10804,8 +10380,10 @@ export type SubscriptionCycleSkippedMerchantEvent = (Exclude<MerchantWebhookEnve
      * day of the month used for monthly and yearly billing. Applies only to Flint-owned schedules.
      * Format: int32. minimum: 1. maximum: 31. previous_attributes.billing_anchor_day.anyOf[2]
      * (Value): null. previous_attributes.billing_hold (Optional): {@link
-     * SubscriptionBillingHoldPreviousAttributes} or null. Why billing is delayed, with the first
-     * detection time. Flint retries automatically without starting payment recovery. Cleared when
+     * SubscriptionBillingHoldPreviousAttributes} or null. Why billing is delayed, and since when.
+     * Not a card decline: payment recovery hasn't started. When Flint retries on its own,
+     * next_retry_at holds the time. A short automatic retry after a temporary issue is not a
+     * billing hold: the subscription keeps its status, with next_retry_at set. Cleared when
      * billing succeeds, the schedule is replaced, the subscription is paused or canceled, or a
      * card decline starts payment recovery. Customer-session responses use a separate billing_hold
      * shape with a buyer-safe reason. previous_attributes.billing_hold.anyOf[1] (Value): {@link
@@ -11021,12 +10599,6 @@ export type SubscriptionCycleSkippedMerchantEvent = (Exclude<MerchantWebhookEnve
      * ends and when the purchaser's data is erased. Null when the subscription isn't a gift.
      * previous_attributes.gift_recipient.anyOf[1] (Value): {@link
      * SubscriptionGiftRecipientPreviousAttributes}. previous_attributes.gift_recipient.anyOf[2]
-     * (Value): null. previous_attributes.has_replacement_renewal_card (Optional): boolean or null.
-     * Present and true when a positive renewal balance remains and the latest failed payment used
-     * a different saved card from the one currently bound.
-     * previous_attributes.has_replacement_renewal_card.anyOf[1] (Value): boolean. Present and true
-     * when a positive renewal balance remains and the latest failed payment used a different saved
-     * card from the one currently bound. previous_attributes.has_replacement_renewal_card.anyOf[2]
      * (Value): null. previous_attributes.idempotency_key (Optional): string or null. The
      * Idempotency-Key of the request that created this resource. `null` when that request sent no
      * key, Flint created the resource, the reader isn't the caller that created it (another app
@@ -11106,11 +10678,15 @@ export type SubscriptionCycleSkippedMerchantEvent = (Exclude<MerchantWebhookEnve
      * delivery order is due, shifted by a timed pause. Null when the subscription has an
      * indefinite pause, no delivery is scheduled, or the subscription is canceled. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.next_delivery_at.anyOf[2]
-     * (Value): null. previous_attributes.next_retry_at (Optional): string or null. Recorded
-     * automatic payment retry time. Null when no retry time is available.
-     * previous_attributes.next_retry_at.anyOf[1] (Value): string. Recorded automatic payment retry
-     * time. Null when no retry time is available. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.next_retry_at.anyOf[2] (Value): null.
+     * (Value): null. previous_attributes.next_retry_at (Optional): string or null. When Flint next
+     * retries billing automatically: a failed payment's retry, a first payment's retry, a short
+     * retry after a temporary issue, or a retry after a Flint review or restriction (see
+     * billing_hold). Null when no automatic retry is scheduled.
+     * previous_attributes.next_retry_at.anyOf[1] (Value): string. When Flint next retries billing
+     * automatically: a failed payment's retry, a first payment's retry, a short retry after a
+     * temporary issue, or a retry after a Flint review or restriction (see billing_hold). Null
+     * when no automatic retry is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.next_retry_at.anyOf[2] (Value): null.
      * previous_attributes.open_renewal_order_id (Optional): string or null. ID of the latest paid
      * subscription order whose shipment has not been dispatched, including a signup order created
      * by subscription billing. The order keeps its committed delivery destination after preference
@@ -11387,8 +10963,10 @@ export type SubscriptionCycleSkippedMerchantEvent = (Exclude<MerchantWebhookEnve
          * monthly and yearly billing. Applies only to Flint-owned schedules. Format: int32.
          * minimum: 1. maximum: 31. billing_anchor_day.anyOf[2] (Value): null. billing_hold
          * (Optional): {@link SubscriptionBillingHoldPreviousAttributes} or null. Why billing is
-         * delayed, with the first detection time. Flint retries automatically without starting
-         * payment recovery. Cleared when billing succeeds, the schedule is replaced, the
+         * delayed, and since when. Not a card decline: payment recovery hasn't started. When Flint
+         * retries on its own, next_retry_at holds the time. A short automatic retry after a
+         * temporary issue is not a billing hold: the subscription keeps its status, with
+         * next_retry_at set. Cleared when billing succeeds, the schedule is replaced, the
          * subscription is paused or canceled, or a card decline starts payment recovery.
          * Customer-session responses use a separate billing_hold shape with a buyer-safe reason.
          * billing_hold.anyOf[1] (Value): {@link SubscriptionBillingHoldPreviousAttributes}.
@@ -11582,28 +11160,23 @@ export type SubscriptionCycleSkippedMerchantEvent = (Exclude<MerchantWebhookEnve
          * subscription ends and when the purchaser's data is erased. Null when the subscription
          * isn't a gift. gift_recipient.anyOf[1] (Value): {@link
          * SubscriptionGiftRecipientPreviousAttributes}. gift_recipient.anyOf[2] (Value): null.
-         * has_replacement_renewal_card (Optional): boolean or null. Present and true when a
-         * positive renewal balance remains and the latest failed payment used a different saved
-         * card from the one currently bound. has_replacement_renewal_card.anyOf[1] (Value):
-         * boolean. Present and true when a positive renewal balance remains and the latest failed
-         * payment used a different saved card from the one currently bound.
-         * has_replacement_renewal_card.anyOf[2] (Value): null. idempotency_key (Optional): string
-         * or null. The Idempotency-Key of the request that created this resource. `null` when that
-         * request sent no key, Flint created the resource, the reader isn't the caller that
-         * created it (another app install, a buyer, or the merchant reading an app's or buyer's
-         * record), or the caller that created an older record is unknown. Filter its list with
-         * `idempotency_key` to find it. Recorded payloads, including replayed responses and
-         * webhook events, can return `null`. To find a key that a replay returns as `null`, read
-         * the resource. Buyer sessions on routes shared with merchants get `null`. `/v1/me`
-         * responses do not include this field. idempotency_key.anyOf[1] (Value): string. The
-         * Idempotency-Key of the request that created this resource. `null` when that request sent
-         * no key, Flint created the resource, the reader isn't the caller that created it (another
-         * app install, a buyer, or the merchant reading an app's or buyer's record), or the caller
-         * that created an older record is unknown. Filter its list with `idempotency_key` to find
-         * it. Recorded payloads, including replayed responses and webhook events, can return
-         * `null`. To find a key that a replay returns as `null`, read the resource. Buyer sessions
-         * on routes shared with merchants get `null`. `/v1/me` responses do not include this
-         * field. idempotency_key.anyOf[2] (Value): null. inventory_wait (Optional): {@link
+         * idempotency_key (Optional): string or null. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
+         * merchants get `null`. `/v1/me` responses do not include this field.
+         * idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
+         * merchants get `null`. `/v1/me` responses do not include this field.
+         * idempotency_key.anyOf[2] (Value): null. inventory_wait (Optional): {@link
          * SubscriptionInventoryWaitPreviousAttributes} or null. Renewal or prepaid delivery
          * waiting for stock. Buyers receive only started_at. inventory_wait.anyOf[1] (Value):
          * {@link SubscriptionInventoryWaitPreviousAttributes}. inventory_wait.anyOf[2] (Value):
@@ -11658,19 +11231,22 @@ export type SubscriptionCycleSkippedMerchantEvent = (Exclude<MerchantWebhookEnve
          * When the next prepaid delivery order is due, shifted by a timed pause. Null when the
          * subscription has an indefinite pause, no delivery is scheduled, or the subscription is
          * canceled. Format: date-time. Example: "2026-08-02T16:00:00Z". next_delivery_at.anyOf[2]
-         * (Value): null. next_retry_at (Optional): string or null. Recorded automatic payment
-         * retry time. Null when no retry time is available. next_retry_at.anyOf[1] (Value):
-         * string. Recorded automatic payment retry time. Null when no retry time is available.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". next_retry_at.anyOf[2] (Value):
-         * null. open_renewal_order_id (Optional): string or null. ID of the latest paid
-         * subscription order whose shipment has not been dispatched, including a signup order
-         * created by subscription billing. The order keeps its committed delivery destination
-         * after preference changes and cancellation. Absent when no such order exists.
-         * open_renewal_order_id.anyOf[1] (Value): string. ID of the latest paid subscription order
-         * whose shipment has not been dispatched, including a signup order created by subscription
-         * billing. The order keeps its committed delivery destination after preference changes and
-         * cancellation. Absent when no such order exists. Example:
-         * "ord_01KEZF7C0054GQKJ142A8X367A". open_renewal_order_id.anyOf[2] (Value): null.
+         * (Value): null. next_retry_at (Optional): string or null. When Flint next retries billing
+         * automatically: a failed payment's retry, a first payment's retry, a short retry after a
+         * temporary issue, or a retry after a Flint review or restriction (see billing_hold). Null
+         * when no automatic retry is scheduled. next_retry_at.anyOf[1] (Value): string. When Flint
+         * next retries billing automatically: a failed payment's retry, a first payment's retry, a
+         * short retry after a temporary issue, or a retry after a Flint review or restriction (see
+         * billing_hold). Null when no automatic retry is scheduled. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". next_retry_at.anyOf[2] (Value): null. open_renewal_order_id
+         * (Optional): string or null. ID of the latest paid subscription order whose shipment has
+         * not been dispatched, including a signup order created by subscription billing. The order
+         * keeps its committed delivery destination after preference changes and cancellation.
+         * Absent when no such order exists. open_renewal_order_id.anyOf[1] (Value): string. ID of
+         * the latest paid subscription order whose shipment has not been dispatched, including a
+         * signup order created by subscription billing. The order keeps its committed delivery
+         * destination after preference changes and cancellation. Absent when no such order exists.
+         * Example: "ord_01KEZF7C0054GQKJ142A8X367A". open_renewal_order_id.anyOf[2] (Value): null.
          * outstanding_money (Optional): {@link MoneyValuePreviousAttributes} or null. Unpaid
          * balance of the failed renewal order, including tax, shipping and discounts, after
          * payments and credits. Present only while status is past_due and a positive balance
@@ -11904,11 +11480,13 @@ export type SubscriptionCycleSkippedMerchantEvent = (Exclude<MerchantWebhookEnve
              */
             "billing_anchor_day"?: ((number) | (null));
             /**
-             * Why billing is delayed, with the first detection time. Flint retries automatically
-             * without starting payment recovery. Cleared when billing succeeds, the schedule is
-             * replaced, the subscription is paused or canceled, or a card decline starts payment
-             * recovery. Customer-session responses use a separate billing_hold shape with a
-             * buyer-safe reason. anyOf[1] (Value): {@link
+             * Why billing is delayed, and since when. Not a card decline: payment recovery hasn't
+             * started. When Flint retries on its own, next_retry_at holds the time. A short
+             * automatic retry after a temporary issue is not a billing hold: the subscription
+             * keeps its status, with next_retry_at set. Cleared when billing succeeds, the
+             * schedule is replaced, the subscription is paused or canceled, or a card decline
+             * starts payment recovery. Customer-session responses use a separate billing_hold
+             * shape with a buyer-safe reason. anyOf[1] (Value): {@link
              * SubscriptionBillingHoldPreviousAttributes}. anyOf[2] (Value): null.
              */
             "billing_hold"?: ((SubscriptionBillingHoldPreviousAttributes) | (null));
@@ -12180,14 +11758,6 @@ export type SubscriptionCycleSkippedMerchantEvent = (Exclude<MerchantWebhookEnve
              */
             "gift_recipient"?: ((SubscriptionGiftRecipientPreviousAttributes) | (null));
             /**
-             * Present and true when a positive renewal balance remains and the latest failed
-             * payment used a different saved card from the one currently bound. anyOf[1] (Value):
-             * boolean. Present and true when a positive renewal balance remains and the latest
-             * failed payment used a different saved card from the one currently bound. anyOf[2]
-             * (Value): null.
-             */
-            "has_replacement_renewal_card"?: ((boolean) | (null));
-            /**
              * The Idempotency-Key of the request that created this resource. `null` when that
              * request sent no key, Flint created the resource, the reader isn't the caller that
              * created it (another app install, a buyer, or the merchant reading an app's or
@@ -12285,10 +11855,14 @@ export type SubscriptionCycleSkippedMerchantEvent = (Exclude<MerchantWebhookEnve
              */
             "next_delivery_at"?: ((string) | (null));
             /**
-             * Recorded automatic payment retry time. Null when no retry time is available.
-             * anyOf[1] (Value): string. Recorded automatic payment retry time. Null when no retry
-             * time is available. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2]
-             * (Value): null.
+             * When Flint next retries billing automatically: a failed payment's retry, a first
+             * payment's retry, a short retry after a temporary issue, or a retry after a Flint
+             * review or restriction (see billing_hold). Null when no automatic retry is scheduled.
+             * anyOf[1] (Value): string. When Flint next retries billing automatically: a failed
+             * payment's retry, a first payment's retry, a short retry after a temporary issue, or
+             * a retry after a Flint review or restriction (see billing_hold). Null when no
+             * automatic retry is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             * anyOf[2] (Value): null.
              */
             "next_retry_at"?: ((string) | (null));
             /**
@@ -12721,7 +12295,6 @@ export type SubscriptionDeliveryActionRequiredEvent = ((((Exclude<MerchantWebhoo
             "expires_at"?: ((string) | (null));
             "external_reference_id"?: ((string) | (null));
             "gift_recipient"?: ((SubscriptionGiftRecipientPreviousAttributes) | (null));
-            "has_replacement_renewal_card"?: ((boolean) | (null));
             "idempotency_key"?: ((string) | (null));
             "inventory_wait"?: ((SubscriptionInventoryWaitPreviousAttributes) | (null));
             "is_awaiting_billing_schedule"?: ((boolean) | (null));
@@ -12836,7 +12409,6 @@ export type SubscriptionDeliveryActionRequiredEvent = ((((Exclude<MerchantWebhoo
             "expires_at"?: ((string) | (null));
             "external_reference_id"?: ((string) | (null));
             "gift_recipient"?: ((SubscriptionGiftRecipientPreviousAttributes) | (null));
-            "has_replacement_renewal_card"?: ((boolean) | (null));
             "idempotency_key"?: ((string) | (null));
             "inventory_wait"?: ((SubscriptionInventoryWaitPreviousAttributes) | (null));
             "is_awaiting_billing_schedule"?: ((boolean) | (null));
@@ -12934,8 +12506,10 @@ export type SubscriptionDeliveryActionRequiredInstalledMerchantsEvent = (Exclude
      * day of the month used for monthly and yearly billing. Applies only to Flint-owned schedules.
      * Format: int32. minimum: 1. maximum: 31. previous_attributes.billing_anchor_day.anyOf[2]
      * (Value): null. previous_attributes.billing_hold (Optional): {@link
-     * SubscriptionBillingHoldPreviousAttributes} or null. Why billing is delayed, with the first
-     * detection time. Flint retries automatically without starting payment recovery. Cleared when
+     * SubscriptionBillingHoldPreviousAttributes} or null. Why billing is delayed, and since when.
+     * Not a card decline: payment recovery hasn't started. When Flint retries on its own,
+     * next_retry_at holds the time. A short automatic retry after a temporary issue is not a
+     * billing hold: the subscription keeps its status, with next_retry_at set. Cleared when
      * billing succeeds, the schedule is replaced, the subscription is paused or canceled, or a
      * card decline starts payment recovery. Customer-session responses use a separate billing_hold
      * shape with a buyer-safe reason. previous_attributes.billing_hold.anyOf[1] (Value): {@link
@@ -13151,12 +12725,6 @@ export type SubscriptionDeliveryActionRequiredInstalledMerchantsEvent = (Exclude
      * ends and when the purchaser's data is erased. Null when the subscription isn't a gift.
      * previous_attributes.gift_recipient.anyOf[1] (Value): {@link
      * SubscriptionGiftRecipientPreviousAttributes}. previous_attributes.gift_recipient.anyOf[2]
-     * (Value): null. previous_attributes.has_replacement_renewal_card (Optional): boolean or null.
-     * Present and true when a positive renewal balance remains and the latest failed payment used
-     * a different saved card from the one currently bound.
-     * previous_attributes.has_replacement_renewal_card.anyOf[1] (Value): boolean. Present and true
-     * when a positive renewal balance remains and the latest failed payment used a different saved
-     * card from the one currently bound. previous_attributes.has_replacement_renewal_card.anyOf[2]
      * (Value): null. previous_attributes.idempotency_key (Optional): string or null. The
      * Idempotency-Key of the request that created this resource. `null` when that request sent no
      * key, Flint created the resource, the reader isn't the caller that created it (another app
@@ -13236,11 +12804,15 @@ export type SubscriptionDeliveryActionRequiredInstalledMerchantsEvent = (Exclude
      * delivery order is due, shifted by a timed pause. Null when the subscription has an
      * indefinite pause, no delivery is scheduled, or the subscription is canceled. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.next_delivery_at.anyOf[2]
-     * (Value): null. previous_attributes.next_retry_at (Optional): string or null. Recorded
-     * automatic payment retry time. Null when no retry time is available.
-     * previous_attributes.next_retry_at.anyOf[1] (Value): string. Recorded automatic payment retry
-     * time. Null when no retry time is available. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.next_retry_at.anyOf[2] (Value): null.
+     * (Value): null. previous_attributes.next_retry_at (Optional): string or null. When Flint next
+     * retries billing automatically: a failed payment's retry, a first payment's retry, a short
+     * retry after a temporary issue, or a retry after a Flint review or restriction (see
+     * billing_hold). Null when no automatic retry is scheduled.
+     * previous_attributes.next_retry_at.anyOf[1] (Value): string. When Flint next retries billing
+     * automatically: a failed payment's retry, a first payment's retry, a short retry after a
+     * temporary issue, or a retry after a Flint review or restriction (see billing_hold). Null
+     * when no automatic retry is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.next_retry_at.anyOf[2] (Value): null.
      * previous_attributes.open_renewal_order_id (Optional): string or null. ID of the latest paid
      * subscription order whose shipment has not been dispatched, including a signup order created
      * by subscription billing. The order keeps its committed delivery destination after preference
@@ -13517,8 +13089,10 @@ export type SubscriptionDeliveryActionRequiredInstalledMerchantsEvent = (Exclude
          * monthly and yearly billing. Applies only to Flint-owned schedules. Format: int32.
          * minimum: 1. maximum: 31. billing_anchor_day.anyOf[2] (Value): null. billing_hold
          * (Optional): {@link SubscriptionBillingHoldPreviousAttributes} or null. Why billing is
-         * delayed, with the first detection time. Flint retries automatically without starting
-         * payment recovery. Cleared when billing succeeds, the schedule is replaced, the
+         * delayed, and since when. Not a card decline: payment recovery hasn't started. When Flint
+         * retries on its own, next_retry_at holds the time. A short automatic retry after a
+         * temporary issue is not a billing hold: the subscription keeps its status, with
+         * next_retry_at set. Cleared when billing succeeds, the schedule is replaced, the
          * subscription is paused or canceled, or a card decline starts payment recovery.
          * Customer-session responses use a separate billing_hold shape with a buyer-safe reason.
          * billing_hold.anyOf[1] (Value): {@link SubscriptionBillingHoldPreviousAttributes}.
@@ -13712,28 +13286,23 @@ export type SubscriptionDeliveryActionRequiredInstalledMerchantsEvent = (Exclude
          * subscription ends and when the purchaser's data is erased. Null when the subscription
          * isn't a gift. gift_recipient.anyOf[1] (Value): {@link
          * SubscriptionGiftRecipientPreviousAttributes}. gift_recipient.anyOf[2] (Value): null.
-         * has_replacement_renewal_card (Optional): boolean or null. Present and true when a
-         * positive renewal balance remains and the latest failed payment used a different saved
-         * card from the one currently bound. has_replacement_renewal_card.anyOf[1] (Value):
-         * boolean. Present and true when a positive renewal balance remains and the latest failed
-         * payment used a different saved card from the one currently bound.
-         * has_replacement_renewal_card.anyOf[2] (Value): null. idempotency_key (Optional): string
-         * or null. The Idempotency-Key of the request that created this resource. `null` when that
-         * request sent no key, Flint created the resource, the reader isn't the caller that
-         * created it (another app install, a buyer, or the merchant reading an app's or buyer's
-         * record), or the caller that created an older record is unknown. Filter its list with
-         * `idempotency_key` to find it. Recorded payloads, including replayed responses and
-         * webhook events, can return `null`. To find a key that a replay returns as `null`, read
-         * the resource. Buyer sessions on routes shared with merchants get `null`. `/v1/me`
-         * responses do not include this field. idempotency_key.anyOf[1] (Value): string. The
-         * Idempotency-Key of the request that created this resource. `null` when that request sent
-         * no key, Flint created the resource, the reader isn't the caller that created it (another
-         * app install, a buyer, or the merchant reading an app's or buyer's record), or the caller
-         * that created an older record is unknown. Filter its list with `idempotency_key` to find
-         * it. Recorded payloads, including replayed responses and webhook events, can return
-         * `null`. To find a key that a replay returns as `null`, read the resource. Buyer sessions
-         * on routes shared with merchants get `null`. `/v1/me` responses do not include this
-         * field. idempotency_key.anyOf[2] (Value): null. inventory_wait (Optional): {@link
+         * idempotency_key (Optional): string or null. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
+         * merchants get `null`. `/v1/me` responses do not include this field.
+         * idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
+         * merchants get `null`. `/v1/me` responses do not include this field.
+         * idempotency_key.anyOf[2] (Value): null. inventory_wait (Optional): {@link
          * SubscriptionInventoryWaitPreviousAttributes} or null. Renewal or prepaid delivery
          * waiting for stock. Buyers receive only started_at. inventory_wait.anyOf[1] (Value):
          * {@link SubscriptionInventoryWaitPreviousAttributes}. inventory_wait.anyOf[2] (Value):
@@ -13788,19 +13357,22 @@ export type SubscriptionDeliveryActionRequiredInstalledMerchantsEvent = (Exclude
          * When the next prepaid delivery order is due, shifted by a timed pause. Null when the
          * subscription has an indefinite pause, no delivery is scheduled, or the subscription is
          * canceled. Format: date-time. Example: "2026-08-02T16:00:00Z". next_delivery_at.anyOf[2]
-         * (Value): null. next_retry_at (Optional): string or null. Recorded automatic payment
-         * retry time. Null when no retry time is available. next_retry_at.anyOf[1] (Value):
-         * string. Recorded automatic payment retry time. Null when no retry time is available.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". next_retry_at.anyOf[2] (Value):
-         * null. open_renewal_order_id (Optional): string or null. ID of the latest paid
-         * subscription order whose shipment has not been dispatched, including a signup order
-         * created by subscription billing. The order keeps its committed delivery destination
-         * after preference changes and cancellation. Absent when no such order exists.
-         * open_renewal_order_id.anyOf[1] (Value): string. ID of the latest paid subscription order
-         * whose shipment has not been dispatched, including a signup order created by subscription
-         * billing. The order keeps its committed delivery destination after preference changes and
-         * cancellation. Absent when no such order exists. Example:
-         * "ord_01KEZF7C0054GQKJ142A8X367A". open_renewal_order_id.anyOf[2] (Value): null.
+         * (Value): null. next_retry_at (Optional): string or null. When Flint next retries billing
+         * automatically: a failed payment's retry, a first payment's retry, a short retry after a
+         * temporary issue, or a retry after a Flint review or restriction (see billing_hold). Null
+         * when no automatic retry is scheduled. next_retry_at.anyOf[1] (Value): string. When Flint
+         * next retries billing automatically: a failed payment's retry, a first payment's retry, a
+         * short retry after a temporary issue, or a retry after a Flint review or restriction (see
+         * billing_hold). Null when no automatic retry is scheduled. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". next_retry_at.anyOf[2] (Value): null. open_renewal_order_id
+         * (Optional): string or null. ID of the latest paid subscription order whose shipment has
+         * not been dispatched, including a signup order created by subscription billing. The order
+         * keeps its committed delivery destination after preference changes and cancellation.
+         * Absent when no such order exists. open_renewal_order_id.anyOf[1] (Value): string. ID of
+         * the latest paid subscription order whose shipment has not been dispatched, including a
+         * signup order created by subscription billing. The order keeps its committed delivery
+         * destination after preference changes and cancellation. Absent when no such order exists.
+         * Example: "ord_01KEZF7C0054GQKJ142A8X367A". open_renewal_order_id.anyOf[2] (Value): null.
          * outstanding_money (Optional): {@link MoneyValuePreviousAttributes} or null. Unpaid
          * balance of the failed renewal order, including tax, shipping and discounts, after
          * payments and credits. Present only while status is past_due and a positive balance
@@ -14034,11 +13606,13 @@ export type SubscriptionDeliveryActionRequiredInstalledMerchantsEvent = (Exclude
              */
             "billing_anchor_day"?: ((number) | (null));
             /**
-             * Why billing is delayed, with the first detection time. Flint retries automatically
-             * without starting payment recovery. Cleared when billing succeeds, the schedule is
-             * replaced, the subscription is paused or canceled, or a card decline starts payment
-             * recovery. Customer-session responses use a separate billing_hold shape with a
-             * buyer-safe reason. anyOf[1] (Value): {@link
+             * Why billing is delayed, and since when. Not a card decline: payment recovery hasn't
+             * started. When Flint retries on its own, next_retry_at holds the time. A short
+             * automatic retry after a temporary issue is not a billing hold: the subscription
+             * keeps its status, with next_retry_at set. Cleared when billing succeeds, the
+             * schedule is replaced, the subscription is paused or canceled, or a card decline
+             * starts payment recovery. Customer-session responses use a separate billing_hold
+             * shape with a buyer-safe reason. anyOf[1] (Value): {@link
              * SubscriptionBillingHoldPreviousAttributes}. anyOf[2] (Value): null.
              */
             "billing_hold"?: ((SubscriptionBillingHoldPreviousAttributes) | (null));
@@ -14310,14 +13884,6 @@ export type SubscriptionDeliveryActionRequiredInstalledMerchantsEvent = (Exclude
              */
             "gift_recipient"?: ((SubscriptionGiftRecipientPreviousAttributes) | (null));
             /**
-             * Present and true when a positive renewal balance remains and the latest failed
-             * payment used a different saved card from the one currently bound. anyOf[1] (Value):
-             * boolean. Present and true when a positive renewal balance remains and the latest
-             * failed payment used a different saved card from the one currently bound. anyOf[2]
-             * (Value): null.
-             */
-            "has_replacement_renewal_card"?: ((boolean) | (null));
-            /**
              * The Idempotency-Key of the request that created this resource. `null` when that
              * request sent no key, Flint created the resource, the reader isn't the caller that
              * created it (another app install, a buyer, or the merchant reading an app's or
@@ -14415,10 +13981,14 @@ export type SubscriptionDeliveryActionRequiredInstalledMerchantsEvent = (Exclude
              */
             "next_delivery_at"?: ((string) | (null));
             /**
-             * Recorded automatic payment retry time. Null when no retry time is available.
-             * anyOf[1] (Value): string. Recorded automatic payment retry time. Null when no retry
-             * time is available. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2]
-             * (Value): null.
+             * When Flint next retries billing automatically: a failed payment's retry, a first
+             * payment's retry, a short retry after a temporary issue, or a retry after a Flint
+             * review or restriction (see billing_hold). Null when no automatic retry is scheduled.
+             * anyOf[1] (Value): string. When Flint next retries billing automatically: a failed
+             * payment's retry, a first payment's retry, a short retry after a temporary issue, or
+             * a retry after a Flint review or restriction (see billing_hold). Null when no
+             * automatic retry is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             * anyOf[2] (Value): null.
              */
             "next_retry_at"?: ((string) | (null));
             /**
@@ -14808,8 +14378,10 @@ export type SubscriptionDeliveryActionRequiredMerchantEvent = (Exclude<MerchantW
      * day of the month used for monthly and yearly billing. Applies only to Flint-owned schedules.
      * Format: int32. minimum: 1. maximum: 31. previous_attributes.billing_anchor_day.anyOf[2]
      * (Value): null. previous_attributes.billing_hold (Optional): {@link
-     * SubscriptionBillingHoldPreviousAttributes} or null. Why billing is delayed, with the first
-     * detection time. Flint retries automatically without starting payment recovery. Cleared when
+     * SubscriptionBillingHoldPreviousAttributes} or null. Why billing is delayed, and since when.
+     * Not a card decline: payment recovery hasn't started. When Flint retries on its own,
+     * next_retry_at holds the time. A short automatic retry after a temporary issue is not a
+     * billing hold: the subscription keeps its status, with next_retry_at set. Cleared when
      * billing succeeds, the schedule is replaced, the subscription is paused or canceled, or a
      * card decline starts payment recovery. Customer-session responses use a separate billing_hold
      * shape with a buyer-safe reason. previous_attributes.billing_hold.anyOf[1] (Value): {@link
@@ -15025,12 +14597,6 @@ export type SubscriptionDeliveryActionRequiredMerchantEvent = (Exclude<MerchantW
      * ends and when the purchaser's data is erased. Null when the subscription isn't a gift.
      * previous_attributes.gift_recipient.anyOf[1] (Value): {@link
      * SubscriptionGiftRecipientPreviousAttributes}. previous_attributes.gift_recipient.anyOf[2]
-     * (Value): null. previous_attributes.has_replacement_renewal_card (Optional): boolean or null.
-     * Present and true when a positive renewal balance remains and the latest failed payment used
-     * a different saved card from the one currently bound.
-     * previous_attributes.has_replacement_renewal_card.anyOf[1] (Value): boolean. Present and true
-     * when a positive renewal balance remains and the latest failed payment used a different saved
-     * card from the one currently bound. previous_attributes.has_replacement_renewal_card.anyOf[2]
      * (Value): null. previous_attributes.idempotency_key (Optional): string or null. The
      * Idempotency-Key of the request that created this resource. `null` when that request sent no
      * key, Flint created the resource, the reader isn't the caller that created it (another app
@@ -15110,11 +14676,15 @@ export type SubscriptionDeliveryActionRequiredMerchantEvent = (Exclude<MerchantW
      * delivery order is due, shifted by a timed pause. Null when the subscription has an
      * indefinite pause, no delivery is scheduled, or the subscription is canceled. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.next_delivery_at.anyOf[2]
-     * (Value): null. previous_attributes.next_retry_at (Optional): string or null. Recorded
-     * automatic payment retry time. Null when no retry time is available.
-     * previous_attributes.next_retry_at.anyOf[1] (Value): string. Recorded automatic payment retry
-     * time. Null when no retry time is available. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.next_retry_at.anyOf[2] (Value): null.
+     * (Value): null. previous_attributes.next_retry_at (Optional): string or null. When Flint next
+     * retries billing automatically: a failed payment's retry, a first payment's retry, a short
+     * retry after a temporary issue, or a retry after a Flint review or restriction (see
+     * billing_hold). Null when no automatic retry is scheduled.
+     * previous_attributes.next_retry_at.anyOf[1] (Value): string. When Flint next retries billing
+     * automatically: a failed payment's retry, a first payment's retry, a short retry after a
+     * temporary issue, or a retry after a Flint review or restriction (see billing_hold). Null
+     * when no automatic retry is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.next_retry_at.anyOf[2] (Value): null.
      * previous_attributes.open_renewal_order_id (Optional): string or null. ID of the latest paid
      * subscription order whose shipment has not been dispatched, including a signup order created
      * by subscription billing. The order keeps its committed delivery destination after preference
@@ -15391,8 +14961,10 @@ export type SubscriptionDeliveryActionRequiredMerchantEvent = (Exclude<MerchantW
          * monthly and yearly billing. Applies only to Flint-owned schedules. Format: int32.
          * minimum: 1. maximum: 31. billing_anchor_day.anyOf[2] (Value): null. billing_hold
          * (Optional): {@link SubscriptionBillingHoldPreviousAttributes} or null. Why billing is
-         * delayed, with the first detection time. Flint retries automatically without starting
-         * payment recovery. Cleared when billing succeeds, the schedule is replaced, the
+         * delayed, and since when. Not a card decline: payment recovery hasn't started. When Flint
+         * retries on its own, next_retry_at holds the time. A short automatic retry after a
+         * temporary issue is not a billing hold: the subscription keeps its status, with
+         * next_retry_at set. Cleared when billing succeeds, the schedule is replaced, the
          * subscription is paused or canceled, or a card decline starts payment recovery.
          * Customer-session responses use a separate billing_hold shape with a buyer-safe reason.
          * billing_hold.anyOf[1] (Value): {@link SubscriptionBillingHoldPreviousAttributes}.
@@ -15586,28 +15158,23 @@ export type SubscriptionDeliveryActionRequiredMerchantEvent = (Exclude<MerchantW
          * subscription ends and when the purchaser's data is erased. Null when the subscription
          * isn't a gift. gift_recipient.anyOf[1] (Value): {@link
          * SubscriptionGiftRecipientPreviousAttributes}. gift_recipient.anyOf[2] (Value): null.
-         * has_replacement_renewal_card (Optional): boolean or null. Present and true when a
-         * positive renewal balance remains and the latest failed payment used a different saved
-         * card from the one currently bound. has_replacement_renewal_card.anyOf[1] (Value):
-         * boolean. Present and true when a positive renewal balance remains and the latest failed
-         * payment used a different saved card from the one currently bound.
-         * has_replacement_renewal_card.anyOf[2] (Value): null. idempotency_key (Optional): string
-         * or null. The Idempotency-Key of the request that created this resource. `null` when that
-         * request sent no key, Flint created the resource, the reader isn't the caller that
-         * created it (another app install, a buyer, or the merchant reading an app's or buyer's
-         * record), or the caller that created an older record is unknown. Filter its list with
-         * `idempotency_key` to find it. Recorded payloads, including replayed responses and
-         * webhook events, can return `null`. To find a key that a replay returns as `null`, read
-         * the resource. Buyer sessions on routes shared with merchants get `null`. `/v1/me`
-         * responses do not include this field. idempotency_key.anyOf[1] (Value): string. The
-         * Idempotency-Key of the request that created this resource. `null` when that request sent
-         * no key, Flint created the resource, the reader isn't the caller that created it (another
-         * app install, a buyer, or the merchant reading an app's or buyer's record), or the caller
-         * that created an older record is unknown. Filter its list with `idempotency_key` to find
-         * it. Recorded payloads, including replayed responses and webhook events, can return
-         * `null`. To find a key that a replay returns as `null`, read the resource. Buyer sessions
-         * on routes shared with merchants get `null`. `/v1/me` responses do not include this
-         * field. idempotency_key.anyOf[2] (Value): null. inventory_wait (Optional): {@link
+         * idempotency_key (Optional): string or null. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
+         * merchants get `null`. `/v1/me` responses do not include this field.
+         * idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
+         * merchants get `null`. `/v1/me` responses do not include this field.
+         * idempotency_key.anyOf[2] (Value): null. inventory_wait (Optional): {@link
          * SubscriptionInventoryWaitPreviousAttributes} or null. Renewal or prepaid delivery
          * waiting for stock. Buyers receive only started_at. inventory_wait.anyOf[1] (Value):
          * {@link SubscriptionInventoryWaitPreviousAttributes}. inventory_wait.anyOf[2] (Value):
@@ -15662,19 +15229,22 @@ export type SubscriptionDeliveryActionRequiredMerchantEvent = (Exclude<MerchantW
          * When the next prepaid delivery order is due, shifted by a timed pause. Null when the
          * subscription has an indefinite pause, no delivery is scheduled, or the subscription is
          * canceled. Format: date-time. Example: "2026-08-02T16:00:00Z". next_delivery_at.anyOf[2]
-         * (Value): null. next_retry_at (Optional): string or null. Recorded automatic payment
-         * retry time. Null when no retry time is available. next_retry_at.anyOf[1] (Value):
-         * string. Recorded automatic payment retry time. Null when no retry time is available.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". next_retry_at.anyOf[2] (Value):
-         * null. open_renewal_order_id (Optional): string or null. ID of the latest paid
-         * subscription order whose shipment has not been dispatched, including a signup order
-         * created by subscription billing. The order keeps its committed delivery destination
-         * after preference changes and cancellation. Absent when no such order exists.
-         * open_renewal_order_id.anyOf[1] (Value): string. ID of the latest paid subscription order
-         * whose shipment has not been dispatched, including a signup order created by subscription
-         * billing. The order keeps its committed delivery destination after preference changes and
-         * cancellation. Absent when no such order exists. Example:
-         * "ord_01KEZF7C0054GQKJ142A8X367A". open_renewal_order_id.anyOf[2] (Value): null.
+         * (Value): null. next_retry_at (Optional): string or null. When Flint next retries billing
+         * automatically: a failed payment's retry, a first payment's retry, a short retry after a
+         * temporary issue, or a retry after a Flint review or restriction (see billing_hold). Null
+         * when no automatic retry is scheduled. next_retry_at.anyOf[1] (Value): string. When Flint
+         * next retries billing automatically: a failed payment's retry, a first payment's retry, a
+         * short retry after a temporary issue, or a retry after a Flint review or restriction (see
+         * billing_hold). Null when no automatic retry is scheduled. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". next_retry_at.anyOf[2] (Value): null. open_renewal_order_id
+         * (Optional): string or null. ID of the latest paid subscription order whose shipment has
+         * not been dispatched, including a signup order created by subscription billing. The order
+         * keeps its committed delivery destination after preference changes and cancellation.
+         * Absent when no such order exists. open_renewal_order_id.anyOf[1] (Value): string. ID of
+         * the latest paid subscription order whose shipment has not been dispatched, including a
+         * signup order created by subscription billing. The order keeps its committed delivery
+         * destination after preference changes and cancellation. Absent when no such order exists.
+         * Example: "ord_01KEZF7C0054GQKJ142A8X367A". open_renewal_order_id.anyOf[2] (Value): null.
          * outstanding_money (Optional): {@link MoneyValuePreviousAttributes} or null. Unpaid
          * balance of the failed renewal order, including tax, shipping and discounts, after
          * payments and credits. Present only while status is past_due and a positive balance
@@ -15908,11 +15478,13 @@ export type SubscriptionDeliveryActionRequiredMerchantEvent = (Exclude<MerchantW
              */
             "billing_anchor_day"?: ((number) | (null));
             /**
-             * Why billing is delayed, with the first detection time. Flint retries automatically
-             * without starting payment recovery. Cleared when billing succeeds, the schedule is
-             * replaced, the subscription is paused or canceled, or a card decline starts payment
-             * recovery. Customer-session responses use a separate billing_hold shape with a
-             * buyer-safe reason. anyOf[1] (Value): {@link
+             * Why billing is delayed, and since when. Not a card decline: payment recovery hasn't
+             * started. When Flint retries on its own, next_retry_at holds the time. A short
+             * automatic retry after a temporary issue is not a billing hold: the subscription
+             * keeps its status, with next_retry_at set. Cleared when billing succeeds, the
+             * schedule is replaced, the subscription is paused or canceled, or a card decline
+             * starts payment recovery. Customer-session responses use a separate billing_hold
+             * shape with a buyer-safe reason. anyOf[1] (Value): {@link
              * SubscriptionBillingHoldPreviousAttributes}. anyOf[2] (Value): null.
              */
             "billing_hold"?: ((SubscriptionBillingHoldPreviousAttributes) | (null));
@@ -16184,14 +15756,6 @@ export type SubscriptionDeliveryActionRequiredMerchantEvent = (Exclude<MerchantW
              */
             "gift_recipient"?: ((SubscriptionGiftRecipientPreviousAttributes) | (null));
             /**
-             * Present and true when a positive renewal balance remains and the latest failed
-             * payment used a different saved card from the one currently bound. anyOf[1] (Value):
-             * boolean. Present and true when a positive renewal balance remains and the latest
-             * failed payment used a different saved card from the one currently bound. anyOf[2]
-             * (Value): null.
-             */
-            "has_replacement_renewal_card"?: ((boolean) | (null));
-            /**
              * The Idempotency-Key of the request that created this resource. `null` when that
              * request sent no key, Flint created the resource, the reader isn't the caller that
              * created it (another app install, a buyer, or the merchant reading an app's or
@@ -16289,10 +15853,14 @@ export type SubscriptionDeliveryActionRequiredMerchantEvent = (Exclude<MerchantW
              */
             "next_delivery_at"?: ((string) | (null));
             /**
-             * Recorded automatic payment retry time. Null when no retry time is available.
-             * anyOf[1] (Value): string. Recorded automatic payment retry time. Null when no retry
-             * time is available. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2]
-             * (Value): null.
+             * When Flint next retries billing automatically: a failed payment's retry, a first
+             * payment's retry, a short retry after a temporary issue, or a retry after a Flint
+             * review or restriction (see billing_hold). Null when no automatic retry is scheduled.
+             * anyOf[1] (Value): string. When Flint next retries billing automatically: a failed
+             * payment's retry, a first payment's retry, a short retry after a temporary issue, or
+             * a retry after a Flint review or restriction (see billing_hold). Null when no
+             * automatic retry is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             * anyOf[2] (Value): null.
              */
             "next_retry_at"?: ((string) | (null));
             /**
@@ -16743,8 +16311,8 @@ export type SubscriptionDeliveryMethodCounts = {
     /** ID of the delivery method. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0". */
     "delivery_method_id": string;
     /**
-     * Live subscriptions that use the method, by status. Delivery usage counts by stored status,
-     * with separate subsets for active subscriptions that are canceling or on billing hold.
+     * Live subscriptions that use the method, by status. Delivery usage counts by stored status.
+     * active includes subscriptions scheduled to cancel or on a billing hold.
      */
     "subscription_counts": SubscriptionCounts;
 };
@@ -16762,8 +16330,8 @@ export type SubscriptionDeliveryMethodImpact = {
     "mode": "delivery_method_update" | (string & {});
     /**
      * Of those, the subscriptions the edit would leave unable to use the method, by status.
-     * Delivery usage counts by stored status, with separate subsets for active subscriptions that
-     * are canceling or on billing hold.
+     * Delivery usage counts by stored status. active includes subscriptions scheduled to cancel or
+     * on a billing hold.
      */
     "no_longer_eligible_counts": SubscriptionCounts;
     /**
@@ -16775,8 +16343,7 @@ export type SubscriptionDeliveryMethodImpact = {
     "no_longer_eligible_reasons"?: Array<"eligibility_no_match" | "method_type_not_allowed" | (string & {})>;
     /**
      * Live subscriptions that use the method now, by status. Delivery usage counts by stored
-     * status, with separate subsets for active subscriptions that are canceling or on billing
-     * hold.
+     * status. active includes subscriptions scheduled to cancel or on a billing hold.
      */
     "subscription_counts": SubscriptionCounts;
 };
@@ -18072,3 +17639,8078 @@ export type SubscriptionDeliveryPauseUpcomingInstalledMerchantsEvent = (Exclude<
         "sandbox_id"?: string;
     });
 });
+/**
+ * The `subscription.delivery_pause_upcoming` webhook payload for the `merchant` event source.
+ * Fields shared by merchant webhook payloads.
+ */
+export type SubscriptionDeliveryPauseUpcomingMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  actor (Optional): {@link ReturnActor}. Who caused this event, captured when the change
+     * commits. Omitted when the event predates actor attribution or attribution is unavailable.
+     * Who performed a return action: a buyer, merchant, integration, or the system, with an
+     * optional ID. object (Required): {@link WebhookSubscription}. The resource snapshot, without
+     * expansions. Webhooks omit no additional fields.
+     */
+    "data"?: {
+        /**
+         * Who caused this event, captured when the change commits. Omitted when the event predates
+         * actor attribution or attribution is unavailable. Who performed a return action: a buyer,
+         * merchant, integration, or the system, with an optional ID.
+         */
+        "actor"?: ReturnActor;
+        /** The resource snapshot, without expansions. Webhooks omit no additional fields. */
+        "object": WebhookSubscription;
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "subscription.delivery_pause_upcoming". */
+    "event_type"?: "subscription.delivery_pause_upcoming";
+});
+export type SubscriptionDeliveryPreviousAttributes = {
+    /**
+     * Address verification result stored for the destination. Omitted when none is stored.
+     * anyOf[1] (Value): {@link SubscriptionAddressVerificationPreviousAttributes}. anyOf[2]
+     * (Value): null.
+     */
+    "address_verification"?: ((SubscriptionAddressVerificationPreviousAttributes) | (null));
+    /**
+     * Summary of the saved delivery method. anyOf[1] (Value): {@link
+     * SubscriptionDeliveryMethodSummaryPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "delivery_method"?: ((SubscriptionDeliveryMethodSummaryPreviousAttributes) | (null));
+    /**
+     * ID of the delivery method for future deliveries. Flint prices it again for each renewal.
+     * anyOf[1] (Value): string. ID of the delivery method for future deliveries. Flint prices it
+     * again for each renewal. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0". anyOf[2] (Value): null.
+     */
+    "delivery_method_id"?: ((string) | (null));
+    /**
+     * Version of the subscription's saved delivery preference. anyOf[1] (Value): integer. Version
+     * of the subscription's saved delivery preference. Format: uint64. minimum: 0. anyOf[2]
+     * (Value): null.
+     */
+    "delivery_version"?: ((number) | (null));
+    /**
+     * Where future deliveries go. anyOf[1] (Value): {@link
+     * SubscriptionServiceLocationPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "destination"?: ((SubscriptionServiceLocationPreviousAttributes) | (null));
+    /**
+     * Who receives the deliveries. Omitted when no recipient was saved. anyOf[1] (Value): {@link
+     * DeliveryRecipientResourcePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "recipient"?: ((DeliveryRecipientResourcePreviousAttributes) | (null));
+    /**
+     * Delivery price for one delivery with the saved method and destination. Omitted when Flint
+     * can't price the method now. For a quoted method, the most recently paid shipping amount
+     * replaces it once one exists. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+     * anyOf[2] (Value): null.
+     */
+    "shipping_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * How the method delivers the items. Value enum: "shipment", "local_delivery". anyOf[1]
+     * (Value): string. How the method delivers the items. Value enum: "shipment",
+     * "local_delivery". anyOf[2] (Value): null.
+     */
+    "type"?: (("shipment" | "local_delivery" | (string & {})) | (null));
+    /**
+     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "updated_at"?: ((string) | (null));
+    /**
+     * Who last changed the delivery preference. Omitted until the preference changes after
+     * creation. Pairs with updated_at. Value enum: "buyer", "merchant", "migration". anyOf[1]
+     * (Value): string. Who last changed the delivery preference. Omitted until the preference
+     * changes after creation. Pairs with updated_at. Value enum: "buyer", "merchant", "migration".
+     * anyOf[2] (Value): null.
+     */
+    "updated_by"?: (("buyer" | "merchant" | "migration" | (string & {})) | (null));
+};
+/**
+ * The delivery preference to set on a subscription: delivery method, type, destination, and
+ * recipient.
+ */
+export type SubscriptionDeliveryRequest = {
+    /**
+     * ID of the delivery method to use. The subscription's plan must offer it. minLength: 1.
+     * pattern: ^dmet_[0-9A-HJKMNP-TV-Z]{26}$. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
+     */
+    "delivery_method_id": string;
+    /**
+     * Where to deliver future shipments. Where to deliver a subscription: a saved customer address
+     * by ID, or a new address.
+     */
+    "destination": SubscriptionServiceLocationRequest;
+    /**
+     * Who receives the deliveries. Recipient details you supply with a delivery selection or
+     * subscription delivery: optional `name`, `email`, and `phone`.
+     */
+    "recipient"?: DeliverySelectionRecipientRequest;
+    /**
+     * How the method delivers the items. Must match the method's type. Value enum: "shipment",
+     * "local_delivery".
+     */
+    "type": "shipment" | "local_delivery" | (string & {});
+};
+/**
+ * The delivery preference to set on a subscription: delivery method, type, destination, and
+ * recipient.
+ */
+export type SubscriptionDeliveryRequestInput = {
+    /**
+     * ID of the delivery method to use. The subscription's plan must offer it. minLength: 1.
+     * pattern: ^dmet_[0-9A-HJKMNP-TV-Z]{26}$. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
+     */
+    "delivery_method_id": string;
+    /**
+     * Where to deliver future shipments. Where to deliver a subscription: a saved customer address
+     * by ID, or a new address.
+     */
+    "destination": SubscriptionDeliveryDestinationRequestInput;
+    /**
+     * Who receives the deliveries. Recipient details you supply with a delivery selection or
+     * subscription delivery: optional `name`, `email`, and `phone`.
+     */
+    "recipient"?: DeliverySelectionRecipientRequestInput;
+    /**
+     * How the method delivers the items. Must match the method's type. Value enum: "shipment",
+     * "local_delivery".
+     */
+    "type": "shipment" | "local_delivery";
+};
+export type SubscriptionDeliveryUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "actor"?: ReturnActor;
+        "object": WebhookSubscription;
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "billing_anchor_day"?: ((number) | (null));
+            "billing_hold"?: ((SubscriptionBillingHoldPreviousAttributes) | (null));
+            "billing_interval"?: (("daily" | "weekly" | "monthly" | "yearly" | (string & {})) | (null));
+            "billing_interval_count"?: ((number) | (null));
+            "billing_interval_options"?: ((Array<SubscriptionIntervalOptionPreviousAttributes>) | (null));
+            "billing_schedule_owner"?: (("flint" | "external" | (string & {})) | (null));
+            "billing_schedule_waiting_started_at"?: ((string) | (null));
+            "cancel_at_period_end"?: ((boolean) | (null));
+            "canceled_at"?: ((string) | (null));
+            "cancellation_details"?: ((SubscriptionCancellationDetailsPreviousAttributes) | (null));
+            "cancellation_reason"?: (("buyer"
+                | "merchant"
+                | "integration"
+                | "payment_failed"
+                | "other"
+                | "end_after_reached"
+                | "signup_order_refunded"
+                | (string & {}))
+                | (null));
+            "checkout_session_id"?: ((string) | (null));
+            "client_reference"?: ((string) | (null));
+            "completed_cycles"?: ((number) | (null));
+            "contract_end_at"?: ((string) | (null));
+            "contract_start_at"?: ((string) | (null));
+            "created_at"?: ((string) | (null));
+            "current_period_end_at"?: ((string) | (null));
+            "current_period_start_at"?: ((string) | (null));
+            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
+            "customer_id"?: ((string) | (null));
+            "deliveries_per_period"?: ((number) | (null));
+            "delivery"?: ((SubscriptionDeliveryPreviousAttributes) | (null));
+            "delivery_hold"?: ((SubscriptionDeliveryHoldPreviousAttributes) | (null));
+            "delivery_interval"?: (("daily" | "weekly" | "monthly" | "yearly" | null | (string & {})) | (null));
+            "delivery_interval_count"?: ((number) | (null));
+            "early_termination_fee_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "end_after"?: (((((SubscriptionEndAfterPreviousAttributes) | (null) | (unknown)))) | (null) | (unknown));
+            "expires_at"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "gift_recipient"?: ((SubscriptionGiftRecipientPreviousAttributes) | (null));
+            "idempotency_key"?: ((string) | (null));
+            "inventory_wait"?: ((SubscriptionInventoryWaitPreviousAttributes) | (null));
+            "is_awaiting_billing_schedule"?: ((boolean) | (null));
+            "last_payment_error"?: ((PaymentErrorSummaryPreviousAttributes) | (null));
+            "line_items"?: ((Array<SubscriptionLineItemPreviousAttributes>) | (null));
+            "merchant_id"?: ((string) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "missed_billing_at"?: ((string) | (null));
+            "next_billing_at"?: ((string) | (null));
+            "next_delivery_at"?: ((string) | (null));
+            "next_retry_at"?: ((string) | (null));
+            "open_renewal_order_id"?: ((string) | (null));
+            "outstanding_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "pause_reason"?: (("buyer" | "delivery_action_required" | "merchant" | "payment_failed" | (string & {})) | (null));
+            "paused_at"?: ((string) | (null));
+            "paused_delivery_hold"?: ((SubscriptionPausedDeliveryHoldPreviousAttributes) | (null));
+            "payment_link_id"?: ((string) | (null));
+            "payment_method"?: ((ExpandedPaymentMethodSummaryPreviousAttributes) | (null));
+            "payment_method_due_at"?: ((string) | (null));
+            "payment_method_id"?: ((string) | (null));
+            "platform_fee_rule"?: ((PlatformFeeRulePreviousAttributes) | (null));
+            "promotions"?: ((Array<SubscriptionPromotionPreviousAttributes>) | (null));
+            "prorate_first_period"?: ((boolean) | (null));
+            "recurring_subtotal_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "remaining_cycles"?: ((number) | (null));
+            "remaining_prepaid_deliveries"?: ((number) | (null));
+            "resume_requested_at"?: ((string) | (null));
+            "scheduled_cancel_at"?: ((string) | (null));
+            "scheduled_plan_change"?: ((SubscriptionScheduledPlanChangePreviousAttributes) | (null));
+            "scheduled_promotions"?: ((Array<SubscriptionPromotionPreviousAttributes>) | (null));
+            "scheduled_resume_at"?: ((string) | (null));
+            "service_location"?: ((SubscriptionServiceLocationPreviousAttributes) | (null));
+            "starts_at"?: ((string) | (null));
+            "status"?: (("trialing"
+                | "active"
+                | "paused"
+                | "past_due"
+                | "canceled"
+                | "incomplete"
+                | "scheduled"
+                | (string & {}))
+                | (null));
+            "subscription_id"?: ((string) | (null));
+            "subscription_plan"?: ((ExpandedSubscriptionPlanSummaryPreviousAttributes) | (null));
+            "subscription_plan_id"?: ((string) | (null));
+            "supported_actions"?: ((Array<"cancel"
+                | "pause"
+                | "resume"
+                | "skip_cycle"
+                | "renew"
+                | "change_plan"
+                | "change_quantity"
+                | (string & {})>)
+                | (null));
+            "tax"?: ((SubscriptionTaxPreviousAttributes) | (null));
+            "terms_type"?: (("subscription_plan" | "subscription_offer" | (string & {})) | (null));
+            "test_clock_id"?: ((string) | (null));
+            "trial_end_at"?: ((string) | (null));
+            "upcoming_delivery_hold"?: ((SubscriptionUpcomingDeliveryHoldPreviousAttributes) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "subscription.delivery_updated";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "actor"?: ReturnActor;
+        "object": WebhookSubscription;
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "billing_anchor_day"?: ((number) | (null));
+            "billing_hold"?: ((SubscriptionBillingHoldPreviousAttributes) | (null));
+            "billing_interval"?: (("daily" | "weekly" | "monthly" | "yearly" | (string & {})) | (null));
+            "billing_interval_count"?: ((number) | (null));
+            "billing_interval_options"?: ((Array<SubscriptionIntervalOptionPreviousAttributes>) | (null));
+            "billing_schedule_owner"?: (("flint" | "external" | (string & {})) | (null));
+            "billing_schedule_waiting_started_at"?: ((string) | (null));
+            "cancel_at_period_end"?: ((boolean) | (null));
+            "canceled_at"?: ((string) | (null));
+            "cancellation_details"?: ((SubscriptionCancellationDetailsPreviousAttributes) | (null));
+            "cancellation_reason"?: (("buyer"
+                | "merchant"
+                | "integration"
+                | "payment_failed"
+                | "other"
+                | "end_after_reached"
+                | "signup_order_refunded"
+                | (string & {}))
+                | (null));
+            "checkout_session_id"?: ((string) | (null));
+            "client_reference"?: ((string) | (null));
+            "completed_cycles"?: ((number) | (null));
+            "contract_end_at"?: ((string) | (null));
+            "contract_start_at"?: ((string) | (null));
+            "created_at"?: ((string) | (null));
+            "current_period_end_at"?: ((string) | (null));
+            "current_period_start_at"?: ((string) | (null));
+            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
+            "customer_id"?: ((string) | (null));
+            "deliveries_per_period"?: ((number) | (null));
+            "delivery"?: ((SubscriptionDeliveryPreviousAttributes) | (null));
+            "delivery_hold"?: ((SubscriptionDeliveryHoldPreviousAttributes) | (null));
+            "delivery_interval"?: (("daily" | "weekly" | "monthly" | "yearly" | null | (string & {})) | (null));
+            "delivery_interval_count"?: ((number) | (null));
+            "early_termination_fee_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "end_after"?: (((((SubscriptionEndAfterPreviousAttributes) | (null) | (unknown)))) | (null) | (unknown));
+            "expires_at"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "gift_recipient"?: ((SubscriptionGiftRecipientPreviousAttributes) | (null));
+            "idempotency_key"?: ((string) | (null));
+            "inventory_wait"?: ((SubscriptionInventoryWaitPreviousAttributes) | (null));
+            "is_awaiting_billing_schedule"?: ((boolean) | (null));
+            "last_payment_error"?: ((PaymentErrorSummaryPreviousAttributes) | (null));
+            "line_items"?: ((Array<SubscriptionLineItemPreviousAttributes>) | (null));
+            "merchant_id"?: ((string) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "missed_billing_at"?: ((string) | (null));
+            "next_billing_at"?: ((string) | (null));
+            "next_delivery_at"?: ((string) | (null));
+            "next_retry_at"?: ((string) | (null));
+            "open_renewal_order_id"?: ((string) | (null));
+            "outstanding_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "pause_reason"?: (("buyer" | "delivery_action_required" | "merchant" | "payment_failed" | (string & {})) | (null));
+            "paused_at"?: ((string) | (null));
+            "paused_delivery_hold"?: ((SubscriptionPausedDeliveryHoldPreviousAttributes) | (null));
+            "payment_link_id"?: ((string) | (null));
+            "payment_method"?: ((ExpandedPaymentMethodSummaryPreviousAttributes) | (null));
+            "payment_method_due_at"?: ((string) | (null));
+            "payment_method_id"?: ((string) | (null));
+            "platform_fee_rule"?: ((PlatformFeeRulePreviousAttributes) | (null));
+            "promotions"?: ((Array<SubscriptionPromotionPreviousAttributes>) | (null));
+            "prorate_first_period"?: ((boolean) | (null));
+            "recurring_subtotal_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "remaining_cycles"?: ((number) | (null));
+            "remaining_prepaid_deliveries"?: ((number) | (null));
+            "resume_requested_at"?: ((string) | (null));
+            "scheduled_cancel_at"?: ((string) | (null));
+            "scheduled_plan_change"?: ((SubscriptionScheduledPlanChangePreviousAttributes) | (null));
+            "scheduled_promotions"?: ((Array<SubscriptionPromotionPreviousAttributes>) | (null));
+            "scheduled_resume_at"?: ((string) | (null));
+            "service_location"?: ((SubscriptionServiceLocationPreviousAttributes) | (null));
+            "starts_at"?: ((string) | (null));
+            "status"?: (("trialing"
+                | "active"
+                | "paused"
+                | "past_due"
+                | "canceled"
+                | "incomplete"
+                | "scheduled"
+                | (string & {}))
+                | (null));
+            "subscription_id"?: ((string) | (null));
+            "subscription_plan"?: ((ExpandedSubscriptionPlanSummaryPreviousAttributes) | (null));
+            "subscription_plan_id"?: ((string) | (null));
+            "supported_actions"?: ((Array<"cancel"
+                | "pause"
+                | "resume"
+                | "skip_cycle"
+                | "renew"
+                | "change_plan"
+                | "change_quantity"
+                | (string & {})>)
+                | (null));
+            "tax"?: ((SubscriptionTaxPreviousAttributes) | (null));
+            "terms_type"?: (("subscription_plan" | "subscription_offer" | (string & {})) | (null));
+            "test_clock_id"?: ((string) | (null));
+            "trial_end_at"?: ((string) | (null));
+            "upcoming_delivery_hold"?: ((SubscriptionUpcomingDeliveryHoldPreviousAttributes) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "subscription.delivery_updated";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "subscription.delivery_updated";
+});
+/**
+ * The `subscription.delivery_updated` webhook payload for the `installed_merchants` event source.
+ * Fields shared by partner webhook payloads.
+ */
+export type SubscriptionDeliveryUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  actor (Optional): {@link ReturnActor}. Who caused this event, captured when the change
+     * commits. Omitted when the event predates actor attribution or attribution is unavailable.
+     * Who performed a return action: a buyer, merchant, integration, or the system, with an
+     * optional ID. object (Required): {@link WebhookSubscription}. The resource snapshot, without
+     * expansions. Webhooks omit no additional fields. previous_attributes (Optional): object.
+     * Previous values of changed top-level fields in data.object, at this delivery's API version.
+     * Nested changes include the whole previous top-level value. A value is null when the field
+     * was absent before the change. Omitted when Flint did not record the previous state,
+     * including synthetic test events. previous_attributes.billing_anchor_day (Optional): integer
+     * or null. UTC day of the month used for monthly and yearly billing. Applies only to
+     * Flint-owned schedules. previous_attributes.billing_anchor_day.anyOf[1] (Value): integer. UTC
+     * day of the month used for monthly and yearly billing. Applies only to Flint-owned schedules.
+     * Format: int32. minimum: 1. maximum: 31. previous_attributes.billing_anchor_day.anyOf[2]
+     * (Value): null. previous_attributes.billing_hold (Optional): {@link
+     * SubscriptionBillingHoldPreviousAttributes} or null. Why billing is delayed, and since when.
+     * Not a card decline: payment recovery hasn't started. When Flint retries on its own,
+     * next_retry_at holds the time. A short automatic retry after a temporary issue is not a
+     * billing hold: the subscription keeps its status, with next_retry_at set. Cleared when
+     * billing succeeds, the schedule is replaced, the subscription is paused or canceled, or a
+     * card decline starts payment recovery. Customer-session responses use a separate billing_hold
+     * shape with a buyer-safe reason. previous_attributes.billing_hold.anyOf[1] (Value): {@link
+     * SubscriptionBillingHoldPreviousAttributes}. previous_attributes.billing_hold.anyOf[2]
+     * (Value): null. previous_attributes.billing_interval (Optional): string or null. How often
+     * the subscription bills now. Read with billing_interval_count: monthly with a count of 3
+     * bills quarterly. A change applies from the next renewal that has not been paid;
+     * next_billing_at does not move. Value enum: "daily", "weekly", "monthly", "yearly".
+     * previous_attributes.billing_interval.anyOf[1] (Value): string. How often the subscription
+     * bills now. Read with billing_interval_count: monthly with a count of 3 bills quarterly. A
+     * change applies from the next renewal that has not been paid; next_billing_at does not move.
+     * Value enum: "daily", "weekly", "monthly", "yearly".
+     * previous_attributes.billing_interval.anyOf[2] (Value): null.
+     * previous_attributes.billing_interval_count (Optional): integer or null. Number of
+     * billing_interval units between charges. Changes with billing_interval.
+     * previous_attributes.billing_interval_count.anyOf[1] (Value): integer. Number of
+     * billing_interval units between charges. Changes with billing_interval. Format: int32.
+     * previous_attributes.billing_interval_count.anyOf[2] (Value): null.
+     * previous_attributes.billing_interval_options (Optional): Array of {@link
+     * SubscriptionIntervalOptionPreviousAttributes} or null. Billing interval and count pairs the
+     * subscription can switch to. For a subscription on a plan, they follow the plan's current
+     * billing_interval_options. A subscription that came from an offer keeps the pairs the offer
+     * had at signup. Prices of lines that ship are per delivery. Each option charges for all
+     * deliveries in its period. Changing the interval does not change the per-delivery price.
+     * previous_attributes.billing_interval_options.anyOf[1] (Value): Array of {@link
+     * SubscriptionIntervalOptionPreviousAttributes}. Billing interval and count pairs the
+     * subscription can switch to. For a subscription on a plan, they follow the plan's current
+     * billing_interval_options. A subscription that came from an offer keeps the pairs the offer
+     * had at signup. Prices of lines that ship are per delivery. Each option charges for all
+     * deliveries in its period. Changing the interval does not change the per-delivery price.
+     * maxItems: 12. uniqueItems: true. previous_attributes.billing_interval_options.anyOf[1][]
+     * (Value): {@link SubscriptionIntervalOptionPreviousAttributes}.
+     * previous_attributes.billing_interval_options.anyOf[2] (Value): null.
+     * previous_attributes.billing_schedule_owner (Optional): string or null. Who supplies billing
+     * dates: flint advances the schedule after each paid renewal; external uses dates you supply.
+     * Change it with billing_schedule on PATCH /v1/subscriptions/{subscription_id}. Value enum:
+     * "flint", "external". previous_attributes.billing_schedule_owner.anyOf[1] (Value): string.
+     * Who supplies billing dates: flint advances the schedule after each paid renewal; external
+     * uses dates you supply. Change it with billing_schedule on PATCH
+     * /v1/subscriptions/{subscription_id}. Value enum: "flint", "external".
+     * previous_attributes.billing_schedule_owner.anyOf[2] (Value): null.
+     * previous_attributes.billing_schedule_waiting_started_at (Optional): string or null. RFC3339
+     * timestamp. previous_attributes.billing_schedule_waiting_started_at.anyOf[1] (Value): string.
+     * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.billing_schedule_waiting_started_at.anyOf[2] (Value): null.
+     * previous_attributes.cancel_at_period_end (Optional): boolean or null. True when the
+     * subscription is scheduled to cancel at scheduled_cancel_at. Schedule with POST
+     * /v1/subscriptions/{subscription_id}/cancel; undo with PATCH and cancel_at_period_end false.
+     * previous_attributes.cancel_at_period_end.anyOf[1] (Value): boolean. True when the
+     * subscription is scheduled to cancel at scheduled_cancel_at. Schedule with POST
+     * /v1/subscriptions/{subscription_id}/cancel; undo with PATCH and cancel_at_period_end false.
+     * previous_attributes.cancel_at_period_end.anyOf[2] (Value): null.
+     * previous_attributes.canceled_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.canceled_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.canceled_at.anyOf[2]
+     * (Value): null. previous_attributes.cancellation_details (Optional): {@link
+     * SubscriptionCancellationDetailsPreviousAttributes} or null. Who asked to cancel, when, and
+     * why. Present once a cancellation is requested, whether it takes effect at the end of the
+     * billing period or right away. Omitted when no one asked, and removed when a scheduled
+     * cancellation is undone. See cancellation_reason for voluntary and payment-related
+     * cancellations. previous_attributes.cancellation_details.anyOf[1] (Value): {@link
+     * SubscriptionCancellationDetailsPreviousAttributes}.
+     * previous_attributes.cancellation_details.anyOf[2] (Value): null.
+     * previous_attributes.cancellation_reason (Optional): string or null. Why the subscription is
+     * canceled or scheduled to cancel. Uses signup_order_refunded when an automatic inventory
+     * refund fully refunds the signup order, end_after_reached when the automatic ending agreement
+     * is reached, cancellation_details.requested_by when recorded, payment_failed for other
+     * canceled subscriptions without a requester, and other for a scheduled cancellation without a
+     * requester. Omitted otherwise. Value enum: "buyer", "merchant", "integration",
+     * "payment_failed", "other", "end_after_reached", "signup_order_refunded".
+     * previous_attributes.cancellation_reason.anyOf[1] (Value): string. Why the subscription is
+     * canceled or scheduled to cancel. Uses signup_order_refunded when an automatic inventory
+     * refund fully refunds the signup order, end_after_reached when the automatic ending agreement
+     * is reached, cancellation_details.requested_by when recorded, payment_failed for other
+     * canceled subscriptions without a requester, and other for a scheduled cancellation without a
+     * requester. Omitted otherwise. Value enum: "buyer", "merchant", "integration",
+     * "payment_failed", "other", "end_after_reached", "signup_order_refunded".
+     * previous_attributes.cancellation_reason.anyOf[2] (Value): null.
+     * previous_attributes.checkout_session_id (Optional): string or null. ID of the checkout
+     * session that created this subscription. Null when the subscription was created directly or
+     * before Flint recorded this link. previous_attributes.checkout_session_id.anyOf[1] (Value):
+     * string. ID of the checkout session that created this subscription. Null when the
+     * subscription was created directly or before Flint recorded this link. Example:
+     * "cs_01KEZF7C004JRWFW43H037MQRN". previous_attributes.checkout_session_id.anyOf[2] (Value):
+     * null. previous_attributes.client_reference (Optional): string or null. The signup order's
+     * client_reference, copied when Flint creates the subscription. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * previous_attributes.client_reference.anyOf[1] (Value): string. The signup order's
+     * client_reference, copied when Flint creates the subscription. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * minLength: 1. maxLength: 255. previous_attributes.client_reference.anyOf[2] (Value): null.
+     * previous_attributes.completed_cycles (Optional): integer or null. Billing cycles charged so
+     * far, including cycles imported with `billing_start.completed_cycles`. The next renewal
+     * order's `subscription_cycle` is this number plus one.
+     * previous_attributes.completed_cycles.anyOf[1] (Value): integer. Billing cycles charged so
+     * far, including cycles imported with `billing_start.completed_cycles`. The next renewal
+     * order's `subscription_cycle` is this number plus one. Format: uint64. minimum: 0.
+     * previous_attributes.completed_cycles.anyOf[2] (Value): null.
+     * previous_attributes.contract_end_at (Optional): string or null. When the recorded contract
+     * term ends. Does not move when the subscription pauses or changes plan. Flint does not stop
+     * the buyer from canceling earlier. previous_attributes.contract_end_at.anyOf[1] (Value):
+     * string. When the recorded contract term ends. Does not move when the subscription pauses or
+     * changes plan. Flint does not stop the buyer from canceling earlier. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z". previous_attributes.contract_end_at.anyOf[2] (Value): null.
+     * previous_attributes.contract_start_at (Optional): string or null. When the recorded contract
+     * term started. Does not move when the subscription pauses or changes plan.
+     * previous_attributes.contract_start_at.anyOf[1] (Value): string. When the recorded contract
+     * term started. Does not move when the subscription pauses or changes plan. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z". previous_attributes.contract_start_at.anyOf[2] (Value):
+     * null. previous_attributes.created_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
+     * null. previous_attributes.current_period_end_at (Optional): string or null. RFC3339
+     * timestamp. previous_attributes.current_period_end_at.anyOf[1] (Value): string. RFC3339
+     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.current_period_end_at.anyOf[2] (Value): null.
+     * previous_attributes.current_period_start_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.current_period_start_at.anyOf[1] (Value): string. RFC3339 timestamp.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.current_period_start_at.anyOf[2] (Value): null.
+     * previous_attributes.customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes}
+     * or null. Present only when `expand` includes `customer`; `null` when expanded and there is
+     * no related customer. previous_attributes.customer.anyOf[1] (Value): {@link
+     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
+     * null. previous_attributes.customer_id (Optional): string or null. The customer this
+     * subscription bills. previous_attributes.customer_id.anyOf[1] (Value): string. The customer
+     * this subscription bills. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     * previous_attributes.customer_id.anyOf[2] (Value): null.
+     * previous_attributes.deliveries_per_period (Optional): integer or null. Deliveries paid for
+     * by one billing period, from 1 to 24. One when no separate delivery cadence is set. Prices of
+     * lines that ship are per delivery. previous_attributes.deliveries_per_period.anyOf[1]
+     * (Value): integer. Deliveries paid for by one billing period, from 1 to 24. One when no
+     * separate delivery cadence is set. Prices of lines that ship are per delivery. Format: int32.
+     * minimum: 1. maximum: 24. previous_attributes.deliveries_per_period.anyOf[2] (Value): null.
+     * previous_attributes.delivery (Optional): {@link SubscriptionDeliveryPreviousAttributes} or
+     * null. Saved delivery preference with the current delivery method display. Write responses
+     * use the same display as GET: fixed shipping reflects the current method configuration, and
+     * quoted shipping shows the last paid shipping amount when available.
+     * previous_attributes.delivery.anyOf[1] (Value): {@link
+     * SubscriptionDeliveryPreviousAttributes}. previous_attributes.delivery.anyOf[2] (Value):
+     * null. previous_attributes.delivery_hold (Optional): {@link
+     * SubscriptionDeliveryHoldPreviousAttributes} or null. Current delivery issue that blocks
+     * collection. Mutually exclusive with upcoming_delivery_hold.
+     * previous_attributes.delivery_hold.anyOf[1] (Value): {@link
+     * SubscriptionDeliveryHoldPreviousAttributes}. previous_attributes.delivery_hold.anyOf[2]
+     * (Value): null. previous_attributes.delivery_interval (Optional): string or null. Delivery
+     * cadence frozen from the plan. Null when no separate delivery cadence is set; one delivery is
+     * made per billing period. Value enum: "daily", "weekly", "monthly", "yearly", null.
+     * previous_attributes.delivery_interval.anyOf[1] (Value): string. Delivery cadence frozen from
+     * the plan. Null when no separate delivery cadence is set; one delivery is made per billing
+     * period. Value enum: "daily", "weekly", "monthly", "yearly", null.
+     * previous_attributes.delivery_interval.anyOf[2] (Value): null.
+     * previous_attributes.delivery_interval_count (Optional): integer or null. Number of delivery
+     * intervals between deliveries. Null when no separate delivery cadence is set.
+     * previous_attributes.delivery_interval_count.anyOf[1] (Value): integer. Number of delivery
+     * intervals between deliveries. Null when no separate delivery cadence is set. Format: int32.
+     * minimum: 1. previous_attributes.delivery_interval_count.anyOf[2] (Value): null.
+     * previous_attributes.early_termination_fee_money (Optional): {@link
+     * MoneyValuePreviousAttributes} or null. The fee in the recorded contract terms. Present
+     * whenever those terms include a fee. It applies only to a cancellation before
+     * contract_end_at. Flint never charges it. Later plan changes do not change this fee.
+     * previous_attributes.early_termination_fee_money.anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. previous_attributes.early_termination_fee_money.anyOf[2]
+     * (Value): null. previous_attributes.end_after (Optional): ({@link
+     * SubscriptionEndAfterPreviousAttributes} or null) or null. Recorded automatic end condition.
+     * Null when no automatic end is set. Cycles count charged billing periods, including imported
+     * completed_cycles. Pauses and skips do not use cycles. Already-paid prepaid deliveries
+     * continue on their shifted dates, even beyond the end date, and cancellation waits for the
+     * last remaining delivery. Skipping defers a delivery without consuming its entitlement.
+     * Ending never refunds. previous_attributes.end_after.anyOf[1] (Value): ({@link
+     * SubscriptionEndAfterPreviousAttributes} or null). Recorded automatic end condition. Null
+     * when no automatic end is set. Cycles count charged billing periods, including imported
+     * completed_cycles. Pauses and skips do not use cycles. Already-paid prepaid deliveries
+     * continue on their shifted dates, even beyond the end date, and cancellation waits for the
+     * last remaining delivery. Skipping defers a delivery without consuming its entitlement.
+     * Ending never refunds. previous_attributes.end_after.anyOf[1].anyOf[1] (Value): {@link
+     * SubscriptionEndAfterPreviousAttributes}. The subscription's automatic end condition,
+     * measured by charged billing cycles or a saved local calendar date.
+     * previous_attributes.end_after.anyOf[1].anyOf[2] (Value): null.
+     * previous_attributes.end_after.anyOf[2] (Value): null. previous_attributes.expires_at
+     * (Optional): string or null. Projected end under the current schedule and committed plan
+     * changes, including an earlier scheduled cancellation. A date limit preserves already-paid
+     * entitlement without requiring a future charge schedule. A reached cycle limit uses the last
+     * paid period end, or current_period_end_at when no paid history exists; that fallback
+     * includes any skip or pause extension. A cycle limit with cycles left needs a future charge
+     * schedule unless a known scheduled cancellation determines the end. Paid deliveries extend
+     * the end to the last paid delivery when it is later. An indefinite pause with paid deliveries
+     * owed makes the end unknown. Null when the end cannot be determined or the subscription is
+     * canceled. previous_attributes.expires_at.anyOf[1] (Value): string. Projected end under the
+     * current schedule and committed plan changes, including an earlier scheduled cancellation. A
+     * date limit preserves already-paid entitlement without requiring a future charge schedule. A
+     * reached cycle limit uses the last paid period end, or current_period_end_at when no paid
+     * history exists; that fallback includes any skip or pause extension. A cycle limit with
+     * cycles left needs a future charge schedule unless a known scheduled cancellation determines
+     * the end. Paid deliveries extend the end to the last paid delivery when it is later. An
+     * indefinite pause with paid deliveries owed makes the end unknown. Null when the end cannot
+     * be determined or the subscription is canceled. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.expires_at.anyOf[2] (Value): null.
+     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
+     * identifier for this resource in an external system.
+     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
+     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
+     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
+     * previous_attributes.gift_recipient (Optional): {@link
+     * SubscriptionGiftRecipientPreviousAttributes} or null. Who receives the gift, when this is a
+     * gift subscription. customer_id stays the purchaser. Flint clears it when the subscription
+     * ends and when the purchaser's data is erased. Null when the subscription isn't a gift.
+     * previous_attributes.gift_recipient.anyOf[1] (Value): {@link
+     * SubscriptionGiftRecipientPreviousAttributes}. previous_attributes.gift_recipient.anyOf[2]
+     * (Value): null. previous_attributes.idempotency_key (Optional): string or null. The
+     * Idempotency-Key of the request that created this resource. `null` when that request sent no
+     * key, Flint created the resource, the reader isn't the caller that created it (another app
+     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
+     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
+     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
+     * find a key that a replay returns as `null`, read the resource. Buyer sessions on routes
+     * shared with merchants get `null`. `/v1/me` responses do not include this field.
+     * previous_attributes.idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the
+     * request that created this resource. `null` when that request sent no key, Flint created the
+     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
+     * merchant reading an app's or buyer's record), or the caller that created an older record is
+     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
+     * replayed responses and webhook events, can return `null`. To find a key that a replay
+     * returns as `null`, read the resource. Buyer sessions on routes shared with merchants get
+     * `null`. `/v1/me` responses do not include this field.
+     * previous_attributes.idempotency_key.anyOf[2] (Value): null.
+     * previous_attributes.inventory_wait (Optional): {@link
+     * SubscriptionInventoryWaitPreviousAttributes} or null. Renewal or prepaid delivery waiting
+     * for stock. Buyers receive only started_at. previous_attributes.inventory_wait.anyOf[1]
+     * (Value): {@link SubscriptionInventoryWaitPreviousAttributes}.
+     * previous_attributes.inventory_wait.anyOf[2] (Value): null.
+     * previous_attributes.is_awaiting_billing_schedule (Optional): boolean or null. True while an
+     * active or trialing subscription on an external billing schedule has no next billing date.
+     * previous_attributes.is_awaiting_billing_schedule.anyOf[1] (Value): boolean. True while an
+     * active or trialing subscription on an external billing schedule has no next billing date.
+     * previous_attributes.is_awaiting_billing_schedule.anyOf[2] (Value): null.
+     * previous_attributes.last_payment_error (Optional): {@link
+     * PaymentErrorSummaryPreviousAttributes} or null. Latest renewal payment failure while
+     * past_due. Omitted when the failed payment used a previous saved card. Buyer responses omit
+     * merchant remediation and sensitive decline signals.
+     * previous_attributes.last_payment_error.anyOf[1] (Value): {@link
+     * PaymentErrorSummaryPreviousAttributes}. previous_attributes.last_payment_error.anyOf[2]
+     * (Value): null. previous_attributes.line_items (Optional): Array of {@link
+     * SubscriptionLineItemPreviousAttributes} or null. What each renewal bills. Plan edits do not
+     * change it. Adding, changing or swapping a line takes that variant's current catalog price,
+     * which then stays until the line changes again. previous_attributes.line_items.anyOf[1]
+     * (Value): Array of {@link SubscriptionLineItemPreviousAttributes}. What each renewal bills.
+     * Plan edits do not change it. Adding, changing or swapping a line takes that variant's
+     * current catalog price, which then stays until the line changes again.
+     * previous_attributes.line_items.anyOf[1][] (Value): {@link
+     * SubscriptionLineItemPreviousAttributes}. previous_attributes.line_items.anyOf[2] (Value):
+     * null. previous_attributes.merchant_id (Optional): string or null. ID of the merchant this
+     * resource belongs to. previous_attributes.merchant_id.anyOf[1] (Value): string. ID of the
+     * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
+     * (Optional): {@link MetadataMap} or null. Stored caller-owned key-value data. See
+     * `MetadataInput` for key, value, and size rules. previous_attributes.metadata.anyOf[1]
+     * (Value): {@link MetadataMap}. previous_attributes.metadata.anyOf[2] (Value): null.
+     * previous_attributes.missed_billing_at (Optional): string or null. The billing date whose
+     * payment failed, as an RFC3339 timestamp. Present only while status is past_due.
+     * previous_attributes.missed_billing_at.anyOf[1] (Value): string. The billing date whose
+     * payment failed, as an RFC3339 timestamp. Present only while status is past_due. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.missed_billing_at.anyOf[2]
+     * (Value): null. previous_attributes.next_billing_at (Optional): string or null. When Flint
+     * next starts a scheduled renewal charge, as an RFC3339 timestamp. Present only while a
+     * trialing or active subscription has a billing date and isn't set to cancel at the end of its
+     * period. Absent when no renewal is scheduled: a subscription in its final billing cycle ends
+     * at expires_at, a paused subscription resumes at scheduled_resume_at, a past_due one reports
+     * the failed billing date in missed_billing_at and retries at next_retry_at, an incomplete one
+     * retries at next_retry_at, a scheduled start begins at starts_at, one set to cancel ends at
+     * scheduled_cancel_at, and an external schedule awaiting a date reports
+     * is_awaiting_billing_schedule. previous_attributes.next_billing_at.anyOf[1] (Value): string.
+     * When Flint next starts a scheduled renewal charge, as an RFC3339 timestamp. Present only
+     * while a trialing or active subscription has a billing date and isn't set to cancel at the
+     * end of its period. Absent when no renewal is scheduled: a subscription in its final billing
+     * cycle ends at expires_at, a paused subscription resumes at scheduled_resume_at, a past_due
+     * one reports the failed billing date in missed_billing_at and retries at next_retry_at, an
+     * incomplete one retries at next_retry_at, a scheduled start begins at starts_at, one set to
+     * cancel ends at scheduled_cancel_at, and an external schedule awaiting a date reports
+     * is_awaiting_billing_schedule. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.next_billing_at.anyOf[2] (Value): null.
+     * previous_attributes.next_delivery_at (Optional): string or null. When the next prepaid
+     * delivery order is due, shifted by a timed pause. Null when the subscription has an
+     * indefinite pause, no delivery is scheduled, or the subscription is canceled.
+     * previous_attributes.next_delivery_at.anyOf[1] (Value): string. When the next prepaid
+     * delivery order is due, shifted by a timed pause. Null when the subscription has an
+     * indefinite pause, no delivery is scheduled, or the subscription is canceled. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.next_delivery_at.anyOf[2]
+     * (Value): null. previous_attributes.next_retry_at (Optional): string or null. When Flint next
+     * retries billing automatically: a failed payment's retry, a first payment's retry, a short
+     * retry after a temporary issue, or a retry after a Flint review or restriction (see
+     * billing_hold). Null when no automatic retry is scheduled.
+     * previous_attributes.next_retry_at.anyOf[1] (Value): string. When Flint next retries billing
+     * automatically: a failed payment's retry, a first payment's retry, a short retry after a
+     * temporary issue, or a retry after a Flint review or restriction (see billing_hold). Null
+     * when no automatic retry is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.next_retry_at.anyOf[2] (Value): null.
+     * previous_attributes.open_renewal_order_id (Optional): string or null. ID of the latest paid
+     * subscription order whose shipment has not been dispatched, including a signup order created
+     * by subscription billing. The order keeps its committed delivery destination after preference
+     * changes and cancellation. Absent when no such order exists.
+     * previous_attributes.open_renewal_order_id.anyOf[1] (Value): string. ID of the latest paid
+     * subscription order whose shipment has not been dispatched, including a signup order created
+     * by subscription billing. The order keeps its committed delivery destination after preference
+     * changes and cancellation. Absent when no such order exists. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.open_renewal_order_id.anyOf[2]
+     * (Value): null. previous_attributes.outstanding_money (Optional): {@link
+     * MoneyValuePreviousAttributes} or null. Unpaid balance of the failed renewal order, including
+     * tax, shipping and discounts, after payments and credits. Present only while status is
+     * past_due and a positive balance remains. previous_attributes.outstanding_money.anyOf[1]
+     * (Value): {@link MoneyValuePreviousAttributes}.
+     * previous_attributes.outstanding_money.anyOf[2] (Value): null.
+     * previous_attributes.pause_reason (Optional): string or null. Why the subscription is paused:
+     * merchant for a pause made with your API key or dashboard, buyer for the buyer's own pause,
+     * delivery_action_required for a pause during or after a delivery hold, and payment_failed
+     * when renewal payment retries ran out and your dunning settings pause the subscription.
+     * Omitted when the subscription is not paused. Value enum: "buyer",
+     * "delivery_action_required", "merchant", "payment_failed".
+     * previous_attributes.pause_reason.anyOf[1] (Value): string. Why the subscription is paused:
+     * merchant for a pause made with your API key or dashboard, buyer for the buyer's own pause,
+     * delivery_action_required for a pause during or after a delivery hold, and payment_failed
+     * when renewal payment retries ran out and your dunning settings pause the subscription.
+     * Omitted when the subscription is not paused. Value enum: "buyer",
+     * "delivery_action_required", "merchant", "payment_failed".
+     * previous_attributes.pause_reason.anyOf[2] (Value): null. previous_attributes.paused_at
+     * (Optional): string or null. RFC3339 timestamp. previous_attributes.paused_at.anyOf[1]
+     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.paused_at.anyOf[2] (Value): null.
+     * previous_attributes.paused_delivery_hold (Optional): {@link
+     * SubscriptionPausedDeliveryHoldPreviousAttributes} or null. The delivery hold that expired
+     * and paused the subscription. Null when no stored expiry reason exists, including a manual
+     * pause during an active hold, or the subscription is no longer paused for delivery action.
+     * previous_attributes.paused_delivery_hold.anyOf[1] (Value): {@link
+     * SubscriptionPausedDeliveryHoldPreviousAttributes}.
+     * previous_attributes.paused_delivery_hold.anyOf[2] (Value): null.
+     * previous_attributes.payment_link_id (Optional): string or null. The payment link that
+     * started this subscription, when there was one. previous_attributes.payment_link_id.anyOf[1]
+     * (Value): string. The payment link that started this subscription, when there was one.
+     * Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM". previous_attributes.payment_link_id.anyOf[2]
+     * (Value): null. previous_attributes.payment_method (Optional): {@link
+     * ExpandedPaymentMethodSummaryPreviousAttributes} or null. Present only when `expand` includes
+     * `payment_method`; `null` when expanded and there is no related payment method.
+     * previous_attributes.payment_method.anyOf[1] (Value): {@link
+     * ExpandedPaymentMethodSummaryPreviousAttributes}. previous_attributes.payment_method.anyOf[2]
+     * (Value): null. previous_attributes.payment_method_due_at (Optional): string or null. First
+     * charge boundary while no card is bound: the later of trial_end_at and next_billing_at during
+     * a trial, or the next billing date for an imported period, even when that cycle's charge is
+     * zero. Recomputed when the schedule changes. A trial still without a card at its boundary
+     * cancels without an order or payment attempt. At that boundary, an imported subscription with
+     * a positive charge that still has no card enters its normal dunning schedule without a
+     * payment attempt. For an imported subscription, a zero charge completes the renewal without a
+     * card and the deadline advances to the following boundary. Null when a card is bound,
+     * collection is not scheduled (paused, canceled, or set to cancel at period end), an active or
+     * trialing subscription is in its final end_after cycle, or an external schedule has no known
+     * boundary. previous_attributes.payment_method_due_at.anyOf[1] (Value): string. First charge
+     * boundary while no card is bound: the later of trial_end_at and next_billing_at during a
+     * trial, or the next billing date for an imported period, even when that cycle's charge is
+     * zero. Recomputed when the schedule changes. A trial still without a card at its boundary
+     * cancels without an order or payment attempt. At that boundary, an imported subscription with
+     * a positive charge that still has no card enters its normal dunning schedule without a
+     * payment attempt. For an imported subscription, a zero charge completes the renewal without a
+     * card and the deadline advances to the following boundary. Null when a card is bound,
+     * collection is not scheduled (paused, canceled, or set to cancel at period end), an active or
+     * trialing subscription is in its final end_after cycle, or an external schedule has no known
+     * boundary. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.payment_method_due_at.anyOf[2] (Value): null.
+     * previous_attributes.payment_method_id (Optional): string or null. Saved payment method used
+     * for renewal charges. Null when no card is bound. Bind a card to this subscription with
+     * PATCH; changing the customer's default alone does not bind it.
+     * previous_attributes.payment_method_id.anyOf[1] (Value): string. Saved payment method used
+     * for renewal charges. Null when no card is bound. Bind a card to this subscription with
+     * PATCH; changing the customer's default alone does not bind it. Example:
+     * "pm_01KEZF7C0034B248TXXE4NXYFZ". previous_attributes.payment_method_id.anyOf[2] (Value):
+     * null. previous_attributes.platform_fee_rule (Optional): {@link
+     * PlatformFeeRulePreviousAttributes} or null. The active platform fee rule for the
+     * subscription. previous_attributes.platform_fee_rule.anyOf[1] (Value): {@link
+     * PlatformFeeRulePreviousAttributes}. previous_attributes.platform_fee_rule.anyOf[2] (Value):
+     * null. previous_attributes.promotions (Optional): Array of {@link
+     * SubscriptionPromotionPreviousAttributes} or null. Recurring promotions applying to the next
+     * charged cycle. Scheduled attachments are listed in scheduled_promotions. Empty when none
+     * apply; signup-only and exhausted promotions are excluded.
+     * previous_attributes.promotions.anyOf[1] (Value): Array of {@link
+     * SubscriptionPromotionPreviousAttributes}. Recurring promotions applying to the next charged
+     * cycle. Scheduled attachments are listed in scheduled_promotions. Empty when none apply;
+     * signup-only and exhausted promotions are excluded. previous_attributes.promotions.anyOf[1][]
+     * (Value): {@link SubscriptionPromotionPreviousAttributes}.
+     * previous_attributes.promotions.anyOf[2] (Value): null.
+     * previous_attributes.prorate_first_period (Optional): boolean or null. Whether this
+     * subscription was created to prorate its first anchored paid period. Set at creation and
+     * never changes; starting on the anchor day still bills a normal full period.
+     * previous_attributes.prorate_first_period.anyOf[1] (Value): boolean. Whether this
+     * subscription was created to prorate its first anchored paid period. Set at creation and
+     * never changes; starting on the anchor day still bills a normal full period.
+     * previous_attributes.prorate_first_period.anyOf[2] (Value): null.
+     * previous_attributes.recurring_subtotal_money (Optional): {@link
+     * MoneyValuePreviousAttributes} or null. What one billing period's items cost before
+     * discounts, shipping, and tax: each line's price with modifiers, times quantity. It changes
+     * when items, quantity, or the plan change; editing the plan doesn't change it. For the next
+     * charge, use a subscription preview in next_renewal mode. `null` when a cancellation succeeds
+     * but Flint couldn't load the billing snapshot afterward, so the cancel response returns it as
+     * null. Retrieve the subscription again to get it.
+     * previous_attributes.recurring_subtotal_money.anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. previous_attributes.recurring_subtotal_money.anyOf[2]
+     * (Value): null. previous_attributes.remaining_cycles (Optional): integer or null. Charges
+     * left for a cycle limit, bounded by an earlier scheduled cancellation. Null when there is no
+     * cycle limit or the subscription is canceled. previous_attributes.remaining_cycles.anyOf[1]
+     * (Value): integer. Charges left for a cycle limit, bounded by an earlier scheduled
+     * cancellation. Null when there is no cycle limit or the subscription is canceled. Format:
+     * uint64. minimum: 0. previous_attributes.remaining_cycles.anyOf[2] (Value): null.
+     * previous_attributes.remaining_prepaid_deliveries (Optional): integer or null. Paid
+     * deliveries whose delivery order Flint hasn't created yet. A paid period starts with
+     * deliveries_per_period minus one. When delivery_hold is present and this count is positive,
+     * fixing delivery releases an already-paid delivery with shipping waived and no new charge. A
+     * next_renewal preview still estimates the next paid billing cycle. Skips, holds, and pauses
+     * consume none. Frozen on cancellation. An automatic refund after customer deletion can cover
+     * prepaid deliveries from a charge Flint was still recording when the subscription was
+     * canceled. previous_attributes.remaining_prepaid_deliveries.anyOf[1] (Value): integer. Paid
+     * deliveries whose delivery order Flint hasn't created yet. A paid period starts with
+     * deliveries_per_period minus one. When delivery_hold is present and this count is positive,
+     * fixing delivery releases an already-paid delivery with shipping waived and no new charge. A
+     * next_renewal preview still estimates the next paid billing cycle. Skips, holds, and pauses
+     * consume none. Frozen on cancellation. An automatic refund after customer deletion can cover
+     * prepaid deliveries from a charge Flint was still recording when the subscription was
+     * canceled. Format: int32. minimum: 0. maximum: 23.
+     * previous_attributes.remaining_prepaid_deliveries.anyOf[2] (Value): null.
+     * previous_attributes.resume_requested_at (Optional): string or null. When Flint accepted a
+     * pending resume request. Set only while paused with a resume Flint has not applied yet.
+     * Clears when Flint resumes the subscription or refuses the request. `null` when the
+     * subscription isn't paused or no resume request is pending.
+     * previous_attributes.resume_requested_at.anyOf[1] (Value): string. When Flint accepted a
+     * pending resume request. Set only while paused with a resume Flint has not applied yet.
+     * Clears when Flint resumes the subscription or refuses the request. `null` when the
+     * subscription isn't paused or no resume request is pending. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.resume_requested_at.anyOf[2] (Value): null.
+     * previous_attributes.scheduled_cancel_at (Optional): string or null. When the scheduled
+     * cancellation takes effect. This is trial_end_at while trialing, current_period_end_at while
+     * active, or the automatic retry date that the cancellation replaced while past_due. Paid
+     * deliveries extend it to the last paid delivery when it is later. Null when
+     * cancel_at_period_end is false or no cancellation time is available.
+     * previous_attributes.scheduled_cancel_at.anyOf[1] (Value): string. When the scheduled
+     * cancellation takes effect. This is trial_end_at while trialing, current_period_end_at while
+     * active, or the automatic retry date that the cancellation replaced while past_due. Paid
+     * deliveries extend it to the last paid delivery when it is later. Null when
+     * cancel_at_period_end is false or no cancellation time is available. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z". previous_attributes.scheduled_cancel_at.anyOf[2] (Value):
+     * null. previous_attributes.scheduled_plan_change (Optional): {@link
+     * SubscriptionScheduledPlanChangePreviousAttributes} or null. Frozen target terms for the next
+     * charged renewal. Null when no plan change is scheduled. Cancel with scheduled_plan_change:
+     * null on PATCH; replace through change-plan.
+     * previous_attributes.scheduled_plan_change.anyOf[1] (Value): {@link
+     * SubscriptionScheduledPlanChangePreviousAttributes}.
+     * previous_attributes.scheduled_plan_change.anyOf[2] (Value): null.
+     * previous_attributes.scheduled_promotions (Optional): Array of {@link
+     * SubscriptionPromotionPreviousAttributes} or null. Attached promotions whose first_cycle is
+     * after the next charged cycle, completed_cycles + 1. Always present; empty when no promotions
+     * are scheduled. previous_attributes.scheduled_promotions.anyOf[1] (Value): Array of {@link
+     * SubscriptionPromotionPreviousAttributes}. Attached promotions whose first_cycle is after the
+     * next charged cycle, completed_cycles + 1. Always present; empty when no promotions are
+     * scheduled. previous_attributes.scheduled_promotions.anyOf[1][] (Value): {@link
+     * SubscriptionPromotionPreviousAttributes}. previous_attributes.scheduled_promotions.anyOf[2]
+     * (Value): null. previous_attributes.scheduled_resume_at (Optional): string or null. When a
+     * pause with a length (pause_duration_cycles) resumes on its own: that many delivery intervals
+     * after paused_at on a prepaid subscription, or billing intervals otherwise. Null when the
+     * subscription is not paused or the pause has no length, such as a pause until you resume it
+     * or the pause Flint starts when a delivery hold runs out.
+     * previous_attributes.scheduled_resume_at.anyOf[1] (Value): string. When a pause with a length
+     * (pause_duration_cycles) resumes on its own: that many delivery intervals after paused_at on
+     * a prepaid subscription, or billing intervals otherwise. Null when the subscription is not
+     * paused or the pause has no length, such as a pause until you resume it or the pause Flint
+     * starts when a delivery hold runs out. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.scheduled_resume_at.anyOf[2] (Value): null.
+     * previous_attributes.service_location (Optional): {@link
+     * SubscriptionServiceLocationPreviousAttributes} or null. Omitted for a checkout session
+     * credential that doesn't act for the customer the buyer verified.
+     * previous_attributes.service_location.anyOf[1] (Value): {@link
+     * SubscriptionServiceLocationPreviousAttributes}.
+     * previous_attributes.service_location.anyOf[2] (Value): null. previous_attributes.starts_at
+     * (Optional): string or null. When a scheduled start's first billing period begins. Present
+     * only until that first payment succeeds. previous_attributes.starts_at.anyOf[1] (Value):
+     * string. When a scheduled start's first billing period begins. Present only until that first
+     * payment succeeds. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.starts_at.anyOf[2] (Value): null. previous_attributes.status (Optional):
+     * string or null. Where the subscription is in its lifecycle. Each value says what it means.
+     * Value enum: "trialing", "active", "paused", "past_due", "canceled", "incomplete",
+     * "scheduled". previous_attributes.status.anyOf[1] (Value): string. Where the subscription is
+     * in its lifecycle. Each value says what it means. Value enum: "trialing", "active", "paused",
+     * "past_due", "canceled", "incomplete", "scheduled". previous_attributes.status.anyOf[2]
+     * (Value): null. previous_attributes.subscription_id (Optional): string or null. Stable
+     * identifier of the subscription. previous_attributes.subscription_id.anyOf[1] (Value):
+     * string. Stable identifier of the subscription. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     * previous_attributes.subscription_id.anyOf[2] (Value): null.
+     * previous_attributes.subscription_plan (Optional): {@link
+     * ExpandedSubscriptionPlanSummaryPreviousAttributes} or null. Present only when `expand`
+     * includes `subscription_plan`; `null` when expanded and there is no related subscription
+     * plan. previous_attributes.subscription_plan.anyOf[1] (Value): {@link
+     * ExpandedSubscriptionPlanSummaryPreviousAttributes}.
+     * previous_attributes.subscription_plan.anyOf[2] (Value): null.
+     * previous_attributes.subscription_plan_id (Optional): string or null. Subscription plan ID.
+     * Omitted when terms_type is subscription_offer.
+     * previous_attributes.subscription_plan_id.anyOf[1] (Value): string. Subscription plan ID.
+     * Omitted when terms_type is subscription_offer. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
+     * previous_attributes.subscription_plan_id.anyOf[2] (Value): null.
+     * previous_attributes.supported_actions (Optional): Array of string or null. Merchant actions
+     * allowed by the subscription's state. A route can still refuse a listed action for a
+     * transient reason, such as a renewal already in progress, with its own error. Always present
+     * with merchant credentials. [] enum: "cancel", "pause", "resume", "skip_cycle", "renew",
+     * "change_plan", "change_quantity". previous_attributes.supported_actions.anyOf[1] (Value):
+     * Array of string. Merchant actions allowed by the subscription's state. A route can still
+     * refuse a listed action for a transient reason, such as a renewal already in progress, with
+     * its own error. Always present with merchant credentials. [] enum: "cancel", "pause",
+     * "resume", "skip_cycle", "renew", "change_plan", "change_quantity".
+     * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "cancel",
+     * "pause", "resume", "skip_cycle", "renew", "change_plan", "change_quantity".
+     * previous_attributes.supported_actions.anyOf[2] (Value): null. previous_attributes.tax
+     * (Optional): {@link SubscriptionTaxPreviousAttributes} or null. The tax the subscription's
+     * renewal, setup fee and plan change orders use. `null` when they follow `tax.default_enabled`
+     * and `tax.default_calculation` from your settings. Returned only to merchant credentials;
+     * omitted for buyer credentials. Always present with merchant credentials.
+     * previous_attributes.tax.anyOf[1] (Value): {@link SubscriptionTaxPreviousAttributes}.
+     * previous_attributes.tax.anyOf[2] (Value): null. previous_attributes.terms_type (Optional):
+     * string or null. Terms come from the subscription plan in subscription_plan_id, or from
+     * subscription offers identified on each offer line by subscription_offer_id. Value enum:
+     * "subscription_plan", "subscription_offer". previous_attributes.terms_type.anyOf[1] (Value):
+     * string. Terms come from the subscription plan in subscription_plan_id, or from subscription
+     * offers identified on each offer line by subscription_offer_id. Value enum:
+     * "subscription_plan", "subscription_offer". previous_attributes.terms_type.anyOf[2] (Value):
+     * null. previous_attributes.test_clock_id (Optional): string or null. ID of the test clock the
+     * subscription's customer was created on. The subscription bills at the clock's time. Present
+     * only when the customer is on a test clock. Included only in merchant responses and omitted
+     * from buyer responses. previous_attributes.test_clock_id.anyOf[1] (Value): string. ID of the
+     * test clock the subscription's customer was created on. The subscription bills at the clock's
+     * time. Present only when the customer is on a test clock. Included only in merchant responses
+     * and omitted from buyer responses. Example: "tclk_01KEZF7C00J8YBNPS7XJ5FG5ZZ".
+     * previous_attributes.test_clock_id.anyOf[2] (Value): null. previous_attributes.trial_end_at
+     * (Optional): string or null. RFC3339 timestamp. previous_attributes.trial_end_at.anyOf[1]
+     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.trial_end_at.anyOf[2] (Value): null.
+     * previous_attributes.upcoming_delivery_hold (Optional): {@link
+     * SubscriptionUpcomingDeliveryHoldPreviousAttributes} or null. Delivery issue forecast for the
+     * next renewal at renewal_at. Mutually exclusive with delivery_hold.
+     * previous_attributes.upcoming_delivery_hold.anyOf[1] (Value): {@link
+     * SubscriptionUpcomingDeliveryHoldPreviousAttributes}.
+     * previous_attributes.upcoming_delivery_hold.anyOf[2] (Value): null.
+     * previous_attributes.updated_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value):
+     * null. previous_attributes.version (Optional): integer or null. Goes up with every change to
+     * the subscription, including renewals and other changes Flint makes. Send it as
+     * `expected_version` to apply an update only if nothing changed.
+     * previous_attributes.version.anyOf[1] (Value): integer. Goes up with every change to the
+     * subscription, including renewals and other changes Flint makes. Send it as
+     * `expected_version` to apply an update only if nothing changed. Format: uint64. minimum: 0.
+     * previous_attributes.version.anyOf[2] (Value): null.
+     */
+    "data"?: {
+        /**
+         * Who caused this event, captured when the change commits. Omitted when the event predates
+         * actor attribution or attribution is unavailable. Who performed a return action: a buyer,
+         * merchant, integration, or the system, with an optional ID.
+         */
+        "actor"?: ReturnActor;
+        /** The resource snapshot, without expansions. Webhooks omit no additional fields. */
+        "object": WebhookSubscription;
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. billing_anchor_day (Optional): integer or null.
+         * UTC day of the month used for monthly and yearly billing. Applies only to Flint-owned
+         * schedules. billing_anchor_day.anyOf[1] (Value): integer. UTC day of the month used for
+         * monthly and yearly billing. Applies only to Flint-owned schedules. Format: int32.
+         * minimum: 1. maximum: 31. billing_anchor_day.anyOf[2] (Value): null. billing_hold
+         * (Optional): {@link SubscriptionBillingHoldPreviousAttributes} or null. Why billing is
+         * delayed, and since when. Not a card decline: payment recovery hasn't started. When Flint
+         * retries on its own, next_retry_at holds the time. A short automatic retry after a
+         * temporary issue is not a billing hold: the subscription keeps its status, with
+         * next_retry_at set. Cleared when billing succeeds, the schedule is replaced, the
+         * subscription is paused or canceled, or a card decline starts payment recovery.
+         * Customer-session responses use a separate billing_hold shape with a buyer-safe reason.
+         * billing_hold.anyOf[1] (Value): {@link SubscriptionBillingHoldPreviousAttributes}.
+         * billing_hold.anyOf[2] (Value): null. billing_interval (Optional): string or null. How
+         * often the subscription bills now. Read with billing_interval_count: monthly with a count
+         * of 3 bills quarterly. A change applies from the next renewal that has not been paid;
+         * next_billing_at does not move. Value enum: "daily", "weekly", "monthly", "yearly".
+         * billing_interval.anyOf[1] (Value): string. How often the subscription bills now. Read
+         * with billing_interval_count: monthly with a count of 3 bills quarterly. A change applies
+         * from the next renewal that has not been paid; next_billing_at does not move. Value enum:
+         * "daily", "weekly", "monthly", "yearly". billing_interval.anyOf[2] (Value): null.
+         * billing_interval_count (Optional): integer or null. Number of billing_interval units
+         * between charges. Changes with billing_interval. billing_interval_count.anyOf[1] (Value):
+         * integer. Number of billing_interval units between charges. Changes with
+         * billing_interval. Format: int32. billing_interval_count.anyOf[2] (Value): null.
+         * billing_interval_options (Optional): Array of {@link
+         * SubscriptionIntervalOptionPreviousAttributes} or null. Billing interval and count pairs
+         * the subscription can switch to. For a subscription on a plan, they follow the plan's
+         * current billing_interval_options. A subscription that came from an offer keeps the pairs
+         * the offer had at signup. Prices of lines that ship are per delivery. Each option charges
+         * for all deliveries in its period. Changing the interval does not change the per-delivery
+         * price. billing_interval_options.anyOf[1] (Value): Array of {@link
+         * SubscriptionIntervalOptionPreviousAttributes}. Billing interval and count pairs the
+         * subscription can switch to. For a subscription on a plan, they follow the plan's current
+         * billing_interval_options. A subscription that came from an offer keeps the pairs the
+         * offer had at signup. Prices of lines that ship are per delivery. Each option charges for
+         * all deliveries in its period. Changing the interval does not change the per-delivery
+         * price. maxItems: 12. uniqueItems: true. billing_interval_options.anyOf[1][] (Value):
+         * {@link SubscriptionIntervalOptionPreviousAttributes}. billing_interval_options.anyOf[2]
+         * (Value): null. billing_schedule_owner (Optional): string or null. Who supplies billing
+         * dates: flint advances the schedule after each paid renewal; external uses dates you
+         * supply. Change it with billing_schedule on PATCH /v1/subscriptions/{subscription_id}.
+         * Value enum: "flint", "external". billing_schedule_owner.anyOf[1] (Value): string. Who
+         * supplies billing dates: flint advances the schedule after each paid renewal; external
+         * uses dates you supply. Change it with billing_schedule on PATCH
+         * /v1/subscriptions/{subscription_id}. Value enum: "flint", "external".
+         * billing_schedule_owner.anyOf[2] (Value): null. billing_schedule_waiting_started_at
+         * (Optional): string or null. RFC3339 timestamp.
+         * billing_schedule_waiting_started_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". billing_schedule_waiting_started_at.anyOf[2]
+         * (Value): null. cancel_at_period_end (Optional): boolean or null. True when the
+         * subscription is scheduled to cancel at scheduled_cancel_at. Schedule with POST
+         * /v1/subscriptions/{subscription_id}/cancel; undo with PATCH and cancel_at_period_end
+         * false. cancel_at_period_end.anyOf[1] (Value): boolean. True when the subscription is
+         * scheduled to cancel at scheduled_cancel_at. Schedule with POST
+         * /v1/subscriptions/{subscription_id}/cancel; undo with PATCH and cancel_at_period_end
+         * false. cancel_at_period_end.anyOf[2] (Value): null. canceled_at (Optional): string or
+         * null. RFC3339 timestamp. canceled_at.anyOf[1] (Value): string. RFC3339 timestamp.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z". canceled_at.anyOf[2] (Value): null.
+         * cancellation_details (Optional): {@link
+         * SubscriptionCancellationDetailsPreviousAttributes} or null. Who asked to cancel, when,
+         * and why. Present once a cancellation is requested, whether it takes effect at the end of
+         * the billing period or right away. Omitted when no one asked, and removed when a
+         * scheduled cancellation is undone. See cancellation_reason for voluntary and
+         * payment-related cancellations. cancellation_details.anyOf[1] (Value): {@link
+         * SubscriptionCancellationDetailsPreviousAttributes}. cancellation_details.anyOf[2]
+         * (Value): null. cancellation_reason (Optional): string or null. Why the subscription is
+         * canceled or scheduled to cancel. Uses signup_order_refunded when an automatic inventory
+         * refund fully refunds the signup order, end_after_reached when the automatic ending
+         * agreement is reached, cancellation_details.requested_by when recorded, payment_failed
+         * for other canceled subscriptions without a requester, and other for a scheduled
+         * cancellation without a requester. Omitted otherwise. Value enum: "buyer", "merchant",
+         * "integration", "payment_failed", "other", "end_after_reached", "signup_order_refunded".
+         * cancellation_reason.anyOf[1] (Value): string. Why the subscription is canceled or
+         * scheduled to cancel. Uses signup_order_refunded when an automatic inventory refund fully
+         * refunds the signup order, end_after_reached when the automatic ending agreement is
+         * reached, cancellation_details.requested_by when recorded, payment_failed for other
+         * canceled subscriptions without a requester, and other for a scheduled cancellation
+         * without a requester. Omitted otherwise. Value enum: "buyer", "merchant", "integration",
+         * "payment_failed", "other", "end_after_reached", "signup_order_refunded".
+         * cancellation_reason.anyOf[2] (Value): null. checkout_session_id (Optional): string or
+         * null. ID of the checkout session that created this subscription. Null when the
+         * subscription was created directly or before Flint recorded this link.
+         * checkout_session_id.anyOf[1] (Value): string. ID of the checkout session that created
+         * this subscription. Null when the subscription was created directly or before Flint
+         * recorded this link. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
+         * checkout_session_id.anyOf[2] (Value): null. client_reference (Optional): string or null.
+         * The signup order's client_reference, copied when Flint creates the subscription. Your
+         * server sets this reference when it creates the checkout session or order. For checkout
+         * started from a payment link or shop, the buyer's browser sets it. Treat a
+         * browser-supplied reference as a claim and verify it before using it to identify the
+         * buyer. `null` when no reference was set. Available only to merchant credentials and in
+         * webhooks. Always present with merchant credentials. client_reference.anyOf[1] (Value):
+         * string. The signup order's client_reference, copied when Flint creates the subscription.
+         * Your server sets this reference when it creates the checkout session or order. For
+         * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+         * browser-supplied reference as a claim and verify it before using it to identify the
+         * buyer. `null` when no reference was set. Available only to merchant credentials and in
+         * webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
+         * client_reference.anyOf[2] (Value): null. completed_cycles (Optional): integer or null.
+         * Billing cycles charged so far, including cycles imported with
+         * `billing_start.completed_cycles`. The next renewal order's `subscription_cycle` is this
+         * number plus one. completed_cycles.anyOf[1] (Value): integer. Billing cycles charged so
+         * far, including cycles imported with `billing_start.completed_cycles`. The next renewal
+         * order's `subscription_cycle` is this number plus one. Format: uint64. minimum: 0.
+         * completed_cycles.anyOf[2] (Value): null. contract_end_at (Optional): string or null.
+         * When the recorded contract term ends. Does not move when the subscription pauses or
+         * changes plan. Flint does not stop the buyer from canceling earlier.
+         * contract_end_at.anyOf[1] (Value): string. When the recorded contract term ends. Does not
+         * move when the subscription pauses or changes plan. Flint does not stop the buyer from
+         * canceling earlier. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * contract_end_at.anyOf[2] (Value): null. contract_start_at (Optional): string or null.
+         * When the recorded contract term started. Does not move when the subscription pauses or
+         * changes plan. contract_start_at.anyOf[1] (Value): string. When the recorded contract
+         * term started. Does not move when the subscription pauses or changes plan. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". contract_start_at.anyOf[2] (Value): null.
+         * created_at (Optional): string or null. RFC3339 timestamp. created_at.anyOf[1] (Value):
+         * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * created_at.anyOf[2] (Value): null. current_period_end_at (Optional): string or null.
+         * RFC3339 timestamp. current_period_end_at.anyOf[1] (Value): string. RFC3339 timestamp.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z". current_period_end_at.anyOf[2]
+         * (Value): null. current_period_start_at (Optional): string or null. RFC3339 timestamp.
+         * current_period_start_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". current_period_start_at.anyOf[2] (Value): null.
+         * customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes} or null. Present
+         * only when `expand` includes `customer`; `null` when expanded and there is no related
+         * customer. customer.anyOf[1] (Value): {@link ExpandedCustomerSummaryPreviousAttributes}.
+         * customer.anyOf[2] (Value): null. customer_id (Optional): string or null. The customer
+         * this subscription bills. customer_id.anyOf[1] (Value): string. The customer this
+         * subscription bills. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". customer_id.anyOf[2]
+         * (Value): null. deliveries_per_period (Optional): integer or null. Deliveries paid for by
+         * one billing period, from 1 to 24. One when no separate delivery cadence is set. Prices
+         * of lines that ship are per delivery. deliveries_per_period.anyOf[1] (Value): integer.
+         * Deliveries paid for by one billing period, from 1 to 24. One when no separate delivery
+         * cadence is set. Prices of lines that ship are per delivery. Format: int32. minimum: 1.
+         * maximum: 24. deliveries_per_period.anyOf[2] (Value): null. delivery (Optional): {@link
+         * SubscriptionDeliveryPreviousAttributes} or null. Saved delivery preference with the
+         * current delivery method display. Write responses use the same display as GET: fixed
+         * shipping reflects the current method configuration, and quoted shipping shows the last
+         * paid shipping amount when available. delivery.anyOf[1] (Value): {@link
+         * SubscriptionDeliveryPreviousAttributes}. delivery.anyOf[2] (Value): null. delivery_hold
+         * (Optional): {@link SubscriptionDeliveryHoldPreviousAttributes} or null. Current delivery
+         * issue that blocks collection. Mutually exclusive with upcoming_delivery_hold.
+         * delivery_hold.anyOf[1] (Value): {@link SubscriptionDeliveryHoldPreviousAttributes}.
+         * delivery_hold.anyOf[2] (Value): null. delivery_interval (Optional): string or null.
+         * Delivery cadence frozen from the plan. Null when no separate delivery cadence is set;
+         * one delivery is made per billing period. Value enum: "daily", "weekly", "monthly",
+         * "yearly", null. delivery_interval.anyOf[1] (Value): string. Delivery cadence frozen from
+         * the plan. Null when no separate delivery cadence is set; one delivery is made per
+         * billing period. Value enum: "daily", "weekly", "monthly", "yearly", null.
+         * delivery_interval.anyOf[2] (Value): null. delivery_interval_count (Optional): integer or
+         * null. Number of delivery intervals between deliveries. Null when no separate delivery
+         * cadence is set. delivery_interval_count.anyOf[1] (Value): integer. Number of delivery
+         * intervals between deliveries. Null when no separate delivery cadence is set. Format:
+         * int32. minimum: 1. delivery_interval_count.anyOf[2] (Value): null.
+         * early_termination_fee_money (Optional): {@link MoneyValuePreviousAttributes} or null.
+         * The fee in the recorded contract terms. Present whenever those terms include a fee. It
+         * applies only to a cancellation before contract_end_at. Flint never charges it. Later
+         * plan changes do not change this fee. early_termination_fee_money.anyOf[1] (Value):
+         * {@link MoneyValuePreviousAttributes}. early_termination_fee_money.anyOf[2] (Value):
+         * null. end_after (Optional): ({@link SubscriptionEndAfterPreviousAttributes} or null) or
+         * null. Recorded automatic end condition. Null when no automatic end is set. Cycles count
+         * charged billing periods, including imported completed_cycles. Pauses and skips do not
+         * use cycles. Already-paid prepaid deliveries continue on their shifted dates, even beyond
+         * the end date, and cancellation waits for the last remaining delivery. Skipping defers a
+         * delivery without consuming its entitlement. Ending never refunds. end_after.anyOf[1]
+         * (Value): ({@link SubscriptionEndAfterPreviousAttributes} or null). Recorded automatic
+         * end condition. Null when no automatic end is set. Cycles count charged billing periods,
+         * including imported completed_cycles. Pauses and skips do not use cycles. Already-paid
+         * prepaid deliveries continue on their shifted dates, even beyond the end date, and
+         * cancellation waits for the last remaining delivery. Skipping defers a delivery without
+         * consuming its entitlement. Ending never refunds. end_after.anyOf[1].anyOf[1] (Value):
+         * {@link SubscriptionEndAfterPreviousAttributes}. The subscription's automatic end
+         * condition, measured by charged billing cycles or a saved local calendar date.
+         * end_after.anyOf[1].anyOf[2] (Value): null. end_after.anyOf[2] (Value): null. expires_at
+         * (Optional): string or null. Projected end under the current schedule and committed plan
+         * changes, including an earlier scheduled cancellation. A date limit preserves
+         * already-paid entitlement without requiring a future charge schedule. A reached cycle
+         * limit uses the last paid period end, or current_period_end_at when no paid history
+         * exists; that fallback includes any skip or pause extension. A cycle limit with cycles
+         * left needs a future charge schedule unless a known scheduled cancellation determines the
+         * end. Paid deliveries extend the end to the last paid delivery when it is later. An
+         * indefinite pause with paid deliveries owed makes the end unknown. Null when the end
+         * cannot be determined or the subscription is canceled. expires_at.anyOf[1] (Value):
+         * string. Projected end under the current schedule and committed plan changes, including
+         * an earlier scheduled cancellation. A date limit preserves already-paid entitlement
+         * without requiring a future charge schedule. A reached cycle limit uses the last paid
+         * period end, or current_period_end_at when no paid history exists; that fallback includes
+         * any skip or pause extension. A cycle limit with cycles left needs a future charge
+         * schedule unless a known scheduled cancellation determines the end. Paid deliveries
+         * extend the end to the last paid delivery when it is later. An indefinite pause with paid
+         * deliveries owed makes the end unknown. Null when the end cannot be determined or the
+         * subscription is canceled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * expires_at.anyOf[2] (Value): null. external_reference_id (Optional): string or null.
+         * Caller-owned identifier for this resource in an external system.
+         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
+         * resource in an external system. maxLength: 255. Example: "warehouse-1842".
+         * external_reference_id.anyOf[2] (Value): null. gift_recipient (Optional): {@link
+         * SubscriptionGiftRecipientPreviousAttributes} or null. Who receives the gift, when this
+         * is a gift subscription. customer_id stays the purchaser. Flint clears it when the
+         * subscription ends and when the purchaser's data is erased. Null when the subscription
+         * isn't a gift. gift_recipient.anyOf[1] (Value): {@link
+         * SubscriptionGiftRecipientPreviousAttributes}. gift_recipient.anyOf[2] (Value): null.
+         * idempotency_key (Optional): string or null. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
+         * merchants get `null`. `/v1/me` responses do not include this field.
+         * idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
+         * merchants get `null`. `/v1/me` responses do not include this field.
+         * idempotency_key.anyOf[2] (Value): null. inventory_wait (Optional): {@link
+         * SubscriptionInventoryWaitPreviousAttributes} or null. Renewal or prepaid delivery
+         * waiting for stock. Buyers receive only started_at. inventory_wait.anyOf[1] (Value):
+         * {@link SubscriptionInventoryWaitPreviousAttributes}. inventory_wait.anyOf[2] (Value):
+         * null. is_awaiting_billing_schedule (Optional): boolean or null. True while an active or
+         * trialing subscription on an external billing schedule has no next billing date.
+         * is_awaiting_billing_schedule.anyOf[1] (Value): boolean. True while an active or trialing
+         * subscription on an external billing schedule has no next billing date.
+         * is_awaiting_billing_schedule.anyOf[2] (Value): null. last_payment_error (Optional):
+         * {@link PaymentErrorSummaryPreviousAttributes} or null. Latest renewal payment failure
+         * while past_due. Omitted when the failed payment used a previous saved card. Buyer
+         * responses omit merchant remediation and sensitive decline signals.
+         * last_payment_error.anyOf[1] (Value): {@link PaymentErrorSummaryPreviousAttributes}.
+         * last_payment_error.anyOf[2] (Value): null. line_items (Optional): Array of {@link
+         * SubscriptionLineItemPreviousAttributes} or null. What each renewal bills. Plan edits do
+         * not change it. Adding, changing or swapping a line takes that variant's current catalog
+         * price, which then stays until the line changes again. line_items.anyOf[1] (Value): Array
+         * of {@link SubscriptionLineItemPreviousAttributes}. What each renewal bills. Plan edits
+         * do not change it. Adding, changing or swapping a line takes that variant's current
+         * catalog price, which then stays until the line changes again. line_items.anyOf[1][]
+         * (Value): {@link SubscriptionLineItemPreviousAttributes}. line_items.anyOf[2] (Value):
+         * null. merchant_id (Optional): string or null. ID of the merchant this resource belongs
+         * to. merchant_id.anyOf[1] (Value): string. ID of the merchant this resource belongs to.
+         * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. metadata
+         * (Optional): {@link MetadataMap} or null. Stored caller-owned key-value data. See
+         * `MetadataInput` for key, value, and size rules. metadata.anyOf[1] (Value): {@link
+         * MetadataMap}. metadata.anyOf[2] (Value): null. missed_billing_at (Optional): string or
+         * null. The billing date whose payment failed, as an RFC3339 timestamp. Present only while
+         * status is past_due. missed_billing_at.anyOf[1] (Value): string. The billing date whose
+         * payment failed, as an RFC3339 timestamp. Present only while status is past_due. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". missed_billing_at.anyOf[2] (Value): null.
+         * next_billing_at (Optional): string or null. When Flint next starts a scheduled renewal
+         * charge, as an RFC3339 timestamp. Present only while a trialing or active subscription
+         * has a billing date and isn't set to cancel at the end of its period. Absent when no
+         * renewal is scheduled: a subscription in its final billing cycle ends at expires_at, a
+         * paused subscription resumes at scheduled_resume_at, a past_due one reports the failed
+         * billing date in missed_billing_at and retries at next_retry_at, an incomplete one
+         * retries at next_retry_at, a scheduled start begins at starts_at, one set to cancel ends
+         * at scheduled_cancel_at, and an external schedule awaiting a date reports
+         * is_awaiting_billing_schedule. next_billing_at.anyOf[1] (Value): string. When Flint next
+         * starts a scheduled renewal charge, as an RFC3339 timestamp. Present only while a
+         * trialing or active subscription has a billing date and isn't set to cancel at the end of
+         * its period. Absent when no renewal is scheduled: a subscription in its final billing
+         * cycle ends at expires_at, a paused subscription resumes at scheduled_resume_at, a
+         * past_due one reports the failed billing date in missed_billing_at and retries at
+         * next_retry_at, an incomplete one retries at next_retry_at, a scheduled start begins at
+         * starts_at, one set to cancel ends at scheduled_cancel_at, and an external schedule
+         * awaiting a date reports is_awaiting_billing_schedule. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". next_billing_at.anyOf[2] (Value): null. next_delivery_at
+         * (Optional): string or null. When the next prepaid delivery order is due, shifted by a
+         * timed pause. Null when the subscription has an indefinite pause, no delivery is
+         * scheduled, or the subscription is canceled. next_delivery_at.anyOf[1] (Value): string.
+         * When the next prepaid delivery order is due, shifted by a timed pause. Null when the
+         * subscription has an indefinite pause, no delivery is scheduled, or the subscription is
+         * canceled. Format: date-time. Example: "2026-08-02T16:00:00Z". next_delivery_at.anyOf[2]
+         * (Value): null. next_retry_at (Optional): string or null. When Flint next retries billing
+         * automatically: a failed payment's retry, a first payment's retry, a short retry after a
+         * temporary issue, or a retry after a Flint review or restriction (see billing_hold). Null
+         * when no automatic retry is scheduled. next_retry_at.anyOf[1] (Value): string. When Flint
+         * next retries billing automatically: a failed payment's retry, a first payment's retry, a
+         * short retry after a temporary issue, or a retry after a Flint review or restriction (see
+         * billing_hold). Null when no automatic retry is scheduled. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". next_retry_at.anyOf[2] (Value): null. open_renewal_order_id
+         * (Optional): string or null. ID of the latest paid subscription order whose shipment has
+         * not been dispatched, including a signup order created by subscription billing. The order
+         * keeps its committed delivery destination after preference changes and cancellation.
+         * Absent when no such order exists. open_renewal_order_id.anyOf[1] (Value): string. ID of
+         * the latest paid subscription order whose shipment has not been dispatched, including a
+         * signup order created by subscription billing. The order keeps its committed delivery
+         * destination after preference changes and cancellation. Absent when no such order exists.
+         * Example: "ord_01KEZF7C0054GQKJ142A8X367A". open_renewal_order_id.anyOf[2] (Value): null.
+         * outstanding_money (Optional): {@link MoneyValuePreviousAttributes} or null. Unpaid
+         * balance of the failed renewal order, including tax, shipping and discounts, after
+         * payments and credits. Present only while status is past_due and a positive balance
+         * remains. outstanding_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+         * outstanding_money.anyOf[2] (Value): null. pause_reason (Optional): string or null. Why
+         * the subscription is paused: merchant for a pause made with your API key or dashboard,
+         * buyer for the buyer's own pause, delivery_action_required for a pause during or after a
+         * delivery hold, and payment_failed when renewal payment retries ran out and your dunning
+         * settings pause the subscription. Omitted when the subscription is not paused. Value
+         * enum: "buyer", "delivery_action_required", "merchant", "payment_failed".
+         * pause_reason.anyOf[1] (Value): string. Why the subscription is paused: merchant for a
+         * pause made with your API key or dashboard, buyer for the buyer's own pause,
+         * delivery_action_required for a pause during or after a delivery hold, and payment_failed
+         * when renewal payment retries ran out and your dunning settings pause the subscription.
+         * Omitted when the subscription is not paused. Value enum: "buyer",
+         * "delivery_action_required", "merchant", "payment_failed". pause_reason.anyOf[2] (Value):
+         * null. paused_at (Optional): string or null. RFC3339 timestamp. paused_at.anyOf[1]
+         * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * paused_at.anyOf[2] (Value): null. paused_delivery_hold (Optional): {@link
+         * SubscriptionPausedDeliveryHoldPreviousAttributes} or null. The delivery hold that
+         * expired and paused the subscription. Null when no stored expiry reason exists, including
+         * a manual pause during an active hold, or the subscription is no longer paused for
+         * delivery action. paused_delivery_hold.anyOf[1] (Value): {@link
+         * SubscriptionPausedDeliveryHoldPreviousAttributes}. paused_delivery_hold.anyOf[2]
+         * (Value): null. payment_link_id (Optional): string or null. The payment link that started
+         * this subscription, when there was one. payment_link_id.anyOf[1] (Value): string. The
+         * payment link that started this subscription, when there was one. Example:
+         * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". payment_link_id.anyOf[2] (Value): null. payment_method
+         * (Optional): {@link ExpandedPaymentMethodSummaryPreviousAttributes} or null. Present only
+         * when `expand` includes `payment_method`; `null` when expanded and there is no related
+         * payment method. payment_method.anyOf[1] (Value): {@link
+         * ExpandedPaymentMethodSummaryPreviousAttributes}. payment_method.anyOf[2] (Value): null.
+         * payment_method_due_at (Optional): string or null. First charge boundary while no card is
+         * bound: the later of trial_end_at and next_billing_at during a trial, or the next billing
+         * date for an imported period, even when that cycle's charge is zero. Recomputed when the
+         * schedule changes. A trial still without a card at its boundary cancels without an order
+         * or payment attempt. At that boundary, an imported subscription with a positive charge
+         * that still has no card enters its normal dunning schedule without a payment attempt. For
+         * an imported subscription, a zero charge completes the renewal without a card and the
+         * deadline advances to the following boundary. Null when a card is bound, collection is
+         * not scheduled (paused, canceled, or set to cancel at period end), an active or trialing
+         * subscription is in its final end_after cycle, or an external schedule has no known
+         * boundary. payment_method_due_at.anyOf[1] (Value): string. First charge boundary while no
+         * card is bound: the later of trial_end_at and next_billing_at during a trial, or the next
+         * billing date for an imported period, even when that cycle's charge is zero. Recomputed
+         * when the schedule changes. A trial still without a card at its boundary cancels without
+         * an order or payment attempt. At that boundary, an imported subscription with a positive
+         * charge that still has no card enters its normal dunning schedule without a payment
+         * attempt. For an imported subscription, a zero charge completes the renewal without a
+         * card and the deadline advances to the following boundary. Null when a card is bound,
+         * collection is not scheduled (paused, canceled, or set to cancel at period end), an
+         * active or trialing subscription is in its final end_after cycle, or an external schedule
+         * has no known boundary. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * payment_method_due_at.anyOf[2] (Value): null. payment_method_id (Optional): string or
+         * null. Saved payment method used for renewal charges. Null when no card is bound. Bind a
+         * card to this subscription with PATCH; changing the customer's default alone does not
+         * bind it. payment_method_id.anyOf[1] (Value): string. Saved payment method used for
+         * renewal charges. Null when no card is bound. Bind a card to this subscription with
+         * PATCH; changing the customer's default alone does not bind it. Example:
+         * "pm_01KEZF7C0034B248TXXE4NXYFZ". payment_method_id.anyOf[2] (Value): null.
+         * platform_fee_rule (Optional): {@link PlatformFeeRulePreviousAttributes} or null. The
+         * active platform fee rule for the subscription. platform_fee_rule.anyOf[1] (Value):
+         * {@link PlatformFeeRulePreviousAttributes}. platform_fee_rule.anyOf[2] (Value): null.
+         * promotions (Optional): Array of {@link SubscriptionPromotionPreviousAttributes} or null.
+         * Recurring promotions applying to the next charged cycle. Scheduled attachments are
+         * listed in scheduled_promotions. Empty when none apply; signup-only and exhausted
+         * promotions are excluded. promotions.anyOf[1] (Value): Array of {@link
+         * SubscriptionPromotionPreviousAttributes}. Recurring promotions applying to the next
+         * charged cycle. Scheduled attachments are listed in scheduled_promotions. Empty when none
+         * apply; signup-only and exhausted promotions are excluded. promotions.anyOf[1][] (Value):
+         * {@link SubscriptionPromotionPreviousAttributes}. promotions.anyOf[2] (Value): null.
+         * prorate_first_period (Optional): boolean or null. Whether this subscription was created
+         * to prorate its first anchored paid period. Set at creation and never changes; starting
+         * on the anchor day still bills a normal full period. prorate_first_period.anyOf[1]
+         * (Value): boolean. Whether this subscription was created to prorate its first anchored
+         * paid period. Set at creation and never changes; starting on the anchor day still bills a
+         * normal full period. prorate_first_period.anyOf[2] (Value): null.
+         * recurring_subtotal_money (Optional): {@link MoneyValuePreviousAttributes} or null. What
+         * one billing period's items cost before discounts, shipping, and tax: each line's price
+         * with modifiers, times quantity. It changes when items, quantity, or the plan change;
+         * editing the plan doesn't change it. For the next charge, use a subscription preview in
+         * next_renewal mode. `null` when a cancellation succeeds but Flint couldn't load the
+         * billing snapshot afterward, so the cancel response returns it as null. Retrieve the
+         * subscription again to get it. recurring_subtotal_money.anyOf[1] (Value): {@link
+         * MoneyValuePreviousAttributes}. recurring_subtotal_money.anyOf[2] (Value): null.
+         * remaining_cycles (Optional): integer or null. Charges left for a cycle limit, bounded by
+         * an earlier scheduled cancellation. Null when there is no cycle limit or the subscription
+         * is canceled. remaining_cycles.anyOf[1] (Value): integer. Charges left for a cycle limit,
+         * bounded by an earlier scheduled cancellation. Null when there is no cycle limit or the
+         * subscription is canceled. Format: uint64. minimum: 0. remaining_cycles.anyOf[2] (Value):
+         * null. remaining_prepaid_deliveries (Optional): integer or null. Paid deliveries whose
+         * delivery order Flint hasn't created yet. A paid period starts with deliveries_per_period
+         * minus one. When delivery_hold is present and this count is positive, fixing delivery
+         * releases an already-paid delivery with shipping waived and no new charge. A next_renewal
+         * preview still estimates the next paid billing cycle. Skips, holds, and pauses consume
+         * none. Frozen on cancellation. An automatic refund after customer deletion can cover
+         * prepaid deliveries from a charge Flint was still recording when the subscription was
+         * canceled. remaining_prepaid_deliveries.anyOf[1] (Value): integer. Paid deliveries whose
+         * delivery order Flint hasn't created yet. A paid period starts with deliveries_per_period
+         * minus one. When delivery_hold is present and this count is positive, fixing delivery
+         * releases an already-paid delivery with shipping waived and no new charge. A next_renewal
+         * preview still estimates the next paid billing cycle. Skips, holds, and pauses consume
+         * none. Frozen on cancellation. An automatic refund after customer deletion can cover
+         * prepaid deliveries from a charge Flint was still recording when the subscription was
+         * canceled. Format: int32. minimum: 0. maximum: 23. remaining_prepaid_deliveries.anyOf[2]
+         * (Value): null. resume_requested_at (Optional): string or null. When Flint accepted a
+         * pending resume request. Set only while paused with a resume Flint has not applied yet.
+         * Clears when Flint resumes the subscription or refuses the request. `null` when the
+         * subscription isn't paused or no resume request is pending. resume_requested_at.anyOf[1]
+         * (Value): string. When Flint accepted a pending resume request. Set only while paused
+         * with a resume Flint has not applied yet. Clears when Flint resumes the subscription or
+         * refuses the request. `null` when the subscription isn't paused or no resume request is
+         * pending. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * resume_requested_at.anyOf[2] (Value): null. scheduled_cancel_at (Optional): string or
+         * null. When the scheduled cancellation takes effect. This is trial_end_at while trialing,
+         * current_period_end_at while active, or the automatic retry date that the cancellation
+         * replaced while past_due. Paid deliveries extend it to the last paid delivery when it is
+         * later. Null when cancel_at_period_end is false or no cancellation time is available.
+         * scheduled_cancel_at.anyOf[1] (Value): string. When the scheduled cancellation takes
+         * effect. This is trial_end_at while trialing, current_period_end_at while active, or the
+         * automatic retry date that the cancellation replaced while past_due. Paid deliveries
+         * extend it to the last paid delivery when it is later. Null when cancel_at_period_end is
+         * false or no cancellation time is available. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". scheduled_cancel_at.anyOf[2] (Value): null.
+         * scheduled_plan_change (Optional): {@link
+         * SubscriptionScheduledPlanChangePreviousAttributes} or null. Frozen target terms for the
+         * next charged renewal. Null when no plan change is scheduled. Cancel with
+         * scheduled_plan_change: null on PATCH; replace through change-plan.
+         * scheduled_plan_change.anyOf[1] (Value): {@link
+         * SubscriptionScheduledPlanChangePreviousAttributes}. scheduled_plan_change.anyOf[2]
+         * (Value): null. scheduled_promotions (Optional): Array of {@link
+         * SubscriptionPromotionPreviousAttributes} or null. Attached promotions whose first_cycle
+         * is after the next charged cycle, completed_cycles + 1. Always present; empty when no
+         * promotions are scheduled. scheduled_promotions.anyOf[1] (Value): Array of {@link
+         * SubscriptionPromotionPreviousAttributes}. Attached promotions whose first_cycle is after
+         * the next charged cycle, completed_cycles + 1. Always present; empty when no promotions
+         * are scheduled. scheduled_promotions.anyOf[1][] (Value): {@link
+         * SubscriptionPromotionPreviousAttributes}. scheduled_promotions.anyOf[2] (Value): null.
+         * scheduled_resume_at (Optional): string or null. When a pause with a length
+         * (pause_duration_cycles) resumes on its own: that many delivery intervals after paused_at
+         * on a prepaid subscription, or billing intervals otherwise. Null when the subscription is
+         * not paused or the pause has no length, such as a pause until you resume it or the pause
+         * Flint starts when a delivery hold runs out. scheduled_resume_at.anyOf[1] (Value):
+         * string. When a pause with a length (pause_duration_cycles) resumes on its own: that many
+         * delivery intervals after paused_at on a prepaid subscription, or billing intervals
+         * otherwise. Null when the subscription is not paused or the pause has no length, such as
+         * a pause until you resume it or the pause Flint starts when a delivery hold runs out.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z". scheduled_resume_at.anyOf[2]
+         * (Value): null. service_location (Optional): {@link
+         * SubscriptionServiceLocationPreviousAttributes} or null. Omitted for a checkout session
+         * credential that doesn't act for the customer the buyer verified.
+         * service_location.anyOf[1] (Value): {@link
+         * SubscriptionServiceLocationPreviousAttributes}. service_location.anyOf[2] (Value): null.
+         * starts_at (Optional): string or null. When a scheduled start's first billing period
+         * begins. Present only until that first payment succeeds. starts_at.anyOf[1] (Value):
+         * string. When a scheduled start's first billing period begins. Present only until that
+         * first payment succeeds. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * starts_at.anyOf[2] (Value): null. status (Optional): string or null. Where the
+         * subscription is in its lifecycle. Each value says what it means. Value enum: "trialing",
+         * "active", "paused", "past_due", "canceled", "incomplete", "scheduled". status.anyOf[1]
+         * (Value): string. Where the subscription is in its lifecycle. Each value says what it
+         * means. Value enum: "trialing", "active", "paused", "past_due", "canceled", "incomplete",
+         * "scheduled". status.anyOf[2] (Value): null. subscription_id (Optional): string or null.
+         * Stable identifier of the subscription. subscription_id.anyOf[1] (Value): string. Stable
+         * identifier of the subscription. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+         * subscription_id.anyOf[2] (Value): null. subscription_plan (Optional): {@link
+         * ExpandedSubscriptionPlanSummaryPreviousAttributes} or null. Present only when `expand`
+         * includes `subscription_plan`; `null` when expanded and there is no related subscription
+         * plan. subscription_plan.anyOf[1] (Value): {@link
+         * ExpandedSubscriptionPlanSummaryPreviousAttributes}. subscription_plan.anyOf[2] (Value):
+         * null. subscription_plan_id (Optional): string or null. Subscription plan ID. Omitted
+         * when terms_type is subscription_offer. subscription_plan_id.anyOf[1] (Value): string.
+         * Subscription plan ID. Omitted when terms_type is subscription_offer. Example:
+         * "plan_01KEZF7C004CY5ZR33XST2AASV". subscription_plan_id.anyOf[2] (Value): null.
+         * supported_actions (Optional): Array of string or null. Merchant actions allowed by the
+         * subscription's state. A route can still refuse a listed action for a transient reason,
+         * such as a renewal already in progress, with its own error. Always present with merchant
+         * credentials. [] enum: "cancel", "pause", "resume", "skip_cycle", "renew", "change_plan",
+         * "change_quantity". supported_actions.anyOf[1] (Value): Array of string. Merchant actions
+         * allowed by the subscription's state. A route can still refuse a listed action for a
+         * transient reason, such as a renewal already in progress, with its own error. Always
+         * present with merchant credentials. [] enum: "cancel", "pause", "resume", "skip_cycle",
+         * "renew", "change_plan", "change_quantity". supported_actions.anyOf[1][] (Value): string.
+         * Value enum: "cancel", "pause", "resume", "skip_cycle", "renew", "change_plan",
+         * "change_quantity". supported_actions.anyOf[2] (Value): null. tax (Optional): {@link
+         * SubscriptionTaxPreviousAttributes} or null. The tax the subscription's renewal, setup
+         * fee and plan change orders use. `null` when they follow `tax.default_enabled` and
+         * `tax.default_calculation` from your settings. Returned only to merchant credentials;
+         * omitted for buyer credentials. Always present with merchant credentials. tax.anyOf[1]
+         * (Value): {@link SubscriptionTaxPreviousAttributes}. tax.anyOf[2] (Value): null.
+         * terms_type (Optional): string or null. Terms come from the subscription plan in
+         * subscription_plan_id, or from subscription offers identified on each offer line by
+         * subscription_offer_id. Value enum: "subscription_plan", "subscription_offer".
+         * terms_type.anyOf[1] (Value): string. Terms come from the subscription plan in
+         * subscription_plan_id, or from subscription offers identified on each offer line by
+         * subscription_offer_id. Value enum: "subscription_plan", "subscription_offer".
+         * terms_type.anyOf[2] (Value): null. test_clock_id (Optional): string or null. ID of the
+         * test clock the subscription's customer was created on. The subscription bills at the
+         * clock's time. Present only when the customer is on a test clock. Included only in
+         * merchant responses and omitted from buyer responses. test_clock_id.anyOf[1] (Value):
+         * string. ID of the test clock the subscription's customer was created on. The
+         * subscription bills at the clock's time. Present only when the customer is on a test
+         * clock. Included only in merchant responses and omitted from buyer responses. Example:
+         * "tclk_01KEZF7C00J8YBNPS7XJ5FG5ZZ". test_clock_id.anyOf[2] (Value): null. trial_end_at
+         * (Optional): string or null. RFC3339 timestamp. trial_end_at.anyOf[1] (Value): string.
+         * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * trial_end_at.anyOf[2] (Value): null. upcoming_delivery_hold (Optional): {@link
+         * SubscriptionUpcomingDeliveryHoldPreviousAttributes} or null. Delivery issue forecast for
+         * the next renewal at renewal_at. Mutually exclusive with delivery_hold.
+         * upcoming_delivery_hold.anyOf[1] (Value): {@link
+         * SubscriptionUpcomingDeliveryHoldPreviousAttributes}. upcoming_delivery_hold.anyOf[2]
+         * (Value): null. updated_at (Optional): string or null. RFC3339 timestamp.
+         * updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version (Optional): integer
+         * or null. Goes up with every change to the subscription, including renewals and other
+         * changes Flint makes. Send it as `expected_version` to apply an update only if nothing
+         * changed. version.anyOf[1] (Value): integer. Goes up with every change to the
+         * subscription, including renewals and other changes Flint makes. Send it as
+         * `expected_version` to apply an update only if nothing changed. Format: uint64. minimum:
+         * 0. version.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * UTC day of the month used for monthly and yearly billing. Applies only to
+             * Flint-owned schedules. anyOf[1] (Value): integer. UTC day of the month used for
+             * monthly and yearly billing. Applies only to Flint-owned schedules. Format: int32.
+             * minimum: 1. maximum: 31. anyOf[2] (Value): null.
+             */
+            "billing_anchor_day"?: ((number) | (null));
+            /**
+             * Why billing is delayed, and since when. Not a card decline: payment recovery hasn't
+             * started. When Flint retries on its own, next_retry_at holds the time. A short
+             * automatic retry after a temporary issue is not a billing hold: the subscription
+             * keeps its status, with next_retry_at set. Cleared when billing succeeds, the
+             * schedule is replaced, the subscription is paused or canceled, or a card decline
+             * starts payment recovery. Customer-session responses use a separate billing_hold
+             * shape with a buyer-safe reason. anyOf[1] (Value): {@link
+             * SubscriptionBillingHoldPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "billing_hold"?: ((SubscriptionBillingHoldPreviousAttributes) | (null));
+            /**
+             * How often the subscription bills now. Read with billing_interval_count: monthly with
+             * a count of 3 bills quarterly. A change applies from the next renewal that has not
+             * been paid; next_billing_at does not move. Value enum: "daily", "weekly", "monthly",
+             * "yearly". anyOf[1] (Value): string. How often the subscription bills now. Read with
+             * billing_interval_count: monthly with a count of 3 bills quarterly. A change applies
+             * from the next renewal that has not been paid; next_billing_at does not move. Value
+             * enum: "daily", "weekly", "monthly", "yearly". anyOf[2] (Value): null.
+             */
+            "billing_interval"?: (("daily" | "weekly" | "monthly" | "yearly" | (string & {})) | (null));
+            /**
+             * Number of billing_interval units between charges. Changes with billing_interval.
+             * anyOf[1] (Value): integer. Number of billing_interval units between charges. Changes
+             * with billing_interval. Format: int32. anyOf[2] (Value): null.
+             */
+            "billing_interval_count"?: ((number) | (null));
+            /**
+             * Billing interval and count pairs the subscription can switch to. For a subscription
+             * on a plan, they follow the plan's current billing_interval_options. A subscription
+             * that came from an offer keeps the pairs the offer had at signup. Prices of lines
+             * that ship are per delivery. Each option charges for all deliveries in its period.
+             * Changing the interval does not change the per-delivery price. anyOf[1] (Value):
+             * Array of {@link SubscriptionIntervalOptionPreviousAttributes}. Billing interval and
+             * count pairs the subscription can switch to. For a subscription on a plan, they
+             * follow the plan's current billing_interval_options. A subscription that came from an
+             * offer keeps the pairs the offer had at signup. Prices of lines that ship are per
+             * delivery. Each option charges for all deliveries in its period. Changing the
+             * interval does not change the per-delivery price. maxItems: 12. uniqueItems: true.
+             * anyOf[1][] (Value): {@link SubscriptionIntervalOptionPreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "billing_interval_options"?: ((Array<SubscriptionIntervalOptionPreviousAttributes>) | (null));
+            /**
+             * Who supplies billing dates: flint advances the schedule after each paid renewal;
+             * external uses dates you supply. Change it with billing_schedule on PATCH
+             * /v1/subscriptions/{subscription_id}. Value enum: "flint", "external". anyOf[1]
+             * (Value): string. Who supplies billing dates: flint advances the schedule after each
+             * paid renewal; external uses dates you supply. Change it with billing_schedule on
+             * PATCH /v1/subscriptions/{subscription_id}. Value enum: "flint", "external". anyOf[2]
+             * (Value): null.
+             */
+            "billing_schedule_owner"?: (("flint" | "external" | (string & {})) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "billing_schedule_waiting_started_at"?: ((string) | (null));
+            /**
+             * True when the subscription is scheduled to cancel at scheduled_cancel_at. Schedule
+             * with POST /v1/subscriptions/{subscription_id}/cancel; undo with PATCH and
+             * cancel_at_period_end false. anyOf[1] (Value): boolean. True when the subscription is
+             * scheduled to cancel at scheduled_cancel_at. Schedule with POST
+             * /v1/subscriptions/{subscription_id}/cancel; undo with PATCH and cancel_at_period_end
+             * false. anyOf[2] (Value): null.
+             */
+            "cancel_at_period_end"?: ((boolean) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "canceled_at"?: ((string) | (null));
+            /**
+             * Who asked to cancel, when, and why. Present once a cancellation is requested,
+             * whether it takes effect at the end of the billing period or right away. Omitted when
+             * no one asked, and removed when a scheduled cancellation is undone. See
+             * cancellation_reason for voluntary and payment-related cancellations. anyOf[1]
+             * (Value): {@link SubscriptionCancellationDetailsPreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "cancellation_details"?: ((SubscriptionCancellationDetailsPreviousAttributes) | (null));
+            /**
+             * Why the subscription is canceled or scheduled to cancel. Uses signup_order_refunded
+             * when an automatic inventory refund fully refunds the signup order, end_after_reached
+             * when the automatic ending agreement is reached, cancellation_details.requested_by
+             * when recorded, payment_failed for other canceled subscriptions without a requester,
+             * and other for a scheduled cancellation without a requester. Omitted otherwise. Value
+             * enum: "buyer", "merchant", "integration", "payment_failed", "other",
+             * "end_after_reached", "signup_order_refunded". anyOf[1] (Value): string. Why the
+             * subscription is canceled or scheduled to cancel. Uses signup_order_refunded when an
+             * automatic inventory refund fully refunds the signup order, end_after_reached when
+             * the automatic ending agreement is reached, cancellation_details.requested_by when
+             * recorded, payment_failed for other canceled subscriptions without a requester, and
+             * other for a scheduled cancellation without a requester. Omitted otherwise. Value
+             * enum: "buyer", "merchant", "integration", "payment_failed", "other",
+             * "end_after_reached", "signup_order_refunded". anyOf[2] (Value): null.
+             */
+            "cancellation_reason"?: (("buyer"
+                | "merchant"
+                | "integration"
+                | "payment_failed"
+                | "other"
+                | "end_after_reached"
+                | "signup_order_refunded"
+                | (string & {}))
+                | (null));
+            /**
+             * ID of the checkout session that created this subscription. Null when the
+             * subscription was created directly or before Flint recorded this link. anyOf[1]
+             * (Value): string. ID of the checkout session that created this subscription. Null
+             * when the subscription was created directly or before Flint recorded this link.
+             * Example: "cs_01KEZF7C004JRWFW43H037MQRN". anyOf[2] (Value): null.
+             */
+            "checkout_session_id"?: ((string) | (null));
+            /**
+             * The signup order's client_reference, copied when Flint creates the subscription.
+             * Your server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. anyOf[1] (Value): string. The
+             * signup order's client_reference, copied when Flint creates the subscription. Your
+             * server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
+             * anyOf[2] (Value): null.
+             */
+            "client_reference"?: ((string) | (null));
+            /**
+             * Billing cycles charged so far, including cycles imported with
+             * `billing_start.completed_cycles`. The next renewal order's `subscription_cycle` is
+             * this number plus one. anyOf[1] (Value): integer. Billing cycles charged so far,
+             * including cycles imported with `billing_start.completed_cycles`. The next renewal
+             * order's `subscription_cycle` is this number plus one. Format: uint64. minimum: 0.
+             * anyOf[2] (Value): null.
+             */
+            "completed_cycles"?: ((number) | (null));
+            /**
+             * When the recorded contract term ends. Does not move when the subscription pauses or
+             * changes plan. Flint does not stop the buyer from canceling earlier. anyOf[1]
+             * (Value): string. When the recorded contract term ends. Does not move when the
+             * subscription pauses or changes plan. Flint does not stop the buyer from canceling
+             * earlier. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "contract_end_at"?: ((string) | (null));
+            /**
+             * When the recorded contract term started. Does not move when the subscription pauses
+             * or changes plan. anyOf[1] (Value): string. When the recorded contract term started.
+             * Does not move when the subscription pauses or changes plan. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "contract_start_at"?: ((string) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "current_period_end_at"?: ((string) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "current_period_start_at"?: ((string) | (null));
+            /**
+             * Present only when `expand` includes `customer`; `null` when expanded and there is no
+             * related customer. anyOf[1] (Value): {@link
+             * ExpandedCustomerSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
+            /**
+             * The customer this subscription bills. anyOf[1] (Value): string. The customer this
+             * subscription bills. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". anyOf[2] (Value):
+             * null.
+             */
+            "customer_id"?: ((string) | (null));
+            /**
+             * Deliveries paid for by one billing period, from 1 to 24. One when no separate
+             * delivery cadence is set. Prices of lines that ship are per delivery. anyOf[1]
+             * (Value): integer. Deliveries paid for by one billing period, from 1 to 24. One when
+             * no separate delivery cadence is set. Prices of lines that ship are per delivery.
+             * Format: int32. minimum: 1. maximum: 24. anyOf[2] (Value): null.
+             */
+            "deliveries_per_period"?: ((number) | (null));
+            /**
+             * Saved delivery preference with the current delivery method display. Write responses
+             * use the same display as GET: fixed shipping reflects the current method
+             * configuration, and quoted shipping shows the last paid shipping amount when
+             * available. anyOf[1] (Value): {@link SubscriptionDeliveryPreviousAttributes}.
+             * anyOf[2] (Value): null.
+             */
+            "delivery"?: ((SubscriptionDeliveryPreviousAttributes) | (null));
+            /**
+             * Current delivery issue that blocks collection. Mutually exclusive with
+             * upcoming_delivery_hold. anyOf[1] (Value): {@link
+             * SubscriptionDeliveryHoldPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "delivery_hold"?: ((SubscriptionDeliveryHoldPreviousAttributes) | (null));
+            /**
+             * Delivery cadence frozen from the plan. Null when no separate delivery cadence is
+             * set; one delivery is made per billing period. Value enum: "daily", "weekly",
+             * "monthly", "yearly", null. anyOf[1] (Value): string. Delivery cadence frozen from
+             * the plan. Null when no separate delivery cadence is set; one delivery is made per
+             * billing period. Value enum: "daily", "weekly", "monthly", "yearly", null. anyOf[2]
+             * (Value): null.
+             */
+            "delivery_interval"?: (("daily" | "weekly" | "monthly" | "yearly" | null | (string & {})) | (null));
+            /**
+             * Number of delivery intervals between deliveries. Null when no separate delivery
+             * cadence is set. anyOf[1] (Value): integer. Number of delivery intervals between
+             * deliveries. Null when no separate delivery cadence is set. Format: int32. minimum:
+             * 1. anyOf[2] (Value): null.
+             */
+            "delivery_interval_count"?: ((number) | (null));
+            /**
+             * The fee in the recorded contract terms. Present whenever those terms include a fee.
+             * It applies only to a cancellation before contract_end_at. Flint never charges it.
+             * Later plan changes do not change this fee. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "early_termination_fee_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * Recorded automatic end condition. Null when no automatic end is set. Cycles count
+             * charged billing periods, including imported completed_cycles. Pauses and skips do
+             * not use cycles. Already-paid prepaid deliveries continue on their shifted dates,
+             * even beyond the end date, and cancellation waits for the last remaining delivery.
+             * Skipping defers a delivery without consuming its entitlement. Ending never refunds.
+             * anyOf[1] (Value): ({@link SubscriptionEndAfterPreviousAttributes} or null). Recorded
+             * automatic end condition. Null when no automatic end is set. Cycles count charged
+             * billing periods, including imported completed_cycles. Pauses and skips do not use
+             * cycles. Already-paid prepaid deliveries continue on their shifted dates, even beyond
+             * the end date, and cancellation waits for the last remaining delivery. Skipping
+             * defers a delivery without consuming its entitlement. Ending never refunds.
+             * anyOf[1].anyOf[1] (Value): {@link SubscriptionEndAfterPreviousAttributes}. The
+             * subscription's automatic end condition, measured by charged billing cycles or a
+             * saved local calendar date. anyOf[1].anyOf[2] (Value): null. anyOf[2] (Value): null.
+             */
+            "end_after"?: (((((SubscriptionEndAfterPreviousAttributes) | (null) | (unknown)))) | (null) | (unknown));
+            /**
+             * Projected end under the current schedule and committed plan changes, including an
+             * earlier scheduled cancellation. A date limit preserves already-paid entitlement
+             * without requiring a future charge schedule. A reached cycle limit uses the last paid
+             * period end, or current_period_end_at when no paid history exists; that fallback
+             * includes any skip or pause extension. A cycle limit with cycles left needs a future
+             * charge schedule unless a known scheduled cancellation determines the end. Paid
+             * deliveries extend the end to the last paid delivery when it is later. An indefinite
+             * pause with paid deliveries owed makes the end unknown. Null when the end cannot be
+             * determined or the subscription is canceled. anyOf[1] (Value): string. Projected end
+             * under the current schedule and committed plan changes, including an earlier
+             * scheduled cancellation. A date limit preserves already-paid entitlement without
+             * requiring a future charge schedule. A reached cycle limit uses the last paid period
+             * end, or current_period_end_at when no paid history exists; that fallback includes
+             * any skip or pause extension. A cycle limit with cycles left needs a future charge
+             * schedule unless a known scheduled cancellation determines the end. Paid deliveries
+             * extend the end to the last paid delivery when it is later. An indefinite pause with
+             * paid deliveries owed makes the end unknown. Null when the end cannot be determined
+             * or the subscription is canceled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             * anyOf[2] (Value): null.
+             */
+            "expires_at"?: ((string) | (null));
+            /**
+             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
+             * string. Caller-owned identifier for this resource in an external system. maxLength:
+             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
+             */
+            "external_reference_id"?: ((string) | (null));
+            /**
+             * Who receives the gift, when this is a gift subscription. customer_id stays the
+             * purchaser. Flint clears it when the subscription ends and when the purchaser's data
+             * is erased. Null when the subscription isn't a gift. anyOf[1] (Value): {@link
+             * SubscriptionGiftRecipientPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "gift_recipient"?: ((SubscriptionGiftRecipientPreviousAttributes) | (null));
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource. Buyer sessions on routes shared with merchants get
+             * `null`. `/v1/me` responses do not include this field. anyOf[1] (Value): string. The
+             * Idempotency-Key of the request that created this resource. `null` when that request
+             * sent no key, Flint created the resource, the reader isn't the caller that created it
+             * (another app install, a buyer, or the merchant reading an app's or buyer's record),
+             * or the caller that created an older record is unknown. Filter its list with
+             * `idempotency_key` to find it. Recorded payloads, including replayed responses and
+             * webhook events, can return `null`. To find a key that a replay returns as `null`,
+             * read the resource. Buyer sessions on routes shared with merchants get `null`.
+             * `/v1/me` responses do not include this field. anyOf[2] (Value): null.
+             */
+            "idempotency_key"?: ((string) | (null));
+            /**
+             * Renewal or prepaid delivery waiting for stock. Buyers receive only started_at.
+             * anyOf[1] (Value): {@link SubscriptionInventoryWaitPreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "inventory_wait"?: ((SubscriptionInventoryWaitPreviousAttributes) | (null));
+            /**
+             * True while an active or trialing subscription on an external billing schedule has no
+             * next billing date. anyOf[1] (Value): boolean. True while an active or trialing
+             * subscription on an external billing schedule has no next billing date. anyOf[2]
+             * (Value): null.
+             */
+            "is_awaiting_billing_schedule"?: ((boolean) | (null));
+            /**
+             * Latest renewal payment failure while past_due. Omitted when the failed payment used
+             * a previous saved card. Buyer responses omit merchant remediation and sensitive
+             * decline signals. anyOf[1] (Value): {@link PaymentErrorSummaryPreviousAttributes}.
+             * anyOf[2] (Value): null.
+             */
+            "last_payment_error"?: ((PaymentErrorSummaryPreviousAttributes) | (null));
+            /**
+             * What each renewal bills. Plan edits do not change it. Adding, changing or swapping a
+             * line takes that variant's current catalog price, which then stays until the line
+             * changes again. anyOf[1] (Value): Array of {@link
+             * SubscriptionLineItemPreviousAttributes}. What each renewal bills. Plan edits do not
+             * change it. Adding, changing or swapping a line takes that variant's current catalog
+             * price, which then stays until the line changes again. anyOf[1][] (Value): {@link
+             * SubscriptionLineItemPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "line_items"?: ((Array<SubscriptionLineItemPreviousAttributes>) | (null));
+            /**
+             * ID of the merchant this resource belongs to. anyOf[1] (Value): string. ID of the
+             * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+             * anyOf[2] (Value): null.
+             */
+            "merchant_id"?: ((string) | (null));
+            /**
+             * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size
+             * rules. anyOf[1] (Value): {@link MetadataMap}. anyOf[2] (Value): null.
+             */
+            "metadata"?: ((MetadataMap) | (null));
+            /**
+             * The billing date whose payment failed, as an RFC3339 timestamp. Present only while
+             * status is past_due. anyOf[1] (Value): string. The billing date whose payment failed,
+             * as an RFC3339 timestamp. Present only while status is past_due. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "missed_billing_at"?: ((string) | (null));
+            /**
+             * When Flint next starts a scheduled renewal charge, as an RFC3339 timestamp. Present
+             * only while a trialing or active subscription has a billing date and isn't set to
+             * cancel at the end of its period. Absent when no renewal is scheduled: a subscription
+             * in its final billing cycle ends at expires_at, a paused subscription resumes at
+             * scheduled_resume_at, a past_due one reports the failed billing date in
+             * missed_billing_at and retries at next_retry_at, an incomplete one retries at
+             * next_retry_at, a scheduled start begins at starts_at, one set to cancel ends at
+             * scheduled_cancel_at, and an external schedule awaiting a date reports
+             * is_awaiting_billing_schedule. anyOf[1] (Value): string. When Flint next starts a
+             * scheduled renewal charge, as an RFC3339 timestamp. Present only while a trialing or
+             * active subscription has a billing date and isn't set to cancel at the end of its
+             * period. Absent when no renewal is scheduled: a subscription in its final billing
+             * cycle ends at expires_at, a paused subscription resumes at scheduled_resume_at, a
+             * past_due one reports the failed billing date in missed_billing_at and retries at
+             * next_retry_at, an incomplete one retries at next_retry_at, a scheduled start begins
+             * at starts_at, one set to cancel ends at scheduled_cancel_at, and an external
+             * schedule awaiting a date reports is_awaiting_billing_schedule. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "next_billing_at"?: ((string) | (null));
+            /**
+             * When the next prepaid delivery order is due, shifted by a timed pause. Null when the
+             * subscription has an indefinite pause, no delivery is scheduled, or the subscription
+             * is canceled. anyOf[1] (Value): string. When the next prepaid delivery order is due,
+             * shifted by a timed pause. Null when the subscription has an indefinite pause, no
+             * delivery is scheduled, or the subscription is canceled. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "next_delivery_at"?: ((string) | (null));
+            /**
+             * When Flint next retries billing automatically: a failed payment's retry, a first
+             * payment's retry, a short retry after a temporary issue, or a retry after a Flint
+             * review or restriction (see billing_hold). Null when no automatic retry is scheduled.
+             * anyOf[1] (Value): string. When Flint next retries billing automatically: a failed
+             * payment's retry, a first payment's retry, a short retry after a temporary issue, or
+             * a retry after a Flint review or restriction (see billing_hold). Null when no
+             * automatic retry is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             * anyOf[2] (Value): null.
+             */
+            "next_retry_at"?: ((string) | (null));
+            /**
+             * ID of the latest paid subscription order whose shipment has not been dispatched,
+             * including a signup order created by subscription billing. The order keeps its
+             * committed delivery destination after preference changes and cancellation. Absent
+             * when no such order exists. anyOf[1] (Value): string. ID of the latest paid
+             * subscription order whose shipment has not been dispatched, including a signup order
+             * created by subscription billing. The order keeps its committed delivery destination
+             * after preference changes and cancellation. Absent when no such order exists.
+             * Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
+             */
+            "open_renewal_order_id"?: ((string) | (null));
+            /**
+             * Unpaid balance of the failed renewal order, including tax, shipping and discounts,
+             * after payments and credits. Present only while status is past_due and a positive
+             * balance remains. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "outstanding_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * Why the subscription is paused: merchant for a pause made with your API key or
+             * dashboard, buyer for the buyer's own pause, delivery_action_required for a pause
+             * during or after a delivery hold, and payment_failed when renewal payment retries ran
+             * out and your dunning settings pause the subscription. Omitted when the subscription
+             * is not paused. Value enum: "buyer", "delivery_action_required", "merchant",
+             * "payment_failed". anyOf[1] (Value): string. Why the subscription is paused: merchant
+             * for a pause made with your API key or dashboard, buyer for the buyer's own pause,
+             * delivery_action_required for a pause during or after a delivery hold, and
+             * payment_failed when renewal payment retries ran out and your dunning settings pause
+             * the subscription. Omitted when the subscription is not paused. Value enum: "buyer",
+             * "delivery_action_required", "merchant", "payment_failed". anyOf[2] (Value): null.
+             */
+            "pause_reason"?: (("buyer" | "delivery_action_required" | "merchant" | "payment_failed" | (string & {})) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "paused_at"?: ((string) | (null));
+            /**
+             * The delivery hold that expired and paused the subscription. Null when no stored
+             * expiry reason exists, including a manual pause during an active hold, or the
+             * subscription is no longer paused for delivery action. anyOf[1] (Value): {@link
+             * SubscriptionPausedDeliveryHoldPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "paused_delivery_hold"?: ((SubscriptionPausedDeliveryHoldPreviousAttributes) | (null));
+            /**
+             * The payment link that started this subscription, when there was one. anyOf[1]
+             * (Value): string. The payment link that started this subscription, when there was
+             * one. Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM". anyOf[2] (Value): null.
+             */
+            "payment_link_id"?: ((string) | (null));
+            /**
+             * Present only when `expand` includes `payment_method`; `null` when expanded and there
+             * is no related payment method. anyOf[1] (Value): {@link
+             * ExpandedPaymentMethodSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "payment_method"?: ((ExpandedPaymentMethodSummaryPreviousAttributes) | (null));
+            /**
+             * First charge boundary while no card is bound: the later of trial_end_at and
+             * next_billing_at during a trial, or the next billing date for an imported period,
+             * even when that cycle's charge is zero. Recomputed when the schedule changes. A trial
+             * still without a card at its boundary cancels without an order or payment attempt. At
+             * that boundary, an imported subscription with a positive charge that still has no
+             * card enters its normal dunning schedule without a payment attempt. For an imported
+             * subscription, a zero charge completes the renewal without a card and the deadline
+             * advances to the following boundary. Null when a card is bound, collection is not
+             * scheduled (paused, canceled, or set to cancel at period end), an active or trialing
+             * subscription is in its final end_after cycle, or an external schedule has no known
+             * boundary. anyOf[1] (Value): string. First charge boundary while no card is bound:
+             * the later of trial_end_at and next_billing_at during a trial, or the next billing
+             * date for an imported period, even when that cycle's charge is zero. Recomputed when
+             * the schedule changes. A trial still without a card at its boundary cancels without
+             * an order or payment attempt. At that boundary, an imported subscription with a
+             * positive charge that still has no card enters its normal dunning schedule without a
+             * payment attempt. For an imported subscription, a zero charge completes the renewal
+             * without a card and the deadline advances to the following boundary. Null when a card
+             * is bound, collection is not scheduled (paused, canceled, or set to cancel at period
+             * end), an active or trialing subscription is in its final end_after cycle, or an
+             * external schedule has no known boundary. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "payment_method_due_at"?: ((string) | (null));
+            /**
+             * Saved payment method used for renewal charges. Null when no card is bound. Bind a
+             * card to this subscription with PATCH; changing the customer's default alone does not
+             * bind it. anyOf[1] (Value): string. Saved payment method used for renewal charges.
+             * Null when no card is bound. Bind a card to this subscription with PATCH; changing
+             * the customer's default alone does not bind it. Example:
+             * "pm_01KEZF7C0034B248TXXE4NXYFZ". anyOf[2] (Value): null.
+             */
+            "payment_method_id"?: ((string) | (null));
+            /**
+             * The active platform fee rule for the subscription. anyOf[1] (Value): {@link
+             * PlatformFeeRulePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "platform_fee_rule"?: ((PlatformFeeRulePreviousAttributes) | (null));
+            /**
+             * Recurring promotions applying to the next charged cycle. Scheduled attachments are
+             * listed in scheduled_promotions. Empty when none apply; signup-only and exhausted
+             * promotions are excluded. anyOf[1] (Value): Array of {@link
+             * SubscriptionPromotionPreviousAttributes}. Recurring promotions applying to the next
+             * charged cycle. Scheduled attachments are listed in scheduled_promotions. Empty when
+             * none apply; signup-only and exhausted promotions are excluded. anyOf[1][] (Value):
+             * {@link SubscriptionPromotionPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "promotions"?: ((Array<SubscriptionPromotionPreviousAttributes>) | (null));
+            /**
+             * Whether this subscription was created to prorate its first anchored paid period. Set
+             * at creation and never changes; starting on the anchor day still bills a normal full
+             * period. anyOf[1] (Value): boolean. Whether this subscription was created to prorate
+             * its first anchored paid period. Set at creation and never changes; starting on the
+             * anchor day still bills a normal full period. anyOf[2] (Value): null.
+             */
+            "prorate_first_period"?: ((boolean) | (null));
+            /**
+             * What one billing period's items cost before discounts, shipping, and tax: each
+             * line's price with modifiers, times quantity. It changes when items, quantity, or the
+             * plan change; editing the plan doesn't change it. For the next charge, use a
+             * subscription preview in next_renewal mode. `null` when a cancellation succeeds but
+             * Flint couldn't load the billing snapshot afterward, so the cancel response returns
+             * it as null. Retrieve the subscription again to get it. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "recurring_subtotal_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * Charges left for a cycle limit, bounded by an earlier scheduled cancellation. Null
+             * when there is no cycle limit or the subscription is canceled. anyOf[1] (Value):
+             * integer. Charges left for a cycle limit, bounded by an earlier scheduled
+             * cancellation. Null when there is no cycle limit or the subscription is canceled.
+             * Format: uint64. minimum: 0. anyOf[2] (Value): null.
+             */
+            "remaining_cycles"?: ((number) | (null));
+            /**
+             * Paid deliveries whose delivery order Flint hasn't created yet. A paid period starts
+             * with deliveries_per_period minus one. When delivery_hold is present and this count
+             * is positive, fixing delivery releases an already-paid delivery with shipping waived
+             * and no new charge. A next_renewal preview still estimates the next paid billing
+             * cycle. Skips, holds, and pauses consume none. Frozen on cancellation. An automatic
+             * refund after customer deletion can cover prepaid deliveries from a charge Flint was
+             * still recording when the subscription was canceled. anyOf[1] (Value): integer. Paid
+             * deliveries whose delivery order Flint hasn't created yet. A paid period starts with
+             * deliveries_per_period minus one. When delivery_hold is present and this count is
+             * positive, fixing delivery releases an already-paid delivery with shipping waived and
+             * no new charge. A next_renewal preview still estimates the next paid billing cycle.
+             * Skips, holds, and pauses consume none. Frozen on cancellation. An automatic refund
+             * after customer deletion can cover prepaid deliveries from a charge Flint was still
+             * recording when the subscription was canceled. Format: int32. minimum: 0. maximum:
+             * 23. anyOf[2] (Value): null.
+             */
+            "remaining_prepaid_deliveries"?: ((number) | (null));
+            /**
+             * When Flint accepted a pending resume request. Set only while paused with a resume
+             * Flint has not applied yet. Clears when Flint resumes the subscription or refuses the
+             * request. `null` when the subscription isn't paused or no resume request is pending.
+             * anyOf[1] (Value): string. When Flint accepted a pending resume request. Set only
+             * while paused with a resume Flint has not applied yet. Clears when Flint resumes the
+             * subscription or refuses the request. `null` when the subscription isn't paused or no
+             * resume request is pending. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             * anyOf[2] (Value): null.
+             */
+            "resume_requested_at"?: ((string) | (null));
+            /**
+             * When the scheduled cancellation takes effect. This is trial_end_at while trialing,
+             * current_period_end_at while active, or the automatic retry date that the
+             * cancellation replaced while past_due. Paid deliveries extend it to the last paid
+             * delivery when it is later. Null when cancel_at_period_end is false or no
+             * cancellation time is available. anyOf[1] (Value): string. When the scheduled
+             * cancellation takes effect. This is trial_end_at while trialing,
+             * current_period_end_at while active, or the automatic retry date that the
+             * cancellation replaced while past_due. Paid deliveries extend it to the last paid
+             * delivery when it is later. Null when cancel_at_period_end is false or no
+             * cancellation time is available. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             * anyOf[2] (Value): null.
+             */
+            "scheduled_cancel_at"?: ((string) | (null));
+            /**
+             * Frozen target terms for the next charged renewal. Null when no plan change is
+             * scheduled. Cancel with scheduled_plan_change: null on PATCH; replace through
+             * change-plan. anyOf[1] (Value): {@link
+             * SubscriptionScheduledPlanChangePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "scheduled_plan_change"?: ((SubscriptionScheduledPlanChangePreviousAttributes) | (null));
+            /**
+             * Attached promotions whose first_cycle is after the next charged cycle,
+             * completed_cycles + 1. Always present; empty when no promotions are scheduled.
+             * anyOf[1] (Value): Array of {@link SubscriptionPromotionPreviousAttributes}. Attached
+             * promotions whose first_cycle is after the next charged cycle, completed_cycles + 1.
+             * Always present; empty when no promotions are scheduled. anyOf[1][] (Value): {@link
+             * SubscriptionPromotionPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "scheduled_promotions"?: ((Array<SubscriptionPromotionPreviousAttributes>) | (null));
+            /**
+             * When a pause with a length (pause_duration_cycles) resumes on its own: that many
+             * delivery intervals after paused_at on a prepaid subscription, or billing intervals
+             * otherwise. Null when the subscription is not paused or the pause has no length, such
+             * as a pause until you resume it or the pause Flint starts when a delivery hold runs
+             * out. anyOf[1] (Value): string. When a pause with a length (pause_duration_cycles)
+             * resumes on its own: that many delivery intervals after paused_at on a prepaid
+             * subscription, or billing intervals otherwise. Null when the subscription is not
+             * paused or the pause has no length, such as a pause until you resume it or the pause
+             * Flint starts when a delivery hold runs out. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "scheduled_resume_at"?: ((string) | (null));
+            /**
+             * Omitted for a checkout session credential that doesn't act for the customer the
+             * buyer verified. anyOf[1] (Value): {@link
+             * SubscriptionServiceLocationPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "service_location"?: ((SubscriptionServiceLocationPreviousAttributes) | (null));
+            /**
+             * When a scheduled start's first billing period begins. Present only until that first
+             * payment succeeds. anyOf[1] (Value): string. When a scheduled start's first billing
+             * period begins. Present only until that first payment succeeds. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "starts_at"?: ((string) | (null));
+            /**
+             * Where the subscription is in its lifecycle. Each value says what it means. Value
+             * enum: "trialing", "active", "paused", "past_due", "canceled", "incomplete",
+             * "scheduled". anyOf[1] (Value): string. Where the subscription is in its lifecycle.
+             * Each value says what it means. Value enum: "trialing", "active", "paused",
+             * "past_due", "canceled", "incomplete", "scheduled". anyOf[2] (Value): null.
+             */
+            "status"?: (("trialing"
+                | "active"
+                | "paused"
+                | "past_due"
+                | "canceled"
+                | "incomplete"
+                | "scheduled"
+                | (string & {}))
+                | (null));
+            /**
+             * Stable identifier of the subscription. anyOf[1] (Value): string. Stable identifier
+             * of the subscription. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". anyOf[2] (Value):
+             * null.
+             */
+            "subscription_id"?: ((string) | (null));
+            /**
+             * Present only when `expand` includes `subscription_plan`; `null` when expanded and
+             * there is no related subscription plan. anyOf[1] (Value): {@link
+             * ExpandedSubscriptionPlanSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "subscription_plan"?: ((ExpandedSubscriptionPlanSummaryPreviousAttributes) | (null));
+            /**
+             * Subscription plan ID. Omitted when terms_type is subscription_offer. anyOf[1]
+             * (Value): string. Subscription plan ID. Omitted when terms_type is
+             * subscription_offer. Example: "plan_01KEZF7C004CY5ZR33XST2AASV". anyOf[2] (Value):
+             * null.
+             */
+            "subscription_plan_id"?: ((string) | (null));
+            /**
+             * Merchant actions allowed by the subscription's state. A route can still refuse a
+             * listed action for a transient reason, such as a renewal already in progress, with
+             * its own error. Always present with merchant credentials. [] enum: "cancel", "pause",
+             * "resume", "skip_cycle", "renew", "change_plan", "change_quantity". anyOf[1] (Value):
+             * Array of string. Merchant actions allowed by the subscription's state. A route can
+             * still refuse a listed action for a transient reason, such as a renewal already in
+             * progress, with its own error. Always present with merchant credentials. [] enum:
+             * "cancel", "pause", "resume", "skip_cycle", "renew", "change_plan",
+             * "change_quantity". anyOf[1][] (Value): string. Value enum: "cancel", "pause",
+             * "resume", "skip_cycle", "renew", "change_plan", "change_quantity". anyOf[2] (Value):
+             * null.
+             */
+            "supported_actions"?: ((Array<"cancel"
+                | "pause"
+                | "resume"
+                | "skip_cycle"
+                | "renew"
+                | "change_plan"
+                | "change_quantity"
+                | (string & {})>)
+                | (null));
+            /**
+             * The tax the subscription's renewal, setup fee and plan change orders use. `null`
+             * when they follow `tax.default_enabled` and `tax.default_calculation` from your
+             * settings. Returned only to merchant credentials; omitted for buyer credentials.
+             * Always present with merchant credentials. anyOf[1] (Value): {@link
+             * SubscriptionTaxPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "tax"?: ((SubscriptionTaxPreviousAttributes) | (null));
+            /**
+             * Terms come from the subscription plan in subscription_plan_id, or from subscription
+             * offers identified on each offer line by subscription_offer_id. Value enum:
+             * "subscription_plan", "subscription_offer". anyOf[1] (Value): string. Terms come from
+             * the subscription plan in subscription_plan_id, or from subscription offers
+             * identified on each offer line by subscription_offer_id. Value enum:
+             * "subscription_plan", "subscription_offer". anyOf[2] (Value): null.
+             */
+            "terms_type"?: (("subscription_plan" | "subscription_offer" | (string & {})) | (null));
+            /**
+             * ID of the test clock the subscription's customer was created on. The subscription
+             * bills at the clock's time. Present only when the customer is on a test clock.
+             * Included only in merchant responses and omitted from buyer responses. anyOf[1]
+             * (Value): string. ID of the test clock the subscription's customer was created on.
+             * The subscription bills at the clock's time. Present only when the customer is on a
+             * test clock. Included only in merchant responses and omitted from buyer responses.
+             * Example: "tclk_01KEZF7C00J8YBNPS7XJ5FG5ZZ". anyOf[2] (Value): null.
+             */
+            "test_clock_id"?: ((string) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "trial_end_at"?: ((string) | (null));
+            /**
+             * Delivery issue forecast for the next renewal at renewal_at. Mutually exclusive with
+             * delivery_hold. anyOf[1] (Value): {@link
+             * SubscriptionUpcomingDeliveryHoldPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "upcoming_delivery_hold"?: ((SubscriptionUpcomingDeliveryHoldPreviousAttributes) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * Goes up with every change to the subscription, including renewals and other changes
+             * Flint makes. Send it as `expected_version` to apply an update only if nothing
+             * changed. anyOf[1] (Value): integer. Goes up with every change to the subscription,
+             * including renewals and other changes Flint makes. Send it as `expected_version` to
+             * apply an update only if nothing changed. Format: uint64. minimum: 0. anyOf[2]
+             * (Value): null.
+             */
+            "version"?: ((number) | (null));
+        });
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "subscription.delivery_updated". */
+    "event_type"?: "subscription.delivery_updated";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});
+/**
+ * The `subscription.delivery_updated` webhook payload for the `merchant` event source. Fields
+ * shared by merchant webhook payloads.
+ */
+export type SubscriptionDeliveryUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  actor (Optional): {@link ReturnActor}. Who caused this event, captured when the change
+     * commits. Omitted when the event predates actor attribution or attribution is unavailable.
+     * Who performed a return action: a buyer, merchant, integration, or the system, with an
+     * optional ID. object (Required): {@link WebhookSubscription}. The resource snapshot, without
+     * expansions. Webhooks omit no additional fields. previous_attributes (Optional): object.
+     * Previous values of changed top-level fields in data.object, at this delivery's API version.
+     * Nested changes include the whole previous top-level value. A value is null when the field
+     * was absent before the change. Omitted when Flint did not record the previous state,
+     * including synthetic test events. previous_attributes.billing_anchor_day (Optional): integer
+     * or null. UTC day of the month used for monthly and yearly billing. Applies only to
+     * Flint-owned schedules. previous_attributes.billing_anchor_day.anyOf[1] (Value): integer. UTC
+     * day of the month used for monthly and yearly billing. Applies only to Flint-owned schedules.
+     * Format: int32. minimum: 1. maximum: 31. previous_attributes.billing_anchor_day.anyOf[2]
+     * (Value): null. previous_attributes.billing_hold (Optional): {@link
+     * SubscriptionBillingHoldPreviousAttributes} or null. Why billing is delayed, and since when.
+     * Not a card decline: payment recovery hasn't started. When Flint retries on its own,
+     * next_retry_at holds the time. A short automatic retry after a temporary issue is not a
+     * billing hold: the subscription keeps its status, with next_retry_at set. Cleared when
+     * billing succeeds, the schedule is replaced, the subscription is paused or canceled, or a
+     * card decline starts payment recovery. Customer-session responses use a separate billing_hold
+     * shape with a buyer-safe reason. previous_attributes.billing_hold.anyOf[1] (Value): {@link
+     * SubscriptionBillingHoldPreviousAttributes}. previous_attributes.billing_hold.anyOf[2]
+     * (Value): null. previous_attributes.billing_interval (Optional): string or null. How often
+     * the subscription bills now. Read with billing_interval_count: monthly with a count of 3
+     * bills quarterly. A change applies from the next renewal that has not been paid;
+     * next_billing_at does not move. Value enum: "daily", "weekly", "monthly", "yearly".
+     * previous_attributes.billing_interval.anyOf[1] (Value): string. How often the subscription
+     * bills now. Read with billing_interval_count: monthly with a count of 3 bills quarterly. A
+     * change applies from the next renewal that has not been paid; next_billing_at does not move.
+     * Value enum: "daily", "weekly", "monthly", "yearly".
+     * previous_attributes.billing_interval.anyOf[2] (Value): null.
+     * previous_attributes.billing_interval_count (Optional): integer or null. Number of
+     * billing_interval units between charges. Changes with billing_interval.
+     * previous_attributes.billing_interval_count.anyOf[1] (Value): integer. Number of
+     * billing_interval units between charges. Changes with billing_interval. Format: int32.
+     * previous_attributes.billing_interval_count.anyOf[2] (Value): null.
+     * previous_attributes.billing_interval_options (Optional): Array of {@link
+     * SubscriptionIntervalOptionPreviousAttributes} or null. Billing interval and count pairs the
+     * subscription can switch to. For a subscription on a plan, they follow the plan's current
+     * billing_interval_options. A subscription that came from an offer keeps the pairs the offer
+     * had at signup. Prices of lines that ship are per delivery. Each option charges for all
+     * deliveries in its period. Changing the interval does not change the per-delivery price.
+     * previous_attributes.billing_interval_options.anyOf[1] (Value): Array of {@link
+     * SubscriptionIntervalOptionPreviousAttributes}. Billing interval and count pairs the
+     * subscription can switch to. For a subscription on a plan, they follow the plan's current
+     * billing_interval_options. A subscription that came from an offer keeps the pairs the offer
+     * had at signup. Prices of lines that ship are per delivery. Each option charges for all
+     * deliveries in its period. Changing the interval does not change the per-delivery price.
+     * maxItems: 12. uniqueItems: true. previous_attributes.billing_interval_options.anyOf[1][]
+     * (Value): {@link SubscriptionIntervalOptionPreviousAttributes}.
+     * previous_attributes.billing_interval_options.anyOf[2] (Value): null.
+     * previous_attributes.billing_schedule_owner (Optional): string or null. Who supplies billing
+     * dates: flint advances the schedule after each paid renewal; external uses dates you supply.
+     * Change it with billing_schedule on PATCH /v1/subscriptions/{subscription_id}. Value enum:
+     * "flint", "external". previous_attributes.billing_schedule_owner.anyOf[1] (Value): string.
+     * Who supplies billing dates: flint advances the schedule after each paid renewal; external
+     * uses dates you supply. Change it with billing_schedule on PATCH
+     * /v1/subscriptions/{subscription_id}. Value enum: "flint", "external".
+     * previous_attributes.billing_schedule_owner.anyOf[2] (Value): null.
+     * previous_attributes.billing_schedule_waiting_started_at (Optional): string or null. RFC3339
+     * timestamp. previous_attributes.billing_schedule_waiting_started_at.anyOf[1] (Value): string.
+     * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.billing_schedule_waiting_started_at.anyOf[2] (Value): null.
+     * previous_attributes.cancel_at_period_end (Optional): boolean or null. True when the
+     * subscription is scheduled to cancel at scheduled_cancel_at. Schedule with POST
+     * /v1/subscriptions/{subscription_id}/cancel; undo with PATCH and cancel_at_period_end false.
+     * previous_attributes.cancel_at_period_end.anyOf[1] (Value): boolean. True when the
+     * subscription is scheduled to cancel at scheduled_cancel_at. Schedule with POST
+     * /v1/subscriptions/{subscription_id}/cancel; undo with PATCH and cancel_at_period_end false.
+     * previous_attributes.cancel_at_period_end.anyOf[2] (Value): null.
+     * previous_attributes.canceled_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.canceled_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.canceled_at.anyOf[2]
+     * (Value): null. previous_attributes.cancellation_details (Optional): {@link
+     * SubscriptionCancellationDetailsPreviousAttributes} or null. Who asked to cancel, when, and
+     * why. Present once a cancellation is requested, whether it takes effect at the end of the
+     * billing period or right away. Omitted when no one asked, and removed when a scheduled
+     * cancellation is undone. See cancellation_reason for voluntary and payment-related
+     * cancellations. previous_attributes.cancellation_details.anyOf[1] (Value): {@link
+     * SubscriptionCancellationDetailsPreviousAttributes}.
+     * previous_attributes.cancellation_details.anyOf[2] (Value): null.
+     * previous_attributes.cancellation_reason (Optional): string or null. Why the subscription is
+     * canceled or scheduled to cancel. Uses signup_order_refunded when an automatic inventory
+     * refund fully refunds the signup order, end_after_reached when the automatic ending agreement
+     * is reached, cancellation_details.requested_by when recorded, payment_failed for other
+     * canceled subscriptions without a requester, and other for a scheduled cancellation without a
+     * requester. Omitted otherwise. Value enum: "buyer", "merchant", "integration",
+     * "payment_failed", "other", "end_after_reached", "signup_order_refunded".
+     * previous_attributes.cancellation_reason.anyOf[1] (Value): string. Why the subscription is
+     * canceled or scheduled to cancel. Uses signup_order_refunded when an automatic inventory
+     * refund fully refunds the signup order, end_after_reached when the automatic ending agreement
+     * is reached, cancellation_details.requested_by when recorded, payment_failed for other
+     * canceled subscriptions without a requester, and other for a scheduled cancellation without a
+     * requester. Omitted otherwise. Value enum: "buyer", "merchant", "integration",
+     * "payment_failed", "other", "end_after_reached", "signup_order_refunded".
+     * previous_attributes.cancellation_reason.anyOf[2] (Value): null.
+     * previous_attributes.checkout_session_id (Optional): string or null. ID of the checkout
+     * session that created this subscription. Null when the subscription was created directly or
+     * before Flint recorded this link. previous_attributes.checkout_session_id.anyOf[1] (Value):
+     * string. ID of the checkout session that created this subscription. Null when the
+     * subscription was created directly or before Flint recorded this link. Example:
+     * "cs_01KEZF7C004JRWFW43H037MQRN". previous_attributes.checkout_session_id.anyOf[2] (Value):
+     * null. previous_attributes.client_reference (Optional): string or null. The signup order's
+     * client_reference, copied when Flint creates the subscription. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * previous_attributes.client_reference.anyOf[1] (Value): string. The signup order's
+     * client_reference, copied when Flint creates the subscription. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * minLength: 1. maxLength: 255. previous_attributes.client_reference.anyOf[2] (Value): null.
+     * previous_attributes.completed_cycles (Optional): integer or null. Billing cycles charged so
+     * far, including cycles imported with `billing_start.completed_cycles`. The next renewal
+     * order's `subscription_cycle` is this number plus one.
+     * previous_attributes.completed_cycles.anyOf[1] (Value): integer. Billing cycles charged so
+     * far, including cycles imported with `billing_start.completed_cycles`. The next renewal
+     * order's `subscription_cycle` is this number plus one. Format: uint64. minimum: 0.
+     * previous_attributes.completed_cycles.anyOf[2] (Value): null.
+     * previous_attributes.contract_end_at (Optional): string or null. When the recorded contract
+     * term ends. Does not move when the subscription pauses or changes plan. Flint does not stop
+     * the buyer from canceling earlier. previous_attributes.contract_end_at.anyOf[1] (Value):
+     * string. When the recorded contract term ends. Does not move when the subscription pauses or
+     * changes plan. Flint does not stop the buyer from canceling earlier. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z". previous_attributes.contract_end_at.anyOf[2] (Value): null.
+     * previous_attributes.contract_start_at (Optional): string or null. When the recorded contract
+     * term started. Does not move when the subscription pauses or changes plan.
+     * previous_attributes.contract_start_at.anyOf[1] (Value): string. When the recorded contract
+     * term started. Does not move when the subscription pauses or changes plan. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z". previous_attributes.contract_start_at.anyOf[2] (Value):
+     * null. previous_attributes.created_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
+     * null. previous_attributes.current_period_end_at (Optional): string or null. RFC3339
+     * timestamp. previous_attributes.current_period_end_at.anyOf[1] (Value): string. RFC3339
+     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.current_period_end_at.anyOf[2] (Value): null.
+     * previous_attributes.current_period_start_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.current_period_start_at.anyOf[1] (Value): string. RFC3339 timestamp.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.current_period_start_at.anyOf[2] (Value): null.
+     * previous_attributes.customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes}
+     * or null. Present only when `expand` includes `customer`; `null` when expanded and there is
+     * no related customer. previous_attributes.customer.anyOf[1] (Value): {@link
+     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
+     * null. previous_attributes.customer_id (Optional): string or null. The customer this
+     * subscription bills. previous_attributes.customer_id.anyOf[1] (Value): string. The customer
+     * this subscription bills. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     * previous_attributes.customer_id.anyOf[2] (Value): null.
+     * previous_attributes.deliveries_per_period (Optional): integer or null. Deliveries paid for
+     * by one billing period, from 1 to 24. One when no separate delivery cadence is set. Prices of
+     * lines that ship are per delivery. previous_attributes.deliveries_per_period.anyOf[1]
+     * (Value): integer. Deliveries paid for by one billing period, from 1 to 24. One when no
+     * separate delivery cadence is set. Prices of lines that ship are per delivery. Format: int32.
+     * minimum: 1. maximum: 24. previous_attributes.deliveries_per_period.anyOf[2] (Value): null.
+     * previous_attributes.delivery (Optional): {@link SubscriptionDeliveryPreviousAttributes} or
+     * null. Saved delivery preference with the current delivery method display. Write responses
+     * use the same display as GET: fixed shipping reflects the current method configuration, and
+     * quoted shipping shows the last paid shipping amount when available.
+     * previous_attributes.delivery.anyOf[1] (Value): {@link
+     * SubscriptionDeliveryPreviousAttributes}. previous_attributes.delivery.anyOf[2] (Value):
+     * null. previous_attributes.delivery_hold (Optional): {@link
+     * SubscriptionDeliveryHoldPreviousAttributes} or null. Current delivery issue that blocks
+     * collection. Mutually exclusive with upcoming_delivery_hold.
+     * previous_attributes.delivery_hold.anyOf[1] (Value): {@link
+     * SubscriptionDeliveryHoldPreviousAttributes}. previous_attributes.delivery_hold.anyOf[2]
+     * (Value): null. previous_attributes.delivery_interval (Optional): string or null. Delivery
+     * cadence frozen from the plan. Null when no separate delivery cadence is set; one delivery is
+     * made per billing period. Value enum: "daily", "weekly", "monthly", "yearly", null.
+     * previous_attributes.delivery_interval.anyOf[1] (Value): string. Delivery cadence frozen from
+     * the plan. Null when no separate delivery cadence is set; one delivery is made per billing
+     * period. Value enum: "daily", "weekly", "monthly", "yearly", null.
+     * previous_attributes.delivery_interval.anyOf[2] (Value): null.
+     * previous_attributes.delivery_interval_count (Optional): integer or null. Number of delivery
+     * intervals between deliveries. Null when no separate delivery cadence is set.
+     * previous_attributes.delivery_interval_count.anyOf[1] (Value): integer. Number of delivery
+     * intervals between deliveries. Null when no separate delivery cadence is set. Format: int32.
+     * minimum: 1. previous_attributes.delivery_interval_count.anyOf[2] (Value): null.
+     * previous_attributes.early_termination_fee_money (Optional): {@link
+     * MoneyValuePreviousAttributes} or null. The fee in the recorded contract terms. Present
+     * whenever those terms include a fee. It applies only to a cancellation before
+     * contract_end_at. Flint never charges it. Later plan changes do not change this fee.
+     * previous_attributes.early_termination_fee_money.anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. previous_attributes.early_termination_fee_money.anyOf[2]
+     * (Value): null. previous_attributes.end_after (Optional): ({@link
+     * SubscriptionEndAfterPreviousAttributes} or null) or null. Recorded automatic end condition.
+     * Null when no automatic end is set. Cycles count charged billing periods, including imported
+     * completed_cycles. Pauses and skips do not use cycles. Already-paid prepaid deliveries
+     * continue on their shifted dates, even beyond the end date, and cancellation waits for the
+     * last remaining delivery. Skipping defers a delivery without consuming its entitlement.
+     * Ending never refunds. previous_attributes.end_after.anyOf[1] (Value): ({@link
+     * SubscriptionEndAfterPreviousAttributes} or null). Recorded automatic end condition. Null
+     * when no automatic end is set. Cycles count charged billing periods, including imported
+     * completed_cycles. Pauses and skips do not use cycles. Already-paid prepaid deliveries
+     * continue on their shifted dates, even beyond the end date, and cancellation waits for the
+     * last remaining delivery. Skipping defers a delivery without consuming its entitlement.
+     * Ending never refunds. previous_attributes.end_after.anyOf[1].anyOf[1] (Value): {@link
+     * SubscriptionEndAfterPreviousAttributes}. The subscription's automatic end condition,
+     * measured by charged billing cycles or a saved local calendar date.
+     * previous_attributes.end_after.anyOf[1].anyOf[2] (Value): null.
+     * previous_attributes.end_after.anyOf[2] (Value): null. previous_attributes.expires_at
+     * (Optional): string or null. Projected end under the current schedule and committed plan
+     * changes, including an earlier scheduled cancellation. A date limit preserves already-paid
+     * entitlement without requiring a future charge schedule. A reached cycle limit uses the last
+     * paid period end, or current_period_end_at when no paid history exists; that fallback
+     * includes any skip or pause extension. A cycle limit with cycles left needs a future charge
+     * schedule unless a known scheduled cancellation determines the end. Paid deliveries extend
+     * the end to the last paid delivery when it is later. An indefinite pause with paid deliveries
+     * owed makes the end unknown. Null when the end cannot be determined or the subscription is
+     * canceled. previous_attributes.expires_at.anyOf[1] (Value): string. Projected end under the
+     * current schedule and committed plan changes, including an earlier scheduled cancellation. A
+     * date limit preserves already-paid entitlement without requiring a future charge schedule. A
+     * reached cycle limit uses the last paid period end, or current_period_end_at when no paid
+     * history exists; that fallback includes any skip or pause extension. A cycle limit with
+     * cycles left needs a future charge schedule unless a known scheduled cancellation determines
+     * the end. Paid deliveries extend the end to the last paid delivery when it is later. An
+     * indefinite pause with paid deliveries owed makes the end unknown. Null when the end cannot
+     * be determined or the subscription is canceled. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.expires_at.anyOf[2] (Value): null.
+     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
+     * identifier for this resource in an external system.
+     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
+     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
+     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
+     * previous_attributes.gift_recipient (Optional): {@link
+     * SubscriptionGiftRecipientPreviousAttributes} or null. Who receives the gift, when this is a
+     * gift subscription. customer_id stays the purchaser. Flint clears it when the subscription
+     * ends and when the purchaser's data is erased. Null when the subscription isn't a gift.
+     * previous_attributes.gift_recipient.anyOf[1] (Value): {@link
+     * SubscriptionGiftRecipientPreviousAttributes}. previous_attributes.gift_recipient.anyOf[2]
+     * (Value): null. previous_attributes.idempotency_key (Optional): string or null. The
+     * Idempotency-Key of the request that created this resource. `null` when that request sent no
+     * key, Flint created the resource, the reader isn't the caller that created it (another app
+     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
+     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
+     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
+     * find a key that a replay returns as `null`, read the resource. Buyer sessions on routes
+     * shared with merchants get `null`. `/v1/me` responses do not include this field.
+     * previous_attributes.idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the
+     * request that created this resource. `null` when that request sent no key, Flint created the
+     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
+     * merchant reading an app's or buyer's record), or the caller that created an older record is
+     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
+     * replayed responses and webhook events, can return `null`. To find a key that a replay
+     * returns as `null`, read the resource. Buyer sessions on routes shared with merchants get
+     * `null`. `/v1/me` responses do not include this field.
+     * previous_attributes.idempotency_key.anyOf[2] (Value): null.
+     * previous_attributes.inventory_wait (Optional): {@link
+     * SubscriptionInventoryWaitPreviousAttributes} or null. Renewal or prepaid delivery waiting
+     * for stock. Buyers receive only started_at. previous_attributes.inventory_wait.anyOf[1]
+     * (Value): {@link SubscriptionInventoryWaitPreviousAttributes}.
+     * previous_attributes.inventory_wait.anyOf[2] (Value): null.
+     * previous_attributes.is_awaiting_billing_schedule (Optional): boolean or null. True while an
+     * active or trialing subscription on an external billing schedule has no next billing date.
+     * previous_attributes.is_awaiting_billing_schedule.anyOf[1] (Value): boolean. True while an
+     * active or trialing subscription on an external billing schedule has no next billing date.
+     * previous_attributes.is_awaiting_billing_schedule.anyOf[2] (Value): null.
+     * previous_attributes.last_payment_error (Optional): {@link
+     * PaymentErrorSummaryPreviousAttributes} or null. Latest renewal payment failure while
+     * past_due. Omitted when the failed payment used a previous saved card. Buyer responses omit
+     * merchant remediation and sensitive decline signals.
+     * previous_attributes.last_payment_error.anyOf[1] (Value): {@link
+     * PaymentErrorSummaryPreviousAttributes}. previous_attributes.last_payment_error.anyOf[2]
+     * (Value): null. previous_attributes.line_items (Optional): Array of {@link
+     * SubscriptionLineItemPreviousAttributes} or null. What each renewal bills. Plan edits do not
+     * change it. Adding, changing or swapping a line takes that variant's current catalog price,
+     * which then stays until the line changes again. previous_attributes.line_items.anyOf[1]
+     * (Value): Array of {@link SubscriptionLineItemPreviousAttributes}. What each renewal bills.
+     * Plan edits do not change it. Adding, changing or swapping a line takes that variant's
+     * current catalog price, which then stays until the line changes again.
+     * previous_attributes.line_items.anyOf[1][] (Value): {@link
+     * SubscriptionLineItemPreviousAttributes}. previous_attributes.line_items.anyOf[2] (Value):
+     * null. previous_attributes.merchant_id (Optional): string or null. ID of the merchant this
+     * resource belongs to. previous_attributes.merchant_id.anyOf[1] (Value): string. ID of the
+     * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
+     * (Optional): {@link MetadataMap} or null. Stored caller-owned key-value data. See
+     * `MetadataInput` for key, value, and size rules. previous_attributes.metadata.anyOf[1]
+     * (Value): {@link MetadataMap}. previous_attributes.metadata.anyOf[2] (Value): null.
+     * previous_attributes.missed_billing_at (Optional): string or null. The billing date whose
+     * payment failed, as an RFC3339 timestamp. Present only while status is past_due.
+     * previous_attributes.missed_billing_at.anyOf[1] (Value): string. The billing date whose
+     * payment failed, as an RFC3339 timestamp. Present only while status is past_due. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.missed_billing_at.anyOf[2]
+     * (Value): null. previous_attributes.next_billing_at (Optional): string or null. When Flint
+     * next starts a scheduled renewal charge, as an RFC3339 timestamp. Present only while a
+     * trialing or active subscription has a billing date and isn't set to cancel at the end of its
+     * period. Absent when no renewal is scheduled: a subscription in its final billing cycle ends
+     * at expires_at, a paused subscription resumes at scheduled_resume_at, a past_due one reports
+     * the failed billing date in missed_billing_at and retries at next_retry_at, an incomplete one
+     * retries at next_retry_at, a scheduled start begins at starts_at, one set to cancel ends at
+     * scheduled_cancel_at, and an external schedule awaiting a date reports
+     * is_awaiting_billing_schedule. previous_attributes.next_billing_at.anyOf[1] (Value): string.
+     * When Flint next starts a scheduled renewal charge, as an RFC3339 timestamp. Present only
+     * while a trialing or active subscription has a billing date and isn't set to cancel at the
+     * end of its period. Absent when no renewal is scheduled: a subscription in its final billing
+     * cycle ends at expires_at, a paused subscription resumes at scheduled_resume_at, a past_due
+     * one reports the failed billing date in missed_billing_at and retries at next_retry_at, an
+     * incomplete one retries at next_retry_at, a scheduled start begins at starts_at, one set to
+     * cancel ends at scheduled_cancel_at, and an external schedule awaiting a date reports
+     * is_awaiting_billing_schedule. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.next_billing_at.anyOf[2] (Value): null.
+     * previous_attributes.next_delivery_at (Optional): string or null. When the next prepaid
+     * delivery order is due, shifted by a timed pause. Null when the subscription has an
+     * indefinite pause, no delivery is scheduled, or the subscription is canceled.
+     * previous_attributes.next_delivery_at.anyOf[1] (Value): string. When the next prepaid
+     * delivery order is due, shifted by a timed pause. Null when the subscription has an
+     * indefinite pause, no delivery is scheduled, or the subscription is canceled. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.next_delivery_at.anyOf[2]
+     * (Value): null. previous_attributes.next_retry_at (Optional): string or null. When Flint next
+     * retries billing automatically: a failed payment's retry, a first payment's retry, a short
+     * retry after a temporary issue, or a retry after a Flint review or restriction (see
+     * billing_hold). Null when no automatic retry is scheduled.
+     * previous_attributes.next_retry_at.anyOf[1] (Value): string. When Flint next retries billing
+     * automatically: a failed payment's retry, a first payment's retry, a short retry after a
+     * temporary issue, or a retry after a Flint review or restriction (see billing_hold). Null
+     * when no automatic retry is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.next_retry_at.anyOf[2] (Value): null.
+     * previous_attributes.open_renewal_order_id (Optional): string or null. ID of the latest paid
+     * subscription order whose shipment has not been dispatched, including a signup order created
+     * by subscription billing. The order keeps its committed delivery destination after preference
+     * changes and cancellation. Absent when no such order exists.
+     * previous_attributes.open_renewal_order_id.anyOf[1] (Value): string. ID of the latest paid
+     * subscription order whose shipment has not been dispatched, including a signup order created
+     * by subscription billing. The order keeps its committed delivery destination after preference
+     * changes and cancellation. Absent when no such order exists. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.open_renewal_order_id.anyOf[2]
+     * (Value): null. previous_attributes.outstanding_money (Optional): {@link
+     * MoneyValuePreviousAttributes} or null. Unpaid balance of the failed renewal order, including
+     * tax, shipping and discounts, after payments and credits. Present only while status is
+     * past_due and a positive balance remains. previous_attributes.outstanding_money.anyOf[1]
+     * (Value): {@link MoneyValuePreviousAttributes}.
+     * previous_attributes.outstanding_money.anyOf[2] (Value): null.
+     * previous_attributes.pause_reason (Optional): string or null. Why the subscription is paused:
+     * merchant for a pause made with your API key or dashboard, buyer for the buyer's own pause,
+     * delivery_action_required for a pause during or after a delivery hold, and payment_failed
+     * when renewal payment retries ran out and your dunning settings pause the subscription.
+     * Omitted when the subscription is not paused. Value enum: "buyer",
+     * "delivery_action_required", "merchant", "payment_failed".
+     * previous_attributes.pause_reason.anyOf[1] (Value): string. Why the subscription is paused:
+     * merchant for a pause made with your API key or dashboard, buyer for the buyer's own pause,
+     * delivery_action_required for a pause during or after a delivery hold, and payment_failed
+     * when renewal payment retries ran out and your dunning settings pause the subscription.
+     * Omitted when the subscription is not paused. Value enum: "buyer",
+     * "delivery_action_required", "merchant", "payment_failed".
+     * previous_attributes.pause_reason.anyOf[2] (Value): null. previous_attributes.paused_at
+     * (Optional): string or null. RFC3339 timestamp. previous_attributes.paused_at.anyOf[1]
+     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.paused_at.anyOf[2] (Value): null.
+     * previous_attributes.paused_delivery_hold (Optional): {@link
+     * SubscriptionPausedDeliveryHoldPreviousAttributes} or null. The delivery hold that expired
+     * and paused the subscription. Null when no stored expiry reason exists, including a manual
+     * pause during an active hold, or the subscription is no longer paused for delivery action.
+     * previous_attributes.paused_delivery_hold.anyOf[1] (Value): {@link
+     * SubscriptionPausedDeliveryHoldPreviousAttributes}.
+     * previous_attributes.paused_delivery_hold.anyOf[2] (Value): null.
+     * previous_attributes.payment_link_id (Optional): string or null. The payment link that
+     * started this subscription, when there was one. previous_attributes.payment_link_id.anyOf[1]
+     * (Value): string. The payment link that started this subscription, when there was one.
+     * Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM". previous_attributes.payment_link_id.anyOf[2]
+     * (Value): null. previous_attributes.payment_method (Optional): {@link
+     * ExpandedPaymentMethodSummaryPreviousAttributes} or null. Present only when `expand` includes
+     * `payment_method`; `null` when expanded and there is no related payment method.
+     * previous_attributes.payment_method.anyOf[1] (Value): {@link
+     * ExpandedPaymentMethodSummaryPreviousAttributes}. previous_attributes.payment_method.anyOf[2]
+     * (Value): null. previous_attributes.payment_method_due_at (Optional): string or null. First
+     * charge boundary while no card is bound: the later of trial_end_at and next_billing_at during
+     * a trial, or the next billing date for an imported period, even when that cycle's charge is
+     * zero. Recomputed when the schedule changes. A trial still without a card at its boundary
+     * cancels without an order or payment attempt. At that boundary, an imported subscription with
+     * a positive charge that still has no card enters its normal dunning schedule without a
+     * payment attempt. For an imported subscription, a zero charge completes the renewal without a
+     * card and the deadline advances to the following boundary. Null when a card is bound,
+     * collection is not scheduled (paused, canceled, or set to cancel at period end), an active or
+     * trialing subscription is in its final end_after cycle, or an external schedule has no known
+     * boundary. previous_attributes.payment_method_due_at.anyOf[1] (Value): string. First charge
+     * boundary while no card is bound: the later of trial_end_at and next_billing_at during a
+     * trial, or the next billing date for an imported period, even when that cycle's charge is
+     * zero. Recomputed when the schedule changes. A trial still without a card at its boundary
+     * cancels without an order or payment attempt. At that boundary, an imported subscription with
+     * a positive charge that still has no card enters its normal dunning schedule without a
+     * payment attempt. For an imported subscription, a zero charge completes the renewal without a
+     * card and the deadline advances to the following boundary. Null when a card is bound,
+     * collection is not scheduled (paused, canceled, or set to cancel at period end), an active or
+     * trialing subscription is in its final end_after cycle, or an external schedule has no known
+     * boundary. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.payment_method_due_at.anyOf[2] (Value): null.
+     * previous_attributes.payment_method_id (Optional): string or null. Saved payment method used
+     * for renewal charges. Null when no card is bound. Bind a card to this subscription with
+     * PATCH; changing the customer's default alone does not bind it.
+     * previous_attributes.payment_method_id.anyOf[1] (Value): string. Saved payment method used
+     * for renewal charges. Null when no card is bound. Bind a card to this subscription with
+     * PATCH; changing the customer's default alone does not bind it. Example:
+     * "pm_01KEZF7C0034B248TXXE4NXYFZ". previous_attributes.payment_method_id.anyOf[2] (Value):
+     * null. previous_attributes.platform_fee_rule (Optional): {@link
+     * PlatformFeeRulePreviousAttributes} or null. The active platform fee rule for the
+     * subscription. previous_attributes.platform_fee_rule.anyOf[1] (Value): {@link
+     * PlatformFeeRulePreviousAttributes}. previous_attributes.platform_fee_rule.anyOf[2] (Value):
+     * null. previous_attributes.promotions (Optional): Array of {@link
+     * SubscriptionPromotionPreviousAttributes} or null. Recurring promotions applying to the next
+     * charged cycle. Scheduled attachments are listed in scheduled_promotions. Empty when none
+     * apply; signup-only and exhausted promotions are excluded.
+     * previous_attributes.promotions.anyOf[1] (Value): Array of {@link
+     * SubscriptionPromotionPreviousAttributes}. Recurring promotions applying to the next charged
+     * cycle. Scheduled attachments are listed in scheduled_promotions. Empty when none apply;
+     * signup-only and exhausted promotions are excluded. previous_attributes.promotions.anyOf[1][]
+     * (Value): {@link SubscriptionPromotionPreviousAttributes}.
+     * previous_attributes.promotions.anyOf[2] (Value): null.
+     * previous_attributes.prorate_first_period (Optional): boolean or null. Whether this
+     * subscription was created to prorate its first anchored paid period. Set at creation and
+     * never changes; starting on the anchor day still bills a normal full period.
+     * previous_attributes.prorate_first_period.anyOf[1] (Value): boolean. Whether this
+     * subscription was created to prorate its first anchored paid period. Set at creation and
+     * never changes; starting on the anchor day still bills a normal full period.
+     * previous_attributes.prorate_first_period.anyOf[2] (Value): null.
+     * previous_attributes.recurring_subtotal_money (Optional): {@link
+     * MoneyValuePreviousAttributes} or null. What one billing period's items cost before
+     * discounts, shipping, and tax: each line's price with modifiers, times quantity. It changes
+     * when items, quantity, or the plan change; editing the plan doesn't change it. For the next
+     * charge, use a subscription preview in next_renewal mode. `null` when a cancellation succeeds
+     * but Flint couldn't load the billing snapshot afterward, so the cancel response returns it as
+     * null. Retrieve the subscription again to get it.
+     * previous_attributes.recurring_subtotal_money.anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. previous_attributes.recurring_subtotal_money.anyOf[2]
+     * (Value): null. previous_attributes.remaining_cycles (Optional): integer or null. Charges
+     * left for a cycle limit, bounded by an earlier scheduled cancellation. Null when there is no
+     * cycle limit or the subscription is canceled. previous_attributes.remaining_cycles.anyOf[1]
+     * (Value): integer. Charges left for a cycle limit, bounded by an earlier scheduled
+     * cancellation. Null when there is no cycle limit or the subscription is canceled. Format:
+     * uint64. minimum: 0. previous_attributes.remaining_cycles.anyOf[2] (Value): null.
+     * previous_attributes.remaining_prepaid_deliveries (Optional): integer or null. Paid
+     * deliveries whose delivery order Flint hasn't created yet. A paid period starts with
+     * deliveries_per_period minus one. When delivery_hold is present and this count is positive,
+     * fixing delivery releases an already-paid delivery with shipping waived and no new charge. A
+     * next_renewal preview still estimates the next paid billing cycle. Skips, holds, and pauses
+     * consume none. Frozen on cancellation. An automatic refund after customer deletion can cover
+     * prepaid deliveries from a charge Flint was still recording when the subscription was
+     * canceled. previous_attributes.remaining_prepaid_deliveries.anyOf[1] (Value): integer. Paid
+     * deliveries whose delivery order Flint hasn't created yet. A paid period starts with
+     * deliveries_per_period minus one. When delivery_hold is present and this count is positive,
+     * fixing delivery releases an already-paid delivery with shipping waived and no new charge. A
+     * next_renewal preview still estimates the next paid billing cycle. Skips, holds, and pauses
+     * consume none. Frozen on cancellation. An automatic refund after customer deletion can cover
+     * prepaid deliveries from a charge Flint was still recording when the subscription was
+     * canceled. Format: int32. minimum: 0. maximum: 23.
+     * previous_attributes.remaining_prepaid_deliveries.anyOf[2] (Value): null.
+     * previous_attributes.resume_requested_at (Optional): string or null. When Flint accepted a
+     * pending resume request. Set only while paused with a resume Flint has not applied yet.
+     * Clears when Flint resumes the subscription or refuses the request. `null` when the
+     * subscription isn't paused or no resume request is pending.
+     * previous_attributes.resume_requested_at.anyOf[1] (Value): string. When Flint accepted a
+     * pending resume request. Set only while paused with a resume Flint has not applied yet.
+     * Clears when Flint resumes the subscription or refuses the request. `null` when the
+     * subscription isn't paused or no resume request is pending. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.resume_requested_at.anyOf[2] (Value): null.
+     * previous_attributes.scheduled_cancel_at (Optional): string or null. When the scheduled
+     * cancellation takes effect. This is trial_end_at while trialing, current_period_end_at while
+     * active, or the automatic retry date that the cancellation replaced while past_due. Paid
+     * deliveries extend it to the last paid delivery when it is later. Null when
+     * cancel_at_period_end is false or no cancellation time is available.
+     * previous_attributes.scheduled_cancel_at.anyOf[1] (Value): string. When the scheduled
+     * cancellation takes effect. This is trial_end_at while trialing, current_period_end_at while
+     * active, or the automatic retry date that the cancellation replaced while past_due. Paid
+     * deliveries extend it to the last paid delivery when it is later. Null when
+     * cancel_at_period_end is false or no cancellation time is available. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z". previous_attributes.scheduled_cancel_at.anyOf[2] (Value):
+     * null. previous_attributes.scheduled_plan_change (Optional): {@link
+     * SubscriptionScheduledPlanChangePreviousAttributes} or null. Frozen target terms for the next
+     * charged renewal. Null when no plan change is scheduled. Cancel with scheduled_plan_change:
+     * null on PATCH; replace through change-plan.
+     * previous_attributes.scheduled_plan_change.anyOf[1] (Value): {@link
+     * SubscriptionScheduledPlanChangePreviousAttributes}.
+     * previous_attributes.scheduled_plan_change.anyOf[2] (Value): null.
+     * previous_attributes.scheduled_promotions (Optional): Array of {@link
+     * SubscriptionPromotionPreviousAttributes} or null. Attached promotions whose first_cycle is
+     * after the next charged cycle, completed_cycles + 1. Always present; empty when no promotions
+     * are scheduled. previous_attributes.scheduled_promotions.anyOf[1] (Value): Array of {@link
+     * SubscriptionPromotionPreviousAttributes}. Attached promotions whose first_cycle is after the
+     * next charged cycle, completed_cycles + 1. Always present; empty when no promotions are
+     * scheduled. previous_attributes.scheduled_promotions.anyOf[1][] (Value): {@link
+     * SubscriptionPromotionPreviousAttributes}. previous_attributes.scheduled_promotions.anyOf[2]
+     * (Value): null. previous_attributes.scheduled_resume_at (Optional): string or null. When a
+     * pause with a length (pause_duration_cycles) resumes on its own: that many delivery intervals
+     * after paused_at on a prepaid subscription, or billing intervals otherwise. Null when the
+     * subscription is not paused or the pause has no length, such as a pause until you resume it
+     * or the pause Flint starts when a delivery hold runs out.
+     * previous_attributes.scheduled_resume_at.anyOf[1] (Value): string. When a pause with a length
+     * (pause_duration_cycles) resumes on its own: that many delivery intervals after paused_at on
+     * a prepaid subscription, or billing intervals otherwise. Null when the subscription is not
+     * paused or the pause has no length, such as a pause until you resume it or the pause Flint
+     * starts when a delivery hold runs out. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.scheduled_resume_at.anyOf[2] (Value): null.
+     * previous_attributes.service_location (Optional): {@link
+     * SubscriptionServiceLocationPreviousAttributes} or null. Omitted for a checkout session
+     * credential that doesn't act for the customer the buyer verified.
+     * previous_attributes.service_location.anyOf[1] (Value): {@link
+     * SubscriptionServiceLocationPreviousAttributes}.
+     * previous_attributes.service_location.anyOf[2] (Value): null. previous_attributes.starts_at
+     * (Optional): string or null. When a scheduled start's first billing period begins. Present
+     * only until that first payment succeeds. previous_attributes.starts_at.anyOf[1] (Value):
+     * string. When a scheduled start's first billing period begins. Present only until that first
+     * payment succeeds. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.starts_at.anyOf[2] (Value): null. previous_attributes.status (Optional):
+     * string or null. Where the subscription is in its lifecycle. Each value says what it means.
+     * Value enum: "trialing", "active", "paused", "past_due", "canceled", "incomplete",
+     * "scheduled". previous_attributes.status.anyOf[1] (Value): string. Where the subscription is
+     * in its lifecycle. Each value says what it means. Value enum: "trialing", "active", "paused",
+     * "past_due", "canceled", "incomplete", "scheduled". previous_attributes.status.anyOf[2]
+     * (Value): null. previous_attributes.subscription_id (Optional): string or null. Stable
+     * identifier of the subscription. previous_attributes.subscription_id.anyOf[1] (Value):
+     * string. Stable identifier of the subscription. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     * previous_attributes.subscription_id.anyOf[2] (Value): null.
+     * previous_attributes.subscription_plan (Optional): {@link
+     * ExpandedSubscriptionPlanSummaryPreviousAttributes} or null. Present only when `expand`
+     * includes `subscription_plan`; `null` when expanded and there is no related subscription
+     * plan. previous_attributes.subscription_plan.anyOf[1] (Value): {@link
+     * ExpandedSubscriptionPlanSummaryPreviousAttributes}.
+     * previous_attributes.subscription_plan.anyOf[2] (Value): null.
+     * previous_attributes.subscription_plan_id (Optional): string or null. Subscription plan ID.
+     * Omitted when terms_type is subscription_offer.
+     * previous_attributes.subscription_plan_id.anyOf[1] (Value): string. Subscription plan ID.
+     * Omitted when terms_type is subscription_offer. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
+     * previous_attributes.subscription_plan_id.anyOf[2] (Value): null.
+     * previous_attributes.supported_actions (Optional): Array of string or null. Merchant actions
+     * allowed by the subscription's state. A route can still refuse a listed action for a
+     * transient reason, such as a renewal already in progress, with its own error. Always present
+     * with merchant credentials. [] enum: "cancel", "pause", "resume", "skip_cycle", "renew",
+     * "change_plan", "change_quantity". previous_attributes.supported_actions.anyOf[1] (Value):
+     * Array of string. Merchant actions allowed by the subscription's state. A route can still
+     * refuse a listed action for a transient reason, such as a renewal already in progress, with
+     * its own error. Always present with merchant credentials. [] enum: "cancel", "pause",
+     * "resume", "skip_cycle", "renew", "change_plan", "change_quantity".
+     * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "cancel",
+     * "pause", "resume", "skip_cycle", "renew", "change_plan", "change_quantity".
+     * previous_attributes.supported_actions.anyOf[2] (Value): null. previous_attributes.tax
+     * (Optional): {@link SubscriptionTaxPreviousAttributes} or null. The tax the subscription's
+     * renewal, setup fee and plan change orders use. `null` when they follow `tax.default_enabled`
+     * and `tax.default_calculation` from your settings. Returned only to merchant credentials;
+     * omitted for buyer credentials. Always present with merchant credentials.
+     * previous_attributes.tax.anyOf[1] (Value): {@link SubscriptionTaxPreviousAttributes}.
+     * previous_attributes.tax.anyOf[2] (Value): null. previous_attributes.terms_type (Optional):
+     * string or null. Terms come from the subscription plan in subscription_plan_id, or from
+     * subscription offers identified on each offer line by subscription_offer_id. Value enum:
+     * "subscription_plan", "subscription_offer". previous_attributes.terms_type.anyOf[1] (Value):
+     * string. Terms come from the subscription plan in subscription_plan_id, or from subscription
+     * offers identified on each offer line by subscription_offer_id. Value enum:
+     * "subscription_plan", "subscription_offer". previous_attributes.terms_type.anyOf[2] (Value):
+     * null. previous_attributes.test_clock_id (Optional): string or null. ID of the test clock the
+     * subscription's customer was created on. The subscription bills at the clock's time. Present
+     * only when the customer is on a test clock. Included only in merchant responses and omitted
+     * from buyer responses. previous_attributes.test_clock_id.anyOf[1] (Value): string. ID of the
+     * test clock the subscription's customer was created on. The subscription bills at the clock's
+     * time. Present only when the customer is on a test clock. Included only in merchant responses
+     * and omitted from buyer responses. Example: "tclk_01KEZF7C00J8YBNPS7XJ5FG5ZZ".
+     * previous_attributes.test_clock_id.anyOf[2] (Value): null. previous_attributes.trial_end_at
+     * (Optional): string or null. RFC3339 timestamp. previous_attributes.trial_end_at.anyOf[1]
+     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.trial_end_at.anyOf[2] (Value): null.
+     * previous_attributes.upcoming_delivery_hold (Optional): {@link
+     * SubscriptionUpcomingDeliveryHoldPreviousAttributes} or null. Delivery issue forecast for the
+     * next renewal at renewal_at. Mutually exclusive with delivery_hold.
+     * previous_attributes.upcoming_delivery_hold.anyOf[1] (Value): {@link
+     * SubscriptionUpcomingDeliveryHoldPreviousAttributes}.
+     * previous_attributes.upcoming_delivery_hold.anyOf[2] (Value): null.
+     * previous_attributes.updated_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value):
+     * null. previous_attributes.version (Optional): integer or null. Goes up with every change to
+     * the subscription, including renewals and other changes Flint makes. Send it as
+     * `expected_version` to apply an update only if nothing changed.
+     * previous_attributes.version.anyOf[1] (Value): integer. Goes up with every change to the
+     * subscription, including renewals and other changes Flint makes. Send it as
+     * `expected_version` to apply an update only if nothing changed. Format: uint64. minimum: 0.
+     * previous_attributes.version.anyOf[2] (Value): null.
+     */
+    "data"?: {
+        /**
+         * Who caused this event, captured when the change commits. Omitted when the event predates
+         * actor attribution or attribution is unavailable. Who performed a return action: a buyer,
+         * merchant, integration, or the system, with an optional ID.
+         */
+        "actor"?: ReturnActor;
+        /** The resource snapshot, without expansions. Webhooks omit no additional fields. */
+        "object": WebhookSubscription;
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. billing_anchor_day (Optional): integer or null.
+         * UTC day of the month used for monthly and yearly billing. Applies only to Flint-owned
+         * schedules. billing_anchor_day.anyOf[1] (Value): integer. UTC day of the month used for
+         * monthly and yearly billing. Applies only to Flint-owned schedules. Format: int32.
+         * minimum: 1. maximum: 31. billing_anchor_day.anyOf[2] (Value): null. billing_hold
+         * (Optional): {@link SubscriptionBillingHoldPreviousAttributes} or null. Why billing is
+         * delayed, and since when. Not a card decline: payment recovery hasn't started. When Flint
+         * retries on its own, next_retry_at holds the time. A short automatic retry after a
+         * temporary issue is not a billing hold: the subscription keeps its status, with
+         * next_retry_at set. Cleared when billing succeeds, the schedule is replaced, the
+         * subscription is paused or canceled, or a card decline starts payment recovery.
+         * Customer-session responses use a separate billing_hold shape with a buyer-safe reason.
+         * billing_hold.anyOf[1] (Value): {@link SubscriptionBillingHoldPreviousAttributes}.
+         * billing_hold.anyOf[2] (Value): null. billing_interval (Optional): string or null. How
+         * often the subscription bills now. Read with billing_interval_count: monthly with a count
+         * of 3 bills quarterly. A change applies from the next renewal that has not been paid;
+         * next_billing_at does not move. Value enum: "daily", "weekly", "monthly", "yearly".
+         * billing_interval.anyOf[1] (Value): string. How often the subscription bills now. Read
+         * with billing_interval_count: monthly with a count of 3 bills quarterly. A change applies
+         * from the next renewal that has not been paid; next_billing_at does not move. Value enum:
+         * "daily", "weekly", "monthly", "yearly". billing_interval.anyOf[2] (Value): null.
+         * billing_interval_count (Optional): integer or null. Number of billing_interval units
+         * between charges. Changes with billing_interval. billing_interval_count.anyOf[1] (Value):
+         * integer. Number of billing_interval units between charges. Changes with
+         * billing_interval. Format: int32. billing_interval_count.anyOf[2] (Value): null.
+         * billing_interval_options (Optional): Array of {@link
+         * SubscriptionIntervalOptionPreviousAttributes} or null. Billing interval and count pairs
+         * the subscription can switch to. For a subscription on a plan, they follow the plan's
+         * current billing_interval_options. A subscription that came from an offer keeps the pairs
+         * the offer had at signup. Prices of lines that ship are per delivery. Each option charges
+         * for all deliveries in its period. Changing the interval does not change the per-delivery
+         * price. billing_interval_options.anyOf[1] (Value): Array of {@link
+         * SubscriptionIntervalOptionPreviousAttributes}. Billing interval and count pairs the
+         * subscription can switch to. For a subscription on a plan, they follow the plan's current
+         * billing_interval_options. A subscription that came from an offer keeps the pairs the
+         * offer had at signup. Prices of lines that ship are per delivery. Each option charges for
+         * all deliveries in its period. Changing the interval does not change the per-delivery
+         * price. maxItems: 12. uniqueItems: true. billing_interval_options.anyOf[1][] (Value):
+         * {@link SubscriptionIntervalOptionPreviousAttributes}. billing_interval_options.anyOf[2]
+         * (Value): null. billing_schedule_owner (Optional): string or null. Who supplies billing
+         * dates: flint advances the schedule after each paid renewal; external uses dates you
+         * supply. Change it with billing_schedule on PATCH /v1/subscriptions/{subscription_id}.
+         * Value enum: "flint", "external". billing_schedule_owner.anyOf[1] (Value): string. Who
+         * supplies billing dates: flint advances the schedule after each paid renewal; external
+         * uses dates you supply. Change it with billing_schedule on PATCH
+         * /v1/subscriptions/{subscription_id}. Value enum: "flint", "external".
+         * billing_schedule_owner.anyOf[2] (Value): null. billing_schedule_waiting_started_at
+         * (Optional): string or null. RFC3339 timestamp.
+         * billing_schedule_waiting_started_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". billing_schedule_waiting_started_at.anyOf[2]
+         * (Value): null. cancel_at_period_end (Optional): boolean or null. True when the
+         * subscription is scheduled to cancel at scheduled_cancel_at. Schedule with POST
+         * /v1/subscriptions/{subscription_id}/cancel; undo with PATCH and cancel_at_period_end
+         * false. cancel_at_period_end.anyOf[1] (Value): boolean. True when the subscription is
+         * scheduled to cancel at scheduled_cancel_at. Schedule with POST
+         * /v1/subscriptions/{subscription_id}/cancel; undo with PATCH and cancel_at_period_end
+         * false. cancel_at_period_end.anyOf[2] (Value): null. canceled_at (Optional): string or
+         * null. RFC3339 timestamp. canceled_at.anyOf[1] (Value): string. RFC3339 timestamp.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z". canceled_at.anyOf[2] (Value): null.
+         * cancellation_details (Optional): {@link
+         * SubscriptionCancellationDetailsPreviousAttributes} or null. Who asked to cancel, when,
+         * and why. Present once a cancellation is requested, whether it takes effect at the end of
+         * the billing period or right away. Omitted when no one asked, and removed when a
+         * scheduled cancellation is undone. See cancellation_reason for voluntary and
+         * payment-related cancellations. cancellation_details.anyOf[1] (Value): {@link
+         * SubscriptionCancellationDetailsPreviousAttributes}. cancellation_details.anyOf[2]
+         * (Value): null. cancellation_reason (Optional): string or null. Why the subscription is
+         * canceled or scheduled to cancel. Uses signup_order_refunded when an automatic inventory
+         * refund fully refunds the signup order, end_after_reached when the automatic ending
+         * agreement is reached, cancellation_details.requested_by when recorded, payment_failed
+         * for other canceled subscriptions without a requester, and other for a scheduled
+         * cancellation without a requester. Omitted otherwise. Value enum: "buyer", "merchant",
+         * "integration", "payment_failed", "other", "end_after_reached", "signup_order_refunded".
+         * cancellation_reason.anyOf[1] (Value): string. Why the subscription is canceled or
+         * scheduled to cancel. Uses signup_order_refunded when an automatic inventory refund fully
+         * refunds the signup order, end_after_reached when the automatic ending agreement is
+         * reached, cancellation_details.requested_by when recorded, payment_failed for other
+         * canceled subscriptions without a requester, and other for a scheduled cancellation
+         * without a requester. Omitted otherwise. Value enum: "buyer", "merchant", "integration",
+         * "payment_failed", "other", "end_after_reached", "signup_order_refunded".
+         * cancellation_reason.anyOf[2] (Value): null. checkout_session_id (Optional): string or
+         * null. ID of the checkout session that created this subscription. Null when the
+         * subscription was created directly or before Flint recorded this link.
+         * checkout_session_id.anyOf[1] (Value): string. ID of the checkout session that created
+         * this subscription. Null when the subscription was created directly or before Flint
+         * recorded this link. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
+         * checkout_session_id.anyOf[2] (Value): null. client_reference (Optional): string or null.
+         * The signup order's client_reference, copied when Flint creates the subscription. Your
+         * server sets this reference when it creates the checkout session or order. For checkout
+         * started from a payment link or shop, the buyer's browser sets it. Treat a
+         * browser-supplied reference as a claim and verify it before using it to identify the
+         * buyer. `null` when no reference was set. Available only to merchant credentials and in
+         * webhooks. Always present with merchant credentials. client_reference.anyOf[1] (Value):
+         * string. The signup order's client_reference, copied when Flint creates the subscription.
+         * Your server sets this reference when it creates the checkout session or order. For
+         * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+         * browser-supplied reference as a claim and verify it before using it to identify the
+         * buyer. `null` when no reference was set. Available only to merchant credentials and in
+         * webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
+         * client_reference.anyOf[2] (Value): null. completed_cycles (Optional): integer or null.
+         * Billing cycles charged so far, including cycles imported with
+         * `billing_start.completed_cycles`. The next renewal order's `subscription_cycle` is this
+         * number plus one. completed_cycles.anyOf[1] (Value): integer. Billing cycles charged so
+         * far, including cycles imported with `billing_start.completed_cycles`. The next renewal
+         * order's `subscription_cycle` is this number plus one. Format: uint64. minimum: 0.
+         * completed_cycles.anyOf[2] (Value): null. contract_end_at (Optional): string or null.
+         * When the recorded contract term ends. Does not move when the subscription pauses or
+         * changes plan. Flint does not stop the buyer from canceling earlier.
+         * contract_end_at.anyOf[1] (Value): string. When the recorded contract term ends. Does not
+         * move when the subscription pauses or changes plan. Flint does not stop the buyer from
+         * canceling earlier. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * contract_end_at.anyOf[2] (Value): null. contract_start_at (Optional): string or null.
+         * When the recorded contract term started. Does not move when the subscription pauses or
+         * changes plan. contract_start_at.anyOf[1] (Value): string. When the recorded contract
+         * term started. Does not move when the subscription pauses or changes plan. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". contract_start_at.anyOf[2] (Value): null.
+         * created_at (Optional): string or null. RFC3339 timestamp. created_at.anyOf[1] (Value):
+         * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * created_at.anyOf[2] (Value): null. current_period_end_at (Optional): string or null.
+         * RFC3339 timestamp. current_period_end_at.anyOf[1] (Value): string. RFC3339 timestamp.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z". current_period_end_at.anyOf[2]
+         * (Value): null. current_period_start_at (Optional): string or null. RFC3339 timestamp.
+         * current_period_start_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". current_period_start_at.anyOf[2] (Value): null.
+         * customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes} or null. Present
+         * only when `expand` includes `customer`; `null` when expanded and there is no related
+         * customer. customer.anyOf[1] (Value): {@link ExpandedCustomerSummaryPreviousAttributes}.
+         * customer.anyOf[2] (Value): null. customer_id (Optional): string or null. The customer
+         * this subscription bills. customer_id.anyOf[1] (Value): string. The customer this
+         * subscription bills. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". customer_id.anyOf[2]
+         * (Value): null. deliveries_per_period (Optional): integer or null. Deliveries paid for by
+         * one billing period, from 1 to 24. One when no separate delivery cadence is set. Prices
+         * of lines that ship are per delivery. deliveries_per_period.anyOf[1] (Value): integer.
+         * Deliveries paid for by one billing period, from 1 to 24. One when no separate delivery
+         * cadence is set. Prices of lines that ship are per delivery. Format: int32. minimum: 1.
+         * maximum: 24. deliveries_per_period.anyOf[2] (Value): null. delivery (Optional): {@link
+         * SubscriptionDeliveryPreviousAttributes} or null. Saved delivery preference with the
+         * current delivery method display. Write responses use the same display as GET: fixed
+         * shipping reflects the current method configuration, and quoted shipping shows the last
+         * paid shipping amount when available. delivery.anyOf[1] (Value): {@link
+         * SubscriptionDeliveryPreviousAttributes}. delivery.anyOf[2] (Value): null. delivery_hold
+         * (Optional): {@link SubscriptionDeliveryHoldPreviousAttributes} or null. Current delivery
+         * issue that blocks collection. Mutually exclusive with upcoming_delivery_hold.
+         * delivery_hold.anyOf[1] (Value): {@link SubscriptionDeliveryHoldPreviousAttributes}.
+         * delivery_hold.anyOf[2] (Value): null. delivery_interval (Optional): string or null.
+         * Delivery cadence frozen from the plan. Null when no separate delivery cadence is set;
+         * one delivery is made per billing period. Value enum: "daily", "weekly", "monthly",
+         * "yearly", null. delivery_interval.anyOf[1] (Value): string. Delivery cadence frozen from
+         * the plan. Null when no separate delivery cadence is set; one delivery is made per
+         * billing period. Value enum: "daily", "weekly", "monthly", "yearly", null.
+         * delivery_interval.anyOf[2] (Value): null. delivery_interval_count (Optional): integer or
+         * null. Number of delivery intervals between deliveries. Null when no separate delivery
+         * cadence is set. delivery_interval_count.anyOf[1] (Value): integer. Number of delivery
+         * intervals between deliveries. Null when no separate delivery cadence is set. Format:
+         * int32. minimum: 1. delivery_interval_count.anyOf[2] (Value): null.
+         * early_termination_fee_money (Optional): {@link MoneyValuePreviousAttributes} or null.
+         * The fee in the recorded contract terms. Present whenever those terms include a fee. It
+         * applies only to a cancellation before contract_end_at. Flint never charges it. Later
+         * plan changes do not change this fee. early_termination_fee_money.anyOf[1] (Value):
+         * {@link MoneyValuePreviousAttributes}. early_termination_fee_money.anyOf[2] (Value):
+         * null. end_after (Optional): ({@link SubscriptionEndAfterPreviousAttributes} or null) or
+         * null. Recorded automatic end condition. Null when no automatic end is set. Cycles count
+         * charged billing periods, including imported completed_cycles. Pauses and skips do not
+         * use cycles. Already-paid prepaid deliveries continue on their shifted dates, even beyond
+         * the end date, and cancellation waits for the last remaining delivery. Skipping defers a
+         * delivery without consuming its entitlement. Ending never refunds. end_after.anyOf[1]
+         * (Value): ({@link SubscriptionEndAfterPreviousAttributes} or null). Recorded automatic
+         * end condition. Null when no automatic end is set. Cycles count charged billing periods,
+         * including imported completed_cycles. Pauses and skips do not use cycles. Already-paid
+         * prepaid deliveries continue on their shifted dates, even beyond the end date, and
+         * cancellation waits for the last remaining delivery. Skipping defers a delivery without
+         * consuming its entitlement. Ending never refunds. end_after.anyOf[1].anyOf[1] (Value):
+         * {@link SubscriptionEndAfterPreviousAttributes}. The subscription's automatic end
+         * condition, measured by charged billing cycles or a saved local calendar date.
+         * end_after.anyOf[1].anyOf[2] (Value): null. end_after.anyOf[2] (Value): null. expires_at
+         * (Optional): string or null. Projected end under the current schedule and committed plan
+         * changes, including an earlier scheduled cancellation. A date limit preserves
+         * already-paid entitlement without requiring a future charge schedule. A reached cycle
+         * limit uses the last paid period end, or current_period_end_at when no paid history
+         * exists; that fallback includes any skip or pause extension. A cycle limit with cycles
+         * left needs a future charge schedule unless a known scheduled cancellation determines the
+         * end. Paid deliveries extend the end to the last paid delivery when it is later. An
+         * indefinite pause with paid deliveries owed makes the end unknown. Null when the end
+         * cannot be determined or the subscription is canceled. expires_at.anyOf[1] (Value):
+         * string. Projected end under the current schedule and committed plan changes, including
+         * an earlier scheduled cancellation. A date limit preserves already-paid entitlement
+         * without requiring a future charge schedule. A reached cycle limit uses the last paid
+         * period end, or current_period_end_at when no paid history exists; that fallback includes
+         * any skip or pause extension. A cycle limit with cycles left needs a future charge
+         * schedule unless a known scheduled cancellation determines the end. Paid deliveries
+         * extend the end to the last paid delivery when it is later. An indefinite pause with paid
+         * deliveries owed makes the end unknown. Null when the end cannot be determined or the
+         * subscription is canceled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * expires_at.anyOf[2] (Value): null. external_reference_id (Optional): string or null.
+         * Caller-owned identifier for this resource in an external system.
+         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
+         * resource in an external system. maxLength: 255. Example: "warehouse-1842".
+         * external_reference_id.anyOf[2] (Value): null. gift_recipient (Optional): {@link
+         * SubscriptionGiftRecipientPreviousAttributes} or null. Who receives the gift, when this
+         * is a gift subscription. customer_id stays the purchaser. Flint clears it when the
+         * subscription ends and when the purchaser's data is erased. Null when the subscription
+         * isn't a gift. gift_recipient.anyOf[1] (Value): {@link
+         * SubscriptionGiftRecipientPreviousAttributes}. gift_recipient.anyOf[2] (Value): null.
+         * idempotency_key (Optional): string or null. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
+         * merchants get `null`. `/v1/me` responses do not include this field.
+         * idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
+         * merchants get `null`. `/v1/me` responses do not include this field.
+         * idempotency_key.anyOf[2] (Value): null. inventory_wait (Optional): {@link
+         * SubscriptionInventoryWaitPreviousAttributes} or null. Renewal or prepaid delivery
+         * waiting for stock. Buyers receive only started_at. inventory_wait.anyOf[1] (Value):
+         * {@link SubscriptionInventoryWaitPreviousAttributes}. inventory_wait.anyOf[2] (Value):
+         * null. is_awaiting_billing_schedule (Optional): boolean or null. True while an active or
+         * trialing subscription on an external billing schedule has no next billing date.
+         * is_awaiting_billing_schedule.anyOf[1] (Value): boolean. True while an active or trialing
+         * subscription on an external billing schedule has no next billing date.
+         * is_awaiting_billing_schedule.anyOf[2] (Value): null. last_payment_error (Optional):
+         * {@link PaymentErrorSummaryPreviousAttributes} or null. Latest renewal payment failure
+         * while past_due. Omitted when the failed payment used a previous saved card. Buyer
+         * responses omit merchant remediation and sensitive decline signals.
+         * last_payment_error.anyOf[1] (Value): {@link PaymentErrorSummaryPreviousAttributes}.
+         * last_payment_error.anyOf[2] (Value): null. line_items (Optional): Array of {@link
+         * SubscriptionLineItemPreviousAttributes} or null. What each renewal bills. Plan edits do
+         * not change it. Adding, changing or swapping a line takes that variant's current catalog
+         * price, which then stays until the line changes again. line_items.anyOf[1] (Value): Array
+         * of {@link SubscriptionLineItemPreviousAttributes}. What each renewal bills. Plan edits
+         * do not change it. Adding, changing or swapping a line takes that variant's current
+         * catalog price, which then stays until the line changes again. line_items.anyOf[1][]
+         * (Value): {@link SubscriptionLineItemPreviousAttributes}. line_items.anyOf[2] (Value):
+         * null. merchant_id (Optional): string or null. ID of the merchant this resource belongs
+         * to. merchant_id.anyOf[1] (Value): string. ID of the merchant this resource belongs to.
+         * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. metadata
+         * (Optional): {@link MetadataMap} or null. Stored caller-owned key-value data. See
+         * `MetadataInput` for key, value, and size rules. metadata.anyOf[1] (Value): {@link
+         * MetadataMap}. metadata.anyOf[2] (Value): null. missed_billing_at (Optional): string or
+         * null. The billing date whose payment failed, as an RFC3339 timestamp. Present only while
+         * status is past_due. missed_billing_at.anyOf[1] (Value): string. The billing date whose
+         * payment failed, as an RFC3339 timestamp. Present only while status is past_due. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". missed_billing_at.anyOf[2] (Value): null.
+         * next_billing_at (Optional): string or null. When Flint next starts a scheduled renewal
+         * charge, as an RFC3339 timestamp. Present only while a trialing or active subscription
+         * has a billing date and isn't set to cancel at the end of its period. Absent when no
+         * renewal is scheduled: a subscription in its final billing cycle ends at expires_at, a
+         * paused subscription resumes at scheduled_resume_at, a past_due one reports the failed
+         * billing date in missed_billing_at and retries at next_retry_at, an incomplete one
+         * retries at next_retry_at, a scheduled start begins at starts_at, one set to cancel ends
+         * at scheduled_cancel_at, and an external schedule awaiting a date reports
+         * is_awaiting_billing_schedule. next_billing_at.anyOf[1] (Value): string. When Flint next
+         * starts a scheduled renewal charge, as an RFC3339 timestamp. Present only while a
+         * trialing or active subscription has a billing date and isn't set to cancel at the end of
+         * its period. Absent when no renewal is scheduled: a subscription in its final billing
+         * cycle ends at expires_at, a paused subscription resumes at scheduled_resume_at, a
+         * past_due one reports the failed billing date in missed_billing_at and retries at
+         * next_retry_at, an incomplete one retries at next_retry_at, a scheduled start begins at
+         * starts_at, one set to cancel ends at scheduled_cancel_at, and an external schedule
+         * awaiting a date reports is_awaiting_billing_schedule. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". next_billing_at.anyOf[2] (Value): null. next_delivery_at
+         * (Optional): string or null. When the next prepaid delivery order is due, shifted by a
+         * timed pause. Null when the subscription has an indefinite pause, no delivery is
+         * scheduled, or the subscription is canceled. next_delivery_at.anyOf[1] (Value): string.
+         * When the next prepaid delivery order is due, shifted by a timed pause. Null when the
+         * subscription has an indefinite pause, no delivery is scheduled, or the subscription is
+         * canceled. Format: date-time. Example: "2026-08-02T16:00:00Z". next_delivery_at.anyOf[2]
+         * (Value): null. next_retry_at (Optional): string or null. When Flint next retries billing
+         * automatically: a failed payment's retry, a first payment's retry, a short retry after a
+         * temporary issue, or a retry after a Flint review or restriction (see billing_hold). Null
+         * when no automatic retry is scheduled. next_retry_at.anyOf[1] (Value): string. When Flint
+         * next retries billing automatically: a failed payment's retry, a first payment's retry, a
+         * short retry after a temporary issue, or a retry after a Flint review or restriction (see
+         * billing_hold). Null when no automatic retry is scheduled. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". next_retry_at.anyOf[2] (Value): null. open_renewal_order_id
+         * (Optional): string or null. ID of the latest paid subscription order whose shipment has
+         * not been dispatched, including a signup order created by subscription billing. The order
+         * keeps its committed delivery destination after preference changes and cancellation.
+         * Absent when no such order exists. open_renewal_order_id.anyOf[1] (Value): string. ID of
+         * the latest paid subscription order whose shipment has not been dispatched, including a
+         * signup order created by subscription billing. The order keeps its committed delivery
+         * destination after preference changes and cancellation. Absent when no such order exists.
+         * Example: "ord_01KEZF7C0054GQKJ142A8X367A". open_renewal_order_id.anyOf[2] (Value): null.
+         * outstanding_money (Optional): {@link MoneyValuePreviousAttributes} or null. Unpaid
+         * balance of the failed renewal order, including tax, shipping and discounts, after
+         * payments and credits. Present only while status is past_due and a positive balance
+         * remains. outstanding_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+         * outstanding_money.anyOf[2] (Value): null. pause_reason (Optional): string or null. Why
+         * the subscription is paused: merchant for a pause made with your API key or dashboard,
+         * buyer for the buyer's own pause, delivery_action_required for a pause during or after a
+         * delivery hold, and payment_failed when renewal payment retries ran out and your dunning
+         * settings pause the subscription. Omitted when the subscription is not paused. Value
+         * enum: "buyer", "delivery_action_required", "merchant", "payment_failed".
+         * pause_reason.anyOf[1] (Value): string. Why the subscription is paused: merchant for a
+         * pause made with your API key or dashboard, buyer for the buyer's own pause,
+         * delivery_action_required for a pause during or after a delivery hold, and payment_failed
+         * when renewal payment retries ran out and your dunning settings pause the subscription.
+         * Omitted when the subscription is not paused. Value enum: "buyer",
+         * "delivery_action_required", "merchant", "payment_failed". pause_reason.anyOf[2] (Value):
+         * null. paused_at (Optional): string or null. RFC3339 timestamp. paused_at.anyOf[1]
+         * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * paused_at.anyOf[2] (Value): null. paused_delivery_hold (Optional): {@link
+         * SubscriptionPausedDeliveryHoldPreviousAttributes} or null. The delivery hold that
+         * expired and paused the subscription. Null when no stored expiry reason exists, including
+         * a manual pause during an active hold, or the subscription is no longer paused for
+         * delivery action. paused_delivery_hold.anyOf[1] (Value): {@link
+         * SubscriptionPausedDeliveryHoldPreviousAttributes}. paused_delivery_hold.anyOf[2]
+         * (Value): null. payment_link_id (Optional): string or null. The payment link that started
+         * this subscription, when there was one. payment_link_id.anyOf[1] (Value): string. The
+         * payment link that started this subscription, when there was one. Example:
+         * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". payment_link_id.anyOf[2] (Value): null. payment_method
+         * (Optional): {@link ExpandedPaymentMethodSummaryPreviousAttributes} or null. Present only
+         * when `expand` includes `payment_method`; `null` when expanded and there is no related
+         * payment method. payment_method.anyOf[1] (Value): {@link
+         * ExpandedPaymentMethodSummaryPreviousAttributes}. payment_method.anyOf[2] (Value): null.
+         * payment_method_due_at (Optional): string or null. First charge boundary while no card is
+         * bound: the later of trial_end_at and next_billing_at during a trial, or the next billing
+         * date for an imported period, even when that cycle's charge is zero. Recomputed when the
+         * schedule changes. A trial still without a card at its boundary cancels without an order
+         * or payment attempt. At that boundary, an imported subscription with a positive charge
+         * that still has no card enters its normal dunning schedule without a payment attempt. For
+         * an imported subscription, a zero charge completes the renewal without a card and the
+         * deadline advances to the following boundary. Null when a card is bound, collection is
+         * not scheduled (paused, canceled, or set to cancel at period end), an active or trialing
+         * subscription is in its final end_after cycle, or an external schedule has no known
+         * boundary. payment_method_due_at.anyOf[1] (Value): string. First charge boundary while no
+         * card is bound: the later of trial_end_at and next_billing_at during a trial, or the next
+         * billing date for an imported period, even when that cycle's charge is zero. Recomputed
+         * when the schedule changes. A trial still without a card at its boundary cancels without
+         * an order or payment attempt. At that boundary, an imported subscription with a positive
+         * charge that still has no card enters its normal dunning schedule without a payment
+         * attempt. For an imported subscription, a zero charge completes the renewal without a
+         * card and the deadline advances to the following boundary. Null when a card is bound,
+         * collection is not scheduled (paused, canceled, or set to cancel at period end), an
+         * active or trialing subscription is in its final end_after cycle, or an external schedule
+         * has no known boundary. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * payment_method_due_at.anyOf[2] (Value): null. payment_method_id (Optional): string or
+         * null. Saved payment method used for renewal charges. Null when no card is bound. Bind a
+         * card to this subscription with PATCH; changing the customer's default alone does not
+         * bind it. payment_method_id.anyOf[1] (Value): string. Saved payment method used for
+         * renewal charges. Null when no card is bound. Bind a card to this subscription with
+         * PATCH; changing the customer's default alone does not bind it. Example:
+         * "pm_01KEZF7C0034B248TXXE4NXYFZ". payment_method_id.anyOf[2] (Value): null.
+         * platform_fee_rule (Optional): {@link PlatformFeeRulePreviousAttributes} or null. The
+         * active platform fee rule for the subscription. platform_fee_rule.anyOf[1] (Value):
+         * {@link PlatformFeeRulePreviousAttributes}. platform_fee_rule.anyOf[2] (Value): null.
+         * promotions (Optional): Array of {@link SubscriptionPromotionPreviousAttributes} or null.
+         * Recurring promotions applying to the next charged cycle. Scheduled attachments are
+         * listed in scheduled_promotions. Empty when none apply; signup-only and exhausted
+         * promotions are excluded. promotions.anyOf[1] (Value): Array of {@link
+         * SubscriptionPromotionPreviousAttributes}. Recurring promotions applying to the next
+         * charged cycle. Scheduled attachments are listed in scheduled_promotions. Empty when none
+         * apply; signup-only and exhausted promotions are excluded. promotions.anyOf[1][] (Value):
+         * {@link SubscriptionPromotionPreviousAttributes}. promotions.anyOf[2] (Value): null.
+         * prorate_first_period (Optional): boolean or null. Whether this subscription was created
+         * to prorate its first anchored paid period. Set at creation and never changes; starting
+         * on the anchor day still bills a normal full period. prorate_first_period.anyOf[1]
+         * (Value): boolean. Whether this subscription was created to prorate its first anchored
+         * paid period. Set at creation and never changes; starting on the anchor day still bills a
+         * normal full period. prorate_first_period.anyOf[2] (Value): null.
+         * recurring_subtotal_money (Optional): {@link MoneyValuePreviousAttributes} or null. What
+         * one billing period's items cost before discounts, shipping, and tax: each line's price
+         * with modifiers, times quantity. It changes when items, quantity, or the plan change;
+         * editing the plan doesn't change it. For the next charge, use a subscription preview in
+         * next_renewal mode. `null` when a cancellation succeeds but Flint couldn't load the
+         * billing snapshot afterward, so the cancel response returns it as null. Retrieve the
+         * subscription again to get it. recurring_subtotal_money.anyOf[1] (Value): {@link
+         * MoneyValuePreviousAttributes}. recurring_subtotal_money.anyOf[2] (Value): null.
+         * remaining_cycles (Optional): integer or null. Charges left for a cycle limit, bounded by
+         * an earlier scheduled cancellation. Null when there is no cycle limit or the subscription
+         * is canceled. remaining_cycles.anyOf[1] (Value): integer. Charges left for a cycle limit,
+         * bounded by an earlier scheduled cancellation. Null when there is no cycle limit or the
+         * subscription is canceled. Format: uint64. minimum: 0. remaining_cycles.anyOf[2] (Value):
+         * null. remaining_prepaid_deliveries (Optional): integer or null. Paid deliveries whose
+         * delivery order Flint hasn't created yet. A paid period starts with deliveries_per_period
+         * minus one. When delivery_hold is present and this count is positive, fixing delivery
+         * releases an already-paid delivery with shipping waived and no new charge. A next_renewal
+         * preview still estimates the next paid billing cycle. Skips, holds, and pauses consume
+         * none. Frozen on cancellation. An automatic refund after customer deletion can cover
+         * prepaid deliveries from a charge Flint was still recording when the subscription was
+         * canceled. remaining_prepaid_deliveries.anyOf[1] (Value): integer. Paid deliveries whose
+         * delivery order Flint hasn't created yet. A paid period starts with deliveries_per_period
+         * minus one. When delivery_hold is present and this count is positive, fixing delivery
+         * releases an already-paid delivery with shipping waived and no new charge. A next_renewal
+         * preview still estimates the next paid billing cycle. Skips, holds, and pauses consume
+         * none. Frozen on cancellation. An automatic refund after customer deletion can cover
+         * prepaid deliveries from a charge Flint was still recording when the subscription was
+         * canceled. Format: int32. minimum: 0. maximum: 23. remaining_prepaid_deliveries.anyOf[2]
+         * (Value): null. resume_requested_at (Optional): string or null. When Flint accepted a
+         * pending resume request. Set only while paused with a resume Flint has not applied yet.
+         * Clears when Flint resumes the subscription or refuses the request. `null` when the
+         * subscription isn't paused or no resume request is pending. resume_requested_at.anyOf[1]
+         * (Value): string. When Flint accepted a pending resume request. Set only while paused
+         * with a resume Flint has not applied yet. Clears when Flint resumes the subscription or
+         * refuses the request. `null` when the subscription isn't paused or no resume request is
+         * pending. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * resume_requested_at.anyOf[2] (Value): null. scheduled_cancel_at (Optional): string or
+         * null. When the scheduled cancellation takes effect. This is trial_end_at while trialing,
+         * current_period_end_at while active, or the automatic retry date that the cancellation
+         * replaced while past_due. Paid deliveries extend it to the last paid delivery when it is
+         * later. Null when cancel_at_period_end is false or no cancellation time is available.
+         * scheduled_cancel_at.anyOf[1] (Value): string. When the scheduled cancellation takes
+         * effect. This is trial_end_at while trialing, current_period_end_at while active, or the
+         * automatic retry date that the cancellation replaced while past_due. Paid deliveries
+         * extend it to the last paid delivery when it is later. Null when cancel_at_period_end is
+         * false or no cancellation time is available. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". scheduled_cancel_at.anyOf[2] (Value): null.
+         * scheduled_plan_change (Optional): {@link
+         * SubscriptionScheduledPlanChangePreviousAttributes} or null. Frozen target terms for the
+         * next charged renewal. Null when no plan change is scheduled. Cancel with
+         * scheduled_plan_change: null on PATCH; replace through change-plan.
+         * scheduled_plan_change.anyOf[1] (Value): {@link
+         * SubscriptionScheduledPlanChangePreviousAttributes}. scheduled_plan_change.anyOf[2]
+         * (Value): null. scheduled_promotions (Optional): Array of {@link
+         * SubscriptionPromotionPreviousAttributes} or null. Attached promotions whose first_cycle
+         * is after the next charged cycle, completed_cycles + 1. Always present; empty when no
+         * promotions are scheduled. scheduled_promotions.anyOf[1] (Value): Array of {@link
+         * SubscriptionPromotionPreviousAttributes}. Attached promotions whose first_cycle is after
+         * the next charged cycle, completed_cycles + 1. Always present; empty when no promotions
+         * are scheduled. scheduled_promotions.anyOf[1][] (Value): {@link
+         * SubscriptionPromotionPreviousAttributes}. scheduled_promotions.anyOf[2] (Value): null.
+         * scheduled_resume_at (Optional): string or null. When a pause with a length
+         * (pause_duration_cycles) resumes on its own: that many delivery intervals after paused_at
+         * on a prepaid subscription, or billing intervals otherwise. Null when the subscription is
+         * not paused or the pause has no length, such as a pause until you resume it or the pause
+         * Flint starts when a delivery hold runs out. scheduled_resume_at.anyOf[1] (Value):
+         * string. When a pause with a length (pause_duration_cycles) resumes on its own: that many
+         * delivery intervals after paused_at on a prepaid subscription, or billing intervals
+         * otherwise. Null when the subscription is not paused or the pause has no length, such as
+         * a pause until you resume it or the pause Flint starts when a delivery hold runs out.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z". scheduled_resume_at.anyOf[2]
+         * (Value): null. service_location (Optional): {@link
+         * SubscriptionServiceLocationPreviousAttributes} or null. Omitted for a checkout session
+         * credential that doesn't act for the customer the buyer verified.
+         * service_location.anyOf[1] (Value): {@link
+         * SubscriptionServiceLocationPreviousAttributes}. service_location.anyOf[2] (Value): null.
+         * starts_at (Optional): string or null. When a scheduled start's first billing period
+         * begins. Present only until that first payment succeeds. starts_at.anyOf[1] (Value):
+         * string. When a scheduled start's first billing period begins. Present only until that
+         * first payment succeeds. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * starts_at.anyOf[2] (Value): null. status (Optional): string or null. Where the
+         * subscription is in its lifecycle. Each value says what it means. Value enum: "trialing",
+         * "active", "paused", "past_due", "canceled", "incomplete", "scheduled". status.anyOf[1]
+         * (Value): string. Where the subscription is in its lifecycle. Each value says what it
+         * means. Value enum: "trialing", "active", "paused", "past_due", "canceled", "incomplete",
+         * "scheduled". status.anyOf[2] (Value): null. subscription_id (Optional): string or null.
+         * Stable identifier of the subscription. subscription_id.anyOf[1] (Value): string. Stable
+         * identifier of the subscription. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+         * subscription_id.anyOf[2] (Value): null. subscription_plan (Optional): {@link
+         * ExpandedSubscriptionPlanSummaryPreviousAttributes} or null. Present only when `expand`
+         * includes `subscription_plan`; `null` when expanded and there is no related subscription
+         * plan. subscription_plan.anyOf[1] (Value): {@link
+         * ExpandedSubscriptionPlanSummaryPreviousAttributes}. subscription_plan.anyOf[2] (Value):
+         * null. subscription_plan_id (Optional): string or null. Subscription plan ID. Omitted
+         * when terms_type is subscription_offer. subscription_plan_id.anyOf[1] (Value): string.
+         * Subscription plan ID. Omitted when terms_type is subscription_offer. Example:
+         * "plan_01KEZF7C004CY5ZR33XST2AASV". subscription_plan_id.anyOf[2] (Value): null.
+         * supported_actions (Optional): Array of string or null. Merchant actions allowed by the
+         * subscription's state. A route can still refuse a listed action for a transient reason,
+         * such as a renewal already in progress, with its own error. Always present with merchant
+         * credentials. [] enum: "cancel", "pause", "resume", "skip_cycle", "renew", "change_plan",
+         * "change_quantity". supported_actions.anyOf[1] (Value): Array of string. Merchant actions
+         * allowed by the subscription's state. A route can still refuse a listed action for a
+         * transient reason, such as a renewal already in progress, with its own error. Always
+         * present with merchant credentials. [] enum: "cancel", "pause", "resume", "skip_cycle",
+         * "renew", "change_plan", "change_quantity". supported_actions.anyOf[1][] (Value): string.
+         * Value enum: "cancel", "pause", "resume", "skip_cycle", "renew", "change_plan",
+         * "change_quantity". supported_actions.anyOf[2] (Value): null. tax (Optional): {@link
+         * SubscriptionTaxPreviousAttributes} or null. The tax the subscription's renewal, setup
+         * fee and plan change orders use. `null` when they follow `tax.default_enabled` and
+         * `tax.default_calculation` from your settings. Returned only to merchant credentials;
+         * omitted for buyer credentials. Always present with merchant credentials. tax.anyOf[1]
+         * (Value): {@link SubscriptionTaxPreviousAttributes}. tax.anyOf[2] (Value): null.
+         * terms_type (Optional): string or null. Terms come from the subscription plan in
+         * subscription_plan_id, or from subscription offers identified on each offer line by
+         * subscription_offer_id. Value enum: "subscription_plan", "subscription_offer".
+         * terms_type.anyOf[1] (Value): string. Terms come from the subscription plan in
+         * subscription_plan_id, or from subscription offers identified on each offer line by
+         * subscription_offer_id. Value enum: "subscription_plan", "subscription_offer".
+         * terms_type.anyOf[2] (Value): null. test_clock_id (Optional): string or null. ID of the
+         * test clock the subscription's customer was created on. The subscription bills at the
+         * clock's time. Present only when the customer is on a test clock. Included only in
+         * merchant responses and omitted from buyer responses. test_clock_id.anyOf[1] (Value):
+         * string. ID of the test clock the subscription's customer was created on. The
+         * subscription bills at the clock's time. Present only when the customer is on a test
+         * clock. Included only in merchant responses and omitted from buyer responses. Example:
+         * "tclk_01KEZF7C00J8YBNPS7XJ5FG5ZZ". test_clock_id.anyOf[2] (Value): null. trial_end_at
+         * (Optional): string or null. RFC3339 timestamp. trial_end_at.anyOf[1] (Value): string.
+         * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * trial_end_at.anyOf[2] (Value): null. upcoming_delivery_hold (Optional): {@link
+         * SubscriptionUpcomingDeliveryHoldPreviousAttributes} or null. Delivery issue forecast for
+         * the next renewal at renewal_at. Mutually exclusive with delivery_hold.
+         * upcoming_delivery_hold.anyOf[1] (Value): {@link
+         * SubscriptionUpcomingDeliveryHoldPreviousAttributes}. upcoming_delivery_hold.anyOf[2]
+         * (Value): null. updated_at (Optional): string or null. RFC3339 timestamp.
+         * updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version (Optional): integer
+         * or null. Goes up with every change to the subscription, including renewals and other
+         * changes Flint makes. Send it as `expected_version` to apply an update only if nothing
+         * changed. version.anyOf[1] (Value): integer. Goes up with every change to the
+         * subscription, including renewals and other changes Flint makes. Send it as
+         * `expected_version` to apply an update only if nothing changed. Format: uint64. minimum:
+         * 0. version.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * UTC day of the month used for monthly and yearly billing. Applies only to
+             * Flint-owned schedules. anyOf[1] (Value): integer. UTC day of the month used for
+             * monthly and yearly billing. Applies only to Flint-owned schedules. Format: int32.
+             * minimum: 1. maximum: 31. anyOf[2] (Value): null.
+             */
+            "billing_anchor_day"?: ((number) | (null));
+            /**
+             * Why billing is delayed, and since when. Not a card decline: payment recovery hasn't
+             * started. When Flint retries on its own, next_retry_at holds the time. A short
+             * automatic retry after a temporary issue is not a billing hold: the subscription
+             * keeps its status, with next_retry_at set. Cleared when billing succeeds, the
+             * schedule is replaced, the subscription is paused or canceled, or a card decline
+             * starts payment recovery. Customer-session responses use a separate billing_hold
+             * shape with a buyer-safe reason. anyOf[1] (Value): {@link
+             * SubscriptionBillingHoldPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "billing_hold"?: ((SubscriptionBillingHoldPreviousAttributes) | (null));
+            /**
+             * How often the subscription bills now. Read with billing_interval_count: monthly with
+             * a count of 3 bills quarterly. A change applies from the next renewal that has not
+             * been paid; next_billing_at does not move. Value enum: "daily", "weekly", "monthly",
+             * "yearly". anyOf[1] (Value): string. How often the subscription bills now. Read with
+             * billing_interval_count: monthly with a count of 3 bills quarterly. A change applies
+             * from the next renewal that has not been paid; next_billing_at does not move. Value
+             * enum: "daily", "weekly", "monthly", "yearly". anyOf[2] (Value): null.
+             */
+            "billing_interval"?: (("daily" | "weekly" | "monthly" | "yearly" | (string & {})) | (null));
+            /**
+             * Number of billing_interval units between charges. Changes with billing_interval.
+             * anyOf[1] (Value): integer. Number of billing_interval units between charges. Changes
+             * with billing_interval. Format: int32. anyOf[2] (Value): null.
+             */
+            "billing_interval_count"?: ((number) | (null));
+            /**
+             * Billing interval and count pairs the subscription can switch to. For a subscription
+             * on a plan, they follow the plan's current billing_interval_options. A subscription
+             * that came from an offer keeps the pairs the offer had at signup. Prices of lines
+             * that ship are per delivery. Each option charges for all deliveries in its period.
+             * Changing the interval does not change the per-delivery price. anyOf[1] (Value):
+             * Array of {@link SubscriptionIntervalOptionPreviousAttributes}. Billing interval and
+             * count pairs the subscription can switch to. For a subscription on a plan, they
+             * follow the plan's current billing_interval_options. A subscription that came from an
+             * offer keeps the pairs the offer had at signup. Prices of lines that ship are per
+             * delivery. Each option charges for all deliveries in its period. Changing the
+             * interval does not change the per-delivery price. maxItems: 12. uniqueItems: true.
+             * anyOf[1][] (Value): {@link SubscriptionIntervalOptionPreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "billing_interval_options"?: ((Array<SubscriptionIntervalOptionPreviousAttributes>) | (null));
+            /**
+             * Who supplies billing dates: flint advances the schedule after each paid renewal;
+             * external uses dates you supply. Change it with billing_schedule on PATCH
+             * /v1/subscriptions/{subscription_id}. Value enum: "flint", "external". anyOf[1]
+             * (Value): string. Who supplies billing dates: flint advances the schedule after each
+             * paid renewal; external uses dates you supply. Change it with billing_schedule on
+             * PATCH /v1/subscriptions/{subscription_id}. Value enum: "flint", "external". anyOf[2]
+             * (Value): null.
+             */
+            "billing_schedule_owner"?: (("flint" | "external" | (string & {})) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "billing_schedule_waiting_started_at"?: ((string) | (null));
+            /**
+             * True when the subscription is scheduled to cancel at scheduled_cancel_at. Schedule
+             * with POST /v1/subscriptions/{subscription_id}/cancel; undo with PATCH and
+             * cancel_at_period_end false. anyOf[1] (Value): boolean. True when the subscription is
+             * scheduled to cancel at scheduled_cancel_at. Schedule with POST
+             * /v1/subscriptions/{subscription_id}/cancel; undo with PATCH and cancel_at_period_end
+             * false. anyOf[2] (Value): null.
+             */
+            "cancel_at_period_end"?: ((boolean) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "canceled_at"?: ((string) | (null));
+            /**
+             * Who asked to cancel, when, and why. Present once a cancellation is requested,
+             * whether it takes effect at the end of the billing period or right away. Omitted when
+             * no one asked, and removed when a scheduled cancellation is undone. See
+             * cancellation_reason for voluntary and payment-related cancellations. anyOf[1]
+             * (Value): {@link SubscriptionCancellationDetailsPreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "cancellation_details"?: ((SubscriptionCancellationDetailsPreviousAttributes) | (null));
+            /**
+             * Why the subscription is canceled or scheduled to cancel. Uses signup_order_refunded
+             * when an automatic inventory refund fully refunds the signup order, end_after_reached
+             * when the automatic ending agreement is reached, cancellation_details.requested_by
+             * when recorded, payment_failed for other canceled subscriptions without a requester,
+             * and other for a scheduled cancellation without a requester. Omitted otherwise. Value
+             * enum: "buyer", "merchant", "integration", "payment_failed", "other",
+             * "end_after_reached", "signup_order_refunded". anyOf[1] (Value): string. Why the
+             * subscription is canceled or scheduled to cancel. Uses signup_order_refunded when an
+             * automatic inventory refund fully refunds the signup order, end_after_reached when
+             * the automatic ending agreement is reached, cancellation_details.requested_by when
+             * recorded, payment_failed for other canceled subscriptions without a requester, and
+             * other for a scheduled cancellation without a requester. Omitted otherwise. Value
+             * enum: "buyer", "merchant", "integration", "payment_failed", "other",
+             * "end_after_reached", "signup_order_refunded". anyOf[2] (Value): null.
+             */
+            "cancellation_reason"?: (("buyer"
+                | "merchant"
+                | "integration"
+                | "payment_failed"
+                | "other"
+                | "end_after_reached"
+                | "signup_order_refunded"
+                | (string & {}))
+                | (null));
+            /**
+             * ID of the checkout session that created this subscription. Null when the
+             * subscription was created directly or before Flint recorded this link. anyOf[1]
+             * (Value): string. ID of the checkout session that created this subscription. Null
+             * when the subscription was created directly or before Flint recorded this link.
+             * Example: "cs_01KEZF7C004JRWFW43H037MQRN". anyOf[2] (Value): null.
+             */
+            "checkout_session_id"?: ((string) | (null));
+            /**
+             * The signup order's client_reference, copied when Flint creates the subscription.
+             * Your server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. anyOf[1] (Value): string. The
+             * signup order's client_reference, copied when Flint creates the subscription. Your
+             * server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
+             * anyOf[2] (Value): null.
+             */
+            "client_reference"?: ((string) | (null));
+            /**
+             * Billing cycles charged so far, including cycles imported with
+             * `billing_start.completed_cycles`. The next renewal order's `subscription_cycle` is
+             * this number plus one. anyOf[1] (Value): integer. Billing cycles charged so far,
+             * including cycles imported with `billing_start.completed_cycles`. The next renewal
+             * order's `subscription_cycle` is this number plus one. Format: uint64. minimum: 0.
+             * anyOf[2] (Value): null.
+             */
+            "completed_cycles"?: ((number) | (null));
+            /**
+             * When the recorded contract term ends. Does not move when the subscription pauses or
+             * changes plan. Flint does not stop the buyer from canceling earlier. anyOf[1]
+             * (Value): string. When the recorded contract term ends. Does not move when the
+             * subscription pauses or changes plan. Flint does not stop the buyer from canceling
+             * earlier. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "contract_end_at"?: ((string) | (null));
+            /**
+             * When the recorded contract term started. Does not move when the subscription pauses
+             * or changes plan. anyOf[1] (Value): string. When the recorded contract term started.
+             * Does not move when the subscription pauses or changes plan. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "contract_start_at"?: ((string) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "current_period_end_at"?: ((string) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "current_period_start_at"?: ((string) | (null));
+            /**
+             * Present only when `expand` includes `customer`; `null` when expanded and there is no
+             * related customer. anyOf[1] (Value): {@link
+             * ExpandedCustomerSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
+            /**
+             * The customer this subscription bills. anyOf[1] (Value): string. The customer this
+             * subscription bills. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". anyOf[2] (Value):
+             * null.
+             */
+            "customer_id"?: ((string) | (null));
+            /**
+             * Deliveries paid for by one billing period, from 1 to 24. One when no separate
+             * delivery cadence is set. Prices of lines that ship are per delivery. anyOf[1]
+             * (Value): integer. Deliveries paid for by one billing period, from 1 to 24. One when
+             * no separate delivery cadence is set. Prices of lines that ship are per delivery.
+             * Format: int32. minimum: 1. maximum: 24. anyOf[2] (Value): null.
+             */
+            "deliveries_per_period"?: ((number) | (null));
+            /**
+             * Saved delivery preference with the current delivery method display. Write responses
+             * use the same display as GET: fixed shipping reflects the current method
+             * configuration, and quoted shipping shows the last paid shipping amount when
+             * available. anyOf[1] (Value): {@link SubscriptionDeliveryPreviousAttributes}.
+             * anyOf[2] (Value): null.
+             */
+            "delivery"?: ((SubscriptionDeliveryPreviousAttributes) | (null));
+            /**
+             * Current delivery issue that blocks collection. Mutually exclusive with
+             * upcoming_delivery_hold. anyOf[1] (Value): {@link
+             * SubscriptionDeliveryHoldPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "delivery_hold"?: ((SubscriptionDeliveryHoldPreviousAttributes) | (null));
+            /**
+             * Delivery cadence frozen from the plan. Null when no separate delivery cadence is
+             * set; one delivery is made per billing period. Value enum: "daily", "weekly",
+             * "monthly", "yearly", null. anyOf[1] (Value): string. Delivery cadence frozen from
+             * the plan. Null when no separate delivery cadence is set; one delivery is made per
+             * billing period. Value enum: "daily", "weekly", "monthly", "yearly", null. anyOf[2]
+             * (Value): null.
+             */
+            "delivery_interval"?: (("daily" | "weekly" | "monthly" | "yearly" | null | (string & {})) | (null));
+            /**
+             * Number of delivery intervals between deliveries. Null when no separate delivery
+             * cadence is set. anyOf[1] (Value): integer. Number of delivery intervals between
+             * deliveries. Null when no separate delivery cadence is set. Format: int32. minimum:
+             * 1. anyOf[2] (Value): null.
+             */
+            "delivery_interval_count"?: ((number) | (null));
+            /**
+             * The fee in the recorded contract terms. Present whenever those terms include a fee.
+             * It applies only to a cancellation before contract_end_at. Flint never charges it.
+             * Later plan changes do not change this fee. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "early_termination_fee_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * Recorded automatic end condition. Null when no automatic end is set. Cycles count
+             * charged billing periods, including imported completed_cycles. Pauses and skips do
+             * not use cycles. Already-paid prepaid deliveries continue on their shifted dates,
+             * even beyond the end date, and cancellation waits for the last remaining delivery.
+             * Skipping defers a delivery without consuming its entitlement. Ending never refunds.
+             * anyOf[1] (Value): ({@link SubscriptionEndAfterPreviousAttributes} or null). Recorded
+             * automatic end condition. Null when no automatic end is set. Cycles count charged
+             * billing periods, including imported completed_cycles. Pauses and skips do not use
+             * cycles. Already-paid prepaid deliveries continue on their shifted dates, even beyond
+             * the end date, and cancellation waits for the last remaining delivery. Skipping
+             * defers a delivery without consuming its entitlement. Ending never refunds.
+             * anyOf[1].anyOf[1] (Value): {@link SubscriptionEndAfterPreviousAttributes}. The
+             * subscription's automatic end condition, measured by charged billing cycles or a
+             * saved local calendar date. anyOf[1].anyOf[2] (Value): null. anyOf[2] (Value): null.
+             */
+            "end_after"?: (((((SubscriptionEndAfterPreviousAttributes) | (null) | (unknown)))) | (null) | (unknown));
+            /**
+             * Projected end under the current schedule and committed plan changes, including an
+             * earlier scheduled cancellation. A date limit preserves already-paid entitlement
+             * without requiring a future charge schedule. A reached cycle limit uses the last paid
+             * period end, or current_period_end_at when no paid history exists; that fallback
+             * includes any skip or pause extension. A cycle limit with cycles left needs a future
+             * charge schedule unless a known scheduled cancellation determines the end. Paid
+             * deliveries extend the end to the last paid delivery when it is later. An indefinite
+             * pause with paid deliveries owed makes the end unknown. Null when the end cannot be
+             * determined or the subscription is canceled. anyOf[1] (Value): string. Projected end
+             * under the current schedule and committed plan changes, including an earlier
+             * scheduled cancellation. A date limit preserves already-paid entitlement without
+             * requiring a future charge schedule. A reached cycle limit uses the last paid period
+             * end, or current_period_end_at when no paid history exists; that fallback includes
+             * any skip or pause extension. A cycle limit with cycles left needs a future charge
+             * schedule unless a known scheduled cancellation determines the end. Paid deliveries
+             * extend the end to the last paid delivery when it is later. An indefinite pause with
+             * paid deliveries owed makes the end unknown. Null when the end cannot be determined
+             * or the subscription is canceled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             * anyOf[2] (Value): null.
+             */
+            "expires_at"?: ((string) | (null));
+            /**
+             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
+             * string. Caller-owned identifier for this resource in an external system. maxLength:
+             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
+             */
+            "external_reference_id"?: ((string) | (null));
+            /**
+             * Who receives the gift, when this is a gift subscription. customer_id stays the
+             * purchaser. Flint clears it when the subscription ends and when the purchaser's data
+             * is erased. Null when the subscription isn't a gift. anyOf[1] (Value): {@link
+             * SubscriptionGiftRecipientPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "gift_recipient"?: ((SubscriptionGiftRecipientPreviousAttributes) | (null));
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource. Buyer sessions on routes shared with merchants get
+             * `null`. `/v1/me` responses do not include this field. anyOf[1] (Value): string. The
+             * Idempotency-Key of the request that created this resource. `null` when that request
+             * sent no key, Flint created the resource, the reader isn't the caller that created it
+             * (another app install, a buyer, or the merchant reading an app's or buyer's record),
+             * or the caller that created an older record is unknown. Filter its list with
+             * `idempotency_key` to find it. Recorded payloads, including replayed responses and
+             * webhook events, can return `null`. To find a key that a replay returns as `null`,
+             * read the resource. Buyer sessions on routes shared with merchants get `null`.
+             * `/v1/me` responses do not include this field. anyOf[2] (Value): null.
+             */
+            "idempotency_key"?: ((string) | (null));
+            /**
+             * Renewal or prepaid delivery waiting for stock. Buyers receive only started_at.
+             * anyOf[1] (Value): {@link SubscriptionInventoryWaitPreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "inventory_wait"?: ((SubscriptionInventoryWaitPreviousAttributes) | (null));
+            /**
+             * True while an active or trialing subscription on an external billing schedule has no
+             * next billing date. anyOf[1] (Value): boolean. True while an active or trialing
+             * subscription on an external billing schedule has no next billing date. anyOf[2]
+             * (Value): null.
+             */
+            "is_awaiting_billing_schedule"?: ((boolean) | (null));
+            /**
+             * Latest renewal payment failure while past_due. Omitted when the failed payment used
+             * a previous saved card. Buyer responses omit merchant remediation and sensitive
+             * decline signals. anyOf[1] (Value): {@link PaymentErrorSummaryPreviousAttributes}.
+             * anyOf[2] (Value): null.
+             */
+            "last_payment_error"?: ((PaymentErrorSummaryPreviousAttributes) | (null));
+            /**
+             * What each renewal bills. Plan edits do not change it. Adding, changing or swapping a
+             * line takes that variant's current catalog price, which then stays until the line
+             * changes again. anyOf[1] (Value): Array of {@link
+             * SubscriptionLineItemPreviousAttributes}. What each renewal bills. Plan edits do not
+             * change it. Adding, changing or swapping a line takes that variant's current catalog
+             * price, which then stays until the line changes again. anyOf[1][] (Value): {@link
+             * SubscriptionLineItemPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "line_items"?: ((Array<SubscriptionLineItemPreviousAttributes>) | (null));
+            /**
+             * ID of the merchant this resource belongs to. anyOf[1] (Value): string. ID of the
+             * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+             * anyOf[2] (Value): null.
+             */
+            "merchant_id"?: ((string) | (null));
+            /**
+             * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size
+             * rules. anyOf[1] (Value): {@link MetadataMap}. anyOf[2] (Value): null.
+             */
+            "metadata"?: ((MetadataMap) | (null));
+            /**
+             * The billing date whose payment failed, as an RFC3339 timestamp. Present only while
+             * status is past_due. anyOf[1] (Value): string. The billing date whose payment failed,
+             * as an RFC3339 timestamp. Present only while status is past_due. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "missed_billing_at"?: ((string) | (null));
+            /**
+             * When Flint next starts a scheduled renewal charge, as an RFC3339 timestamp. Present
+             * only while a trialing or active subscription has a billing date and isn't set to
+             * cancel at the end of its period. Absent when no renewal is scheduled: a subscription
+             * in its final billing cycle ends at expires_at, a paused subscription resumes at
+             * scheduled_resume_at, a past_due one reports the failed billing date in
+             * missed_billing_at and retries at next_retry_at, an incomplete one retries at
+             * next_retry_at, a scheduled start begins at starts_at, one set to cancel ends at
+             * scheduled_cancel_at, and an external schedule awaiting a date reports
+             * is_awaiting_billing_schedule. anyOf[1] (Value): string. When Flint next starts a
+             * scheduled renewal charge, as an RFC3339 timestamp. Present only while a trialing or
+             * active subscription has a billing date and isn't set to cancel at the end of its
+             * period. Absent when no renewal is scheduled: a subscription in its final billing
+             * cycle ends at expires_at, a paused subscription resumes at scheduled_resume_at, a
+             * past_due one reports the failed billing date in missed_billing_at and retries at
+             * next_retry_at, an incomplete one retries at next_retry_at, a scheduled start begins
+             * at starts_at, one set to cancel ends at scheduled_cancel_at, and an external
+             * schedule awaiting a date reports is_awaiting_billing_schedule. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "next_billing_at"?: ((string) | (null));
+            /**
+             * When the next prepaid delivery order is due, shifted by a timed pause. Null when the
+             * subscription has an indefinite pause, no delivery is scheduled, or the subscription
+             * is canceled. anyOf[1] (Value): string. When the next prepaid delivery order is due,
+             * shifted by a timed pause. Null when the subscription has an indefinite pause, no
+             * delivery is scheduled, or the subscription is canceled. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "next_delivery_at"?: ((string) | (null));
+            /**
+             * When Flint next retries billing automatically: a failed payment's retry, a first
+             * payment's retry, a short retry after a temporary issue, or a retry after a Flint
+             * review or restriction (see billing_hold). Null when no automatic retry is scheduled.
+             * anyOf[1] (Value): string. When Flint next retries billing automatically: a failed
+             * payment's retry, a first payment's retry, a short retry after a temporary issue, or
+             * a retry after a Flint review or restriction (see billing_hold). Null when no
+             * automatic retry is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             * anyOf[2] (Value): null.
+             */
+            "next_retry_at"?: ((string) | (null));
+            /**
+             * ID of the latest paid subscription order whose shipment has not been dispatched,
+             * including a signup order created by subscription billing. The order keeps its
+             * committed delivery destination after preference changes and cancellation. Absent
+             * when no such order exists. anyOf[1] (Value): string. ID of the latest paid
+             * subscription order whose shipment has not been dispatched, including a signup order
+             * created by subscription billing. The order keeps its committed delivery destination
+             * after preference changes and cancellation. Absent when no such order exists.
+             * Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
+             */
+            "open_renewal_order_id"?: ((string) | (null));
+            /**
+             * Unpaid balance of the failed renewal order, including tax, shipping and discounts,
+             * after payments and credits. Present only while status is past_due and a positive
+             * balance remains. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "outstanding_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * Why the subscription is paused: merchant for a pause made with your API key or
+             * dashboard, buyer for the buyer's own pause, delivery_action_required for a pause
+             * during or after a delivery hold, and payment_failed when renewal payment retries ran
+             * out and your dunning settings pause the subscription. Omitted when the subscription
+             * is not paused. Value enum: "buyer", "delivery_action_required", "merchant",
+             * "payment_failed". anyOf[1] (Value): string. Why the subscription is paused: merchant
+             * for a pause made with your API key or dashboard, buyer for the buyer's own pause,
+             * delivery_action_required for a pause during or after a delivery hold, and
+             * payment_failed when renewal payment retries ran out and your dunning settings pause
+             * the subscription. Omitted when the subscription is not paused. Value enum: "buyer",
+             * "delivery_action_required", "merchant", "payment_failed". anyOf[2] (Value): null.
+             */
+            "pause_reason"?: (("buyer" | "delivery_action_required" | "merchant" | "payment_failed" | (string & {})) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "paused_at"?: ((string) | (null));
+            /**
+             * The delivery hold that expired and paused the subscription. Null when no stored
+             * expiry reason exists, including a manual pause during an active hold, or the
+             * subscription is no longer paused for delivery action. anyOf[1] (Value): {@link
+             * SubscriptionPausedDeliveryHoldPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "paused_delivery_hold"?: ((SubscriptionPausedDeliveryHoldPreviousAttributes) | (null));
+            /**
+             * The payment link that started this subscription, when there was one. anyOf[1]
+             * (Value): string. The payment link that started this subscription, when there was
+             * one. Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM". anyOf[2] (Value): null.
+             */
+            "payment_link_id"?: ((string) | (null));
+            /**
+             * Present only when `expand` includes `payment_method`; `null` when expanded and there
+             * is no related payment method. anyOf[1] (Value): {@link
+             * ExpandedPaymentMethodSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "payment_method"?: ((ExpandedPaymentMethodSummaryPreviousAttributes) | (null));
+            /**
+             * First charge boundary while no card is bound: the later of trial_end_at and
+             * next_billing_at during a trial, or the next billing date for an imported period,
+             * even when that cycle's charge is zero. Recomputed when the schedule changes. A trial
+             * still without a card at its boundary cancels without an order or payment attempt. At
+             * that boundary, an imported subscription with a positive charge that still has no
+             * card enters its normal dunning schedule without a payment attempt. For an imported
+             * subscription, a zero charge completes the renewal without a card and the deadline
+             * advances to the following boundary. Null when a card is bound, collection is not
+             * scheduled (paused, canceled, or set to cancel at period end), an active or trialing
+             * subscription is in its final end_after cycle, or an external schedule has no known
+             * boundary. anyOf[1] (Value): string. First charge boundary while no card is bound:
+             * the later of trial_end_at and next_billing_at during a trial, or the next billing
+             * date for an imported period, even when that cycle's charge is zero. Recomputed when
+             * the schedule changes. A trial still without a card at its boundary cancels without
+             * an order or payment attempt. At that boundary, an imported subscription with a
+             * positive charge that still has no card enters its normal dunning schedule without a
+             * payment attempt. For an imported subscription, a zero charge completes the renewal
+             * without a card and the deadline advances to the following boundary. Null when a card
+             * is bound, collection is not scheduled (paused, canceled, or set to cancel at period
+             * end), an active or trialing subscription is in its final end_after cycle, or an
+             * external schedule has no known boundary. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "payment_method_due_at"?: ((string) | (null));
+            /**
+             * Saved payment method used for renewal charges. Null when no card is bound. Bind a
+             * card to this subscription with PATCH; changing the customer's default alone does not
+             * bind it. anyOf[1] (Value): string. Saved payment method used for renewal charges.
+             * Null when no card is bound. Bind a card to this subscription with PATCH; changing
+             * the customer's default alone does not bind it. Example:
+             * "pm_01KEZF7C0034B248TXXE4NXYFZ". anyOf[2] (Value): null.
+             */
+            "payment_method_id"?: ((string) | (null));
+            /**
+             * The active platform fee rule for the subscription. anyOf[1] (Value): {@link
+             * PlatformFeeRulePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "platform_fee_rule"?: ((PlatformFeeRulePreviousAttributes) | (null));
+            /**
+             * Recurring promotions applying to the next charged cycle. Scheduled attachments are
+             * listed in scheduled_promotions. Empty when none apply; signup-only and exhausted
+             * promotions are excluded. anyOf[1] (Value): Array of {@link
+             * SubscriptionPromotionPreviousAttributes}. Recurring promotions applying to the next
+             * charged cycle. Scheduled attachments are listed in scheduled_promotions. Empty when
+             * none apply; signup-only and exhausted promotions are excluded. anyOf[1][] (Value):
+             * {@link SubscriptionPromotionPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "promotions"?: ((Array<SubscriptionPromotionPreviousAttributes>) | (null));
+            /**
+             * Whether this subscription was created to prorate its first anchored paid period. Set
+             * at creation and never changes; starting on the anchor day still bills a normal full
+             * period. anyOf[1] (Value): boolean. Whether this subscription was created to prorate
+             * its first anchored paid period. Set at creation and never changes; starting on the
+             * anchor day still bills a normal full period. anyOf[2] (Value): null.
+             */
+            "prorate_first_period"?: ((boolean) | (null));
+            /**
+             * What one billing period's items cost before discounts, shipping, and tax: each
+             * line's price with modifiers, times quantity. It changes when items, quantity, or the
+             * plan change; editing the plan doesn't change it. For the next charge, use a
+             * subscription preview in next_renewal mode. `null` when a cancellation succeeds but
+             * Flint couldn't load the billing snapshot afterward, so the cancel response returns
+             * it as null. Retrieve the subscription again to get it. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "recurring_subtotal_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * Charges left for a cycle limit, bounded by an earlier scheduled cancellation. Null
+             * when there is no cycle limit or the subscription is canceled. anyOf[1] (Value):
+             * integer. Charges left for a cycle limit, bounded by an earlier scheduled
+             * cancellation. Null when there is no cycle limit or the subscription is canceled.
+             * Format: uint64. minimum: 0. anyOf[2] (Value): null.
+             */
+            "remaining_cycles"?: ((number) | (null));
+            /**
+             * Paid deliveries whose delivery order Flint hasn't created yet. A paid period starts
+             * with deliveries_per_period minus one. When delivery_hold is present and this count
+             * is positive, fixing delivery releases an already-paid delivery with shipping waived
+             * and no new charge. A next_renewal preview still estimates the next paid billing
+             * cycle. Skips, holds, and pauses consume none. Frozen on cancellation. An automatic
+             * refund after customer deletion can cover prepaid deliveries from a charge Flint was
+             * still recording when the subscription was canceled. anyOf[1] (Value): integer. Paid
+             * deliveries whose delivery order Flint hasn't created yet. A paid period starts with
+             * deliveries_per_period minus one. When delivery_hold is present and this count is
+             * positive, fixing delivery releases an already-paid delivery with shipping waived and
+             * no new charge. A next_renewal preview still estimates the next paid billing cycle.
+             * Skips, holds, and pauses consume none. Frozen on cancellation. An automatic refund
+             * after customer deletion can cover prepaid deliveries from a charge Flint was still
+             * recording when the subscription was canceled. Format: int32. minimum: 0. maximum:
+             * 23. anyOf[2] (Value): null.
+             */
+            "remaining_prepaid_deliveries"?: ((number) | (null));
+            /**
+             * When Flint accepted a pending resume request. Set only while paused with a resume
+             * Flint has not applied yet. Clears when Flint resumes the subscription or refuses the
+             * request. `null` when the subscription isn't paused or no resume request is pending.
+             * anyOf[1] (Value): string. When Flint accepted a pending resume request. Set only
+             * while paused with a resume Flint has not applied yet. Clears when Flint resumes the
+             * subscription or refuses the request. `null` when the subscription isn't paused or no
+             * resume request is pending. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             * anyOf[2] (Value): null.
+             */
+            "resume_requested_at"?: ((string) | (null));
+            /**
+             * When the scheduled cancellation takes effect. This is trial_end_at while trialing,
+             * current_period_end_at while active, or the automatic retry date that the
+             * cancellation replaced while past_due. Paid deliveries extend it to the last paid
+             * delivery when it is later. Null when cancel_at_period_end is false or no
+             * cancellation time is available. anyOf[1] (Value): string. When the scheduled
+             * cancellation takes effect. This is trial_end_at while trialing,
+             * current_period_end_at while active, or the automatic retry date that the
+             * cancellation replaced while past_due. Paid deliveries extend it to the last paid
+             * delivery when it is later. Null when cancel_at_period_end is false or no
+             * cancellation time is available. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             * anyOf[2] (Value): null.
+             */
+            "scheduled_cancel_at"?: ((string) | (null));
+            /**
+             * Frozen target terms for the next charged renewal. Null when no plan change is
+             * scheduled. Cancel with scheduled_plan_change: null on PATCH; replace through
+             * change-plan. anyOf[1] (Value): {@link
+             * SubscriptionScheduledPlanChangePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "scheduled_plan_change"?: ((SubscriptionScheduledPlanChangePreviousAttributes) | (null));
+            /**
+             * Attached promotions whose first_cycle is after the next charged cycle,
+             * completed_cycles + 1. Always present; empty when no promotions are scheduled.
+             * anyOf[1] (Value): Array of {@link SubscriptionPromotionPreviousAttributes}. Attached
+             * promotions whose first_cycle is after the next charged cycle, completed_cycles + 1.
+             * Always present; empty when no promotions are scheduled. anyOf[1][] (Value): {@link
+             * SubscriptionPromotionPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "scheduled_promotions"?: ((Array<SubscriptionPromotionPreviousAttributes>) | (null));
+            /**
+             * When a pause with a length (pause_duration_cycles) resumes on its own: that many
+             * delivery intervals after paused_at on a prepaid subscription, or billing intervals
+             * otherwise. Null when the subscription is not paused or the pause has no length, such
+             * as a pause until you resume it or the pause Flint starts when a delivery hold runs
+             * out. anyOf[1] (Value): string. When a pause with a length (pause_duration_cycles)
+             * resumes on its own: that many delivery intervals after paused_at on a prepaid
+             * subscription, or billing intervals otherwise. Null when the subscription is not
+             * paused or the pause has no length, such as a pause until you resume it or the pause
+             * Flint starts when a delivery hold runs out. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "scheduled_resume_at"?: ((string) | (null));
+            /**
+             * Omitted for a checkout session credential that doesn't act for the customer the
+             * buyer verified. anyOf[1] (Value): {@link
+             * SubscriptionServiceLocationPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "service_location"?: ((SubscriptionServiceLocationPreviousAttributes) | (null));
+            /**
+             * When a scheduled start's first billing period begins. Present only until that first
+             * payment succeeds. anyOf[1] (Value): string. When a scheduled start's first billing
+             * period begins. Present only until that first payment succeeds. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "starts_at"?: ((string) | (null));
+            /**
+             * Where the subscription is in its lifecycle. Each value says what it means. Value
+             * enum: "trialing", "active", "paused", "past_due", "canceled", "incomplete",
+             * "scheduled". anyOf[1] (Value): string. Where the subscription is in its lifecycle.
+             * Each value says what it means. Value enum: "trialing", "active", "paused",
+             * "past_due", "canceled", "incomplete", "scheduled". anyOf[2] (Value): null.
+             */
+            "status"?: (("trialing"
+                | "active"
+                | "paused"
+                | "past_due"
+                | "canceled"
+                | "incomplete"
+                | "scheduled"
+                | (string & {}))
+                | (null));
+            /**
+             * Stable identifier of the subscription. anyOf[1] (Value): string. Stable identifier
+             * of the subscription. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". anyOf[2] (Value):
+             * null.
+             */
+            "subscription_id"?: ((string) | (null));
+            /**
+             * Present only when `expand` includes `subscription_plan`; `null` when expanded and
+             * there is no related subscription plan. anyOf[1] (Value): {@link
+             * ExpandedSubscriptionPlanSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "subscription_plan"?: ((ExpandedSubscriptionPlanSummaryPreviousAttributes) | (null));
+            /**
+             * Subscription plan ID. Omitted when terms_type is subscription_offer. anyOf[1]
+             * (Value): string. Subscription plan ID. Omitted when terms_type is
+             * subscription_offer. Example: "plan_01KEZF7C004CY5ZR33XST2AASV". anyOf[2] (Value):
+             * null.
+             */
+            "subscription_plan_id"?: ((string) | (null));
+            /**
+             * Merchant actions allowed by the subscription's state. A route can still refuse a
+             * listed action for a transient reason, such as a renewal already in progress, with
+             * its own error. Always present with merchant credentials. [] enum: "cancel", "pause",
+             * "resume", "skip_cycle", "renew", "change_plan", "change_quantity". anyOf[1] (Value):
+             * Array of string. Merchant actions allowed by the subscription's state. A route can
+             * still refuse a listed action for a transient reason, such as a renewal already in
+             * progress, with its own error. Always present with merchant credentials. [] enum:
+             * "cancel", "pause", "resume", "skip_cycle", "renew", "change_plan",
+             * "change_quantity". anyOf[1][] (Value): string. Value enum: "cancel", "pause",
+             * "resume", "skip_cycle", "renew", "change_plan", "change_quantity". anyOf[2] (Value):
+             * null.
+             */
+            "supported_actions"?: ((Array<"cancel"
+                | "pause"
+                | "resume"
+                | "skip_cycle"
+                | "renew"
+                | "change_plan"
+                | "change_quantity"
+                | (string & {})>)
+                | (null));
+            /**
+             * The tax the subscription's renewal, setup fee and plan change orders use. `null`
+             * when they follow `tax.default_enabled` and `tax.default_calculation` from your
+             * settings. Returned only to merchant credentials; omitted for buyer credentials.
+             * Always present with merchant credentials. anyOf[1] (Value): {@link
+             * SubscriptionTaxPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "tax"?: ((SubscriptionTaxPreviousAttributes) | (null));
+            /**
+             * Terms come from the subscription plan in subscription_plan_id, or from subscription
+             * offers identified on each offer line by subscription_offer_id. Value enum:
+             * "subscription_plan", "subscription_offer". anyOf[1] (Value): string. Terms come from
+             * the subscription plan in subscription_plan_id, or from subscription offers
+             * identified on each offer line by subscription_offer_id. Value enum:
+             * "subscription_plan", "subscription_offer". anyOf[2] (Value): null.
+             */
+            "terms_type"?: (("subscription_plan" | "subscription_offer" | (string & {})) | (null));
+            /**
+             * ID of the test clock the subscription's customer was created on. The subscription
+             * bills at the clock's time. Present only when the customer is on a test clock.
+             * Included only in merchant responses and omitted from buyer responses. anyOf[1]
+             * (Value): string. ID of the test clock the subscription's customer was created on.
+             * The subscription bills at the clock's time. Present only when the customer is on a
+             * test clock. Included only in merchant responses and omitted from buyer responses.
+             * Example: "tclk_01KEZF7C00J8YBNPS7XJ5FG5ZZ". anyOf[2] (Value): null.
+             */
+            "test_clock_id"?: ((string) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "trial_end_at"?: ((string) | (null));
+            /**
+             * Delivery issue forecast for the next renewal at renewal_at. Mutually exclusive with
+             * delivery_hold. anyOf[1] (Value): {@link
+             * SubscriptionUpcomingDeliveryHoldPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "upcoming_delivery_hold"?: ((SubscriptionUpcomingDeliveryHoldPreviousAttributes) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * Goes up with every change to the subscription, including renewals and other changes
+             * Flint makes. Send it as `expected_version` to apply an update only if nothing
+             * changed. anyOf[1] (Value): integer. Goes up with every change to the subscription,
+             * including renewals and other changes Flint makes. Send it as `expected_version` to
+             * apply an update only if nothing changed. Format: uint64. minimum: 0. anyOf[2]
+             * (Value): null.
+             */
+            "version"?: ((number) | (null));
+        });
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "subscription.delivery_updated". */
+    "event_type"?: "subscription.delivery_updated";
+});
+export type SubscriptionDunningExhaustedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "actor"?: ReturnActor;
+        "object": WebhookSubscription;
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "billing_anchor_day"?: ((number) | (null));
+            "billing_hold"?: ((SubscriptionBillingHoldPreviousAttributes) | (null));
+            "billing_interval"?: (("daily" | "weekly" | "monthly" | "yearly" | (string & {})) | (null));
+            "billing_interval_count"?: ((number) | (null));
+            "billing_interval_options"?: ((Array<SubscriptionIntervalOptionPreviousAttributes>) | (null));
+            "billing_schedule_owner"?: (("flint" | "external" | (string & {})) | (null));
+            "billing_schedule_waiting_started_at"?: ((string) | (null));
+            "cancel_at_period_end"?: ((boolean) | (null));
+            "canceled_at"?: ((string) | (null));
+            "cancellation_details"?: ((SubscriptionCancellationDetailsPreviousAttributes) | (null));
+            "cancellation_reason"?: (("buyer"
+                | "merchant"
+                | "integration"
+                | "payment_failed"
+                | "other"
+                | "end_after_reached"
+                | "signup_order_refunded"
+                | (string & {}))
+                | (null));
+            "checkout_session_id"?: ((string) | (null));
+            "client_reference"?: ((string) | (null));
+            "completed_cycles"?: ((number) | (null));
+            "contract_end_at"?: ((string) | (null));
+            "contract_start_at"?: ((string) | (null));
+            "created_at"?: ((string) | (null));
+            "current_period_end_at"?: ((string) | (null));
+            "current_period_start_at"?: ((string) | (null));
+            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
+            "customer_id"?: ((string) | (null));
+            "deliveries_per_period"?: ((number) | (null));
+            "delivery"?: ((SubscriptionDeliveryPreviousAttributes) | (null));
+            "delivery_hold"?: ((SubscriptionDeliveryHoldPreviousAttributes) | (null));
+            "delivery_interval"?: (("daily" | "weekly" | "monthly" | "yearly" | null | (string & {})) | (null));
+            "delivery_interval_count"?: ((number) | (null));
+            "early_termination_fee_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "end_after"?: (((((SubscriptionEndAfterPreviousAttributes) | (null) | (unknown)))) | (null) | (unknown));
+            "expires_at"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "gift_recipient"?: ((SubscriptionGiftRecipientPreviousAttributes) | (null));
+            "idempotency_key"?: ((string) | (null));
+            "inventory_wait"?: ((SubscriptionInventoryWaitPreviousAttributes) | (null));
+            "is_awaiting_billing_schedule"?: ((boolean) | (null));
+            "last_payment_error"?: ((PaymentErrorSummaryPreviousAttributes) | (null));
+            "line_items"?: ((Array<SubscriptionLineItemPreviousAttributes>) | (null));
+            "merchant_id"?: ((string) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "missed_billing_at"?: ((string) | (null));
+            "next_billing_at"?: ((string) | (null));
+            "next_delivery_at"?: ((string) | (null));
+            "next_retry_at"?: ((string) | (null));
+            "open_renewal_order_id"?: ((string) | (null));
+            "outstanding_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "pause_reason"?: (("buyer" | "delivery_action_required" | "merchant" | "payment_failed" | (string & {})) | (null));
+            "paused_at"?: ((string) | (null));
+            "paused_delivery_hold"?: ((SubscriptionPausedDeliveryHoldPreviousAttributes) | (null));
+            "payment_link_id"?: ((string) | (null));
+            "payment_method"?: ((ExpandedPaymentMethodSummaryPreviousAttributes) | (null));
+            "payment_method_due_at"?: ((string) | (null));
+            "payment_method_id"?: ((string) | (null));
+            "platform_fee_rule"?: ((PlatformFeeRulePreviousAttributes) | (null));
+            "promotions"?: ((Array<SubscriptionPromotionPreviousAttributes>) | (null));
+            "prorate_first_period"?: ((boolean) | (null));
+            "recurring_subtotal_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "remaining_cycles"?: ((number) | (null));
+            "remaining_prepaid_deliveries"?: ((number) | (null));
+            "resume_requested_at"?: ((string) | (null));
+            "scheduled_cancel_at"?: ((string) | (null));
+            "scheduled_plan_change"?: ((SubscriptionScheduledPlanChangePreviousAttributes) | (null));
+            "scheduled_promotions"?: ((Array<SubscriptionPromotionPreviousAttributes>) | (null));
+            "scheduled_resume_at"?: ((string) | (null));
+            "service_location"?: ((SubscriptionServiceLocationPreviousAttributes) | (null));
+            "starts_at"?: ((string) | (null));
+            "status"?: (("trialing"
+                | "active"
+                | "paused"
+                | "past_due"
+                | "canceled"
+                | "incomplete"
+                | "scheduled"
+                | (string & {}))
+                | (null));
+            "subscription_id"?: ((string) | (null));
+            "subscription_plan"?: ((ExpandedSubscriptionPlanSummaryPreviousAttributes) | (null));
+            "subscription_plan_id"?: ((string) | (null));
+            "supported_actions"?: ((Array<"cancel"
+                | "pause"
+                | "resume"
+                | "skip_cycle"
+                | "renew"
+                | "change_plan"
+                | "change_quantity"
+                | (string & {})>)
+                | (null));
+            "tax"?: ((SubscriptionTaxPreviousAttributes) | (null));
+            "terms_type"?: (("subscription_plan" | "subscription_offer" | (string & {})) | (null));
+            "test_clock_id"?: ((string) | (null));
+            "trial_end_at"?: ((string) | (null));
+            "upcoming_delivery_hold"?: ((SubscriptionUpcomingDeliveryHoldPreviousAttributes) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "subscription.dunning_exhausted";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "actor"?: ReturnActor;
+        "object": WebhookSubscription;
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "billing_anchor_day"?: ((number) | (null));
+            "billing_hold"?: ((SubscriptionBillingHoldPreviousAttributes) | (null));
+            "billing_interval"?: (("daily" | "weekly" | "monthly" | "yearly" | (string & {})) | (null));
+            "billing_interval_count"?: ((number) | (null));
+            "billing_interval_options"?: ((Array<SubscriptionIntervalOptionPreviousAttributes>) | (null));
+            "billing_schedule_owner"?: (("flint" | "external" | (string & {})) | (null));
+            "billing_schedule_waiting_started_at"?: ((string) | (null));
+            "cancel_at_period_end"?: ((boolean) | (null));
+            "canceled_at"?: ((string) | (null));
+            "cancellation_details"?: ((SubscriptionCancellationDetailsPreviousAttributes) | (null));
+            "cancellation_reason"?: (("buyer"
+                | "merchant"
+                | "integration"
+                | "payment_failed"
+                | "other"
+                | "end_after_reached"
+                | "signup_order_refunded"
+                | (string & {}))
+                | (null));
+            "checkout_session_id"?: ((string) | (null));
+            "client_reference"?: ((string) | (null));
+            "completed_cycles"?: ((number) | (null));
+            "contract_end_at"?: ((string) | (null));
+            "contract_start_at"?: ((string) | (null));
+            "created_at"?: ((string) | (null));
+            "current_period_end_at"?: ((string) | (null));
+            "current_period_start_at"?: ((string) | (null));
+            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
+            "customer_id"?: ((string) | (null));
+            "deliveries_per_period"?: ((number) | (null));
+            "delivery"?: ((SubscriptionDeliveryPreviousAttributes) | (null));
+            "delivery_hold"?: ((SubscriptionDeliveryHoldPreviousAttributes) | (null));
+            "delivery_interval"?: (("daily" | "weekly" | "monthly" | "yearly" | null | (string & {})) | (null));
+            "delivery_interval_count"?: ((number) | (null));
+            "early_termination_fee_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "end_after"?: (((((SubscriptionEndAfterPreviousAttributes) | (null) | (unknown)))) | (null) | (unknown));
+            "expires_at"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "gift_recipient"?: ((SubscriptionGiftRecipientPreviousAttributes) | (null));
+            "idempotency_key"?: ((string) | (null));
+            "inventory_wait"?: ((SubscriptionInventoryWaitPreviousAttributes) | (null));
+            "is_awaiting_billing_schedule"?: ((boolean) | (null));
+            "last_payment_error"?: ((PaymentErrorSummaryPreviousAttributes) | (null));
+            "line_items"?: ((Array<SubscriptionLineItemPreviousAttributes>) | (null));
+            "merchant_id"?: ((string) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "missed_billing_at"?: ((string) | (null));
+            "next_billing_at"?: ((string) | (null));
+            "next_delivery_at"?: ((string) | (null));
+            "next_retry_at"?: ((string) | (null));
+            "open_renewal_order_id"?: ((string) | (null));
+            "outstanding_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "pause_reason"?: (("buyer" | "delivery_action_required" | "merchant" | "payment_failed" | (string & {})) | (null));
+            "paused_at"?: ((string) | (null));
+            "paused_delivery_hold"?: ((SubscriptionPausedDeliveryHoldPreviousAttributes) | (null));
+            "payment_link_id"?: ((string) | (null));
+            "payment_method"?: ((ExpandedPaymentMethodSummaryPreviousAttributes) | (null));
+            "payment_method_due_at"?: ((string) | (null));
+            "payment_method_id"?: ((string) | (null));
+            "platform_fee_rule"?: ((PlatformFeeRulePreviousAttributes) | (null));
+            "promotions"?: ((Array<SubscriptionPromotionPreviousAttributes>) | (null));
+            "prorate_first_period"?: ((boolean) | (null));
+            "recurring_subtotal_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "remaining_cycles"?: ((number) | (null));
+            "remaining_prepaid_deliveries"?: ((number) | (null));
+            "resume_requested_at"?: ((string) | (null));
+            "scheduled_cancel_at"?: ((string) | (null));
+            "scheduled_plan_change"?: ((SubscriptionScheduledPlanChangePreviousAttributes) | (null));
+            "scheduled_promotions"?: ((Array<SubscriptionPromotionPreviousAttributes>) | (null));
+            "scheduled_resume_at"?: ((string) | (null));
+            "service_location"?: ((SubscriptionServiceLocationPreviousAttributes) | (null));
+            "starts_at"?: ((string) | (null));
+            "status"?: (("trialing"
+                | "active"
+                | "paused"
+                | "past_due"
+                | "canceled"
+                | "incomplete"
+                | "scheduled"
+                | (string & {}))
+                | (null));
+            "subscription_id"?: ((string) | (null));
+            "subscription_plan"?: ((ExpandedSubscriptionPlanSummaryPreviousAttributes) | (null));
+            "subscription_plan_id"?: ((string) | (null));
+            "supported_actions"?: ((Array<"cancel"
+                | "pause"
+                | "resume"
+                | "skip_cycle"
+                | "renew"
+                | "change_plan"
+                | "change_quantity"
+                | (string & {})>)
+                | (null));
+            "tax"?: ((SubscriptionTaxPreviousAttributes) | (null));
+            "terms_type"?: (("subscription_plan" | "subscription_offer" | (string & {})) | (null));
+            "test_clock_id"?: ((string) | (null));
+            "trial_end_at"?: ((string) | (null));
+            "upcoming_delivery_hold"?: ((SubscriptionUpcomingDeliveryHoldPreviousAttributes) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "subscription.dunning_exhausted";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "subscription.dunning_exhausted";
+});
+/**
+ * The `subscription.dunning_exhausted` webhook payload for the `installed_merchants` event source.
+ * Fields shared by partner webhook payloads.
+ */
+export type SubscriptionDunningExhaustedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  actor (Optional): {@link ReturnActor}. Who caused this event, captured when the change
+     * commits. Omitted when the event predates actor attribution or attribution is unavailable.
+     * Who performed a return action: a buyer, merchant, integration, or the system, with an
+     * optional ID. object (Required): {@link WebhookSubscription}. The resource snapshot, without
+     * expansions. Webhooks omit no additional fields. previous_attributes (Optional): object.
+     * Previous values of changed top-level fields in data.object, at this delivery's API version.
+     * Nested changes include the whole previous top-level value. A value is null when the field
+     * was absent before the change. Omitted when Flint did not record the previous state,
+     * including synthetic test events. previous_attributes.billing_anchor_day (Optional): integer
+     * or null. UTC day of the month used for monthly and yearly billing. Applies only to
+     * Flint-owned schedules. previous_attributes.billing_anchor_day.anyOf[1] (Value): integer. UTC
+     * day of the month used for monthly and yearly billing. Applies only to Flint-owned schedules.
+     * Format: int32. minimum: 1. maximum: 31. previous_attributes.billing_anchor_day.anyOf[2]
+     * (Value): null. previous_attributes.billing_hold (Optional): {@link
+     * SubscriptionBillingHoldPreviousAttributes} or null. Why billing is delayed, and since when.
+     * Not a card decline: payment recovery hasn't started. When Flint retries on its own,
+     * next_retry_at holds the time. A short automatic retry after a temporary issue is not a
+     * billing hold: the subscription keeps its status, with next_retry_at set. Cleared when
+     * billing succeeds, the schedule is replaced, the subscription is paused or canceled, or a
+     * card decline starts payment recovery. Customer-session responses use a separate billing_hold
+     * shape with a buyer-safe reason. previous_attributes.billing_hold.anyOf[1] (Value): {@link
+     * SubscriptionBillingHoldPreviousAttributes}. previous_attributes.billing_hold.anyOf[2]
+     * (Value): null. previous_attributes.billing_interval (Optional): string or null. How often
+     * the subscription bills now. Read with billing_interval_count: monthly with a count of 3
+     * bills quarterly. A change applies from the next renewal that has not been paid;
+     * next_billing_at does not move. Value enum: "daily", "weekly", "monthly", "yearly".
+     * previous_attributes.billing_interval.anyOf[1] (Value): string. How often the subscription
+     * bills now. Read with billing_interval_count: monthly with a count of 3 bills quarterly. A
+     * change applies from the next renewal that has not been paid; next_billing_at does not move.
+     * Value enum: "daily", "weekly", "monthly", "yearly".
+     * previous_attributes.billing_interval.anyOf[2] (Value): null.
+     * previous_attributes.billing_interval_count (Optional): integer or null. Number of
+     * billing_interval units between charges. Changes with billing_interval.
+     * previous_attributes.billing_interval_count.anyOf[1] (Value): integer. Number of
+     * billing_interval units between charges. Changes with billing_interval. Format: int32.
+     * previous_attributes.billing_interval_count.anyOf[2] (Value): null.
+     * previous_attributes.billing_interval_options (Optional): Array of {@link
+     * SubscriptionIntervalOptionPreviousAttributes} or null. Billing interval and count pairs the
+     * subscription can switch to. For a subscription on a plan, they follow the plan's current
+     * billing_interval_options. A subscription that came from an offer keeps the pairs the offer
+     * had at signup. Prices of lines that ship are per delivery. Each option charges for all
+     * deliveries in its period. Changing the interval does not change the per-delivery price.
+     * previous_attributes.billing_interval_options.anyOf[1] (Value): Array of {@link
+     * SubscriptionIntervalOptionPreviousAttributes}. Billing interval and count pairs the
+     * subscription can switch to. For a subscription on a plan, they follow the plan's current
+     * billing_interval_options. A subscription that came from an offer keeps the pairs the offer
+     * had at signup. Prices of lines that ship are per delivery. Each option charges for all
+     * deliveries in its period. Changing the interval does not change the per-delivery price.
+     * maxItems: 12. uniqueItems: true. previous_attributes.billing_interval_options.anyOf[1][]
+     * (Value): {@link SubscriptionIntervalOptionPreviousAttributes}.
+     * previous_attributes.billing_interval_options.anyOf[2] (Value): null.
+     * previous_attributes.billing_schedule_owner (Optional): string or null. Who supplies billing
+     * dates: flint advances the schedule after each paid renewal; external uses dates you supply.
+     * Change it with billing_schedule on PATCH /v1/subscriptions/{subscription_id}. Value enum:
+     * "flint", "external". previous_attributes.billing_schedule_owner.anyOf[1] (Value): string.
+     * Who supplies billing dates: flint advances the schedule after each paid renewal; external
+     * uses dates you supply. Change it with billing_schedule on PATCH
+     * /v1/subscriptions/{subscription_id}. Value enum: "flint", "external".
+     * previous_attributes.billing_schedule_owner.anyOf[2] (Value): null.
+     * previous_attributes.billing_schedule_waiting_started_at (Optional): string or null. RFC3339
+     * timestamp. previous_attributes.billing_schedule_waiting_started_at.anyOf[1] (Value): string.
+     * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.billing_schedule_waiting_started_at.anyOf[2] (Value): null.
+     * previous_attributes.cancel_at_period_end (Optional): boolean or null. True when the
+     * subscription is scheduled to cancel at scheduled_cancel_at. Schedule with POST
+     * /v1/subscriptions/{subscription_id}/cancel; undo with PATCH and cancel_at_period_end false.
+     * previous_attributes.cancel_at_period_end.anyOf[1] (Value): boolean. True when the
+     * subscription is scheduled to cancel at scheduled_cancel_at. Schedule with POST
+     * /v1/subscriptions/{subscription_id}/cancel; undo with PATCH and cancel_at_period_end false.
+     * previous_attributes.cancel_at_period_end.anyOf[2] (Value): null.
+     * previous_attributes.canceled_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.canceled_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.canceled_at.anyOf[2]
+     * (Value): null. previous_attributes.cancellation_details (Optional): {@link
+     * SubscriptionCancellationDetailsPreviousAttributes} or null. Who asked to cancel, when, and
+     * why. Present once a cancellation is requested, whether it takes effect at the end of the
+     * billing period or right away. Omitted when no one asked, and removed when a scheduled
+     * cancellation is undone. See cancellation_reason for voluntary and payment-related
+     * cancellations. previous_attributes.cancellation_details.anyOf[1] (Value): {@link
+     * SubscriptionCancellationDetailsPreviousAttributes}.
+     * previous_attributes.cancellation_details.anyOf[2] (Value): null.
+     * previous_attributes.cancellation_reason (Optional): string or null. Why the subscription is
+     * canceled or scheduled to cancel. Uses signup_order_refunded when an automatic inventory
+     * refund fully refunds the signup order, end_after_reached when the automatic ending agreement
+     * is reached, cancellation_details.requested_by when recorded, payment_failed for other
+     * canceled subscriptions without a requester, and other for a scheduled cancellation without a
+     * requester. Omitted otherwise. Value enum: "buyer", "merchant", "integration",
+     * "payment_failed", "other", "end_after_reached", "signup_order_refunded".
+     * previous_attributes.cancellation_reason.anyOf[1] (Value): string. Why the subscription is
+     * canceled or scheduled to cancel. Uses signup_order_refunded when an automatic inventory
+     * refund fully refunds the signup order, end_after_reached when the automatic ending agreement
+     * is reached, cancellation_details.requested_by when recorded, payment_failed for other
+     * canceled subscriptions without a requester, and other for a scheduled cancellation without a
+     * requester. Omitted otherwise. Value enum: "buyer", "merchant", "integration",
+     * "payment_failed", "other", "end_after_reached", "signup_order_refunded".
+     * previous_attributes.cancellation_reason.anyOf[2] (Value): null.
+     * previous_attributes.checkout_session_id (Optional): string or null. ID of the checkout
+     * session that created this subscription. Null when the subscription was created directly or
+     * before Flint recorded this link. previous_attributes.checkout_session_id.anyOf[1] (Value):
+     * string. ID of the checkout session that created this subscription. Null when the
+     * subscription was created directly or before Flint recorded this link. Example:
+     * "cs_01KEZF7C004JRWFW43H037MQRN". previous_attributes.checkout_session_id.anyOf[2] (Value):
+     * null. previous_attributes.client_reference (Optional): string or null. The signup order's
+     * client_reference, copied when Flint creates the subscription. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * previous_attributes.client_reference.anyOf[1] (Value): string. The signup order's
+     * client_reference, copied when Flint creates the subscription. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * minLength: 1. maxLength: 255. previous_attributes.client_reference.anyOf[2] (Value): null.
+     * previous_attributes.completed_cycles (Optional): integer or null. Billing cycles charged so
+     * far, including cycles imported with `billing_start.completed_cycles`. The next renewal
+     * order's `subscription_cycle` is this number plus one.
+     * previous_attributes.completed_cycles.anyOf[1] (Value): integer. Billing cycles charged so
+     * far, including cycles imported with `billing_start.completed_cycles`. The next renewal
+     * order's `subscription_cycle` is this number plus one. Format: uint64. minimum: 0.
+     * previous_attributes.completed_cycles.anyOf[2] (Value): null.
+     * previous_attributes.contract_end_at (Optional): string or null. When the recorded contract
+     * term ends. Does not move when the subscription pauses or changes plan. Flint does not stop
+     * the buyer from canceling earlier. previous_attributes.contract_end_at.anyOf[1] (Value):
+     * string. When the recorded contract term ends. Does not move when the subscription pauses or
+     * changes plan. Flint does not stop the buyer from canceling earlier. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z". previous_attributes.contract_end_at.anyOf[2] (Value): null.
+     * previous_attributes.contract_start_at (Optional): string or null. When the recorded contract
+     * term started. Does not move when the subscription pauses or changes plan.
+     * previous_attributes.contract_start_at.anyOf[1] (Value): string. When the recorded contract
+     * term started. Does not move when the subscription pauses or changes plan. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z". previous_attributes.contract_start_at.anyOf[2] (Value):
+     * null. previous_attributes.created_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
+     * null. previous_attributes.current_period_end_at (Optional): string or null. RFC3339
+     * timestamp. previous_attributes.current_period_end_at.anyOf[1] (Value): string. RFC3339
+     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.current_period_end_at.anyOf[2] (Value): null.
+     * previous_attributes.current_period_start_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.current_period_start_at.anyOf[1] (Value): string. RFC3339 timestamp.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.current_period_start_at.anyOf[2] (Value): null.
+     * previous_attributes.customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes}
+     * or null. Present only when `expand` includes `customer`; `null` when expanded and there is
+     * no related customer. previous_attributes.customer.anyOf[1] (Value): {@link
+     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
+     * null. previous_attributes.customer_id (Optional): string or null. The customer this
+     * subscription bills. previous_attributes.customer_id.anyOf[1] (Value): string. The customer
+     * this subscription bills. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     * previous_attributes.customer_id.anyOf[2] (Value): null.
+     * previous_attributes.deliveries_per_period (Optional): integer or null. Deliveries paid for
+     * by one billing period, from 1 to 24. One when no separate delivery cadence is set. Prices of
+     * lines that ship are per delivery. previous_attributes.deliveries_per_period.anyOf[1]
+     * (Value): integer. Deliveries paid for by one billing period, from 1 to 24. One when no
+     * separate delivery cadence is set. Prices of lines that ship are per delivery. Format: int32.
+     * minimum: 1. maximum: 24. previous_attributes.deliveries_per_period.anyOf[2] (Value): null.
+     * previous_attributes.delivery (Optional): {@link SubscriptionDeliveryPreviousAttributes} or
+     * null. Saved delivery preference with the current delivery method display. Write responses
+     * use the same display as GET: fixed shipping reflects the current method configuration, and
+     * quoted shipping shows the last paid shipping amount when available.
+     * previous_attributes.delivery.anyOf[1] (Value): {@link
+     * SubscriptionDeliveryPreviousAttributes}. previous_attributes.delivery.anyOf[2] (Value):
+     * null. previous_attributes.delivery_hold (Optional): {@link
+     * SubscriptionDeliveryHoldPreviousAttributes} or null. Current delivery issue that blocks
+     * collection. Mutually exclusive with upcoming_delivery_hold.
+     * previous_attributes.delivery_hold.anyOf[1] (Value): {@link
+     * SubscriptionDeliveryHoldPreviousAttributes}. previous_attributes.delivery_hold.anyOf[2]
+     * (Value): null. previous_attributes.delivery_interval (Optional): string or null. Delivery
+     * cadence frozen from the plan. Null when no separate delivery cadence is set; one delivery is
+     * made per billing period. Value enum: "daily", "weekly", "monthly", "yearly", null.
+     * previous_attributes.delivery_interval.anyOf[1] (Value): string. Delivery cadence frozen from
+     * the plan. Null when no separate delivery cadence is set; one delivery is made per billing
+     * period. Value enum: "daily", "weekly", "monthly", "yearly", null.
+     * previous_attributes.delivery_interval.anyOf[2] (Value): null.
+     * previous_attributes.delivery_interval_count (Optional): integer or null. Number of delivery
+     * intervals between deliveries. Null when no separate delivery cadence is set.
+     * previous_attributes.delivery_interval_count.anyOf[1] (Value): integer. Number of delivery
+     * intervals between deliveries. Null when no separate delivery cadence is set. Format: int32.
+     * minimum: 1. previous_attributes.delivery_interval_count.anyOf[2] (Value): null.
+     * previous_attributes.early_termination_fee_money (Optional): {@link
+     * MoneyValuePreviousAttributes} or null. The fee in the recorded contract terms. Present
+     * whenever those terms include a fee. It applies only to a cancellation before
+     * contract_end_at. Flint never charges it. Later plan changes do not change this fee.
+     * previous_attributes.early_termination_fee_money.anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. previous_attributes.early_termination_fee_money.anyOf[2]
+     * (Value): null. previous_attributes.end_after (Optional): ({@link
+     * SubscriptionEndAfterPreviousAttributes} or null) or null. Recorded automatic end condition.
+     * Null when no automatic end is set. Cycles count charged billing periods, including imported
+     * completed_cycles. Pauses and skips do not use cycles. Already-paid prepaid deliveries
+     * continue on their shifted dates, even beyond the end date, and cancellation waits for the
+     * last remaining delivery. Skipping defers a delivery without consuming its entitlement.
+     * Ending never refunds. previous_attributes.end_after.anyOf[1] (Value): ({@link
+     * SubscriptionEndAfterPreviousAttributes} or null). Recorded automatic end condition. Null
+     * when no automatic end is set. Cycles count charged billing periods, including imported
+     * completed_cycles. Pauses and skips do not use cycles. Already-paid prepaid deliveries
+     * continue on their shifted dates, even beyond the end date, and cancellation waits for the
+     * last remaining delivery. Skipping defers a delivery without consuming its entitlement.
+     * Ending never refunds. previous_attributes.end_after.anyOf[1].anyOf[1] (Value): {@link
+     * SubscriptionEndAfterPreviousAttributes}. The subscription's automatic end condition,
+     * measured by charged billing cycles or a saved local calendar date.
+     * previous_attributes.end_after.anyOf[1].anyOf[2] (Value): null.
+     * previous_attributes.end_after.anyOf[2] (Value): null. previous_attributes.expires_at
+     * (Optional): string or null. Projected end under the current schedule and committed plan
+     * changes, including an earlier scheduled cancellation. A date limit preserves already-paid
+     * entitlement without requiring a future charge schedule. A reached cycle limit uses the last
+     * paid period end, or current_period_end_at when no paid history exists; that fallback
+     * includes any skip or pause extension. A cycle limit with cycles left needs a future charge
+     * schedule unless a known scheduled cancellation determines the end. Paid deliveries extend
+     * the end to the last paid delivery when it is later. An indefinite pause with paid deliveries
+     * owed makes the end unknown. Null when the end cannot be determined or the subscription is
+     * canceled. previous_attributes.expires_at.anyOf[1] (Value): string. Projected end under the
+     * current schedule and committed plan changes, including an earlier scheduled cancellation. A
+     * date limit preserves already-paid entitlement without requiring a future charge schedule. A
+     * reached cycle limit uses the last paid period end, or current_period_end_at when no paid
+     * history exists; that fallback includes any skip or pause extension. A cycle limit with
+     * cycles left needs a future charge schedule unless a known scheduled cancellation determines
+     * the end. Paid deliveries extend the end to the last paid delivery when it is later. An
+     * indefinite pause with paid deliveries owed makes the end unknown. Null when the end cannot
+     * be determined or the subscription is canceled. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.expires_at.anyOf[2] (Value): null.
+     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
+     * identifier for this resource in an external system.
+     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
+     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
+     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
+     * previous_attributes.gift_recipient (Optional): {@link
+     * SubscriptionGiftRecipientPreviousAttributes} or null. Who receives the gift, when this is a
+     * gift subscription. customer_id stays the purchaser. Flint clears it when the subscription
+     * ends and when the purchaser's data is erased. Null when the subscription isn't a gift.
+     * previous_attributes.gift_recipient.anyOf[1] (Value): {@link
+     * SubscriptionGiftRecipientPreviousAttributes}. previous_attributes.gift_recipient.anyOf[2]
+     * (Value): null. previous_attributes.idempotency_key (Optional): string or null. The
+     * Idempotency-Key of the request that created this resource. `null` when that request sent no
+     * key, Flint created the resource, the reader isn't the caller that created it (another app
+     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
+     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
+     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
+     * find a key that a replay returns as `null`, read the resource. Buyer sessions on routes
+     * shared with merchants get `null`. `/v1/me` responses do not include this field.
+     * previous_attributes.idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the
+     * request that created this resource. `null` when that request sent no key, Flint created the
+     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
+     * merchant reading an app's or buyer's record), or the caller that created an older record is
+     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
+     * replayed responses and webhook events, can return `null`. To find a key that a replay
+     * returns as `null`, read the resource. Buyer sessions on routes shared with merchants get
+     * `null`. `/v1/me` responses do not include this field.
+     * previous_attributes.idempotency_key.anyOf[2] (Value): null.
+     * previous_attributes.inventory_wait (Optional): {@link
+     * SubscriptionInventoryWaitPreviousAttributes} or null. Renewal or prepaid delivery waiting
+     * for stock. Buyers receive only started_at. previous_attributes.inventory_wait.anyOf[1]
+     * (Value): {@link SubscriptionInventoryWaitPreviousAttributes}.
+     * previous_attributes.inventory_wait.anyOf[2] (Value): null.
+     * previous_attributes.is_awaiting_billing_schedule (Optional): boolean or null. True while an
+     * active or trialing subscription on an external billing schedule has no next billing date.
+     * previous_attributes.is_awaiting_billing_schedule.anyOf[1] (Value): boolean. True while an
+     * active or trialing subscription on an external billing schedule has no next billing date.
+     * previous_attributes.is_awaiting_billing_schedule.anyOf[2] (Value): null.
+     * previous_attributes.last_payment_error (Optional): {@link
+     * PaymentErrorSummaryPreviousAttributes} or null. Latest renewal payment failure while
+     * past_due. Omitted when the failed payment used a previous saved card. Buyer responses omit
+     * merchant remediation and sensitive decline signals.
+     * previous_attributes.last_payment_error.anyOf[1] (Value): {@link
+     * PaymentErrorSummaryPreviousAttributes}. previous_attributes.last_payment_error.anyOf[2]
+     * (Value): null. previous_attributes.line_items (Optional): Array of {@link
+     * SubscriptionLineItemPreviousAttributes} or null. What each renewal bills. Plan edits do not
+     * change it. Adding, changing or swapping a line takes that variant's current catalog price,
+     * which then stays until the line changes again. previous_attributes.line_items.anyOf[1]
+     * (Value): Array of {@link SubscriptionLineItemPreviousAttributes}. What each renewal bills.
+     * Plan edits do not change it. Adding, changing or swapping a line takes that variant's
+     * current catalog price, which then stays until the line changes again.
+     * previous_attributes.line_items.anyOf[1][] (Value): {@link
+     * SubscriptionLineItemPreviousAttributes}. previous_attributes.line_items.anyOf[2] (Value):
+     * null. previous_attributes.merchant_id (Optional): string or null. ID of the merchant this
+     * resource belongs to. previous_attributes.merchant_id.anyOf[1] (Value): string. ID of the
+     * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
+     * (Optional): {@link MetadataMap} or null. Stored caller-owned key-value data. See
+     * `MetadataInput` for key, value, and size rules. previous_attributes.metadata.anyOf[1]
+     * (Value): {@link MetadataMap}. previous_attributes.metadata.anyOf[2] (Value): null.
+     * previous_attributes.missed_billing_at (Optional): string or null. The billing date whose
+     * payment failed, as an RFC3339 timestamp. Present only while status is past_due.
+     * previous_attributes.missed_billing_at.anyOf[1] (Value): string. The billing date whose
+     * payment failed, as an RFC3339 timestamp. Present only while status is past_due. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.missed_billing_at.anyOf[2]
+     * (Value): null. previous_attributes.next_billing_at (Optional): string or null. When Flint
+     * next starts a scheduled renewal charge, as an RFC3339 timestamp. Present only while a
+     * trialing or active subscription has a billing date and isn't set to cancel at the end of its
+     * period. Absent when no renewal is scheduled: a subscription in its final billing cycle ends
+     * at expires_at, a paused subscription resumes at scheduled_resume_at, a past_due one reports
+     * the failed billing date in missed_billing_at and retries at next_retry_at, an incomplete one
+     * retries at next_retry_at, a scheduled start begins at starts_at, one set to cancel ends at
+     * scheduled_cancel_at, and an external schedule awaiting a date reports
+     * is_awaiting_billing_schedule. previous_attributes.next_billing_at.anyOf[1] (Value): string.
+     * When Flint next starts a scheduled renewal charge, as an RFC3339 timestamp. Present only
+     * while a trialing or active subscription has a billing date and isn't set to cancel at the
+     * end of its period. Absent when no renewal is scheduled: a subscription in its final billing
+     * cycle ends at expires_at, a paused subscription resumes at scheduled_resume_at, a past_due
+     * one reports the failed billing date in missed_billing_at and retries at next_retry_at, an
+     * incomplete one retries at next_retry_at, a scheduled start begins at starts_at, one set to
+     * cancel ends at scheduled_cancel_at, and an external schedule awaiting a date reports
+     * is_awaiting_billing_schedule. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.next_billing_at.anyOf[2] (Value): null.
+     * previous_attributes.next_delivery_at (Optional): string or null. When the next prepaid
+     * delivery order is due, shifted by a timed pause. Null when the subscription has an
+     * indefinite pause, no delivery is scheduled, or the subscription is canceled.
+     * previous_attributes.next_delivery_at.anyOf[1] (Value): string. When the next prepaid
+     * delivery order is due, shifted by a timed pause. Null when the subscription has an
+     * indefinite pause, no delivery is scheduled, or the subscription is canceled. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.next_delivery_at.anyOf[2]
+     * (Value): null. previous_attributes.next_retry_at (Optional): string or null. When Flint next
+     * retries billing automatically: a failed payment's retry, a first payment's retry, a short
+     * retry after a temporary issue, or a retry after a Flint review or restriction (see
+     * billing_hold). Null when no automatic retry is scheduled.
+     * previous_attributes.next_retry_at.anyOf[1] (Value): string. When Flint next retries billing
+     * automatically: a failed payment's retry, a first payment's retry, a short retry after a
+     * temporary issue, or a retry after a Flint review or restriction (see billing_hold). Null
+     * when no automatic retry is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.next_retry_at.anyOf[2] (Value): null.
+     * previous_attributes.open_renewal_order_id (Optional): string or null. ID of the latest paid
+     * subscription order whose shipment has not been dispatched, including a signup order created
+     * by subscription billing. The order keeps its committed delivery destination after preference
+     * changes and cancellation. Absent when no such order exists.
+     * previous_attributes.open_renewal_order_id.anyOf[1] (Value): string. ID of the latest paid
+     * subscription order whose shipment has not been dispatched, including a signup order created
+     * by subscription billing. The order keeps its committed delivery destination after preference
+     * changes and cancellation. Absent when no such order exists. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.open_renewal_order_id.anyOf[2]
+     * (Value): null. previous_attributes.outstanding_money (Optional): {@link
+     * MoneyValuePreviousAttributes} or null. Unpaid balance of the failed renewal order, including
+     * tax, shipping and discounts, after payments and credits. Present only while status is
+     * past_due and a positive balance remains. previous_attributes.outstanding_money.anyOf[1]
+     * (Value): {@link MoneyValuePreviousAttributes}.
+     * previous_attributes.outstanding_money.anyOf[2] (Value): null.
+     * previous_attributes.pause_reason (Optional): string or null. Why the subscription is paused:
+     * merchant for a pause made with your API key or dashboard, buyer for the buyer's own pause,
+     * delivery_action_required for a pause during or after a delivery hold, and payment_failed
+     * when renewal payment retries ran out and your dunning settings pause the subscription.
+     * Omitted when the subscription is not paused. Value enum: "buyer",
+     * "delivery_action_required", "merchant", "payment_failed".
+     * previous_attributes.pause_reason.anyOf[1] (Value): string. Why the subscription is paused:
+     * merchant for a pause made with your API key or dashboard, buyer for the buyer's own pause,
+     * delivery_action_required for a pause during or after a delivery hold, and payment_failed
+     * when renewal payment retries ran out and your dunning settings pause the subscription.
+     * Omitted when the subscription is not paused. Value enum: "buyer",
+     * "delivery_action_required", "merchant", "payment_failed".
+     * previous_attributes.pause_reason.anyOf[2] (Value): null. previous_attributes.paused_at
+     * (Optional): string or null. RFC3339 timestamp. previous_attributes.paused_at.anyOf[1]
+     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.paused_at.anyOf[2] (Value): null.
+     * previous_attributes.paused_delivery_hold (Optional): {@link
+     * SubscriptionPausedDeliveryHoldPreviousAttributes} or null. The delivery hold that expired
+     * and paused the subscription. Null when no stored expiry reason exists, including a manual
+     * pause during an active hold, or the subscription is no longer paused for delivery action.
+     * previous_attributes.paused_delivery_hold.anyOf[1] (Value): {@link
+     * SubscriptionPausedDeliveryHoldPreviousAttributes}.
+     * previous_attributes.paused_delivery_hold.anyOf[2] (Value): null.
+     * previous_attributes.payment_link_id (Optional): string or null. The payment link that
+     * started this subscription, when there was one. previous_attributes.payment_link_id.anyOf[1]
+     * (Value): string. The payment link that started this subscription, when there was one.
+     * Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM". previous_attributes.payment_link_id.anyOf[2]
+     * (Value): null. previous_attributes.payment_method (Optional): {@link
+     * ExpandedPaymentMethodSummaryPreviousAttributes} or null. Present only when `expand` includes
+     * `payment_method`; `null` when expanded and there is no related payment method.
+     * previous_attributes.payment_method.anyOf[1] (Value): {@link
+     * ExpandedPaymentMethodSummaryPreviousAttributes}. previous_attributes.payment_method.anyOf[2]
+     * (Value): null. previous_attributes.payment_method_due_at (Optional): string or null. First
+     * charge boundary while no card is bound: the later of trial_end_at and next_billing_at during
+     * a trial, or the next billing date for an imported period, even when that cycle's charge is
+     * zero. Recomputed when the schedule changes. A trial still without a card at its boundary
+     * cancels without an order or payment attempt. At that boundary, an imported subscription with
+     * a positive charge that still has no card enters its normal dunning schedule without a
+     * payment attempt. For an imported subscription, a zero charge completes the renewal without a
+     * card and the deadline advances to the following boundary. Null when a card is bound,
+     * collection is not scheduled (paused, canceled, or set to cancel at period end), an active or
+     * trialing subscription is in its final end_after cycle, or an external schedule has no known
+     * boundary. previous_attributes.payment_method_due_at.anyOf[1] (Value): string. First charge
+     * boundary while no card is bound: the later of trial_end_at and next_billing_at during a
+     * trial, or the next billing date for an imported period, even when that cycle's charge is
+     * zero. Recomputed when the schedule changes. A trial still without a card at its boundary
+     * cancels without an order or payment attempt. At that boundary, an imported subscription with
+     * a positive charge that still has no card enters its normal dunning schedule without a
+     * payment attempt. For an imported subscription, a zero charge completes the renewal without a
+     * card and the deadline advances to the following boundary. Null when a card is bound,
+     * collection is not scheduled (paused, canceled, or set to cancel at period end), an active or
+     * trialing subscription is in its final end_after cycle, or an external schedule has no known
+     * boundary. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.payment_method_due_at.anyOf[2] (Value): null.
+     * previous_attributes.payment_method_id (Optional): string or null. Saved payment method used
+     * for renewal charges. Null when no card is bound. Bind a card to this subscription with
+     * PATCH; changing the customer's default alone does not bind it.
+     * previous_attributes.payment_method_id.anyOf[1] (Value): string. Saved payment method used
+     * for renewal charges. Null when no card is bound. Bind a card to this subscription with
+     * PATCH; changing the customer's default alone does not bind it. Example:
+     * "pm_01KEZF7C0034B248TXXE4NXYFZ". previous_attributes.payment_method_id.anyOf[2] (Value):
+     * null. previous_attributes.platform_fee_rule (Optional): {@link
+     * PlatformFeeRulePreviousAttributes} or null. The active platform fee rule for the
+     * subscription. previous_attributes.platform_fee_rule.anyOf[1] (Value): {@link
+     * PlatformFeeRulePreviousAttributes}. previous_attributes.platform_fee_rule.anyOf[2] (Value):
+     * null. previous_attributes.promotions (Optional): Array of {@link
+     * SubscriptionPromotionPreviousAttributes} or null. Recurring promotions applying to the next
+     * charged cycle. Scheduled attachments are listed in scheduled_promotions. Empty when none
+     * apply; signup-only and exhausted promotions are excluded.
+     * previous_attributes.promotions.anyOf[1] (Value): Array of {@link
+     * SubscriptionPromotionPreviousAttributes}. Recurring promotions applying to the next charged
+     * cycle. Scheduled attachments are listed in scheduled_promotions. Empty when none apply;
+     * signup-only and exhausted promotions are excluded. previous_attributes.promotions.anyOf[1][]
+     * (Value): {@link SubscriptionPromotionPreviousAttributes}.
+     * previous_attributes.promotions.anyOf[2] (Value): null.
+     * previous_attributes.prorate_first_period (Optional): boolean or null. Whether this
+     * subscription was created to prorate its first anchored paid period. Set at creation and
+     * never changes; starting on the anchor day still bills a normal full period.
+     * previous_attributes.prorate_first_period.anyOf[1] (Value): boolean. Whether this
+     * subscription was created to prorate its first anchored paid period. Set at creation and
+     * never changes; starting on the anchor day still bills a normal full period.
+     * previous_attributes.prorate_first_period.anyOf[2] (Value): null.
+     * previous_attributes.recurring_subtotal_money (Optional): {@link
+     * MoneyValuePreviousAttributes} or null. What one billing period's items cost before
+     * discounts, shipping, and tax: each line's price with modifiers, times quantity. It changes
+     * when items, quantity, or the plan change; editing the plan doesn't change it. For the next
+     * charge, use a subscription preview in next_renewal mode. `null` when a cancellation succeeds
+     * but Flint couldn't load the billing snapshot afterward, so the cancel response returns it as
+     * null. Retrieve the subscription again to get it.
+     * previous_attributes.recurring_subtotal_money.anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. previous_attributes.recurring_subtotal_money.anyOf[2]
+     * (Value): null. previous_attributes.remaining_cycles (Optional): integer or null. Charges
+     * left for a cycle limit, bounded by an earlier scheduled cancellation. Null when there is no
+     * cycle limit or the subscription is canceled. previous_attributes.remaining_cycles.anyOf[1]
+     * (Value): integer. Charges left for a cycle limit, bounded by an earlier scheduled
+     * cancellation. Null when there is no cycle limit or the subscription is canceled. Format:
+     * uint64. minimum: 0. previous_attributes.remaining_cycles.anyOf[2] (Value): null.
+     * previous_attributes.remaining_prepaid_deliveries (Optional): integer or null. Paid
+     * deliveries whose delivery order Flint hasn't created yet. A paid period starts with
+     * deliveries_per_period minus one. When delivery_hold is present and this count is positive,
+     * fixing delivery releases an already-paid delivery with shipping waived and no new charge. A
+     * next_renewal preview still estimates the next paid billing cycle. Skips, holds, and pauses
+     * consume none. Frozen on cancellation. An automatic refund after customer deletion can cover
+     * prepaid deliveries from a charge Flint was still recording when the subscription was
+     * canceled. previous_attributes.remaining_prepaid_deliveries.anyOf[1] (Value): integer. Paid
+     * deliveries whose delivery order Flint hasn't created yet. A paid period starts with
+     * deliveries_per_period minus one. When delivery_hold is present and this count is positive,
+     * fixing delivery releases an already-paid delivery with shipping waived and no new charge. A
+     * next_renewal preview still estimates the next paid billing cycle. Skips, holds, and pauses
+     * consume none. Frozen on cancellation. An automatic refund after customer deletion can cover
+     * prepaid deliveries from a charge Flint was still recording when the subscription was
+     * canceled. Format: int32. minimum: 0. maximum: 23.
+     * previous_attributes.remaining_prepaid_deliveries.anyOf[2] (Value): null.
+     * previous_attributes.resume_requested_at (Optional): string or null. When Flint accepted a
+     * pending resume request. Set only while paused with a resume Flint has not applied yet.
+     * Clears when Flint resumes the subscription or refuses the request. `null` when the
+     * subscription isn't paused or no resume request is pending.
+     * previous_attributes.resume_requested_at.anyOf[1] (Value): string. When Flint accepted a
+     * pending resume request. Set only while paused with a resume Flint has not applied yet.
+     * Clears when Flint resumes the subscription or refuses the request. `null` when the
+     * subscription isn't paused or no resume request is pending. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.resume_requested_at.anyOf[2] (Value): null.
+     * previous_attributes.scheduled_cancel_at (Optional): string or null. When the scheduled
+     * cancellation takes effect. This is trial_end_at while trialing, current_period_end_at while
+     * active, or the automatic retry date that the cancellation replaced while past_due. Paid
+     * deliveries extend it to the last paid delivery when it is later. Null when
+     * cancel_at_period_end is false or no cancellation time is available.
+     * previous_attributes.scheduled_cancel_at.anyOf[1] (Value): string. When the scheduled
+     * cancellation takes effect. This is trial_end_at while trialing, current_period_end_at while
+     * active, or the automatic retry date that the cancellation replaced while past_due. Paid
+     * deliveries extend it to the last paid delivery when it is later. Null when
+     * cancel_at_period_end is false or no cancellation time is available. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z". previous_attributes.scheduled_cancel_at.anyOf[2] (Value):
+     * null. previous_attributes.scheduled_plan_change (Optional): {@link
+     * SubscriptionScheduledPlanChangePreviousAttributes} or null. Frozen target terms for the next
+     * charged renewal. Null when no plan change is scheduled. Cancel with scheduled_plan_change:
+     * null on PATCH; replace through change-plan.
+     * previous_attributes.scheduled_plan_change.anyOf[1] (Value): {@link
+     * SubscriptionScheduledPlanChangePreviousAttributes}.
+     * previous_attributes.scheduled_plan_change.anyOf[2] (Value): null.
+     * previous_attributes.scheduled_promotions (Optional): Array of {@link
+     * SubscriptionPromotionPreviousAttributes} or null. Attached promotions whose first_cycle is
+     * after the next charged cycle, completed_cycles + 1. Always present; empty when no promotions
+     * are scheduled. previous_attributes.scheduled_promotions.anyOf[1] (Value): Array of {@link
+     * SubscriptionPromotionPreviousAttributes}. Attached promotions whose first_cycle is after the
+     * next charged cycle, completed_cycles + 1. Always present; empty when no promotions are
+     * scheduled. previous_attributes.scheduled_promotions.anyOf[1][] (Value): {@link
+     * SubscriptionPromotionPreviousAttributes}. previous_attributes.scheduled_promotions.anyOf[2]
+     * (Value): null. previous_attributes.scheduled_resume_at (Optional): string or null. When a
+     * pause with a length (pause_duration_cycles) resumes on its own: that many delivery intervals
+     * after paused_at on a prepaid subscription, or billing intervals otherwise. Null when the
+     * subscription is not paused or the pause has no length, such as a pause until you resume it
+     * or the pause Flint starts when a delivery hold runs out.
+     * previous_attributes.scheduled_resume_at.anyOf[1] (Value): string. When a pause with a length
+     * (pause_duration_cycles) resumes on its own: that many delivery intervals after paused_at on
+     * a prepaid subscription, or billing intervals otherwise. Null when the subscription is not
+     * paused or the pause has no length, such as a pause until you resume it or the pause Flint
+     * starts when a delivery hold runs out. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.scheduled_resume_at.anyOf[2] (Value): null.
+     * previous_attributes.service_location (Optional): {@link
+     * SubscriptionServiceLocationPreviousAttributes} or null. Omitted for a checkout session
+     * credential that doesn't act for the customer the buyer verified.
+     * previous_attributes.service_location.anyOf[1] (Value): {@link
+     * SubscriptionServiceLocationPreviousAttributes}.
+     * previous_attributes.service_location.anyOf[2] (Value): null. previous_attributes.starts_at
+     * (Optional): string or null. When a scheduled start's first billing period begins. Present
+     * only until that first payment succeeds. previous_attributes.starts_at.anyOf[1] (Value):
+     * string. When a scheduled start's first billing period begins. Present only until that first
+     * payment succeeds. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.starts_at.anyOf[2] (Value): null. previous_attributes.status (Optional):
+     * string or null. Where the subscription is in its lifecycle. Each value says what it means.
+     * Value enum: "trialing", "active", "paused", "past_due", "canceled", "incomplete",
+     * "scheduled". previous_attributes.status.anyOf[1] (Value): string. Where the subscription is
+     * in its lifecycle. Each value says what it means. Value enum: "trialing", "active", "paused",
+     * "past_due", "canceled", "incomplete", "scheduled". previous_attributes.status.anyOf[2]
+     * (Value): null. previous_attributes.subscription_id (Optional): string or null. Stable
+     * identifier of the subscription. previous_attributes.subscription_id.anyOf[1] (Value):
+     * string. Stable identifier of the subscription. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     * previous_attributes.subscription_id.anyOf[2] (Value): null.
+     * previous_attributes.subscription_plan (Optional): {@link
+     * ExpandedSubscriptionPlanSummaryPreviousAttributes} or null. Present only when `expand`
+     * includes `subscription_plan`; `null` when expanded and there is no related subscription
+     * plan. previous_attributes.subscription_plan.anyOf[1] (Value): {@link
+     * ExpandedSubscriptionPlanSummaryPreviousAttributes}.
+     * previous_attributes.subscription_plan.anyOf[2] (Value): null.
+     * previous_attributes.subscription_plan_id (Optional): string or null. Subscription plan ID.
+     * Omitted when terms_type is subscription_offer.
+     * previous_attributes.subscription_plan_id.anyOf[1] (Value): string. Subscription plan ID.
+     * Omitted when terms_type is subscription_offer. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
+     * previous_attributes.subscription_plan_id.anyOf[2] (Value): null.
+     * previous_attributes.supported_actions (Optional): Array of string or null. Merchant actions
+     * allowed by the subscription's state. A route can still refuse a listed action for a
+     * transient reason, such as a renewal already in progress, with its own error. Always present
+     * with merchant credentials. [] enum: "cancel", "pause", "resume", "skip_cycle", "renew",
+     * "change_plan", "change_quantity". previous_attributes.supported_actions.anyOf[1] (Value):
+     * Array of string. Merchant actions allowed by the subscription's state. A route can still
+     * refuse a listed action for a transient reason, such as a renewal already in progress, with
+     * its own error. Always present with merchant credentials. [] enum: "cancel", "pause",
+     * "resume", "skip_cycle", "renew", "change_plan", "change_quantity".
+     * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "cancel",
+     * "pause", "resume", "skip_cycle", "renew", "change_plan", "change_quantity".
+     * previous_attributes.supported_actions.anyOf[2] (Value): null. previous_attributes.tax
+     * (Optional): {@link SubscriptionTaxPreviousAttributes} or null. The tax the subscription's
+     * renewal, setup fee and plan change orders use. `null` when they follow `tax.default_enabled`
+     * and `tax.default_calculation` from your settings. Returned only to merchant credentials;
+     * omitted for buyer credentials. Always present with merchant credentials.
+     * previous_attributes.tax.anyOf[1] (Value): {@link SubscriptionTaxPreviousAttributes}.
+     * previous_attributes.tax.anyOf[2] (Value): null. previous_attributes.terms_type (Optional):
+     * string or null. Terms come from the subscription plan in subscription_plan_id, or from
+     * subscription offers identified on each offer line by subscription_offer_id. Value enum:
+     * "subscription_plan", "subscription_offer". previous_attributes.terms_type.anyOf[1] (Value):
+     * string. Terms come from the subscription plan in subscription_plan_id, or from subscription
+     * offers identified on each offer line by subscription_offer_id. Value enum:
+     * "subscription_plan", "subscription_offer". previous_attributes.terms_type.anyOf[2] (Value):
+     * null. previous_attributes.test_clock_id (Optional): string or null. ID of the test clock the
+     * subscription's customer was created on. The subscription bills at the clock's time. Present
+     * only when the customer is on a test clock. Included only in merchant responses and omitted
+     * from buyer responses. previous_attributes.test_clock_id.anyOf[1] (Value): string. ID of the
+     * test clock the subscription's customer was created on. The subscription bills at the clock's
+     * time. Present only when the customer is on a test clock. Included only in merchant responses
+     * and omitted from buyer responses. Example: "tclk_01KEZF7C00J8YBNPS7XJ5FG5ZZ".
+     * previous_attributes.test_clock_id.anyOf[2] (Value): null. previous_attributes.trial_end_at
+     * (Optional): string or null. RFC3339 timestamp. previous_attributes.trial_end_at.anyOf[1]
+     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.trial_end_at.anyOf[2] (Value): null.
+     * previous_attributes.upcoming_delivery_hold (Optional): {@link
+     * SubscriptionUpcomingDeliveryHoldPreviousAttributes} or null. Delivery issue forecast for the
+     * next renewal at renewal_at. Mutually exclusive with delivery_hold.
+     * previous_attributes.upcoming_delivery_hold.anyOf[1] (Value): {@link
+     * SubscriptionUpcomingDeliveryHoldPreviousAttributes}.
+     * previous_attributes.upcoming_delivery_hold.anyOf[2] (Value): null.
+     * previous_attributes.updated_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value):
+     * null. previous_attributes.version (Optional): integer or null. Goes up with every change to
+     * the subscription, including renewals and other changes Flint makes. Send it as
+     * `expected_version` to apply an update only if nothing changed.
+     * previous_attributes.version.anyOf[1] (Value): integer. Goes up with every change to the
+     * subscription, including renewals and other changes Flint makes. Send it as
+     * `expected_version` to apply an update only if nothing changed. Format: uint64. minimum: 0.
+     * previous_attributes.version.anyOf[2] (Value): null.
+     */
+    "data"?: {
+        /**
+         * Who caused this event, captured when the change commits. Omitted when the event predates
+         * actor attribution or attribution is unavailable. Who performed a return action: a buyer,
+         * merchant, integration, or the system, with an optional ID.
+         */
+        "actor"?: ReturnActor;
+        /** The resource snapshot, without expansions. Webhooks omit no additional fields. */
+        "object": WebhookSubscription;
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. billing_anchor_day (Optional): integer or null.
+         * UTC day of the month used for monthly and yearly billing. Applies only to Flint-owned
+         * schedules. billing_anchor_day.anyOf[1] (Value): integer. UTC day of the month used for
+         * monthly and yearly billing. Applies only to Flint-owned schedules. Format: int32.
+         * minimum: 1. maximum: 31. billing_anchor_day.anyOf[2] (Value): null. billing_hold
+         * (Optional): {@link SubscriptionBillingHoldPreviousAttributes} or null. Why billing is
+         * delayed, and since when. Not a card decline: payment recovery hasn't started. When Flint
+         * retries on its own, next_retry_at holds the time. A short automatic retry after a
+         * temporary issue is not a billing hold: the subscription keeps its status, with
+         * next_retry_at set. Cleared when billing succeeds, the schedule is replaced, the
+         * subscription is paused or canceled, or a card decline starts payment recovery.
+         * Customer-session responses use a separate billing_hold shape with a buyer-safe reason.
+         * billing_hold.anyOf[1] (Value): {@link SubscriptionBillingHoldPreviousAttributes}.
+         * billing_hold.anyOf[2] (Value): null. billing_interval (Optional): string or null. How
+         * often the subscription bills now. Read with billing_interval_count: monthly with a count
+         * of 3 bills quarterly. A change applies from the next renewal that has not been paid;
+         * next_billing_at does not move. Value enum: "daily", "weekly", "monthly", "yearly".
+         * billing_interval.anyOf[1] (Value): string. How often the subscription bills now. Read
+         * with billing_interval_count: monthly with a count of 3 bills quarterly. A change applies
+         * from the next renewal that has not been paid; next_billing_at does not move. Value enum:
+         * "daily", "weekly", "monthly", "yearly". billing_interval.anyOf[2] (Value): null.
+         * billing_interval_count (Optional): integer or null. Number of billing_interval units
+         * between charges. Changes with billing_interval. billing_interval_count.anyOf[1] (Value):
+         * integer. Number of billing_interval units between charges. Changes with
+         * billing_interval. Format: int32. billing_interval_count.anyOf[2] (Value): null.
+         * billing_interval_options (Optional): Array of {@link
+         * SubscriptionIntervalOptionPreviousAttributes} or null. Billing interval and count pairs
+         * the subscription can switch to. For a subscription on a plan, they follow the plan's
+         * current billing_interval_options. A subscription that came from an offer keeps the pairs
+         * the offer had at signup. Prices of lines that ship are per delivery. Each option charges
+         * for all deliveries in its period. Changing the interval does not change the per-delivery
+         * price. billing_interval_options.anyOf[1] (Value): Array of {@link
+         * SubscriptionIntervalOptionPreviousAttributes}. Billing interval and count pairs the
+         * subscription can switch to. For a subscription on a plan, they follow the plan's current
+         * billing_interval_options. A subscription that came from an offer keeps the pairs the
+         * offer had at signup. Prices of lines that ship are per delivery. Each option charges for
+         * all deliveries in its period. Changing the interval does not change the per-delivery
+         * price. maxItems: 12. uniqueItems: true. billing_interval_options.anyOf[1][] (Value):
+         * {@link SubscriptionIntervalOptionPreviousAttributes}. billing_interval_options.anyOf[2]
+         * (Value): null. billing_schedule_owner (Optional): string or null. Who supplies billing
+         * dates: flint advances the schedule after each paid renewal; external uses dates you
+         * supply. Change it with billing_schedule on PATCH /v1/subscriptions/{subscription_id}.
+         * Value enum: "flint", "external". billing_schedule_owner.anyOf[1] (Value): string. Who
+         * supplies billing dates: flint advances the schedule after each paid renewal; external
+         * uses dates you supply. Change it with billing_schedule on PATCH
+         * /v1/subscriptions/{subscription_id}. Value enum: "flint", "external".
+         * billing_schedule_owner.anyOf[2] (Value): null. billing_schedule_waiting_started_at
+         * (Optional): string or null. RFC3339 timestamp.
+         * billing_schedule_waiting_started_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". billing_schedule_waiting_started_at.anyOf[2]
+         * (Value): null. cancel_at_period_end (Optional): boolean or null. True when the
+         * subscription is scheduled to cancel at scheduled_cancel_at. Schedule with POST
+         * /v1/subscriptions/{subscription_id}/cancel; undo with PATCH and cancel_at_period_end
+         * false. cancel_at_period_end.anyOf[1] (Value): boolean. True when the subscription is
+         * scheduled to cancel at scheduled_cancel_at. Schedule with POST
+         * /v1/subscriptions/{subscription_id}/cancel; undo with PATCH and cancel_at_period_end
+         * false. cancel_at_period_end.anyOf[2] (Value): null. canceled_at (Optional): string or
+         * null. RFC3339 timestamp. canceled_at.anyOf[1] (Value): string. RFC3339 timestamp.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z". canceled_at.anyOf[2] (Value): null.
+         * cancellation_details (Optional): {@link
+         * SubscriptionCancellationDetailsPreviousAttributes} or null. Who asked to cancel, when,
+         * and why. Present once a cancellation is requested, whether it takes effect at the end of
+         * the billing period or right away. Omitted when no one asked, and removed when a
+         * scheduled cancellation is undone. See cancellation_reason for voluntary and
+         * payment-related cancellations. cancellation_details.anyOf[1] (Value): {@link
+         * SubscriptionCancellationDetailsPreviousAttributes}. cancellation_details.anyOf[2]
+         * (Value): null. cancellation_reason (Optional): string or null. Why the subscription is
+         * canceled or scheduled to cancel. Uses signup_order_refunded when an automatic inventory
+         * refund fully refunds the signup order, end_after_reached when the automatic ending
+         * agreement is reached, cancellation_details.requested_by when recorded, payment_failed
+         * for other canceled subscriptions without a requester, and other for a scheduled
+         * cancellation without a requester. Omitted otherwise. Value enum: "buyer", "merchant",
+         * "integration", "payment_failed", "other", "end_after_reached", "signup_order_refunded".
+         * cancellation_reason.anyOf[1] (Value): string. Why the subscription is canceled or
+         * scheduled to cancel. Uses signup_order_refunded when an automatic inventory refund fully
+         * refunds the signup order, end_after_reached when the automatic ending agreement is
+         * reached, cancellation_details.requested_by when recorded, payment_failed for other
+         * canceled subscriptions without a requester, and other for a scheduled cancellation
+         * without a requester. Omitted otherwise. Value enum: "buyer", "merchant", "integration",
+         * "payment_failed", "other", "end_after_reached", "signup_order_refunded".
+         * cancellation_reason.anyOf[2] (Value): null. checkout_session_id (Optional): string or
+         * null. ID of the checkout session that created this subscription. Null when the
+         * subscription was created directly or before Flint recorded this link.
+         * checkout_session_id.anyOf[1] (Value): string. ID of the checkout session that created
+         * this subscription. Null when the subscription was created directly or before Flint
+         * recorded this link. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
+         * checkout_session_id.anyOf[2] (Value): null. client_reference (Optional): string or null.
+         * The signup order's client_reference, copied when Flint creates the subscription. Your
+         * server sets this reference when it creates the checkout session or order. For checkout
+         * started from a payment link or shop, the buyer's browser sets it. Treat a
+         * browser-supplied reference as a claim and verify it before using it to identify the
+         * buyer. `null` when no reference was set. Available only to merchant credentials and in
+         * webhooks. Always present with merchant credentials. client_reference.anyOf[1] (Value):
+         * string. The signup order's client_reference, copied when Flint creates the subscription.
+         * Your server sets this reference when it creates the checkout session or order. For
+         * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+         * browser-supplied reference as a claim and verify it before using it to identify the
+         * buyer. `null` when no reference was set. Available only to merchant credentials and in
+         * webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
+         * client_reference.anyOf[2] (Value): null. completed_cycles (Optional): integer or null.
+         * Billing cycles charged so far, including cycles imported with
+         * `billing_start.completed_cycles`. The next renewal order's `subscription_cycle` is this
+         * number plus one. completed_cycles.anyOf[1] (Value): integer. Billing cycles charged so
+         * far, including cycles imported with `billing_start.completed_cycles`. The next renewal
+         * order's `subscription_cycle` is this number plus one. Format: uint64. minimum: 0.
+         * completed_cycles.anyOf[2] (Value): null. contract_end_at (Optional): string or null.
+         * When the recorded contract term ends. Does not move when the subscription pauses or
+         * changes plan. Flint does not stop the buyer from canceling earlier.
+         * contract_end_at.anyOf[1] (Value): string. When the recorded contract term ends. Does not
+         * move when the subscription pauses or changes plan. Flint does not stop the buyer from
+         * canceling earlier. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * contract_end_at.anyOf[2] (Value): null. contract_start_at (Optional): string or null.
+         * When the recorded contract term started. Does not move when the subscription pauses or
+         * changes plan. contract_start_at.anyOf[1] (Value): string. When the recorded contract
+         * term started. Does not move when the subscription pauses or changes plan. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". contract_start_at.anyOf[2] (Value): null.
+         * created_at (Optional): string or null. RFC3339 timestamp. created_at.anyOf[1] (Value):
+         * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * created_at.anyOf[2] (Value): null. current_period_end_at (Optional): string or null.
+         * RFC3339 timestamp. current_period_end_at.anyOf[1] (Value): string. RFC3339 timestamp.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z". current_period_end_at.anyOf[2]
+         * (Value): null. current_period_start_at (Optional): string or null. RFC3339 timestamp.
+         * current_period_start_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". current_period_start_at.anyOf[2] (Value): null.
+         * customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes} or null. Present
+         * only when `expand` includes `customer`; `null` when expanded and there is no related
+         * customer. customer.anyOf[1] (Value): {@link ExpandedCustomerSummaryPreviousAttributes}.
+         * customer.anyOf[2] (Value): null. customer_id (Optional): string or null. The customer
+         * this subscription bills. customer_id.anyOf[1] (Value): string. The customer this
+         * subscription bills. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". customer_id.anyOf[2]
+         * (Value): null. deliveries_per_period (Optional): integer or null. Deliveries paid for by
+         * one billing period, from 1 to 24. One when no separate delivery cadence is set. Prices
+         * of lines that ship are per delivery. deliveries_per_period.anyOf[1] (Value): integer.
+         * Deliveries paid for by one billing period, from 1 to 24. One when no separate delivery
+         * cadence is set. Prices of lines that ship are per delivery. Format: int32. minimum: 1.
+         * maximum: 24. deliveries_per_period.anyOf[2] (Value): null. delivery (Optional): {@link
+         * SubscriptionDeliveryPreviousAttributes} or null. Saved delivery preference with the
+         * current delivery method display. Write responses use the same display as GET: fixed
+         * shipping reflects the current method configuration, and quoted shipping shows the last
+         * paid shipping amount when available. delivery.anyOf[1] (Value): {@link
+         * SubscriptionDeliveryPreviousAttributes}. delivery.anyOf[2] (Value): null. delivery_hold
+         * (Optional): {@link SubscriptionDeliveryHoldPreviousAttributes} or null. Current delivery
+         * issue that blocks collection. Mutually exclusive with upcoming_delivery_hold.
+         * delivery_hold.anyOf[1] (Value): {@link SubscriptionDeliveryHoldPreviousAttributes}.
+         * delivery_hold.anyOf[2] (Value): null. delivery_interval (Optional): string or null.
+         * Delivery cadence frozen from the plan. Null when no separate delivery cadence is set;
+         * one delivery is made per billing period. Value enum: "daily", "weekly", "monthly",
+         * "yearly", null. delivery_interval.anyOf[1] (Value): string. Delivery cadence frozen from
+         * the plan. Null when no separate delivery cadence is set; one delivery is made per
+         * billing period. Value enum: "daily", "weekly", "monthly", "yearly", null.
+         * delivery_interval.anyOf[2] (Value): null. delivery_interval_count (Optional): integer or
+         * null. Number of delivery intervals between deliveries. Null when no separate delivery
+         * cadence is set. delivery_interval_count.anyOf[1] (Value): integer. Number of delivery
+         * intervals between deliveries. Null when no separate delivery cadence is set. Format:
+         * int32. minimum: 1. delivery_interval_count.anyOf[2] (Value): null.
+         * early_termination_fee_money (Optional): {@link MoneyValuePreviousAttributes} or null.
+         * The fee in the recorded contract terms. Present whenever those terms include a fee. It
+         * applies only to a cancellation before contract_end_at. Flint never charges it. Later
+         * plan changes do not change this fee. early_termination_fee_money.anyOf[1] (Value):
+         * {@link MoneyValuePreviousAttributes}. early_termination_fee_money.anyOf[2] (Value):
+         * null. end_after (Optional): ({@link SubscriptionEndAfterPreviousAttributes} or null) or
+         * null. Recorded automatic end condition. Null when no automatic end is set. Cycles count
+         * charged billing periods, including imported completed_cycles. Pauses and skips do not
+         * use cycles. Already-paid prepaid deliveries continue on their shifted dates, even beyond
+         * the end date, and cancellation waits for the last remaining delivery. Skipping defers a
+         * delivery without consuming its entitlement. Ending never refunds. end_after.anyOf[1]
+         * (Value): ({@link SubscriptionEndAfterPreviousAttributes} or null). Recorded automatic
+         * end condition. Null when no automatic end is set. Cycles count charged billing periods,
+         * including imported completed_cycles. Pauses and skips do not use cycles. Already-paid
+         * prepaid deliveries continue on their shifted dates, even beyond the end date, and
+         * cancellation waits for the last remaining delivery. Skipping defers a delivery without
+         * consuming its entitlement. Ending never refunds. end_after.anyOf[1].anyOf[1] (Value):
+         * {@link SubscriptionEndAfterPreviousAttributes}. The subscription's automatic end
+         * condition, measured by charged billing cycles or a saved local calendar date.
+         * end_after.anyOf[1].anyOf[2] (Value): null. end_after.anyOf[2] (Value): null. expires_at
+         * (Optional): string or null. Projected end under the current schedule and committed plan
+         * changes, including an earlier scheduled cancellation. A date limit preserves
+         * already-paid entitlement without requiring a future charge schedule. A reached cycle
+         * limit uses the last paid period end, or current_period_end_at when no paid history
+         * exists; that fallback includes any skip or pause extension. A cycle limit with cycles
+         * left needs a future charge schedule unless a known scheduled cancellation determines the
+         * end. Paid deliveries extend the end to the last paid delivery when it is later. An
+         * indefinite pause with paid deliveries owed makes the end unknown. Null when the end
+         * cannot be determined or the subscription is canceled. expires_at.anyOf[1] (Value):
+         * string. Projected end under the current schedule and committed plan changes, including
+         * an earlier scheduled cancellation. A date limit preserves already-paid entitlement
+         * without requiring a future charge schedule. A reached cycle limit uses the last paid
+         * period end, or current_period_end_at when no paid history exists; that fallback includes
+         * any skip or pause extension. A cycle limit with cycles left needs a future charge
+         * schedule unless a known scheduled cancellation determines the end. Paid deliveries
+         * extend the end to the last paid delivery when it is later. An indefinite pause with paid
+         * deliveries owed makes the end unknown. Null when the end cannot be determined or the
+         * subscription is canceled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * expires_at.anyOf[2] (Value): null. external_reference_id (Optional): string or null.
+         * Caller-owned identifier for this resource in an external system.
+         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
+         * resource in an external system. maxLength: 255. Example: "warehouse-1842".
+         * external_reference_id.anyOf[2] (Value): null. gift_recipient (Optional): {@link
+         * SubscriptionGiftRecipientPreviousAttributes} or null. Who receives the gift, when this
+         * is a gift subscription. customer_id stays the purchaser. Flint clears it when the
+         * subscription ends and when the purchaser's data is erased. Null when the subscription
+         * isn't a gift. gift_recipient.anyOf[1] (Value): {@link
+         * SubscriptionGiftRecipientPreviousAttributes}. gift_recipient.anyOf[2] (Value): null.
+         * idempotency_key (Optional): string or null. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
+         * merchants get `null`. `/v1/me` responses do not include this field.
+         * idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
+         * merchants get `null`. `/v1/me` responses do not include this field.
+         * idempotency_key.anyOf[2] (Value): null. inventory_wait (Optional): {@link
+         * SubscriptionInventoryWaitPreviousAttributes} or null. Renewal or prepaid delivery
+         * waiting for stock. Buyers receive only started_at. inventory_wait.anyOf[1] (Value):
+         * {@link SubscriptionInventoryWaitPreviousAttributes}. inventory_wait.anyOf[2] (Value):
+         * null. is_awaiting_billing_schedule (Optional): boolean or null. True while an active or
+         * trialing subscription on an external billing schedule has no next billing date.
+         * is_awaiting_billing_schedule.anyOf[1] (Value): boolean. True while an active or trialing
+         * subscription on an external billing schedule has no next billing date.
+         * is_awaiting_billing_schedule.anyOf[2] (Value): null. last_payment_error (Optional):
+         * {@link PaymentErrorSummaryPreviousAttributes} or null. Latest renewal payment failure
+         * while past_due. Omitted when the failed payment used a previous saved card. Buyer
+         * responses omit merchant remediation and sensitive decline signals.
+         * last_payment_error.anyOf[1] (Value): {@link PaymentErrorSummaryPreviousAttributes}.
+         * last_payment_error.anyOf[2] (Value): null. line_items (Optional): Array of {@link
+         * SubscriptionLineItemPreviousAttributes} or null. What each renewal bills. Plan edits do
+         * not change it. Adding, changing or swapping a line takes that variant's current catalog
+         * price, which then stays until the line changes again. line_items.anyOf[1] (Value): Array
+         * of {@link SubscriptionLineItemPreviousAttributes}. What each renewal bills. Plan edits
+         * do not change it. Adding, changing or swapping a line takes that variant's current
+         * catalog price, which then stays until the line changes again. line_items.anyOf[1][]
+         * (Value): {@link SubscriptionLineItemPreviousAttributes}. line_items.anyOf[2] (Value):
+         * null. merchant_id (Optional): string or null. ID of the merchant this resource belongs
+         * to. merchant_id.anyOf[1] (Value): string. ID of the merchant this resource belongs to.
+         * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. metadata
+         * (Optional): {@link MetadataMap} or null. Stored caller-owned key-value data. See
+         * `MetadataInput` for key, value, and size rules. metadata.anyOf[1] (Value): {@link
+         * MetadataMap}. metadata.anyOf[2] (Value): null. missed_billing_at (Optional): string or
+         * null. The billing date whose payment failed, as an RFC3339 timestamp. Present only while
+         * status is past_due. missed_billing_at.anyOf[1] (Value): string. The billing date whose
+         * payment failed, as an RFC3339 timestamp. Present only while status is past_due. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". missed_billing_at.anyOf[2] (Value): null.
+         * next_billing_at (Optional): string or null. When Flint next starts a scheduled renewal
+         * charge, as an RFC3339 timestamp. Present only while a trialing or active subscription
+         * has a billing date and isn't set to cancel at the end of its period. Absent when no
+         * renewal is scheduled: a subscription in its final billing cycle ends at expires_at, a
+         * paused subscription resumes at scheduled_resume_at, a past_due one reports the failed
+         * billing date in missed_billing_at and retries at next_retry_at, an incomplete one
+         * retries at next_retry_at, a scheduled start begins at starts_at, one set to cancel ends
+         * at scheduled_cancel_at, and an external schedule awaiting a date reports
+         * is_awaiting_billing_schedule. next_billing_at.anyOf[1] (Value): string. When Flint next
+         * starts a scheduled renewal charge, as an RFC3339 timestamp. Present only while a
+         * trialing or active subscription has a billing date and isn't set to cancel at the end of
+         * its period. Absent when no renewal is scheduled: a subscription in its final billing
+         * cycle ends at expires_at, a paused subscription resumes at scheduled_resume_at, a
+         * past_due one reports the failed billing date in missed_billing_at and retries at
+         * next_retry_at, an incomplete one retries at next_retry_at, a scheduled start begins at
+         * starts_at, one set to cancel ends at scheduled_cancel_at, and an external schedule
+         * awaiting a date reports is_awaiting_billing_schedule. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". next_billing_at.anyOf[2] (Value): null. next_delivery_at
+         * (Optional): string or null. When the next prepaid delivery order is due, shifted by a
+         * timed pause. Null when the subscription has an indefinite pause, no delivery is
+         * scheduled, or the subscription is canceled. next_delivery_at.anyOf[1] (Value): string.
+         * When the next prepaid delivery order is due, shifted by a timed pause. Null when the
+         * subscription has an indefinite pause, no delivery is scheduled, or the subscription is
+         * canceled. Format: date-time. Example: "2026-08-02T16:00:00Z". next_delivery_at.anyOf[2]
+         * (Value): null. next_retry_at (Optional): string or null. When Flint next retries billing
+         * automatically: a failed payment's retry, a first payment's retry, a short retry after a
+         * temporary issue, or a retry after a Flint review or restriction (see billing_hold). Null
+         * when no automatic retry is scheduled. next_retry_at.anyOf[1] (Value): string. When Flint
+         * next retries billing automatically: a failed payment's retry, a first payment's retry, a
+         * short retry after a temporary issue, or a retry after a Flint review or restriction (see
+         * billing_hold). Null when no automatic retry is scheduled. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". next_retry_at.anyOf[2] (Value): null. open_renewal_order_id
+         * (Optional): string or null. ID of the latest paid subscription order whose shipment has
+         * not been dispatched, including a signup order created by subscription billing. The order
+         * keeps its committed delivery destination after preference changes and cancellation.
+         * Absent when no such order exists. open_renewal_order_id.anyOf[1] (Value): string. ID of
+         * the latest paid subscription order whose shipment has not been dispatched, including a
+         * signup order created by subscription billing. The order keeps its committed delivery
+         * destination after preference changes and cancellation. Absent when no such order exists.
+         * Example: "ord_01KEZF7C0054GQKJ142A8X367A". open_renewal_order_id.anyOf[2] (Value): null.
+         * outstanding_money (Optional): {@link MoneyValuePreviousAttributes} or null. Unpaid
+         * balance of the failed renewal order, including tax, shipping and discounts, after
+         * payments and credits. Present only while status is past_due and a positive balance
+         * remains. outstanding_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+         * outstanding_money.anyOf[2] (Value): null. pause_reason (Optional): string or null. Why
+         * the subscription is paused: merchant for a pause made with your API key or dashboard,
+         * buyer for the buyer's own pause, delivery_action_required for a pause during or after a
+         * delivery hold, and payment_failed when renewal payment retries ran out and your dunning
+         * settings pause the subscription. Omitted when the subscription is not paused. Value
+         * enum: "buyer", "delivery_action_required", "merchant", "payment_failed".
+         * pause_reason.anyOf[1] (Value): string. Why the subscription is paused: merchant for a
+         * pause made with your API key or dashboard, buyer for the buyer's own pause,
+         * delivery_action_required for a pause during or after a delivery hold, and payment_failed
+         * when renewal payment retries ran out and your dunning settings pause the subscription.
+         * Omitted when the subscription is not paused. Value enum: "buyer",
+         * "delivery_action_required", "merchant", "payment_failed". pause_reason.anyOf[2] (Value):
+         * null. paused_at (Optional): string or null. RFC3339 timestamp. paused_at.anyOf[1]
+         * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * paused_at.anyOf[2] (Value): null. paused_delivery_hold (Optional): {@link
+         * SubscriptionPausedDeliveryHoldPreviousAttributes} or null. The delivery hold that
+         * expired and paused the subscription. Null when no stored expiry reason exists, including
+         * a manual pause during an active hold, or the subscription is no longer paused for
+         * delivery action. paused_delivery_hold.anyOf[1] (Value): {@link
+         * SubscriptionPausedDeliveryHoldPreviousAttributes}. paused_delivery_hold.anyOf[2]
+         * (Value): null. payment_link_id (Optional): string or null. The payment link that started
+         * this subscription, when there was one. payment_link_id.anyOf[1] (Value): string. The
+         * payment link that started this subscription, when there was one. Example:
+         * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". payment_link_id.anyOf[2] (Value): null. payment_method
+         * (Optional): {@link ExpandedPaymentMethodSummaryPreviousAttributes} or null. Present only
+         * when `expand` includes `payment_method`; `null` when expanded and there is no related
+         * payment method. payment_method.anyOf[1] (Value): {@link
+         * ExpandedPaymentMethodSummaryPreviousAttributes}. payment_method.anyOf[2] (Value): null.
+         * payment_method_due_at (Optional): string or null. First charge boundary while no card is
+         * bound: the later of trial_end_at and next_billing_at during a trial, or the next billing
+         * date for an imported period, even when that cycle's charge is zero. Recomputed when the
+         * schedule changes. A trial still without a card at its boundary cancels without an order
+         * or payment attempt. At that boundary, an imported subscription with a positive charge
+         * that still has no card enters its normal dunning schedule without a payment attempt. For
+         * an imported subscription, a zero charge completes the renewal without a card and the
+         * deadline advances to the following boundary. Null when a card is bound, collection is
+         * not scheduled (paused, canceled, or set to cancel at period end), an active or trialing
+         * subscription is in its final end_after cycle, or an external schedule has no known
+         * boundary. payment_method_due_at.anyOf[1] (Value): string. First charge boundary while no
+         * card is bound: the later of trial_end_at and next_billing_at during a trial, or the next
+         * billing date for an imported period, even when that cycle's charge is zero. Recomputed
+         * when the schedule changes. A trial still without a card at its boundary cancels without
+         * an order or payment attempt. At that boundary, an imported subscription with a positive
+         * charge that still has no card enters its normal dunning schedule without a payment
+         * attempt. For an imported subscription, a zero charge completes the renewal without a
+         * card and the deadline advances to the following boundary. Null when a card is bound,
+         * collection is not scheduled (paused, canceled, or set to cancel at period end), an
+         * active or trialing subscription is in its final end_after cycle, or an external schedule
+         * has no known boundary. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * payment_method_due_at.anyOf[2] (Value): null. payment_method_id (Optional): string or
+         * null. Saved payment method used for renewal charges. Null when no card is bound. Bind a
+         * card to this subscription with PATCH; changing the customer's default alone does not
+         * bind it. payment_method_id.anyOf[1] (Value): string. Saved payment method used for
+         * renewal charges. Null when no card is bound. Bind a card to this subscription with
+         * PATCH; changing the customer's default alone does not bind it. Example:
+         * "pm_01KEZF7C0034B248TXXE4NXYFZ". payment_method_id.anyOf[2] (Value): null.
+         * platform_fee_rule (Optional): {@link PlatformFeeRulePreviousAttributes} or null. The
+         * active platform fee rule for the subscription. platform_fee_rule.anyOf[1] (Value):
+         * {@link PlatformFeeRulePreviousAttributes}. platform_fee_rule.anyOf[2] (Value): null.
+         * promotions (Optional): Array of {@link SubscriptionPromotionPreviousAttributes} or null.
+         * Recurring promotions applying to the next charged cycle. Scheduled attachments are
+         * listed in scheduled_promotions. Empty when none apply; signup-only and exhausted
+         * promotions are excluded. promotions.anyOf[1] (Value): Array of {@link
+         * SubscriptionPromotionPreviousAttributes}. Recurring promotions applying to the next
+         * charged cycle. Scheduled attachments are listed in scheduled_promotions. Empty when none
+         * apply; signup-only and exhausted promotions are excluded. promotions.anyOf[1][] (Value):
+         * {@link SubscriptionPromotionPreviousAttributes}. promotions.anyOf[2] (Value): null.
+         * prorate_first_period (Optional): boolean or null. Whether this subscription was created
+         * to prorate its first anchored paid period. Set at creation and never changes; starting
+         * on the anchor day still bills a normal full period. prorate_first_period.anyOf[1]
+         * (Value): boolean. Whether this subscription was created to prorate its first anchored
+         * paid period. Set at creation and never changes; starting on the anchor day still bills a
+         * normal full period. prorate_first_period.anyOf[2] (Value): null.
+         * recurring_subtotal_money (Optional): {@link MoneyValuePreviousAttributes} or null. What
+         * one billing period's items cost before discounts, shipping, and tax: each line's price
+         * with modifiers, times quantity. It changes when items, quantity, or the plan change;
+         * editing the plan doesn't change it. For the next charge, use a subscription preview in
+         * next_renewal mode. `null` when a cancellation succeeds but Flint couldn't load the
+         * billing snapshot afterward, so the cancel response returns it as null. Retrieve the
+         * subscription again to get it. recurring_subtotal_money.anyOf[1] (Value): {@link
+         * MoneyValuePreviousAttributes}. recurring_subtotal_money.anyOf[2] (Value): null.
+         * remaining_cycles (Optional): integer or null. Charges left for a cycle limit, bounded by
+         * an earlier scheduled cancellation. Null when there is no cycle limit or the subscription
+         * is canceled. remaining_cycles.anyOf[1] (Value): integer. Charges left for a cycle limit,
+         * bounded by an earlier scheduled cancellation. Null when there is no cycle limit or the
+         * subscription is canceled. Format: uint64. minimum: 0. remaining_cycles.anyOf[2] (Value):
+         * null. remaining_prepaid_deliveries (Optional): integer or null. Paid deliveries whose
+         * delivery order Flint hasn't created yet. A paid period starts with deliveries_per_period
+         * minus one. When delivery_hold is present and this count is positive, fixing delivery
+         * releases an already-paid delivery with shipping waived and no new charge. A next_renewal
+         * preview still estimates the next paid billing cycle. Skips, holds, and pauses consume
+         * none. Frozen on cancellation. An automatic refund after customer deletion can cover
+         * prepaid deliveries from a charge Flint was still recording when the subscription was
+         * canceled. remaining_prepaid_deliveries.anyOf[1] (Value): integer. Paid deliveries whose
+         * delivery order Flint hasn't created yet. A paid period starts with deliveries_per_period
+         * minus one. When delivery_hold is present and this count is positive, fixing delivery
+         * releases an already-paid delivery with shipping waived and no new charge. A next_renewal
+         * preview still estimates the next paid billing cycle. Skips, holds, and pauses consume
+         * none. Frozen on cancellation. An automatic refund after customer deletion can cover
+         * prepaid deliveries from a charge Flint was still recording when the subscription was
+         * canceled. Format: int32. minimum: 0. maximum: 23. remaining_prepaid_deliveries.anyOf[2]
+         * (Value): null. resume_requested_at (Optional): string or null. When Flint accepted a
+         * pending resume request. Set only while paused with a resume Flint has not applied yet.
+         * Clears when Flint resumes the subscription or refuses the request. `null` when the
+         * subscription isn't paused or no resume request is pending. resume_requested_at.anyOf[1]
+         * (Value): string. When Flint accepted a pending resume request. Set only while paused
+         * with a resume Flint has not applied yet. Clears when Flint resumes the subscription or
+         * refuses the request. `null` when the subscription isn't paused or no resume request is
+         * pending. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * resume_requested_at.anyOf[2] (Value): null. scheduled_cancel_at (Optional): string or
+         * null. When the scheduled cancellation takes effect. This is trial_end_at while trialing,
+         * current_period_end_at while active, or the automatic retry date that the cancellation
+         * replaced while past_due. Paid deliveries extend it to the last paid delivery when it is
+         * later. Null when cancel_at_period_end is false or no cancellation time is available.
+         * scheduled_cancel_at.anyOf[1] (Value): string. When the scheduled cancellation takes
+         * effect. This is trial_end_at while trialing, current_period_end_at while active, or the
+         * automatic retry date that the cancellation replaced while past_due. Paid deliveries
+         * extend it to the last paid delivery when it is later. Null when cancel_at_period_end is
+         * false or no cancellation time is available. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". scheduled_cancel_at.anyOf[2] (Value): null.
+         * scheduled_plan_change (Optional): {@link
+         * SubscriptionScheduledPlanChangePreviousAttributes} or null. Frozen target terms for the
+         * next charged renewal. Null when no plan change is scheduled. Cancel with
+         * scheduled_plan_change: null on PATCH; replace through change-plan.
+         * scheduled_plan_change.anyOf[1] (Value): {@link
+         * SubscriptionScheduledPlanChangePreviousAttributes}. scheduled_plan_change.anyOf[2]
+         * (Value): null. scheduled_promotions (Optional): Array of {@link
+         * SubscriptionPromotionPreviousAttributes} or null. Attached promotions whose first_cycle
+         * is after the next charged cycle, completed_cycles + 1. Always present; empty when no
+         * promotions are scheduled. scheduled_promotions.anyOf[1] (Value): Array of {@link
+         * SubscriptionPromotionPreviousAttributes}. Attached promotions whose first_cycle is after
+         * the next charged cycle, completed_cycles + 1. Always present; empty when no promotions
+         * are scheduled. scheduled_promotions.anyOf[1][] (Value): {@link
+         * SubscriptionPromotionPreviousAttributes}. scheduled_promotions.anyOf[2] (Value): null.
+         * scheduled_resume_at (Optional): string or null. When a pause with a length
+         * (pause_duration_cycles) resumes on its own: that many delivery intervals after paused_at
+         * on a prepaid subscription, or billing intervals otherwise. Null when the subscription is
+         * not paused or the pause has no length, such as a pause until you resume it or the pause
+         * Flint starts when a delivery hold runs out. scheduled_resume_at.anyOf[1] (Value):
+         * string. When a pause with a length (pause_duration_cycles) resumes on its own: that many
+         * delivery intervals after paused_at on a prepaid subscription, or billing intervals
+         * otherwise. Null when the subscription is not paused or the pause has no length, such as
+         * a pause until you resume it or the pause Flint starts when a delivery hold runs out.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z". scheduled_resume_at.anyOf[2]
+         * (Value): null. service_location (Optional): {@link
+         * SubscriptionServiceLocationPreviousAttributes} or null. Omitted for a checkout session
+         * credential that doesn't act for the customer the buyer verified.
+         * service_location.anyOf[1] (Value): {@link
+         * SubscriptionServiceLocationPreviousAttributes}. service_location.anyOf[2] (Value): null.
+         * starts_at (Optional): string or null. When a scheduled start's first billing period
+         * begins. Present only until that first payment succeeds. starts_at.anyOf[1] (Value):
+         * string. When a scheduled start's first billing period begins. Present only until that
+         * first payment succeeds. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * starts_at.anyOf[2] (Value): null. status (Optional): string or null. Where the
+         * subscription is in its lifecycle. Each value says what it means. Value enum: "trialing",
+         * "active", "paused", "past_due", "canceled", "incomplete", "scheduled". status.anyOf[1]
+         * (Value): string. Where the subscription is in its lifecycle. Each value says what it
+         * means. Value enum: "trialing", "active", "paused", "past_due", "canceled", "incomplete",
+         * "scheduled". status.anyOf[2] (Value): null. subscription_id (Optional): string or null.
+         * Stable identifier of the subscription. subscription_id.anyOf[1] (Value): string. Stable
+         * identifier of the subscription. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+         * subscription_id.anyOf[2] (Value): null. subscription_plan (Optional): {@link
+         * ExpandedSubscriptionPlanSummaryPreviousAttributes} or null. Present only when `expand`
+         * includes `subscription_plan`; `null` when expanded and there is no related subscription
+         * plan. subscription_plan.anyOf[1] (Value): {@link
+         * ExpandedSubscriptionPlanSummaryPreviousAttributes}. subscription_plan.anyOf[2] (Value):
+         * null. subscription_plan_id (Optional): string or null. Subscription plan ID. Omitted
+         * when terms_type is subscription_offer. subscription_plan_id.anyOf[1] (Value): string.
+         * Subscription plan ID. Omitted when terms_type is subscription_offer. Example:
+         * "plan_01KEZF7C004CY5ZR33XST2AASV". subscription_plan_id.anyOf[2] (Value): null.
+         * supported_actions (Optional): Array of string or null. Merchant actions allowed by the
+         * subscription's state. A route can still refuse a listed action for a transient reason,
+         * such as a renewal already in progress, with its own error. Always present with merchant
+         * credentials. [] enum: "cancel", "pause", "resume", "skip_cycle", "renew", "change_plan",
+         * "change_quantity". supported_actions.anyOf[1] (Value): Array of string. Merchant actions
+         * allowed by the subscription's state. A route can still refuse a listed action for a
+         * transient reason, such as a renewal already in progress, with its own error. Always
+         * present with merchant credentials. [] enum: "cancel", "pause", "resume", "skip_cycle",
+         * "renew", "change_plan", "change_quantity". supported_actions.anyOf[1][] (Value): string.
+         * Value enum: "cancel", "pause", "resume", "skip_cycle", "renew", "change_plan",
+         * "change_quantity". supported_actions.anyOf[2] (Value): null. tax (Optional): {@link
+         * SubscriptionTaxPreviousAttributes} or null. The tax the subscription's renewal, setup
+         * fee and plan change orders use. `null` when they follow `tax.default_enabled` and
+         * `tax.default_calculation` from your settings. Returned only to merchant credentials;
+         * omitted for buyer credentials. Always present with merchant credentials. tax.anyOf[1]
+         * (Value): {@link SubscriptionTaxPreviousAttributes}. tax.anyOf[2] (Value): null.
+         * terms_type (Optional): string or null. Terms come from the subscription plan in
+         * subscription_plan_id, or from subscription offers identified on each offer line by
+         * subscription_offer_id. Value enum: "subscription_plan", "subscription_offer".
+         * terms_type.anyOf[1] (Value): string. Terms come from the subscription plan in
+         * subscription_plan_id, or from subscription offers identified on each offer line by
+         * subscription_offer_id. Value enum: "subscription_plan", "subscription_offer".
+         * terms_type.anyOf[2] (Value): null. test_clock_id (Optional): string or null. ID of the
+         * test clock the subscription's customer was created on. The subscription bills at the
+         * clock's time. Present only when the customer is on a test clock. Included only in
+         * merchant responses and omitted from buyer responses. test_clock_id.anyOf[1] (Value):
+         * string. ID of the test clock the subscription's customer was created on. The
+         * subscription bills at the clock's time. Present only when the customer is on a test
+         * clock. Included only in merchant responses and omitted from buyer responses. Example:
+         * "tclk_01KEZF7C00J8YBNPS7XJ5FG5ZZ". test_clock_id.anyOf[2] (Value): null. trial_end_at
+         * (Optional): string or null. RFC3339 timestamp. trial_end_at.anyOf[1] (Value): string.
+         * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * trial_end_at.anyOf[2] (Value): null. upcoming_delivery_hold (Optional): {@link
+         * SubscriptionUpcomingDeliveryHoldPreviousAttributes} or null. Delivery issue forecast for
+         * the next renewal at renewal_at. Mutually exclusive with delivery_hold.
+         * upcoming_delivery_hold.anyOf[1] (Value): {@link
+         * SubscriptionUpcomingDeliveryHoldPreviousAttributes}. upcoming_delivery_hold.anyOf[2]
+         * (Value): null. updated_at (Optional): string or null. RFC3339 timestamp.
+         * updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version (Optional): integer
+         * or null. Goes up with every change to the subscription, including renewals and other
+         * changes Flint makes. Send it as `expected_version` to apply an update only if nothing
+         * changed. version.anyOf[1] (Value): integer. Goes up with every change to the
+         * subscription, including renewals and other changes Flint makes. Send it as
+         * `expected_version` to apply an update only if nothing changed. Format: uint64. minimum:
+         * 0. version.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * UTC day of the month used for monthly and yearly billing. Applies only to
+             * Flint-owned schedules. anyOf[1] (Value): integer. UTC day of the month used for
+             * monthly and yearly billing. Applies only to Flint-owned schedules. Format: int32.
+             * minimum: 1. maximum: 31. anyOf[2] (Value): null.
+             */
+            "billing_anchor_day"?: ((number) | (null));
+            /**
+             * Why billing is delayed, and since when. Not a card decline: payment recovery hasn't
+             * started. When Flint retries on its own, next_retry_at holds the time. A short
+             * automatic retry after a temporary issue is not a billing hold: the subscription
+             * keeps its status, with next_retry_at set. Cleared when billing succeeds, the
+             * schedule is replaced, the subscription is paused or canceled, or a card decline
+             * starts payment recovery. Customer-session responses use a separate billing_hold
+             * shape with a buyer-safe reason. anyOf[1] (Value): {@link
+             * SubscriptionBillingHoldPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "billing_hold"?: ((SubscriptionBillingHoldPreviousAttributes) | (null));
+            /**
+             * How often the subscription bills now. Read with billing_interval_count: monthly with
+             * a count of 3 bills quarterly. A change applies from the next renewal that has not
+             * been paid; next_billing_at does not move. Value enum: "daily", "weekly", "monthly",
+             * "yearly". anyOf[1] (Value): string. How often the subscription bills now. Read with
+             * billing_interval_count: monthly with a count of 3 bills quarterly. A change applies
+             * from the next renewal that has not been paid; next_billing_at does not move. Value
+             * enum: "daily", "weekly", "monthly", "yearly". anyOf[2] (Value): null.
+             */
+            "billing_interval"?: (("daily" | "weekly" | "monthly" | "yearly" | (string & {})) | (null));
+            /**
+             * Number of billing_interval units between charges. Changes with billing_interval.
+             * anyOf[1] (Value): integer. Number of billing_interval units between charges. Changes
+             * with billing_interval. Format: int32. anyOf[2] (Value): null.
+             */
+            "billing_interval_count"?: ((number) | (null));
+            /**
+             * Billing interval and count pairs the subscription can switch to. For a subscription
+             * on a plan, they follow the plan's current billing_interval_options. A subscription
+             * that came from an offer keeps the pairs the offer had at signup. Prices of lines
+             * that ship are per delivery. Each option charges for all deliveries in its period.
+             * Changing the interval does not change the per-delivery price. anyOf[1] (Value):
+             * Array of {@link SubscriptionIntervalOptionPreviousAttributes}. Billing interval and
+             * count pairs the subscription can switch to. For a subscription on a plan, they
+             * follow the plan's current billing_interval_options. A subscription that came from an
+             * offer keeps the pairs the offer had at signup. Prices of lines that ship are per
+             * delivery. Each option charges for all deliveries in its period. Changing the
+             * interval does not change the per-delivery price. maxItems: 12. uniqueItems: true.
+             * anyOf[1][] (Value): {@link SubscriptionIntervalOptionPreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "billing_interval_options"?: ((Array<SubscriptionIntervalOptionPreviousAttributes>) | (null));
+            /**
+             * Who supplies billing dates: flint advances the schedule after each paid renewal;
+             * external uses dates you supply. Change it with billing_schedule on PATCH
+             * /v1/subscriptions/{subscription_id}. Value enum: "flint", "external". anyOf[1]
+             * (Value): string. Who supplies billing dates: flint advances the schedule after each
+             * paid renewal; external uses dates you supply. Change it with billing_schedule on
+             * PATCH /v1/subscriptions/{subscription_id}. Value enum: "flint", "external". anyOf[2]
+             * (Value): null.
+             */
+            "billing_schedule_owner"?: (("flint" | "external" | (string & {})) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "billing_schedule_waiting_started_at"?: ((string) | (null));
+            /**
+             * True when the subscription is scheduled to cancel at scheduled_cancel_at. Schedule
+             * with POST /v1/subscriptions/{subscription_id}/cancel; undo with PATCH and
+             * cancel_at_period_end false. anyOf[1] (Value): boolean. True when the subscription is
+             * scheduled to cancel at scheduled_cancel_at. Schedule with POST
+             * /v1/subscriptions/{subscription_id}/cancel; undo with PATCH and cancel_at_period_end
+             * false. anyOf[2] (Value): null.
+             */
+            "cancel_at_period_end"?: ((boolean) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "canceled_at"?: ((string) | (null));
+            /**
+             * Who asked to cancel, when, and why. Present once a cancellation is requested,
+             * whether it takes effect at the end of the billing period or right away. Omitted when
+             * no one asked, and removed when a scheduled cancellation is undone. See
+             * cancellation_reason for voluntary and payment-related cancellations. anyOf[1]
+             * (Value): {@link SubscriptionCancellationDetailsPreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "cancellation_details"?: ((SubscriptionCancellationDetailsPreviousAttributes) | (null));
+            /**
+             * Why the subscription is canceled or scheduled to cancel. Uses signup_order_refunded
+             * when an automatic inventory refund fully refunds the signup order, end_after_reached
+             * when the automatic ending agreement is reached, cancellation_details.requested_by
+             * when recorded, payment_failed for other canceled subscriptions without a requester,
+             * and other for a scheduled cancellation without a requester. Omitted otherwise. Value
+             * enum: "buyer", "merchant", "integration", "payment_failed", "other",
+             * "end_after_reached", "signup_order_refunded". anyOf[1] (Value): string. Why the
+             * subscription is canceled or scheduled to cancel. Uses signup_order_refunded when an
+             * automatic inventory refund fully refunds the signup order, end_after_reached when
+             * the automatic ending agreement is reached, cancellation_details.requested_by when
+             * recorded, payment_failed for other canceled subscriptions without a requester, and
+             * other for a scheduled cancellation without a requester. Omitted otherwise. Value
+             * enum: "buyer", "merchant", "integration", "payment_failed", "other",
+             * "end_after_reached", "signup_order_refunded". anyOf[2] (Value): null.
+             */
+            "cancellation_reason"?: (("buyer"
+                | "merchant"
+                | "integration"
+                | "payment_failed"
+                | "other"
+                | "end_after_reached"
+                | "signup_order_refunded"
+                | (string & {}))
+                | (null));
+            /**
+             * ID of the checkout session that created this subscription. Null when the
+             * subscription was created directly or before Flint recorded this link. anyOf[1]
+             * (Value): string. ID of the checkout session that created this subscription. Null
+             * when the subscription was created directly or before Flint recorded this link.
+             * Example: "cs_01KEZF7C004JRWFW43H037MQRN". anyOf[2] (Value): null.
+             */
+            "checkout_session_id"?: ((string) | (null));
+            /**
+             * The signup order's client_reference, copied when Flint creates the subscription.
+             * Your server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. anyOf[1] (Value): string. The
+             * signup order's client_reference, copied when Flint creates the subscription. Your
+             * server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
+             * anyOf[2] (Value): null.
+             */
+            "client_reference"?: ((string) | (null));
+            /**
+             * Billing cycles charged so far, including cycles imported with
+             * `billing_start.completed_cycles`. The next renewal order's `subscription_cycle` is
+             * this number plus one. anyOf[1] (Value): integer. Billing cycles charged so far,
+             * including cycles imported with `billing_start.completed_cycles`. The next renewal
+             * order's `subscription_cycle` is this number plus one. Format: uint64. minimum: 0.
+             * anyOf[2] (Value): null.
+             */
+            "completed_cycles"?: ((number) | (null));
+            /**
+             * When the recorded contract term ends. Does not move when the subscription pauses or
+             * changes plan. Flint does not stop the buyer from canceling earlier. anyOf[1]
+             * (Value): string. When the recorded contract term ends. Does not move when the
+             * subscription pauses or changes plan. Flint does not stop the buyer from canceling
+             * earlier. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "contract_end_at"?: ((string) | (null));
+            /**
+             * When the recorded contract term started. Does not move when the subscription pauses
+             * or changes plan. anyOf[1] (Value): string. When the recorded contract term started.
+             * Does not move when the subscription pauses or changes plan. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "contract_start_at"?: ((string) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "current_period_end_at"?: ((string) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "current_period_start_at"?: ((string) | (null));
+            /**
+             * Present only when `expand` includes `customer`; `null` when expanded and there is no
+             * related customer. anyOf[1] (Value): {@link
+             * ExpandedCustomerSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
+            /**
+             * The customer this subscription bills. anyOf[1] (Value): string. The customer this
+             * subscription bills. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". anyOf[2] (Value):
+             * null.
+             */
+            "customer_id"?: ((string) | (null));
+            /**
+             * Deliveries paid for by one billing period, from 1 to 24. One when no separate
+             * delivery cadence is set. Prices of lines that ship are per delivery. anyOf[1]
+             * (Value): integer. Deliveries paid for by one billing period, from 1 to 24. One when
+             * no separate delivery cadence is set. Prices of lines that ship are per delivery.
+             * Format: int32. minimum: 1. maximum: 24. anyOf[2] (Value): null.
+             */
+            "deliveries_per_period"?: ((number) | (null));
+            /**
+             * Saved delivery preference with the current delivery method display. Write responses
+             * use the same display as GET: fixed shipping reflects the current method
+             * configuration, and quoted shipping shows the last paid shipping amount when
+             * available. anyOf[1] (Value): {@link SubscriptionDeliveryPreviousAttributes}.
+             * anyOf[2] (Value): null.
+             */
+            "delivery"?: ((SubscriptionDeliveryPreviousAttributes) | (null));
+            /**
+             * Current delivery issue that blocks collection. Mutually exclusive with
+             * upcoming_delivery_hold. anyOf[1] (Value): {@link
+             * SubscriptionDeliveryHoldPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "delivery_hold"?: ((SubscriptionDeliveryHoldPreviousAttributes) | (null));
+            /**
+             * Delivery cadence frozen from the plan. Null when no separate delivery cadence is
+             * set; one delivery is made per billing period. Value enum: "daily", "weekly",
+             * "monthly", "yearly", null. anyOf[1] (Value): string. Delivery cadence frozen from
+             * the plan. Null when no separate delivery cadence is set; one delivery is made per
+             * billing period. Value enum: "daily", "weekly", "monthly", "yearly", null. anyOf[2]
+             * (Value): null.
+             */
+            "delivery_interval"?: (("daily" | "weekly" | "monthly" | "yearly" | null | (string & {})) | (null));
+            /**
+             * Number of delivery intervals between deliveries. Null when no separate delivery
+             * cadence is set. anyOf[1] (Value): integer. Number of delivery intervals between
+             * deliveries. Null when no separate delivery cadence is set. Format: int32. minimum:
+             * 1. anyOf[2] (Value): null.
+             */
+            "delivery_interval_count"?: ((number) | (null));
+            /**
+             * The fee in the recorded contract terms. Present whenever those terms include a fee.
+             * It applies only to a cancellation before contract_end_at. Flint never charges it.
+             * Later plan changes do not change this fee. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "early_termination_fee_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * Recorded automatic end condition. Null when no automatic end is set. Cycles count
+             * charged billing periods, including imported completed_cycles. Pauses and skips do
+             * not use cycles. Already-paid prepaid deliveries continue on their shifted dates,
+             * even beyond the end date, and cancellation waits for the last remaining delivery.
+             * Skipping defers a delivery without consuming its entitlement. Ending never refunds.
+             * anyOf[1] (Value): ({@link SubscriptionEndAfterPreviousAttributes} or null). Recorded
+             * automatic end condition. Null when no automatic end is set. Cycles count charged
+             * billing periods, including imported completed_cycles. Pauses and skips do not use
+             * cycles. Already-paid prepaid deliveries continue on their shifted dates, even beyond
+             * the end date, and cancellation waits for the last remaining delivery. Skipping
+             * defers a delivery without consuming its entitlement. Ending never refunds.
+             * anyOf[1].anyOf[1] (Value): {@link SubscriptionEndAfterPreviousAttributes}. The
+             * subscription's automatic end condition, measured by charged billing cycles or a
+             * saved local calendar date. anyOf[1].anyOf[2] (Value): null. anyOf[2] (Value): null.
+             */
+            "end_after"?: (((((SubscriptionEndAfterPreviousAttributes) | (null) | (unknown)))) | (null) | (unknown));
+            /**
+             * Projected end under the current schedule and committed plan changes, including an
+             * earlier scheduled cancellation. A date limit preserves already-paid entitlement
+             * without requiring a future charge schedule. A reached cycle limit uses the last paid
+             * period end, or current_period_end_at when no paid history exists; that fallback
+             * includes any skip or pause extension. A cycle limit with cycles left needs a future
+             * charge schedule unless a known scheduled cancellation determines the end. Paid
+             * deliveries extend the end to the last paid delivery when it is later. An indefinite
+             * pause with paid deliveries owed makes the end unknown. Null when the end cannot be
+             * determined or the subscription is canceled. anyOf[1] (Value): string. Projected end
+             * under the current schedule and committed plan changes, including an earlier
+             * scheduled cancellation. A date limit preserves already-paid entitlement without
+             * requiring a future charge schedule. A reached cycle limit uses the last paid period
+             * end, or current_period_end_at when no paid history exists; that fallback includes
+             * any skip or pause extension. A cycle limit with cycles left needs a future charge
+             * schedule unless a known scheduled cancellation determines the end. Paid deliveries
+             * extend the end to the last paid delivery when it is later. An indefinite pause with
+             * paid deliveries owed makes the end unknown. Null when the end cannot be determined
+             * or the subscription is canceled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             * anyOf[2] (Value): null.
+             */
+            "expires_at"?: ((string) | (null));
+            /**
+             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
+             * string. Caller-owned identifier for this resource in an external system. maxLength:
+             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
+             */
+            "external_reference_id"?: ((string) | (null));
+            /**
+             * Who receives the gift, when this is a gift subscription. customer_id stays the
+             * purchaser. Flint clears it when the subscription ends and when the purchaser's data
+             * is erased. Null when the subscription isn't a gift. anyOf[1] (Value): {@link
+             * SubscriptionGiftRecipientPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "gift_recipient"?: ((SubscriptionGiftRecipientPreviousAttributes) | (null));
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource. Buyer sessions on routes shared with merchants get
+             * `null`. `/v1/me` responses do not include this field. anyOf[1] (Value): string. The
+             * Idempotency-Key of the request that created this resource. `null` when that request
+             * sent no key, Flint created the resource, the reader isn't the caller that created it
+             * (another app install, a buyer, or the merchant reading an app's or buyer's record),
+             * or the caller that created an older record is unknown. Filter its list with
+             * `idempotency_key` to find it. Recorded payloads, including replayed responses and
+             * webhook events, can return `null`. To find a key that a replay returns as `null`,
+             * read the resource. Buyer sessions on routes shared with merchants get `null`.
+             * `/v1/me` responses do not include this field. anyOf[2] (Value): null.
+             */
+            "idempotency_key"?: ((string) | (null));
+            /**
+             * Renewal or prepaid delivery waiting for stock. Buyers receive only started_at.
+             * anyOf[1] (Value): {@link SubscriptionInventoryWaitPreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "inventory_wait"?: ((SubscriptionInventoryWaitPreviousAttributes) | (null));
+            /**
+             * True while an active or trialing subscription on an external billing schedule has no
+             * next billing date. anyOf[1] (Value): boolean. True while an active or trialing
+             * subscription on an external billing schedule has no next billing date. anyOf[2]
+             * (Value): null.
+             */
+            "is_awaiting_billing_schedule"?: ((boolean) | (null));
+            /**
+             * Latest renewal payment failure while past_due. Omitted when the failed payment used
+             * a previous saved card. Buyer responses omit merchant remediation and sensitive
+             * decline signals. anyOf[1] (Value): {@link PaymentErrorSummaryPreviousAttributes}.
+             * anyOf[2] (Value): null.
+             */
+            "last_payment_error"?: ((PaymentErrorSummaryPreviousAttributes) | (null));
+            /**
+             * What each renewal bills. Plan edits do not change it. Adding, changing or swapping a
+             * line takes that variant's current catalog price, which then stays until the line
+             * changes again. anyOf[1] (Value): Array of {@link
+             * SubscriptionLineItemPreviousAttributes}. What each renewal bills. Plan edits do not
+             * change it. Adding, changing or swapping a line takes that variant's current catalog
+             * price, which then stays until the line changes again. anyOf[1][] (Value): {@link
+             * SubscriptionLineItemPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "line_items"?: ((Array<SubscriptionLineItemPreviousAttributes>) | (null));
+            /**
+             * ID of the merchant this resource belongs to. anyOf[1] (Value): string. ID of the
+             * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+             * anyOf[2] (Value): null.
+             */
+            "merchant_id"?: ((string) | (null));
+            /**
+             * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size
+             * rules. anyOf[1] (Value): {@link MetadataMap}. anyOf[2] (Value): null.
+             */
+            "metadata"?: ((MetadataMap) | (null));
+            /**
+             * The billing date whose payment failed, as an RFC3339 timestamp. Present only while
+             * status is past_due. anyOf[1] (Value): string. The billing date whose payment failed,
+             * as an RFC3339 timestamp. Present only while status is past_due. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "missed_billing_at"?: ((string) | (null));
+            /**
+             * When Flint next starts a scheduled renewal charge, as an RFC3339 timestamp. Present
+             * only while a trialing or active subscription has a billing date and isn't set to
+             * cancel at the end of its period. Absent when no renewal is scheduled: a subscription
+             * in its final billing cycle ends at expires_at, a paused subscription resumes at
+             * scheduled_resume_at, a past_due one reports the failed billing date in
+             * missed_billing_at and retries at next_retry_at, an incomplete one retries at
+             * next_retry_at, a scheduled start begins at starts_at, one set to cancel ends at
+             * scheduled_cancel_at, and an external schedule awaiting a date reports
+             * is_awaiting_billing_schedule. anyOf[1] (Value): string. When Flint next starts a
+             * scheduled renewal charge, as an RFC3339 timestamp. Present only while a trialing or
+             * active subscription has a billing date and isn't set to cancel at the end of its
+             * period. Absent when no renewal is scheduled: a subscription in its final billing
+             * cycle ends at expires_at, a paused subscription resumes at scheduled_resume_at, a
+             * past_due one reports the failed billing date in missed_billing_at and retries at
+             * next_retry_at, an incomplete one retries at next_retry_at, a scheduled start begins
+             * at starts_at, one set to cancel ends at scheduled_cancel_at, and an external
+             * schedule awaiting a date reports is_awaiting_billing_schedule. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "next_billing_at"?: ((string) | (null));
+            /**
+             * When the next prepaid delivery order is due, shifted by a timed pause. Null when the
+             * subscription has an indefinite pause, no delivery is scheduled, or the subscription
+             * is canceled. anyOf[1] (Value): string. When the next prepaid delivery order is due,
+             * shifted by a timed pause. Null when the subscription has an indefinite pause, no
+             * delivery is scheduled, or the subscription is canceled. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "next_delivery_at"?: ((string) | (null));
+            /**
+             * When Flint next retries billing automatically: a failed payment's retry, a first
+             * payment's retry, a short retry after a temporary issue, or a retry after a Flint
+             * review or restriction (see billing_hold). Null when no automatic retry is scheduled.
+             * anyOf[1] (Value): string. When Flint next retries billing automatically: a failed
+             * payment's retry, a first payment's retry, a short retry after a temporary issue, or
+             * a retry after a Flint review or restriction (see billing_hold). Null when no
+             * automatic retry is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             * anyOf[2] (Value): null.
+             */
+            "next_retry_at"?: ((string) | (null));
+            /**
+             * ID of the latest paid subscription order whose shipment has not been dispatched,
+             * including a signup order created by subscription billing. The order keeps its
+             * committed delivery destination after preference changes and cancellation. Absent
+             * when no such order exists. anyOf[1] (Value): string. ID of the latest paid
+             * subscription order whose shipment has not been dispatched, including a signup order
+             * created by subscription billing. The order keeps its committed delivery destination
+             * after preference changes and cancellation. Absent when no such order exists.
+             * Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
+             */
+            "open_renewal_order_id"?: ((string) | (null));
+            /**
+             * Unpaid balance of the failed renewal order, including tax, shipping and discounts,
+             * after payments and credits. Present only while status is past_due and a positive
+             * balance remains. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "outstanding_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * Why the subscription is paused: merchant for a pause made with your API key or
+             * dashboard, buyer for the buyer's own pause, delivery_action_required for a pause
+             * during or after a delivery hold, and payment_failed when renewal payment retries ran
+             * out and your dunning settings pause the subscription. Omitted when the subscription
+             * is not paused. Value enum: "buyer", "delivery_action_required", "merchant",
+             * "payment_failed". anyOf[1] (Value): string. Why the subscription is paused: merchant
+             * for a pause made with your API key or dashboard, buyer for the buyer's own pause,
+             * delivery_action_required for a pause during or after a delivery hold, and
+             * payment_failed when renewal payment retries ran out and your dunning settings pause
+             * the subscription. Omitted when the subscription is not paused. Value enum: "buyer",
+             * "delivery_action_required", "merchant", "payment_failed". anyOf[2] (Value): null.
+             */
+            "pause_reason"?: (("buyer" | "delivery_action_required" | "merchant" | "payment_failed" | (string & {})) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "paused_at"?: ((string) | (null));
+            /**
+             * The delivery hold that expired and paused the subscription. Null when no stored
+             * expiry reason exists, including a manual pause during an active hold, or the
+             * subscription is no longer paused for delivery action. anyOf[1] (Value): {@link
+             * SubscriptionPausedDeliveryHoldPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "paused_delivery_hold"?: ((SubscriptionPausedDeliveryHoldPreviousAttributes) | (null));
+            /**
+             * The payment link that started this subscription, when there was one. anyOf[1]
+             * (Value): string. The payment link that started this subscription, when there was
+             * one. Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM". anyOf[2] (Value): null.
+             */
+            "payment_link_id"?: ((string) | (null));
+            /**
+             * Present only when `expand` includes `payment_method`; `null` when expanded and there
+             * is no related payment method. anyOf[1] (Value): {@link
+             * ExpandedPaymentMethodSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "payment_method"?: ((ExpandedPaymentMethodSummaryPreviousAttributes) | (null));
+            /**
+             * First charge boundary while no card is bound: the later of trial_end_at and
+             * next_billing_at during a trial, or the next billing date for an imported period,
+             * even when that cycle's charge is zero. Recomputed when the schedule changes. A trial
+             * still without a card at its boundary cancels without an order or payment attempt. At
+             * that boundary, an imported subscription with a positive charge that still has no
+             * card enters its normal dunning schedule without a payment attempt. For an imported
+             * subscription, a zero charge completes the renewal without a card and the deadline
+             * advances to the following boundary. Null when a card is bound, collection is not
+             * scheduled (paused, canceled, or set to cancel at period end), an active or trialing
+             * subscription is in its final end_after cycle, or an external schedule has no known
+             * boundary. anyOf[1] (Value): string. First charge boundary while no card is bound:
+             * the later of trial_end_at and next_billing_at during a trial, or the next billing
+             * date for an imported period, even when that cycle's charge is zero. Recomputed when
+             * the schedule changes. A trial still without a card at its boundary cancels without
+             * an order or payment attempt. At that boundary, an imported subscription with a
+             * positive charge that still has no card enters its normal dunning schedule without a
+             * payment attempt. For an imported subscription, a zero charge completes the renewal
+             * without a card and the deadline advances to the following boundary. Null when a card
+             * is bound, collection is not scheduled (paused, canceled, or set to cancel at period
+             * end), an active or trialing subscription is in its final end_after cycle, or an
+             * external schedule has no known boundary. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "payment_method_due_at"?: ((string) | (null));
+            /**
+             * Saved payment method used for renewal charges. Null when no card is bound. Bind a
+             * card to this subscription with PATCH; changing the customer's default alone does not
+             * bind it. anyOf[1] (Value): string. Saved payment method used for renewal charges.
+             * Null when no card is bound. Bind a card to this subscription with PATCH; changing
+             * the customer's default alone does not bind it. Example:
+             * "pm_01KEZF7C0034B248TXXE4NXYFZ". anyOf[2] (Value): null.
+             */
+            "payment_method_id"?: ((string) | (null));
+            /**
+             * The active platform fee rule for the subscription. anyOf[1] (Value): {@link
+             * PlatformFeeRulePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "platform_fee_rule"?: ((PlatformFeeRulePreviousAttributes) | (null));
+            /**
+             * Recurring promotions applying to the next charged cycle. Scheduled attachments are
+             * listed in scheduled_promotions. Empty when none apply; signup-only and exhausted
+             * promotions are excluded. anyOf[1] (Value): Array of {@link
+             * SubscriptionPromotionPreviousAttributes}. Recurring promotions applying to the next
+             * charged cycle. Scheduled attachments are listed in scheduled_promotions. Empty when
+             * none apply; signup-only and exhausted promotions are excluded. anyOf[1][] (Value):
+             * {@link SubscriptionPromotionPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "promotions"?: ((Array<SubscriptionPromotionPreviousAttributes>) | (null));
+            /**
+             * Whether this subscription was created to prorate its first anchored paid period. Set
+             * at creation and never changes; starting on the anchor day still bills a normal full
+             * period. anyOf[1] (Value): boolean. Whether this subscription was created to prorate
+             * its first anchored paid period. Set at creation and never changes; starting on the
+             * anchor day still bills a normal full period. anyOf[2] (Value): null.
+             */
+            "prorate_first_period"?: ((boolean) | (null));
+            /**
+             * What one billing period's items cost before discounts, shipping, and tax: each
+             * line's price with modifiers, times quantity. It changes when items, quantity, or the
+             * plan change; editing the plan doesn't change it. For the next charge, use a
+             * subscription preview in next_renewal mode. `null` when a cancellation succeeds but
+             * Flint couldn't load the billing snapshot afterward, so the cancel response returns
+             * it as null. Retrieve the subscription again to get it. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "recurring_subtotal_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * Charges left for a cycle limit, bounded by an earlier scheduled cancellation. Null
+             * when there is no cycle limit or the subscription is canceled. anyOf[1] (Value):
+             * integer. Charges left for a cycle limit, bounded by an earlier scheduled
+             * cancellation. Null when there is no cycle limit or the subscription is canceled.
+             * Format: uint64. minimum: 0. anyOf[2] (Value): null.
+             */
+            "remaining_cycles"?: ((number) | (null));
+            /**
+             * Paid deliveries whose delivery order Flint hasn't created yet. A paid period starts
+             * with deliveries_per_period minus one. When delivery_hold is present and this count
+             * is positive, fixing delivery releases an already-paid delivery with shipping waived
+             * and no new charge. A next_renewal preview still estimates the next paid billing
+             * cycle. Skips, holds, and pauses consume none. Frozen on cancellation. An automatic
+             * refund after customer deletion can cover prepaid deliveries from a charge Flint was
+             * still recording when the subscription was canceled. anyOf[1] (Value): integer. Paid
+             * deliveries whose delivery order Flint hasn't created yet. A paid period starts with
+             * deliveries_per_period minus one. When delivery_hold is present and this count is
+             * positive, fixing delivery releases an already-paid delivery with shipping waived and
+             * no new charge. A next_renewal preview still estimates the next paid billing cycle.
+             * Skips, holds, and pauses consume none. Frozen on cancellation. An automatic refund
+             * after customer deletion can cover prepaid deliveries from a charge Flint was still
+             * recording when the subscription was canceled. Format: int32. minimum: 0. maximum:
+             * 23. anyOf[2] (Value): null.
+             */
+            "remaining_prepaid_deliveries"?: ((number) | (null));
+            /**
+             * When Flint accepted a pending resume request. Set only while paused with a resume
+             * Flint has not applied yet. Clears when Flint resumes the subscription or refuses the
+             * request. `null` when the subscription isn't paused or no resume request is pending.
+             * anyOf[1] (Value): string. When Flint accepted a pending resume request. Set only
+             * while paused with a resume Flint has not applied yet. Clears when Flint resumes the
+             * subscription or refuses the request. `null` when the subscription isn't paused or no
+             * resume request is pending. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             * anyOf[2] (Value): null.
+             */
+            "resume_requested_at"?: ((string) | (null));
+            /**
+             * When the scheduled cancellation takes effect. This is trial_end_at while trialing,
+             * current_period_end_at while active, or the automatic retry date that the
+             * cancellation replaced while past_due. Paid deliveries extend it to the last paid
+             * delivery when it is later. Null when cancel_at_period_end is false or no
+             * cancellation time is available. anyOf[1] (Value): string. When the scheduled
+             * cancellation takes effect. This is trial_end_at while trialing,
+             * current_period_end_at while active, or the automatic retry date that the
+             * cancellation replaced while past_due. Paid deliveries extend it to the last paid
+             * delivery when it is later. Null when cancel_at_period_end is false or no
+             * cancellation time is available. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             * anyOf[2] (Value): null.
+             */
+            "scheduled_cancel_at"?: ((string) | (null));
+            /**
+             * Frozen target terms for the next charged renewal. Null when no plan change is
+             * scheduled. Cancel with scheduled_plan_change: null on PATCH; replace through
+             * change-plan. anyOf[1] (Value): {@link
+             * SubscriptionScheduledPlanChangePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "scheduled_plan_change"?: ((SubscriptionScheduledPlanChangePreviousAttributes) | (null));
+            /**
+             * Attached promotions whose first_cycle is after the next charged cycle,
+             * completed_cycles + 1. Always present; empty when no promotions are scheduled.
+             * anyOf[1] (Value): Array of {@link SubscriptionPromotionPreviousAttributes}. Attached
+             * promotions whose first_cycle is after the next charged cycle, completed_cycles + 1.
+             * Always present; empty when no promotions are scheduled. anyOf[1][] (Value): {@link
+             * SubscriptionPromotionPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "scheduled_promotions"?: ((Array<SubscriptionPromotionPreviousAttributes>) | (null));
+            /**
+             * When a pause with a length (pause_duration_cycles) resumes on its own: that many
+             * delivery intervals after paused_at on a prepaid subscription, or billing intervals
+             * otherwise. Null when the subscription is not paused or the pause has no length, such
+             * as a pause until you resume it or the pause Flint starts when a delivery hold runs
+             * out. anyOf[1] (Value): string. When a pause with a length (pause_duration_cycles)
+             * resumes on its own: that many delivery intervals after paused_at on a prepaid
+             * subscription, or billing intervals otherwise. Null when the subscription is not
+             * paused or the pause has no length, such as a pause until you resume it or the pause
+             * Flint starts when a delivery hold runs out. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "scheduled_resume_at"?: ((string) | (null));
+            /**
+             * Omitted for a checkout session credential that doesn't act for the customer the
+             * buyer verified. anyOf[1] (Value): {@link
+             * SubscriptionServiceLocationPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "service_location"?: ((SubscriptionServiceLocationPreviousAttributes) | (null));
+            /**
+             * When a scheduled start's first billing period begins. Present only until that first
+             * payment succeeds. anyOf[1] (Value): string. When a scheduled start's first billing
+             * period begins. Present only until that first payment succeeds. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "starts_at"?: ((string) | (null));
+            /**
+             * Where the subscription is in its lifecycle. Each value says what it means. Value
+             * enum: "trialing", "active", "paused", "past_due", "canceled", "incomplete",
+             * "scheduled". anyOf[1] (Value): string. Where the subscription is in its lifecycle.
+             * Each value says what it means. Value enum: "trialing", "active", "paused",
+             * "past_due", "canceled", "incomplete", "scheduled". anyOf[2] (Value): null.
+             */
+            "status"?: (("trialing"
+                | "active"
+                | "paused"
+                | "past_due"
+                | "canceled"
+                | "incomplete"
+                | "scheduled"
+                | (string & {}))
+                | (null));
+            /**
+             * Stable identifier of the subscription. anyOf[1] (Value): string. Stable identifier
+             * of the subscription. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". anyOf[2] (Value):
+             * null.
+             */
+            "subscription_id"?: ((string) | (null));
+            /**
+             * Present only when `expand` includes `subscription_plan`; `null` when expanded and
+             * there is no related subscription plan. anyOf[1] (Value): {@link
+             * ExpandedSubscriptionPlanSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "subscription_plan"?: ((ExpandedSubscriptionPlanSummaryPreviousAttributes) | (null));
+            /**
+             * Subscription plan ID. Omitted when terms_type is subscription_offer. anyOf[1]
+             * (Value): string. Subscription plan ID. Omitted when terms_type is
+             * subscription_offer. Example: "plan_01KEZF7C004CY5ZR33XST2AASV". anyOf[2] (Value):
+             * null.
+             */
+            "subscription_plan_id"?: ((string) | (null));
+            /**
+             * Merchant actions allowed by the subscription's state. A route can still refuse a
+             * listed action for a transient reason, such as a renewal already in progress, with
+             * its own error. Always present with merchant credentials. [] enum: "cancel", "pause",
+             * "resume", "skip_cycle", "renew", "change_plan", "change_quantity". anyOf[1] (Value):
+             * Array of string. Merchant actions allowed by the subscription's state. A route can
+             * still refuse a listed action for a transient reason, such as a renewal already in
+             * progress, with its own error. Always present with merchant credentials. [] enum:
+             * "cancel", "pause", "resume", "skip_cycle", "renew", "change_plan",
+             * "change_quantity". anyOf[1][] (Value): string. Value enum: "cancel", "pause",
+             * "resume", "skip_cycle", "renew", "change_plan", "change_quantity". anyOf[2] (Value):
+             * null.
+             */
+            "supported_actions"?: ((Array<"cancel"
+                | "pause"
+                | "resume"
+                | "skip_cycle"
+                | "renew"
+                | "change_plan"
+                | "change_quantity"
+                | (string & {})>)
+                | (null));
+            /**
+             * The tax the subscription's renewal, setup fee and plan change orders use. `null`
+             * when they follow `tax.default_enabled` and `tax.default_calculation` from your
+             * settings. Returned only to merchant credentials; omitted for buyer credentials.
+             * Always present with merchant credentials. anyOf[1] (Value): {@link
+             * SubscriptionTaxPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "tax"?: ((SubscriptionTaxPreviousAttributes) | (null));
+            /**
+             * Terms come from the subscription plan in subscription_plan_id, or from subscription
+             * offers identified on each offer line by subscription_offer_id. Value enum:
+             * "subscription_plan", "subscription_offer". anyOf[1] (Value): string. Terms come from
+             * the subscription plan in subscription_plan_id, or from subscription offers
+             * identified on each offer line by subscription_offer_id. Value enum:
+             * "subscription_plan", "subscription_offer". anyOf[2] (Value): null.
+             */
+            "terms_type"?: (("subscription_plan" | "subscription_offer" | (string & {})) | (null));
+            /**
+             * ID of the test clock the subscription's customer was created on. The subscription
+             * bills at the clock's time. Present only when the customer is on a test clock.
+             * Included only in merchant responses and omitted from buyer responses. anyOf[1]
+             * (Value): string. ID of the test clock the subscription's customer was created on.
+             * The subscription bills at the clock's time. Present only when the customer is on a
+             * test clock. Included only in merchant responses and omitted from buyer responses.
+             * Example: "tclk_01KEZF7C00J8YBNPS7XJ5FG5ZZ". anyOf[2] (Value): null.
+             */
+            "test_clock_id"?: ((string) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "trial_end_at"?: ((string) | (null));
+            /**
+             * Delivery issue forecast for the next renewal at renewal_at. Mutually exclusive with
+             * delivery_hold. anyOf[1] (Value): {@link
+             * SubscriptionUpcomingDeliveryHoldPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "upcoming_delivery_hold"?: ((SubscriptionUpcomingDeliveryHoldPreviousAttributes) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * Goes up with every change to the subscription, including renewals and other changes
+             * Flint makes. Send it as `expected_version` to apply an update only if nothing
+             * changed. anyOf[1] (Value): integer. Goes up with every change to the subscription,
+             * including renewals and other changes Flint makes. Send it as `expected_version` to
+             * apply an update only if nothing changed. Format: uint64. minimum: 0. anyOf[2]
+             * (Value): null.
+             */
+            "version"?: ((number) | (null));
+        });
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "subscription.dunning_exhausted". */
+    "event_type"?: "subscription.dunning_exhausted";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});
+/**
+ * The `subscription.dunning_exhausted` webhook payload for the `merchant` event source. Fields
+ * shared by merchant webhook payloads.
+ */
+export type SubscriptionDunningExhaustedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  actor (Optional): {@link ReturnActor}. Who caused this event, captured when the change
+     * commits. Omitted when the event predates actor attribution or attribution is unavailable.
+     * Who performed a return action: a buyer, merchant, integration, or the system, with an
+     * optional ID. object (Required): {@link WebhookSubscription}. The resource snapshot, without
+     * expansions. Webhooks omit no additional fields. previous_attributes (Optional): object.
+     * Previous values of changed top-level fields in data.object, at this delivery's API version.
+     * Nested changes include the whole previous top-level value. A value is null when the field
+     * was absent before the change. Omitted when Flint did not record the previous state,
+     * including synthetic test events. previous_attributes.billing_anchor_day (Optional): integer
+     * or null. UTC day of the month used for monthly and yearly billing. Applies only to
+     * Flint-owned schedules. previous_attributes.billing_anchor_day.anyOf[1] (Value): integer. UTC
+     * day of the month used for monthly and yearly billing. Applies only to Flint-owned schedules.
+     * Format: int32. minimum: 1. maximum: 31. previous_attributes.billing_anchor_day.anyOf[2]
+     * (Value): null. previous_attributes.billing_hold (Optional): {@link
+     * SubscriptionBillingHoldPreviousAttributes} or null. Why billing is delayed, and since when.
+     * Not a card decline: payment recovery hasn't started. When Flint retries on its own,
+     * next_retry_at holds the time. A short automatic retry after a temporary issue is not a
+     * billing hold: the subscription keeps its status, with next_retry_at set. Cleared when
+     * billing succeeds, the schedule is replaced, the subscription is paused or canceled, or a
+     * card decline starts payment recovery. Customer-session responses use a separate billing_hold
+     * shape with a buyer-safe reason. previous_attributes.billing_hold.anyOf[1] (Value): {@link
+     * SubscriptionBillingHoldPreviousAttributes}. previous_attributes.billing_hold.anyOf[2]
+     * (Value): null. previous_attributes.billing_interval (Optional): string or null. How often
+     * the subscription bills now. Read with billing_interval_count: monthly with a count of 3
+     * bills quarterly. A change applies from the next renewal that has not been paid;
+     * next_billing_at does not move. Value enum: "daily", "weekly", "monthly", "yearly".
+     * previous_attributes.billing_interval.anyOf[1] (Value): string. How often the subscription
+     * bills now. Read with billing_interval_count: monthly with a count of 3 bills quarterly. A
+     * change applies from the next renewal that has not been paid; next_billing_at does not move.
+     * Value enum: "daily", "weekly", "monthly", "yearly".
+     * previous_attributes.billing_interval.anyOf[2] (Value): null.
+     * previous_attributes.billing_interval_count (Optional): integer or null. Number of
+     * billing_interval units between charges. Changes with billing_interval.
+     * previous_attributes.billing_interval_count.anyOf[1] (Value): integer. Number of
+     * billing_interval units between charges. Changes with billing_interval. Format: int32.
+     * previous_attributes.billing_interval_count.anyOf[2] (Value): null.
+     * previous_attributes.billing_interval_options (Optional): Array of {@link
+     * SubscriptionIntervalOptionPreviousAttributes} or null. Billing interval and count pairs the
+     * subscription can switch to. For a subscription on a plan, they follow the plan's current
+     * billing_interval_options. A subscription that came from an offer keeps the pairs the offer
+     * had at signup. Prices of lines that ship are per delivery. Each option charges for all
+     * deliveries in its period. Changing the interval does not change the per-delivery price.
+     * previous_attributes.billing_interval_options.anyOf[1] (Value): Array of {@link
+     * SubscriptionIntervalOptionPreviousAttributes}. Billing interval and count pairs the
+     * subscription can switch to. For a subscription on a plan, they follow the plan's current
+     * billing_interval_options. A subscription that came from an offer keeps the pairs the offer
+     * had at signup. Prices of lines that ship are per delivery. Each option charges for all
+     * deliveries in its period. Changing the interval does not change the per-delivery price.
+     * maxItems: 12. uniqueItems: true. previous_attributes.billing_interval_options.anyOf[1][]
+     * (Value): {@link SubscriptionIntervalOptionPreviousAttributes}.
+     * previous_attributes.billing_interval_options.anyOf[2] (Value): null.
+     * previous_attributes.billing_schedule_owner (Optional): string or null. Who supplies billing
+     * dates: flint advances the schedule after each paid renewal; external uses dates you supply.
+     * Change it with billing_schedule on PATCH /v1/subscriptions/{subscription_id}. Value enum:
+     * "flint", "external". previous_attributes.billing_schedule_owner.anyOf[1] (Value): string.
+     * Who supplies billing dates: flint advances the schedule after each paid renewal; external
+     * uses dates you supply. Change it with billing_schedule on PATCH
+     * /v1/subscriptions/{subscription_id}. Value enum: "flint", "external".
+     * previous_attributes.billing_schedule_owner.anyOf[2] (Value): null.
+     * previous_attributes.billing_schedule_waiting_started_at (Optional): string or null. RFC3339
+     * timestamp. previous_attributes.billing_schedule_waiting_started_at.anyOf[1] (Value): string.
+     * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.billing_schedule_waiting_started_at.anyOf[2] (Value): null.
+     * previous_attributes.cancel_at_period_end (Optional): boolean or null. True when the
+     * subscription is scheduled to cancel at scheduled_cancel_at. Schedule with POST
+     * /v1/subscriptions/{subscription_id}/cancel; undo with PATCH and cancel_at_period_end false.
+     * previous_attributes.cancel_at_period_end.anyOf[1] (Value): boolean. True when the
+     * subscription is scheduled to cancel at scheduled_cancel_at. Schedule with POST
+     * /v1/subscriptions/{subscription_id}/cancel; undo with PATCH and cancel_at_period_end false.
+     * previous_attributes.cancel_at_period_end.anyOf[2] (Value): null.
+     * previous_attributes.canceled_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.canceled_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.canceled_at.anyOf[2]
+     * (Value): null. previous_attributes.cancellation_details (Optional): {@link
+     * SubscriptionCancellationDetailsPreviousAttributes} or null. Who asked to cancel, when, and
+     * why. Present once a cancellation is requested, whether it takes effect at the end of the
+     * billing period or right away. Omitted when no one asked, and removed when a scheduled
+     * cancellation is undone. See cancellation_reason for voluntary and payment-related
+     * cancellations. previous_attributes.cancellation_details.anyOf[1] (Value): {@link
+     * SubscriptionCancellationDetailsPreviousAttributes}.
+     * previous_attributes.cancellation_details.anyOf[2] (Value): null.
+     * previous_attributes.cancellation_reason (Optional): string or null. Why the subscription is
+     * canceled or scheduled to cancel. Uses signup_order_refunded when an automatic inventory
+     * refund fully refunds the signup order, end_after_reached when the automatic ending agreement
+     * is reached, cancellation_details.requested_by when recorded, payment_failed for other
+     * canceled subscriptions without a requester, and other for a scheduled cancellation without a
+     * requester. Omitted otherwise. Value enum: "buyer", "merchant", "integration",
+     * "payment_failed", "other", "end_after_reached", "signup_order_refunded".
+     * previous_attributes.cancellation_reason.anyOf[1] (Value): string. Why the subscription is
+     * canceled or scheduled to cancel. Uses signup_order_refunded when an automatic inventory
+     * refund fully refunds the signup order, end_after_reached when the automatic ending agreement
+     * is reached, cancellation_details.requested_by when recorded, payment_failed for other
+     * canceled subscriptions without a requester, and other for a scheduled cancellation without a
+     * requester. Omitted otherwise. Value enum: "buyer", "merchant", "integration",
+     * "payment_failed", "other", "end_after_reached", "signup_order_refunded".
+     * previous_attributes.cancellation_reason.anyOf[2] (Value): null.
+     * previous_attributes.checkout_session_id (Optional): string or null. ID of the checkout
+     * session that created this subscription. Null when the subscription was created directly or
+     * before Flint recorded this link. previous_attributes.checkout_session_id.anyOf[1] (Value):
+     * string. ID of the checkout session that created this subscription. Null when the
+     * subscription was created directly or before Flint recorded this link. Example:
+     * "cs_01KEZF7C004JRWFW43H037MQRN". previous_attributes.checkout_session_id.anyOf[2] (Value):
+     * null. previous_attributes.client_reference (Optional): string or null. The signup order's
+     * client_reference, copied when Flint creates the subscription. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * previous_attributes.client_reference.anyOf[1] (Value): string. The signup order's
+     * client_reference, copied when Flint creates the subscription. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * minLength: 1. maxLength: 255. previous_attributes.client_reference.anyOf[2] (Value): null.
+     * previous_attributes.completed_cycles (Optional): integer or null. Billing cycles charged so
+     * far, including cycles imported with `billing_start.completed_cycles`. The next renewal
+     * order's `subscription_cycle` is this number plus one.
+     * previous_attributes.completed_cycles.anyOf[1] (Value): integer. Billing cycles charged so
+     * far, including cycles imported with `billing_start.completed_cycles`. The next renewal
+     * order's `subscription_cycle` is this number plus one. Format: uint64. minimum: 0.
+     * previous_attributes.completed_cycles.anyOf[2] (Value): null.
+     * previous_attributes.contract_end_at (Optional): string or null. When the recorded contract
+     * term ends. Does not move when the subscription pauses or changes plan. Flint does not stop
+     * the buyer from canceling earlier. previous_attributes.contract_end_at.anyOf[1] (Value):
+     * string. When the recorded contract term ends. Does not move when the subscription pauses or
+     * changes plan. Flint does not stop the buyer from canceling earlier. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z". previous_attributes.contract_end_at.anyOf[2] (Value): null.
+     * previous_attributes.contract_start_at (Optional): string or null. When the recorded contract
+     * term started. Does not move when the subscription pauses or changes plan.
+     * previous_attributes.contract_start_at.anyOf[1] (Value): string. When the recorded contract
+     * term started. Does not move when the subscription pauses or changes plan. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z". previous_attributes.contract_start_at.anyOf[2] (Value):
+     * null. previous_attributes.created_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
+     * null. previous_attributes.current_period_end_at (Optional): string or null. RFC3339
+     * timestamp. previous_attributes.current_period_end_at.anyOf[1] (Value): string. RFC3339
+     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.current_period_end_at.anyOf[2] (Value): null.
+     * previous_attributes.current_period_start_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.current_period_start_at.anyOf[1] (Value): string. RFC3339 timestamp.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.current_period_start_at.anyOf[2] (Value): null.
+     * previous_attributes.customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes}
+     * or null. Present only when `expand` includes `customer`; `null` when expanded and there is
+     * no related customer. previous_attributes.customer.anyOf[1] (Value): {@link
+     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
+     * null. previous_attributes.customer_id (Optional): string or null. The customer this
+     * subscription bills. previous_attributes.customer_id.anyOf[1] (Value): string. The customer
+     * this subscription bills. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     * previous_attributes.customer_id.anyOf[2] (Value): null.
+     * previous_attributes.deliveries_per_period (Optional): integer or null. Deliveries paid for
+     * by one billing period, from 1 to 24. One when no separate delivery cadence is set. Prices of
+     * lines that ship are per delivery. previous_attributes.deliveries_per_period.anyOf[1]
+     * (Value): integer. Deliveries paid for by one billing period, from 1 to 24. One when no
+     * separate delivery cadence is set. Prices of lines that ship are per delivery. Format: int32.
+     * minimum: 1. maximum: 24. previous_attributes.deliveries_per_period.anyOf[2] (Value): null.
+     * previous_attributes.delivery (Optional): {@link SubscriptionDeliveryPreviousAttributes} or
+     * null. Saved delivery preference with the current delivery method display. Write responses
+     * use the same display as GET: fixed shipping reflects the current method configuration, and
+     * quoted shipping shows the last paid shipping amount when available.
+     * previous_attributes.delivery.anyOf[1] (Value): {@link
+     * SubscriptionDeliveryPreviousAttributes}. previous_attributes.delivery.anyOf[2] (Value):
+     * null. previous_attributes.delivery_hold (Optional): {@link
+     * SubscriptionDeliveryHoldPreviousAttributes} or null. Current delivery issue that blocks
+     * collection. Mutually exclusive with upcoming_delivery_hold.
+     * previous_attributes.delivery_hold.anyOf[1] (Value): {@link
+     * SubscriptionDeliveryHoldPreviousAttributes}. previous_attributes.delivery_hold.anyOf[2]
+     * (Value): null. previous_attributes.delivery_interval (Optional): string or null. Delivery
+     * cadence frozen from the plan. Null when no separate delivery cadence is set; one delivery is
+     * made per billing period. Value enum: "daily", "weekly", "monthly", "yearly", null.
+     * previous_attributes.delivery_interval.anyOf[1] (Value): string. Delivery cadence frozen from
+     * the plan. Null when no separate delivery cadence is set; one delivery is made per billing
+     * period. Value enum: "daily", "weekly", "monthly", "yearly", null.
+     * previous_attributes.delivery_interval.anyOf[2] (Value): null.
+     * previous_attributes.delivery_interval_count (Optional): integer or null. Number of delivery
+     * intervals between deliveries. Null when no separate delivery cadence is set.
+     * previous_attributes.delivery_interval_count.anyOf[1] (Value): integer. Number of delivery
+     * intervals between deliveries. Null when no separate delivery cadence is set. Format: int32.
+     * minimum: 1. previous_attributes.delivery_interval_count.anyOf[2] (Value): null.
+     * previous_attributes.early_termination_fee_money (Optional): {@link
+     * MoneyValuePreviousAttributes} or null. The fee in the recorded contract terms. Present
+     * whenever those terms include a fee. It applies only to a cancellation before
+     * contract_end_at. Flint never charges it. Later plan changes do not change this fee.
+     * previous_attributes.early_termination_fee_money.anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. previous_attributes.early_termination_fee_money.anyOf[2]
+     * (Value): null. previous_attributes.end_after (Optional): ({@link
+     * SubscriptionEndAfterPreviousAttributes} or null) or null. Recorded automatic end condition.
+     * Null when no automatic end is set. Cycles count charged billing periods, including imported
+     * completed_cycles. Pauses and skips do not use cycles. Already-paid prepaid deliveries
+     * continue on their shifted dates, even beyond the end date, and cancellation waits for the
+     * last remaining delivery. Skipping defers a delivery without consuming its entitlement.
+     * Ending never refunds. previous_attributes.end_after.anyOf[1] (Value): ({@link
+     * SubscriptionEndAfterPreviousAttributes} or null). Recorded automatic end condition. Null
+     * when no automatic end is set. Cycles count charged billing periods, including imported
+     * completed_cycles. Pauses and skips do not use cycles. Already-paid prepaid deliveries
+     * continue on their shifted dates, even beyond the end date, and cancellation waits for the
+     * last remaining delivery. Skipping defers a delivery without consuming its entitlement.
+     * Ending never refunds. previous_attributes.end_after.anyOf[1].anyOf[1] (Value): {@link
+     * SubscriptionEndAfterPreviousAttributes}. The subscription's automatic end condition,
+     * measured by charged billing cycles or a saved local calendar date.
+     * previous_attributes.end_after.anyOf[1].anyOf[2] (Value): null.
+     * previous_attributes.end_after.anyOf[2] (Value): null. previous_attributes.expires_at
+     * (Optional): string or null. Projected end under the current schedule and committed plan
+     * changes, including an earlier scheduled cancellation. A date limit preserves already-paid
+     * entitlement without requiring a future charge schedule. A reached cycle limit uses the last
+     * paid period end, or current_period_end_at when no paid history exists; that fallback
+     * includes any skip or pause extension. A cycle limit with cycles left needs a future charge
+     * schedule unless a known scheduled cancellation determines the end. Paid deliveries extend
+     * the end to the last paid delivery when it is later. An indefinite pause with paid deliveries
+     * owed makes the end unknown. Null when the end cannot be determined or the subscription is
+     * canceled. previous_attributes.expires_at.anyOf[1] (Value): string. Projected end under the
+     * current schedule and committed plan changes, including an earlier scheduled cancellation. A
+     * date limit preserves already-paid entitlement without requiring a future charge schedule. A
+     * reached cycle limit uses the last paid period end, or current_period_end_at when no paid
+     * history exists; that fallback includes any skip or pause extension. A cycle limit with
+     * cycles left needs a future charge schedule unless a known scheduled cancellation determines
+     * the end. Paid deliveries extend the end to the last paid delivery when it is later. An
+     * indefinite pause with paid deliveries owed makes the end unknown. Null when the end cannot
+     * be determined or the subscription is canceled. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.expires_at.anyOf[2] (Value): null.
+     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
+     * identifier for this resource in an external system.
+     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
+     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
+     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
+     * previous_attributes.gift_recipient (Optional): {@link
+     * SubscriptionGiftRecipientPreviousAttributes} or null. Who receives the gift, when this is a
+     * gift subscription. customer_id stays the purchaser. Flint clears it when the subscription
+     * ends and when the purchaser's data is erased. Null when the subscription isn't a gift.
+     * previous_attributes.gift_recipient.anyOf[1] (Value): {@link
+     * SubscriptionGiftRecipientPreviousAttributes}. previous_attributes.gift_recipient.anyOf[2]
+     * (Value): null. previous_attributes.idempotency_key (Optional): string or null. The
+     * Idempotency-Key of the request that created this resource. `null` when that request sent no
+     * key, Flint created the resource, the reader isn't the caller that created it (another app
+     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
+     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
+     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
+     * find a key that a replay returns as `null`, read the resource. Buyer sessions on routes
+     * shared with merchants get `null`. `/v1/me` responses do not include this field.
+     * previous_attributes.idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the
+     * request that created this resource. `null` when that request sent no key, Flint created the
+     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
+     * merchant reading an app's or buyer's record), or the caller that created an older record is
+     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
+     * replayed responses and webhook events, can return `null`. To find a key that a replay
+     * returns as `null`, read the resource. Buyer sessions on routes shared with merchants get
+     * `null`. `/v1/me` responses do not include this field.
+     * previous_attributes.idempotency_key.anyOf[2] (Value): null.
+     * previous_attributes.inventory_wait (Optional): {@link
+     * SubscriptionInventoryWaitPreviousAttributes} or null. Renewal or prepaid delivery waiting
+     * for stock. Buyers receive only started_at. previous_attributes.inventory_wait.anyOf[1]
+     * (Value): {@link SubscriptionInventoryWaitPreviousAttributes}.
+     * previous_attributes.inventory_wait.anyOf[2] (Value): null.
+     * previous_attributes.is_awaiting_billing_schedule (Optional): boolean or null. True while an
+     * active or trialing subscription on an external billing schedule has no next billing date.
+     * previous_attributes.is_awaiting_billing_schedule.anyOf[1] (Value): boolean. True while an
+     * active or trialing subscription on an external billing schedule has no next billing date.
+     * previous_attributes.is_awaiting_billing_schedule.anyOf[2] (Value): null.
+     * previous_attributes.last_payment_error (Optional): {@link
+     * PaymentErrorSummaryPreviousAttributes} or null. Latest renewal payment failure while
+     * past_due. Omitted when the failed payment used a previous saved card. Buyer responses omit
+     * merchant remediation and sensitive decline signals.
+     * previous_attributes.last_payment_error.anyOf[1] (Value): {@link
+     * PaymentErrorSummaryPreviousAttributes}. previous_attributes.last_payment_error.anyOf[2]
+     * (Value): null. previous_attributes.line_items (Optional): Array of {@link
+     * SubscriptionLineItemPreviousAttributes} or null. What each renewal bills. Plan edits do not
+     * change it. Adding, changing or swapping a line takes that variant's current catalog price,
+     * which then stays until the line changes again. previous_attributes.line_items.anyOf[1]
+     * (Value): Array of {@link SubscriptionLineItemPreviousAttributes}. What each renewal bills.
+     * Plan edits do not change it. Adding, changing or swapping a line takes that variant's
+     * current catalog price, which then stays until the line changes again.
+     * previous_attributes.line_items.anyOf[1][] (Value): {@link
+     * SubscriptionLineItemPreviousAttributes}. previous_attributes.line_items.anyOf[2] (Value):
+     * null. previous_attributes.merchant_id (Optional): string or null. ID of the merchant this
+     * resource belongs to. previous_attributes.merchant_id.anyOf[1] (Value): string. ID of the
+     * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
+     * (Optional): {@link MetadataMap} or null. Stored caller-owned key-value data. See
+     * `MetadataInput` for key, value, and size rules. previous_attributes.metadata.anyOf[1]
+     * (Value): {@link MetadataMap}. previous_attributes.metadata.anyOf[2] (Value): null.
+     * previous_attributes.missed_billing_at (Optional): string or null. The billing date whose
+     * payment failed, as an RFC3339 timestamp. Present only while status is past_due.
+     * previous_attributes.missed_billing_at.anyOf[1] (Value): string. The billing date whose
+     * payment failed, as an RFC3339 timestamp. Present only while status is past_due. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.missed_billing_at.anyOf[2]
+     * (Value): null. previous_attributes.next_billing_at (Optional): string or null. When Flint
+     * next starts a scheduled renewal charge, as an RFC3339 timestamp. Present only while a
+     * trialing or active subscription has a billing date and isn't set to cancel at the end of its
+     * period. Absent when no renewal is scheduled: a subscription in its final billing cycle ends
+     * at expires_at, a paused subscription resumes at scheduled_resume_at, a past_due one reports
+     * the failed billing date in missed_billing_at and retries at next_retry_at, an incomplete one
+     * retries at next_retry_at, a scheduled start begins at starts_at, one set to cancel ends at
+     * scheduled_cancel_at, and an external schedule awaiting a date reports
+     * is_awaiting_billing_schedule. previous_attributes.next_billing_at.anyOf[1] (Value): string.
+     * When Flint next starts a scheduled renewal charge, as an RFC3339 timestamp. Present only
+     * while a trialing or active subscription has a billing date and isn't set to cancel at the
+     * end of its period. Absent when no renewal is scheduled: a subscription in its final billing
+     * cycle ends at expires_at, a paused subscription resumes at scheduled_resume_at, a past_due
+     * one reports the failed billing date in missed_billing_at and retries at next_retry_at, an
+     * incomplete one retries at next_retry_at, a scheduled start begins at starts_at, one set to
+     * cancel ends at scheduled_cancel_at, and an external schedule awaiting a date reports
+     * is_awaiting_billing_schedule. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.next_billing_at.anyOf[2] (Value): null.
+     * previous_attributes.next_delivery_at (Optional): string or null. When the next prepaid
+     * delivery order is due, shifted by a timed pause. Null when the subscription has an
+     * indefinite pause, no delivery is scheduled, or the subscription is canceled.
+     * previous_attributes.next_delivery_at.anyOf[1] (Value): string. When the next prepaid
+     * delivery order is due, shifted by a timed pause. Null when the subscription has an
+     * indefinite pause, no delivery is scheduled, or the subscription is canceled. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.next_delivery_at.anyOf[2]
+     * (Value): null. previous_attributes.next_retry_at (Optional): string or null. When Flint next
+     * retries billing automatically: a failed payment's retry, a first payment's retry, a short
+     * retry after a temporary issue, or a retry after a Flint review or restriction (see
+     * billing_hold). Null when no automatic retry is scheduled.
+     * previous_attributes.next_retry_at.anyOf[1] (Value): string. When Flint next retries billing
+     * automatically: a failed payment's retry, a first payment's retry, a short retry after a
+     * temporary issue, or a retry after a Flint review or restriction (see billing_hold). Null
+     * when no automatic retry is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.next_retry_at.anyOf[2] (Value): null.
+     * previous_attributes.open_renewal_order_id (Optional): string or null. ID of the latest paid
+     * subscription order whose shipment has not been dispatched, including a signup order created
+     * by subscription billing. The order keeps its committed delivery destination after preference
+     * changes and cancellation. Absent when no such order exists.
+     * previous_attributes.open_renewal_order_id.anyOf[1] (Value): string. ID of the latest paid
+     * subscription order whose shipment has not been dispatched, including a signup order created
+     * by subscription billing. The order keeps its committed delivery destination after preference
+     * changes and cancellation. Absent when no such order exists. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.open_renewal_order_id.anyOf[2]
+     * (Value): null. previous_attributes.outstanding_money (Optional): {@link
+     * MoneyValuePreviousAttributes} or null. Unpaid balance of the failed renewal order, including
+     * tax, shipping and discounts, after payments and credits. Present only while status is
+     * past_due and a positive balance remains. previous_attributes.outstanding_money.anyOf[1]
+     * (Value): {@link MoneyValuePreviousAttributes}.
+     * previous_attributes.outstanding_money.anyOf[2] (Value): null.
+     * previous_attributes.pause_reason (Optional): string or null. Why the subscription is paused:
+     * merchant for a pause made with your API key or dashboard, buyer for the buyer's own pause,
+     * delivery_action_required for a pause during or after a delivery hold, and payment_failed
+     * when renewal payment retries ran out and your dunning settings pause the subscription.
+     * Omitted when the subscription is not paused. Value enum: "buyer",
+     * "delivery_action_required", "merchant", "payment_failed".
+     * previous_attributes.pause_reason.anyOf[1] (Value): string. Why the subscription is paused:
+     * merchant for a pause made with your API key or dashboard, buyer for the buyer's own pause,
+     * delivery_action_required for a pause during or after a delivery hold, and payment_failed
+     * when renewal payment retries ran out and your dunning settings pause the subscription.
+     * Omitted when the subscription is not paused. Value enum: "buyer",
+     * "delivery_action_required", "merchant", "payment_failed".
+     * previous_attributes.pause_reason.anyOf[2] (Value): null. previous_attributes.paused_at
+     * (Optional): string or null. RFC3339 timestamp. previous_attributes.paused_at.anyOf[1]
+     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.paused_at.anyOf[2] (Value): null.
+     * previous_attributes.paused_delivery_hold (Optional): {@link
+     * SubscriptionPausedDeliveryHoldPreviousAttributes} or null. The delivery hold that expired
+     * and paused the subscription. Null when no stored expiry reason exists, including a manual
+     * pause during an active hold, or the subscription is no longer paused for delivery action.
+     * previous_attributes.paused_delivery_hold.anyOf[1] (Value): {@link
+     * SubscriptionPausedDeliveryHoldPreviousAttributes}.
+     * previous_attributes.paused_delivery_hold.anyOf[2] (Value): null.
+     * previous_attributes.payment_link_id (Optional): string or null. The payment link that
+     * started this subscription, when there was one. previous_attributes.payment_link_id.anyOf[1]
+     * (Value): string. The payment link that started this subscription, when there was one.
+     * Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM". previous_attributes.payment_link_id.anyOf[2]
+     * (Value): null. previous_attributes.payment_method (Optional): {@link
+     * ExpandedPaymentMethodSummaryPreviousAttributes} or null. Present only when `expand` includes
+     * `payment_method`; `null` when expanded and there is no related payment method.
+     * previous_attributes.payment_method.anyOf[1] (Value): {@link
+     * ExpandedPaymentMethodSummaryPreviousAttributes}. previous_attributes.payment_method.anyOf[2]
+     * (Value): null. previous_attributes.payment_method_due_at (Optional): string or null. First
+     * charge boundary while no card is bound: the later of trial_end_at and next_billing_at during
+     * a trial, or the next billing date for an imported period, even when that cycle's charge is
+     * zero. Recomputed when the schedule changes. A trial still without a card at its boundary
+     * cancels without an order or payment attempt. At that boundary, an imported subscription with
+     * a positive charge that still has no card enters its normal dunning schedule without a
+     * payment attempt. For an imported subscription, a zero charge completes the renewal without a
+     * card and the deadline advances to the following boundary. Null when a card is bound,
+     * collection is not scheduled (paused, canceled, or set to cancel at period end), an active or
+     * trialing subscription is in its final end_after cycle, or an external schedule has no known
+     * boundary. previous_attributes.payment_method_due_at.anyOf[1] (Value): string. First charge
+     * boundary while no card is bound: the later of trial_end_at and next_billing_at during a
+     * trial, or the next billing date for an imported period, even when that cycle's charge is
+     * zero. Recomputed when the schedule changes. A trial still without a card at its boundary
+     * cancels without an order or payment attempt. At that boundary, an imported subscription with
+     * a positive charge that still has no card enters its normal dunning schedule without a
+     * payment attempt. For an imported subscription, a zero charge completes the renewal without a
+     * card and the deadline advances to the following boundary. Null when a card is bound,
+     * collection is not scheduled (paused, canceled, or set to cancel at period end), an active or
+     * trialing subscription is in its final end_after cycle, or an external schedule has no known
+     * boundary. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.payment_method_due_at.anyOf[2] (Value): null.
+     * previous_attributes.payment_method_id (Optional): string or null. Saved payment method used
+     * for renewal charges. Null when no card is bound. Bind a card to this subscription with
+     * PATCH; changing the customer's default alone does not bind it.
+     * previous_attributes.payment_method_id.anyOf[1] (Value): string. Saved payment method used
+     * for renewal charges. Null when no card is bound. Bind a card to this subscription with
+     * PATCH; changing the customer's default alone does not bind it. Example:
+     * "pm_01KEZF7C0034B248TXXE4NXYFZ". previous_attributes.payment_method_id.anyOf[2] (Value):
+     * null. previous_attributes.platform_fee_rule (Optional): {@link
+     * PlatformFeeRulePreviousAttributes} or null. The active platform fee rule for the
+     * subscription. previous_attributes.platform_fee_rule.anyOf[1] (Value): {@link
+     * PlatformFeeRulePreviousAttributes}. previous_attributes.platform_fee_rule.anyOf[2] (Value):
+     * null. previous_attributes.promotions (Optional): Array of {@link
+     * SubscriptionPromotionPreviousAttributes} or null. Recurring promotions applying to the next
+     * charged cycle. Scheduled attachments are listed in scheduled_promotions. Empty when none
+     * apply; signup-only and exhausted promotions are excluded.
+     * previous_attributes.promotions.anyOf[1] (Value): Array of {@link
+     * SubscriptionPromotionPreviousAttributes}. Recurring promotions applying to the next charged
+     * cycle. Scheduled attachments are listed in scheduled_promotions. Empty when none apply;
+     * signup-only and exhausted promotions are excluded. previous_attributes.promotions.anyOf[1][]
+     * (Value): {@link SubscriptionPromotionPreviousAttributes}.
+     * previous_attributes.promotions.anyOf[2] (Value): null.
+     * previous_attributes.prorate_first_period (Optional): boolean or null. Whether this
+     * subscription was created to prorate its first anchored paid period. Set at creation and
+     * never changes; starting on the anchor day still bills a normal full period.
+     * previous_attributes.prorate_first_period.anyOf[1] (Value): boolean. Whether this
+     * subscription was created to prorate its first anchored paid period. Set at creation and
+     * never changes; starting on the anchor day still bills a normal full period.
+     * previous_attributes.prorate_first_period.anyOf[2] (Value): null.
+     * previous_attributes.recurring_subtotal_money (Optional): {@link
+     * MoneyValuePreviousAttributes} or null. What one billing period's items cost before
+     * discounts, shipping, and tax: each line's price with modifiers, times quantity. It changes
+     * when items, quantity, or the plan change; editing the plan doesn't change it. For the next
+     * charge, use a subscription preview in next_renewal mode. `null` when a cancellation succeeds
+     * but Flint couldn't load the billing snapshot afterward, so the cancel response returns it as
+     * null. Retrieve the subscription again to get it.
+     * previous_attributes.recurring_subtotal_money.anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. previous_attributes.recurring_subtotal_money.anyOf[2]
+     * (Value): null. previous_attributes.remaining_cycles (Optional): integer or null. Charges
+     * left for a cycle limit, bounded by an earlier scheduled cancellation. Null when there is no
+     * cycle limit or the subscription is canceled. previous_attributes.remaining_cycles.anyOf[1]
+     * (Value): integer. Charges left for a cycle limit, bounded by an earlier scheduled
+     * cancellation. Null when there is no cycle limit or the subscription is canceled. Format:
+     * uint64. minimum: 0. previous_attributes.remaining_cycles.anyOf[2] (Value): null.
+     * previous_attributes.remaining_prepaid_deliveries (Optional): integer or null. Paid
+     * deliveries whose delivery order Flint hasn't created yet. A paid period starts with
+     * deliveries_per_period minus one. When delivery_hold is present and this count is positive,
+     * fixing delivery releases an already-paid delivery with shipping waived and no new charge. A
+     * next_renewal preview still estimates the next paid billing cycle. Skips, holds, and pauses
+     * consume none. Frozen on cancellation. An automatic refund after customer deletion can cover
+     * prepaid deliveries from a charge Flint was still recording when the subscription was
+     * canceled. previous_attributes.remaining_prepaid_deliveries.anyOf[1] (Value): integer. Paid
+     * deliveries whose delivery order Flint hasn't created yet. A paid period starts with
+     * deliveries_per_period minus one. When delivery_hold is present and this count is positive,
+     * fixing delivery releases an already-paid delivery with shipping waived and no new charge. A
+     * next_renewal preview still estimates the next paid billing cycle. Skips, holds, and pauses
+     * consume none. Frozen on cancellation. An automatic refund after customer deletion can cover
+     * prepaid deliveries from a charge Flint was still recording when the subscription was
+     * canceled. Format: int32. minimum: 0. maximum: 23.
+     * previous_attributes.remaining_prepaid_deliveries.anyOf[2] (Value): null.
+     * previous_attributes.resume_requested_at (Optional): string or null. When Flint accepted a
+     * pending resume request. Set only while paused with a resume Flint has not applied yet.
+     * Clears when Flint resumes the subscription or refuses the request. `null` when the
+     * subscription isn't paused or no resume request is pending.
+     * previous_attributes.resume_requested_at.anyOf[1] (Value): string. When Flint accepted a
+     * pending resume request. Set only while paused with a resume Flint has not applied yet.
+     * Clears when Flint resumes the subscription or refuses the request. `null` when the
+     * subscription isn't paused or no resume request is pending. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.resume_requested_at.anyOf[2] (Value): null.
+     * previous_attributes.scheduled_cancel_at (Optional): string or null. When the scheduled
+     * cancellation takes effect. This is trial_end_at while trialing, current_period_end_at while
+     * active, or the automatic retry date that the cancellation replaced while past_due. Paid
+     * deliveries extend it to the last paid delivery when it is later. Null when
+     * cancel_at_period_end is false or no cancellation time is available.
+     * previous_attributes.scheduled_cancel_at.anyOf[1] (Value): string. When the scheduled
+     * cancellation takes effect. This is trial_end_at while trialing, current_period_end_at while
+     * active, or the automatic retry date that the cancellation replaced while past_due. Paid
+     * deliveries extend it to the last paid delivery when it is later. Null when
+     * cancel_at_period_end is false or no cancellation time is available. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z". previous_attributes.scheduled_cancel_at.anyOf[2] (Value):
+     * null. previous_attributes.scheduled_plan_change (Optional): {@link
+     * SubscriptionScheduledPlanChangePreviousAttributes} or null. Frozen target terms for the next
+     * charged renewal. Null when no plan change is scheduled. Cancel with scheduled_plan_change:
+     * null on PATCH; replace through change-plan.
+     * previous_attributes.scheduled_plan_change.anyOf[1] (Value): {@link
+     * SubscriptionScheduledPlanChangePreviousAttributes}.
+     * previous_attributes.scheduled_plan_change.anyOf[2] (Value): null.
+     * previous_attributes.scheduled_promotions (Optional): Array of {@link
+     * SubscriptionPromotionPreviousAttributes} or null. Attached promotions whose first_cycle is
+     * after the next charged cycle, completed_cycles + 1. Always present; empty when no promotions
+     * are scheduled. previous_attributes.scheduled_promotions.anyOf[1] (Value): Array of {@link
+     * SubscriptionPromotionPreviousAttributes}. Attached promotions whose first_cycle is after the
+     * next charged cycle, completed_cycles + 1. Always present; empty when no promotions are
+     * scheduled. previous_attributes.scheduled_promotions.anyOf[1][] (Value): {@link
+     * SubscriptionPromotionPreviousAttributes}. previous_attributes.scheduled_promotions.anyOf[2]
+     * (Value): null. previous_attributes.scheduled_resume_at (Optional): string or null. When a
+     * pause with a length (pause_duration_cycles) resumes on its own: that many delivery intervals
+     * after paused_at on a prepaid subscription, or billing intervals otherwise. Null when the
+     * subscription is not paused or the pause has no length, such as a pause until you resume it
+     * or the pause Flint starts when a delivery hold runs out.
+     * previous_attributes.scheduled_resume_at.anyOf[1] (Value): string. When a pause with a length
+     * (pause_duration_cycles) resumes on its own: that many delivery intervals after paused_at on
+     * a prepaid subscription, or billing intervals otherwise. Null when the subscription is not
+     * paused or the pause has no length, such as a pause until you resume it or the pause Flint
+     * starts when a delivery hold runs out. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.scheduled_resume_at.anyOf[2] (Value): null.
+     * previous_attributes.service_location (Optional): {@link
+     * SubscriptionServiceLocationPreviousAttributes} or null. Omitted for a checkout session
+     * credential that doesn't act for the customer the buyer verified.
+     * previous_attributes.service_location.anyOf[1] (Value): {@link
+     * SubscriptionServiceLocationPreviousAttributes}.
+     * previous_attributes.service_location.anyOf[2] (Value): null. previous_attributes.starts_at
+     * (Optional): string or null. When a scheduled start's first billing period begins. Present
+     * only until that first payment succeeds. previous_attributes.starts_at.anyOf[1] (Value):
+     * string. When a scheduled start's first billing period begins. Present only until that first
+     * payment succeeds. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.starts_at.anyOf[2] (Value): null. previous_attributes.status (Optional):
+     * string or null. Where the subscription is in its lifecycle. Each value says what it means.
+     * Value enum: "trialing", "active", "paused", "past_due", "canceled", "incomplete",
+     * "scheduled". previous_attributes.status.anyOf[1] (Value): string. Where the subscription is
+     * in its lifecycle. Each value says what it means. Value enum: "trialing", "active", "paused",
+     * "past_due", "canceled", "incomplete", "scheduled". previous_attributes.status.anyOf[2]
+     * (Value): null. previous_attributes.subscription_id (Optional): string or null. Stable
+     * identifier of the subscription. previous_attributes.subscription_id.anyOf[1] (Value):
+     * string. Stable identifier of the subscription. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     * previous_attributes.subscription_id.anyOf[2] (Value): null.
+     * previous_attributes.subscription_plan (Optional): {@link
+     * ExpandedSubscriptionPlanSummaryPreviousAttributes} or null. Present only when `expand`
+     * includes `subscription_plan`; `null` when expanded and there is no related subscription
+     * plan. previous_attributes.subscription_plan.anyOf[1] (Value): {@link
+     * ExpandedSubscriptionPlanSummaryPreviousAttributes}.
+     * previous_attributes.subscription_plan.anyOf[2] (Value): null.
+     * previous_attributes.subscription_plan_id (Optional): string or null. Subscription plan ID.
+     * Omitted when terms_type is subscription_offer.
+     * previous_attributes.subscription_plan_id.anyOf[1] (Value): string. Subscription plan ID.
+     * Omitted when terms_type is subscription_offer. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
+     * previous_attributes.subscription_plan_id.anyOf[2] (Value): null.
+     * previous_attributes.supported_actions (Optional): Array of string or null. Merchant actions
+     * allowed by the subscription's state. A route can still refuse a listed action for a
+     * transient reason, such as a renewal already in progress, with its own error. Always present
+     * with merchant credentials. [] enum: "cancel", "pause", "resume", "skip_cycle", "renew",
+     * "change_plan", "change_quantity". previous_attributes.supported_actions.anyOf[1] (Value):
+     * Array of string. Merchant actions allowed by the subscription's state. A route can still
+     * refuse a listed action for a transient reason, such as a renewal already in progress, with
+     * its own error. Always present with merchant credentials. [] enum: "cancel", "pause",
+     * "resume", "skip_cycle", "renew", "change_plan", "change_quantity".
+     * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "cancel",
+     * "pause", "resume", "skip_cycle", "renew", "change_plan", "change_quantity".
+     * previous_attributes.supported_actions.anyOf[2] (Value): null. previous_attributes.tax
+     * (Optional): {@link SubscriptionTaxPreviousAttributes} or null. The tax the subscription's
+     * renewal, setup fee and plan change orders use. `null` when they follow `tax.default_enabled`
+     * and `tax.default_calculation` from your settings. Returned only to merchant credentials;
+     * omitted for buyer credentials. Always present with merchant credentials.
+     * previous_attributes.tax.anyOf[1] (Value): {@link SubscriptionTaxPreviousAttributes}.
+     * previous_attributes.tax.anyOf[2] (Value): null. previous_attributes.terms_type (Optional):
+     * string or null. Terms come from the subscription plan in subscription_plan_id, or from
+     * subscription offers identified on each offer line by subscription_offer_id. Value enum:
+     * "subscription_plan", "subscription_offer". previous_attributes.terms_type.anyOf[1] (Value):
+     * string. Terms come from the subscription plan in subscription_plan_id, or from subscription
+     * offers identified on each offer line by subscription_offer_id. Value enum:
+     * "subscription_plan", "subscription_offer". previous_attributes.terms_type.anyOf[2] (Value):
+     * null. previous_attributes.test_clock_id (Optional): string or null. ID of the test clock the
+     * subscription's customer was created on. The subscription bills at the clock's time. Present
+     * only when the customer is on a test clock. Included only in merchant responses and omitted
+     * from buyer responses. previous_attributes.test_clock_id.anyOf[1] (Value): string. ID of the
+     * test clock the subscription's customer was created on. The subscription bills at the clock's
+     * time. Present only when the customer is on a test clock. Included only in merchant responses
+     * and omitted from buyer responses. Example: "tclk_01KEZF7C00J8YBNPS7XJ5FG5ZZ".
+     * previous_attributes.test_clock_id.anyOf[2] (Value): null. previous_attributes.trial_end_at
+     * (Optional): string or null. RFC3339 timestamp. previous_attributes.trial_end_at.anyOf[1]
+     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.trial_end_at.anyOf[2] (Value): null.
+     * previous_attributes.upcoming_delivery_hold (Optional): {@link
+     * SubscriptionUpcomingDeliveryHoldPreviousAttributes} or null. Delivery issue forecast for the
+     * next renewal at renewal_at. Mutually exclusive with delivery_hold.
+     * previous_attributes.upcoming_delivery_hold.anyOf[1] (Value): {@link
+     * SubscriptionUpcomingDeliveryHoldPreviousAttributes}.
+     * previous_attributes.upcoming_delivery_hold.anyOf[2] (Value): null.
+     * previous_attributes.updated_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value):
+     * null. previous_attributes.version (Optional): integer or null. Goes up with every change to
+     * the subscription, including renewals and other changes Flint makes. Send it as
+     * `expected_version` to apply an update only if nothing changed.
+     * previous_attributes.version.anyOf[1] (Value): integer. Goes up with every change to the
+     * subscription, including renewals and other changes Flint makes. Send it as
+     * `expected_version` to apply an update only if nothing changed. Format: uint64. minimum: 0.
+     * previous_attributes.version.anyOf[2] (Value): null.
+     */
+    "data"?: {
+        /**
+         * Who caused this event, captured when the change commits. Omitted when the event predates
+         * actor attribution or attribution is unavailable. Who performed a return action: a buyer,
+         * merchant, integration, or the system, with an optional ID.
+         */
+        "actor"?: ReturnActor;
+        /** The resource snapshot, without expansions. Webhooks omit no additional fields. */
+        "object": WebhookSubscription;
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. billing_anchor_day (Optional): integer or null.
+         * UTC day of the month used for monthly and yearly billing. Applies only to Flint-owned
+         * schedules. billing_anchor_day.anyOf[1] (Value): integer. UTC day of the month used for
+         * monthly and yearly billing. Applies only to Flint-owned schedules. Format: int32.
+         * minimum: 1. maximum: 31. billing_anchor_day.anyOf[2] (Value): null. billing_hold
+         * (Optional): {@link SubscriptionBillingHoldPreviousAttributes} or null. Why billing is
+         * delayed, and since when. Not a card decline: payment recovery hasn't started. When Flint
+         * retries on its own, next_retry_at holds the time. A short automatic retry after a
+         * temporary issue is not a billing hold: the subscription keeps its status, with
+         * next_retry_at set. Cleared when billing succeeds, the schedule is replaced, the
+         * subscription is paused or canceled, or a card decline starts payment recovery.
+         * Customer-session responses use a separate billing_hold shape with a buyer-safe reason.
+         * billing_hold.anyOf[1] (Value): {@link SubscriptionBillingHoldPreviousAttributes}.
+         * billing_hold.anyOf[2] (Value): null. billing_interval (Optional): string or null. How
+         * often the subscription bills now. Read with billing_interval_count: monthly with a count
+         * of 3 bills quarterly. A change applies from the next renewal that has not been paid;
+         * next_billing_at does not move. Value enum: "daily", "weekly", "monthly", "yearly".
+         * billing_interval.anyOf[1] (Value): string. How often the subscription bills now. Read
+         * with billing_interval_count: monthly with a count of 3 bills quarterly. A change applies
+         * from the next renewal that has not been paid; next_billing_at does not move. Value enum:
+         * "daily", "weekly", "monthly", "yearly". billing_interval.anyOf[2] (Value): null.
+         * billing_interval_count (Optional): integer or null. Number of billing_interval units
+         * between charges. Changes with billing_interval. billing_interval_count.anyOf[1] (Value):
+         * integer. Number of billing_interval units between charges. Changes with
+         * billing_interval. Format: int32. billing_interval_count.anyOf[2] (Value): null.
+         * billing_interval_options (Optional): Array of {@link
+         * SubscriptionIntervalOptionPreviousAttributes} or null. Billing interval and count pairs
+         * the subscription can switch to. For a subscription on a plan, they follow the plan's
+         * current billing_interval_options. A subscription that came from an offer keeps the pairs
+         * the offer had at signup. Prices of lines that ship are per delivery. Each option charges
+         * for all deliveries in its period. Changing the interval does not change the per-delivery
+         * price. billing_interval_options.anyOf[1] (Value): Array of {@link
+         * SubscriptionIntervalOptionPreviousAttributes}. Billing interval and count pairs the
+         * subscription can switch to. For a subscription on a plan, they follow the plan's current
+         * billing_interval_options. A subscription that came from an offer keeps the pairs the
+         * offer had at signup. Prices of lines that ship are per delivery. Each option charges for
+         * all deliveries in its period. Changing the interval does not change the per-delivery
+         * price. maxItems: 12. uniqueItems: true. billing_interval_options.anyOf[1][] (Value):
+         * {@link SubscriptionIntervalOptionPreviousAttributes}. billing_interval_options.anyOf[2]
+         * (Value): null. billing_schedule_owner (Optional): string or null. Who supplies billing
+         * dates: flint advances the schedule after each paid renewal; external uses dates you
+         * supply. Change it with billing_schedule on PATCH /v1/subscriptions/{subscription_id}.
+         * Value enum: "flint", "external". billing_schedule_owner.anyOf[1] (Value): string. Who
+         * supplies billing dates: flint advances the schedule after each paid renewal; external
+         * uses dates you supply. Change it with billing_schedule on PATCH
+         * /v1/subscriptions/{subscription_id}. Value enum: "flint", "external".
+         * billing_schedule_owner.anyOf[2] (Value): null. billing_schedule_waiting_started_at
+         * (Optional): string or null. RFC3339 timestamp.
+         * billing_schedule_waiting_started_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". billing_schedule_waiting_started_at.anyOf[2]
+         * (Value): null. cancel_at_period_end (Optional): boolean or null. True when the
+         * subscription is scheduled to cancel at scheduled_cancel_at. Schedule with POST
+         * /v1/subscriptions/{subscription_id}/cancel; undo with PATCH and cancel_at_period_end
+         * false. cancel_at_period_end.anyOf[1] (Value): boolean. True when the subscription is
+         * scheduled to cancel at scheduled_cancel_at. Schedule with POST
+         * /v1/subscriptions/{subscription_id}/cancel; undo with PATCH and cancel_at_period_end
+         * false. cancel_at_period_end.anyOf[2] (Value): null. canceled_at (Optional): string or
+         * null. RFC3339 timestamp. canceled_at.anyOf[1] (Value): string. RFC3339 timestamp.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z". canceled_at.anyOf[2] (Value): null.
+         * cancellation_details (Optional): {@link
+         * SubscriptionCancellationDetailsPreviousAttributes} or null. Who asked to cancel, when,
+         * and why. Present once a cancellation is requested, whether it takes effect at the end of
+         * the billing period or right away. Omitted when no one asked, and removed when a
+         * scheduled cancellation is undone. See cancellation_reason for voluntary and
+         * payment-related cancellations. cancellation_details.anyOf[1] (Value): {@link
+         * SubscriptionCancellationDetailsPreviousAttributes}. cancellation_details.anyOf[2]
+         * (Value): null. cancellation_reason (Optional): string or null. Why the subscription is
+         * canceled or scheduled to cancel. Uses signup_order_refunded when an automatic inventory
+         * refund fully refunds the signup order, end_after_reached when the automatic ending
+         * agreement is reached, cancellation_details.requested_by when recorded, payment_failed
+         * for other canceled subscriptions without a requester, and other for a scheduled
+         * cancellation without a requester. Omitted otherwise. Value enum: "buyer", "merchant",
+         * "integration", "payment_failed", "other", "end_after_reached", "signup_order_refunded".
+         * cancellation_reason.anyOf[1] (Value): string. Why the subscription is canceled or
+         * scheduled to cancel. Uses signup_order_refunded when an automatic inventory refund fully
+         * refunds the signup order, end_after_reached when the automatic ending agreement is
+         * reached, cancellation_details.requested_by when recorded, payment_failed for other
+         * canceled subscriptions without a requester, and other for a scheduled cancellation
+         * without a requester. Omitted otherwise. Value enum: "buyer", "merchant", "integration",
+         * "payment_failed", "other", "end_after_reached", "signup_order_refunded".
+         * cancellation_reason.anyOf[2] (Value): null. checkout_session_id (Optional): string or
+         * null. ID of the checkout session that created this subscription. Null when the
+         * subscription was created directly or before Flint recorded this link.
+         * checkout_session_id.anyOf[1] (Value): string. ID of the checkout session that created
+         * this subscription. Null when the subscription was created directly or before Flint
+         * recorded this link. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
+         * checkout_session_id.anyOf[2] (Value): null. client_reference (Optional): string or null.
+         * The signup order's client_reference, copied when Flint creates the subscription. Your
+         * server sets this reference when it creates the checkout session or order. For checkout
+         * started from a payment link or shop, the buyer's browser sets it. Treat a
+         * browser-supplied reference as a claim and verify it before using it to identify the
+         * buyer. `null` when no reference was set. Available only to merchant credentials and in
+         * webhooks. Always present with merchant credentials. client_reference.anyOf[1] (Value):
+         * string. The signup order's client_reference, copied when Flint creates the subscription.
+         * Your server sets this reference when it creates the checkout session or order. For
+         * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+         * browser-supplied reference as a claim and verify it before using it to identify the
+         * buyer. `null` when no reference was set. Available only to merchant credentials and in
+         * webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
+         * client_reference.anyOf[2] (Value): null. completed_cycles (Optional): integer or null.
+         * Billing cycles charged so far, including cycles imported with
+         * `billing_start.completed_cycles`. The next renewal order's `subscription_cycle` is this
+         * number plus one. completed_cycles.anyOf[1] (Value): integer. Billing cycles charged so
+         * far, including cycles imported with `billing_start.completed_cycles`. The next renewal
+         * order's `subscription_cycle` is this number plus one. Format: uint64. minimum: 0.
+         * completed_cycles.anyOf[2] (Value): null. contract_end_at (Optional): string or null.
+         * When the recorded contract term ends. Does not move when the subscription pauses or
+         * changes plan. Flint does not stop the buyer from canceling earlier.
+         * contract_end_at.anyOf[1] (Value): string. When the recorded contract term ends. Does not
+         * move when the subscription pauses or changes plan. Flint does not stop the buyer from
+         * canceling earlier. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * contract_end_at.anyOf[2] (Value): null. contract_start_at (Optional): string or null.
+         * When the recorded contract term started. Does not move when the subscription pauses or
+         * changes plan. contract_start_at.anyOf[1] (Value): string. When the recorded contract
+         * term started. Does not move when the subscription pauses or changes plan. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". contract_start_at.anyOf[2] (Value): null.
+         * created_at (Optional): string or null. RFC3339 timestamp. created_at.anyOf[1] (Value):
+         * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * created_at.anyOf[2] (Value): null. current_period_end_at (Optional): string or null.
+         * RFC3339 timestamp. current_period_end_at.anyOf[1] (Value): string. RFC3339 timestamp.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z". current_period_end_at.anyOf[2]
+         * (Value): null. current_period_start_at (Optional): string or null. RFC3339 timestamp.
+         * current_period_start_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". current_period_start_at.anyOf[2] (Value): null.
+         * customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes} or null. Present
+         * only when `expand` includes `customer`; `null` when expanded and there is no related
+         * customer. customer.anyOf[1] (Value): {@link ExpandedCustomerSummaryPreviousAttributes}.
+         * customer.anyOf[2] (Value): null. customer_id (Optional): string or null. The customer
+         * this subscription bills. customer_id.anyOf[1] (Value): string. The customer this
+         * subscription bills. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". customer_id.anyOf[2]
+         * (Value): null. deliveries_per_period (Optional): integer or null. Deliveries paid for by
+         * one billing period, from 1 to 24. One when no separate delivery cadence is set. Prices
+         * of lines that ship are per delivery. deliveries_per_period.anyOf[1] (Value): integer.
+         * Deliveries paid for by one billing period, from 1 to 24. One when no separate delivery
+         * cadence is set. Prices of lines that ship are per delivery. Format: int32. minimum: 1.
+         * maximum: 24. deliveries_per_period.anyOf[2] (Value): null. delivery (Optional): {@link
+         * SubscriptionDeliveryPreviousAttributes} or null. Saved delivery preference with the
+         * current delivery method display. Write responses use the same display as GET: fixed
+         * shipping reflects the current method configuration, and quoted shipping shows the last
+         * paid shipping amount when available. delivery.anyOf[1] (Value): {@link
+         * SubscriptionDeliveryPreviousAttributes}. delivery.anyOf[2] (Value): null. delivery_hold
+         * (Optional): {@link SubscriptionDeliveryHoldPreviousAttributes} or null. Current delivery
+         * issue that blocks collection. Mutually exclusive with upcoming_delivery_hold.
+         * delivery_hold.anyOf[1] (Value): {@link SubscriptionDeliveryHoldPreviousAttributes}.
+         * delivery_hold.anyOf[2] (Value): null. delivery_interval (Optional): string or null.
+         * Delivery cadence frozen from the plan. Null when no separate delivery cadence is set;
+         * one delivery is made per billing period. Value enum: "daily", "weekly", "monthly",
+         * "yearly", null. delivery_interval.anyOf[1] (Value): string. Delivery cadence frozen from
+         * the plan. Null when no separate delivery cadence is set; one delivery is made per
+         * billing period. Value enum: "daily", "weekly", "monthly", "yearly", null.
+         * delivery_interval.anyOf[2] (Value): null. delivery_interval_count (Optional): integer or
+         * null. Number of delivery intervals between deliveries. Null when no separate delivery
+         * cadence is set. delivery_interval_count.anyOf[1] (Value): integer. Number of delivery
+         * intervals between deliveries. Null when no separate delivery cadence is set. Format:
+         * int32. minimum: 1. delivery_interval_count.anyOf[2] (Value): null.
+         * early_termination_fee_money (Optional): {@link MoneyValuePreviousAttributes} or null.
+         * The fee in the recorded contract terms. Present whenever those terms include a fee. It
+         * applies only to a cancellation before contract_end_at. Flint never charges it. Later
+         * plan changes do not change this fee. early_termination_fee_money.anyOf[1] (Value):
+         * {@link MoneyValuePreviousAttributes}. early_termination_fee_money.anyOf[2] (Value):
+         * null. end_after (Optional): ({@link SubscriptionEndAfterPreviousAttributes} or null) or
+         * null. Recorded automatic end condition. Null when no automatic end is set. Cycles count
+         * charged billing periods, including imported completed_cycles. Pauses and skips do not
+         * use cycles. Already-paid prepaid deliveries continue on their shifted dates, even beyond
+         * the end date, and cancellation waits for the last remaining delivery. Skipping defers a
+         * delivery without consuming its entitlement. Ending never refunds. end_after.anyOf[1]
+         * (Value): ({@link SubscriptionEndAfterPreviousAttributes} or null). Recorded automatic
+         * end condition. Null when no automatic end is set. Cycles count charged billing periods,
+         * including imported completed_cycles. Pauses and skips do not use cycles. Already-paid
+         * prepaid deliveries continue on their shifted dates, even beyond the end date, and
+         * cancellation waits for the last remaining delivery. Skipping defers a delivery without
+         * consuming its entitlement. Ending never refunds. end_after.anyOf[1].anyOf[1] (Value):
+         * {@link SubscriptionEndAfterPreviousAttributes}. The subscription's automatic end
+         * condition, measured by charged billing cycles or a saved local calendar date.
+         * end_after.anyOf[1].anyOf[2] (Value): null. end_after.anyOf[2] (Value): null. expires_at
+         * (Optional): string or null. Projected end under the current schedule and committed plan
+         * changes, including an earlier scheduled cancellation. A date limit preserves
+         * already-paid entitlement without requiring a future charge schedule. A reached cycle
+         * limit uses the last paid period end, or current_period_end_at when no paid history
+         * exists; that fallback includes any skip or pause extension. A cycle limit with cycles
+         * left needs a future charge schedule unless a known scheduled cancellation determines the
+         * end. Paid deliveries extend the end to the last paid delivery when it is later. An
+         * indefinite pause with paid deliveries owed makes the end unknown. Null when the end
+         * cannot be determined or the subscription is canceled. expires_at.anyOf[1] (Value):
+         * string. Projected end under the current schedule and committed plan changes, including
+         * an earlier scheduled cancellation. A date limit preserves already-paid entitlement
+         * without requiring a future charge schedule. A reached cycle limit uses the last paid
+         * period end, or current_period_end_at when no paid history exists; that fallback includes
+         * any skip or pause extension. A cycle limit with cycles left needs a future charge
+         * schedule unless a known scheduled cancellation determines the end. Paid deliveries
+         * extend the end to the last paid delivery when it is later. An indefinite pause with paid
+         * deliveries owed makes the end unknown. Null when the end cannot be determined or the
+         * subscription is canceled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * expires_at.anyOf[2] (Value): null. external_reference_id (Optional): string or null.
+         * Caller-owned identifier for this resource in an external system.
+         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
+         * resource in an external system. maxLength: 255. Example: "warehouse-1842".
+         * external_reference_id.anyOf[2] (Value): null. gift_recipient (Optional): {@link
+         * SubscriptionGiftRecipientPreviousAttributes} or null. Who receives the gift, when this
+         * is a gift subscription. customer_id stays the purchaser. Flint clears it when the
+         * subscription ends and when the purchaser's data is erased. Null when the subscription
+         * isn't a gift. gift_recipient.anyOf[1] (Value): {@link
+         * SubscriptionGiftRecipientPreviousAttributes}. gift_recipient.anyOf[2] (Value): null.
+         * idempotency_key (Optional): string or null. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
+         * merchants get `null`. `/v1/me` responses do not include this field.
+         * idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
+         * merchants get `null`. `/v1/me` responses do not include this field.
+         * idempotency_key.anyOf[2] (Value): null. inventory_wait (Optional): {@link
+         * SubscriptionInventoryWaitPreviousAttributes} or null. Renewal or prepaid delivery
+         * waiting for stock. Buyers receive only started_at. inventory_wait.anyOf[1] (Value):
+         * {@link SubscriptionInventoryWaitPreviousAttributes}. inventory_wait.anyOf[2] (Value):
+         * null. is_awaiting_billing_schedule (Optional): boolean or null. True while an active or
+         * trialing subscription on an external billing schedule has no next billing date.
+         * is_awaiting_billing_schedule.anyOf[1] (Value): boolean. True while an active or trialing
+         * subscription on an external billing schedule has no next billing date.
+         * is_awaiting_billing_schedule.anyOf[2] (Value): null. last_payment_error (Optional):
+         * {@link PaymentErrorSummaryPreviousAttributes} or null. Latest renewal payment failure
+         * while past_due. Omitted when the failed payment used a previous saved card. Buyer
+         * responses omit merchant remediation and sensitive decline signals.
+         * last_payment_error.anyOf[1] (Value): {@link PaymentErrorSummaryPreviousAttributes}.
+         * last_payment_error.anyOf[2] (Value): null. line_items (Optional): Array of {@link
+         * SubscriptionLineItemPreviousAttributes} or null. What each renewal bills. Plan edits do
+         * not change it. Adding, changing or swapping a line takes that variant's current catalog
+         * price, which then stays until the line changes again. line_items.anyOf[1] (Value): Array
+         * of {@link SubscriptionLineItemPreviousAttributes}. What each renewal bills. Plan edits
+         * do not change it. Adding, changing or swapping a line takes that variant's current
+         * catalog price, which then stays until the line changes again. line_items.anyOf[1][]
+         * (Value): {@link SubscriptionLineItemPreviousAttributes}. line_items.anyOf[2] (Value):
+         * null. merchant_id (Optional): string or null. ID of the merchant this resource belongs
+         * to. merchant_id.anyOf[1] (Value): string. ID of the merchant this resource belongs to.
+         * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. metadata
+         * (Optional): {@link MetadataMap} or null. Stored caller-owned key-value data. See
+         * `MetadataInput` for key, value, and size rules. metadata.anyOf[1] (Value): {@link
+         * MetadataMap}. metadata.anyOf[2] (Value): null. missed_billing_at (Optional): string or
+         * null. The billing date whose payment failed, as an RFC3339 timestamp. Present only while
+         * status is past_due. missed_billing_at.anyOf[1] (Value): string. The billing date whose
+         * payment failed, as an RFC3339 timestamp. Present only while status is past_due. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". missed_billing_at.anyOf[2] (Value): null.
+         * next_billing_at (Optional): string or null. When Flint next starts a scheduled renewal
+         * charge, as an RFC3339 timestamp. Present only while a trialing or active subscription
+         * has a billing date and isn't set to cancel at the end of its period. Absent when no
+         * renewal is scheduled: a subscription in its final billing cycle ends at expires_at, a
+         * paused subscription resumes at scheduled_resume_at, a past_due one reports the failed
+         * billing date in missed_billing_at and retries at next_retry_at, an incomplete one
+         * retries at next_retry_at, a scheduled start begins at starts_at, one set to cancel ends
+         * at scheduled_cancel_at, and an external schedule awaiting a date reports
+         * is_awaiting_billing_schedule. next_billing_at.anyOf[1] (Value): string. When Flint next
+         * starts a scheduled renewal charge, as an RFC3339 timestamp. Present only while a
+         * trialing or active subscription has a billing date and isn't set to cancel at the end of
+         * its period. Absent when no renewal is scheduled: a subscription in its final billing
+         * cycle ends at expires_at, a paused subscription resumes at scheduled_resume_at, a
+         * past_due one reports the failed billing date in missed_billing_at and retries at
+         * next_retry_at, an incomplete one retries at next_retry_at, a scheduled start begins at
+         * starts_at, one set to cancel ends at scheduled_cancel_at, and an external schedule
+         * awaiting a date reports is_awaiting_billing_schedule. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". next_billing_at.anyOf[2] (Value): null. next_delivery_at
+         * (Optional): string or null. When the next prepaid delivery order is due, shifted by a
+         * timed pause. Null when the subscription has an indefinite pause, no delivery is
+         * scheduled, or the subscription is canceled. next_delivery_at.anyOf[1] (Value): string.
+         * When the next prepaid delivery order is due, shifted by a timed pause. Null when the
+         * subscription has an indefinite pause, no delivery is scheduled, or the subscription is
+         * canceled. Format: date-time. Example: "2026-08-02T16:00:00Z". next_delivery_at.anyOf[2]
+         * (Value): null. next_retry_at (Optional): string or null. When Flint next retries billing
+         * automatically: a failed payment's retry, a first payment's retry, a short retry after a
+         * temporary issue, or a retry after a Flint review or restriction (see billing_hold). Null
+         * when no automatic retry is scheduled. next_retry_at.anyOf[1] (Value): string. When Flint
+         * next retries billing automatically: a failed payment's retry, a first payment's retry, a
+         * short retry after a temporary issue, or a retry after a Flint review or restriction (see
+         * billing_hold). Null when no automatic retry is scheduled. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". next_retry_at.anyOf[2] (Value): null. open_renewal_order_id
+         * (Optional): string or null. ID of the latest paid subscription order whose shipment has
+         * not been dispatched, including a signup order created by subscription billing. The order
+         * keeps its committed delivery destination after preference changes and cancellation.
+         * Absent when no such order exists. open_renewal_order_id.anyOf[1] (Value): string. ID of
+         * the latest paid subscription order whose shipment has not been dispatched, including a
+         * signup order created by subscription billing. The order keeps its committed delivery
+         * destination after preference changes and cancellation. Absent when no such order exists.
+         * Example: "ord_01KEZF7C0054GQKJ142A8X367A". open_renewal_order_id.anyOf[2] (Value): null.
+         * outstanding_money (Optional): {@link MoneyValuePreviousAttributes} or null. Unpaid
+         * balance of the failed renewal order, including tax, shipping and discounts, after
+         * payments and credits. Present only while status is past_due and a positive balance
+         * remains. outstanding_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+         * outstanding_money.anyOf[2] (Value): null. pause_reason (Optional): string or null. Why
+         * the subscription is paused: merchant for a pause made with your API key or dashboard,
+         * buyer for the buyer's own pause, delivery_action_required for a pause during or after a
+         * delivery hold, and payment_failed when renewal payment retries ran out and your dunning
+         * settings pause the subscription. Omitted when the subscription is not paused. Value
+         * enum: "buyer", "delivery_action_required", "merchant", "payment_failed".
+         * pause_reason.anyOf[1] (Value): string. Why the subscription is paused: merchant for a
+         * pause made with your API key or dashboard, buyer for the buyer's own pause,
+         * delivery_action_required for a pause during or after a delivery hold, and payment_failed
+         * when renewal payment retries ran out and your dunning settings pause the subscription.
+         * Omitted when the subscription is not paused. Value enum: "buyer",
+         * "delivery_action_required", "merchant", "payment_failed". pause_reason.anyOf[2] (Value):
+         * null. paused_at (Optional): string or null. RFC3339 timestamp. paused_at.anyOf[1]
+         * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * paused_at.anyOf[2] (Value): null. paused_delivery_hold (Optional): {@link
+         * SubscriptionPausedDeliveryHoldPreviousAttributes} or null. The delivery hold that
+         * expired and paused the subscription. Null when no stored expiry reason exists, including
+         * a manual pause during an active hold, or the subscription is no longer paused for
+         * delivery action. paused_delivery_hold.anyOf[1] (Value): {@link
+         * SubscriptionPausedDeliveryHoldPreviousAttributes}. paused_delivery_hold.anyOf[2]
+         * (Value): null. payment_link_id (Optional): string or null. The payment link that started
+         * this subscription, when there was one. payment_link_id.anyOf[1] (Value): string. The
+         * payment link that started this subscription, when there was one. Example:
+         * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". payment_link_id.anyOf[2] (Value): null. payment_method
+         * (Optional): {@link ExpandedPaymentMethodSummaryPreviousAttributes} or null. Present only
+         * when `expand` includes `payment_method`; `null` when expanded and there is no related
+         * payment method. payment_method.anyOf[1] (Value): {@link
+         * ExpandedPaymentMethodSummaryPreviousAttributes}. payment_method.anyOf[2] (Value): null.
+         * payment_method_due_at (Optional): string or null. First charge boundary while no card is
+         * bound: the later of trial_end_at and next_billing_at during a trial, or the next billing
+         * date for an imported period, even when that cycle's charge is zero. Recomputed when the
+         * schedule changes. A trial still without a card at its boundary cancels without an order
+         * or payment attempt. At that boundary, an imported subscription with a positive charge
+         * that still has no card enters its normal dunning schedule without a payment attempt. For
+         * an imported subscription, a zero charge completes the renewal without a card and the
+         * deadline advances to the following boundary. Null when a card is bound, collection is
+         * not scheduled (paused, canceled, or set to cancel at period end), an active or trialing
+         * subscription is in its final end_after cycle, or an external schedule has no known
+         * boundary. payment_method_due_at.anyOf[1] (Value): string. First charge boundary while no
+         * card is bound: the later of trial_end_at and next_billing_at during a trial, or the next
+         * billing date for an imported period, even when that cycle's charge is zero. Recomputed
+         * when the schedule changes. A trial still without a card at its boundary cancels without
+         * an order or payment attempt. At that boundary, an imported subscription with a positive
+         * charge that still has no card enters its normal dunning schedule without a payment
+         * attempt. For an imported subscription, a zero charge completes the renewal without a
+         * card and the deadline advances to the following boundary. Null when a card is bound,
+         * collection is not scheduled (paused, canceled, or set to cancel at period end), an
+         * active or trialing subscription is in its final end_after cycle, or an external schedule
+         * has no known boundary. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * payment_method_due_at.anyOf[2] (Value): null. payment_method_id (Optional): string or
+         * null. Saved payment method used for renewal charges. Null when no card is bound. Bind a
+         * card to this subscription with PATCH; changing the customer's default alone does not
+         * bind it. payment_method_id.anyOf[1] (Value): string. Saved payment method used for
+         * renewal charges. Null when no card is bound. Bind a card to this subscription with
+         * PATCH; changing the customer's default alone does not bind it. Example:
+         * "pm_01KEZF7C0034B248TXXE4NXYFZ". payment_method_id.anyOf[2] (Value): null.
+         * platform_fee_rule (Optional): {@link PlatformFeeRulePreviousAttributes} or null. The
+         * active platform fee rule for the subscription. platform_fee_rule.anyOf[1] (Value):
+         * {@link PlatformFeeRulePreviousAttributes}. platform_fee_rule.anyOf[2] (Value): null.
+         * promotions (Optional): Array of {@link SubscriptionPromotionPreviousAttributes} or null.
+         * Recurring promotions applying to the next charged cycle. Scheduled attachments are
+         * listed in scheduled_promotions. Empty when none apply; signup-only and exhausted
+         * promotions are excluded. promotions.anyOf[1] (Value): Array of {@link
+         * SubscriptionPromotionPreviousAttributes}. Recurring promotions applying to the next
+         * charged cycle. Scheduled attachments are listed in scheduled_promotions. Empty when none
+         * apply; signup-only and exhausted promotions are excluded. promotions.anyOf[1][] (Value):
+         * {@link SubscriptionPromotionPreviousAttributes}. promotions.anyOf[2] (Value): null.
+         * prorate_first_period (Optional): boolean or null. Whether this subscription was created
+         * to prorate its first anchored paid period. Set at creation and never changes; starting
+         * on the anchor day still bills a normal full period. prorate_first_period.anyOf[1]
+         * (Value): boolean. Whether this subscription was created to prorate its first anchored
+         * paid period. Set at creation and never changes; starting on the anchor day still bills a
+         * normal full period. prorate_first_period.anyOf[2] (Value): null.
+         * recurring_subtotal_money (Optional): {@link MoneyValuePreviousAttributes} or null. What
+         * one billing period's items cost before discounts, shipping, and tax: each line's price
+         * with modifiers, times quantity. It changes when items, quantity, or the plan change;
+         * editing the plan doesn't change it. For the next charge, use a subscription preview in
+         * next_renewal mode. `null` when a cancellation succeeds but Flint couldn't load the
+         * billing snapshot afterward, so the cancel response returns it as null. Retrieve the
+         * subscription again to get it. recurring_subtotal_money.anyOf[1] (Value): {@link
+         * MoneyValuePreviousAttributes}. recurring_subtotal_money.anyOf[2] (Value): null.
+         * remaining_cycles (Optional): integer or null. Charges left for a cycle limit, bounded by
+         * an earlier scheduled cancellation. Null when there is no cycle limit or the subscription
+         * is canceled. remaining_cycles.anyOf[1] (Value): integer. Charges left for a cycle limit,
+         * bounded by an earlier scheduled cancellation. Null when there is no cycle limit or the
+         * subscription is canceled. Format: uint64. minimum: 0. remaining_cycles.anyOf[2] (Value):
+         * null. remaining_prepaid_deliveries (Optional): integer or null. Paid deliveries whose
+         * delivery order Flint hasn't created yet. A paid period starts with deliveries_per_period
+         * minus one. When delivery_hold is present and this count is positive, fixing delivery
+         * releases an already-paid delivery with shipping waived and no new charge. A next_renewal
+         * preview still estimates the next paid billing cycle. Skips, holds, and pauses consume
+         * none. Frozen on cancellation. An automatic refund after customer deletion can cover
+         * prepaid deliveries from a charge Flint was still recording when the subscription was
+         * canceled. remaining_prepaid_deliveries.anyOf[1] (Value): integer. Paid deliveries whose
+         * delivery order Flint hasn't created yet. A paid period starts with deliveries_per_period
+         * minus one. When delivery_hold is present and this count is positive, fixing delivery
+         * releases an already-paid delivery with shipping waived and no new charge. A next_renewal
+         * preview still estimates the next paid billing cycle. Skips, holds, and pauses consume
+         * none. Frozen on cancellation. An automatic refund after customer deletion can cover
+         * prepaid deliveries from a charge Flint was still recording when the subscription was
+         * canceled. Format: int32. minimum: 0. maximum: 23. remaining_prepaid_deliveries.anyOf[2]
+         * (Value): null. resume_requested_at (Optional): string or null. When Flint accepted a
+         * pending resume request. Set only while paused with a resume Flint has not applied yet.
+         * Clears when Flint resumes the subscription or refuses the request. `null` when the
+         * subscription isn't paused or no resume request is pending. resume_requested_at.anyOf[1]
+         * (Value): string. When Flint accepted a pending resume request. Set only while paused
+         * with a resume Flint has not applied yet. Clears when Flint resumes the subscription or
+         * refuses the request. `null` when the subscription isn't paused or no resume request is
+         * pending. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * resume_requested_at.anyOf[2] (Value): null. scheduled_cancel_at (Optional): string or
+         * null. When the scheduled cancellation takes effect. This is trial_end_at while trialing,
+         * current_period_end_at while active, or the automatic retry date that the cancellation
+         * replaced while past_due. Paid deliveries extend it to the last paid delivery when it is
+         * later. Null when cancel_at_period_end is false or no cancellation time is available.
+         * scheduled_cancel_at.anyOf[1] (Value): string. When the scheduled cancellation takes
+         * effect. This is trial_end_at while trialing, current_period_end_at while active, or the
+         * automatic retry date that the cancellation replaced while past_due. Paid deliveries
+         * extend it to the last paid delivery when it is later. Null when cancel_at_period_end is
+         * false or no cancellation time is available. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". scheduled_cancel_at.anyOf[2] (Value): null.
+         * scheduled_plan_change (Optional): {@link
+         * SubscriptionScheduledPlanChangePreviousAttributes} or null. Frozen target terms for the
+         * next charged renewal. Null when no plan change is scheduled. Cancel with
+         * scheduled_plan_change: null on PATCH; replace through change-plan.
+         * scheduled_plan_change.anyOf[1] (Value): {@link
+         * SubscriptionScheduledPlanChangePreviousAttributes}. scheduled_plan_change.anyOf[2]
+         * (Value): null. scheduled_promotions (Optional): Array of {@link
+         * SubscriptionPromotionPreviousAttributes} or null. Attached promotions whose first_cycle
+         * is after the next charged cycle, completed_cycles + 1. Always present; empty when no
+         * promotions are scheduled. scheduled_promotions.anyOf[1] (Value): Array of {@link
+         * SubscriptionPromotionPreviousAttributes}. Attached promotions whose first_cycle is after
+         * the next charged cycle, completed_cycles + 1. Always present; empty when no promotions
+         * are scheduled. scheduled_promotions.anyOf[1][] (Value): {@link
+         * SubscriptionPromotionPreviousAttributes}. scheduled_promotions.anyOf[2] (Value): null.
+         * scheduled_resume_at (Optional): string or null. When a pause with a length
+         * (pause_duration_cycles) resumes on its own: that many delivery intervals after paused_at
+         * on a prepaid subscription, or billing intervals otherwise. Null when the subscription is
+         * not paused or the pause has no length, such as a pause until you resume it or the pause
+         * Flint starts when a delivery hold runs out. scheduled_resume_at.anyOf[1] (Value):
+         * string. When a pause with a length (pause_duration_cycles) resumes on its own: that many
+         * delivery intervals after paused_at on a prepaid subscription, or billing intervals
+         * otherwise. Null when the subscription is not paused or the pause has no length, such as
+         * a pause until you resume it or the pause Flint starts when a delivery hold runs out.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z". scheduled_resume_at.anyOf[2]
+         * (Value): null. service_location (Optional): {@link
+         * SubscriptionServiceLocationPreviousAttributes} or null. Omitted for a checkout session
+         * credential that doesn't act for the customer the buyer verified.
+         * service_location.anyOf[1] (Value): {@link
+         * SubscriptionServiceLocationPreviousAttributes}. service_location.anyOf[2] (Value): null.
+         * starts_at (Optional): string or null. When a scheduled start's first billing period
+         * begins. Present only until that first payment succeeds. starts_at.anyOf[1] (Value):
+         * string. When a scheduled start's first billing period begins. Present only until that
+         * first payment succeeds. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * starts_at.anyOf[2] (Value): null. status (Optional): string or null. Where the
+         * subscription is in its lifecycle. Each value says what it means. Value enum: "trialing",
+         * "active", "paused", "past_due", "canceled", "incomplete", "scheduled". status.anyOf[1]
+         * (Value): string. Where the subscription is in its lifecycle. Each value says what it
+         * means. Value enum: "trialing", "active", "paused", "past_due", "canceled", "incomplete",
+         * "scheduled". status.anyOf[2] (Value): null. subscription_id (Optional): string or null.
+         * Stable identifier of the subscription. subscription_id.anyOf[1] (Value): string. Stable
+         * identifier of the subscription. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+         * subscription_id.anyOf[2] (Value): null. subscription_plan (Optional): {@link
+         * ExpandedSubscriptionPlanSummaryPreviousAttributes} or null. Present only when `expand`
+         * includes `subscription_plan`; `null` when expanded and there is no related subscription
+         * plan. subscription_plan.anyOf[1] (Value): {@link
+         * ExpandedSubscriptionPlanSummaryPreviousAttributes}. subscription_plan.anyOf[2] (Value):
+         * null. subscription_plan_id (Optional): string or null. Subscription plan ID. Omitted
+         * when terms_type is subscription_offer. subscription_plan_id.anyOf[1] (Value): string.
+         * Subscription plan ID. Omitted when terms_type is subscription_offer. Example:
+         * "plan_01KEZF7C004CY5ZR33XST2AASV". subscription_plan_id.anyOf[2] (Value): null.
+         * supported_actions (Optional): Array of string or null. Merchant actions allowed by the
+         * subscription's state. A route can still refuse a listed action for a transient reason,
+         * such as a renewal already in progress, with its own error. Always present with merchant
+         * credentials. [] enum: "cancel", "pause", "resume", "skip_cycle", "renew", "change_plan",
+         * "change_quantity". supported_actions.anyOf[1] (Value): Array of string. Merchant actions
+         * allowed by the subscription's state. A route can still refuse a listed action for a
+         * transient reason, such as a renewal already in progress, with its own error. Always
+         * present with merchant credentials. [] enum: "cancel", "pause", "resume", "skip_cycle",
+         * "renew", "change_plan", "change_quantity". supported_actions.anyOf[1][] (Value): string.
+         * Value enum: "cancel", "pause", "resume", "skip_cycle", "renew", "change_plan",
+         * "change_quantity". supported_actions.anyOf[2] (Value): null. tax (Optional): {@link
+         * SubscriptionTaxPreviousAttributes} or null. The tax the subscription's renewal, setup
+         * fee and plan change orders use. `null` when they follow `tax.default_enabled` and
+         * `tax.default_calculation` from your settings. Returned only to merchant credentials;
+         * omitted for buyer credentials. Always present with merchant credentials. tax.anyOf[1]
+         * (Value): {@link SubscriptionTaxPreviousAttributes}. tax.anyOf[2] (Value): null.
+         * terms_type (Optional): string or null. Terms come from the subscription plan in
+         * subscription_plan_id, or from subscription offers identified on each offer line by
+         * subscription_offer_id. Value enum: "subscription_plan", "subscription_offer".
+         * terms_type.anyOf[1] (Value): string. Terms come from the subscription plan in
+         * subscription_plan_id, or from subscription offers identified on each offer line by
+         * subscription_offer_id. Value enum: "subscription_plan", "subscription_offer".
+         * terms_type.anyOf[2] (Value): null. test_clock_id (Optional): string or null. ID of the
+         * test clock the subscription's customer was created on. The subscription bills at the
+         * clock's time. Present only when the customer is on a test clock. Included only in
+         * merchant responses and omitted from buyer responses. test_clock_id.anyOf[1] (Value):
+         * string. ID of the test clock the subscription's customer was created on. The
+         * subscription bills at the clock's time. Present only when the customer is on a test
+         * clock. Included only in merchant responses and omitted from buyer responses. Example:
+         * "tclk_01KEZF7C00J8YBNPS7XJ5FG5ZZ". test_clock_id.anyOf[2] (Value): null. trial_end_at
+         * (Optional): string or null. RFC3339 timestamp. trial_end_at.anyOf[1] (Value): string.
+         * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * trial_end_at.anyOf[2] (Value): null. upcoming_delivery_hold (Optional): {@link
+         * SubscriptionUpcomingDeliveryHoldPreviousAttributes} or null. Delivery issue forecast for
+         * the next renewal at renewal_at. Mutually exclusive with delivery_hold.
+         * upcoming_delivery_hold.anyOf[1] (Value): {@link
+         * SubscriptionUpcomingDeliveryHoldPreviousAttributes}. upcoming_delivery_hold.anyOf[2]
+         * (Value): null. updated_at (Optional): string or null. RFC3339 timestamp.
+         * updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version (Optional): integer
+         * or null. Goes up with every change to the subscription, including renewals and other
+         * changes Flint makes. Send it as `expected_version` to apply an update only if nothing
+         * changed. version.anyOf[1] (Value): integer. Goes up with every change to the
+         * subscription, including renewals and other changes Flint makes. Send it as
+         * `expected_version` to apply an update only if nothing changed. Format: uint64. minimum:
+         * 0. version.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * UTC day of the month used for monthly and yearly billing. Applies only to
+             * Flint-owned schedules. anyOf[1] (Value): integer. UTC day of the month used for
+             * monthly and yearly billing. Applies only to Flint-owned schedules. Format: int32.
+             * minimum: 1. maximum: 31. anyOf[2] (Value): null.
+             */
+            "billing_anchor_day"?: ((number) | (null));
+            /**
+             * Why billing is delayed, and since when. Not a card decline: payment recovery hasn't
+             * started. When Flint retries on its own, next_retry_at holds the time. A short
+             * automatic retry after a temporary issue is not a billing hold: the subscription
+             * keeps its status, with next_retry_at set. Cleared when billing succeeds, the
+             * schedule is replaced, the subscription is paused or canceled, or a card decline
+             * starts payment recovery. Customer-session responses use a separate billing_hold
+             * shape with a buyer-safe reason. anyOf[1] (Value): {@link
+             * SubscriptionBillingHoldPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "billing_hold"?: ((SubscriptionBillingHoldPreviousAttributes) | (null));
+            /**
+             * How often the subscription bills now. Read with billing_interval_count: monthly with
+             * a count of 3 bills quarterly. A change applies from the next renewal that has not
+             * been paid; next_billing_at does not move. Value enum: "daily", "weekly", "monthly",
+             * "yearly". anyOf[1] (Value): string. How often the subscription bills now. Read with
+             * billing_interval_count: monthly with a count of 3 bills quarterly. A change applies
+             * from the next renewal that has not been paid; next_billing_at does not move. Value
+             * enum: "daily", "weekly", "monthly", "yearly". anyOf[2] (Value): null.
+             */
+            "billing_interval"?: (("daily" | "weekly" | "monthly" | "yearly" | (string & {})) | (null));
+            /**
+             * Number of billing_interval units between charges. Changes with billing_interval.
+             * anyOf[1] (Value): integer. Number of billing_interval units between charges. Changes
+             * with billing_interval. Format: int32. anyOf[2] (Value): null.
+             */
+            "billing_interval_count"?: ((number) | (null));
+            /**
+             * Billing interval and count pairs the subscription can switch to. For a subscription
+             * on a plan, they follow the plan's current billing_interval_options. A subscription
+             * that came from an offer keeps the pairs the offer had at signup. Prices of lines
+             * that ship are per delivery. Each option charges for all deliveries in its period.
+             * Changing the interval does not change the per-delivery price. anyOf[1] (Value):
+             * Array of {@link SubscriptionIntervalOptionPreviousAttributes}. Billing interval and
+             * count pairs the subscription can switch to. For a subscription on a plan, they
+             * follow the plan's current billing_interval_options. A subscription that came from an
+             * offer keeps the pairs the offer had at signup. Prices of lines that ship are per
+             * delivery. Each option charges for all deliveries in its period. Changing the
+             * interval does not change the per-delivery price. maxItems: 12. uniqueItems: true.
+             * anyOf[1][] (Value): {@link SubscriptionIntervalOptionPreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "billing_interval_options"?: ((Array<SubscriptionIntervalOptionPreviousAttributes>) | (null));
+            /**
+             * Who supplies billing dates: flint advances the schedule after each paid renewal;
+             * external uses dates you supply. Change it with billing_schedule on PATCH
+             * /v1/subscriptions/{subscription_id}. Value enum: "flint", "external". anyOf[1]
+             * (Value): string. Who supplies billing dates: flint advances the schedule after each
+             * paid renewal; external uses dates you supply. Change it with billing_schedule on
+             * PATCH /v1/subscriptions/{subscription_id}. Value enum: "flint", "external". anyOf[2]
+             * (Value): null.
+             */
+            "billing_schedule_owner"?: (("flint" | "external" | (string & {})) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "billing_schedule_waiting_started_at"?: ((string) | (null));
+            /**
+             * True when the subscription is scheduled to cancel at scheduled_cancel_at. Schedule
+             * with POST /v1/subscriptions/{subscription_id}/cancel; undo with PATCH and
+             * cancel_at_period_end false. anyOf[1] (Value): boolean. True when the subscription is
+             * scheduled to cancel at scheduled_cancel_at. Schedule with POST
+             * /v1/subscriptions/{subscription_id}/cancel; undo with PATCH and cancel_at_period_end
+             * false. anyOf[2] (Value): null.
+             */
+            "cancel_at_period_end"?: ((boolean) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "canceled_at"?: ((string) | (null));
+            /**
+             * Who asked to cancel, when, and why. Present once a cancellation is requested,
+             * whether it takes effect at the end of the billing period or right away. Omitted when
+             * no one asked, and removed when a scheduled cancellation is undone. See
+             * cancellation_reason for voluntary and payment-related cancellations. anyOf[1]
+             * (Value): {@link SubscriptionCancellationDetailsPreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "cancellation_details"?: ((SubscriptionCancellationDetailsPreviousAttributes) | (null));
+            /**
+             * Why the subscription is canceled or scheduled to cancel. Uses signup_order_refunded
+             * when an automatic inventory refund fully refunds the signup order, end_after_reached
+             * when the automatic ending agreement is reached, cancellation_details.requested_by
+             * when recorded, payment_failed for other canceled subscriptions without a requester,
+             * and other for a scheduled cancellation without a requester. Omitted otherwise. Value
+             * enum: "buyer", "merchant", "integration", "payment_failed", "other",
+             * "end_after_reached", "signup_order_refunded". anyOf[1] (Value): string. Why the
+             * subscription is canceled or scheduled to cancel. Uses signup_order_refunded when an
+             * automatic inventory refund fully refunds the signup order, end_after_reached when
+             * the automatic ending agreement is reached, cancellation_details.requested_by when
+             * recorded, payment_failed for other canceled subscriptions without a requester, and
+             * other for a scheduled cancellation without a requester. Omitted otherwise. Value
+             * enum: "buyer", "merchant", "integration", "payment_failed", "other",
+             * "end_after_reached", "signup_order_refunded". anyOf[2] (Value): null.
+             */
+            "cancellation_reason"?: (("buyer"
+                | "merchant"
+                | "integration"
+                | "payment_failed"
+                | "other"
+                | "end_after_reached"
+                | "signup_order_refunded"
+                | (string & {}))
+                | (null));
+            /**
+             * ID of the checkout session that created this subscription. Null when the
+             * subscription was created directly or before Flint recorded this link. anyOf[1]
+             * (Value): string. ID of the checkout session that created this subscription. Null
+             * when the subscription was created directly or before Flint recorded this link.
+             * Example: "cs_01KEZF7C004JRWFW43H037MQRN". anyOf[2] (Value): null.
+             */
+            "checkout_session_id"?: ((string) | (null));
+            /**
+             * The signup order's client_reference, copied when Flint creates the subscription.
+             * Your server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. anyOf[1] (Value): string. The
+             * signup order's client_reference, copied when Flint creates the subscription. Your
+             * server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
+             * anyOf[2] (Value): null.
+             */
+            "client_reference"?: ((string) | (null));
+            /**
+             * Billing cycles charged so far, including cycles imported with
+             * `billing_start.completed_cycles`. The next renewal order's `subscription_cycle` is
+             * this number plus one. anyOf[1] (Value): integer. Billing cycles charged so far,
+             * including cycles imported with `billing_start.completed_cycles`. The next renewal
+             * order's `subscription_cycle` is this number plus one. Format: uint64. minimum: 0.
+             * anyOf[2] (Value): null.
+             */
+            "completed_cycles"?: ((number) | (null));
+            /**
+             * When the recorded contract term ends. Does not move when the subscription pauses or
+             * changes plan. Flint does not stop the buyer from canceling earlier. anyOf[1]
+             * (Value): string. When the recorded contract term ends. Does not move when the
+             * subscription pauses or changes plan. Flint does not stop the buyer from canceling
+             * earlier. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "contract_end_at"?: ((string) | (null));
+            /**
+             * When the recorded contract term started. Does not move when the subscription pauses
+             * or changes plan. anyOf[1] (Value): string. When the recorded contract term started.
+             * Does not move when the subscription pauses or changes plan. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "contract_start_at"?: ((string) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "current_period_end_at"?: ((string) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "current_period_start_at"?: ((string) | (null));
+            /**
+             * Present only when `expand` includes `customer`; `null` when expanded and there is no
+             * related customer. anyOf[1] (Value): {@link
+             * ExpandedCustomerSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
+            /**
+             * The customer this subscription bills. anyOf[1] (Value): string. The customer this
+             * subscription bills. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". anyOf[2] (Value):
+             * null.
+             */
+            "customer_id"?: ((string) | (null));
+            /**
+             * Deliveries paid for by one billing period, from 1 to 24. One when no separate
+             * delivery cadence is set. Prices of lines that ship are per delivery. anyOf[1]
+             * (Value): integer. Deliveries paid for by one billing period, from 1 to 24. One when
+             * no separate delivery cadence is set. Prices of lines that ship are per delivery.
+             * Format: int32. minimum: 1. maximum: 24. anyOf[2] (Value): null.
+             */
+            "deliveries_per_period"?: ((number) | (null));
+            /**
+             * Saved delivery preference with the current delivery method display. Write responses
+             * use the same display as GET: fixed shipping reflects the current method
+             * configuration, and quoted shipping shows the last paid shipping amount when
+             * available. anyOf[1] (Value): {@link SubscriptionDeliveryPreviousAttributes}.
+             * anyOf[2] (Value): null.
+             */
+            "delivery"?: ((SubscriptionDeliveryPreviousAttributes) | (null));
+            /**
+             * Current delivery issue that blocks collection. Mutually exclusive with
+             * upcoming_delivery_hold. anyOf[1] (Value): {@link
+             * SubscriptionDeliveryHoldPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "delivery_hold"?: ((SubscriptionDeliveryHoldPreviousAttributes) | (null));
+            /**
+             * Delivery cadence frozen from the plan. Null when no separate delivery cadence is
+             * set; one delivery is made per billing period. Value enum: "daily", "weekly",
+             * "monthly", "yearly", null. anyOf[1] (Value): string. Delivery cadence frozen from
+             * the plan. Null when no separate delivery cadence is set; one delivery is made per
+             * billing period. Value enum: "daily", "weekly", "monthly", "yearly", null. anyOf[2]
+             * (Value): null.
+             */
+            "delivery_interval"?: (("daily" | "weekly" | "monthly" | "yearly" | null | (string & {})) | (null));
+            /**
+             * Number of delivery intervals between deliveries. Null when no separate delivery
+             * cadence is set. anyOf[1] (Value): integer. Number of delivery intervals between
+             * deliveries. Null when no separate delivery cadence is set. Format: int32. minimum:
+             * 1. anyOf[2] (Value): null.
+             */
+            "delivery_interval_count"?: ((number) | (null));
+            /**
+             * The fee in the recorded contract terms. Present whenever those terms include a fee.
+             * It applies only to a cancellation before contract_end_at. Flint never charges it.
+             * Later plan changes do not change this fee. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "early_termination_fee_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * Recorded automatic end condition. Null when no automatic end is set. Cycles count
+             * charged billing periods, including imported completed_cycles. Pauses and skips do
+             * not use cycles. Already-paid prepaid deliveries continue on their shifted dates,
+             * even beyond the end date, and cancellation waits for the last remaining delivery.
+             * Skipping defers a delivery without consuming its entitlement. Ending never refunds.
+             * anyOf[1] (Value): ({@link SubscriptionEndAfterPreviousAttributes} or null). Recorded
+             * automatic end condition. Null when no automatic end is set. Cycles count charged
+             * billing periods, including imported completed_cycles. Pauses and skips do not use
+             * cycles. Already-paid prepaid deliveries continue on their shifted dates, even beyond
+             * the end date, and cancellation waits for the last remaining delivery. Skipping
+             * defers a delivery without consuming its entitlement. Ending never refunds.
+             * anyOf[1].anyOf[1] (Value): {@link SubscriptionEndAfterPreviousAttributes}. The
+             * subscription's automatic end condition, measured by charged billing cycles or a
+             * saved local calendar date. anyOf[1].anyOf[2] (Value): null. anyOf[2] (Value): null.
+             */
+            "end_after"?: (((((SubscriptionEndAfterPreviousAttributes) | (null) | (unknown)))) | (null) | (unknown));
+            /**
+             * Projected end under the current schedule and committed plan changes, including an
+             * earlier scheduled cancellation. A date limit preserves already-paid entitlement
+             * without requiring a future charge schedule. A reached cycle limit uses the last paid
+             * period end, or current_period_end_at when no paid history exists; that fallback
+             * includes any skip or pause extension. A cycle limit with cycles left needs a future
+             * charge schedule unless a known scheduled cancellation determines the end. Paid
+             * deliveries extend the end to the last paid delivery when it is later. An indefinite
+             * pause with paid deliveries owed makes the end unknown. Null when the end cannot be
+             * determined or the subscription is canceled. anyOf[1] (Value): string. Projected end
+             * under the current schedule and committed plan changes, including an earlier
+             * scheduled cancellation. A date limit preserves already-paid entitlement without
+             * requiring a future charge schedule. A reached cycle limit uses the last paid period
+             * end, or current_period_end_at when no paid history exists; that fallback includes
+             * any skip or pause extension. A cycle limit with cycles left needs a future charge
+             * schedule unless a known scheduled cancellation determines the end. Paid deliveries
+             * extend the end to the last paid delivery when it is later. An indefinite pause with
+             * paid deliveries owed makes the end unknown. Null when the end cannot be determined
+             * or the subscription is canceled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             * anyOf[2] (Value): null.
+             */
+            "expires_at"?: ((string) | (null));
+            /**
+             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
+             * string. Caller-owned identifier for this resource in an external system. maxLength:
+             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
+             */
+            "external_reference_id"?: ((string) | (null));
+            /**
+             * Who receives the gift, when this is a gift subscription. customer_id stays the
+             * purchaser. Flint clears it when the subscription ends and when the purchaser's data
+             * is erased. Null when the subscription isn't a gift. anyOf[1] (Value): {@link
+             * SubscriptionGiftRecipientPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "gift_recipient"?: ((SubscriptionGiftRecipientPreviousAttributes) | (null));
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource. Buyer sessions on routes shared with merchants get
+             * `null`. `/v1/me` responses do not include this field. anyOf[1] (Value): string. The
+             * Idempotency-Key of the request that created this resource. `null` when that request
+             * sent no key, Flint created the resource, the reader isn't the caller that created it
+             * (another app install, a buyer, or the merchant reading an app's or buyer's record),
+             * or the caller that created an older record is unknown. Filter its list with
+             * `idempotency_key` to find it. Recorded payloads, including replayed responses and
+             * webhook events, can return `null`. To find a key that a replay returns as `null`,
+             * read the resource. Buyer sessions on routes shared with merchants get `null`.
+             * `/v1/me` responses do not include this field. anyOf[2] (Value): null.
+             */
+            "idempotency_key"?: ((string) | (null));
+            /**
+             * Renewal or prepaid delivery waiting for stock. Buyers receive only started_at.
+             * anyOf[1] (Value): {@link SubscriptionInventoryWaitPreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "inventory_wait"?: ((SubscriptionInventoryWaitPreviousAttributes) | (null));
+            /**
+             * True while an active or trialing subscription on an external billing schedule has no
+             * next billing date. anyOf[1] (Value): boolean. True while an active or trialing
+             * subscription on an external billing schedule has no next billing date. anyOf[2]
+             * (Value): null.
+             */
+            "is_awaiting_billing_schedule"?: ((boolean) | (null));
+            /**
+             * Latest renewal payment failure while past_due. Omitted when the failed payment used
+             * a previous saved card. Buyer responses omit merchant remediation and sensitive
+             * decline signals. anyOf[1] (Value): {@link PaymentErrorSummaryPreviousAttributes}.
+             * anyOf[2] (Value): null.
+             */
+            "last_payment_error"?: ((PaymentErrorSummaryPreviousAttributes) | (null));
+            /**
+             * What each renewal bills. Plan edits do not change it. Adding, changing or swapping a
+             * line takes that variant's current catalog price, which then stays until the line
+             * changes again. anyOf[1] (Value): Array of {@link
+             * SubscriptionLineItemPreviousAttributes}. What each renewal bills. Plan edits do not
+             * change it. Adding, changing or swapping a line takes that variant's current catalog
+             * price, which then stays until the line changes again. anyOf[1][] (Value): {@link
+             * SubscriptionLineItemPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "line_items"?: ((Array<SubscriptionLineItemPreviousAttributes>) | (null));
+            /**
+             * ID of the merchant this resource belongs to. anyOf[1] (Value): string. ID of the
+             * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+             * anyOf[2] (Value): null.
+             */
+            "merchant_id"?: ((string) | (null));
+            /**
+             * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size
+             * rules. anyOf[1] (Value): {@link MetadataMap}. anyOf[2] (Value): null.
+             */
+            "metadata"?: ((MetadataMap) | (null));
+            /**
+             * The billing date whose payment failed, as an RFC3339 timestamp. Present only while
+             * status is past_due. anyOf[1] (Value): string. The billing date whose payment failed,
+             * as an RFC3339 timestamp. Present only while status is past_due. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "missed_billing_at"?: ((string) | (null));
+            /**
+             * When Flint next starts a scheduled renewal charge, as an RFC3339 timestamp. Present
+             * only while a trialing or active subscription has a billing date and isn't set to
+             * cancel at the end of its period. Absent when no renewal is scheduled: a subscription
+             * in its final billing cycle ends at expires_at, a paused subscription resumes at
+             * scheduled_resume_at, a past_due one reports the failed billing date in
+             * missed_billing_at and retries at next_retry_at, an incomplete one retries at
+             * next_retry_at, a scheduled start begins at starts_at, one set to cancel ends at
+             * scheduled_cancel_at, and an external schedule awaiting a date reports
+             * is_awaiting_billing_schedule. anyOf[1] (Value): string. When Flint next starts a
+             * scheduled renewal charge, as an RFC3339 timestamp. Present only while a trialing or
+             * active subscription has a billing date and isn't set to cancel at the end of its
+             * period. Absent when no renewal is scheduled: a subscription in its final billing
+             * cycle ends at expires_at, a paused subscription resumes at scheduled_resume_at, a
+             * past_due one reports the failed billing date in missed_billing_at and retries at
+             * next_retry_at, an incomplete one retries at next_retry_at, a scheduled start begins
+             * at starts_at, one set to cancel ends at scheduled_cancel_at, and an external
+             * schedule awaiting a date reports is_awaiting_billing_schedule. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "next_billing_at"?: ((string) | (null));
+            /**
+             * When the next prepaid delivery order is due, shifted by a timed pause. Null when the
+             * subscription has an indefinite pause, no delivery is scheduled, or the subscription
+             * is canceled. anyOf[1] (Value): string. When the next prepaid delivery order is due,
+             * shifted by a timed pause. Null when the subscription has an indefinite pause, no
+             * delivery is scheduled, or the subscription is canceled. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "next_delivery_at"?: ((string) | (null));
+            /**
+             * When Flint next retries billing automatically: a failed payment's retry, a first
+             * payment's retry, a short retry after a temporary issue, or a retry after a Flint
+             * review or restriction (see billing_hold). Null when no automatic retry is scheduled.
+             * anyOf[1] (Value): string. When Flint next retries billing automatically: a failed
+             * payment's retry, a first payment's retry, a short retry after a temporary issue, or
+             * a retry after a Flint review or restriction (see billing_hold). Null when no
+             * automatic retry is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             * anyOf[2] (Value): null.
+             */
+            "next_retry_at"?: ((string) | (null));
+            /**
+             * ID of the latest paid subscription order whose shipment has not been dispatched,
+             * including a signup order created by subscription billing. The order keeps its
+             * committed delivery destination after preference changes and cancellation. Absent
+             * when no such order exists. anyOf[1] (Value): string. ID of the latest paid
+             * subscription order whose shipment has not been dispatched, including a signup order
+             * created by subscription billing. The order keeps its committed delivery destination
+             * after preference changes and cancellation. Absent when no such order exists.
+             * Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
+             */
+            "open_renewal_order_id"?: ((string) | (null));
+            /**
+             * Unpaid balance of the failed renewal order, including tax, shipping and discounts,
+             * after payments and credits. Present only while status is past_due and a positive
+             * balance remains. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "outstanding_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * Why the subscription is paused: merchant for a pause made with your API key or
+             * dashboard, buyer for the buyer's own pause, delivery_action_required for a pause
+             * during or after a delivery hold, and payment_failed when renewal payment retries ran
+             * out and your dunning settings pause the subscription. Omitted when the subscription
+             * is not paused. Value enum: "buyer", "delivery_action_required", "merchant",
+             * "payment_failed". anyOf[1] (Value): string. Why the subscription is paused: merchant
+             * for a pause made with your API key or dashboard, buyer for the buyer's own pause,
+             * delivery_action_required for a pause during or after a delivery hold, and
+             * payment_failed when renewal payment retries ran out and your dunning settings pause
+             * the subscription. Omitted when the subscription is not paused. Value enum: "buyer",
+             * "delivery_action_required", "merchant", "payment_failed". anyOf[2] (Value): null.
+             */
+            "pause_reason"?: (("buyer" | "delivery_action_required" | "merchant" | "payment_failed" | (string & {})) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "paused_at"?: ((string) | (null));
+            /**
+             * The delivery hold that expired and paused the subscription. Null when no stored
+             * expiry reason exists, including a manual pause during an active hold, or the
+             * subscription is no longer paused for delivery action. anyOf[1] (Value): {@link
+             * SubscriptionPausedDeliveryHoldPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "paused_delivery_hold"?: ((SubscriptionPausedDeliveryHoldPreviousAttributes) | (null));
+            /**
+             * The payment link that started this subscription, when there was one. anyOf[1]
+             * (Value): string. The payment link that started this subscription, when there was
+             * one. Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM". anyOf[2] (Value): null.
+             */
+            "payment_link_id"?: ((string) | (null));
+            /**
+             * Present only when `expand` includes `payment_method`; `null` when expanded and there
+             * is no related payment method. anyOf[1] (Value): {@link
+             * ExpandedPaymentMethodSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "payment_method"?: ((ExpandedPaymentMethodSummaryPreviousAttributes) | (null));
+            /**
+             * First charge boundary while no card is bound: the later of trial_end_at and
+             * next_billing_at during a trial, or the next billing date for an imported period,
+             * even when that cycle's charge is zero. Recomputed when the schedule changes. A trial
+             * still without a card at its boundary cancels without an order or payment attempt. At
+             * that boundary, an imported subscription with a positive charge that still has no
+             * card enters its normal dunning schedule without a payment attempt. For an imported
+             * subscription, a zero charge completes the renewal without a card and the deadline
+             * advances to the following boundary. Null when a card is bound, collection is not
+             * scheduled (paused, canceled, or set to cancel at period end), an active or trialing
+             * subscription is in its final end_after cycle, or an external schedule has no known
+             * boundary. anyOf[1] (Value): string. First charge boundary while no card is bound:
+             * the later of trial_end_at and next_billing_at during a trial, or the next billing
+             * date for an imported period, even when that cycle's charge is zero. Recomputed when
+             * the schedule changes. A trial still without a card at its boundary cancels without
+             * an order or payment attempt. At that boundary, an imported subscription with a
+             * positive charge that still has no card enters its normal dunning schedule without a
+             * payment attempt. For an imported subscription, a zero charge completes the renewal
+             * without a card and the deadline advances to the following boundary. Null when a card
+             * is bound, collection is not scheduled (paused, canceled, or set to cancel at period
+             * end), an active or trialing subscription is in its final end_after cycle, or an
+             * external schedule has no known boundary. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "payment_method_due_at"?: ((string) | (null));
+            /**
+             * Saved payment method used for renewal charges. Null when no card is bound. Bind a
+             * card to this subscription with PATCH; changing the customer's default alone does not
+             * bind it. anyOf[1] (Value): string. Saved payment method used for renewal charges.
+             * Null when no card is bound. Bind a card to this subscription with PATCH; changing
+             * the customer's default alone does not bind it. Example:
+             * "pm_01KEZF7C0034B248TXXE4NXYFZ". anyOf[2] (Value): null.
+             */
+            "payment_method_id"?: ((string) | (null));
+            /**
+             * The active platform fee rule for the subscription. anyOf[1] (Value): {@link
+             * PlatformFeeRulePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "platform_fee_rule"?: ((PlatformFeeRulePreviousAttributes) | (null));
+            /**
+             * Recurring promotions applying to the next charged cycle. Scheduled attachments are
+             * listed in scheduled_promotions. Empty when none apply; signup-only and exhausted
+             * promotions are excluded. anyOf[1] (Value): Array of {@link
+             * SubscriptionPromotionPreviousAttributes}. Recurring promotions applying to the next
+             * charged cycle. Scheduled attachments are listed in scheduled_promotions. Empty when
+             * none apply; signup-only and exhausted promotions are excluded. anyOf[1][] (Value):
+             * {@link SubscriptionPromotionPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "promotions"?: ((Array<SubscriptionPromotionPreviousAttributes>) | (null));
+            /**
+             * Whether this subscription was created to prorate its first anchored paid period. Set
+             * at creation and never changes; starting on the anchor day still bills a normal full
+             * period. anyOf[1] (Value): boolean. Whether this subscription was created to prorate
+             * its first anchored paid period. Set at creation and never changes; starting on the
+             * anchor day still bills a normal full period. anyOf[2] (Value): null.
+             */
+            "prorate_first_period"?: ((boolean) | (null));
+            /**
+             * What one billing period's items cost before discounts, shipping, and tax: each
+             * line's price with modifiers, times quantity. It changes when items, quantity, or the
+             * plan change; editing the plan doesn't change it. For the next charge, use a
+             * subscription preview in next_renewal mode. `null` when a cancellation succeeds but
+             * Flint couldn't load the billing snapshot afterward, so the cancel response returns
+             * it as null. Retrieve the subscription again to get it. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "recurring_subtotal_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * Charges left for a cycle limit, bounded by an earlier scheduled cancellation. Null
+             * when there is no cycle limit or the subscription is canceled. anyOf[1] (Value):
+             * integer. Charges left for a cycle limit, bounded by an earlier scheduled
+             * cancellation. Null when there is no cycle limit or the subscription is canceled.
+             * Format: uint64. minimum: 0. anyOf[2] (Value): null.
+             */
+            "remaining_cycles"?: ((number) | (null));
+            /**
+             * Paid deliveries whose delivery order Flint hasn't created yet. A paid period starts
+             * with deliveries_per_period minus one. When delivery_hold is present and this count
+             * is positive, fixing delivery releases an already-paid delivery with shipping waived
+             * and no new charge. A next_renewal preview still estimates the next paid billing
+             * cycle. Skips, holds, and pauses consume none. Frozen on cancellation. An automatic
+             * refund after customer deletion can cover prepaid deliveries from a charge Flint was
+             * still recording when the subscription was canceled. anyOf[1] (Value): integer. Paid
+             * deliveries whose delivery order Flint hasn't created yet. A paid period starts with
+             * deliveries_per_period minus one. When delivery_hold is present and this count is
+             * positive, fixing delivery releases an already-paid delivery with shipping waived and
+             * no new charge. A next_renewal preview still estimates the next paid billing cycle.
+             * Skips, holds, and pauses consume none. Frozen on cancellation. An automatic refund
+             * after customer deletion can cover prepaid deliveries from a charge Flint was still
+             * recording when the subscription was canceled. Format: int32. minimum: 0. maximum:
+             * 23. anyOf[2] (Value): null.
+             */
+            "remaining_prepaid_deliveries"?: ((number) | (null));
+            /**
+             * When Flint accepted a pending resume request. Set only while paused with a resume
+             * Flint has not applied yet. Clears when Flint resumes the subscription or refuses the
+             * request. `null` when the subscription isn't paused or no resume request is pending.
+             * anyOf[1] (Value): string. When Flint accepted a pending resume request. Set only
+             * while paused with a resume Flint has not applied yet. Clears when Flint resumes the
+             * subscription or refuses the request. `null` when the subscription isn't paused or no
+             * resume request is pending. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             * anyOf[2] (Value): null.
+             */
+            "resume_requested_at"?: ((string) | (null));
+            /**
+             * When the scheduled cancellation takes effect. This is trial_end_at while trialing,
+             * current_period_end_at while active, or the automatic retry date that the
+             * cancellation replaced while past_due. Paid deliveries extend it to the last paid
+             * delivery when it is later. Null when cancel_at_period_end is false or no
+             * cancellation time is available. anyOf[1] (Value): string. When the scheduled
+             * cancellation takes effect. This is trial_end_at while trialing,
+             * current_period_end_at while active, or the automatic retry date that the
+             * cancellation replaced while past_due. Paid deliveries extend it to the last paid
+             * delivery when it is later. Null when cancel_at_period_end is false or no
+             * cancellation time is available. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             * anyOf[2] (Value): null.
+             */
+            "scheduled_cancel_at"?: ((string) | (null));
+            /**
+             * Frozen target terms for the next charged renewal. Null when no plan change is
+             * scheduled. Cancel with scheduled_plan_change: null on PATCH; replace through
+             * change-plan. anyOf[1] (Value): {@link
+             * SubscriptionScheduledPlanChangePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "scheduled_plan_change"?: ((SubscriptionScheduledPlanChangePreviousAttributes) | (null));
+            /**
+             * Attached promotions whose first_cycle is after the next charged cycle,
+             * completed_cycles + 1. Always present; empty when no promotions are scheduled.
+             * anyOf[1] (Value): Array of {@link SubscriptionPromotionPreviousAttributes}. Attached
+             * promotions whose first_cycle is after the next charged cycle, completed_cycles + 1.
+             * Always present; empty when no promotions are scheduled. anyOf[1][] (Value): {@link
+             * SubscriptionPromotionPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "scheduled_promotions"?: ((Array<SubscriptionPromotionPreviousAttributes>) | (null));
+            /**
+             * When a pause with a length (pause_duration_cycles) resumes on its own: that many
+             * delivery intervals after paused_at on a prepaid subscription, or billing intervals
+             * otherwise. Null when the subscription is not paused or the pause has no length, such
+             * as a pause until you resume it or the pause Flint starts when a delivery hold runs
+             * out. anyOf[1] (Value): string. When a pause with a length (pause_duration_cycles)
+             * resumes on its own: that many delivery intervals after paused_at on a prepaid
+             * subscription, or billing intervals otherwise. Null when the subscription is not
+             * paused or the pause has no length, such as a pause until you resume it or the pause
+             * Flint starts when a delivery hold runs out. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "scheduled_resume_at"?: ((string) | (null));
+            /**
+             * Omitted for a checkout session credential that doesn't act for the customer the
+             * buyer verified. anyOf[1] (Value): {@link
+             * SubscriptionServiceLocationPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "service_location"?: ((SubscriptionServiceLocationPreviousAttributes) | (null));
+            /**
+             * When a scheduled start's first billing period begins. Present only until that first
+             * payment succeeds. anyOf[1] (Value): string. When a scheduled start's first billing
+             * period begins. Present only until that first payment succeeds. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "starts_at"?: ((string) | (null));
+            /**
+             * Where the subscription is in its lifecycle. Each value says what it means. Value
+             * enum: "trialing", "active", "paused", "past_due", "canceled", "incomplete",
+             * "scheduled". anyOf[1] (Value): string. Where the subscription is in its lifecycle.
+             * Each value says what it means. Value enum: "trialing", "active", "paused",
+             * "past_due", "canceled", "incomplete", "scheduled". anyOf[2] (Value): null.
+             */
+            "status"?: (("trialing"
+                | "active"
+                | "paused"
+                | "past_due"
+                | "canceled"
+                | "incomplete"
+                | "scheduled"
+                | (string & {}))
+                | (null));
+            /**
+             * Stable identifier of the subscription. anyOf[1] (Value): string. Stable identifier
+             * of the subscription. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". anyOf[2] (Value):
+             * null.
+             */
+            "subscription_id"?: ((string) | (null));
+            /**
+             * Present only when `expand` includes `subscription_plan`; `null` when expanded and
+             * there is no related subscription plan. anyOf[1] (Value): {@link
+             * ExpandedSubscriptionPlanSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "subscription_plan"?: ((ExpandedSubscriptionPlanSummaryPreviousAttributes) | (null));
+            /**
+             * Subscription plan ID. Omitted when terms_type is subscription_offer. anyOf[1]
+             * (Value): string. Subscription plan ID. Omitted when terms_type is
+             * subscription_offer. Example: "plan_01KEZF7C004CY5ZR33XST2AASV". anyOf[2] (Value):
+             * null.
+             */
+            "subscription_plan_id"?: ((string) | (null));
+            /**
+             * Merchant actions allowed by the subscription's state. A route can still refuse a
+             * listed action for a transient reason, such as a renewal already in progress, with
+             * its own error. Always present with merchant credentials. [] enum: "cancel", "pause",
+             * "resume", "skip_cycle", "renew", "change_plan", "change_quantity". anyOf[1] (Value):
+             * Array of string. Merchant actions allowed by the subscription's state. A route can
+             * still refuse a listed action for a transient reason, such as a renewal already in
+             * progress, with its own error. Always present with merchant credentials. [] enum:
+             * "cancel", "pause", "resume", "skip_cycle", "renew", "change_plan",
+             * "change_quantity". anyOf[1][] (Value): string. Value enum: "cancel", "pause",
+             * "resume", "skip_cycle", "renew", "change_plan", "change_quantity". anyOf[2] (Value):
+             * null.
+             */
+            "supported_actions"?: ((Array<"cancel"
+                | "pause"
+                | "resume"
+                | "skip_cycle"
+                | "renew"
+                | "change_plan"
+                | "change_quantity"
+                | (string & {})>)
+                | (null));
+            /**
+             * The tax the subscription's renewal, setup fee and plan change orders use. `null`
+             * when they follow `tax.default_enabled` and `tax.default_calculation` from your
+             * settings. Returned only to merchant credentials; omitted for buyer credentials.
+             * Always present with merchant credentials. anyOf[1] (Value): {@link
+             * SubscriptionTaxPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "tax"?: ((SubscriptionTaxPreviousAttributes) | (null));
+            /**
+             * Terms come from the subscription plan in subscription_plan_id, or from subscription
+             * offers identified on each offer line by subscription_offer_id. Value enum:
+             * "subscription_plan", "subscription_offer". anyOf[1] (Value): string. Terms come from
+             * the subscription plan in subscription_plan_id, or from subscription offers
+             * identified on each offer line by subscription_offer_id. Value enum:
+             * "subscription_plan", "subscription_offer". anyOf[2] (Value): null.
+             */
+            "terms_type"?: (("subscription_plan" | "subscription_offer" | (string & {})) | (null));
+            /**
+             * ID of the test clock the subscription's customer was created on. The subscription
+             * bills at the clock's time. Present only when the customer is on a test clock.
+             * Included only in merchant responses and omitted from buyer responses. anyOf[1]
+             * (Value): string. ID of the test clock the subscription's customer was created on.
+             * The subscription bills at the clock's time. Present only when the customer is on a
+             * test clock. Included only in merchant responses and omitted from buyer responses.
+             * Example: "tclk_01KEZF7C00J8YBNPS7XJ5FG5ZZ". anyOf[2] (Value): null.
+             */
+            "test_clock_id"?: ((string) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "trial_end_at"?: ((string) | (null));
+            /**
+             * Delivery issue forecast for the next renewal at renewal_at. Mutually exclusive with
+             * delivery_hold. anyOf[1] (Value): {@link
+             * SubscriptionUpcomingDeliveryHoldPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "upcoming_delivery_hold"?: ((SubscriptionUpcomingDeliveryHoldPreviousAttributes) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * Goes up with every change to the subscription, including renewals and other changes
+             * Flint makes. Send it as `expected_version` to apply an update only if nothing
+             * changed. anyOf[1] (Value): integer. Goes up with every change to the subscription,
+             * including renewals and other changes Flint makes. Send it as `expected_version` to
+             * apply an update only if nothing changed. Format: uint64. minimum: 0. anyOf[2]
+             * (Value): null.
+             */
+            "version"?: ((number) | (null));
+        });
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "subscription.dunning_exhausted". */
+    "event_type"?: "subscription.dunning_exhausted";
+});
+/**
+ * The subscription's automatic end condition, measured by charged billing cycles or a saved local
+ * calendar date.
+ */
+export type SubscriptionEndAfter = ((SubscriptionEndAfterCycles) | (SubscriptionEndAfterDate) | (Record<string, unknown>));
+/** A subscription automatic end measured by the total number of charged billing cycles. */
+export type SubscriptionEndAfterCycles = {
+    /**
+     * Total charged billing cycles, including imported completed cycles. Format: int32. minimum:
+     * 1. maximum: 1200.
+     */
+    "cycle_count": number;
+    /** How this automatic end is measured. Value enum: "cycles". */
+    "type": "cycles" | (string & {});
+};
+export type SubscriptionEndAfterCyclesPreviousAttributes = {
+    /**
+     * Total charged billing cycles, including imported completed cycles. anyOf[1] (Value):
+     * integer. Total charged billing cycles, including imported completed cycles. Format: int32.
+     * minimum: 1. maximum: 1200. anyOf[2] (Value): null.
+     */
+    "cycle_count"?: ((number) | (null));
+    /**
+     * How this automatic end is measured. Value enum: "cycles". anyOf[1] (Value): string. How this
+     * automatic end is measured. Value enum: "cycles". anyOf[2] (Value): null.
+     */
+    "type"?: (("cycles" | (string & {})) | (null));
+};
+/** A subscription automatic end measured by the total number of charged billing cycles. */
+export type SubscriptionEndAfterCyclesRequestInput = {
+    /**
+     * Total charged billing cycles, including imported completed cycles. Format: int32. minimum:
+     * 1. maximum: 1200.
+     */
+    "cycle_count": number;
+    /** How this automatic end is measured. Value enum: "cycles". */
+    "type": "cycles";
+};
