@@ -721,11 +721,11 @@ export type InventoryAvailability = {
     "available_quantity"?: number | null;
     /**
      * The routing source evaluated for the catalog item, payment link, or shop. For an evaluated
-     * policy, `inventory_allocation_policy_revision_id` names the revision used. `null` on buyer
-     * and unauthenticated reads, when no routing source applies, or when Flint could not select
-     * one. anyOf[1] (Value): {@link InventoryRoutingSource}. Where an order, payment link, or
-     * reservation routes inventory from: a fixed Location, an inventory allocation policy, or one
-     * policy revision. anyOf[2] (Value): null.
+     * policy, `inventory_allocation_policy_revision_id` names the revision used. `null` when the
+     * read is by a buyer or unauthenticated caller, no routing source applies, or Flint could not
+     * select one. anyOf[1] (Value): {@link InventoryRoutingSource}. Where an order, payment link,
+     * or reservation routes inventory from: a fixed Location, an inventory allocation policy, or
+     * one policy revision. anyOf[2] (Value): null.
      */
     "inventory_routing_source": ((InventoryRoutingSource) | (null));
     /**
@@ -762,10 +762,10 @@ export type InventoryAvailabilityPreviousAttributes = {
     "available_quantity"?: ((number) | (null));
     /**
      * The routing source evaluated for the catalog item, payment link, or shop. For an evaluated
-     * policy, `inventory_allocation_policy_revision_id` names the revision used. `null` on buyer
-     * and unauthenticated reads, when no routing source applies, or when Flint could not select
-     * one. anyOf[1] (Value): {@link InventoryRoutingSourcePreviousAttributes}. anyOf[2] (Value):
-     * null.
+     * policy, `inventory_allocation_policy_revision_id` names the revision used. `null` when the
+     * read is by a buyer or unauthenticated caller, no routing source applies, or Flint could not
+     * select one. anyOf[1] (Value): {@link InventoryRoutingSourcePreviousAttributes}. anyOf[2]
+     * (Value): null.
      */
     "inventory_routing_source"?: ((InventoryRoutingSourcePreviousAttributes) | (null));
     /**

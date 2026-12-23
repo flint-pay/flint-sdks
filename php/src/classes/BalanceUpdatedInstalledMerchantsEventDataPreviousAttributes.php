@@ -18,12 +18,12 @@ namespace Flint;
 final class BalanceUpdatedInstalledMerchantsEventDataPreviousAttributes extends Model {
     /** @param array{'available_by_source_type'?: mixed, 'available_money'?: mixed, 'balance_id'?: mixed, 'currency'?: mixed, 'held_money'?: mixed, 'merchant_id'?: mixed, 'observed_at'?: mixed, 'payouts_enabled'?: mixed, 'pending_by_source_type'?: mixed, 'pending_money'?: mixed, 'reserve'?: mixed, 'reserve_money'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('BalanceUpdatedInstalledMerchantsEventDataPreviousAttributes')); }
-    /** Signed available amounts grouped by balance source type. Keys are an open set; US accounts use card and bank_account. When supplied as a complete breakdown, entries sum to available_money. Active payout holds reduce both available_money and one source entry by the same amount. A payout with no recorded source type uses card. A hold whose source is absent from the map uses the largest source amount, with ties broken by source name. anyOf[1] (Value): Map of {@see SignedMoneyPreviousAttributes}. anyOf[1].* (Value): {@see SignedMoneyPreviousAttributes}. anyOf[2] (Value): null.
+    /** Signed available amounts grouped by balance source type. Keys are an open set. US accounts use `card` and `bank_account`. A complete breakdown adds up to `available_money`. Funds set aside for a payout reduce `available_money` and the payout's source amount by the same amount. If a payout has no recorded source type, Flint uses `card`. If that source is absent from the breakdown, Flint deducts from the largest source amount, breaking ties by source name. anyOf[1] (Value): Map of {@see SignedMoneyPreviousAttributes}. anyOf[1].* (Value): {@see SignedMoneyPreviousAttributes}. anyOf[2] (Value): null.
      * @return array<array-key, SignedMoneyPreviousAttributes>|null
      */
     public function getAvailableBySourceType(): array|null { return $this->get('available_by_source_type'); }
     public function hasAvailableBySourceType(): bool { return $this->has('available_by_source_type'); }
-    /** Signed amount available for payouts after active payout holds and funded reserve amounts are deducted. Separate from pending_money, reserve_money, and held_money. anyOf[1] (Value): {@see SignedMoneyPreviousAttributes}. anyOf[2] (Value): null.
+    /** Signed amount available for payouts. Excludes `reserve_money` and `held_money`. Separate from `pending_money`. anyOf[1] (Value): {@see SignedMoneyPreviousAttributes}. anyOf[2] (Value): null.
      * @return SignedMoneyPreviousAttributes|null
      */
     public function getAvailableMoney(): SignedMoneyPreviousAttributes|null { return $this->get('available_money'); }
@@ -38,7 +38,7 @@ final class BalanceUpdatedInstalledMerchantsEventDataPreviousAttributes extends 
      */
     public function getCurrency(): string|null { return $this->get('currency'); }
     public function hasCurrency(): bool { return $this->has('currency'); }
-    /** Funds set aside under active payout holds. These funds are excluded from available_money. anyOf[1] (Value): {@see MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+    /** Funds set aside for payouts that haven't been debited from your balance yet. They aren't payable and aren't included in `available_money`. anyOf[1] (Value): {@see MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
      * @return MoneyValuePreviousAttributes|null
      */
     public function getHeldMoney(): MoneyValuePreviousAttributes|null { return $this->get('held_money'); }

@@ -307,19 +307,19 @@ export type BackorderPolicyPreviousAttributes = {
  */
 export type Balance = {
     /**
-     * Signed available amounts grouped by balance source type. Keys are an open set; US accounts
-     * use card and bank_account. When supplied as a complete breakdown, entries sum to
-     * available_money. Active payout holds reduce both available_money and one source entry by the
-     * same amount. A payout with no recorded source type uses card. A hold whose source is absent
-     * from the map uses the largest source amount, with ties broken by source name. * (Value):
-     * {@link MoneyValue}. Signed monetary amount represented as integer minor units plus an ISO
-     * 4217 currency code.
+     * Signed available amounts grouped by balance source type. Keys are an open set. US accounts
+     * use `card` and `bank_account`. A complete breakdown adds up to `available_money`. Funds set
+     * aside for a payout reduce `available_money` and the payout's source amount by the same
+     * amount. If a payout has no recorded source type, Flint uses `card`. If that source is absent
+     * from the breakdown, Flint deducts from the largest source amount, breaking ties by source
+     * name. * (Value): {@link MoneyValue}. Signed monetary amount represented as integer minor
+     * units plus an ISO 4217 currency code.
      */
     "available_by_source_type"?: Record<string, MoneyValue>;
     /**
-     * Signed amount available for payouts after active payout holds and funded reserve amounts are
-     * deducted. Separate from pending_money, reserve_money, and held_money. Signed monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
+     * Signed amount available for payouts. Excludes `reserve_money` and `held_money`. Separate
+     * from `pending_money`. Signed monetary amount represented as integer minor units plus an ISO
+     * 4217 currency code.
      */
     "available_money": MoneyValue;
     /** Stable identifier of this currency's balance. Example: "bal_01KEZF7C00DE593X12REV5EFHZ". */
@@ -327,8 +327,9 @@ export type Balance = {
     /** ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". */
     "currency": string;
     /**
-     * Funds set aside under active payout holds. These funds are excluded from available_money.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * Funds set aside for payouts that haven't been debited from your balance yet. They aren't
+     * payable and aren't included in `available_money`. Monetary amount represented as integer
+     * minor units plus an ISO 4217 currency code.
      */
     "held_money": MoneyValue;
     /** Merchant whose balance this is. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
@@ -3698,61 +3699,61 @@ export type BalanceUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
     /**
      *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
      * additional fields. object.available_by_source_type (Optional): Map of {@link MoneyValue}.
-     * Signed available amounts grouped by balance source type. Keys are an open set; US accounts
-     * use card and bank_account. When supplied as a complete breakdown, entries sum to
-     * available_money. Active payout holds reduce both available_money and one source entry by the
-     * same amount. A payout with no recorded source type uses card. A hold whose source is absent
-     * from the map uses the largest source amount, with ties broken by source name.
-     * object.available_by_source_type.* (Value): {@link MoneyValue}. Signed monetary amount
+     * Signed available amounts grouped by balance source type. Keys are an open set. US accounts
+     * use `card` and `bank_account`. A complete breakdown adds up to `available_money`. Funds set
+     * aside for a payout reduce `available_money` and the payout's source amount by the same
+     * amount. If a payout has no recorded source type, Flint uses `card`. If that source is absent
+     * from the breakdown, Flint deducts from the largest source amount, breaking ties by source
+     * name. object.available_by_source_type.* (Value): {@link MoneyValue}. Signed monetary amount
      * represented as integer minor units plus an ISO 4217 currency code. object.available_money
-     * (Required): {@link MoneyValue}. Signed amount available for payouts after active payout
-     * holds and funded reserve amounts are deducted. Separate from pending_money, reserve_money,
-     * and held_money. Signed monetary amount represented as integer minor units plus an ISO 4217
-     * currency code. object.balance_id (Required): string. Stable identifier of this currency's
-     * balance. Example: "bal_01KEZF7C00DE593X12REV5EFHZ". object.currency (Required): string. ISO
-     * 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-     * object.held_money (Required): {@link MoneyValue}. Funds set aside under active payout holds.
-     * These funds are excluded from available_money. Monetary amount represented as integer minor
-     * units plus an ISO 4217 currency code. object.merchant_id (Required): string. Merchant whose
-     * balance this is. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.observed_at (Required):
-     * string. When Flint observed these amounts, as an RFC 3339 UTC instant at second precision.
-     * Stored balances retain their observation time; a fresh provider read uses the time of that
-     * read. Format: date-time. Example: "2026-08-02T16:00:00Z". object.payouts_enabled (Required):
-     * boolean. Whether payouts are ready for this balance currency, including an active default
-     * payout destination and account readiness. While it is false, payments can still succeed, and
-     * their funds wait in your balance. object.pending_by_source_type (Optional): Map of {@link
-     * MoneyValue}. Signed pending amounts grouped by balance source type. Keys are an open set; US
-     * accounts use card and bank_account. When supplied as a complete breakdown, entries sum to
-     * pending_money. These amounts are separate from available_by_source_type.
-     * object.pending_by_source_type.* (Value): {@link MoneyValue}. Signed monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code. object.pending_money
-     * (Required): {@link MoneyValue}. Signed amount awaiting availability. Separate from
-     * available_money; pending_by_source_type breaks down this amount when source details are
-     * supplied. Signed monetary amount represented as integer minor units plus an ISO 4217
-     * currency code. object.reserve (Optional): {@link BalanceReserve}. Current Flint-managed
-     * reserve terms and the funds held from the balance observation. Omitted when there is no
-     * active policy or remaining reserve funds. The Flint-managed reserve for this balance
-     * currency. object.reserve_money (Required): {@link MoneyValue}. Total amount held in reserve,
-     * including reserve.reserved_money when present. Separate from available_money and held_money.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     * previous_attributes (Optional): object. Previous values of changed top-level fields in
-     * data.object, at this delivery's API version. Nested changes include the whole previous
-     * top-level value. A value is null when the field was absent before the change. Omitted when
-     * Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.available_by_source_type (Optional): Map of {@link
-     * MoneyValuePreviousAttributes} or null. Signed available amounts grouped by balance source
-     * type. Keys are an open set; US accounts use card and bank_account. When supplied as a
-     * complete breakdown, entries sum to available_money. Active payout holds reduce both
-     * available_money and one source entry by the same amount. A payout with no recorded source
-     * type uses card. A hold whose source is absent from the map uses the largest source amount,
-     * with ties broken by source name. previous_attributes.available_by_source_type.anyOf[1]
-     * (Value): Map of {@link MoneyValuePreviousAttributes}.
-     * previous_attributes.available_by_source_type.anyOf[1].* (Value): {@link
-     * MoneyValuePreviousAttributes}. previous_attributes.available_by_source_type.anyOf[2]
-     * (Value): null. previous_attributes.available_money (Optional): {@link
-     * MoneyValuePreviousAttributes} or null. Signed amount available for payouts after active
-     * payout holds and funded reserve amounts are deducted. Separate from pending_money,
-     * reserve_money, and held_money. previous_attributes.available_money.anyOf[1] (Value): {@link
+     * (Required): {@link MoneyValue}. Signed amount available for payouts. Excludes
+     * `reserve_money` and `held_money`. Separate from `pending_money`. Signed monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code. object.balance_id
+     * (Required): string. Stable identifier of this currency's balance. Example:
+     * "bal_01KEZF7C00DE593X12REV5EFHZ". object.currency (Required): string. ISO 4217 currency
+     * code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". object.held_money
+     * (Required): {@link MoneyValue}. Funds set aside for payouts that haven't been debited from
+     * your balance yet. They aren't payable and aren't included in `available_money`. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code. object.merchant_id
+     * (Required): string. Merchant whose balance this is. Example:
+     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.observed_at (Required): string. When Flint observed
+     * these amounts, as an RFC 3339 UTC instant at second precision. Stored balances retain their
+     * observation time; a fresh provider read uses the time of that read. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z". object.payouts_enabled (Required): boolean. Whether payouts
+     * are ready for this balance currency, including an active default payout destination and
+     * account readiness. While it is false, payments can still succeed, and their funds wait in
+     * your balance. object.pending_by_source_type (Optional): Map of {@link MoneyValue}. Signed
+     * pending amounts grouped by balance source type. Keys are an open set; US accounts use card
+     * and bank_account. When supplied as a complete breakdown, entries sum to pending_money. These
+     * amounts are separate from available_by_source_type. object.pending_by_source_type.* (Value):
+     * {@link MoneyValue}. Signed monetary amount represented as integer minor units plus an ISO
+     * 4217 currency code. object.pending_money (Required): {@link MoneyValue}. Signed amount
+     * awaiting availability. Separate from available_money; pending_by_source_type breaks down
+     * this amount when source details are supplied. Signed monetary amount represented as integer
+     * minor units plus an ISO 4217 currency code. object.reserve (Optional): {@link
+     * BalanceReserve}. Current Flint-managed reserve terms and the funds held from the balance
+     * observation. Omitted when there is no active policy or remaining reserve funds. The
+     * Flint-managed reserve for this balance currency. object.reserve_money (Required): {@link
+     * MoneyValue}. Total amount held in reserve, including reserve.reserved_money when present.
+     * Separate from available_money and held_money. Monetary amount represented as integer minor
+     * units plus an ISO 4217 currency code. previous_attributes (Optional): object. Previous
+     * values of changed top-level fields in data.object, at this delivery's API version. Nested
+     * changes include the whole previous top-level value. A value is null when the field was
+     * absent before the change. Omitted when Flint did not record the previous state, including
+     * synthetic test events. previous_attributes.available_by_source_type (Optional): Map of
+     * {@link MoneyValuePreviousAttributes} or null. Signed available amounts grouped by balance
+     * source type. Keys are an open set. US accounts use `card` and `bank_account`. A complete
+     * breakdown adds up to `available_money`. Funds set aside for a payout reduce
+     * `available_money` and the payout's source amount by the same amount. If a payout has no
+     * recorded source type, Flint uses `card`. If that source is absent from the breakdown, Flint
+     * deducts from the largest source amount, breaking ties by source name.
+     * previous_attributes.available_by_source_type.anyOf[1] (Value): Map of {@link
+     * MoneyValuePreviousAttributes}. previous_attributes.available_by_source_type.anyOf[1].*
+     * (Value): {@link MoneyValuePreviousAttributes}.
+     * previous_attributes.available_by_source_type.anyOf[2] (Value): null.
+     * previous_attributes.available_money (Optional): {@link MoneyValuePreviousAttributes} or
+     * null. Signed amount available for payouts. Excludes `reserve_money` and `held_money`.
+     * Separate from `pending_money`. previous_attributes.available_money.anyOf[1] (Value): {@link
      * MoneyValuePreviousAttributes}. previous_attributes.available_money.anyOf[2] (Value): null.
      * previous_attributes.balance_id (Optional): string or null. Stable identifier of this
      * currency's balance. previous_attributes.balance_id.anyOf[1] (Value): string. Stable
@@ -3762,26 +3763,26 @@ export type BalanceUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
      * (Value): string. ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
      * Example: "USD". previous_attributes.currency.anyOf[2] (Value): null.
      * previous_attributes.held_money (Optional): {@link MoneyValuePreviousAttributes} or null.
-     * Funds set aside under active payout holds. These funds are excluded from available_money.
-     * previous_attributes.held_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-     * previous_attributes.held_money.anyOf[2] (Value): null. previous_attributes.merchant_id
-     * (Optional): string or null. Merchant whose balance this is.
-     * previous_attributes.merchant_id.anyOf[1] (Value): string. Merchant whose balance this is.
-     * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". previous_attributes.merchant_id.anyOf[2] (Value):
-     * null. previous_attributes.observed_at (Optional): string or null. When Flint observed these
-     * amounts, as an RFC 3339 UTC instant at second precision. Stored balances retain their
-     * observation time; a fresh provider read uses the time of that read.
-     * previous_attributes.observed_at.anyOf[1] (Value): string. When Flint observed these amounts,
-     * as an RFC 3339 UTC instant at second precision. Stored balances retain their observation
-     * time; a fresh provider read uses the time of that read. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.observed_at.anyOf[2] (Value): null.
-     * previous_attributes.payouts_enabled (Optional): boolean or null. Whether payouts are ready
-     * for this balance currency, including an active default payout destination and account
-     * readiness. While it is false, payments can still succeed, and their funds wait in your
-     * balance. previous_attributes.payouts_enabled.anyOf[1] (Value): boolean. Whether payouts are
-     * ready for this balance currency, including an active default payout destination and account
-     * readiness. While it is false, payments can still succeed, and their funds wait in your
-     * balance. previous_attributes.payouts_enabled.anyOf[2] (Value): null.
+     * Funds set aside for payouts that haven't been debited from your balance yet. They aren't
+     * payable and aren't included in `available_money`. previous_attributes.held_money.anyOf[1]
+     * (Value): {@link MoneyValuePreviousAttributes}. previous_attributes.held_money.anyOf[2]
+     * (Value): null. previous_attributes.merchant_id (Optional): string or null. Merchant whose
+     * balance this is. previous_attributes.merchant_id.anyOf[1] (Value): string. Merchant whose
+     * balance this is. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.observed_at
+     * (Optional): string or null. When Flint observed these amounts, as an RFC 3339 UTC instant at
+     * second precision. Stored balances retain their observation time; a fresh provider read uses
+     * the time of that read. previous_attributes.observed_at.anyOf[1] (Value): string. When Flint
+     * observed these amounts, as an RFC 3339 UTC instant at second precision. Stored balances
+     * retain their observation time; a fresh provider read uses the time of that read. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.observed_at.anyOf[2]
+     * (Value): null. previous_attributes.payouts_enabled (Optional): boolean or null. Whether
+     * payouts are ready for this balance currency, including an active default payout destination
+     * and account readiness. While it is false, payments can still succeed, and their funds wait
+     * in your balance. previous_attributes.payouts_enabled.anyOf[1] (Value): boolean. Whether
+     * payouts are ready for this balance currency, including an active default payout destination
+     * and account readiness. While it is false, payments can still succeed, and their funds wait
+     * in your balance. previous_attributes.payouts_enabled.anyOf[2] (Value): null.
      * previous_attributes.pending_by_source_type (Optional): Map of {@link
      * MoneyValuePreviousAttributes} or null. Signed pending amounts grouped by balance source
      * type. Keys are an open set; US accounts use card and bank_account. When supplied as a
@@ -3808,61 +3809,61 @@ export type BalanceUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
         /**
          * The resource snapshot, without expansions. Webhooks omit no additional fields.
          * available_by_source_type (Optional): Map of {@link MoneyValue}. Signed available amounts
-         * grouped by balance source type. Keys are an open set; US accounts use card and
-         * bank_account. When supplied as a complete breakdown, entries sum to available_money.
-         * Active payout holds reduce both available_money and one source entry by the same amount.
-         * A payout with no recorded source type uses card. A hold whose source is absent from the
-         * map uses the largest source amount, with ties broken by source name.
+         * grouped by balance source type. Keys are an open set. US accounts use `card` and
+         * `bank_account`. A complete breakdown adds up to `available_money`. Funds set aside for a
+         * payout reduce `available_money` and the payout's source amount by the same amount. If a
+         * payout has no recorded source type, Flint uses `card`. If that source is absent from the
+         * breakdown, Flint deducts from the largest source amount, breaking ties by source name.
          * available_by_source_type.* (Value): {@link MoneyValue}. Signed monetary amount
          * represented as integer minor units plus an ISO 4217 currency code. available_money
-         * (Required): {@link MoneyValue}. Signed amount available for payouts after active payout
-         * holds and funded reserve amounts are deducted. Separate from pending_money,
-         * reserve_money, and held_money. Signed monetary amount represented as integer minor units
-         * plus an ISO 4217 currency code. balance_id (Required): string. Stable identifier of this
-         * currency's balance. Example: "bal_01KEZF7C00DE593X12REV5EFHZ". currency (Required):
-         * string. ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-         * Example: "USD". held_money (Required): {@link MoneyValue}. Funds set aside under active
-         * payout holds. These funds are excluded from available_money. Monetary amount represented
-         * as integer minor units plus an ISO 4217 currency code. merchant_id (Required): string.
-         * Merchant whose balance this is. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". observed_at
-         * (Required): string. When Flint observed these amounts, as an RFC 3339 UTC instant at
-         * second precision. Stored balances retain their observation time; a fresh provider read
-         * uses the time of that read. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * payouts_enabled (Required): boolean. Whether payouts are ready for this balance
-         * currency, including an active default payout destination and account readiness. While it
-         * is false, payments can still succeed, and their funds wait in your balance.
-         * pending_by_source_type (Optional): Map of {@link MoneyValue}. Signed pending amounts
-         * grouped by balance source type. Keys are an open set; US accounts use card and
-         * bank_account. When supplied as a complete breakdown, entries sum to pending_money. These
-         * amounts are separate from available_by_source_type. pending_by_source_type.* (Value):
-         * {@link MoneyValue}. Signed monetary amount represented as integer minor units plus an
-         * ISO 4217 currency code. pending_money (Required): {@link MoneyValue}. Signed amount
-         * awaiting availability. Separate from available_money; pending_by_source_type breaks down
-         * this amount when source details are supplied. Signed monetary amount represented as
-         * integer minor units plus an ISO 4217 currency code. reserve (Optional): {@link
-         * BalanceReserve}. Current Flint-managed reserve terms and the funds held from the balance
-         * observation. Omitted when there is no active policy or remaining reserve funds. The
-         * Flint-managed reserve for this balance currency. reserve_money (Required): {@link
-         * MoneyValue}. Total amount held in reserve, including reserve.reserved_money when
-         * present. Separate from available_money and held_money. Monetary amount represented as
-         * integer minor units plus an ISO 4217 currency code.
+         * (Required): {@link MoneyValue}. Signed amount available for payouts. Excludes
+         * `reserve_money` and `held_money`. Separate from `pending_money`. Signed monetary amount
+         * represented as integer minor units plus an ISO 4217 currency code. balance_id
+         * (Required): string. Stable identifier of this currency's balance. Example:
+         * "bal_01KEZF7C00DE593X12REV5EFHZ". currency (Required): string. ISO 4217 currency code.
+         * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". held_money (Required):
+         * {@link MoneyValue}. Funds set aside for payouts that haven't been debited from your
+         * balance yet. They aren't payable and aren't included in `available_money`. Monetary
+         * amount represented as integer minor units plus an ISO 4217 currency code. merchant_id
+         * (Required): string. Merchant whose balance this is. Example:
+         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". observed_at (Required): string. When Flint observed
+         * these amounts, as an RFC 3339 UTC instant at second precision. Stored balances retain
+         * their observation time; a fresh provider read uses the time of that read. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". payouts_enabled (Required): boolean. Whether
+         * payouts are ready for this balance currency, including an active default payout
+         * destination and account readiness. While it is false, payments can still succeed, and
+         * their funds wait in your balance. pending_by_source_type (Optional): Map of {@link
+         * MoneyValue}. Signed pending amounts grouped by balance source type. Keys are an open
+         * set; US accounts use card and bank_account. When supplied as a complete breakdown,
+         * entries sum to pending_money. These amounts are separate from available_by_source_type.
+         * pending_by_source_type.* (Value): {@link MoneyValue}. Signed monetary amount represented
+         * as integer minor units plus an ISO 4217 currency code. pending_money (Required): {@link
+         * MoneyValue}. Signed amount awaiting availability. Separate from available_money;
+         * pending_by_source_type breaks down this amount when source details are supplied. Signed
+         * monetary amount represented as integer minor units plus an ISO 4217 currency code.
+         * reserve (Optional): {@link BalanceReserve}. Current Flint-managed reserve terms and the
+         * funds held from the balance observation. Omitted when there is no active policy or
+         * remaining reserve funds. The Flint-managed reserve for this balance currency.
+         * reserve_money (Required): {@link MoneyValue}. Total amount held in reserve, including
+         * reserve.reserved_money when present. Separate from available_money and held_money.
+         * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
          */
         "object": {
             /**
-             * Signed available amounts grouped by balance source type. Keys are an open set; US
-             * accounts use card and bank_account. When supplied as a complete breakdown, entries
-             * sum to available_money. Active payout holds reduce both available_money and one
-             * source entry by the same amount. A payout with no recorded source type uses card. A
-             * hold whose source is absent from the map uses the largest source amount, with ties
-             * broken by source name. * (Value): {@link MoneyValue}. Signed monetary amount
-             * represented as integer minor units plus an ISO 4217 currency code.
+             * Signed available amounts grouped by balance source type. Keys are an open set. US
+             * accounts use `card` and `bank_account`. A complete breakdown adds up to
+             * `available_money`. Funds set aside for a payout reduce `available_money` and the
+             * payout's source amount by the same amount. If a payout has no recorded source type,
+             * Flint uses `card`. If that source is absent from the breakdown, Flint deducts from
+             * the largest source amount, breaking ties by source name. * (Value): {@link
+             * MoneyValue}. Signed monetary amount represented as integer minor units plus an ISO
+             * 4217 currency code.
              */
             "available_by_source_type"?: Record<string, MoneyValue>;
             /**
-             * Signed amount available for payouts after active payout holds and funded reserve
-             * amounts are deducted. Separate from pending_money, reserve_money, and held_money.
-             * Signed monetary amount represented as integer minor units plus an ISO 4217 currency
-             * code.
+             * Signed amount available for payouts. Excludes `reserve_money` and `held_money`.
+             * Separate from `pending_money`. Signed monetary amount represented as integer minor
+             * units plus an ISO 4217 currency code.
              */
             "available_money": MoneyValue;
             /**
@@ -3876,9 +3877,9 @@ export type BalanceUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
              */
             "currency": string;
             /**
-             * Funds set aside under active payout holds. These funds are excluded from
-             * available_money. Monetary amount represented as integer minor units plus an ISO 4217
-             * currency code.
+             * Funds set aside for payouts that haven't been debited from your balance yet. They
+             * aren't payable and aren't included in `available_money`. Monetary amount represented
+             * as integer minor units plus an ISO 4217 currency code.
              */
             "held_money": MoneyValue;
             /** Merchant whose balance this is. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
@@ -3929,26 +3930,26 @@ export type BalanceUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
          * the field was absent before the change. Omitted when Flint did not record the previous
          * state, including synthetic test events. available_by_source_type (Optional): Map of
          * {@link MoneyValuePreviousAttributes} or null. Signed available amounts grouped by
-         * balance source type. Keys are an open set; US accounts use card and bank_account. When
-         * supplied as a complete breakdown, entries sum to available_money. Active payout holds
-         * reduce both available_money and one source entry by the same amount. A payout with no
-         * recorded source type uses card. A hold whose source is absent from the map uses the
-         * largest source amount, with ties broken by source name.
+         * balance source type. Keys are an open set. US accounts use `card` and `bank_account`. A
+         * complete breakdown adds up to `available_money`. Funds set aside for a payout reduce
+         * `available_money` and the payout's source amount by the same amount. If a payout has no
+         * recorded source type, Flint uses `card`. If that source is absent from the breakdown,
+         * Flint deducts from the largest source amount, breaking ties by source name.
          * available_by_source_type.anyOf[1] (Value): Map of {@link MoneyValuePreviousAttributes}.
          * available_by_source_type.anyOf[1].* (Value): {@link MoneyValuePreviousAttributes}.
          * available_by_source_type.anyOf[2] (Value): null. available_money (Optional): {@link
-         * MoneyValuePreviousAttributes} or null. Signed amount available for payouts after active
-         * payout holds and funded reserve amounts are deducted. Separate from pending_money,
-         * reserve_money, and held_money. available_money.anyOf[1] (Value): {@link
-         * MoneyValuePreviousAttributes}. available_money.anyOf[2] (Value): null. balance_id
-         * (Optional): string or null. Stable identifier of this currency's balance.
-         * balance_id.anyOf[1] (Value): string. Stable identifier of this currency's balance.
-         * Example: "bal_01KEZF7C00DE593X12REV5EFHZ". balance_id.anyOf[2] (Value): null. currency
-         * (Optional): string or null. ISO 4217 currency code. currency.anyOf[1] (Value): string.
-         * ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-         * currency.anyOf[2] (Value): null. held_money (Optional): {@link
-         * MoneyValuePreviousAttributes} or null. Funds set aside under active payout holds. These
-         * funds are excluded from available_money. held_money.anyOf[1] (Value): {@link
+         * MoneyValuePreviousAttributes} or null. Signed amount available for payouts. Excludes
+         * `reserve_money` and `held_money`. Separate from `pending_money`.
+         * available_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+         * available_money.anyOf[2] (Value): null. balance_id (Optional): string or null. Stable
+         * identifier of this currency's balance. balance_id.anyOf[1] (Value): string. Stable
+         * identifier of this currency's balance. Example: "bal_01KEZF7C00DE593X12REV5EFHZ".
+         * balance_id.anyOf[2] (Value): null. currency (Optional): string or null. ISO 4217
+         * currency code. currency.anyOf[1] (Value): string. ISO 4217 currency code. minLength: 3.
+         * maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". currency.anyOf[2] (Value): null.
+         * held_money (Optional): {@link MoneyValuePreviousAttributes} or null. Funds set aside for
+         * payouts that haven't been debited from your balance yet. They aren't payable and aren't
+         * included in `available_money`. held_money.anyOf[1] (Value): {@link
          * MoneyValuePreviousAttributes}. held_money.anyOf[2] (Value): null. merchant_id
          * (Optional): string or null. Merchant whose balance this is. merchant_id.anyOf[1]
          * (Value): string. Merchant whose balance this is. Example:
@@ -3990,20 +3991,20 @@ export type BalanceUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
         })
             & ({
             /**
-             * Signed available amounts grouped by balance source type. Keys are an open set; US
-             * accounts use card and bank_account. When supplied as a complete breakdown, entries
-             * sum to available_money. Active payout holds reduce both available_money and one
-             * source entry by the same amount. A payout with no recorded source type uses card. A
-             * hold whose source is absent from the map uses the largest source amount, with ties
-             * broken by source name. anyOf[1] (Value): Map of {@link
-             * MoneyValuePreviousAttributes}. anyOf[1].* (Value): {@link
+             * Signed available amounts grouped by balance source type. Keys are an open set. US
+             * accounts use `card` and `bank_account`. A complete breakdown adds up to
+             * `available_money`. Funds set aside for a payout reduce `available_money` and the
+             * payout's source amount by the same amount. If a payout has no recorded source type,
+             * Flint uses `card`. If that source is absent from the breakdown, Flint deducts from
+             * the largest source amount, breaking ties by source name. anyOf[1] (Value): Map of
+             * {@link MoneyValuePreviousAttributes}. anyOf[1].* (Value): {@link
              * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
              */
             "available_by_source_type"?: ((Record<string, MoneyValuePreviousAttributes>) | (null));
             /**
-             * Signed amount available for payouts after active payout holds and funded reserve
-             * amounts are deducted. Separate from pending_money, reserve_money, and held_money.
-             * anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             * Signed amount available for payouts. Excludes `reserve_money` and `held_money`.
+             * Separate from `pending_money`. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
              */
             "available_money"?: ((MoneyValuePreviousAttributes) | (null));
             /**
@@ -4018,9 +4019,9 @@ export type BalanceUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
              */
             "currency"?: ((string) | (null));
             /**
-             * Funds set aside under active payout holds. These funds are excluded from
-             * available_money. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2]
-             * (Value): null.
+             * Funds set aside for payouts that haven't been debited from your balance yet. They
+             * aren't payable and aren't included in `available_money`. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
              */
             "held_money"?: ((MoneyValuePreviousAttributes) | (null));
             /**
@@ -4122,61 +4123,61 @@ export type BalanceUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
     /**
      *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
      * additional fields. object.available_by_source_type (Optional): Map of {@link MoneyValue}.
-     * Signed available amounts grouped by balance source type. Keys are an open set; US accounts
-     * use card and bank_account. When supplied as a complete breakdown, entries sum to
-     * available_money. Active payout holds reduce both available_money and one source entry by the
-     * same amount. A payout with no recorded source type uses card. A hold whose source is absent
-     * from the map uses the largest source amount, with ties broken by source name.
-     * object.available_by_source_type.* (Value): {@link MoneyValue}. Signed monetary amount
+     * Signed available amounts grouped by balance source type. Keys are an open set. US accounts
+     * use `card` and `bank_account`. A complete breakdown adds up to `available_money`. Funds set
+     * aside for a payout reduce `available_money` and the payout's source amount by the same
+     * amount. If a payout has no recorded source type, Flint uses `card`. If that source is absent
+     * from the breakdown, Flint deducts from the largest source amount, breaking ties by source
+     * name. object.available_by_source_type.* (Value): {@link MoneyValue}. Signed monetary amount
      * represented as integer minor units plus an ISO 4217 currency code. object.available_money
-     * (Required): {@link MoneyValue}. Signed amount available for payouts after active payout
-     * holds and funded reserve amounts are deducted. Separate from pending_money, reserve_money,
-     * and held_money. Signed monetary amount represented as integer minor units plus an ISO 4217
-     * currency code. object.balance_id (Required): string. Stable identifier of this currency's
-     * balance. Example: "bal_01KEZF7C00DE593X12REV5EFHZ". object.currency (Required): string. ISO
-     * 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-     * object.held_money (Required): {@link MoneyValue}. Funds set aside under active payout holds.
-     * These funds are excluded from available_money. Monetary amount represented as integer minor
-     * units plus an ISO 4217 currency code. object.merchant_id (Required): string. Merchant whose
-     * balance this is. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.observed_at (Required):
-     * string. When Flint observed these amounts, as an RFC 3339 UTC instant at second precision.
-     * Stored balances retain their observation time; a fresh provider read uses the time of that
-     * read. Format: date-time. Example: "2026-08-02T16:00:00Z". object.payouts_enabled (Required):
-     * boolean. Whether payouts are ready for this balance currency, including an active default
-     * payout destination and account readiness. While it is false, payments can still succeed, and
-     * their funds wait in your balance. object.pending_by_source_type (Optional): Map of {@link
-     * MoneyValue}. Signed pending amounts grouped by balance source type. Keys are an open set; US
-     * accounts use card and bank_account. When supplied as a complete breakdown, entries sum to
-     * pending_money. These amounts are separate from available_by_source_type.
-     * object.pending_by_source_type.* (Value): {@link MoneyValue}. Signed monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code. object.pending_money
-     * (Required): {@link MoneyValue}. Signed amount awaiting availability. Separate from
-     * available_money; pending_by_source_type breaks down this amount when source details are
-     * supplied. Signed monetary amount represented as integer minor units plus an ISO 4217
-     * currency code. object.reserve (Optional): {@link BalanceReserve}. Current Flint-managed
-     * reserve terms and the funds held from the balance observation. Omitted when there is no
-     * active policy or remaining reserve funds. The Flint-managed reserve for this balance
-     * currency. object.reserve_money (Required): {@link MoneyValue}. Total amount held in reserve,
-     * including reserve.reserved_money when present. Separate from available_money and held_money.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     * previous_attributes (Optional): object. Previous values of changed top-level fields in
-     * data.object, at this delivery's API version. Nested changes include the whole previous
-     * top-level value. A value is null when the field was absent before the change. Omitted when
-     * Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.available_by_source_type (Optional): Map of {@link
-     * MoneyValuePreviousAttributes} or null. Signed available amounts grouped by balance source
-     * type. Keys are an open set; US accounts use card and bank_account. When supplied as a
-     * complete breakdown, entries sum to available_money. Active payout holds reduce both
-     * available_money and one source entry by the same amount. A payout with no recorded source
-     * type uses card. A hold whose source is absent from the map uses the largest source amount,
-     * with ties broken by source name. previous_attributes.available_by_source_type.anyOf[1]
-     * (Value): Map of {@link MoneyValuePreviousAttributes}.
-     * previous_attributes.available_by_source_type.anyOf[1].* (Value): {@link
-     * MoneyValuePreviousAttributes}. previous_attributes.available_by_source_type.anyOf[2]
-     * (Value): null. previous_attributes.available_money (Optional): {@link
-     * MoneyValuePreviousAttributes} or null. Signed amount available for payouts after active
-     * payout holds and funded reserve amounts are deducted. Separate from pending_money,
-     * reserve_money, and held_money. previous_attributes.available_money.anyOf[1] (Value): {@link
+     * (Required): {@link MoneyValue}. Signed amount available for payouts. Excludes
+     * `reserve_money` and `held_money`. Separate from `pending_money`. Signed monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code. object.balance_id
+     * (Required): string. Stable identifier of this currency's balance. Example:
+     * "bal_01KEZF7C00DE593X12REV5EFHZ". object.currency (Required): string. ISO 4217 currency
+     * code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". object.held_money
+     * (Required): {@link MoneyValue}. Funds set aside for payouts that haven't been debited from
+     * your balance yet. They aren't payable and aren't included in `available_money`. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code. object.merchant_id
+     * (Required): string. Merchant whose balance this is. Example:
+     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.observed_at (Required): string. When Flint observed
+     * these amounts, as an RFC 3339 UTC instant at second precision. Stored balances retain their
+     * observation time; a fresh provider read uses the time of that read. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z". object.payouts_enabled (Required): boolean. Whether payouts
+     * are ready for this balance currency, including an active default payout destination and
+     * account readiness. While it is false, payments can still succeed, and their funds wait in
+     * your balance. object.pending_by_source_type (Optional): Map of {@link MoneyValue}. Signed
+     * pending amounts grouped by balance source type. Keys are an open set; US accounts use card
+     * and bank_account. When supplied as a complete breakdown, entries sum to pending_money. These
+     * amounts are separate from available_by_source_type. object.pending_by_source_type.* (Value):
+     * {@link MoneyValue}. Signed monetary amount represented as integer minor units plus an ISO
+     * 4217 currency code. object.pending_money (Required): {@link MoneyValue}. Signed amount
+     * awaiting availability. Separate from available_money; pending_by_source_type breaks down
+     * this amount when source details are supplied. Signed monetary amount represented as integer
+     * minor units plus an ISO 4217 currency code. object.reserve (Optional): {@link
+     * BalanceReserve}. Current Flint-managed reserve terms and the funds held from the balance
+     * observation. Omitted when there is no active policy or remaining reserve funds. The
+     * Flint-managed reserve for this balance currency. object.reserve_money (Required): {@link
+     * MoneyValue}. Total amount held in reserve, including reserve.reserved_money when present.
+     * Separate from available_money and held_money. Monetary amount represented as integer minor
+     * units plus an ISO 4217 currency code. previous_attributes (Optional): object. Previous
+     * values of changed top-level fields in data.object, at this delivery's API version. Nested
+     * changes include the whole previous top-level value. A value is null when the field was
+     * absent before the change. Omitted when Flint did not record the previous state, including
+     * synthetic test events. previous_attributes.available_by_source_type (Optional): Map of
+     * {@link MoneyValuePreviousAttributes} or null. Signed available amounts grouped by balance
+     * source type. Keys are an open set. US accounts use `card` and `bank_account`. A complete
+     * breakdown adds up to `available_money`. Funds set aside for a payout reduce
+     * `available_money` and the payout's source amount by the same amount. If a payout has no
+     * recorded source type, Flint uses `card`. If that source is absent from the breakdown, Flint
+     * deducts from the largest source amount, breaking ties by source name.
+     * previous_attributes.available_by_source_type.anyOf[1] (Value): Map of {@link
+     * MoneyValuePreviousAttributes}. previous_attributes.available_by_source_type.anyOf[1].*
+     * (Value): {@link MoneyValuePreviousAttributes}.
+     * previous_attributes.available_by_source_type.anyOf[2] (Value): null.
+     * previous_attributes.available_money (Optional): {@link MoneyValuePreviousAttributes} or
+     * null. Signed amount available for payouts. Excludes `reserve_money` and `held_money`.
+     * Separate from `pending_money`. previous_attributes.available_money.anyOf[1] (Value): {@link
      * MoneyValuePreviousAttributes}. previous_attributes.available_money.anyOf[2] (Value): null.
      * previous_attributes.balance_id (Optional): string or null. Stable identifier of this
      * currency's balance. previous_attributes.balance_id.anyOf[1] (Value): string. Stable
@@ -4186,26 +4187,26 @@ export type BalanceUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
      * (Value): string. ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
      * Example: "USD". previous_attributes.currency.anyOf[2] (Value): null.
      * previous_attributes.held_money (Optional): {@link MoneyValuePreviousAttributes} or null.
-     * Funds set aside under active payout holds. These funds are excluded from available_money.
-     * previous_attributes.held_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-     * previous_attributes.held_money.anyOf[2] (Value): null. previous_attributes.merchant_id
-     * (Optional): string or null. Merchant whose balance this is.
-     * previous_attributes.merchant_id.anyOf[1] (Value): string. Merchant whose balance this is.
-     * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". previous_attributes.merchant_id.anyOf[2] (Value):
-     * null. previous_attributes.observed_at (Optional): string or null. When Flint observed these
-     * amounts, as an RFC 3339 UTC instant at second precision. Stored balances retain their
-     * observation time; a fresh provider read uses the time of that read.
-     * previous_attributes.observed_at.anyOf[1] (Value): string. When Flint observed these amounts,
-     * as an RFC 3339 UTC instant at second precision. Stored balances retain their observation
-     * time; a fresh provider read uses the time of that read. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.observed_at.anyOf[2] (Value): null.
-     * previous_attributes.payouts_enabled (Optional): boolean or null. Whether payouts are ready
-     * for this balance currency, including an active default payout destination and account
-     * readiness. While it is false, payments can still succeed, and their funds wait in your
-     * balance. previous_attributes.payouts_enabled.anyOf[1] (Value): boolean. Whether payouts are
-     * ready for this balance currency, including an active default payout destination and account
-     * readiness. While it is false, payments can still succeed, and their funds wait in your
-     * balance. previous_attributes.payouts_enabled.anyOf[2] (Value): null.
+     * Funds set aside for payouts that haven't been debited from your balance yet. They aren't
+     * payable and aren't included in `available_money`. previous_attributes.held_money.anyOf[1]
+     * (Value): {@link MoneyValuePreviousAttributes}. previous_attributes.held_money.anyOf[2]
+     * (Value): null. previous_attributes.merchant_id (Optional): string or null. Merchant whose
+     * balance this is. previous_attributes.merchant_id.anyOf[1] (Value): string. Merchant whose
+     * balance this is. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.observed_at
+     * (Optional): string or null. When Flint observed these amounts, as an RFC 3339 UTC instant at
+     * second precision. Stored balances retain their observation time; a fresh provider read uses
+     * the time of that read. previous_attributes.observed_at.anyOf[1] (Value): string. When Flint
+     * observed these amounts, as an RFC 3339 UTC instant at second precision. Stored balances
+     * retain their observation time; a fresh provider read uses the time of that read. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.observed_at.anyOf[2]
+     * (Value): null. previous_attributes.payouts_enabled (Optional): boolean or null. Whether
+     * payouts are ready for this balance currency, including an active default payout destination
+     * and account readiness. While it is false, payments can still succeed, and their funds wait
+     * in your balance. previous_attributes.payouts_enabled.anyOf[1] (Value): boolean. Whether
+     * payouts are ready for this balance currency, including an active default payout destination
+     * and account readiness. While it is false, payments can still succeed, and their funds wait
+     * in your balance. previous_attributes.payouts_enabled.anyOf[2] (Value): null.
      * previous_attributes.pending_by_source_type (Optional): Map of {@link
      * MoneyValuePreviousAttributes} or null. Signed pending amounts grouped by balance source
      * type. Keys are an open set; US accounts use card and bank_account. When supplied as a
@@ -4232,61 +4233,61 @@ export type BalanceUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
         /**
          * The resource snapshot, without expansions. Webhooks omit no additional fields.
          * available_by_source_type (Optional): Map of {@link MoneyValue}. Signed available amounts
-         * grouped by balance source type. Keys are an open set; US accounts use card and
-         * bank_account. When supplied as a complete breakdown, entries sum to available_money.
-         * Active payout holds reduce both available_money and one source entry by the same amount.
-         * A payout with no recorded source type uses card. A hold whose source is absent from the
-         * map uses the largest source amount, with ties broken by source name.
+         * grouped by balance source type. Keys are an open set. US accounts use `card` and
+         * `bank_account`. A complete breakdown adds up to `available_money`. Funds set aside for a
+         * payout reduce `available_money` and the payout's source amount by the same amount. If a
+         * payout has no recorded source type, Flint uses `card`. If that source is absent from the
+         * breakdown, Flint deducts from the largest source amount, breaking ties by source name.
          * available_by_source_type.* (Value): {@link MoneyValue}. Signed monetary amount
          * represented as integer minor units plus an ISO 4217 currency code. available_money
-         * (Required): {@link MoneyValue}. Signed amount available for payouts after active payout
-         * holds and funded reserve amounts are deducted. Separate from pending_money,
-         * reserve_money, and held_money. Signed monetary amount represented as integer minor units
-         * plus an ISO 4217 currency code. balance_id (Required): string. Stable identifier of this
-         * currency's balance. Example: "bal_01KEZF7C00DE593X12REV5EFHZ". currency (Required):
-         * string. ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-         * Example: "USD". held_money (Required): {@link MoneyValue}. Funds set aside under active
-         * payout holds. These funds are excluded from available_money. Monetary amount represented
-         * as integer minor units plus an ISO 4217 currency code. merchant_id (Required): string.
-         * Merchant whose balance this is. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". observed_at
-         * (Required): string. When Flint observed these amounts, as an RFC 3339 UTC instant at
-         * second precision. Stored balances retain their observation time; a fresh provider read
-         * uses the time of that read. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * payouts_enabled (Required): boolean. Whether payouts are ready for this balance
-         * currency, including an active default payout destination and account readiness. While it
-         * is false, payments can still succeed, and their funds wait in your balance.
-         * pending_by_source_type (Optional): Map of {@link MoneyValue}. Signed pending amounts
-         * grouped by balance source type. Keys are an open set; US accounts use card and
-         * bank_account. When supplied as a complete breakdown, entries sum to pending_money. These
-         * amounts are separate from available_by_source_type. pending_by_source_type.* (Value):
-         * {@link MoneyValue}. Signed monetary amount represented as integer minor units plus an
-         * ISO 4217 currency code. pending_money (Required): {@link MoneyValue}. Signed amount
-         * awaiting availability. Separate from available_money; pending_by_source_type breaks down
-         * this amount when source details are supplied. Signed monetary amount represented as
-         * integer minor units plus an ISO 4217 currency code. reserve (Optional): {@link
-         * BalanceReserve}. Current Flint-managed reserve terms and the funds held from the balance
-         * observation. Omitted when there is no active policy or remaining reserve funds. The
-         * Flint-managed reserve for this balance currency. reserve_money (Required): {@link
-         * MoneyValue}. Total amount held in reserve, including reserve.reserved_money when
-         * present. Separate from available_money and held_money. Monetary amount represented as
-         * integer minor units plus an ISO 4217 currency code.
+         * (Required): {@link MoneyValue}. Signed amount available for payouts. Excludes
+         * `reserve_money` and `held_money`. Separate from `pending_money`. Signed monetary amount
+         * represented as integer minor units plus an ISO 4217 currency code. balance_id
+         * (Required): string. Stable identifier of this currency's balance. Example:
+         * "bal_01KEZF7C00DE593X12REV5EFHZ". currency (Required): string. ISO 4217 currency code.
+         * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". held_money (Required):
+         * {@link MoneyValue}. Funds set aside for payouts that haven't been debited from your
+         * balance yet. They aren't payable and aren't included in `available_money`. Monetary
+         * amount represented as integer minor units plus an ISO 4217 currency code. merchant_id
+         * (Required): string. Merchant whose balance this is. Example:
+         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". observed_at (Required): string. When Flint observed
+         * these amounts, as an RFC 3339 UTC instant at second precision. Stored balances retain
+         * their observation time; a fresh provider read uses the time of that read. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". payouts_enabled (Required): boolean. Whether
+         * payouts are ready for this balance currency, including an active default payout
+         * destination and account readiness. While it is false, payments can still succeed, and
+         * their funds wait in your balance. pending_by_source_type (Optional): Map of {@link
+         * MoneyValue}. Signed pending amounts grouped by balance source type. Keys are an open
+         * set; US accounts use card and bank_account. When supplied as a complete breakdown,
+         * entries sum to pending_money. These amounts are separate from available_by_source_type.
+         * pending_by_source_type.* (Value): {@link MoneyValue}. Signed monetary amount represented
+         * as integer minor units plus an ISO 4217 currency code. pending_money (Required): {@link
+         * MoneyValue}. Signed amount awaiting availability. Separate from available_money;
+         * pending_by_source_type breaks down this amount when source details are supplied. Signed
+         * monetary amount represented as integer minor units plus an ISO 4217 currency code.
+         * reserve (Optional): {@link BalanceReserve}. Current Flint-managed reserve terms and the
+         * funds held from the balance observation. Omitted when there is no active policy or
+         * remaining reserve funds. The Flint-managed reserve for this balance currency.
+         * reserve_money (Required): {@link MoneyValue}. Total amount held in reserve, including
+         * reserve.reserved_money when present. Separate from available_money and held_money.
+         * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
          */
         "object": {
             /**
-             * Signed available amounts grouped by balance source type. Keys are an open set; US
-             * accounts use card and bank_account. When supplied as a complete breakdown, entries
-             * sum to available_money. Active payout holds reduce both available_money and one
-             * source entry by the same amount. A payout with no recorded source type uses card. A
-             * hold whose source is absent from the map uses the largest source amount, with ties
-             * broken by source name. * (Value): {@link MoneyValue}. Signed monetary amount
-             * represented as integer minor units plus an ISO 4217 currency code.
+             * Signed available amounts grouped by balance source type. Keys are an open set. US
+             * accounts use `card` and `bank_account`. A complete breakdown adds up to
+             * `available_money`. Funds set aside for a payout reduce `available_money` and the
+             * payout's source amount by the same amount. If a payout has no recorded source type,
+             * Flint uses `card`. If that source is absent from the breakdown, Flint deducts from
+             * the largest source amount, breaking ties by source name. * (Value): {@link
+             * MoneyValue}. Signed monetary amount represented as integer minor units plus an ISO
+             * 4217 currency code.
              */
             "available_by_source_type"?: Record<string, MoneyValue>;
             /**
-             * Signed amount available for payouts after active payout holds and funded reserve
-             * amounts are deducted. Separate from pending_money, reserve_money, and held_money.
-             * Signed monetary amount represented as integer minor units plus an ISO 4217 currency
-             * code.
+             * Signed amount available for payouts. Excludes `reserve_money` and `held_money`.
+             * Separate from `pending_money`. Signed monetary amount represented as integer minor
+             * units plus an ISO 4217 currency code.
              */
             "available_money": MoneyValue;
             /**
@@ -4300,9 +4301,9 @@ export type BalanceUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
              */
             "currency": string;
             /**
-             * Funds set aside under active payout holds. These funds are excluded from
-             * available_money. Monetary amount represented as integer minor units plus an ISO 4217
-             * currency code.
+             * Funds set aside for payouts that haven't been debited from your balance yet. They
+             * aren't payable and aren't included in `available_money`. Monetary amount represented
+             * as integer minor units plus an ISO 4217 currency code.
              */
             "held_money": MoneyValue;
             /** Merchant whose balance this is. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
@@ -4353,26 +4354,26 @@ export type BalanceUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
          * the field was absent before the change. Omitted when Flint did not record the previous
          * state, including synthetic test events. available_by_source_type (Optional): Map of
          * {@link MoneyValuePreviousAttributes} or null. Signed available amounts grouped by
-         * balance source type. Keys are an open set; US accounts use card and bank_account. When
-         * supplied as a complete breakdown, entries sum to available_money. Active payout holds
-         * reduce both available_money and one source entry by the same amount. A payout with no
-         * recorded source type uses card. A hold whose source is absent from the map uses the
-         * largest source amount, with ties broken by source name.
+         * balance source type. Keys are an open set. US accounts use `card` and `bank_account`. A
+         * complete breakdown adds up to `available_money`. Funds set aside for a payout reduce
+         * `available_money` and the payout's source amount by the same amount. If a payout has no
+         * recorded source type, Flint uses `card`. If that source is absent from the breakdown,
+         * Flint deducts from the largest source amount, breaking ties by source name.
          * available_by_source_type.anyOf[1] (Value): Map of {@link MoneyValuePreviousAttributes}.
          * available_by_source_type.anyOf[1].* (Value): {@link MoneyValuePreviousAttributes}.
          * available_by_source_type.anyOf[2] (Value): null. available_money (Optional): {@link
-         * MoneyValuePreviousAttributes} or null. Signed amount available for payouts after active
-         * payout holds and funded reserve amounts are deducted. Separate from pending_money,
-         * reserve_money, and held_money. available_money.anyOf[1] (Value): {@link
-         * MoneyValuePreviousAttributes}. available_money.anyOf[2] (Value): null. balance_id
-         * (Optional): string or null. Stable identifier of this currency's balance.
-         * balance_id.anyOf[1] (Value): string. Stable identifier of this currency's balance.
-         * Example: "bal_01KEZF7C00DE593X12REV5EFHZ". balance_id.anyOf[2] (Value): null. currency
-         * (Optional): string or null. ISO 4217 currency code. currency.anyOf[1] (Value): string.
-         * ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-         * currency.anyOf[2] (Value): null. held_money (Optional): {@link
-         * MoneyValuePreviousAttributes} or null. Funds set aside under active payout holds. These
-         * funds are excluded from available_money. held_money.anyOf[1] (Value): {@link
+         * MoneyValuePreviousAttributes} or null. Signed amount available for payouts. Excludes
+         * `reserve_money` and `held_money`. Separate from `pending_money`.
+         * available_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+         * available_money.anyOf[2] (Value): null. balance_id (Optional): string or null. Stable
+         * identifier of this currency's balance. balance_id.anyOf[1] (Value): string. Stable
+         * identifier of this currency's balance. Example: "bal_01KEZF7C00DE593X12REV5EFHZ".
+         * balance_id.anyOf[2] (Value): null. currency (Optional): string or null. ISO 4217
+         * currency code. currency.anyOf[1] (Value): string. ISO 4217 currency code. minLength: 3.
+         * maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". currency.anyOf[2] (Value): null.
+         * held_money (Optional): {@link MoneyValuePreviousAttributes} or null. Funds set aside for
+         * payouts that haven't been debited from your balance yet. They aren't payable and aren't
+         * included in `available_money`. held_money.anyOf[1] (Value): {@link
          * MoneyValuePreviousAttributes}. held_money.anyOf[2] (Value): null. merchant_id
          * (Optional): string or null. Merchant whose balance this is. merchant_id.anyOf[1]
          * (Value): string. Merchant whose balance this is. Example:
@@ -4414,20 +4415,20 @@ export type BalanceUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
         })
             & ({
             /**
-             * Signed available amounts grouped by balance source type. Keys are an open set; US
-             * accounts use card and bank_account. When supplied as a complete breakdown, entries
-             * sum to available_money. Active payout holds reduce both available_money and one
-             * source entry by the same amount. A payout with no recorded source type uses card. A
-             * hold whose source is absent from the map uses the largest source amount, with ties
-             * broken by source name. anyOf[1] (Value): Map of {@link
-             * MoneyValuePreviousAttributes}. anyOf[1].* (Value): {@link
+             * Signed available amounts grouped by balance source type. Keys are an open set. US
+             * accounts use `card` and `bank_account`. A complete breakdown adds up to
+             * `available_money`. Funds set aside for a payout reduce `available_money` and the
+             * payout's source amount by the same amount. If a payout has no recorded source type,
+             * Flint uses `card`. If that source is absent from the breakdown, Flint deducts from
+             * the largest source amount, breaking ties by source name. anyOf[1] (Value): Map of
+             * {@link MoneyValuePreviousAttributes}. anyOf[1].* (Value): {@link
              * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
              */
             "available_by_source_type"?: ((Record<string, MoneyValuePreviousAttributes>) | (null));
             /**
-             * Signed amount available for payouts after active payout holds and funded reserve
-             * amounts are deducted. Separate from pending_money, reserve_money, and held_money.
-             * anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             * Signed amount available for payouts. Excludes `reserve_money` and `held_money`.
+             * Separate from `pending_money`. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
              */
             "available_money"?: ((MoneyValuePreviousAttributes) | (null));
             /**
@@ -4442,9 +4443,9 @@ export type BalanceUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
              */
             "currency"?: ((string) | (null));
             /**
-             * Funds set aside under active payout holds. These funds are excluded from
-             * available_money. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2]
-             * (Value): null.
+             * Funds set aside for payouts that haven't been debited from your balance yet. They
+             * aren't payable and aren't included in `available_money`. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
              */
             "held_money"?: ((MoneyValuePreviousAttributes) | (null));
             /**

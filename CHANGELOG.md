@@ -2,7 +2,11 @@
 
 ## 9.0.0-beta.2
 
-Node and PHP target API date `2026-12-14` with Flint commit `907419e48ce6b9532787fa0e84d5299470633467`. Install this prerelease from npm `next` or request `9.0.0-beta.2` in Composer. It carries only the current field names, so follow the [beta.2 migration notes](MIGRATION.md#changes-in-900-beta2) before upgrading from 8.0.0 or beta.1.
+Node and PHP target API date `2026-12-14` with Flint commit `7ce533dc096da097e37c7a434331ca21cb0fbd15`. Install this prerelease from npm `next` or request `9.0.0-beta.2` in Composer. It carries only the current field names, so follow the [beta.2 migration notes](MIGRATION.md#changes-in-900-beta2) before upgrading from 8.0.0 or beta.1.
+
+**SDK 8.x breaks on the current API.** `composer require flintpay/flint` installs PHP 8.0.0 by default, and an npm range of `^8.0.0` stays on Node 8.0.0. Both fail to read orders and other responses whose fields changed in December 2026. Upgrade to 9.0.0-beta.2. No stable 8.x release is planned.
+
+- **Don't retry `orders->create` blindly on PHP 8.0.0.** It throws `UnexpectedResponseError` after Flint has created the order, so another call with a new idempotency key can create a second order. List your recent orders with 9.0.0-beta.2 before you create the order again.
 
 - **Breaking:** response models drop the fields the API removed or renamed in December 2026, such as `refundable.gross_money` (now `subtotal_money`) on order lines and `billing_hold.detected_at` (now `started_at`) on subscriptions. Fields that beta.1 made optional while both shapes were live are required again where the API always sends them.
 - **Breaking:** request models take only the current names, such as `scopes`, `gift_card_id`, `requested_variant_id` and `payment_source`. The API refuses the old names.
