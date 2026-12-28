@@ -1,1 +1,0 @@
-{"shared":"BuyerSetupCollectionStripe","dependencies":["BuyerErrorRemediation","BuyerPaymentCollection","BuyerPaymentCollectionStripe","BuyerPaymentCollectionStripeElements","BuyerPaymentErrorSummary","BuyerSetupCollectionStripe","MoneyValue","SharedCodec170","SharedCodec171","SharedCodec172"]}

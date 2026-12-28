@@ -1,1 +1,0 @@
-{"shared":"DisputeResponseSessionStripeComponent","phpRepresentation":{"kind":"record","fields":{"component":{"kind":"value","type":"string"},"stripe_payment_id":{"kind":"value","type":"string"}}},"dependencies":["DisputeResponseSessionStripeComponent"]}

@@ -1,1 +1,0 @@
-{"shared":"VoidShipmentResult","dependencies":["CheckoutBuyerContact","DeferredPromotion","Dimensions","ExpandedPackageSummary","MetadataMap","MoneyValue","OrderSettlementAmounts","Package","PricingAmounts","ReturnShipmentLineItemAllocation","SharedCodec1878","SharedCodec59","SharedCodec60","Shipment","SignedMoney","VoidShipmentResult","Weight"]}

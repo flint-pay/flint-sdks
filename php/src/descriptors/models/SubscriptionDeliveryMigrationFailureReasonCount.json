@@ -1,1 +1,0 @@
-{"shared":"SubscriptionDeliveryMigrationFailureReasonCount","phpRepresentation":{"kind":"record","fields":{"count":{"kind":"value","type":"int"},"reason":{"kind":"value","type":"string"}}},"dependencies":["SubscriptionDeliveryMigrationFailureReasonCount"]}

@@ -1,1 +1,0 @@
-{"shared":"CreateDeliveryPickupLocationsPreviewRequest","dependencies":["CreateDeliveryPickupLocationsPreviewRequest","DeliveryAddressRequest","DeliveryBuyerLocationRequest","DeliveryCoordinateRequest","DeliveryPickupAvailabilityMaximumDistanceRequest","SharedCodec861","SharedCodec867","SharedCodec868","SharedCodec869","SharedCodec870"]}

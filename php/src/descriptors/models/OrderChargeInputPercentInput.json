@@ -1,1 +1,0 @@
-{"shared":"OrderChargeInputPercent","dependencies":["MetadataRequest","MoneyValue","OrderCalculatedChargeTaxRequest","OrderChargeInputPercent","SharedCodec577","TaxCalculationRequestRequest","TaxComponentRequestRequest","TaxJurisdictionRequest"]}

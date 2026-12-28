@@ -1,1 +1,0 @@
-{"shared":"CustomDomainDNSRecord","phpRepresentation":{"kind":"record","fields":{"name":{"kind":"value","type":"string"},"type":{"kind":"value","type":"string"},"value":{"kind":"value","type":"string"}}},"dependencies":["CustomDomainDNSRecord"]}

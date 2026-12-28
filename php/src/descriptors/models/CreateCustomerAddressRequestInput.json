@@ -1,1 +1,0 @@
-{"shared":"CreateCustomerAddressRequest","dependencies":["AddressRequest","CreateCustomerAddressRequest","SharedCodec2","SharedCodec3"]}

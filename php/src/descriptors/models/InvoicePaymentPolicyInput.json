@@ -1,1 +1,0 @@
-{"shared":"InvoicePaymentPolicy","dependencies":["InvoicePaymentOptionLimit","InvoicePaymentPolicy","MoneyValue"]}

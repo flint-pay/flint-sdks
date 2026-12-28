@@ -1,1 +1,0 @@
-{"shared":"PartnerAppPaymentSplitsPreviousAttributes","phpRepresentation":{"kind":"record","fields":{"seller_terms_url":{"kind":"nullable","value":{"kind":"value","type":"string"}}}},"dependencies":["PartnerAppPaymentSplitsPreviousAttributes","SharedCodec2312"]}

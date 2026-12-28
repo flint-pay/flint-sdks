@@ -1,1 +1,0 @@
-{"shared":"PaymentMethod","dependencies":["CardDetails","ErrorRemediation","NextAction","PaymentErrorSummary","PaymentMethod","ReadinessMerchantAccountSession","ResourceReference","ResourceType","SharedCodec175","SharedCodec177","SharedCodec178","SharedCodec186","SharedCodec187","SharedCodec2038","SharedCodec2098","SharedCodec2792","SharedCodec5"]}

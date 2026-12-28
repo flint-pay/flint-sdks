@@ -1,1 +1,0 @@
-{"shared":"DeliveryCalculatedPricingStrategy","dependencies":["DeliveryCalculatedPricingStrategy","DeliveryDistanceUnitPrice","DeliveryWeightUnitPrice","MoneyValue"]}

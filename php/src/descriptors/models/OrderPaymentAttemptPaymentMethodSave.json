@@ -1,1 +1,0 @@
-{"shared":"OrderPaymentAttemptPaymentMethodSave","phpRepresentation":{"kind":"record","fields":{"reason":{"kind":"value","type":"string"},"status":{"kind":"value","type":"string"}}},"dependencies":["OrderPaymentAttemptPaymentMethodSave"]}

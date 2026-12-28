@@ -1,1 +1,0 @@
-{"shared":"DeliveryScheduleWindowRule","phpRepresentation":{"kind":"record","fields":{"availability":{"kind":"entity","name":"DeliveryAvailability"}}},"dependencies":["DeliveryAvailability","DeliveryBlackoutInterval","DeliveryScheduleWindowRule","DeliveryWeeklyInterval"]}

@@ -1,78 +1,47 @@
 {
-  "name": "@flintpay/node",
-  "version": "9.0.0-beta.2",
-  "description": "Flint Public API server SDK",
-  "type": "module",
-  "sideEffects": [
-    "./custom/**"
-  ],
-  "main": "./index.js",
-  "types": "./index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./index.d.ts",
-      "import": "./index.js",
-      "default": "./index.js"
-    },
-    "./webhooks": {
-      "types": "./webhooks.d.ts",
-      "import": "./webhooks.js",
-      "default": "./webhooks.js"
-    },
-    "./custom/*": "./custom/*",
-    "./resources/*": {
-      "types": "./resources/*.d.ts",
-      "import": "./resources/*.js",
-      "default": "./resources/*.js"
-    }
-  },
-  "engines": {
-    "node": ">=22.3"
-  },
-  "peerDependencies": {
-    "@types/node": "^20.19.0 || >=22.16.0",
-    "@aws-sdk/client-sts": "^3.1161.0"
-  },
-  "peerDependenciesMeta": {
-    "@types/node": {
-      "optional": true
-    },
-    "@aws-sdk/client-sts": {
-      "optional": true
-    }
-  },
-  "publishConfig": {
-    "registry": "https://registry.npmjs.org",
-    "access": "public"
-  },
+  "name": "@flintpay/sdk",
+  "version": "10.0.0-beta.1",
+  "description": "Flint API client for Node.js, Bun and Cloudflare Workers",
   "license": "Apache-2.0",
-  "files": [
-    "*.js",
-    "*.d.ts",
-    "resources/",
-    "descriptors/",
-    "declarations/",
-    "models/",
-    "predicates/",
-    "README.md",
-    "REFERENCE.md",
-    "MODELS.md",
-    "RUNTIME.md",
-    "ERRORS.md",
-    "reference/",
-    "llms.txt",
-    "LICENSE",
-    "examples/",
-    "guides/",
-    "custom/"
-  ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/flint-pay/flint-sdks.git",
+    "url": "git+https://github.com/flint-pay/flint-sdks.git",
     "directory": "node"
   },
-  "homepage": "https://developers.withflintpay.com",
-  "bugs": {
-    "url": "https://github.com/flint-pay/flint-sdks/issues"
+  "files": [
+    "dist/*.js",
+    "dist/*.d.ts"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./partner": {
+      "types": "./dist/partner.d.ts",
+      "import": "./dist/partner.js"
+    },
+    "./workload": {
+      "types": "./dist/workload.d.ts",
+      "import": "./dist/workload.js"
+    }
+  },
+  "scripts": {
+    "build": "node ../generator/build.ts",
+    "test:packed": "node ../generator/build.ts && node ../generator/build.ts --php && node ../packaging/test.mjs",
+    "test": "npm run build && node --test test/*.test.mjs && node test/limits.mjs",
+    "typecheck": "npm run build && node test/examples.mjs && tsc --strict --noEmit --module NodeNext --target ES2023 --lib ES2023 --types node --skipLibCheck false test/consumer.mts",
+    "limits": "npm run build && node test/limits.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "26.1.2",
+    "esbuild": "0.28.1",
+    "typescript": "5.9.3",
+    "workerd": "1.20261202.1"
   }
 }

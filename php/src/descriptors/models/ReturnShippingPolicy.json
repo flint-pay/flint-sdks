@@ -1,1 +1,0 @@
-{"shared":"ReturnShippingPolicyRequest","phpRepresentation":{"kind":"record","fields":{"payer":{"kind":"value","type":"string"}}},"dependencies":["ReturnShippingPolicyRequest"]}

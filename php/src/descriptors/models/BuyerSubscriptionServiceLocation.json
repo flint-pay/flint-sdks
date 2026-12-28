@@ -1,1 +1,0 @@
-{"shared":"BuyerSubscriptionServiceLocation","phpRepresentation":{"kind":"record","fields":{"address":{"kind":"entity","name":"Address"},"customer_id":{"kind":"nullable","value":{"kind":"value","type":"string"}}}},"dependencies":["Address","BuyerSubscriptionServiceLocation"]}

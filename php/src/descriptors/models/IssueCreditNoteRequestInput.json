@@ -1,1 +1,0 @@
-{"shared":"IssueCreditNoteRequest","dependencies":["CreditNoteIssueAllocationRequest","CreditNoteRefundRequest","IssueCreditNoteRequest","MoneyValue"]}

@@ -1,1 +1,0 @@
-{"shared":"SubscriptionPausedDeliveryHoldPreviousAttributes","phpRepresentation":{"kind":"record","fields":{"reason":{"kind":"nullable","value":{"kind":"value","type":"string"}}}},"dependencies":["SharedCodec3216","SubscriptionPausedDeliveryHoldPreviousAttributes"]}

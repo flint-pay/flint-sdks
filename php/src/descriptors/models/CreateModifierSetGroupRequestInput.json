@@ -1,1 +1,0 @@
-{"shared":"CreateModifierSetGroupRequest","dependencies":["CreateInlineModifierGroupRequest","CreateModifierRequest","CreateModifierSetGroupRequest","MetadataRequest","ModifierOverrideRequest","MoneyValue","SharedCodec537","SharedCodec538","SharedCodec539","SharedCodec540","TextModifierConfigRequest"]}

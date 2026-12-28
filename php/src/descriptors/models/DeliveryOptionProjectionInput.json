@@ -1,1 +1,0 @@
-{"shared":"DeliveryOptionProjection","dependencies":["Address","BuyerInstructionsConfig","DeliveryArrivalEstimate","DeliveryLocalDeliveryDetails","DeliveryLocationSummaryResource","DeliveryOptionProjection","DeliveryPickupDetails","DeliveryPlan","DeliveryQuoteExecutionLegResource","DeliveryRecipientRequirement","DeliveryShipmentDetails","DeliveryWindowResource","MoneyValue"]}

@@ -1,1 +1,0 @@
-{"shared":"DeliveryLocationSummaryResource","phpRepresentation":{"kind":"record","fields":{"address":{"kind":"entity","name":"Address"},"instructions":{"kind":"value","type":"string"},"location_id":{"kind":"value","type":"string"},"name":{"kind":"value","type":"string"},"timezone":{"kind":"value","type":"string"}}},"dependencies":["Address","DeliveryLocationSummaryResource"]}

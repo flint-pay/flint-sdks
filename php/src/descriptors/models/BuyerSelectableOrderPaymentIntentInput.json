@@ -1,1 +1,0 @@
-{"shared":"BuyerSelectableOrderPaymentIntent","dependencies":["BuyerErrorRemediation","BuyerPaymentCollection","BuyerPaymentCollectionStripe","BuyerPaymentCollectionStripeElements","BuyerPaymentErrorSummary","BuyerSelectableOrderPaymentIntent","MoneyValue","SharedCodec170","SharedCodec171","SharedCodec172"]}

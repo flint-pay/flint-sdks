@@ -1,1 +1,0 @@
-{"shared":"CreateInventoryItemRequest","dependencies":["CreateInventoryBackorderPolicyRequest","CreateInventoryItemRequest","MetadataRequest"]}

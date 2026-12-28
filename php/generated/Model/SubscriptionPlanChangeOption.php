@@ -1,0 +1,16 @@
+<?php
+
+// Generated from Flint's OpenAPI export. Do not edit.
+
+declare(strict_types=1);
+
+namespace Flint\Model;
+
+/**
+ * @property-read 'now'|'next_renewal'|'period_end'|'prorated_now'|string $billing_starts The store's billing timing for this target: now collects a new period with unused-time credit; next_renewal changes the plan now and keeps the current paid period and next billing date; period_end keeps the current plan until the next charged renewal; prorated_now charges the difference for the rest of the current period and keeps the period and anchor. Neither plan may require delivery when billing_starts is prorated_now.
+ * @property-read string $subscription_plan_id The target subscription plan offered for buyer plan changes.
+ */
+class SubscriptionPlanChangeOption extends \Flint\FlintObject
+{
+    protected const FIELDS = ['billing_starts', 'subscription_plan_id'];
+}

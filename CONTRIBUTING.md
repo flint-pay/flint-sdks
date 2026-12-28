@@ -1,9 +1,23 @@
 # Contributing
 
-The Node.js/TypeScript and PHP SDKs in this repository are generated from Flint's pinned OpenAPI contract using [flint-pay/sdk-generator](https://github.com/flint-pay/sdk-generator).
+Use Node 26, npm, PHP with cURL and OpenSSL, Composer, Git, tar and unzip.
+Run these commands from the repository root in a clean checkout.
 
-We do not accept pull requests in this repository. Submit SDK fixes and improvements to the generator instead; maintainers regenerate and release the SDKs after upstream changes are incorporated. Direct edits to generated files will not be carried forward.
+```sh
+npm --prefix node ci --ignore-scripts
+npm test
+npm run build
+node packaging/test.mjs --target node
+node packaging/test.mjs --target php
+```
 
-Read the [generator's contribution guide](https://github.com/flint-pay/sdk-generator/blob/main/CONTRIBUTING.md) before opening a pull request. For substantial changes, open an issue in the generator repository first to discuss the approach and scope.
+The build compares regenerated code with both committed generated directories.
+It packs the Node client and exports the PHP archive from the current Git commit.
+Commit changes locally before checking the archives.
 
-For help integrating with Flint, see [Flint Pay's developer docs](https://developers.withflintpay.com/) and the package references in this repository: [Node.js/TypeScript](node/REFERENCE.md) and [PHP](php/REFERENCE.md).
+Edit the generator or the handwritten clients to change the SDKs. Regenerate
+with `node generator/build.ts --source --out node/generated` and
+`node generator/build.ts --php`. Include added generated files in the commit.
+
+Keep checkout library changes separate. The JavaScript release verifies the
+exact contents of `js/` against the pin in `sdk.lock.json`.

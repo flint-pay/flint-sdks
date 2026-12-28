@@ -1,1 +1,0 @@
-{"shared":"DeliveryAddressAdvisoryResource","phpRepresentation":{"kind":"record","fields":{"role":{"kind":"value","type":"string"},"suggested_address":{"kind":"entity","name":"Address"},"verification_state":{"kind":"value","type":"string"}}},"dependencies":["Address","DeliveryAddressAdvisoryResource"]}

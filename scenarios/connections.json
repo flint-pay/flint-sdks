@@ -1,0 +1,33 @@
+[
+  {
+    "name": "a payment loses its connection after the body and the server refuses the retry",
+    "prime": {"method": "orders.list"},
+    "call": {"method": "orders.pay", "ids": ["ord_fixture"], "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture", "maxRetries": 1}},
+    "server": {
+      "prime": {"status": 200, "json": {"data": []}},
+      "firstWrite": {"action": "disconnect_after_body"},
+      "resend": {"status": 429, "json": {"error": {"code": "RATE_LIMIT_EXCEEDED", "outcome": "not_applied", "type": "rate_limit_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "remediation": {"retry": "same_request"}}}}
+    },
+    "requests": [
+      {"method": "GET", "path": "/v1/orders"},
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "idempotencyKey": "pay:fixture", "body": "{\"action\":\"pay\"}"},
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "idempotencyKey": "pay:fixture", "body": "{\"action\":\"pay\"}"}
+    ],
+    "expect": {"writes": 2, "error": {"outcome": "unknown", "unanswered": true, "status": 429, "idempotencyKey": "pay:fixture"}}
+  },
+  {
+    "name": "a keyless write loses its connection after the body and is never resent",
+    "prime": {"method": "orders.list"},
+    "call": {"method": "oauth.revokeToken", "params": {"token": "fixture"}, "options": {"maxRetries": 3}},
+    "server": {
+      "prime": {"status": 200, "json": {"data": []}},
+      "firstWrite": {"action": "disconnect_after_body"},
+      "resend": {"status": 429, "json": {"error": {"code": "RATE_LIMIT_EXCEEDED", "outcome": "not_applied", "type": "rate_limit_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "remediation": {"retry": "same_request"}}}}
+    },
+    "requests": [
+      {"method": "GET", "path": "/v1/orders"},
+      {"method": "POST", "path": "/v1/oauth/revoke", "body": "token=fixture"}
+    ],
+    "expect": {"writes": 1, "error": {"outcome": "unknown", "unanswered": true, "code": "connection_error"}}
+  }
+]

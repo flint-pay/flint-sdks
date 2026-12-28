@@ -1,1 +1,0 @@
-{"shared":"CreateOrderDiscount","dependencies":["CreateOrderDiscount","CreateOrderDiscountLoyaltyReward","CreateOrderDiscountManual","CreateOrderDiscountPromotion","LoyaltyRewardRefRequest","ManualDiscountRequest","MoneyValue","PromotionRefInputPromotionCode","PromotionRefInputPromotionID","PromotionRefRequest","SharedCodec32","SharedCodec33","SharedCodec34"]}

@@ -1,1 +1,0 @@
-{"shared":"FulfillmentEvent","dependencies":["CheckoutBuyerContact","DeferredPromotion","FulfillmentEvent","MoneyValue","OrderSettlementAmounts","PricingAmounts","SharedCodec1878","SharedCodec59","SharedCodec60","SignedMoney"]}

@@ -1,1 +1,0 @@
-{"shared":"CreateCreditNoteRequest","dependencies":["CreateCreditNoteRequest","CreditNoteCorrectionRequestModel","CreditNoteLineItemRequest","MoneyValue","SharedCodec723","SharedCodec724","SharedCodec725","SharedCodec726"]}

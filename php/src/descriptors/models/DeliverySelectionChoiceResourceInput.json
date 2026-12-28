@@ -1,1 +1,0 @@
-{"shared":"DeliverySelectionChoiceResource","dependencies":["Address","DeliveryLocalDeliveryDetails","DeliveryLocationSummaryResource","DeliveryPickupDetails","DeliveryPlan","DeliverySelectionChoiceResource","DeliverySelectionInstructionsRequest","DeliveryShipmentDetails","MoneyValue"]}

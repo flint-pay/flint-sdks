@@ -1,1 +1,0 @@
-{"shared":"InvoiceLineItem","dependencies":["BundleComponent","BundleComponentVariantSummary","CategoryReference","Image","InvoiceLineItem","MetadataMap","MoneyValue","OrderLineItemModifier","SelectedProductOption","SharedCodec168","TextModifierRequest"]}
