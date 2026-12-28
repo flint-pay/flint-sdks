@@ -5,6 +5,7 @@ import { pathToFileURL } from "node:url";
 export function releaseNotes(changelog, version) {
   if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(version))
     throw new Error(`Invalid release version: ${version}`);
+  changelog = changelog.replace(/\n\[Earlier releases\]\(https:\/\/github\.com\/flint-pay\/flint-sdks\/blob\/v9\.0\.0-beta\.2\/CHANGELOG\.md\)\s*$/, "");
   const headings = [...changelog.matchAll(/^##[ \t]+(.+?)\r?$/gm)];
   const matches = headings.flatMap((heading, index) => {
     const title = heading[1].trim();
