@@ -1,9 +1,11 @@
 // Run after both builds. Repeat --node and --tsc for other installed versions,
 // and pass --bun /path/to/bun to run the same HTTP scenarios on Bun.
+// --target runs one matrix job against an already built archive in releases/.
 // --live also makes one unauthenticated orders read per installed package.
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { copyFileSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -13,9 +15,11 @@ import { packNode, packPhp } from "./pack.mjs";
 
 const sdk = resolve(import.meta.dirname, "..");
 const { values } = parseArgs({ options: {
-  live: { type: "boolean" },
+  live: { type: "boolean" }, target: { type: "string" },
   node: { type: "string", multiple: true }, bun: { type: "string" }, tsc: { type: "string", multiple: true },
 } });
+const { target } = values;
+if (target !== undefined) assert.ok(["node", "php", "bun", "workers"].includes(target));
 const temp = mkdtempSync(join(tmpdir(), "flint-packed-"));
 function project(language, tests) {
   const cwd = join(temp, language);
@@ -32,7 +36,8 @@ function testNode(archive) {
   writeFileSync(join(cwd, "package.json"), '{"private":true,"type":"module"}\n');
   run("npm", "install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund", archive);
   const modules = join(sdk, "node/node_modules");
-  for (const node of values.node ?? [process.execPath]) {
+  const nodes = !target || target === "node" ? values.node ?? [process.execPath] : [];
+  for (const node of nodes) {
     run(node, "--version");
     run(node, "--input-type=module", "-e", `
       import assert from "node:assert/strict";
@@ -45,23 +50,31 @@ function testNode(archive) {
     `, sdkVersion);
     run(node, "--test", "--test-reporter=dot", "test/scenarios.test.mjs");
   }
-  if (values.live) run(process.execPath, "--input-type=module", "-e", `
+  if (values.live && nodes.length) run(process.execPath, "--input-type=module", "-e", `
     import assert from "node:assert/strict";
     import Flint, { FlintError } from "@flintpay/sdk";
     const client = new Flint({ apiKey: null, maxRetries: 0 });
     await assert.rejects(async () => await client.orders.list(), e => e instanceof FlintError && e.status === 401);
   `);
-  if (values.bun) {
-    run(values.bun, "--version");
-    run(values.bun, "test", "test/scenarios.test.mjs");
+  const bun = target === "bun" ? "bun" : values.bun;
+  if (bun) {
+    run(bun, "--version");
+    run(bun, "test", "test/scenarios.test.mjs");
   }
-  for (const tsc of values.tsc ?? [join(modules, ".bin/tsc")]) {
+  if (target && target !== "workers") return;
+  const compilers = values.tsc ?? [join(modules, ".bin/tsc")];
+  if (target === "workers") compilers.push("tsc");
+  for (const tsc of compilers) {
     run(tsc, "--version");
     run(tsc, "--strict", "--noEmit", "--module", "NodeNext", "--target", "ES2023", "--lib", "ES2023",
       "--types", "node", "--typeRoots", join(modules, "@types"), "test/consumer.mts");
   }
   // Only the test runner needs these tools. The worker bundles the installed package.
-  for (const tool of ["esbuild", "workerd", ".bin"]) symlinkSync(join(modules, tool), join(cwd, "node_modules", tool));
+  const installed = join(cwd, "node_modules");
+  symlinkSync(join(modules, "esbuild"), join(installed, "esbuild"));
+  // A pnpm .bin shim resolves relative to the consumer when symlinked.
+  mkdirSync(join(installed, ".bin"), { recursive: true });
+  symlinkSync(join(modules, "workerd/bin/workerd"), join(installed, ".bin/workerd"));
   run(process.execPath, "--test", "test/workerd.test.mjs");
 }
 
@@ -95,10 +108,19 @@ function testPhp(archive) {
 
 try {
   for (const dir of ["scenarios", "generator"]) symlinkSync(join(sdk, dir), join(temp, dir));
-  const node = packNode(temp);
-  const php = packPhp(temp);
-  testNode(node);
-  testPhp(php);
+  if (target) {
+    const php = target === "php";
+    const archive = resolve("releases", php ? "flint.zip" : "sdk.tgz");
+    const expected = php ? process.env.PHP_SHA : process.env.NPM_SHA;
+    if (process.env.GITHUB_ACTIONS || expected) {
+      assert.equal(createHash("sha256").update(readFileSync(archive)).digest("hex"), expected, archive);
+    }
+    if (php) testPhp(archive);
+    else testNode(archive);
+  } else {
+    testNode(packNode(temp));
+    testPhp(packPhp(temp));
+  }
 } finally {
   rmSync(temp, { recursive: true, force: true });
 }

@@ -37,10 +37,14 @@ export async function production(release, request = fetch) {
   const get = (path, headers) => request("https://api.withflintpay.com" + path, {
     redirect: "error", headers: { "Cache-Control": "no-cache", ...headers }, signal: AbortSignal.timeout(60000),
   });
+  let build;
   const checkHealth = async () => {
     const response = await get("/health");
     assert.equal(response.status, 200);
-    assert.equal((await response.json()).build.sha, release.productionCommit, "Production changed. Prepare a new release.");
+    const sha = (await response.json()).build.sha;
+    assert.match(sha, /^[a-f0-9]{40}$/);
+    build ??= sha;
+    assert.equal(sha, build, "Production changed during the check. Retry after the rollout.");
   };
   for (let i = 0; i < 9; i++) await checkHealth();
   const current = await get("/v1/openapi.json");

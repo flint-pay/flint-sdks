@@ -8,7 +8,7 @@ import { releaseNotes } from "./release-notes.mjs";
 
 const env = process.env;
 const run = (cmd, ...args) => execFileSync(cmd, args, { encoding: "utf8" }).trim();
-const npm = "releases/sdk.tgz";
+const npm = "./releases/sdk.tgz";
 const php = "releases/flint.zip";
 const repo = "flint-pay/flint-sdks";
 const home = "https://github.com/" + repo;
@@ -32,7 +32,7 @@ function summary(plan, label, notes) {
     "- npm @flintpay/sdk (" + label + "), " + statSync(npm).size + " bytes, " + count("tar", "-tzf", npm) + " files",
     "- Packagist flintpay/flint, " + statSync(php).size + " bytes, " + count("unzip", "-Z1", php) + " files",
     "- PHP commit [" + commit + "](" + home + "/commit/" + commit + ")",
-    "- API " + apiVersion + ", " + operations + " operations, production build " + productionCommit,
+    "- API " + apiVersion + ", " + operations + " operations, build at preparation " + productionCommit,
     "- Passed Node 22, 24, 26, Bun, Workers, TypeScript 5.9 and latest, PHP 8.2 through 8.6",
     "- npm SHA-256 " + npmHash, "- PHP archive SHA-256 " + phpHash,
     "- [Changes since " + last + "](" + home + "/compare/" + last + "..." + commit + ")" +
@@ -63,6 +63,23 @@ async function githubRelease(tag, notes) {
   writeFileSync(file, notes);
   console.log(run("gh", "release", "create", tag, "--repo", repo, "--verify-tag", "--title", title,
     "--notes-file", file, ...(prerelease ? ["--prerelease", "--latest=false"] : ["--latest"])));
+}
+
+export function publishArgs(label) {
+  return ["publish", npm, "--ignore-scripts", "--access", "public", "--tag", label,
+    "--provenance", "--registry=https://registry.npmjs.org"];
+}
+
+export function publish(label, execute = execFileSync) {
+  try {
+    execute("npm", publishArgs(label), { stdio: ["ignore", "inherit", "pipe"] });
+  } catch (error) {
+    const message = error.stderr?.toString() ?? "";
+    if (!/EPUBLISHCONFLICT|cannot publish over|previously published|version already exists/i.test(message)) {
+      throw error;
+    }
+    console.log("npm reports an existing version. Checking the served archive.");
+  }
 }
 
 export async function advance(step, plan, state, actions) {
@@ -101,9 +118,8 @@ async function main(step) {
   assert.equal(state.label, env.APPROVED_LABEL, "npm label changed after approval");
   await advance(step, plan, state, {
     production: () => production(plan),
-    publish: () => execFileSync("npm", ["publish", npm, "--ignore-scripts", "--access", "public",
-      "--tag", state.label, "--provenance", "--registry=https://registry.npmjs.org"], { stdio: "inherit" }),
-    waitNpm: () => waitFor("npm", async () => (await npmStatus(plan, true)).url, 60),
+    publish: () => publish(state.label),
+    waitNpm: () => waitFor("npm", async () => (await npmStatus(plan)).url, 60),
     tag: (name, commit) => {
       assert.ok(env.GIT_SSH_COMMAND, "Missing release deploy key");
       execFileSync("git", ["push", "git@github.com:" + repo + ".git", commit + ":refs/tags/" + name], { stdio: "inherit" });

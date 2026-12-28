@@ -19,14 +19,18 @@ version exists, then `next`.
 
 ## Recovery
 
-Rerun the failed job. Matching registry contents and tags count as complete.
-Stop on any mismatch. Never move a tag. If Packagist missed the tag, choose
-**Update** on the package page before retrying.
+If npm accepted the upload or its response was lost, wait until npm lists the
+version before rerunning the failed job. Each rerun needs approval again.
+If npm reports that the version already exists, the job compares the served
+bytes with the approved archive and continues only if they match. Never
+move a tag. If Packagist missed it, choose **Update** on the package page
+before retrying.
 
-If production changed before npm publication, prepare a fresh release PR.
-An unused version can be prepared again. If npm already published, wait for
-the approved API build to return before retrying the tag, or deprecate the
-npm version and prepare a new version.
+A new deployment is fine once all ten health checks agree, the API document
+hashes match and the raw errors include a valid outcome. If those checks fail
+before publication, you can prepare another PR with the unused version. If
+npm already published, retry the tag when the approved API documents and
+error behavior are back, or deprecate the npm version and prepare a new one.
 
 ## JavaScript checkout library
 

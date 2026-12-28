@@ -24,7 +24,9 @@ function scan(root) {
   assert.ok(files_scanned > 0);
   for (const [file, kind] of findings) {
     assert.equal(kind, "private key", file);
-    assert.equal(digest(readFileSync(join(root, file))), reviewed[file], "Review parser changes in " + file);
+    assert.ok(Object.hasOwn(reviewed, file), "Unexpected private key in " + file);
+    assert.equal(digest(readFileSync(join(root, file))), reviewed[file],
+      "Review the changed file " + file + " before updating the reviewed lists in scripts/build.mjs and scripts/sdk-release/scan.mjs.");
   }
   for (const file of readdirSync(root, { recursive: true, withFileTypes: true })) {
     if (file.isDirectory()) continue;

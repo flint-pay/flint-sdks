@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { digest, production } from "../scripts/contract.mjs";
-import { npmState, npmStatus, phpState, tagState } from "../scripts/registry.mjs";
-import { advance } from "../scripts/release.mjs";
+import { npmState, npmStatus, phpState, phpStatus, tagState, waitFor } from "../scripts/registry.mjs";
+import { advance, publish } from "../scripts/release.mjs";
 import { releaseNotes } from "../scripts/release-notes.mjs";
 
 const version = "10.0.0-beta.10";
@@ -34,7 +34,8 @@ test("npm must serve exactly the approved bytes", async t => {
   bytes += "!";
   await assert.rejects(npmStatus(plan), /bytes differ/);
   bytes = "";
-  assert.equal((await npmStatus(plan, true)).url, undefined);
+  await waitFor("npm", async () => (await npmStatus(plan)).url, 1, () => { bytes = "approved"; });
+  bytes = "";
   await assert.rejects(npmStatus(plan), /Registry request failed/);
 });
 
@@ -52,16 +53,16 @@ test("Packagist and both tag spellings cannot claim another commit", () => {
   assert.equal(tagState(version, commit, "other\trefs/tags/js-v20.0.0"), false);
 });
 
-test("the approved document bytes, raw errors and build must match on every date", async () => {
+test("a later stable build can serve the approved document bytes and raw errors", async () => {
   const dates = ["2026-09-07", "2026-12-14"];
-  const release = { productionCommit: commit, apiVersion: dates[1],
+  const release = { productionCommit: "2".repeat(40), apiVersion: dates[1],
     openapiSha256: Object.fromEntries(dates.map(date => [date, digest(date)])) };
   let health, reads;
   const check = async failure => {
     health = 0;
     reads = [];
     await production(release, async (url, { headers }) => {
-      if (url.endsWith("/health")) return Response.json({ build: { sha: ++health === 10 && failure === "rollout" ? "other" : commit } });
+      if (url.endsWith("/health")) return Response.json({ build: { sha: ++health === 10 && failure === "rollout" ? "3".repeat(40) : commit } });
       if (url.endsWith("/orders")) {
         const date = headers["Flint-Version"];
         reads.push(date);
@@ -103,4 +104,28 @@ test("a retry skips completed writes and a rollback blocks the tag", async () =>
 test("the first GitHub release omits the historical changelog link", () => {
   const link = "[Earlier releases](https://github.com/flint-pay/flint-sdks/blob/v9.0.0-beta.2/CHANGELOG.md)";
   assert.equal(releaseNotes("## " + version + "\n\n- New SDKs\n\n" + link + "\n", version), "- New SDKs\n");
+});
+
+test("registry waits retry failed requests and stop on conflicting contents", async t => {
+  let calls = 0;
+  t.mock.method(globalThis, "fetch", async () => {
+    if (++calls === 1) throw new TypeError("connection lost");
+    if (calls === 2) return new Response(null, { status: 503 });
+    const reference = calls === 3 ? commit : "other";
+    return Response.json({ packages: { "flintpay/flint": [{ version, source: { reference }, dist: { reference } }] } });
+  });
+  await waitFor("Packagist", () => phpStatus(plan), 1, () => {});
+  assert.equal(calls, 3);
+  await assert.rejects(waitFor("Packagist", () => phpStatus(plan), 1, assert.fail), /Different Packagist/);
+});
+
+test("a duplicate publish still requires matching bytes and other errors stop", async () => {
+  const fail = message => () => { throw Object.assign(new Error("npm failed"), { stderr: message }); };
+  const actions = {
+    production: () => {},
+    publish: () => publish("latest", fail("E403 You cannot publish over the previously published versions")),
+    waitNpm: () => { throw new Error("Published npm bytes differ"); },
+  };
+  await assert.rejects(advance("npm", plan, {}, actions), /bytes differ/);
+  assert.throws(() => publish("latest", fail("E403 permission denied")), /npm failed/);
 });

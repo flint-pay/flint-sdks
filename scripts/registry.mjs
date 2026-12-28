@@ -6,13 +6,23 @@ import { digest } from "./contract.mjs";
 const npmUrl = "https://registry.npmjs.org/@flintpay%2fsdk";
 const phpUrl = "https://repo.packagist.org/p2/flintpay/flint.json";
 
-async function get(url, waitingForArchive = false) {
+class RegistryRequestError extends Error {}
+
+async function get(url, archive = false) {
+  try {
+    return await request(url, archive);
+  } catch (cause) {
+    throw new RegistryRequestError("Registry request failed: " + url, { cause });
+  }
+}
+
+async function request(url, archive) {
   const response = await fetch(url, {
     redirect: "error", headers: { "Cache-Control": "no-cache" }, signal: AbortSignal.timeout(60_000),
   });
-  if (response.status === 404 && (waitingForArchive || (url === npmUrl && (await response.json()).error === "Not found"))) return null;
+  if (response.status === 404 && url === npmUrl && (await response.json()).error === "Not found") return null;
   assert.equal(response.status, 200, "Registry request failed: " + url);
-  return response;
+  return archive ? Buffer.from(await response.arrayBuffer()) : await response.json();
 }
 
 // Compare stable versions and numbered betas numerically.
@@ -82,20 +92,16 @@ export function tagState(version, commit, refs) {
   return true;
 }
 
-export async function npmStatus({ version, npmHash }, waiting = false) {
-  const response = await get(npmUrl);
-  const state = npmState(version, response && await response.json());
+export async function npmStatus({ version, npmHash }) {
+  const state = npmState(version, await get(npmUrl));
   if (state.url) {
-    const packageFile = await get(state.url, waiting);
-    if (!packageFile) return { label: state.label };
-    const bytes = await packageFile.arrayBuffer();
-    assert.equal(digest(Buffer.from(bytes)), npmHash, "Published npm bytes differ");
+    assert.equal(digest(await get(state.url, true)), npmHash, "Published npm bytes differ");
   }
   return state;
 }
 
 export async function phpStatus({ version, commit }) {
-  const data = await (await get(phpUrl)).json();
+  const data = await get(phpUrl);
   return phpState(version, commit, data.packages["flintpay/flint"]);
 }
 
@@ -108,10 +114,16 @@ export async function inspect(plan) {
   return { ...npm, tagged, php };
 }
 
-export async function waitFor(label, ready, minutes) {
+export async function waitFor(label, ready, minutes, pause = delay) {
   const end = Date.now() + minutes * 60_000;
-  while (!await ready()) {
-    assert.ok(Date.now() < end, label + " timed out. Check the registry and rerun this job.");
-    await delay(30_000);
-  }
+  do {
+    try {
+      if (await ready()) return;
+    } catch (error) {
+      if (!(error instanceof RegistryRequestError)) throw error;
+      console.warn(error.message);
+    }
+    await pause(Math.min(30_000, Math.max(0, end - Date.now())));
+  } while (Date.now() < end);
+  throw new Error(label + " timed out. Check the registry and rerun this job.");
 }

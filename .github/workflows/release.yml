@@ -36,6 +36,7 @@ jobs:
       - run: npm --prefix node ci --ignore-scripts
       - id: pack
         run: node scripts/build.mjs
+      - run: node --test tests/publish-archive.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         id: upload
         with:
@@ -92,7 +93,7 @@ jobs:
           artifact-ids: ${{ needs.build.outputs.artifact }}
           merge-multiple: true
           path: releases
-      - run: node scripts/test-packages.mjs "${{ matrix.target }}"
+      - run: node packaging/test.mjs --live --target "${{ matrix.target }}"
 
   summary:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -151,21 +152,16 @@ jobs:
           artifact-ids: ${{ needs.build.outputs.artifact }}
           merge-multiple: true
           path: releases
+      - name: Check the deploy key before npm publication
+        env:
+          TAG_KEY: ${{ secrets.SDK_TAG_DEPLOY_KEY }}
+        run: bash scripts/tag.sh check
       - name: Recheck production, publish npm and verify the served archive
         run: node scripts/release.mjs npm
       - name: Recheck production and create the Composer tag
         env:
           TAG_KEY: ${{ secrets.SDK_TAG_DEPLOY_KEY }}
-        run: |
-          set -eu
-          umask 077
-          key="$RUNNER_TEMP/tag_key"
-          trap 'unlink "$key"' EXIT
-          printf '%s\n' "$TAG_KEY" > "$key"
-          unset TAG_KEY
-          echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$RUNNER_TEMP/known_hosts"
-          export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$RUNNER_TEMP/known_hosts"
-          node scripts/release.mjs tag
+        run: bash scripts/tag.sh tag
       - name: Verify Packagist and create the GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}

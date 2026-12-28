@@ -7,8 +7,8 @@ Run these commands from the repository root in a clean checkout.
 npm --prefix node ci --ignore-scripts
 npm test
 npm run build
-node scripts/test-packages.mjs node
-node scripts/test-packages.mjs php
+node packaging/test.mjs --target node
+node packaging/test.mjs --target php
 ```
 
 The build compares regenerated code with both committed generated directories.
