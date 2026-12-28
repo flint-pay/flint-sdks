@@ -1,39 +1,23 @@
 {
-  "archive": {
-    "exclude": [
-      "/vendor",
-      "/composer.lock",
-      "/.git",
-      "/*.zip"
-    ]
-  },
-  "autoload": {
-    "classmap": [
-      "src/SchemaAdapter.php",
-      "custom/"
-    ],
-    "files": [
-      "src/credentials.php"
-    ],
-    "psr-4": {
-      "Flint\\": "src/classes/"
+    "name": "flintpay/flint",
+    "description": "Flint API client for PHP",
+    "license": "Apache-2.0",
+    "type": "library",
+    "require": {
+        "php": ">=8.2",
+        "ext-curl": "*",
+        "ext-json": "*"
+    },
+    "suggest": {
+        "ext-openssl": "Required to verify JWT webhook deliveries and sign partner app assertions with a private key"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.1"
+    },
+    "autoload": {
+        "psr-4": { "Flint\\": ["src/", "generated/"] }
+    },
+    "extra": {
+        "phpstan": { "includes": ["phpstan.neon"] }
     }
-  },
-  "description": "Flint Public API server SDK",
-  "license": "Apache-2.0",
-  "name": "flintpay/flint",
-  "require": {
-    "ext-curl": "*",
-    "ext-json": "*",
-    "php": ">=8.2"
-  },
-  "suggest": {
-    "aws/aws-sdk-php": "Optional AWS STS workload identity source (>=3.402.5)",
-    "ext-openssl": "Required for ES256 webhook verification",
-    "psr/http-client": "Optional PSR-18 JWKS HTTP client",
-    "psr/http-factory": "Optional PSR-17 request factory for the JWKS HTTP client",
-    "psr/simple-cache": "Optional PSR-16 JWKS cache"
-  },
-  "type": "library",
-  "version": "9.0.0-beta.2"
 }

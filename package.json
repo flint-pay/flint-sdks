@@ -2,21 +2,8 @@
   "name": "@flintpay/sdk-workspace",
   "private": true,
   "type": "module",
-  "engines": {
-    "node": ">=22.14.0"
-  },
   "scripts": {
-    "setup": "node scripts/sdk.mjs setup",
-    "profiles": "node scripts/profiles.mjs",
-    "diagnose": "node scripts/sdk.mjs diagnose",
-    "preview": "node scripts/sdk.mjs preview",
-    "generate": "node scripts/sdk.mjs generate",
-    "check": "node scripts/sdk.mjs check",
-    "validate": "node scripts/sdk.mjs validate",
-    "test": "node --test --test-concurrency=2 tests/*.test.mjs",
-    "release:prepare": "node scripts/sdk.mjs release",
-    "release:publish": "node scripts/sdk.mjs publish",
-    "test:live": "node scripts/live-smoke.mjs",
-    "test:public-api": "node scripts/public-api-smoke.mjs"
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs"
   }
 }

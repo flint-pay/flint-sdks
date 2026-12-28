@@ -1,1 +1,0 @@
-{"shared":"CapturePaymentIntentRequest","dependencies":["CapturePaymentIntentRequest","CapturePaymentSplitRequest","MoneyValue","PlatformFeeRequest","SharedCodec247","SharedCodec44"]}

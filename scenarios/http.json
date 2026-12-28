@@ -1,0 +1,1057 @@
+[
+  {
+    "name": "the caller's user agent precedes the SDK version on every attempt",
+    "transport": "loopback",
+    "call": {"method": "orders.get", "ids": ["ord_fixture"], "options": {"headers": {"uSeR-aGeNt": "store/1"}}},
+    "server": [
+      {"status": 503, "headers": {"retry-after-ms": "0"}},
+      {"status": 200, "json": {"data": {"order_id": "ord_fixture"}}}
+    ],
+    "requests": [
+      {"method": "GET", "path": "/v1/orders/ord_fixture", "headers": {"user-agent": "$customAgent"}},
+      {"method": "GET", "path": "/v1/orders/ord_fixture", "headers": {"user-agent": "$customAgent"}}
+    ],
+    "expect": {"value": {"order_id": "ord_fixture"}}
+  },
+  {
+    "name": "a successful write tolerates new and differently shaped fields",
+    "call": {"method": "orders.create", "params": {"line_items": []}, "options": {"idempotencyKey": "order:fixture"}},
+    "server": [{"status": 201, "json": {"data": {"new_field": {}, "status": "future", "pricing_amounts": 7, "custom_field_answers": [{"custom_field_type": ["odd"]}, null]}}}],
+    "requests": [{"method": "POST", "path": "/v1/orders", "headers": {"user-agent": "$agent", "idempotency-key": "order:fixture"}, "json": {"line_items": []}}],
+    "expect": {"value": {"new_field": {}, "status": "future", "pricing_amounts": 7, "custom_field_answers": [{"custom_field_type": ["odd"]}, null]}}
+  },
+  {
+    "name": "optional key and success metadata",
+    "call": {"method": "orders.create", "params": {"line_items": []}, "consume": "metadata"},
+    "server": [
+      {"status": 201, "json": {"data": {"order_id": "ord_fixture"}}, "headers": {"x-request-id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4B", "flint-version": "2026-12-14"}}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders", "headers": {"flint-version": "$date", "idempotency-key": "$generated"}, "json": {"line_items": []}}
+    ],
+    "expect": {"value": {"order_id": "ord_fixture"}, "response": {"status": 201, "requestId": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4B", "apiVersion": "$date", "replayed": false, "idempotencyKey": "$generated"}}
+  },
+  {
+    "name": "lost answer then replay",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture"}, "ids": ["ord_fixture"], "consume": "metadata"},
+    "server": [
+      {"action": "disconnect"},
+      {"status": 200, "json": {"data": {"order_payment_attempt": {"status": "succeeded"}}}, "headers": {"idempotency-replayed": "true", "flint-version": "2026-09-07", "x-request-id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4C"}}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}},
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"value": {"order_payment_attempt": {"status": "succeeded"}}, "response": {"replayed": true, "status": 200, "requestId": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4C", "apiVersion": "2026-09-07", "idempotencyKey": "pay:fixture"}}
+  },
+  {
+    "name": "cut-off success then replay",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture"}, "ids": ["ord_fixture"]},
+    "server": [
+      {"action": "cut_body", "status": 200, "headers": {"retry-after-ms": "0"}},
+      {"status": 200, "json": {"data": {"order_payment_attempt": {"status": "succeeded"}}}, "headers": {"idempotency-replayed": "true", "flint-version": "2026-09-07", "x-request-id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4C"}}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}},
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"value": {"order_payment_attempt": {"status": "succeeded"}}}
+  },
+  {
+    "name": "unexpected no-content response on a write that promises JSON",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture", "maxRetries": 0}, "ids": ["ord_fixture"]},
+    "server": [{"status": 204}],
+    "requests": [{"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}],
+    "expect": {"error": {"code": "unreadable_response", "outcome": "unknown", "retry": "same_request", "idempotencyKey": "pay:fixture", "unanswered": true}}
+  },
+  {
+    "name": "empty success is unreadable",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture", "maxRetries": 0}, "ids": ["ord_fixture"]},
+    "server": [
+      {"status": 200, "text": ""}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"error": {"code": "unreadable_response", "outcome": "unknown", "retry": "same_request", "idempotencyKey": "pay:fixture", "unanswered": true}}
+  },
+  {
+    "name": "malformed success on keyed write",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture", "maxRetries": 0}, "ids": ["ord_fixture"]},
+    "server": [
+      {"status": 201, "text": "{"}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"error": {"code": "unreadable_response", "outcome": "unknown", "retry": "same_request", "status": 201, "unanswered": true}}
+  },
+  {
+    "name": "first refusal with not_applied",
+    "transport": "loopback",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture"}, "ids": ["ord_fixture"]},
+    "server": [
+      {"status": 404, "json": {"error": {"code": "RESOURCE_NOT_FOUND", "type": "not_found_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "remediation": {"retry": "none", "next_steps": "Fixture recovery"}, "outcome": "not_applied"}}}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"error": {"code": "RESOURCE_NOT_FOUND", "outcome": "not_applied", "retry": "none", "status": 404, "requestId": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "nextSteps": "Fixture recovery", "idempotencyKey": "pay:fixture", "unanswered": false}}
+  },
+  {
+    "name": "idempotency key reused with different input",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture"}, "ids": ["ord_fixture"]},
+    "server": [
+      {"status": 409, "json": {"error": {"code": "IDEMPOTENCY_KEY_REUSED", "type": "conflict_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "remediation": {"retry": "none", "next_steps": "Fixture recovery"}, "outcome": "unknown"}}}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"error": {"code": "IDEMPOTENCY_KEY_REUSED", "outcome": "unknown", "retry": "none", "unanswered": false}}
+  },
+  {
+    "name": "first in-progress result",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture", "deadlineMs": 1000}, "ids": ["ord_fixture"]},
+    "server": [
+      {"status": 409, "json": {"error": {"code": "IDEMPOTENCY_KEY_IN_PROGRESS", "type": "conflict_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "remediation": {"retry": "same_request", "next_steps": "Fixture recovery"}, "outcome": "unknown"}}, "headers": {"Retry-After": "120"}}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"error": {"code": "IDEMPOTENCY_KEY_IN_PROGRESS", "outcome": "unknown", "retry": "same_request", "idempotencyKey": "pay:fixture", "unanswered": false}}
+  },
+  {
+    "name": "outcome unconfirmed is uncertain",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture"}, "ids": ["ord_fixture"]},
+    "server": [
+      {"status": 409, "json": {"error": {"code": "IDEMPOTENCY_OUTCOME_UNCONFIRMED", "type": "conflict_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "remediation": {"retry": "none", "next_steps": "Fixture recovery"}, "outcome": "unknown"}}}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"error": {"code": "IDEMPOTENCY_OUTCOME_UNCONFIRMED", "outcome": "unknown", "retry": "none", "idempotencyKey": "pay:fixture", "unanswered": false}}
+  },
+  {
+    "name": "an uncertain operation returns the outcome sent by Flint",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture"}, "ids": ["ord_fixture"]},
+    "server": [
+      {"status": 409, "json": {"error": {"code": "OPERATION_IN_PROGRESS", "type": "conflict_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "remediation": {"retry": "none", "next_steps": "Fixture recovery"}, "details": [{"reason": "outcome_unknown"}], "outcome": "unknown"}}}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"error": {"code": "OPERATION_IN_PROGRESS", "outcome": "unknown", "retry": "none", "unanswered": false}}
+  },
+  {
+    "name": "recovery required is uncertain",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture"}, "ids": ["ord_fixture"]},
+    "server": [
+      {"status": 500, "json": {"error": {"code": "IDEMPOTENCY_RECOVERY_REQUIRED", "type": "internal_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "remediation": {"retry": "none", "next_steps": "Fixture recovery"}, "outcome": "unknown"}}}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"error": {"code": "IDEMPOTENCY_RECOVERY_REQUIRED", "outcome": "unknown", "retry": "none", "idempotencyKey": "pay:fixture", "unanswered": false}}
+  },
+  {
+    "name": "unavailable with no retry remains uncertain",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture"}, "ids": ["ord_fixture"]},
+    "server": [
+      {"status": 503, "json": {"error": {"code": "SERVICE_UNAVAILABLE", "type": "unavailable_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "remediation": {"retry": "none", "next_steps": "Fixture recovery"}, "details": [{"reason": "repair_required"}], "outcome": "unknown"}}}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"error": {"code": "SERVICE_UNAVAILABLE", "outcome": "unknown", "retry": "none", "unanswered": false}}
+  },
+  {
+    "name": "recorded terminal replay settles uncertainty",
+    "transport": "loopback",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture"}, "ids": ["ord_fixture"]},
+    "server": [
+      {"action": "disconnect"},
+      {"status": 409, "json": {"error": {"code": "VERSION_CONFLICT", "type": "conflict_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "remediation": {"retry": "after_refresh", "next_steps": "Fixture recovery"}, "outcome": "not_applied"}}, "headers": {"Idempotency-Replayed": "true"}}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}},
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"error": {"code": "VERSION_CONFLICT", "outcome": "not_applied", "retry": "after_refresh", "idempotencyKey": "pay:fixture", "unanswered": false, "headers": {"idempotency-replayed": "true"}}}
+  },
+  {
+    "name": "uncertainty survives later 401",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture", "maxRetries": 1}, "ids": ["ord_fixture"]},
+    "server": [
+      {"action": "disconnect"},
+      {"status": 401, "json": {"error": {"code": "UNAUTHENTICATED", "type": "authentication_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "remediation": {"retry": "none", "next_steps": "Fixture recovery"}, "outcome": "unknown"}}}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}},
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"error": {"code": "UNAUTHENTICATED", "outcome": "unknown", "retry": "none", "status": 401, "idempotencyKey": "pay:fixture", "unanswered": true}}
+  },
+  {
+    "name": "uncertainty survives later 403",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture", "maxRetries": 1}, "ids": ["ord_fixture"]},
+    "server": [
+      {"action": "disconnect"},
+      {"status": 403, "json": {"error": {"code": "FORBIDDEN", "type": "authorization_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "remediation": {"retry": "none", "next_steps": "Fixture recovery"}, "outcome": "not_applied"}}}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}},
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"error": {"code": "FORBIDDEN", "outcome": "unknown", "retry": "none", "status": 403, "idempotencyKey": "pay:fixture", "unanswered": true}}
+  },
+  {
+    "name": "uncertainty survives later 404",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture", "maxRetries": 1}, "ids": ["ord_fixture"]},
+    "server": [
+      {"action": "disconnect"},
+      {"status": 404, "json": {"error": {"code": "RESOURCE_NOT_FOUND", "type": "not_found_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "remediation": {"retry": "none", "next_steps": "Fixture recovery"}, "outcome": "not_applied"}}}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}},
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"error": {"code": "RESOURCE_NOT_FOUND", "outcome": "unknown", "retry": "none", "status": 404, "idempotencyKey": "pay:fixture", "unanswered": true}}
+  },
+  {
+    "name": "uncertainty survives later 429",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture", "maxRetries": 1}, "ids": ["ord_fixture"]},
+    "server": [
+      {"action": "disconnect"},
+      {"status": 429, "json": {"error": {"code": "RATE_LIMIT_EXCEEDED", "type": "rate_limit_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "remediation": {"retry": "same_request", "next_steps": "Fixture recovery"}, "outcome": "unknown"}}, "headers": {"Retry-After": "17"}}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}},
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"error": {"code": "RATE_LIMIT_EXCEEDED", "outcome": "unknown", "retry": "same_request", "status": 429, "idempotencyKey": "pay:fixture", "unanswered": true, "headers": {"retry-after": "17"}}}
+  },
+  {
+    "name": "uncertainty survives local cancellation waiting to retry",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture"}, "ids": ["ord_fixture"], "cancel": {"afterRequest": 1, "ms": 50}},
+    "server": [
+      {"status": 503, "json": {"error": {"code": "SERVICE_UNAVAILABLE", "type": "unavailable_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "remediation": {"retry": "same_request", "next_steps": "Fixture recovery"}, "outcome": "unknown"}}, "headers": {"Retry-After": "1"}}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"error": {"code": "request_cancelled", "outcome": "unknown", "retry": "none", "idempotencyKey": "pay:fixture", "unanswered": false, "headers": {"retry-after": "1"}}}
+  },
+  {
+    "name": "cancellation after a keyed rate limit leaves the write unknown",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture"}, "ids": ["ord_fixture"], "cancel": {"afterRequest": 1, "ms": 50}},
+    "server": [
+      {"status": 429, "json": {"error": {"code": "RATE_LIMIT_EXCEEDED", "type": "rate_limit_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "remediation": {"retry": "same_request", "next_steps": "Fixture recovery"}, "outcome": "unknown"}}, "headers": {"Retry-After": "1"}}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"error": {"code": "request_cancelled", "outcome": "unknown", "retry": "none", "idempotencyKey": "pay:fixture", "unanswered": false, "headers": {"retry-after": "1"}}}
+  },
+  {
+    "name": "uncertainty survives a later dropped connection",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture", "maxRetries": 1}, "ids": ["ord_fixture"]},
+    "server": [
+      {"action": "disconnect"},
+      {"action": "disconnect"}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}},
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"error": {"code": "connection_error", "outcome": "unknown", "retry": "same_request", "idempotencyKey": "pay:fixture", "unanswered": true, "headers": null}}
+  },
+  {
+    "name": "proxy 404 never overrides an uncertain write",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture"}, "ids": ["ord_fixture"]},
+    "server": [
+      {"status": 404, "text": "proxy"}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"error": {"code": "http_error", "outcome": "unknown", "retry": "none", "status": 404, "unanswered": true}}
+  },
+  {
+    "name": "proxy 502 retries a keyed write",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture"}, "ids": ["ord_fixture"]},
+    "server": [
+      {"status": 502, "text": "proxy", "headers": {"Retry-After-Ms": "0"}},
+      {"status": 200, "json": {"data": {"order_payment_attempt": {"status": "succeeded"}}}, "headers": {"idempotency-replayed": "true", "flint-version": "2026-09-07", "x-request-id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4C"}}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}},
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"value": {"order_payment_attempt": {"status": "succeeded"}}}
+  },
+  {
+    "name": "an unlisted proxy status is not retried",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture"}, "ids": ["ord_fixture"]},
+    "server": [
+      {"status": 501, "text": "proxy"}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"error": {"code": "http_error", "outcome": "unknown", "retry": "none", "status": 501, "unanswered": true}}
+  },
+  {
+    "name": "version conflict asks for refresh",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture"}, "ids": ["ord_fixture"]},
+    "server": [
+      {"status": 409, "json": {"error": {"code": "VERSION_CONFLICT", "type": "conflict_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "remediation": {"retry": "after_refresh", "next_steps": "Fixture recovery"}, "outcome": "not_applied"}}, "headers": {"Retry-After": "1"}}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"error": {"code": "VERSION_CONFLICT", "outcome": "not_applied", "retry": "after_refresh", "unanswered": false}}
+  },
+  {
+    "name": "decline is a successful resource",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture"}, "ids": ["ord_fixture"]},
+    "server": [
+      {"status": 200, "json": {"data": {"order_payment_attempt": {"status": "failed", "last_payment_error": {"code": "insufficient_funds"}}}}}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"value": {"order_payment_attempt": {"status": "failed", "last_payment_error": {"code": "insufficient_funds"}}}}
+  },
+  {
+    "name": "direct same-request guidance retries even on 409",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture"}, "ids": ["ord_fixture"]},
+    "server": [
+      {"status": 409, "json": {"error": {"code": "IDEMPOTENCY_KEY_IN_PROGRESS", "type": "conflict_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "remediation": {"retry": "same_request", "next_steps": "Fixture recovery"}, "outcome": "unknown"}}, "headers": {"Retry-After-Ms": "45"}},
+      {"status": 200, "json": {"data": {"order_payment_attempt": {"status": "succeeded"}}}, "headers": {"idempotency-replayed": "true", "flint-version": "2026-09-07", "x-request-id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4C"}}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}},
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"value": {"order_payment_attempt": {"status": "succeeded"}}, "minWaitMs": 40}
+  },
+  {
+    "name": "millisecond retry-after overrides seconds",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture", "deadlineMs": 600}, "ids": ["ord_fixture"]},
+    "server": [
+      {"status": 429, "json": {"error": {"code": "RATE_LIMIT_EXCEEDED", "type": "rate_limit_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "remediation": {"retry": "same_request", "next_steps": "Fixture recovery"}, "outcome": "unknown"}}, "headers": {"Retry-After": "1", "Retry-After-Ms": "25"}},
+      {"status": 200, "json": {"data": {"order_payment_attempt": {"status": "succeeded"}}}, "headers": {"idempotency-replayed": "true", "flint-version": "2026-09-07", "x-request-id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4C"}}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}},
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"value": {"order_payment_attempt": {"status": "succeeded"}}, "minWaitMs": 20}
+  },
+  {
+    "name": "integer retry-after respects total deadline",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture", "deadlineMs": 500}, "ids": ["ord_fixture"]},
+    "server": [
+      {"status": 429, "json": {"error": {"code": "RATE_LIMIT_EXCEEDED", "type": "rate_limit_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "remediation": {"retry": "same_request", "next_steps": "Fixture recovery"}, "outcome": "unknown"}}, "headers": {"Retry-After": "1"}}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"error": {"code": "RATE_LIMIT_EXCEEDED", "outcome": "unknown", "retry": "same_request", "unanswered": false, "headers": {"retry-after": "1"}}}
+  },
+  {
+    "name": "HTTP-date retry-after respects total deadline",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture", "deadlineMs": 500}, "ids": ["ord_fixture"]},
+    "server": [
+      {"status": 503, "json": {"error": {"code": "SERVICE_UNAVAILABLE", "type": "unavailable_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "remediation": {"retry": "same_request", "next_steps": "Fixture recovery"}, "outcome": "unknown"}}, "headers": {"Retry-After": "$httpDateIn5Seconds"}}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"error": {"code": "SERVICE_UNAVAILABLE", "outcome": "unknown", "retry": "same_request", "unanswered": false}}
+  },
+  {
+    "name": "invalid retry-after uses bounded jitter",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture"}, "ids": ["ord_fixture"]},
+    "server": [
+      {"status": 503, "json": {"error": {"code": "SERVICE_UNAVAILABLE", "type": "unavailable_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "remediation": {"retry": "same_request", "next_steps": "Fixture recovery"}, "outcome": "unknown"}}, "headers": {"Retry-After": "-1"}},
+      {"status": 200, "json": {"data": {"order_payment_attempt": {"status": "succeeded"}}}, "headers": {"idempotency-replayed": "true", "flint-version": "2026-09-07", "x-request-id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4C"}}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}},
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"value": {"order_payment_attempt": {"status": "succeeded"}}, "minWaitMs": 240}
+  },
+  {
+    "name": "unknown remediation does not fall back to status",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture"}, "ids": ["ord_fixture"]},
+    "server": [
+      {"status": 503, "json": {"error": {"code": "SERVICE_UNAVAILABLE", "type": "unavailable_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "remediation": {"retry": "unexpected", "next_steps": "Fixture recovery"}, "outcome": "unknown"}}}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"error": {"code": "SERVICE_UNAVAILABLE", "outcome": "unknown", "retry": "none", "unanswered": false}}
+  },
+  {
+    "name": "deadline after sending",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture", "deadlineMs": 60}, "ids": ["ord_fixture"]},
+    "server": [
+      {"action": "hang"}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"error": {"code": "deadline_exceeded", "outcome": "unknown", "retry": "same_request", "idempotencyKey": "pay:fixture", "unanswered": true, "headers": null}}
+  },
+  {
+    "name": "attempt timeout after sending retries same key",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture", "timeoutMs": 60, "deadlineMs": 1400}, "ids": ["ord_fixture"]},
+    "server": [
+      {"action": "hang"},
+      {"status": 200, "json": {"data": {"order_payment_attempt": {"status": "succeeded"}}}, "headers": {"idempotency-replayed": "true", "flint-version": "2026-09-07", "x-request-id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4C"}}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}},
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"value": {"order_payment_attempt": {"status": "succeeded"}}}
+  },
+  {
+    "name": "attempt timeout with no retries",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture", "timeoutMs": 60, "maxRetries": 0}, "ids": ["ord_fixture"]},
+    "server": [
+      {"action": "hang"}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"error": {"code": "request_timeout", "outcome": "unknown", "retry": "same_request", "idempotencyKey": "pay:fixture", "unanswered": true, "headers": null}}
+  },
+  {
+    "name": "cancellation after sending",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture"}, "ids": ["ord_fixture"], "cancel": {"afterRequest": 1, "ms": 10}},
+    "server": [
+      {"action": "hang"}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"error": {"code": "request_cancelled", "outcome": "unknown", "retry": "none", "idempotencyKey": "pay:fixture", "unanswered": true, "headers": null}}
+  },
+  {
+    "name": "cancellation before sending",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture"}, "ids": ["ord_fixture"], "cancel": {"before": true}},
+    "server": [],
+    "requests": [],
+    "expect": {"error": {"code": "request_cancelled", "outcome": "not_applied", "retry": "none", "unanswered": false, "headers": null}}
+  },
+  {
+    "name": "deadline before sending",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture", "deadlineMs": 0}, "ids": ["ord_fixture"]},
+    "server": [],
+    "requests": [],
+    "expect": {"error": {"code": "deadline_exceeded", "outcome": "not_applied", "retry": "none", "unanswered": false, "headers": null}}
+  },
+  {
+    "name": "deadline while loading credential before sending",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture", "deadlineMs": 60}, "ids": ["ord_fixture"], "credential": "hang"},
+    "server": [],
+    "requests": [],
+    "expect": {"error": {"code": "deadline_exceeded", "outcome": "not_applied", "retry": "none", "unanswered": false, "headers": null}}
+  },
+  {
+    "name": "required caller key is never generated",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "ids": ["ord_fixture"]},
+    "server": [],
+    "requests": [],
+    "expect": {"error": {"code": "invalid_input", "outcome": "not_applied", "retry": "none", "unanswered": false, "headers": null}}
+  },
+  {
+    "name": "blank key is never replaced",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "   "}, "ids": ["ord_fixture"]},
+    "server": [],
+    "requests": [],
+    "expect": {"error": {"code": "invalid_input", "outcome": "not_applied", "retry": "none", "unanswered": false, "headers": null}}
+  },
+  {
+    "name": "keyless write is sent once",
+    "call": {"method": "oauth.revokeToken", "params": {"token": "oauth_fixture"}, "options": {"maxRetries": 3}},
+    "server": [
+      {"action": "disconnect"}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/oauth/revoke", "headers": {"flint-version": "$date", "idempotency-key": null}, "text": "token=oauth_fixture"}
+    ],
+    "expect": {"error": {"code": "connection_error", "outcome": "unknown", "retry": "none", "unanswered": true, "headers": null}}
+  },
+  {
+    "name": "a keyless write reports Flint's retry advice without resending",
+    "call": {"method": "oauth.revokeToken", "params": {"token": "oauth_fixture"}, "options": {"maxRetries": 3}},
+    "server": [{"status": 429, "json": {"error": {"code": "RATE_LIMIT_EXCEEDED", "type": "rate_limit_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "remediation": {"retry": "same_request", "next_steps": "Fixture recovery"}, "outcome": "not_applied"}}}],
+    "requests": [{"method": "POST", "path": "/v1/oauth/revoke", "headers": {"flint-version": "$date", "idempotency-key": null}, "text": "token=oauth_fixture"}],
+    "expect": {"error": {"code": "RATE_LIMIT_EXCEEDED", "status": 429, "retry": "same_request", "outcome": "not_applied", "unanswered": false}}
+  },
+  {
+    "name": "none forwards a supplied key but does not retry",
+    "call": {"method": "oauth.revokeToken", "params": {"token": "oauth_fixture"}, "options": {"idempotencyKey": "ignored", "maxRetries": 3}},
+    "server": [
+      {"status": 503, "json": {"error": {"code": "SERVICE_UNAVAILABLE", "type": "unavailable_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "remediation": {"retry": "same_request", "next_steps": "Fixture recovery"}, "outcome": "unknown"}}}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/oauth/revoke", "headers": {"flint-version": "$date", "idempotency-key": "ignored"}, "text": "token=oauth_fixture"}
+    ],
+    "expect": {"error": {"code": "SERVICE_UNAVAILABLE", "outcome": "unknown", "retry": "same_request", "idempotencyKey": "ignored", "unanswered": false}}
+  },
+  {
+    "name": "an OAuth error does not establish the outcome of a write",
+    "transport": "loopback",
+    "call": {"method": "oauth.exchangeToken", "params": {"grant_type": "refresh_token", "refresh_token": "t &+=☃"}},
+    "server": [
+      {"status": 400, "json": {"error": "invalid_grant", "error_description": "Refused"}}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/oauth/token", "headers": {"flint-version": "$date", "idempotency-key": null}, "text": "grant_type=refresh_token&refresh_token=t+%26%2B%3D%E2%98%83"}
+    ],
+    "expect": {"error": {"code": "invalid_grant", "outcome": "unknown", "retry": "none", "unanswered": false}}
+  },
+  {
+    "name": "raw known route uses required class",
+    "call": {"method": "request", "params": {"action": "pay"}, "raw": ["POST", "/v1/orders/ord_fixture/pay"]},
+    "server": [],
+    "requests": [],
+    "expect": {"error": {"code": "invalid_input", "outcome": "not_applied", "retry": "none", "unanswered": false, "headers": null}}
+  },
+  {
+    "name": "raw known none route never retries",
+    "call": {"method": "request", "params": {"token": "t"}, "options": {"idempotencyKey": "ignored", "maxRetries": 3}, "raw": ["POST", "/v1/oauth/revoke"]},
+    "server": [
+      {"action": "disconnect"}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/oauth/revoke", "headers": {"flint-version": "$date", "idempotency-key": "ignored"}, "text": "token=t"}
+    ],
+    "expect": {"error": {"code": "connection_error", "outcome": "unknown", "retry": "none", "unanswered": true, "headers": null}}
+  },
+  {
+    "name": "raw unknown write defaults to one send even with key",
+    "call": {"method": "request", "params": {"value": 7}, "options": {"idempotencyKey": "future"}, "raw": ["POST", "/v1/future"]},
+    "server": [
+      {"action": "disconnect"}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/future", "headers": {"flint-version": "$date", "idempotency-key": "future"}, "json": {"value": 7}}
+    ],
+    "expect": {"error": {"code": "connection_error", "outcome": "unknown", "retry": "none", "unanswered": true, "headers": null}}
+  },
+  {
+    "name": "raw unknown write needs explicit key and retries",
+    "call": {"method": "request", "params": {"value": 7}, "options": {"idempotencyKey": "future", "maxRetries": 1}, "raw": ["POST", "/v1/future"]},
+    "server": [
+      {"action": "disconnect"},
+      {"status": 200, "json": {"data": {"ok": true}}}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/future", "headers": {"flint-version": "$date", "idempotency-key": "future"}, "json": {"value": 7}},
+      {"method": "POST", "path": "/v1/future", "headers": {"flint-version": "$date", "idempotency-key": "future"}, "json": {"value": 7}}
+    ],
+    "expect": {"value": {"data": {"ok": true}}}
+  },
+  {
+    "name": "raw unknown write never mints a key",
+    "call": {"method": "request", "params": {"value": 7}, "options": {"maxRetries": 1}, "raw": ["POST", "/v1/future"]},
+    "server": [
+      {"action": "disconnect"}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/future", "headers": {"flint-version": "$date", "idempotency-key": null}, "json": {"value": 7}}
+    ],
+    "expect": {"error": {"code": "connection_error", "outcome": "unknown", "retry": "none", "unanswered": true, "headers": null}}
+  },
+  {
+    "name": "raw never follows a redirect",
+    "call": {"method": "request", "raw": ["GET", "/v1/report-downloads/rep_fixture"]},
+    "server": [
+      {"status": 307, "headers": {"Location": "http://other.invalid/file"}}
+    ],
+    "requests": [
+      {"method": "GET", "path": "/v1/report-downloads/rep_fixture", "headers": {"flint-version": "$date", "idempotency-key": null}}
+    ],
+    "expect": {"error": {"code": "unexpected_redirect", "outcome": "not_applied", "retry": "none", "status": 307, "unanswered": false}}
+  },
+  {
+    "name": "list read never has unknown outcome",
+    "call": {"method": "orders.list", "options": {"maxRetries": 0}},
+    "server": [
+      {"status": 500, "json": {"error": {"code": "IDEMPOTENCY_RECOVERY_REQUIRED", "type": "internal_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "remediation": {"retry": "none", "next_steps": "Fixture recovery"}, "outcome": "unknown"}}}
+    ],
+    "requests": [
+      {"method": "GET", "path": "/v1/orders", "headers": {"flint-version": "$date", "idempotency-key": null}}
+    ],
+    "expect": {"error": {"code": "IDEMPOTENCY_RECOVERY_REQUIRED", "outcome": "not_applied", "retry": "none", "unanswered": false}}
+  },
+  {
+    "name": "read retries a proxy error",
+    "call": {"method": "orders.get", "ids": ["folder/a ?é"]},
+    "server": [
+      {"status": 502, "text": "proxy", "headers": {"Retry-After-Ms": "0"}},
+      {"status": 200, "json": {"data": {"new_field": "new"}}}
+    ],
+    "requests": [
+      {"method": "GET", "path": "/v1/orders/folder%2Fa%20%3F%C3%A9", "headers": {"flint-version": "$date", "idempotency-key": null}},
+      {"method": "GET", "path": "/v1/orders/folder%2Fa%20%3F%C3%A9", "headers": {"flint-version": "$date", "idempotency-key": null}}
+    ],
+    "expect": {"value": {"new_field": "new"}}
+  },
+  {
+    "name": "missing data field on success does not reject",
+    "call": {"method": "orders.create", "params": {"line_items": []}},
+    "server": [
+      {"status": 201, "json": {"request_id": "req_missing"}}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders", "headers": {"flint-version": "$date", "idempotency-key": "$generated"}, "json": {"line_items": []}}
+    ],
+    "expect": {"undefined": true}
+  },
+  {
+    "name": "read returns one page with encoded repeated filters",
+    "call": {"method": "orders.list", "params": {"payment_status": ["paid", "unpaid"], "query": "é &+"}},
+    "server": [
+      {"status": 200, "json": {"data": [{"order_id": "ord_1"}], "next_page_token": "next"}}
+    ],
+    "requests": [
+      {"method": "GET", "path": "/v1/orders?payment_status=paid&payment_status=unpaid&query=%C3%A9+%26%2B", "headers": {"flint-version": "$date", "idempotency-key": null}}
+    ],
+    "expect": {"value": {"data": [{"order_id": "ord_1"}], "next_page_token": "next"}}
+  },
+  {
+    "name": "iteration follows opaque page token",
+    "call": {"method": "orders.list", "params": {"page_size": 2}, "consume": "items"},
+    "server": [
+      {"status": 200, "json": {"data": [1], "next_page_token": "next&+"}},
+      {"status": 200, "json": {"data": [2]}}
+    ],
+    "requests": [
+      {"method": "GET", "path": "/v1/orders?page_size=2", "headers": {"flint-version": "$date", "idempotency-key": null}},
+      {"method": "GET", "path": "/v1/orders?page_size=2&page_token=next%26%2B", "headers": {"flint-version": "$date", "idempotency-key": null}}
+    ],
+    "expect": {"value": [1, 2]}
+  },
+  {
+    "name": "iteration fails on repeated token",
+    "call": {"method": "orders.list", "params": {"page_token": "initial"}, "consume": "items"},
+    "server": [
+      {"status": 200, "json": {"data": [1], "next_page_token": "initial"}}
+    ],
+    "requests": [
+      {"method": "GET", "path": "/v1/orders?page_token=initial", "headers": {"flint-version": "$date", "idempotency-key": null}}
+    ],
+    "expect": {"error": {"code": "invalid_page", "outcome": "not_applied", "retry": "none", "unanswered": false}, "items": [1]}
+  },
+  {
+    "name": "iteration fails on a token cycle even across empty pages",
+    "call": {"method": "orders.list", "consume": "items"},
+    "server": [
+      {"status": 200, "json": {"data": [], "next_page_token": "a"}},
+      {"status": 200, "json": {"data": [], "next_page_token": "b"}},
+      {"status": 200, "json": {"data": [], "next_page_token": "a"}, "headers": {"X-Page": "last"}}
+    ],
+    "requests": [
+      {"method": "GET", "path": "/v1/orders", "headers": {"flint-version": "$date", "idempotency-key": null}},
+      {"method": "GET", "path": "/v1/orders?page_token=a", "headers": {"flint-version": "$date", "idempotency-key": null}},
+      {"method": "GET", "path": "/v1/orders?page_token=b", "headers": {"flint-version": "$date", "idempotency-key": null}}
+    ],
+    "expect": {"error": {"code": "invalid_page", "outcome": "not_applied", "retry": "none", "unanswered": false, "headers": {"x-page": "last"}}, "items": []}
+  },
+  {
+    "name": "failed continuation throws even after an empty page",
+    "call": {"method": "orders.list", "consume": "items"},
+    "server": [
+      {"status": 200, "json": {"data": [], "next_page_token": "a"}},
+      {"status": 400, "json": {"error": {"code": "INVALID_REQUEST", "type": "validation_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "remediation": {"retry": "none", "next_steps": "Fixture recovery"}, "outcome": "not_applied"}}}
+    ],
+    "requests": [
+      {"method": "GET", "path": "/v1/orders", "headers": {"flint-version": "$date", "idempotency-key": null}},
+      {"method": "GET", "path": "/v1/orders?page_token=a", "headers": {"flint-version": "$date", "idempotency-key": null}}
+    ],
+    "expect": {"error": {"code": "INVALID_REQUEST", "outcome": "not_applied", "retry": "none", "unanswered": false}, "items": []}
+  },
+  {
+    "name": "deadline renews for another page after consumer work",
+    "call": {"method": "orders.list", "options": {"deadlineMs": 100}, "consume": "items", "consumerMs": 130},
+    "server": [
+      {"status": 200, "json": {"data": [1], "next_page_token": "a"}},
+      {"status": 200, "json": {"data": [2]}}
+    ],
+    "requests": [
+      {"method": "GET", "path": "/v1/orders", "headers": {"flint-version": "$date", "idempotency-key": null}},
+      {"method": "GET", "path": "/v1/orders?page_token=a", "headers": {"flint-version": "$date", "idempotency-key": null}}
+    ],
+    "expect": {"value": [1, 2]}
+  },
+  {
+    "name": "missing page items fail iteration",
+    "call": {"method": "orders.list", "consume": "items"},
+    "server": [
+      {"status": 200, "json": {"next_page_token": "a"}}
+    ],
+    "requests": [
+      {"method": "GET", "path": "/v1/orders", "headers": {"flint-version": "$date", "idempotency-key": null}}
+    ],
+    "expect": {"error": {"code": "invalid_page", "outcome": "not_applied", "retry": "none", "unanswered": false}, "items": []}
+  },
+  {
+    "name": "mixed query and body for an anonymous operation",
+    "call": {"method": "shops.resolve", "params": {"include_checkout": false, "currency": "USD"}, "ids": ["shop_x"]},
+    "server": [
+      {"status": 200, "json": {"data": {"shop_id": "shop_x"}}}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/shops/shop_x/resolve?include_checkout=false", "headers": {"flint-version": "$date", "idempotency-key": "$generated", "authorization": null}, "json": {"currency": "USD"}}
+    ],
+    "expect": {"value": {"shop_id": "shop_x"}}
+  },
+  {
+    "name": "platform headers and request token override defaults",
+    "call": {"method": "orders.get", "options": {"token": "request-token", "sandboxId": "sbx_override", "headers": {"x-request-id": "client_fixture"}}, "ids": ["ord_1"], "defaults": {"merchantId": "mrc_fixture", "mode": "test", "sandboxId": "sbx_default", "token": "client-token"}},
+    "server": [
+      {"status": 200, "json": {"data": {}}}
+    ],
+    "requests": [
+      {"method": "GET", "path": "/v1/orders/ord_1", "headers": {"flint-version": "$date", "idempotency-key": null, "authorization": "Bearer request-token", "flint-merchant-id": "mrc_fixture", "flint-mode": "test", "flint-sandbox-id": "sbx_override", "x-request-id": "client_fixture"}}
+    ],
+    "expect": {"value": {}}
+  },
+  {
+    "name": "managed header AUTHORIZATION cannot bypass options",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture", "headers": {"AUTHORIZATION": "override"}}, "ids": ["ord_fixture"]},
+    "server": [],
+    "requests": [],
+    "expect": {"error": {"code": "invalid_input", "outcome": "not_applied", "retry": "none", "unanswered": false, "headers": null}}
+  },
+  {
+    "name": "managed header flint-version cannot bypass options",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture", "headers": {"flint-version": "override"}}, "ids": ["ord_fixture"]},
+    "server": [],
+    "requests": [],
+    "expect": {"error": {"code": "invalid_input", "outcome": "not_applied", "retry": "none", "unanswered": false, "headers": null}}
+  },
+  {
+    "name": "managed header Idempotency-Key cannot bypass options",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture", "headers": {"Idempotency-Key": "override"}}, "ids": ["ord_fixture"]},
+    "server": [],
+    "requests": [],
+    "expect": {"error": {"code": "invalid_input", "outcome": "not_applied", "retry": "none", "unanswered": false, "headers": null}}
+  },
+  {
+    "name": "unsafe integer stops before sending",
+    "call": {"method": "orders.create", "params": {"value": 9007199254740992}},
+    "server": [],
+    "requests": [],
+    "expect": {"error": {"code": "invalid_input", "outcome": "not_applied", "retry": "none", "unanswered": false, "headers": null}}
+  },
+  {
+    "name": "fractional money stops before sending",
+    "call": {"method": "orders.create", "params": {"money": {"amount": 19.99}}},
+    "server": [],
+    "requests": [],
+    "expect": {"error": {"code": "invalid_input", "outcome": "not_applied", "retry": "none", "unanswered": false, "headers": null}}
+  },
+  {
+    "name": "dot path segment is rejected",
+    "call": {"method": "orders.get", "ids": [".."]},
+    "server": [],
+    "requests": [],
+    "expect": {"error": {"code": "invalid_input", "outcome": "not_applied", "retry": "none", "unanswered": false, "headers": null}}
+  },
+  {
+    "name": "PDF preserves bytes",
+    "call": {"method": "invoices.getPDF", "ids": ["inv_fixture"], "consume": "blob"},
+    "server": [
+      {"status": 200, "text": "%PDF-1.7", "headers": {"Content-Type": "application/pdf"}}
+    ],
+    "requests": [
+      {"method": "GET", "path": "/v1/invoices/inv_fixture/pdf", "headers": {"flint-version": "$date", "idempotency-key": null}}
+    ],
+    "expect": {"value": "%PDF-1.7"}
+  },
+  {
+    "name": "download follows with no headers",
+    "call": {"method": "reportDownloads.get", "ids": ["rep_fixture"], "consume": "blob"},
+    "server": [
+      {"status": 307, "headers": {"Location": "http://other.invalid/fixtures/report.csv"}},
+      {"status": 200, "text": "a,b\n"}
+    ],
+    "requests": [
+      {"method": "GET", "path": "/v1/report-downloads/rep_fixture", "headers": {"flint-version": "$date", "idempotency-key": null}},
+      {"method": "GET", "path": "/fixtures/report.csv", "origin": "http://other.invalid", "headers": {"authorization": null, "idempotency-key": null, "flint-version": null, "flint-mode": null, "flint-sandbox-id": null, "flint-merchant-id": null}}
+    ],
+    "expect": {"value": "a,b\n"}
+  },
+  {
+    "name": "a failed report download exposes the file server's last response headers",
+    "call": {"method": "reportDownloads.get", "ids": ["rep_fixture"], "consume": "blob", "options": {"maxRetries": 0}},
+    "server": [
+      {"status": 307, "headers": {"Location": "http://other.invalid/fixtures/report.csv", "Retry-After": "1"}},
+      {"status": 503, "headers": {"Retry-After": "5"}}
+    ],
+    "requests": [
+      {"method": "GET", "path": "/v1/report-downloads/rep_fixture", "headers": {"flint-version": "$date"}},
+      {"method": "GET", "path": "/fixtures/report.csv", "origin": "http://other.invalid", "headers": {"authorization": null}}
+    ],
+    "expect": {"error": {"code": "download_error", "unanswered": false, "headers": {"retry-after": "5"}}}
+  },
+  {
+    "name": "event chunks and multiline data do not reconnect",
+    "call": {"method": "webhookEvents.stream", "params": {"event_type": ["order.paid", "order.created"]}, "options": {"headers": {"Last-Event-ID": "whev_last"}}, "consume": "items"},
+    "server": [
+      {"status": 200, "headers": {"Content-Type": "text/event-stream"}, "chunks": [": heartbeat\r\n\r\n", "id: whev_1\r", "\nevent: order.paid\r\ndata: {\r\ndata: \"a\": \"é\"\r\ndata: }\r\n\r\n", "data: {\"a\":2}\n\n"]}
+    ],
+    "requests": [
+      {"method": "GET", "path": "/v1/webhook-events/stream?event_type=order.paid&event_type=order.created", "headers": {"flint-version": "$date", "idempotency-key": null, "last-event-id": "whev_last"}}
+    ],
+    "expect": {"value": [{"id": "whev_1", "event": "order.paid", "data": {"a": "é"}}, {"id": "whev_1", "event": "message", "data": {"a": 2}}]}
+  },
+  {
+    "name": "invalid event JSON fails without reconnect",
+    "call": {"method": "webhookEvents.stream", "consume": "items"},
+    "server": [
+      {"status": 200, "headers": {"Content-Type": "text/event-stream"}, "chunks": ["data: malformed\n\n"]}
+    ],
+    "requests": [
+      {"method": "GET", "path": "/v1/webhook-events/stream", "headers": {"flint-version": "$date", "idempotency-key": null}}
+    ],
+    "expect": {"error": {"code": "event_stream_error", "outcome": "not_applied", "retry": "none", "unanswered": false, "headers": {"content-type": "text/event-stream"}}, "items": []}
+  },
+  {
+    "name": "event handshake rejection uses Flint error",
+    "call": {"method": "webhookEvents.stream", "consume": "items"},
+    "server": [
+      {"status": 403, "json": {"error": {"code": "FORBIDDEN", "type": "authorization_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "remediation": {"retry": "none", "next_steps": "Fixture recovery"}, "outcome": "not_applied"}}}
+    ],
+    "requests": [
+      {"method": "GET", "path": "/v1/webhook-events/stream", "headers": {"flint-version": "$date", "idempotency-key": null}}
+    ],
+    "expect": {"error": {"code": "FORBIDDEN", "outcome": "not_applied", "retry": "none", "unanswered": false}, "items": []}
+  },
+  {
+    "name": "OAuth authorize is a URL and sends nothing",
+    "call": {"method": "oauth.authorizeUrl", "params": {"response_type": "code", "client_id": "client_fixture", "redirect_uri": "https://app.example/finish?x=1&y=two", "code_challenge": "abc+/ =", "code_challenge_method": "S256", "state": "state & é"}},
+    "server": [],
+    "requests": [],
+    "expect": {"value": "$baseUrl/v1/oauth/authorize?response_type=code&client_id=client_fixture&redirect_uri=https%3A%2F%2Fapp.example%2Ffinish%3Fx%3D1%26y%3Dtwo&code_challenge=abc%2B%2F+%3D&code_challenge_method=S256&state=state+%26+%C3%A9"}
+  },
+  {
+    "name": "OAuth authorization code form fields",
+    "call": {"method": "oauth.exchangeToken", "params": {"grant_type": "authorization_code", "code": "code+/=", "client_id": "client_fixture", "redirect_uri": "https://app.invalid/callback?a=1&b=two"}},
+    "server": [{"status": 200, "json": {"access_token": "synthetic-access", "token_type": "Bearer", "expires_in": 3600}}],
+    "requests": [{"method": "POST", "path": "/v1/oauth/token", "headers": {"authorization": null, "flint-version": "$date", "idempotency-key": null}, "text": "grant_type=authorization_code&code=code%2B%2F%3D&client_id=client_fixture&redirect_uri=https%3A%2F%2Fapp.invalid%2Fcallback%3Fa%3D1%26b%3Dtwo"}],
+    "expect": {"value": {"access_token": "synthetic-access", "token_type": "Bearer", "expires_in": 3600}}
+  },
+  {
+    "name": "OAuth refresh token form fields",
+    "call": {"method": "oauth.exchangeToken", "params": {"grant_type": "refresh_token", "refresh_token": "rt ~*", "client_id": "client_fixture"}},
+    "server": [{"status": 200, "json": {"access_token": "synthetic-access", "token_type": "Bearer", "expires_in": 3600}}],
+    "requests": [{"method": "POST", "path": "/v1/oauth/token", "headers": {"authorization": null, "flint-version": "$date", "idempotency-key": null}, "text": "grant_type=refresh_token&refresh_token=rt+%7E*&client_id=client_fixture"}],
+    "expect": {"value": {"access_token": "synthetic-access", "token_type": "Bearer", "expires_in": 3600}}
+  },
+  {
+    "name": "OAuth device code form fields",
+    "call": {"method": "oauth.exchangeToken", "params": {"grant_type": "urn:ietf:params:oauth:grant-type:device_code", "device_code": "device_fixture", "client_id": "cli"}},
+    "server": [{"status": 200, "json": {"access_token": "synthetic-access", "token_type": "Bearer", "expires_in": 3600}}],
+    "requests": [{"method": "POST", "path": "/v1/oauth/token", "headers": {"authorization": null, "flint-version": "$date", "idempotency-key": null}, "text": "grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Adevice_code&device_code=device_fixture&client_id=cli"}],
+    "expect": {"value": {"access_token": "synthetic-access", "token_type": "Bearer", "expires_in": 3600}}
+  },
+  {
+    "name": "OAuth client credentials form fields",
+    "call": {"method": "oauth.exchangeToken", "params": {"grant_type": "client_credentials", "client_id": "client_fixture", "client_secret": "secret!'()"}},
+    "server": [{"status": 200, "json": {"access_token": "synthetic-access", "token_type": "Bearer", "expires_in": 3600}}],
+    "requests": [{"method": "POST", "path": "/v1/oauth/token", "headers": {"authorization": null, "flint-version": "$date", "idempotency-key": null}, "text": "grant_type=client_credentials&client_id=client_fixture&client_secret=secret%21%27%28%29"}],
+    "expect": {"value": {"access_token": "synthetic-access", "token_type": "Bearer", "expires_in": 3600}}
+  },
+  {
+    "name": "OAuth token exchange form fields",
+    "call": {"method": "oauth.exchangeToken", "params": {"grant_type": "urn:ietf:params:oauth:grant-type:token-exchange", "subject_token": "synthetic.subject.token", "subject_token_type": "urn:ietf:params:oauth:token-type:jwt", "workload_identity_id": "wid_fixture", "scope": "orders:read refunds:write"}},
+    "server": [{"status": 200, "json": {"access_token": "synthetic-access", "token_type": "Bearer", "expires_in": 3600}}],
+    "requests": [{"method": "POST", "path": "/v1/oauth/token", "headers": {"authorization": null, "flint-version": "$date", "idempotency-key": null}, "text": "grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Atoken-exchange&subject_token=synthetic.subject.token&subject_token_type=urn%3Aietf%3Aparams%3Aoauth%3Atoken-type%3Ajwt&workload_identity_id=wid_fixture&scope=orders%3Aread+refunds%3Awrite"}],
+    "expect": {"value": {"access_token": "synthetic-access", "token_type": "Bearer", "expires_in": 3600}}
+  },
+  {
+    "name": "raw calls can select an earlier date",
+    "call": {"method": "orders.get", "raw": ["GET", "/v1/orders/ord_fixture"], "options": {"apiVersion": "2026-02-01"}, "consume": "metadata"},
+    "server": [{"status": 200, "headers": {"Flint-Version": "2026-02-01"}, "json": {"data": {"order_id": "ord_fixture"}}}],
+    "requests": [{"method": "GET", "path": "/v1/orders/ord_fixture", "headers": {"flint-version": "2026-02-01"}}],
+    "expect": {"value": {"data": {"order_id": "ord_fixture"}}, "response": {"apiVersion": "2026-02-01"}}
+  },
+  {
+    "name": "an invalid stream handshake fails before iteration",
+    "call": {"method": "webhookEvents.stream", "consume": "items"},
+    "server": [{"status": 200, "headers": {"Content-Type": "text/html"}, "text": "proxy"}],
+    "requests": [{"method": "GET", "path": "/v1/webhook-events/stream", "headers": {"flint-version": "$date"}}],
+    "expect": {"error": {"code": "unexpected_content_type", "outcome": "not_applied", "retry": "none", "unanswered": false, "headers": {"content-type": "text/html"}}}
+  },
+  {
+    "name": "a keyless write with a cut-off success body sends once",
+    "call": {"method": "orders.create", "raw": ["POST", "/v1/future"], "params": {"name": "fixture"}},
+    "server": [{"status": 200, "action": "cut_body", "headers": {"X-Answer": "partial"}}],
+    "requests": [{"method": "POST", "path": "/v1/future", "headers": {"flint-version": "$date", "idempotency-key": null}, "json": {"name": "fixture"}}],
+    "expect": {"error": {"code": "unreadable_response", "outcome": "unknown", "retry": "none", "unanswered": true, "headers": {"x-answer": "partial"}}}
+  },
+  {
+    "name": "optional write reuses generated key, bearer, and body",
+    "call": {"method": "orders.create", "credential": "rotating", "params": {"line_items": [], "buyer_note": "generated-key fixture"}},
+    "server": [{"status": 502, "text": "proxy", "headers": {"Retry-After": "0"}}, {"status": 201, "headers": {"Idempotency-Replayed": "true"}, "json": {"data": {"order_id": "ord_fixture"}}}],
+    "requests": [{"method": "POST", "path": "/v1/orders", "headers": {"authorization": "Bearer test-fixture-1", "flint-version": "$date", "idempotency-key": "$generated"}, "json": {"line_items": [], "buyer_note": "generated-key fixture"}}, {"method": "POST", "path": "/v1/orders", "headers": {"authorization": "Bearer test-fixture-1", "flint-version": "$date", "idempotency-key": "$generated"}, "json": {"line_items": [], "buyer_note": "generated-key fixture"}}],
+    "expect": {"value": {"order_id": "ord_fixture"}}
+  },
+  {
+    "name": "replayed server error leaves the write unknown",
+    "call": {"method": "orders.pay", "ids": ["ord_fixture"], "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture"}},
+    "server": [{"status": 502, "text": "proxy", "headers": {"Retry-After": "0"}}, {"status": 500, "headers": {"Idempotency-Replayed": "true", "Retry-After": "7"}, "json": {"error": {"type": "internal_error", "code": "INTERNAL_ERROR", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "remediation": {"retry": "none"}, "outcome": "unknown"}}}],
+    "requests": [{"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}, {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}],
+    "expect": {"error": {"code": "INTERNAL_ERROR", "outcome": "unknown", "idempotencyKey": "pay:fixture", "unanswered": true, "headers": {"idempotency-replayed": "true", "retry-after": "7"}}}
+  },
+  {
+    "name": "proxy JSON cannot claim a refused write or supply a tracing ID",
+    "transport": "loopback",
+    "call": {"method": "orders.pay", "ids": ["ord_fixture"], "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture"}},
+    "server": [{"status": 400, "headers": {"X-Request-Id": "echoed credential marker"}, "json": {"error": {"code": "INVALID_REQUEST", "request_id": "echoed credential marker", "outcome": "not_applied"}}}],
+    "requests": [{"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}],
+    "expect": {"error": {"code": "http_error", "outcome": "unknown", "idempotencyKey": "pay:fixture", "unanswered": true, "headers": {"x-request-id": "echoed credential marker"}}}
+  },
+  {
+    "name": "typed refund response includes replacement code warning",
+    "call": {"method": "refunds.create", "params": {"refund_type": "full", "order_id": "ord_fixture"}, "consume": "metadata", "options": {"idempotencyKey": "refund:fixture"}},
+    "server": [{"status": 201, "json": {"data": {"refund_id": "ref_fixture"}, "meta": {"warnings": [{"code": "replacement_codes_unavailable", "message": "Retry the refund with the same key.", "severity": "warning"}]}}}],
+    "requests": [{"method": "POST", "path": "/v1/refunds", "headers": {"idempotency-key": "refund:fixture"}, "json": {"refund_type": "full", "order_id": "ord_fixture"}}],
+    "expect": {"value": {"refund_id": "ref_fixture"}, "response": {"warnings": [{"code": "replacement_codes_unavailable", "message": "Retry the refund with the same key.", "severity": "warning"}]}}
+  },
+  {
+    "name": "raw refund response includes replacement code warning",
+    "call": {"method": "refunds.create", "params": {"refund_type": "full", "order_id": "ord_fixture"}, "consume": "metadata", "options": {"idempotencyKey": "refund:fixture"}, "raw": ["POST", "/v1/refunds"]},
+    "server": [{"status": 201, "json": {"data": {"refund_id": "ref_fixture"}, "meta": {"warnings": [{"code": "replacement_codes_unavailable", "message": "Retry the refund with the same key.", "severity": "warning"}]}}}],
+    "requests": [{"method": "POST", "path": "/v1/refunds", "headers": {"idempotency-key": "refund:fixture"}, "json": {"refund_type": "full", "order_id": "ord_fixture"}}],
+    "expect": {"value": {"data": {"refund_id": "ref_fixture"}, "meta": {"warnings": [{"code": "replacement_codes_unavailable", "message": "Retry the refund with the same key.", "severity": "warning"}]}}, "response": {"warnings": [{"code": "replacement_codes_unavailable", "message": "Retry the refund with the same key.", "severity": "warning"}]}}
+  },
+  {
+    "name": "first refusal with unknown",
+    "transport": "loopback",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture"}, "ids": ["ord_fixture"]},
+    "server": [{"status": 404, "json": {"error": {"code": "RESOURCE_NOT_FOUND", "type": "not_found_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "remediation": {"retry": "none", "next_steps": "Fixture recovery"}, "outcome": "unknown"}}}],
+    "requests": [{"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}],
+    "expect": {"error": {"code": "RESOURCE_NOT_FOUND", "outcome": "unknown", "retry": "none", "status": 404, "requestId": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "nextSteps": "Fixture recovery", "idempotencyKey": "pay:fixture", "unanswered": false}}
+  },
+  {
+    "name": "first refusal with no outcome",
+    "transport": "loopback",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture"}, "ids": ["ord_fixture"]},
+    "server": [{"status": 404, "json": {"error": {"code": "RESOURCE_NOT_FOUND", "type": "not_found_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "remediation": {"retry": "none", "next_steps": "Fixture recovery"}}}}],
+    "requests": [{"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}],
+    "expect": {"error": {"code": "RESOURCE_NOT_FOUND", "outcome": "unknown", "retry": "none", "status": 404, "requestId": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "nextSteps": "Fixture recovery", "idempotencyKey": "pay:fixture", "unanswered": false}}
+  },
+  {
+    "name": "first refusal with an unfamiliar outcome",
+    "transport": "loopback",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture"}, "ids": ["ord_fixture"]},
+    "server": [{"status": 404, "json": {"error": {"code": "RESOURCE_NOT_FOUND", "type": "not_found_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "remediation": {"retry": "none", "next_steps": "Fixture recovery"}, "outcome": "future_value"}}}],
+    "requests": [{"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}],
+    "expect": {"error": {"code": "RESOURCE_NOT_FOUND", "outcome": "unknown", "retry": "none", "status": 404, "requestId": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "nextSteps": "Fixture recovery", "idempotencyKey": "pay:fixture", "unanswered": false}}
+  },
+  {
+    "name": "a 503 can explicitly confirm that nothing was applied",
+    "transport": "loopback",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture"}, "ids": ["ord_fixture"]},
+    "server": [{"status": 503, "json": {"error": {"code": "SERVICE_UNAVAILABLE", "type": "unavailable_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "remediation": {"retry": "none", "next_steps": "Fixture recovery"}, "details": [{"reason": "repair_required"}], "outcome": "not_applied"}}}],
+    "requests": [{"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}],
+    "expect": {"error": {"code": "SERVICE_UNAVAILABLE", "outcome": "not_applied", "retry": "none", "unanswered": false}}
+  },
+  {
+    "name": "unknown followed by unreplayed not_applied",
+    "transport": "loopback",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture"}, "ids": ["ord_fixture"]},
+    "server": [
+      {"status": 503, "json": {"error": {"code": "SERVICE_UNAVAILABLE", "type": "unavailable_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "remediation": {"retry": "same_request", "next_steps": "Fixture recovery"}, "outcome": "unknown"}}, "headers": {"Retry-After": "0"}},
+      {"status": 409, "json": {"error": {"code": "VERSION_CONFLICT", "type": "conflict_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "remediation": {"retry": "after_refresh", "next_steps": "Fixture recovery"}, "outcome": "not_applied"}}}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}},
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"error": {"code": "VERSION_CONFLICT", "outcome": "unknown", "retry": "after_refresh", "idempotencyKey": "pay:fixture", "unanswered": false}}
+  },
+  {
+    "name": "unknown followed by replayed not_applied",
+    "transport": "loopback",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture"}, "ids": ["ord_fixture"]},
+    "server": [
+      {"status": 503, "json": {"error": {"code": "SERVICE_UNAVAILABLE", "type": "unavailable_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "remediation": {"retry": "same_request", "next_steps": "Fixture recovery"}, "outcome": "unknown"}}, "headers": {"Retry-After": "0"}},
+      {"status": 409, "json": {"error": {"code": "VERSION_CONFLICT", "type": "conflict_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "remediation": {"retry": "after_refresh", "next_steps": "Fixture recovery"}, "outcome": "not_applied"}}, "headers": {"Idempotency-Replayed": "true"}}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}},
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"error": {"code": "VERSION_CONFLICT", "outcome": "not_applied", "retry": "after_refresh", "idempotencyKey": "pay:fixture", "unanswered": false, "headers": {"idempotency-replayed": "true"}}}
+  },
+  {
+    "name": "a confirmed refusal stays not_applied when the caller cancels the wait",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture"}, "ids": ["ord_fixture"], "cancel": {"afterRequest": 1, "ms": 50}},
+    "server": [{"status": 503, "json": {"error": {"code": "SERVICE_UNAVAILABLE", "type": "unavailable_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "remediation": {"retry": "same_request", "next_steps": "Fixture recovery"}, "outcome": "not_applied"}}, "headers": {"Retry-After": "1"}}],
+    "requests": [{"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}],
+    "expect": {"error": {"code": "request_cancelled", "outcome": "not_applied", "retry": "none", "idempotencyKey": "pay:fixture", "unanswered": false, "headers": {"retry-after": "1"}}}
+  },
+  {
+    "name": "an older replay returns the recorded shape and served date",
+    "transport": "loopback",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture"}, "ids": ["ord_fixture"], "consume": "metadata"},
+    "server": [{"status": 200, "json": {"data": {"order_id": "ord_fixture", "legacy_field": true}}, "headers": {"idempotency-replayed": "true", "flint-version": "2026-02-01", "x-request-id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4C"}}],
+    "requests": [{"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}],
+    "expect": {"value": {"order_id": "ord_fixture", "legacy_field": true}, "response": {"replayed": true, "status": 200, "requestId": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4C", "apiVersion": "2026-02-01", "idempotencyKey": "pay:fixture"}}
+  },
+  {
+    "name": "HEAD is safe even when the answer is lost",
+    "transport": "loopback",
+    "call": {"method": "request", "raw": ["HEAD", "/v1/future"]},
+    "server": [{"action": "disconnect"}],
+    "requests": [{"method": "HEAD", "path": "/v1/future", "headers": {"flint-version": "$date"}}],
+    "expect": {"error": {"code": "connection_error", "outcome": "not_applied", "unanswered": false, "headers": null}}
+  },
+  {
+    "name": "a redirect after sending a write leaves its outcome unknown",
+    "transport": "loopback",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture"}, "ids": ["ord_fixture"]},
+    "server": [{"status": 307, "headers": {"Location": "/v1/elsewhere"}}],
+    "requests": [{"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}],
+    "expect": {"error": {"code": "unexpected_redirect", "outcome": "unknown", "idempotencyKey": "pay:fixture", "unanswered": true, "headers": {"location": "/v1/elsewhere"}}}
+  },
+  {
+    "name": "a lost GET answer leaves no write unanswered",
+    "call": {"method": "orders.list", "options": {"maxRetries": 0}},
+    "server": [{"action": "disconnect"}],
+    "requests": [{"method": "GET", "path": "/v1/orders", "headers": {"flint-version": "$date", "idempotency-key": null}}],
+    "expect": {"error": {"code": "connection_error", "outcome": "not_applied", "unanswered": false, "headers": null}}
+  },
+  {
+    "name": "cancellation during a proxy retry wait keeps the unanswered write and the response headers",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture"}, "ids": ["ord_fixture"], "cancel": {"afterRequest": 1, "ms": 50}},
+    "server": [{"status": 503, "text": "proxy", "headers": {"Retry-After": "1"}}],
+    "requests": [{"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}],
+    "expect": {"error": {"code": "request_cancelled", "outcome": "unknown", "unanswered": true, "headers": {"retry-after": "1"}}}
+  },
+  {
+    "name": "a lost retry keeps the headers from the last answer",
+    "transport": "loopback",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture", "maxRetries": 1}, "ids": ["ord_fixture"]},
+    "server": [
+      {"status": 503, "json": {"error": {"code": "SERVICE_UNAVAILABLE", "type": "unavailable_error", "error_source": "flint", "doc_url": "https://developers.withflintpay.com/docs/errors", "message": "Fixture error", "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", "param": "fixture", "remediation": {"retry": "same_request", "next_steps": "Fixture recovery"}, "outcome": "unknown"}}, "headers": {"Retry-After": "0"}},
+      {"action": "disconnect"}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}},
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"flint-version": "$date", "idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"error": {"code": "connection_error", "outcome": "unknown", "unanswered": true, "headers": {"retry-after": "0"}}}
+  }
+]

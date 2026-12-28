@@ -1,1 +1,0 @@
-{"shared":"FulfillmentSettings","phpRepresentation":{"kind":"record","fields":{"approval_required":{"kind":"value","type":"bool"},"automatic_shipment_completion":{"kind":"entity","name":"AutomaticShipmentCompletionSettings"}}},"dependencies":["AutomaticShipmentCompletionSettings","FulfillmentSettings"]}

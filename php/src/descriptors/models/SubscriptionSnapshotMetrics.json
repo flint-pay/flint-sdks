@@ -1,1 +1,0 @@
-{"shared":"SubscriptionSnapshotMetrics","phpRepresentation":{"kind":"record","fields":{"arr_money":{"kind":"entity","name":"MoneyValue"},"mrr_money":{"kind":"entity","name":"MoneyValue"},"status_counts":{"kind":"entity","name":"SubscriptionStatusCounts"}}},"dependencies":["MoneyValue","SubscriptionSnapshotMetrics","SubscriptionStatusCounts"]}

@@ -1,1 +1,0 @@
-{"shared":"ReturnHandoffDestination","phpRepresentation":{"kind":"record","fields":{"address":{"kind":"entity","name":"Address"},"destination_type":{"kind":"value","type":"string"},"location_id":{"kind":"value","type":"string"},"name":{"kind":"value","type":"string"}}},"dependencies":["Address","ReturnHandoffDestination"]}

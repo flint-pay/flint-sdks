@@ -1,1 +1,0 @@
-{"shared":"CreateWorkloadIdentityRequest","dependencies":["CreateWorkloadIdentityRequest","SharedCodec4","SharedCodec5","WorkloadIdentityClaimConditionRequest"]}

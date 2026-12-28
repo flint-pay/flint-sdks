@@ -1,1 +1,0 @@
-{"shared":"DeliveryRevocationImpact","phpRepresentation":{"kind":"record","fields":{"active_quote_count":{"kind":"value","type":"int"},"current_selection_count":{"kind":"value","type":"int"}}},"dependencies":["DeliveryRevocationImpact"]}

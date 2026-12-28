@@ -1,1 +1,0 @@
-{"shared":"PaymentSplitCreatedEvent","dependencies":["MoneyValue","PaymentSplit","PaymentSplitCreatedEvent","PaymentSplitReversal","ResourceReference","ResourceType","ReturnActor","SharedCodec10","SharedCodec11","SharedCodec12","SharedCodec2537","SharedCodec2538","SharedCodec8","SharedCodec9"]}

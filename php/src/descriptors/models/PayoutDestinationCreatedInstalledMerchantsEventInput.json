@@ -1,1 +1,0 @@
-{"shared":"PayoutDestinationCreatedInstalledMerchantsEvent","dependencies":["MetadataMap","PayoutDestination","PayoutDestinationCreatedInstalledMerchantsEvent","ReturnActor","SharedCodec12","SharedCodec2341","SharedCodec2595","SharedCodec2596","SharedCodec62","SharedCodec63","SharedCodec66","SharedCodec9","WebhookEventSource"]}

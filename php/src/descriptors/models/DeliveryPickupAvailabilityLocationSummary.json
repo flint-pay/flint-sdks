@@ -1,1 +1,0 @@
-{"shared":"DeliveryPickupAvailabilityLocationSummary","phpRepresentation":{"kind":"record","fields":{"address":{"kind":"entity","name":"Address"},"location_id":{"kind":"value","type":"string"},"name":{"kind":"value","type":"string"}}},"dependencies":["Address","DeliveryPickupAvailabilityLocationSummary"]}

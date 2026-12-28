@@ -1,1 +1,0 @@
-{"shared":"CreatePartnerAppRequest","dependencies":["CreatePartnerAppRequest","MoneyValue","PartnerAppPaymentSplitsRequest","PartnerAppPermissionManifestEntryRequest","PartnerAppPlatformProfileRequest","PlatformFeeCapRequest"]}

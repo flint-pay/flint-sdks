@@ -1,1 +1,0 @@
-{"shared":"CreateInventoryReceiptRequest","dependencies":["CreateInventoryReceiptRequest","InventoryReceiptLineRequest","InventorySourceSystemRequest","SharedCodec1549","SharedCodec1550","SharedCodec1551","SharedCodec510","SharedCodec511","SharedCodec512","SharedCodec513"]}

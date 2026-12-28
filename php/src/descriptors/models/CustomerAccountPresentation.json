@@ -1,1 +1,0 @@
-{"shared":"CustomerAccountPresentation","phpRepresentation":{"kind":"record","fields":{"account_name":{"kind":"nullable","value":{"kind":"value","type":"string"}}}},"dependencies":["CustomerAccountPresentation"]}

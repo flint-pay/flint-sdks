@@ -1,1 +1,0 @@
-{"shared":"BuyerPaymentCollection","phpRepresentation":{"kind":"record","fields":{"stripe":{"kind":"entity","name":"BuyerPaymentCollectionStripe"}}},"dependencies":["BuyerErrorRemediation","BuyerPaymentCollection","BuyerPaymentCollectionStripe","BuyerPaymentCollectionStripeElements","BuyerPaymentErrorSummary","MoneyValue","SharedCodec170","SharedCodec171","SharedCodec172"]}

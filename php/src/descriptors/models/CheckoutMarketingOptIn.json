@@ -1,1 +1,0 @@
-{"shared":"CheckoutMarketingOptIn","phpRepresentation":{"kind":"record","fields":{"consent_text":{"kind":"value","type":"string"},"enabled":{"kind":"value","type":"bool"}}},"dependencies":["CheckoutMarketingOptIn"]}

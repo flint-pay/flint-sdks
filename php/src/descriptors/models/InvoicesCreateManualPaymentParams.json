@@ -1,1 +1,0 @@
-{"codec":{"value":{"kind":"dynamic"},"nullable":true,"modelObjectInput":true,"requiredInput":[],"requiredOutput":[],"rejectInput":false,"hiddenOutput":false,"sensitive":false,"checks":{},"reference":"SharedCodec6765"},"dependencies":["MoneyValue","SharedCodec6555","SharedCodec6765","SharedCodec6766"]}

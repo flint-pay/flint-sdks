@@ -1,1 +1,0 @@
-{"shared":"InvoicePaymentAttempt","dependencies":["ErrorRemediation","InvoicePaymentAttempt","MoneyValue","NextAction","PaymentErrorSummary","ReadinessMerchantAccountSession","ResourceReference","ResourceType","SharedCodec175","SharedCodec2038","SharedCodec2098","SharedCodec2792","SharedCodec5"]}

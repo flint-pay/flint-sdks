@@ -1,1 +1,0 @@
-{"shared":"WebhookSnapshotCustomer","dependencies":["CardDetails","CustomerOnAccount","CustomerPurchases","CustomerReceivableBalance","CustomerReceivables","DocumentTaxID","MarketingConsent","MetadataMap","MoneyValue","SharedCodec123","SharedCodec124","SharedCodec176","SharedCodec768","SharedCodec769","SharedCodec88","SharedCodec89","SignedMoney","WebhookSnapshotCustomer"]}

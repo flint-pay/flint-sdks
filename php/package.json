@@ -1,0 +1,10 @@
+{
+  "name": "@flint/sdk-php",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node ../generator/build.ts --php",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "typecheck": "npm run build && node test/typecheck.mjs"
+  }
+}

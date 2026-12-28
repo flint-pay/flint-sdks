@@ -1,1 +1,0 @@
-{"codec":{"value":{"kind":"dynamic"},"nullable":true,"modelObjectInput":true,"requiredInput":[],"requiredOutput":[],"rejectInput":false,"hiddenOutput":false,"sensitive":false,"checks":{},"reference":"SharedCodec7173"},"dependencies":["InventoryBackorderPolicyRequest","SharedCodec3357","SharedCodec3360","SharedCodec6555","SharedCodec7173","SharedCodec7174"]}

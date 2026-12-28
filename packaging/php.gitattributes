@@ -1,0 +1,11 @@
+# Packagist serves the repository root. Only ship the PHP package.
+/* export-ignore
+/composer.json -export-ignore
+/LICENSE -export-ignore
+/php -export-ignore
+/php/* export-ignore
+/php/README.md -export-ignore
+/php/autoload.php -export-ignore
+/php/phpstan.neon -export-ignore
+/php/src -export-ignore
+/php/generated -export-ignore

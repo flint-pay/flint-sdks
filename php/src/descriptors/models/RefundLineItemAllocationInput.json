@@ -1,1 +1,0 @@
-{"shared":"RefundLineItemAllocation","dependencies":["CategoryReference","MoneyValue","RefundAdjustmentReason","RefundLineItemAdjustment","RefundLineItemAdjustmentRefund","RefundLineItemAllocation","RefundLineItemAutomaticRefund","RefundLineItemModifierAllocation","RefundTaxBreakdownRefund","SelectedProductOption"]}

@@ -1,1 +1,0 @@
-{"shared":"DeliveryZoneConfigurationRequest","dependencies":["DeliveryCountryConditionRequest","DeliveryDistanceRequest","DeliveryPostalCodeConditionRequest","DeliveryPostalCodeValueRequest","DeliveryRadiusConditionRequest","DeliveryRadiusOrigin","DeliveryStateConditionRequest","DeliveryZoneConfigurationRequest","SharedCodec1221","SharedCodec1222"]}

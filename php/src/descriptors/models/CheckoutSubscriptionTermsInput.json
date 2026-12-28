@@ -1,1 +1,0 @@
-{"shared":"CheckoutSubscriptionTerms","dependencies":["CheckoutSubscriptionPricePhase","CheckoutSubscriptionRecurringShipping","CheckoutSubscriptionTerms","MoneyValue","SharedCodec202","SharedCodec203","SharedCodec344","SharedCodec345","SubscriptionEndAfterCycles","SubscriptionIntervalOption"]}

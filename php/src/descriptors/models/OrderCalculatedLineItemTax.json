@@ -1,1 +1,0 @@
-{"shared":"OrderCalculatedLineItemTax","phpRepresentation":{"kind":"record","fields":{"calculation":{"kind":"entity","name":"TaxCalculationRequest"},"line_item_tax_category":{"kind":"value","type":"string"},"taxable":{"kind":"value","type":"bool"}}},"dependencies":["MoneyValue","OrderCalculatedLineItemTax","TaxCalculationRequest","TaxComponentRequest","TaxJurisdiction"]}

@@ -1,0 +1,78 @@
+{
+  "install": {
+    "params": {
+      "redirect_uri": "https://demo.example/flint?return=%2Fhome",
+      "scope": "orders customers",
+      "mode": "test",
+      "merchant_id": "mer_a",
+      "sandbox_id": "test_a"
+    },
+    "result": {
+      "merchant_id": "mer_a", "mode": "test", "sandbox_id": "test_a", "scope": "orders",
+      "partner_app_install_id": "pai_1", "environment_grant_id": "grant_1", "partner_app_id": "papp_1"
+    },
+    "callbacks": [
+      { "attempt": "wrong", "error": ["state_mismatch", "not_applied", "none"] },
+      { "attempt": "missing", "error": ["state_mismatch", "not_applied", "none"] },
+      { "attempt": "malformed", "error": ["state_mismatch", "not_applied", "none"] },
+      { "attempt": "field", "field": "state", "error": ["state_mismatch", "not_applied", "none"] },
+      { "attempt": "field", "field": "startedAt", "error": ["state_mismatch", "not_applied", "none"] },
+      { "attempt": "field", "field": "code_verifier", "error": ["state_mismatch", "not_applied", "none"] },
+      { "attempt": "field", "field": "redirect_uri", "error": ["state_mismatch", "not_applied", "none"] },
+      { "attempt": "field", "field": "mode", "error": ["state_mismatch", "not_applied", "none"] },
+      { "attempt": "field", "field": "merchant_id", "error": ["state_mismatch", "not_applied", "none"] },
+      { "attempt": "field", "field": "sandbox_id", "error": ["state_mismatch", "not_applied", "none"] },
+      { "attempt": "expired", "error": ["state_mismatch", "not_applied", "none"] },
+      { "attempt": "decline", "error": ["access_denied", "not_applied", "none"] },
+      { "attempt": "lost", "error": ["connection_error", "unknown", "none"] },
+      { "attempt": "otherMerchant", "error": ["invalid_callback", "unknown", "none"] },
+      { "attempt": "success" },
+      { "attempt": "reused", "error": ["invalid_grant", "unknown", "none"] }
+    ]
+  },
+  "overrides": [
+    { "token": "someone-else" }, { "merchantId": "mer_b" }, { "mode": "live" }, { "sandboxId": "test_b" },
+    { "headers": { "Flint-MERCHANT-ID": "mer_b" } }, { "headers": { "flint-Mode": "live" } },
+    { "headers": { "FLINT-Sandbox-ID": "test_b" } }, { "headers": { "Authorization": "Bearer other" } }
+  ],
+  "payments": [
+    { "name": "two merchants share a sign-in, live and test stay separate", "grants": [200, 200],
+      "calls": [{ "merchant": "a", "token": 1 }, { "merchant": "b", "token": 1 }, { "merchant": "b", "mode": "live", "token": 2 }] },
+    { "name": "escaped PEM newlines", "source": "escaped", "grants": [200], "calls": [{ "token": 1 }] },
+    { "name": "escaped Windows PEM newlines", "source": "windows", "grants": [200], "calls": [{ "token": 1 }] },
+    { "name": "spaces instead of PEM newlines", "source": "spaces", "grants": [200], "calls": [{ "token": 1 }] },
+    { "name": "a partner app with a platform assertion", "source": "assertion", "grants": [200], "calls": [{ "token": 1 }] },
+    { "name": "renew after ten minutes", "grants": [200, 200],
+      "calls": [{ "token": 1 }, { "at": 599, "token": 1 }, { "at": 600, "token": 2 }] },
+    { "name": "slow renewal backs off but cannot run into the final minute", "grants": [200, 503, 503, 503, 503, 503],
+      "calls": [{ "token": 1 }, { "at": 600, "token": 1 }, { "at": 629, "token": 1 }, { "at": 630, "token": 1 },
+        { "at": 832, "token": 1 }, { "at": 840, "error": ["credential_error", "not_applied", "same_request"] }] },
+    { "name": "a clock jump in either direction", "grants": [200, 200, 200],
+      "calls": [{ "token": 1 }, { "at": -1, "token": 2 }, { "at": 4000, "token": 3 }] },
+    { "name": "five-minute workload tokens renew halfway", "source": "workload", "life": 300, "grants": [200, 200],
+      "calls": [{ "token": 1 }, { "at": 149, "token": 1 }, { "at": 150, "token": 2 }] },
+    { "name": "long workload tokens still renew at ten minutes", "source": "workload", "life": 3600, "grants": [200, 200],
+      "calls": [{ "token": 1 }, { "at": 599, "token": 1 }, { "at": 600, "token": 2 }] },
+    { "name": "lost payment answer, same key after renewal", "grants": [200, 200],
+      "calls": [{ "token": 1, "reply": "drop", "error": ["connection_error", "unknown", "same_request"] },
+        { "at": 610, "token": 2, "reply": "replay" }] },
+    { "name": "no private key", "source": "missing", "grants": [], "calls": [{ "error": ["credential_error", "not_applied", "none"] }] },
+    { "name": "wrong key algorithm", "source": "rsa", "grants": [], "calls": [{ "error": ["credential_error", "not_applied", "none"] }] },
+    { "name": "malformed PEM", "source": "badPem", "grants": [], "calls": [{ "error": ["credential_error", "not_applied", "none"] }] },
+    { "name": "platform function failed", "source": "throws", "grants": [], "calls": [{ "error": ["credential_error", "not_applied", "none"] }] },
+    { "name": "platform function returned junk", "source": "junk", "grants": [], "calls": [{ "error": ["credential_error", "not_applied", "none"] }] },
+    { "name": "wrong workload in token answer", "source": "workload", "grants": ["wrong"], "calls": [{ "error": ["credential_error", "not_applied", "none"] }] },
+    { "name": "wrong partner mode in token answer", "grants": ["wrong"], "calls": [{ "error": ["credential_error", "not_applied", "none"] }] },
+    { "name": "OAuth refusal", "grants": [401], "calls": [{ "error": ["credential_error", "not_applied", "none"] }] },
+    { "name": "lost sign-in, new assertion", "grants": ["drop", 200], "calls": [{ "token": 2 }] },
+    { "name": "503 then success with a new assertion", "grants": [503, 200], "calls": [{ "token": 2 }] },
+    { "name": "expired token and Flint down", "grants": [200, "drop", "drop"],
+      "calls": [{ "token": 1 }, { "at": 901, "error": ["credential_error", "not_applied", "same_request"] }] },
+    { "name": "do not repeat a 429", "grants": [429], "calls": [{ "error": ["credential_error", "not_applied", "same_request"] }] },
+    { "name": "do not follow a redirect", "grants": [307], "calls": [{ "error": ["credential_error", "not_applied", "none"] }] },
+    { "name": "401 on the payment keeps Flint's outcome and token", "grants": [200],
+      "calls": [{ "token": 1, "reply": 401, "error": ["INVALID_CREDENTIAL", "unknown", "none"] }, { "token": 1 }] },
+    { "name": "403 on the payment keeps Flint's refusal", "grants": [200],
+      "calls": [{ "token": 1, "reply": 403, "error": ["FORBIDDEN", "not_applied", "none"] }] }
+  ]
+}

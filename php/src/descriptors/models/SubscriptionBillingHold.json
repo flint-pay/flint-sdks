@@ -1,1 +1,0 @@
-{"shared":"SubscriptionBillingHold","phpRepresentation":{"kind":"record","fields":{"reason":{"kind":"value","type":"string"},"started_at":{"kind":"value","type":"string"}}},"dependencies":["SubscriptionBillingHold"]}

@@ -1,1 +1,0 @@
-{"shared":"ModifierGroupCreatedInstalledMerchantsEvent","dependencies":["MetadataMap","Modifier","ModifierGroup","ModifierGroupCreatedInstalledMerchantsEvent","MoneyValue","ReturnActor","SharedCodec12","SharedCodec2075","SharedCodec2076","SharedCodec2341","SharedCodec62","SharedCodec63","SharedCodec66","SharedCodec9","TextModifierConfig","WebhookEventSource"]}

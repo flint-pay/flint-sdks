@@ -1,0 +1,22 @@
+[
+  {"name": "one character", "key": "!", "header": "!"},
+  {"name": "inner spaces and commas", "key": "refund:order  42, part 1", "header": "refund:order  42, part 1"},
+  {"name": "ASCII space and tab padding", "key": " \t refund:42:1 \t ", "header": "refund:42:1"},
+  {"name": "encoded text", "key": "refund:caf%C3%A9-42:1", "header": "refund:caf%C3%A9-42:1"},
+  {"name": "all printable ASCII characters", "key": "! !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~", "header": "! !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"},
+  {"name": "255 characters after removing padding", "key": "\txxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ", "header": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"},
+  {"name": "256 characters", "key": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "error": "invalid_input"},
+  {"name": "empty key", "key": "", "error": "invalid_input"},
+  {"name": "only spaces and tabs", "key": " \t ", "error": "invalid_input"},
+  {"name": "accented letter", "key": "refund:café-42:1", "error": "invalid_input"},
+  {"name": "Japanese text", "key": "日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日", "error": "invalid_input"},
+  {"name": "emoji", "key": "refund:🎁", "error": "invalid_input"},
+  {"name": "unpaired high surrogate", "utf16": [55296], "error": "invalid_input"},
+  {"name": "leading byte order mark", "key": "\ufeffrefund:42", "error": "invalid_input"},
+  {"name": "trailing no-break space", "key": "refund:42\u00a0", "error": "invalid_input"},
+  {"name": "inner tab", "key": "refund:\t42", "error": "invalid_input"},
+  {"name": "trailing line break", "key": "refund:42\n", "error": "invalid_input"},
+  {"name": "leading carriage return", "key": "\rrefund:42", "error": "invalid_input"},
+  {"name": "NUL", "key": "refund:\u000042", "error": "invalid_input"},
+  {"name": "DEL", "key": "refund:42\u007f", "error": "invalid_input"}
+]

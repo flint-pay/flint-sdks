@@ -1,1 +1,0 @@
-{"shared":"DeliveryEstimateRuleRequest","dependencies":["DeliveryAvailabilityRequest","DeliveryBlackoutIntervalRequest","DeliveryBusinessDayRangeRequest","DeliveryEstimateRuleRequest","DeliveryScheduleWindowRuleRequest","DeliveryTransitTimeRuleRequest","DeliveryWeeklyIntervalRequest"]}

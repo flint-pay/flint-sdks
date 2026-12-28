@@ -1,1 +1,0 @@
-{"shared":"StatementDescriptorStatus","phpRepresentation":{"kind":"record","fields":{"reason":{"kind":"nullable","value":{"kind":"value","type":"string"}},"status":{"kind":"value","type":"string"}}},"dependencies":["StatementDescriptorStatus"]}

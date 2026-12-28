@@ -1,1 +1,0 @@
-{"shared":"PaymentProcessingFeeDetail","phpRepresentation":{"kind":"record","fields":{"amount_money":{"kind":"entity","name":"MoneyValue"},"basis_money":{"kind":"entity","name":"MoneyValue"},"percent":{"kind":"value","type":"float"},"type":{"kind":"value","type":"string"}}},"dependencies":["MoneyValue","PaymentProcessingFeeDetail"]}

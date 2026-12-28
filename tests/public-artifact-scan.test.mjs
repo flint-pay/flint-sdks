@@ -10,36 +10,6 @@ const scanner = resolve(
   "../scripts/scan-public-artifacts.py",
 );
 
-test("public artifact scanner allows only the exact reviewed PEM parser in nested archives", () => {
-  const directory = mkdtempSync(join(tmpdir(), "flint-public-parser-scan-"));
-  try {
-    const parser = readFileSync(resolve(import.meta.dirname, "../php/custom/Partner/PrivateKeyJwt.php"), "utf8");
-    const scan = (member, contents) => {
-      const fixture = spawnSync("python3", ["-c", `
-import sys,zipfile
-with zipfile.ZipFile(sys.argv[1]+'/public.zip','w') as archive:
-    archive.writestr(sys.argv[2],sys.argv[3])
-`, directory, member, contents], { encoding: "utf8" });
-      assert.equal(fixture.status, 0, fixture.stderr);
-      return spawnSync("python3", [scanner, directory], { encoding: "utf8" });
-    };
-    const member = "php/custom/Partner/PrivateKeyJwt.php";
-    assert.equal(scan(member, parser).status, 0);
-    assert.equal(scan("other.php", parser).status, 1);
-    // Even an unrelated edit invalidates the reviewed-byte exception.
-    assert.equal(scan(member, parser + "\n").status, 1);
-    const header = "-----BEGIN " + "PRIVATE KEY-----";
-    const footer = "-----END " + "PRIVATE KEY-----";
-    const secret = header + "\n" + "A".repeat(64) + "\n" + footer;
-    const result = scan(member, parser + "\n" + secret);
-    assert.equal(result.status, 1);
-    assert.ok(JSON.parse(result.stdout).findings.some(([, kind]) => kind === "private key"));
-    assert.ok(!result.stdout.includes(secret));
-  } finally {
-    rmSync(directory, { recursive: true, force: true });
-  }
-});
-
 test("public artifact scanner scans nested archives and redacts findings", () => {
   const directory = mkdtempSync(join(tmpdir(), "flint-public-scan-"));
   try {
@@ -57,7 +27,7 @@ import io,sys,tarfile,zipfile
 data=sys.argv[2].encode()
 inner=io.BytesIO()
 with tarfile.open(fileobj=inner,mode='w:gz') as archive:
-    member=tarfile.TarInfo('package/.env.local')
+    member=tarfile.TarInfo('package/.env.test')
     member.size=len(data)
     archive.addfile(member,io.BytesIO(data))
 with zipfile.ZipFile(sys.argv[1]+'/public.zip','w') as archive:
@@ -75,7 +45,7 @@ with zipfile.ZipFile(sys.argv[1]+'/public.zip','w') as archive:
     assert.ok(
       report.findings.some(
         ([name, kind]) =>
-          name.endsWith("package/.env.local") &&
+          name.endsWith("package/.env.test") &&
           kind === "private runtime path",
       ),
     );

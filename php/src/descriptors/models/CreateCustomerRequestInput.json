@@ -1,1 +1,0 @@
-{"shared":"CreateCustomerRequest","dependencies":["AddressRequest","CreateCustomerAddressRequest","CreateCustomerRequest","CustomerOnAccountRequest","DocumentTaxIDRequest","MetadataRequest","SharedCodec1876","SharedCodec1877","SharedCodec2","SharedCodec3","SharedCodec427","SharedCodec800","TaxIdentityPatch"]}

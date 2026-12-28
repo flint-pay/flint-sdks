@@ -1,1 +1,0 @@
-{"shared":"SubscriptionCounts","phpRepresentation":{"kind":"record","fields":{"active":{"kind":"value","type":"int"},"past_due":{"kind":"value","type":"int"},"paused":{"kind":"value","type":"int"}}},"dependencies":["SubscriptionCounts"]}
