@@ -390,4 +390,4 @@ includes:
     - vendor/flintpay/flint/php/phpstan.neon
 ```
 
-[API reference](https://developers.withflintpay.com/reference/) · [API releases](https://developers.withflintpay.com/changelog)
+[API reference](https://developers.withflintpay.com/reference/?ref=github-flint-sdks) · [API releases](https://developers.withflintpay.com/changelog?ref=github-flint-sdks)

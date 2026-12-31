@@ -280,4 +280,4 @@ params, { apiVersion })` for an endpoint or date outside the generated methods.
 For every JSON response, `flint.request` returns the entire parsed body, including
 `data`, `request_id`, and `meta` when present. This also applies to routes the SDK knows.
 
-[API reference](https://developers.withflintpay.com/reference/) · [API releases](https://developers.withflintpay.com/changelog)
+[API reference](https://developers.withflintpay.com/reference/?ref=npm-node) · [API releases](https://developers.withflintpay.com/changelog?ref=npm-node)
