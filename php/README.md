@@ -90,8 +90,13 @@ If `$e->unanswered` is true, at least one write attempt got no readable
 answer. Tell the buyer the payment may have gone through. If you retry,
 reuse the same key and params. If Flint refused the payment and `unanswered`
 is false, show Flint's message even when the outcome is unknown.
+`$e->error?->details` lists the facts Flint gave, each with a `code` and often a `reason`.
 `$e->headers` holds the last response's headers or `null` if none arrived.
 Read the retry delay with `$e->headers['retry-after'] ?? null`.
+For a positive `Retry-After` or `Retry-After-Ms`, the SDK waits at least that
+long before retrying. To spread out retries, it adds a random delay of up to
+500 ms or 25% of the wait, whichever is longer. The extra delay never exceeds
+5 seconds or half the time left after the required wait.
 
 `$order->response()` includes the status, headers, request ID, served date,
 replay flag, key and warnings. If `replayed` is true and `apiVersion` differs
@@ -198,6 +203,8 @@ and `headers:` with the original bytes. Set `webhookIssuer:` if your endpoint
 uses another issuer. Pass a PSR-16 cache with `cache:` to reuse public
 signing keys. With a fixed API key, the client can also keep them in
 a private temp file sealed with your key.
+
+For `webhook_invalid`, log the error message privately and send the caller a plain HTTP 400.
 
 If the event's own `api_version` indicates a different payload shape,
 the SDK reads the event back from Flint. `webhook_read_failed` and
@@ -340,8 +347,9 @@ The SDK renews partner and workload tokens automatically. On AWS request
 `DurationSeconds` of 900 to leave time for payment retries. Shorter tokens
 work, but a call keeps its original token through retries. If it expires
 or Flint returns 401, a payment can stay `unknown`. Fix the credential
-and send the same params with the same key under the same install or
-workload identity. Switching to the merchant's API key can charge twice.
+and send the same params with the same key. A workload identity shares keys
+with its merchant's API keys. An install has its own, so retry under the same
+install: switching to the merchant's API key can charge twice.
 
 ## Handle installed merchant webhooks
 

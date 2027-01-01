@@ -12,6 +12,14 @@ export const endpoint = "whep_fixture";
 export const secret = name => name in secrets ? `whsec_${secrets[name].toString("base64")}` : name;
 export const date = value => value === "$date" || value === undefined ? API_VERSION : value;
 
+export function readError(read, apiKey) {
+  return read.message && {
+    type: "authorization_error", code: "FORBIDDEN", message: read.message.replace("$key", apiKey),
+    request_id: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4A", error_source: "caller",
+    doc_url: "https://flint.invalid/errors", remediation: { retry: "none" },
+  };
+}
+
 export function key(kid) {
   const { privateKey, publicKey } = generateKeyPairSync("ec", { namedCurve: "P-256" });
   return { privateKey, jwk: { ...publicKey.export({ format: "jwk" }), kid, use: "sig", alg: "ES256" } };

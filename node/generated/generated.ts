@@ -1376,6 +1376,8 @@ export type BuyerCreateReturnPreviewRequestResolution = ({
 });
 /** The request body for: Create a Return for the current buyer. */
 export type BuyerCreateReturnRequest = {
+  /** The complete set of Return IDs you reviewed from every page of GET /v1/me/returns filtered by order_id, including canceled and declined Returns. Send [] if the list is empty. IDs can appear in any order. If the list has more than 100 Returns, omit the field to skip the check. If the set differs, Flint returns 409 VERSION_CONFLICT before creating a Return. */
+  expected_return_ids?: (string)[];
   /** The lines to check or return, each naming an order line item. */
   line_items: (ReturnLineItemInput)[];
   /** ID of the Order to return items from. */
@@ -2690,7 +2692,7 @@ export type BuyerOrder = {
   authorization_amounts?: OrderAuthorizationAmounts;
   /** Spendable cards linked to the customer authorized to use store credit in this checkout. Available with the headless checkout token for a merchant-named customer or a credential issued by checkout email confirmation. Omitted when no credit is available. */
   available_store_credit?: (OrderGiftCardSelection)[];
-  /** What the buyer can do with the order, in this order: start_return, then resend_receipt. A buyer's read through a customer session on /v1/me, or Flint's buyer account, lists both every time. Order and delivery selection responses omit this field, including for checkout credentials. A list of orders leaves start_return out, since only a read of one order checks return eligibility. start_return is due when the last open return window ends. */
+  /** What the buyer can do with the order, in this order: start_return, then resend_receipt. Buyer account order reads include resend_receipt. A single-order read includes start_return when Flint can check return eligibility. Order lists omit start_return. Merchant and checkout order responses omit buyer_actions. start_return is due when the last open return window ends. */
   buyer_actions: (BuyerAction)[];
   /** Email and phone saved when payment started, from the pay request or checkout session. After payment, Flint can fill an empty phone field on the linked customer and can also fill an empty email field for checkout sessions. */
   buyer_contact?: CheckoutBuyerContact;
@@ -3764,7 +3766,7 @@ export type BuyerReturnHandoffRequirement = {
 export type BuyerReturnLineItem = {
   /** Inspected units that were accepted. Whole-number quantity; fractional quantities are not supported. */
   accepted_quantity: number;
-  /** Resolution types that can settle this line's approved quantity. */
+  /** Resolution types that can settle this line's approved quantity. For merchants, also lists `no_monetary_action` once only rejected units are left to settle, even if the decision didn't allow it. */
   allowed_resolution_types: (Open<"refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit", string>)[];
   /** Units the decision approved. Whole-number quantity; fractional quantities are not supported. */
   approved_quantity: number;
@@ -4152,7 +4154,7 @@ export type BuyerReturnResolution = {
   return_id: string;
   /** Unique identifier for this return resolution, prefixed `retres_`. */
   return_resolution_id: string;
-  /** Value of the returned units this resolution covers. */
+  /** Value of the returned units this resolution covers. Zero for no_monetary_action. */
   returned_total_money: Money;
   /** completed means the buyer has the value: every linked Refund succeeded, any balance was collected, and any replacement Order's fulfillment_status is fulfilled or not_applicable. */
   status: Open<"proposed" | "pending" | "requires_action" | "completed" | "failed" | "canceled", string>;
@@ -4186,7 +4188,7 @@ export type BuyerReturnResolutionAdjustment = {
 };
 /** Work that must complete before a Return resolution can finish. */
 export type BuyerReturnResolutionExecutionBlocker = {
-  /** handoff_pending: The buyer has not handed off the required merchandise. receipt_pending: Required merchandise has not been received. inspection_pending: Required inspection is incomplete. manual_release_pending: The merchant must release the resolution. buyer_payment_pending: The buyer's balance has not been collected. refund_pending: A linked Refund has not succeeded. replacement_order_pending: The replacement Order has not been created. fulfillment_pending: The replacement Order, in linked_resource, has units not yet fulfilled. */
+  /** handoff_pending: The buyer has not handed off the required merchandise. receipt_pending: Required merchandise has not been received. inspection_pending: An inspection hasn't accepted enough units, or a no_monetary_action resolution is waiting for dispositions or for the line's other resolutions to complete. manual_release_pending: The merchant must release the resolution. buyer_payment_pending: The buyer's balance has not been collected. refund_pending: A linked Refund has not succeeded. replacement_order_pending: The replacement Order has not been created. fulfillment_pending: The replacement Order, in linked_resource, has units not yet fulfilled. */
   code: Open<"handoff_pending" | "receipt_pending" | "inspection_pending" | "manual_release_pending" | "buyer_payment_pending" | "refund_pending" | "replacement_order_pending" | "fulfillment_pending", string>;
   /** Return that owns return_line_item_id. `null` when return_line_item_id is null. */
   return_id: string | null;
@@ -4195,7 +4197,7 @@ export type BuyerReturnResolutionExecutionBlocker = {
 };
 /** The buyer's preview of a Return resolution, including returned items, replacements, adjustments, and the amounts to refund or collect. */
 export type BuyerReturnResolutionPreview = {
-  /** Fees and credits to apply to the resolution, at most 50. */
+  /** Fees and credits to apply to the resolution, at most 50. `no_monetary_action` moves no money, so it ignores them. */
   adjustments: (BuyerReturnResolutionAdjustment)[];
   /** Version of the Return the preview was priced against. */
   based_on_return_version: number;
@@ -4219,7 +4221,7 @@ export type BuyerReturnResolutionPreview = {
   resolution_type: Open<"refund" | "exchange" | "replacement" | "store_credit" | "no_monetary_action" | "correction", string>;
   /** ID of the Return the resolution is for. */
   return_id: string;
-  /** Value of the returned units the proposed resolution covers. */
+  /** Value of the returned units the proposed resolution covers. Zero for `no_monetary_action`. */
   returned_total_money: Money;
   /** Estimated amounts by original tender and refund destination. For a replacement return, the order that collected a payment share is the payment intent's order_id. For a gift card share, read each refund's order_id after the resolution runs. Empty when no amount is payable. */
   tender_estimates: (RefundTenderEstimate)[];
@@ -10948,7 +10950,7 @@ export type CreateReturnInspectionRequest = {
   return_receipt_id: string;
   /** System that recorded the observation. `null` when no source system was recorded. */
   source_system?: ReturnSourceSystemInput;
-  /** ID of the inspection this one corrects. */
+  /** ID of the inspection this one corrects. Refused when a disposition already uses that inspection, when it accepts a rejected unit while a confirmed `no_monetary_action` waits on the line, or when it lowers the line's accepted quantity after one completed. */
   supersedes_return_inspection_id?: string;
 };
 /** A response containing `ReturnInspection` data. */
@@ -11123,6 +11125,8 @@ export type CreateReturnReceiptResponse = {
 };
 /** The request body for: Create return. */
 export type CreateReturnRequest = {
+  /** The complete set of Return IDs you reviewed from every page of GET /v1/returns filtered by order_id, including canceled and declined Returns. Send [] if the list is empty. IDs can appear in any order. If the list has more than 100 Returns, omit the field to skip the check. If the set differs, Flint returns 409 VERSION_CONFLICT before creating a Return. */
+  expected_return_ids?: (string)[];
   /** Caller-owned identifier for this resource in an external system. */
   external_reference_id?: string;
   /** The lines to check or return, each naming an order line item. */
@@ -18350,7 +18354,7 @@ export type ErrorDetail = {
   available_by_source_type?: Record<string, SignedMoney>;
   /** Points the loyalty account can spend in the failed check. */
   available_points?: number;
-  /** Whole-number quantity currently available for the requested operation; fractional quantities are not supported. On INVENTORY_INSUFFICIENT with reason backorder_limit_reached, this counts sellable stock and excludes backorder capacity. */
+  /** Whole-number quantity currently available for the requested operation; fractional quantities are not supported. On inventory routing shortages, this counts eligible stock and any backorder capacity the demand can use. Omitted with shortage_quantity when Flint cannot confirm how many units you can order now. */
   available_quantity?: number;
   /** Total number of blocking resources when a dependency refusal publishes a count. blocking_resources lists up to 25 of them. Invoice ownership conflicts use current_resource instead. */
   blocking_resource_count?: number;
@@ -36046,7 +36050,7 @@ export type ReturnInspection = {
   superseded_at?: string;
   /** ID of the inspection that corrected this one. Absent while it is current. */
   superseded_by_return_inspection_id?: string;
-  /** ID of the inspection this one corrects. */
+  /** ID of the inspection this one corrects. Refused when a disposition already uses that inspection, when it accepts a rejected unit while a confirmed `no_monetary_action` waits on the line, or when it lowers the line's accepted quantity after one completed. */
   supersedes_return_inspection_id?: string;
   /** RFC3339 timestamp. */
   updated_at: string;
@@ -36164,7 +36168,7 @@ export type ReturnLineDecision = ({
 export type ReturnLineItem = {
   /** Inspected units that were accepted. Whole-number quantity; fractional quantities are not supported. */
   accepted_quantity: number;
-  /** Resolution types that can settle this line's approved quantity. */
+  /** Resolution types that can settle this line's approved quantity. For merchants, also lists `no_monetary_action` once only rejected units are left to settle, even if the decision didn't allow it. */
   allowed_resolution_types: (Open<"refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit", string>)[];
   /** Units the decision approved. Whole-number quantity; fractional quantities are not supported. */
   approved_quantity: number;
@@ -37352,7 +37356,7 @@ export type ReturnResolution = {
   return_policy_revision_id?: string;
   /** Unique identifier for this return resolution, prefixed `retres_`. */
   return_resolution_id: string;
-  /** Value of the returned units this resolution covers. */
+  /** Value of the returned units this resolution covers. Zero for no_monetary_action. */
   returned_total_money: Money;
   /** completed means the buyer has the value: every linked Refund succeeded, any balance was collected, and any replacement Order's fulfillment_status is fulfilled or not_applicable. */
   status: Open<"proposed" | "pending" | "requires_action" | "completed" | "failed" | "canceled", string>;
@@ -37423,7 +37427,7 @@ export type ReturnResolutionAdjustmentInput = {
 };
 /** Work that must complete before a Return resolution can finish. */
 export type ReturnResolutionExecutionBlocker = {
-  /** handoff_pending: The buyer has not handed off the required merchandise. receipt_pending: Required merchandise has not been received. inspection_pending: Required inspection is incomplete. manual_release_pending: The merchant must release the resolution. buyer_payment_pending: The buyer's balance has not been collected. refund_pending: A linked Refund has not succeeded. replacement_order_pending: The replacement Order has not been created. fulfillment_pending: The replacement Order, in linked_resource, has units not yet fulfilled. */
+  /** handoff_pending: The buyer has not handed off the required merchandise. receipt_pending: Required merchandise has not been received. inspection_pending: An inspection hasn't accepted enough units, or a no_monetary_action resolution is waiting for dispositions or for the line's other resolutions to complete. manual_release_pending: The merchant must release the resolution. buyer_payment_pending: The buyer's balance has not been collected. refund_pending: A linked Refund has not succeeded. replacement_order_pending: The replacement Order has not been created. fulfillment_pending: The replacement Order, in linked_resource, has units not yet fulfilled. */
   code: Open<"handoff_pending" | "receipt_pending" | "inspection_pending" | "manual_release_pending" | "buyer_payment_pending" | "refund_pending" | "replacement_order_pending" | "fulfillment_pending", string>;
   /** The resource the blocker waits on, such as a Refund or the replacement Order. */
   linked_resource?: ResourceReference;
@@ -37446,7 +37450,7 @@ export type ReturnResolutionLineItem = {
   return_resolution_id: string;
   /** ID of an existing resolution line to keep. Leave out to add a new line. */
   return_resolution_line_item_id: string;
-  /** Value of the returned units this line covers. */
+  /** Value of the returned units this line covers. Zero for `no_monetary_action`. */
   returned_total_money: Money;
 };
 /** A return line and quantity to include in a return resolution. */
@@ -37458,7 +37462,7 @@ export type ReturnResolutionLineItemInput = {
 };
 /** A preview of a return resolution before it is created: returned and replacement totals, adjustments, and amounts due to or from the buyer. */
 export type ReturnResolutionPreview = {
-  /** Fees and credits to apply to the resolution, at most 50. */
+  /** Fees and credits to apply to the resolution, at most 50. `no_monetary_action` moves no money, so it ignores them. */
   adjustments: (ReturnResolutionAdjustment)[];
   /** Version of the Return the preview was priced against. */
   based_on_return_version: number;
@@ -37488,7 +37492,7 @@ export type ReturnResolutionPreview = {
   resolution_type: Open<"refund" | "exchange" | "replacement" | "store_credit" | "no_monetary_action" | "correction", string>;
   /** ID of the Return the resolution is for. */
   return_id: string;
-  /** Value of the returned units the proposed resolution covers. */
+  /** Value of the returned units the proposed resolution covers. Zero for `no_monetary_action`. */
   returned_total_money: Money;
   /** Estimated amounts by original tender and refund destination. For a replacement return, the order that collected a payment share is the payment intent's order_id. For a gift card share, read each refund's order_id after the resolution runs. Empty when no amount is payable. */
   tender_estimates: (RefundTenderEstimate)[];
@@ -45129,7 +45133,7 @@ export type WebhookReturnResolution = {
   return_policy_revision_id?: string;
   /** Unique identifier for this return resolution, prefixed `retres_`. */
   return_resolution_id: string;
-  /** Value of the returned units this resolution covers. */
+  /** Value of the returned units this resolution covers. Zero for no_monetary_action. */
   returned_total_money: Money;
   /** completed means the buyer has the value: every linked Refund succeeded, any balance was collected, and any replacement Order's fulfillment_status is fulfilled or not_applicable. */
   status: Open<"proposed" | "pending" | "requires_action" | "completed" | "failed" | "canceled", string>;
@@ -60995,7 +60999,7 @@ export interface PaymentIntentsResource {
    * Create payment intent
    * POST /v1/payment-intents
    */
-  create(params: CreatePaymentIntentRequest | undefined, options: KeyedOptions): Result<Record<string, unknown>>;
+  create(params: CreatePaymentIntentRequest | undefined, options: KeyedOptions): Result<PaymentIntentWithCollection>;
   /**
    * Get payment intent
    * GET /v1/payment-intents/{payment_intent_id}

@@ -102,9 +102,10 @@ final class Engine
         if ($maxRetries !== null && ($maxRetries < 0 || $maxRetries > 2_147_483_647)) {
             FlintException::invalid('Use a nonnegative maxRetries.');
         }
-        if ($end <= hrtime(true) || $timeout === 0) {
-            $code = $timeout === 0 && $end > hrtime(true) ? 'request_timeout' : 'deadline_exceeded';
-            throw new FlintException($code, self::message($code));
+        $until = min($end, $start + $timeout);
+        $limit = $until === $end ? 'deadline_exceeded' : 'request_timeout';
+        if ($until <= hrtime(true)) {
+            throw new FlintException($limit, self::message($limit));
         }
         if ($this->signal && ($this->signal)()) {
             throw new FlintException('request_cancelled', 'The call was cancelled before sending.');
@@ -113,18 +114,19 @@ final class Engine
         $provider = $this->credential ?? $this->apiKey;
         if (!isset($op['anonymous']) && $provider) {
             try {
-                $headers['authorization'] = 'Bearer ' . Wire::header($provider());
+                $headers['authorization'] = 'Bearer ' . Wire::header($provider($until));
             } catch (\Throwable $e) {
-                if ($e instanceof FlintException && $e->errorCode === 'credential_error' && $e->outcome === 'not_applied') {
-                    throw $e;
-                }
-                throw new FlintException('credential_error', 'The API credential could not be loaded.');
+                throw match (true) {
+                    TokenSource::isProvider($provider) && ($until <= hrtime(true) || ($e instanceof FlintException && $e->errorCode === 'deadline_exceeded'))
+                        => new FlintException($limit, self::message($limit)),
+                    $e instanceof FlintException && $e->errorCode === 'credential_error' && $e->outcome === 'not_applied' => $e,
+                    default => new FlintException('credential_error', 'The API credential could not be loaded.'),
+                };
             }
         }
         $uncertain = $unanswered = false;
         $lastHeaders = null;
         for ($attempt = 0; ; $attempt++) {
-            $until = min($end, $start + $timeout);
             $remaining = self::left($until);
             if ($remaining <= 0 || ($this->signal && ($this->signal)())) {
                 $code = $remaining > 0 ? 'request_cancelled' : ($until === $end ? 'deadline_exceeded' : 'request_timeout');
@@ -184,7 +186,7 @@ final class Engine
                     }
                 } else {
                     $json = json_decode($reply->text());
-                    $error = self::envelope($json->error ?? null);
+                    $error = self::envelope($json->error ?? null, $reply->status);
                     $failure = $error->code ?? 'http_error';
                     if ($error) {
                         $detail = str_replace([$bytes ?? '', substr($headers['authorization'] ?? '', 7)], '[redacted]', $error->message);
@@ -219,9 +221,10 @@ final class Engine
                 || in_array($failure, ['unreadable_response', 'download_error', 'request_timeout', 'deadline_exceeded'], true);
             $advice = $error ? $error->remediation->retry : (!$oauth && $safe && $again ? 'same_request' : 'none');
             $retry = in_array($advice, ['same_request', 'after_refresh'], true) && $failure !== 'request_cancelled' ? $advice : 'none';
-            $wait = self::delay($meta->headers ?? [], $attempt);
+            $remaining = self::left($end);
+            $wait = self::delay($meta ? $lastHeaders : [], $attempt, $remaining);
             if (!$safe || $retry !== 'same_request' || $attempt >= ($maxRetries ?? $this->retries)
-                || $failure === 'deadline_exceeded' || $wait >= self::left($end)) {
+                || $failure === 'deadline_exceeded' || $wait >= $remaining) {
                 throw new FlintException($failure, $detail ?: self::message($failure, $meta), $uncertain ? 'unknown' : 'not_applied',
                     $retry, $meta?->status, $error->request_id ?? $meta?->requestId, $key,
                     is_string($error->param ?? null) ? $error->param : null,
@@ -232,11 +235,11 @@ final class Engine
             while (($ms = self::left($wake)) > 0 && !($this->signal && ($this->signal)())) {
                 usleep(min($ms, $this->signal ? 20 : 900) * 1000);
             }
-            $start = hrtime(true);
+            $until = min($end, hrtime(true) + $timeout);
         }
     }
 
-    private static function left(int $end): int
+    public static function left(int $end): int
     {
         return (int) ceil(($end - hrtime(true)) / 1_000_000);
     }
@@ -266,7 +269,7 @@ final class Engine
         return ($this->transport)(new Http\Request('GET', $url, [], null, $remaining, signal: $this->signal));
     }
 
-    private static function envelope(#[\SensitiveParameter] mixed $error): ?object
+    private static function envelope(#[\SensitiveParameter] mixed $error, int $status): ?object
     {
         foreach (['code', 'type', 'error_source', 'doc_url'] as $field) {
             if (!is_string($error->$field ?? null) || $error->$field === '') {
@@ -274,23 +277,45 @@ final class Engine
             }
         }
         return preg_match('/^[A-Z][A-Z0-9_]*$/D', $error->code) && is_string($error->message ?? null)
-            && Response::requestId($error->request_id ?? null) && is_string($error->remediation->retry ?? null) ? $error : null;
+            && is_string($error->remediation->retry ?? null)
+            && (Response::requestId($error->request_id ?? null) || self::firewallBlock($error, $status)) ? $error : null;
     }
 
-    private static function delay(array $headers, int $attempt): int
+    // The firewall can refuse a request before the API assigns a request ID.
+    private static function firewallBlock(object $error, int $status): bool
     {
-        $ms = $headers['retry-after-ms'] ?? '';
-        $after = $headers['retry-after'] ?? '';
+        if ($status !== 403 || $error->code !== 'FORBIDDEN' || property_exists($error, 'request_id')
+            || $error->type !== 'authorization_error' || $error->remediation->retry !== 'none'
+            || !is_array($error->details ?? null)) {
+            return false;
+        }
+        foreach ($error->details as $detail) {
+            if (($detail->code ?? null) === 'FORBIDDEN' && ($detail->reason ?? null) === 'request_blocked') {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static function delay(array $headers, int $attempt, int $remaining): int
+    {
+        $ms = trim($headers['retry-after-ms'] ?? '');
+        $after = trim($headers['retry-after'] ?? '');
         if (preg_match('/^\d+$/D', $ms)) {
-            return (int) $ms;
+            $wait = (int) $ms;
+        } elseif (preg_match('/^\d+(?:\.\d+)?$/D', $after)) {
+            $wait = (int) min(3_600_001, ceil((float) $after * 1000));
+        } elseif ($after && ($date = strtotime($after)) !== false && gmdate('D, d M Y H:i:s \G\M\T', $date) === $after) {
+            $wait = max(0, $date * 1000 - (int) floor(microtime(true) * 1000));
+        } else {
+            return random_int(250, 500) * 2 ** min($attempt, 4);
         }
-        if (preg_match('/^\d+(?:\.\d+)?$/D', $after)) {
-            return (int) min(3_600_001, ceil((float) $after * 1000));
+        if (!$wait || $wait >= $remaining) {
+            return $wait;
         }
-        if ($after && ($date = strtotime($after)) && gmdate('D, d M Y H:i:s \G\M\T', $date) === $after) {
-            return max(0, ($date - time()) * 1000);
-        }
-        return random_int(250, 500) * 2 ** min($attempt, 4);
+        // Leave at least half the time after the mandatory wait for the next attempt.
+        $extra = min(5000, max(500, intdiv($wait, 4)), intdiv($remaining - $wait, 2));
+        return $wait + random_int(0, $extra);
     }
 
     private static function message(string $code, ?Response $response = null): string

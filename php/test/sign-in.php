@@ -16,17 +16,28 @@ namespace {
 
     $input = input();
     $clock = $input->epoch;
+    if (isset($input->stall)) {
+        $token = WorkloadIdentity::token('wid_1', static fn () => 'a.b.c', baseUrl: $input->baseUrl);
+        $client = new Client($token, $input->baseUrl, timeoutMs: 2000, deadlineMs: 3000);
+        $start = hrtime(true);
+        try {
+            $client->orders->pay('ord_a', ['action' => 'pay'], idempotencyKey: 'pay:fixture');
+            throw new RuntimeException('Expected sign-in timeout');
+        } catch (FlintException $e) {
+            check($e->errorCode === 'request_timeout' && $e->outcome === 'not_applied' && !$e->unanswered, 'Stalled sign-in');
+            output((hrtime(true) - $start) / 1_000_000);
+        }
+        return;
+    }
     if (isset($input->limits)) {
         foreach (['timeoutMs' => 'request_timeout', 'deadlineMs' => 'deadline_exceeded'] as $option => $code) {
-            $elapsed = $payments = 0;
+            $elapsed = $sent = 0;
             $platform = static function () use (&$elapsed): string {
                 $elapsed += 20_000_000;
                 return 'a.b.c';
             };
-            $transport = static function (Flint\Http\Request $request) use (&$payments): Flint\Http\Response {
-                if (!str_ends_with($request->url, '/oauth/token')) {
-                    $payments++;
-                }
+            $transport = static function () use (&$sent): Flint\Http\Response {
+                $sent++;
                 return new Flint\Http\Response(200, body: '{"workload_identity_id":"wid_1","expires_in":900,"access_token":"marker"}');
             };
             $client = new Client(WorkloadIdentity::token('wid_1', $platform, transport: $transport), transport: $transport);
@@ -34,9 +45,10 @@ namespace {
                 $client->with(...[$option => 10])->orders->pay('ord_a', ['action' => 'pay'], idempotencyKey: 'pay:fixture');
                 throw new RuntimeException('Expected timeout');
             } catch (FlintException $e) {
-                check($e->errorCode === $code && $e->outcome === 'not_applied' && !$e->unanswered && !$payments, 'Unsent payment');
+                check($e->errorCode === $code && $e->outcome === 'not_applied' && !$e->unanswered && !$sent, 'No grant after slow provider');
             }
         }
+        require __DIR__ . '/sign-in-limits.php';
         output(true);
         return;
     }

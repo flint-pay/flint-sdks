@@ -8,7 +8,7 @@ namespace Flint\Model;
 
 /**
  * @property-read int $accepted_quantity Inspected units that were accepted. Whole-number quantity; fractional quantities are not supported.
- * @property-read list<'refund'|'exchange'|'replacement'|'no_monetary_action'|'store_credit'|string> $allowed_resolution_types Resolution types that can settle this line's approved quantity.
+ * @property-read list<'refund'|'exchange'|'replacement'|'no_monetary_action'|'store_credit'|string> $allowed_resolution_types Resolution types that can settle this line's approved quantity. For merchants, also lists `no_monetary_action` once only rejected units are left to settle, even if the decision didn't allow it.
  * @property-read int $approved_quantity Units the decision approved. Whole-number quantity; fractional quantities are not supported.
  * @property-read 'refund'|'store_credit'|'no_monetary_action'|string|null $automatic_resolution_type The refund, store_credit, or no_monetary_action resolution Flint creates and confirms automatically. Absent when the merchant resolves manually.
  * @property-read int $available_resolution_quantity Approved quantity that can still be assigned to a new resolution. Every non-canceled resolution reserves its line quantity, including proposed, pending, action-required, failed, and completed resolutions. Whole-number quantity; fractional quantities are not supported.

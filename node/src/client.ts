@@ -336,16 +336,17 @@ export class Client<Event> {
           code, outcome: uncertain ? "unknown" : "not_applied", retry, status: meta?.status,
           unanswered, headers: lastHeaders ?? failure?.headers,
           requestId: envelope?.request_id ?? meta?.requestId, idempotencyKey: inFlight ? call.key : failure?.idempotencyKey,
-          param: typeof envelope?.param === "string" ? envelope.param : undefined,
-          nextSteps: typeof envelope?.remediation?.next_steps === "string" ? envelope.remediation.next_steps : undefined,
+          param: stringField(envelope?.param),
+          nextSteps: stringField(envelope?.remediation?.next_steps),
           error: error instanceof ReplyFailure ? error.payload : undefined,
         });
       } finally {
         clearTimeout(timer);
       }
       if (!call.safeRetry || failure.retry !== "same_request" || attempt >= call.retries || controller.signal.aborted && deadline) throw failure;
-      const wait = retryDelay(meta?.headers, attempt);
-      if (performance.now() + wait >= call.deadline) throw failure;
+      const left = call.deadline - performance.now();
+      const wait = retryDelay(lastHeaders, attempt, left);
+      if (wait >= left) throw failure;
       try {
         await delay(wait, userSignal);
       } catch {
@@ -420,16 +421,29 @@ function webhookIssuer(value = defaultOrigin) {
   return url.origin;
 }
 
+function stringField(value: unknown) {
+  return typeof value === "string" ? value : undefined;
+}
+
 function requestId(value: unknown) {
   return typeof value === "string" && /^req_[0-7][0-9A-HJKMNP-TV-Z]{25}$/.test(value) ? value : undefined;
 }
 
-function errorEnvelope(value: unknown): ServerError | undefined {
+// The API firewall answers before the origin assigns a request ID. Only
+// that specific refusal may omit it. A proxy status alone is inconclusive.
+function firewallBlock(status: number, error: ServerError & { details?: unknown }) {
+  return status === 403 && error.code === "FORBIDDEN" && error.request_id === undefined &&
+    error.type === "authorization_error" && error.remediation?.retry === "none" &&
+    Array.isArray(error.details) && error.details.some(detail =>
+      detail?.code === "FORBIDDEN" && detail.reason === "request_blocked");
+}
+
+function errorEnvelope(value: unknown, status: number): ServerError | undefined {
   const error = (value as { error?: ServerError } | null)?.error;
   if (!error || typeof error.code !== "string" || !/^[A-Z][A-Z0-9_]*$/.test(error.code) ||
-      typeof error.type !== "string" || !error.type || typeof error.message !== "string" ||
-      typeof error.error_source !== "string" || !error.error_source ||
-      typeof error.doc_url !== "string" || !error.doc_url || !requestId(error.request_id) ||
+      !stringField(error.type) || typeof error.message !== "string" ||
+      !stringField(error.error_source) || !stringField(error.doc_url) ||
+      (!requestId(error.request_id) && !firewallBlock(status, error)) ||
       typeof error.remediation?.retry !== "string") return;
   return error;
 }
@@ -490,12 +504,11 @@ async function readReply(call: Prepared, response: Response, meta: ResponseInfo,
     throw new ReplyFailure(response.ok ? "unreadable_response" : "http_error");
   }
   if (!response.ok) {
-    const error = errorEnvelope(json);
+    const error = errorEnvelope(json, response.status);
     if (!error && call.op.body === "form") {
       const oauth = json as { error?: unknown; error_description?: unknown } | null;
       if (typeof oauth?.error === "string" && /^[a-z][a-z0-9_]*$/.test(oauth.error)) {
-        const message = typeof oauth.error_description === "string" ? oauth.error_description : undefined;
-        throw new ReplyFailure(oauth.error, { code: oauth.error, message }, oauth);
+        throw new ReplyFailure(oauth.error, { code: oauth.error, message: stringField(oauth.error_description) }, oauth);
       }
     }
     throw new ReplyFailure(error?.code ?? "http_error", error);

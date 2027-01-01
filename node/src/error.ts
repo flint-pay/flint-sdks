@@ -1,3 +1,5 @@
+import type { ErrorDetail } from "./generated.js";
+
 export interface FlintErrorFields {
   code: string;
   /** After a write is sent, only Flint can confirm that nothing was applied. */
@@ -36,6 +38,12 @@ export class FlintError extends Error {
 
   /** Flint's error object, or the verified original event on a webhook read or version failure. */
   get error() { return this.#error; }
+
+  /** The facts in Flint's error, such as `details[0]?.reason`. Empty if there are none. */
+  get details(): ErrorDetail[] {
+    const details = (this.#error as { details?: unknown } | undefined)?.details;
+    return Array.isArray(details) ? details : [];
+  }
 }
 
 export function invalid(message: string) {

@@ -388,6 +388,7 @@ namespace Flint\Service;
  *   return_reason_id: string, // ID of the return reason for this line. The reason must be active.
  * }
  * @phpstan-type BuyerCreateReturnRequest array{
+ *   expected_return_ids?: list<string>, // The complete set of Return IDs you reviewed from every page of GET /v1/me/returns filtered by order_id, including canceled and declined Returns. Send [] if the list is empty. IDs can appear in any order. If the list has more than 100 Returns, omit the field to skip the check. If the set differs, Flint returns 409 VERSION_CONFLICT before creating a Return.
  *   line_items: list<ReturnLineItemInput>, // The lines to check or return, each naming an order line item.
  *   order_id: string, // ID of the Order to return items from.
  * }

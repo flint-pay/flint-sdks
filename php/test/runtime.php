@@ -83,6 +83,7 @@ failure(fn () => $scope->with(sandboxId: null)->orders->list(), 'INVALID_REQUEST
 check(!isset($captured->headers['flint-sandbox-id']) && $captured->headers['flint-mode'] === 'test', 'Context clearing');
 failure(fn () => $scope->orders->list(), 'INVALID_REQUEST');
 check($captured->headers['flint-sandbox-id'] === 'sbx_fixture', 'Immutable context');
+failure(fn () => Client::withoutKey(webhookIssuer: 'https://flint.invalid/path'), 'invalid_input');
 $without = Client::withoutKey(transport: $transport);
 failure(fn () => $without->orders->list(), 'INVALID_REQUEST');
 check(!isset($captured->headers['authorization']), 'Client::withoutKey sent a credential');

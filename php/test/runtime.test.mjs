@@ -2,6 +2,11 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { listen } from "../../scenarios/fault-server.mjs";
 import { php } from "./php.mjs";
+import delays from "../../scenarios/retry-delays.json" with { type: "json" };
+
+test("server retry waits include bounded jitter within the deadline", async () => {
+  assert.deepEqual(await php("retry-delays", delays), delays.map(c => c.wait));
+});
 
 test("credentials, diagnostics, models, exact JSON and downloads", async () => {
   assert.equal(await php("runtime", {}), true);

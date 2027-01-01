@@ -24,7 +24,7 @@ namespace Flint\Model;
  * @property-read 'current'|'superseded'|string $status Whether this is the current observation of these units or a correction replaced it.
  * @property-read string|null $superseded_at RFC3339 timestamp.
  * @property-read string|null $superseded_by_return_inspection_id ID of the inspection that corrected this one. Absent while it is current.
- * @property-read string|null $supersedes_return_inspection_id ID of the inspection this one corrects.
+ * @property-read string|null $supersedes_return_inspection_id ID of the inspection this one corrects. Refused when a disposition already uses that inspection, when it accepts a rejected unit while a confirmed `no_monetary_action` waits on the line, or when it lowers the line's accepted quantity after one completed.
  * @property-read string $updated_at RFC3339 timestamp.
  * @property-read int $version Current version of this resource's owned state. Send it as `expected_version` when changing the resource to reject a stale write.
  */

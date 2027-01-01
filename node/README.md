@@ -64,8 +64,13 @@ If `error.unanswered` is true, at least one write attempt got no readable
 answer. Tell the buyer the payment may have gone through. If you retry,
 reuse the same key and params. If Flint refused the payment and `unanswered`
 is false, show Flint's message even when the outcome is unknown.
+`error.details` lists the facts Flint gave, such as `error.details[0]?.reason`.
 `error.headers` holds the last response's headers or `null` if none arrived.
 Read the retry delay with `error.headers?.get("Retry-After")`.
+For a positive `Retry-After` or `Retry-After-Ms`, the SDK waits at least that
+long before retrying. To spread out retries, it adds a random delay of up to
+500 ms or 25% of the wait, whichever is longer. The extra delay never exceeds
+5 seconds or half the time left after the required wait.
 
 A replay returns the result as Flint recorded it. If `response.replayed` is
 true and `response.apiVersion` differs from `API_VERSION`, read the resource
@@ -101,7 +106,8 @@ Webhook verification needs a credential only if the SDK has to read the
 event back from Flint. The SDK checks the event's own `api_version` and skips the
 read if the payload shape hasn't changed.
 
-Respond with HTTP 400 for `webhook_invalid`. Return HTTP 500 for
+For `webhook_invalid`, log the error message privately and send the caller a plain HTTP 400.
+Return HTTP 500 for
 `webhook_keys_unavailable` or `webhook_read_failed` so Flint retries.
 `webhook_version_mismatch` means the event's data is missing or incompatible.
 Return HTTP 500 until you can handle it. Both read and version errors carry
@@ -242,8 +248,9 @@ The SDK renews partner and workload tokens automatically. On AWS request
 `DurationSeconds: 900` to leave time for payment retries. Shorter tokens
 work, but a call keeps its original token through retries. If it expires
 or Flint returns 401, a payment can stay `unknown`. Fix the credential
-and send the same params with the same key under the same install or
-workload identity. Switching to the merchant's API key can charge twice.
+and send the same params with the same key. A workload identity shares keys
+with its merchant's API keys. An install has its own, so retry under the same
+install: switching to the merchant's API key can charge twice.
 
 ## Handle installed merchant webhooks
 

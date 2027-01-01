@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import scenarios from "../../scenarios/webhooks.json" with { type: "json" };
-import { date, endpoint, key, secret, signedDelivery } from "../../scenarios/webhook-fixture.mjs";
+import { date, endpoint, key, readError, secret, signedDelivery } from "../../scenarios/webhook-fixture.mjs";
 import { php } from "./php.mjs";
 
 test("webhook deliveries, key rotation and cache integrity", async t => {
@@ -15,15 +15,15 @@ test("webhook deliveries, key rotation and cache integrity", async t => {
   const dir = mkdtempSync(join(tmpdir(), "flint-webhooks-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const origin = "https://flint.invalid";
-  const cases = scenarios.map(s => {
+  const cases = scenarios.map((s, i) => {
     const delivery = signedDelivery(s, origin);
     const read = s.readBack;
-    const readBack = read && { status: read.status, data: {
+    const readBack = read && { status: read.status, drop: read.drop, error: readError(read, `fixture-${i}`), data: {
       ...delivery.event, read_back: true, webhook_event_id: read.id ?? delivery.event.webhook_event_id,
       event_type: read.eventType ?? delivery.event.event_type, event_source: read.source ?? delivery.event.event_source,
       api_version: date(read.date), ...(read.omitData && { data: undefined }), ...("data" in read && { data: read.data }),
     } };
-    const options = s.scheme === "hmac" ? { secret: (s.secrets ?? ["current"]).map(secret) }
+    const options = s.noOptions ? {} : s.scheme === "hmac" ? { secret: (s.secrets ?? ["current"]).map(secret) }
       : { endpointId: s.endpointIds ?? endpoint };
     if (s.bothOptions) options.secret = secret("current");
     return { ...s, ...delivery, options, readBack };

@@ -43,6 +43,7 @@ namespace Flint\Service;
  * }
  * @phpstan-type MetadataInput array<string, string>
  * @phpstan-type CreateReturnRequest array{
+ *   expected_return_ids?: list<string>, // The complete set of Return IDs you reviewed from every page of GET /v1/returns filtered by order_id, including canceled and declined Returns. Send [] if the list is empty. IDs can appear in any order. If the list has more than 100 Returns, omit the field to skip the check. If the set differs, Flint returns 409 VERSION_CONFLICT before creating a Return.
  *   external_reference_id?: string, // Caller-owned identifier for this resource in an external system.
  *   line_items: list<ReturnLineItemInput>, // The lines to check or return, each naming an order line item.
  *   metadata?: MetadataInput, // Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot be written through the public API.

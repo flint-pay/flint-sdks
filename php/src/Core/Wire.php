@@ -32,6 +32,8 @@ final class Wire
     {
         if (!$token instanceof \Closure) {
             self::header($token);
+        } elseif (TokenSource::isProvider($token)) {
+            return $token; // Only the built-in provider takes the call's time limit.
         }
         // Debuggers can inspect a closure's captured variables.
         $wrapped = new \SensitiveParameterValue($token);

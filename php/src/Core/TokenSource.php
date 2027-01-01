@@ -25,7 +25,12 @@ final class TokenSource
         $this->name = 'flint_token_' . substr(hash('sha256', $id . $secret?->getValue()), 0, 32);
     }
 
-    public function get(): string
+    public static function isProvider(\Closure $provider): bool
+    {
+        return (new \ReflectionFunction($provider))->getClosureThis() instanceof self;
+    }
+
+    public function get(int $until = PHP_INT_MAX): string
     {
         $now = time();
         $held = $this->held?->getValue();
@@ -49,7 +54,7 @@ final class TokenSource
                 $params = ($this->request)();
                 // Count from before the request, so a slow answer can't stretch the token's life.
                 $now = time();
-                $token = $this->signIn($params);
+                $token = $this->signIn($params, max(0, Engine::left($until)));
                 $life = $token->expires_in;
                 // Leave five minutes for a call that retries, and never hold a token over ten.
                 $this->write(['value' => $token->access_token, 'since' => $now, 'until' => $now + $life - 60,
@@ -60,18 +65,21 @@ final class TokenSource
                 if ($held && $now < $held['until'] && $now >= $held['since']) {
                     return $held['value'];
                 }
-                if ($tries || $e->retry !== 'same_request' || $e->status === 429) {
+                if ($tries || $e->retry !== 'same_request' || $e->status === 429 || hrtime(true) >= $until) {
                     throw $e;
                 }
             }
         }
     }
 
-    private function signIn(#[\SensitiveParameter] array $params): object
+    private function signIn(#[\SensitiveParameter] array $params, int $remaining): object
     {
         try {
-            $token = $this->client->oauth->exchangeToken($params);
+            $token = $this->client->with(deadlineMs: min(10_000, $remaining))->oauth->exchangeToken($params);
         } catch (FlintException $e) {
+            if ($e->errorCode === 'deadline_exceeded' && $remaining <= 10_000) {
+                throw $e; // Engine reports the outer call's limit, with no API request sent.
+            }
             throw self::failed('Flint sign-in failed. ' . $e->getMessage(), $e);
         }
         $matches = isset($params['mode']) ? $token->mode === $params['mode'] && !$token->merchant_id

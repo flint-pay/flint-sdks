@@ -132,7 +132,7 @@ export function resolve<T>(spec: OpenAPI, value: T | Reference): T {
 
 const methods = new Set(["get", "post", "patch", "put", "delete", "head", "options", "trace"]);
 const bearerSchemes = new Set([
-  "BearerAuth", "CheckoutSessionBearer", "CustomerSessionBearer", "InvoiceAccessTokenBearer", "OnboardingSessionBearer",
+  "BearerAuth", "CheckoutSessionBearer", "CustomerSessionBearer", "InvoiceAccessTokenBearer", "QuoteAccessTokenBearer", "OnboardingSessionBearer",
 ]);
 const headers = new Set([
   "Flint-Version", "Flint-Merchant-Id", "Flint-Mode", "Flint-Sandbox-Id", "X-Request-Id", "Idempotency-Key",
@@ -342,7 +342,7 @@ export function read(spec: OpenAPI) {
           const schema = resolve<Schema>(spec, response.schema ?? true);
           const props = typeof schema === "object" ? schema.properties : undefined;
           // A response can narrow data with an inline condition while its
-          // allOf base supplies the nominal resource class used by PHP.
+          // allOf base supplies the named resource.
           if (typeof schema === "object" && props?.data) {
             for (const part of schema.allOf ?? []) {
               const base = resolve<Schema>(spec, part);
