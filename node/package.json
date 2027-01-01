@@ -20,15 +20,15 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "default": "./dist/index.js"
     },
     "./partner": {
       "types": "./dist/partner.d.ts",
-      "import": "./dist/partner.js"
+      "default": "./dist/partner.js"
     },
     "./workload": {
       "types": "./dist/workload.d.ts",
-      "import": "./dist/workload.js"
+      "default": "./dist/workload.js"
     }
   },
   "scripts": {

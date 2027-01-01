@@ -87,6 +87,39 @@
     "expect": {"error": {"code": "unreadable_response", "outcome": "unknown", "retry": "same_request", "status": 201, "unanswered": true}}
   },
   {
+    "name": "the API firewall refuses a write before a request ID exists",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture"}, "ids": ["ord_fixture"]},
+    "server": [
+      {"status": 403, "json": {"error": {"type": "authorization_error", "code": "FORBIDDEN", "outcome": "unknown", "message": "Flint's firewall blocked this request because it matched a security rule.", "doc_url": "https://developers.withflintpay.com/docs/errors#forbidden", "error_source": "caller", "remediation": {"retry": "none", "next_steps": "Review the path, query, headers, and body for unexpected values or oversized fields. If you need help, send the request again with X-Request-Id set to waf_ followed by a unique UUID. Share that request ID with Flint support."}, "details": [{"code": "FORBIDDEN", "message": "Flint's firewall blocked this request because it matched a security rule.", "reason": "request_blocked", "remediation": {"retry": "none", "next_steps": "Review the path, query, headers, and body for unexpected values or oversized fields. If you need help, send the request again with X-Request-Id set to waf_ followed by a unique UUID. Share that request ID with Flint support."}}]}}}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"error": {"code": "FORBIDDEN", "outcome": "unknown", "retry": "none", "status": 403, "unanswered": false, "nextSteps": "Review the path, query, headers, and body for unexpected values or oversized fields. If you need help, send the request again with X-Request-Id set to waf_ followed by a unique UUID. Share that request ID with Flint support."}}
+  },
+  {
+    "name": "a null request ID does not identify a firewall refusal",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture"}, "ids": ["ord_fixture"]},
+    "server": [
+      {"status": 403, "json": {"error": {"type": "authorization_error", "code": "FORBIDDEN", "outcome": "unknown", "message": "Flint's firewall blocked this request because it matched a security rule.", "doc_url": "https://developers.withflintpay.com/docs/errors#forbidden", "error_source": "caller", "remediation": {"retry": "none"}, "details": [{"code": "FORBIDDEN", "reason": "request_blocked"}], "request_id": null}}}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"error": {"code": "http_error", "outcome": "unknown", "retry": "none", "status": 403, "unanswered": true}}
+  },
+  {
+    "name": "a 403 without the firewall reason is unanswered",
+    "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture"}, "ids": ["ord_fixture"]},
+    "server": [
+      {"status": 403, "json": {"error": {"type": "authorization_error", "code": "FORBIDDEN", "outcome": "unknown", "message": "Flint's firewall blocked this request because it matched a security rule.", "doc_url": "https://developers.withflintpay.com/docs/errors#forbidden", "error_source": "caller", "remediation": {"retry": "none"}, "details": [{"code": "FORBIDDEN", "reason": "other"}]}}}
+    ],
+    "requests": [
+      {"method": "POST", "path": "/v1/orders/ord_fixture/pay", "headers": {"idempotency-key": "pay:fixture"}, "json": {"action": "pay"}}
+    ],
+    "expect": {"error": {"code": "http_error", "outcome": "unknown", "retry": "none", "status": 403, "unanswered": true}}
+  },
+  {
     "name": "first refusal with not_applied",
     "transport": "loopback",
     "call": {"method": "orders.pay", "params": {"action": "pay"}, "options": {"idempotencyKey": "pay:fixture"}, "ids": ["ord_fixture"]},
@@ -792,7 +825,7 @@
   },
   {
     "name": "a failed report download exposes the file server's last response headers",
-    "call": {"method": "reportDownloads.get", "ids": ["rep_fixture"], "consume": "blob", "options": {"maxRetries": 0}},
+    "call": {"method": "reportDownloads.get", "ids": ["rep_fixture"], "consume": "blob", "options": {"deadlineMs": 3000}},
     "server": [
       {"status": 307, "headers": {"Location": "http://other.invalid/fixtures/report.csv", "Retry-After": "1"}},
       {"status": 503, "headers": {"Retry-After": "5"}}

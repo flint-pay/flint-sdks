@@ -22,12 +22,15 @@ foreach ($input->cases as $i => $case) {
         if ($path === '/.well-known/jwks.json') {
             return new Http\Response($case->jwksStatus ?? 200, ['Cache-Control' => 'max-age=60'], json_encode(['keys' => [$case->jwk]]));
         }
+        if (!empty($case->readBack->drop)) {
+            throw new \RuntimeException($request->headers['authorization']);
+        }
         return new Http\Response($case->readBack->status, ['Flint-Version' => Client::API_VERSION], json_encode($case->readBack));
     };
     $client = new Client("fixture-$i", $input->origin, maxRetries: 0, transport: $transport, webhookIssuer: $input->origin);
     try {
         $options = (array) $case->options;
-        $options['body'] = $case->body;
+        $options['body'] = ($case->input ?? '') === 'parsed' ? $case->event : $case->body;
         $options['headers'] = (array) $case->headers;
         $event = $client->webhooks->verify(...$options);
         check(!isset($case->expect->error), "$case->name accepted");
@@ -43,8 +46,12 @@ foreach ($input->cases as $i => $case) {
         }
     } catch (FlintException $e) {
         check(($case->expect->error ?? null) === $e->errorCode, "$case->name got $e->errorCode");
-        check(!$e->unanswered, $case->name);
-        if (isset($case->readBack)) {
+        $message = $case->expect->phpMessage ?? $case->expect->message ?? null;
+        check($message === null || $e->getMessage() === $message, "$case->name message");
+        check(!$e->unanswered && $e->outcome === 'not_applied', $case->name);
+        if (!empty($case->readBack->drop)) {
+            check($e->headers === null, $case->name);
+        } elseif (isset($case->readBack)) {
             check($e->headers['flint-version'] === Client::API_VERSION, $case->name);
         }
         if (isset($case->jwksStatus)) {
@@ -52,9 +59,6 @@ foreach ($input->cases as $i => $case) {
         }
         if (in_array($e->errorCode, ['webhook_read_failed', 'webhook_version_mismatch'])) {
             check(json_encode($e->error) === json_encode($case->event) && $e->event === $e->error, $case->name);
-        }
-        if ($case->name === 'JWT missing authorization') {
-            check(str_contains($e->getMessage(), 'CGIPassAuth'), 'Missing Apache guidance');
         }
     }
     check(array_column($requests, 0) === $case->requests, "$case->name issued unexpected requests");
@@ -88,6 +92,16 @@ $verify = static function ($delivery, ?string $error = null, ?object $cache = nu
         check($error === $e->errorCode, "Expected $error, got $e->errorCode");
     }
 };
+$keyless = Client::withoutKey('https://proxy.invalid', $transport, $cache, webhookIssuer: $input->origin);
+$keyless->webhooks->verify(endpointId: $input->endpoint, body: $input->jwt->body, headers: (array) $input->jwt->headers);
+$stream = new class($input->jwt->body) {
+    public function __construct(private readonly string $body) {}
+    public function __toString(): string { return $this->body; }
+};
+$keyless->webhooks->verify(endpointId: $input->endpoint, body: $stream, headers: (array) $input->jwt->headers);
+check($loads === 1 && count($cache->entries) === 1, 'Keyless custom issuer and positional cache');
+$cache->entries = [];
+$loads = 0;
 $before = glob(sys_get_temp_dir() . '/flint_jwks_*');
 $verify($input->jwt);
 $verify($input->jwt);

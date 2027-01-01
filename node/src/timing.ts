@@ -38,7 +38,7 @@ function waitHeader(headers: Headers, name: string) {
   return headers.get(name)?.trim() || undefined;
 }
 
-export function retryDelay(headers: Headers | undefined, attempt: number) {
+function minimumWait(headers: Headers | undefined) {
   if (headers) {
     const milliseconds = waitHeader(headers, "retry-after-ms");
     if (milliseconds && /^\d+$/.test(milliseconds)) return Number(milliseconds);
@@ -48,6 +48,16 @@ export function retryDelay(headers: Headers | undefined, attempt: number) {
       const date = new Date(after);
       if (date.toUTCString() === after) return Math.max(0, date.getTime() - Date.now());
     }
+  }
+}
+
+export function retryDelay(headers: Headers | undefined, attempt: number, remaining = Infinity) {
+  const wait = minimumWait(headers);
+  if (wait !== undefined) {
+    if (!wait || wait >= remaining) return wait;
+    // Leave at least half the time after the mandatory wait for the next attempt.
+    const extra = Math.floor(Math.min(5_000, Math.max(500, wait / 4), (remaining - wait) / 2));
+    return wait + Math.floor(Math.random() * (extra + 1));
   }
   return Math.min(8_000, 500 * 2 ** attempt) * (0.5 + Math.random() / 2);
 }

@@ -30,6 +30,17 @@ test("a payment's own timeout or deadline can expire during sign-in", async () =
   assert.equal(await php("sign-in", { epoch: 1_800_000_000, limits: true }), true);
 });
 
+test("cURL stops a hanging workload sign-in at the payment timeout", async t => {
+  const sent = [];
+  const baseUrl = await listen(t, req => {
+    sent.push(req.url);
+    req.resume();
+  });
+  const elapsed = await php("sign-in", { epoch: 1_800_000_000, stall: true, baseUrl });
+  assert.deepEqual(sent, ["/v1/oauth/token"]);
+  assert.ok(elapsed >= 1900 && elapsed < 3000, "sign-in took " + elapsed + " ms");
+});
+
 test("a process one minute behind reuses a shared token until its own clock moves before the start", async t => {
   const args = privateTemp(t);
   const now = 1_800_000_000;

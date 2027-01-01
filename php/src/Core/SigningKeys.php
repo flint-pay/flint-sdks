@@ -21,9 +21,9 @@ final class SigningKeys
         $now = time();
         $entry = $seal = null;
         try {
-            if (!$cache && $this->api->apiKey) {
+            // Public keys need no sign-in, and a token that changes every few minutes would leave a new file behind each time.
+            if (!$cache && $this->api->apiKey && !TokenSource::isProvider($this->api->apiKey)) {
                 $key = Wire::header(($this->api->apiKey)());
-                // A sign-in token changes every few minutes, and would leave a new file behind each time.
                 $seal = preg_match('/^f[cpwm]at_/', $key) ? null : hash_hmac('sha256', "Flint webhook keys: $issuer", $key, true);
             }
             $name = 'flint_jwks_' . substr(hash('sha256', $seal ?? $issuer), 0, 32);

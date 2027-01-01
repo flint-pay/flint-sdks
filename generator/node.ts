@@ -113,7 +113,7 @@ function operationType(op: Operation, request: RequestRef) {
     required ? `params: ${params}` : op.key === "required" ? `params: ${params} | undefined` : `params?: ${params}`,
     op.key === "required" ? "options: KeyedOptions" : op.key === "optional" ? "options?: RequestOptions" : "options?: UnkeyedOptions",
   ];
-  const result = union(op.resultSchemas.map(schema => typeOf(schema, "  ")));
+  const result = union((op.inheritedData ? [op.inheritedData] : op.resultSchemas).map(schema => typeOf(schema, "  ")));
   const returns = {
     page: `List<${typeOf(op.pageItem)}, ${result}>`, data: `Result<${result}>`, json: `Result<${result}>`,
     blob: "Result<Blob>", download: "Result<Blob>", events: "Events", void: "Result<void>",

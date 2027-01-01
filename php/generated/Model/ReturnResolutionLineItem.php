@@ -13,7 +13,7 @@ namespace Flint\Model;
  * @property-read string $return_line_item_id ID of the Return line the resolution covers.
  * @property-read string $return_resolution_id ID of the resolution the line belongs to.
  * @property-read string $return_resolution_line_item_id ID of an existing resolution line to keep. Leave out to add a new line.
- * @property-read \Flint\Model\Money $returned_total_money Value of the returned units this line covers.
+ * @property-read \Flint\Model\Money $returned_total_money Value of the returned units this line covers. Zero for `no_monetary_action`.
  */
 class ReturnResolutionLineItem extends \Flint\FlintObject
 {

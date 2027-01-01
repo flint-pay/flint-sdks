@@ -48,6 +48,14 @@ function testNode(archive) {
       assert.equal(typeof PartnerApp, "function");
       assert.equal(typeof workloadIdentity, "function");
     `, sdkVersion);
+    run(node, "--input-type=commonjs", "-e", `
+      const assert = require("node:assert/strict");
+      const { default: Flint, FlintError } = require("@flintpay/sdk");
+      assert.equal(typeof new Flint({ apiKey: null }).orders.create, "function");
+      assert.equal(typeof FlintError, "function");
+      assert.equal(typeof require("@flintpay/sdk/partner").PartnerApp, "function");
+      assert.equal(typeof require("@flintpay/sdk/workload").workloadIdentity, "function");
+    `);
     run(node, "--test", "--test-reporter=dot", "test/scenarios.test.mjs");
   }
   if (values.live && nodes.length) run(process.execPath, "--input-type=module", "-e", `

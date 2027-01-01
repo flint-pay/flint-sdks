@@ -7,6 +7,7 @@ const flint = new Flint();
 declare const failure: SDK.FlintError;
 failure.unanswered satisfies boolean;
 failure.headers satisfies Headers | null;
+failure.details[0]?.reason satisfies string | null | undefined;
 // @ts-expect-error The SDK records whether any attempt went unanswered.
 failure.unanswered = false;
 // @ts-expect-error Response headers cannot be replaced.
@@ -39,6 +40,9 @@ const order: Order = await flint.orders.create({
 }, { idempotencyKey: `order:${cart.id}` });
 
 order.pricing_amounts.total_money.amount satisfies number;
+const intent = await flint.paymentIntents.create({ amount_money: { amount: 2500, currency: "USD" } }, { idempotencyKey: "k" });
+intent satisfies SDK.PaymentIntentWithCollection;
+intent.payment_intent_id satisfies string;
 const futureStatus: Order["payment_status"] = "future_status";
 void futureStatus;
 // @ts-expect-error Request enums stay closed.

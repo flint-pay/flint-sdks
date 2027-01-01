@@ -31,7 +31,7 @@ namespace Flint\Model;
  * @property-read 'refund'|'exchange'|'replacement'|'store_credit'|'no_monetary_action'|'correction'|string $resolution_type What the buyer gets for the approved quantity.
  * @property-read string $return_id ID of the Return the resolution belongs to.
  * @property-read string $return_resolution_id Unique identifier for this return resolution, prefixed `retres_`.
- * @property-read \Flint\Model\Money $returned_total_money Value of the returned units this resolution covers.
+ * @property-read \Flint\Model\Money $returned_total_money Value of the returned units this resolution covers. Zero for no_monetary_action.
  * @property-read 'proposed'|'pending'|'requires_action'|'completed'|'failed'|'canceled'|string $status completed means the buyer has the value: every linked Refund succeeded, any balance was collected, and any replacement Order's fulfillment_status is fulfilled or not_applicable.
  * @property-read string $updated_at RFC3339 timestamp.
  * @property-read int $version Current version of this resource's owned state. Send it as `expected_version` when changing the resource to reject a stale write.

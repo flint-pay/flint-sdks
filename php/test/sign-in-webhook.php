@@ -43,4 +43,7 @@ for ($i = 0; $i < 2; $i++) {
 }
 $verify(Client::withoutKey(transport: $transport, cache: $cache));
 check($requests === [$keys, $keys], 'Workload and keyless clients share signing keys');
+$requests = [];
+$verify(new Client(WorkloadIdentity::token('wid_owner', $platform, transport: $transport), transport: $transport));
+check($requests === [$keys], 'Verification without a cache signed in');
 output(true);

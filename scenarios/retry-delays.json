@@ -1,0 +1,15 @@
+[
+  {"headers": {"retry-after": "1"}, "random": 0, "wait": 1000},
+  {"headers": {"retry-after": "1"}, "random": 0.5, "wait": 1250},
+  {"headers": {"retry-after": "0.125"}, "random": 0.99999, "wait": 625},
+  {"headers": {"retry-after": "8"}, "random": 0.99999, "wait": 10000},
+  {"headers": {"retry-after": "30"}, "random": 0.99999, "wait": 35000},
+  {"headers": {"retry-after": "Tue, 14 Nov 2023 22:13:25 GMT"}, "random": 0.5, "wait": 5625},
+  {"headers": {"retry-after": "Tue, 14 Nov 2023 22:13:15 GMT"}, "random": 0.5, "wait": 0},
+  {"headers": {"retry-after": "0"}, "random": 0.5, "wait": 0},
+  {"headers": {"retry-after-ms": "0", "retry-after": "3"}, "random": 0.5, "wait": 0},
+  {"headers": {"retry-after-ms": "50", "retry-after": "3"}, "random": 0.5, "wait": 300},
+  {"headers": {"retry-after-ms": "50"}, "random": 0.99999, "remaining": 70, "wait": 60},
+  {"headers": {"retry-after": "1"}, "random": 0.99999, "remaining": 1001, "wait": 1000},
+  {"headers": {}, "random": 0.5, "wait": 375}
+]

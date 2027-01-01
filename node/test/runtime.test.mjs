@@ -6,6 +6,16 @@ import Flint from "../dist/index.js";
 import { retryDelay } from "../dist/timing.js";
 import { secret, signedDelivery } from "../../scenarios/webhook-fixture.mjs";
 import { checkMissingKey } from "./credential-cases.mjs";
+import delays from "../../scenarios/retry-delays.json" with { type: "json" };
+
+test("server retry waits include bounded jitter within the deadline", t => {
+  t.mock.method(Date, "now", () => 1700000000000);
+  const random = t.mock.method(Math, "random");
+  for (const { headers, random: sample, remaining = 60000, wait } of delays) {
+    random.mock.mockImplementation(() => sample);
+    assert.equal(retryDelay(new Headers(headers), 0, remaining), wait, JSON.stringify(headers));
+  }
+});
 
 test("retry delays parse integer, decimal and HTTP-date forms without permissive dates", t => {
   t.mock.method(Date, "now", () => 1700000000000);
@@ -134,6 +144,7 @@ test("Flint errors show guidance while preserving the raw payload privately", as
   };
   await assert.rejects(flint.orders.create({ buyer_note: body }), err => {
     assert.equal(err.error.details[0].message, body);
+    assert.equal(err.details, err.error.details);
     assert.equal(err.message, "Check the note.");
     assert.equal(err.headers.get("x-private"), marker);
     assert.equal(err.unanswered, false);
@@ -147,7 +158,10 @@ test("Flint errors show guidance while preserving the raw payload privately", as
   const offline = new Flint({
     apiKey: credential, maxRetries: 0, fetch: async () => { throw new Error(`${credential} ${body}`); },
   });
-  await assert.rejects(offline.orders.create({ buyer_note: body }), verify);
+  await assert.rejects(offline.orders.create({ buyer_note: body }), err => {
+    assert.deepEqual(err.details, []);
+    return verify(err);
+  });
 });
 
 test("invalid request budgets fail locally and GET retry defaults to three attempts", async () => {
@@ -239,4 +253,22 @@ test("a gateway error cannot expose an invalid request ID", async () => {
     assert.ok(!JSON.stringify(error).includes(privateMarker));
     return true;
   });
+});
+
+test("only the API firewall's 403 can omit the origin request ID", async () => {
+  const block = {
+    code: "FORBIDDEN", type: "authorization_error", error_source: "caller", message: "Request blocked.",
+    doc_url: "https://developers.withflintpay.com/docs/errors#forbidden", remediation: { retry: "none" },
+    details: [{ code: "FORBIDDEN", reason: "request_blocked" }],
+  };
+  for (const [status, error, answered] of [
+    [403, block, true], [403, { ...block, details: [] }, false], [502, block, false],
+    [403, { ...block, doc_url: "" }, false], [403, { ...block, error_source: 1 }, false],
+    [403, { ...block, type: null }, false], [403, { ...block, request_id: "invalid" }, false],
+  ]) {
+    const client = new Flint({ apiKey: "fixture", maxRetries: 0, fetch: async () => Response.json({ error }, { status }) });
+    await assert.rejects(client.orders.create({}), {
+      code: answered ? "FORBIDDEN" : "http_error", unanswered: !answered,
+    });
+  }
 });

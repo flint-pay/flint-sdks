@@ -53,7 +53,7 @@ namespace Flint\Service;
  *   return_id: string, // ID of the Return the goods belong to.
  *   return_receipt_id: string, // ID of the receipt being inspected.
  *   source_system?: ReturnSourceSystemInput, // System that recorded the observation. `null` when no source system was recorded.
- *   supersedes_return_inspection_id?: string, // ID of the inspection this one corrects.
+ *   supersedes_return_inspection_id?: string, // ID of the inspection this one corrects. Refused when a disposition already uses that inspection, when it accepts a rejected unit while a confirmed `no_monetary_action` waits on the line, or when it lowers the line's accepted quantity after one completed.
  * }
  * @phpstan-type DecideReturnInspectionLineItemRequest array{
  *   acceptance_decision_reason: 'inspection_result'|'return_policy'|'manual_review'|'other', // Why the units were accepted or rejected after review.

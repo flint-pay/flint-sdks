@@ -46,7 +46,7 @@ namespace Flint\Model;
  * @property-read string|null $return_policy_id Policy that owns return_policy_revision_id. `null` when return_policy_revision_id is null.
  * @property-read string|null $return_policy_revision_id ID of the return policy revision that judged the lines. Set only when Flint created the resolution itself and no merchant decision overrode the policy. Absent otherwise, including on resolutions you create and on corrections.
  * @property-read string $return_resolution_id Unique identifier for this return resolution, prefixed `retres_`.
- * @property-read \Flint\Model\Money $returned_total_money Value of the returned units this resolution covers.
+ * @property-read \Flint\Model\Money $returned_total_money Value of the returned units this resolution covers. Zero for no_monetary_action.
  * @property-read 'proposed'|'pending'|'requires_action'|'completed'|'failed'|'canceled'|string $status completed means the buyer has the value: every linked Refund succeeded, any balance was collected, and any replacement Order's fulfillment_status is fulfilled or not_applicable.
  * @property-read list<'cancel'|'checkout_session'|'confirm'|'release'|'retry'|string> $supported_actions Actions that can succeed now. checkout_session is listed while a replacement Order needs a buyer payment, including when the parent Return is not open. Other actions require an open Return. A failed resolution lists retry while it has a failed effect and its failure code permits retry. It lists cancel when it never created a Refund, PaymentIntent, or Order.
  * @property-read string $updated_at RFC3339 timestamp.

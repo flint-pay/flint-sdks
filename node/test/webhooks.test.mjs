@@ -2,9 +2,9 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import Flint, { API_VERSION, FlintError } from "../dist/index.js";
-import { date, endpoint, key, secret, signedDelivery } from "../../scenarios/webhook-fixture.mjs";
+import { date, endpoint, key, readError, secret, signedDelivery } from "../../scenarios/webhook-fixture.mjs";
 
-const origin = "http://flint.invalid";
+const origin = "https://flint.invalid";
 const fixtures = JSON.parse(await readFile(new URL("../../scenarios/webhooks.json", import.meta.url)));
 
 for (const scenario of fixtures) {
@@ -26,25 +26,31 @@ for (const scenario of fixtures) {
           return Response.json({ keys: [jwk] }, { status: scenario.jwksStatus ?? 200, headers: { "Cache-Control": "max-age=60" } });
         }
         const read = scenario.readBack;
+        if (read.drop) throw new Error("test-fixture");
+        const error = readError(read, "test-fixture");
         return read.status === 200 ? Response.json({ data: {
           ...event, webhook_event_id: read.id ?? event.webhook_event_id, api_version: date(read.date), read_back: true,
           event_type: read.eventType ?? event.event_type, event_source: read.source ?? event.event_source,
           ...(read.omitData && { data: undefined }), ...("data" in read && { data: read.data }),
-        } }, { headers: { "Flint-Version": API_VERSION } }) : new Response(null, { status: read.status, headers: { "Flint-Version": API_VERSION } });
+        } }, { headers: { "Flint-Version": API_VERSION } }) : new Response(error ? JSON.stringify({ error }) : null,
+          { status: read.status, headers: { "Flint-Version": API_VERSION } });
       },
     });
-    const options = scenario.scheme === "hmac" ? { secret: (scenario.secrets ?? ["current"]).map(secret) }
+    const options = scenario.noOptions ? {} : scenario.scheme === "hmac" ? { secret: (scenario.secrets ?? ["current"]).map(secret) }
       : { endpointId: scenario.endpointIds ?? endpoint };
     if (scenario.bothOptions) options.secret = secret("current");
-    const verify = () => scenario.input === "bytes"
+    const verify = () => scenario.input === "parsed" ? flint.webhooks.verify(event, headers, options) : scenario.input === "bytes"
       ? flint.webhooks.verify(Buffer.from(body), headers, options)
       : flint.webhooks.verify(new Request(origin, { method: "POST", headers, body }), options);
     if (scenario.expect.error) {
       await assert.rejects(verify, error => {
         assert.ok(error instanceof FlintError);
         assert.equal(error.code, scenario.expect.error);
+        if (scenario.expect.message) assert.equal(error.message, scenario.expect.message);
+        assert.equal(error.outcome, "not_applied");
         assert.equal(error.unanswered, false);
-        if (scenario.readBack) assert.equal(error.headers.get("Flint-Version"), API_VERSION);
+        if (scenario.readBack?.drop) assert.equal(error.headers, null);
+        else if (scenario.readBack) assert.equal(error.headers.get("Flint-Version"), API_VERSION);
         if (scenario.jwksStatus) assert.equal(error.headers.get("Cache-Control"), "max-age=60");
         if (error.code === "webhook_version_mismatch" || error.code === "webhook_read_failed") assert.deepEqual(error.error, event);
         return true;
@@ -135,7 +141,7 @@ test("webhook read-back has at most three seconds, including retries", async t =
     assert.equal(signal.aborted, false);
     t.mock.timers.tick(deadlineMs ?? 3_000);
     assert.equal(signal.aborted, true);
-    await assert.rejects(verified, { code: "webhook_read_failed", error: event });
+    await assert.rejects(verified, { code: "webhook_read_failed", message: "The call deadline expired.", error: event });
   }
 });
 

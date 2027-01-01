@@ -30,6 +30,11 @@ const decoder = new TextDecoder("utf-8", { fatal: true });
 const caches = new WeakMap<typeof fetch, Map<string, KeyCache>>();
 const base64url = /^[A-Za-z0-9_-]+$/;
 const base64 = /^[A-Za-z0-9+/]+={0,2}$/;
+const badId = "The webhook-id header is missing or isn't a Flint event ID.";
+const badAuth = "The Authorization header isn't a Flint webhook signature.";
+const badEndpoint = "The Flint-Webhook-Endpoint-Id header doesn't match the signature.";
+const badSecret = "The webhook secret isn't complete. Copy the whole value that starts with whsec_.";
+const badEvent = "The signed body isn't the Flint event named in webhook-id.";
 
 export class Webhooks<Event> {
   constructor(
@@ -49,16 +54,17 @@ export class Webhooks<Event> {
       const headers = opts === undefined ? (input as Request).headers : headersOrOptions as HeadersLike;
       const options = opts ?? headersOrOptions as WebhookVerifyOptions;
       const raw = opts === undefined ? new Uint8Array(await (input as Request).arrayBuffer()) : input;
-      if (!(typeof raw === "string" || raw instanceof Uint8Array)) throw invalidWebhook();
+      if (!(typeof raw === "string" || raw instanceof Uint8Array)) throw invalidWebhook("Pass the raw request body as a string or bytes, before parsing it.");
       const body = typeof raw === "string" ? encoder.encode(raw) : new Uint8Array(raw);
       const get = (name: string) => header(headers, name);
       const id = get("webhook-id");
-      if (!id?.startsWith("whev_") || id.length <= 5 || /[\s,]/.test(id)) throw invalidWebhook();
-      if (("secret" in options) === ("endpointId" in options)) throw invalidWebhook();
+      if (!id?.startsWith("whev_") || id.length <= 5 || /[\s,]/.test(id)) throw invalidWebhook(badId);
+      if (!options || ("secret" in options) === ("endpointId" in options)) throw invalidWebhook("Pass either endpointId or secret.");
       if ("secret" in options) await verifyHmac(body, id, get("webhook-timestamp"), get("webhook-signature"), [options.secret].flat());
       else await this.#verifyJwt(body, get, [options.endpointId].flat());
-      const parsed: unknown = JSON.parse(decoder.decode(body));
-      if (!isEvent(parsed) || parsed.webhook_event_id !== id) throw invalidWebhook();
+      let parsed: unknown;
+      try { parsed = JSON.parse(decoder.decode(body)); } catch { throw invalidWebhook(badEvent); }
+      if (!isEvent(parsed) || parsed.webhook_event_id !== id) throw invalidWebhook(badEvent);
       event = parsed;
     } catch (error) {
       if (error instanceof FlintError) throw error;
@@ -72,8 +78,9 @@ export class Webhooks<Event> {
       try {
         ({ event: current, headers: responseHeaders } = await this.readEvent(event.webhook_event_id));
       } catch (error) {
-        const message = error instanceof FlintError && error.code === "credential_error"
-          ? error.message : "The verified event could not be read from Flint.";
+        const message = !(error instanceof FlintError) ? "The verified event could not be read from Flint."
+          : /^[A-Z]/.test(error.code) ? `The verified event could not be read from Flint: ${error.message} (${error.code})`
+          : error.message;
         throw webhookError("webhook_read_failed", message, event, error instanceof FlintError ? error.headers : null);
       }
       if (isEvent(current) && current.webhook_event_id === event.webhook_event_id &&
@@ -95,33 +102,44 @@ export class Webhooks<Event> {
   }
 
   async #verifyJwt(body: Uint8Array, get: (name: string) => string | undefined, endpointIds: string[]) {
-    const token = /^Bearer ([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/i.exec(get("authorization") ?? "");
-    if (!token) throw invalidWebhook();
+    const auth = get("authorization");
+    if (auth === undefined) throw invalidWebhook("The Authorization header is missing. Check that your proxy forwards it.");
+    const token = /^Bearer ([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/i.exec(auth);
+    if (!token) throw invalidWebhook(badAuth);
     const [, header, payload, signature] = token;
-    const jwtHeader = JSON.parse(decoder.decode(decode(header, true)));
-    if (jwtHeader.alg !== "ES256" || jwtHeader.typ !== "flint-webhook+jwt" ||
+    let jwtHeader, signatureBytes;
+    try {
+      jwtHeader = JSON.parse(decoder.decode(decode(header, true)));
+      signatureBytes = decode(signature, true);
+    } catch { throw invalidWebhook(badAuth); }
+    if (jwtHeader?.alg !== "ES256" || jwtHeader.typ !== "flint-webhook+jwt" ||
         typeof jwtHeader.kid !== "string" || !jwtHeader.kid || jwtHeader.crit !== undefined ||
-        jwtHeader.b64 !== undefined) throw invalidWebhook();
-    const signatureBytes = decode(signature, true);
-    if (signatureBytes.length !== 64) throw invalidWebhook();
+        jwtHeader.b64 !== undefined || signatureBytes.length !== 64) throw invalidWebhook(badAuth);
     const key = await getKey(this.fetch, this.issuer, jwtHeader.kid);
-    if (!key || !await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, key, signatureBytes, encoder.encode(`${header}.${payload}`))) {
-      throw invalidWebhook();
+    if (!key) throw invalidWebhook(`No signing key at ${this.issuer} matches this delivery. If the endpoint is in another Flint environment, set webhookIssuer.`);
+    const badSignature = `The signature isn't valid for ${this.issuer}.`;
+    if (!await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, key, signatureBytes, encoder.encode(`${header}.${payload}`))) {
+      throw invalidWebhook(badSignature);
     }
     const { iss, aud, iat, exp, jti, sub, nbf, body_sha256: hash } = JSON.parse(decoder.decode(decode(payload, true)));
     const now = Math.floor(Date.now() / 1000);
-    const endpoint = get("flint-webhook-endpoint-id") ?? get("x-flint-webhook-endpoint-id");
-    if (iss !== this.issuer || typeof aud !== "string" || !aud || !endpointIds.includes(aud) || endpoint !== aud ||
-        !Number.isSafeInteger(iat) || iat <= 0 || iat > now + 60 || get("webhook-timestamp") !== String(iat) ||
-        !Number.isSafeInteger(exp) || exp <= now - 60 || exp <= iat || exp - iat > 300 ||
-        (nbf !== undefined && (!Number.isSafeInteger(nbf) || nbf > now + 60)) ||
-        typeof jti !== "string" || !jti.startsWith("watt_") || sub !== undefined ||
-        typeof hash !== "string" || hash.length !== 43) throw invalidWebhook();
+    if (iss !== this.issuer) throw invalidWebhook(badSignature);
+    if (typeof aud !== "string" || !aud) throw invalidWebhook();
+    if (!endpointIds.includes(aud)) throw invalidWebhook(/^whep_[\w-]+$/.test(aud)
+      ? `This delivery is for endpoint ${aud}. Add it to endpointId if you expect it.` : undefined);
+    if ((get("flint-webhook-endpoint-id") ?? get("x-flint-webhook-endpoint-id")) !== aud) throw invalidWebhook(badEndpoint);
+    if (!Number.isSafeInteger(iat) || iat <= 0 || get("webhook-timestamp") !== String(iat) ||
+        !Number.isSafeInteger(exp) || exp <= iat || exp - iat > 300) throw invalidWebhook();
+    if (iat > now + 60 || exp <= now - 60) throw invalidAge(now - iat);
+    if ((nbf !== undefined && (!Number.isSafeInteger(nbf) || nbf > now + 60)) ||
+        typeof jti !== "string" || !jti.startsWith("watt_") || sub !== undefined) throw invalidWebhook();
+    const badHash = "The body doesn't match the signature. Pass the exact bytes you received, without parsing or re-encoding them.";
+    if (typeof hash !== "string" || hash.length !== 43) throw invalidWebhook(badHash);
     const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", body as Uint8Array<ArrayBuffer>));
     const actual = btoa(String.fromCharCode(...digest)).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
     let difference = 0;
     for (let i = 0; i < actual.length; i++) difference |= actual.charCodeAt(i) ^ hash.charCodeAt(i);
-    if (difference !== 0) throw invalidWebhook();
+    if (difference !== 0) throw invalidWebhook(badHash);
   }
 }
 
@@ -143,7 +161,8 @@ function header(headers: HeadersLike, name: string): string | undefined {
   const values = Object.entries(headers).filter(([key]) => key.toLowerCase() === name).flatMap(([, value]) => value ?? []);
   if (!values.length) return;
   if (name === "webhook-signature") return values.join(" ");
-  if (values.length !== 1) throw invalidWebhook();
+  if (values.length !== 1) throw invalidWebhook(name === "webhook-id" ? badId : name === "authorization" ? badAuth
+    : name.endsWith("endpoint-id") ? badEndpoint : undefined);
   return values[0];
 }
 
@@ -154,9 +173,9 @@ function decode(encoded: string, url = false) {
 }
 
 async function verifyHmac(body: Uint8Array, id: string, at: string | undefined, signatures: string | undefined, secrets: string[]) {
-  if (!at || !/^\d+$/.test(at) || !Number.isSafeInteger(Number(at)) || Math.abs(Math.floor(Date.now() / 1000) - Number(at)) > 300) {
-    throw invalidWebhook();
-  }
+  if (!at || !/^\d+$/.test(at) || !Number.isSafeInteger(Number(at))) throw invalidWebhook();
+  const age = Math.floor(Date.now() / 1000) - Number(at);
+  if (Math.abs(age) > 300) throw invalidAge(age);
   const candidates = (signatures ?? "").split(/\s+/).flatMap(part => {
     if (!part.startsWith("v1,")) return [];
     try {
@@ -171,13 +190,15 @@ async function verifyHmac(body: Uint8Array, id: string, at: string | undefined, 
   message.set(prefix);
   message.set(body, prefix.length);
   for (const secret of secrets) {
-    if (typeof secret !== "string" || !secret.startsWith("whsec_")) throw invalidWebhook();
-    const key = await crypto.subtle.importKey("raw", decode(secret.slice(6)), { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
+    if (typeof secret !== "string" || !secret.startsWith("whsec_")) throw invalidWebhook(badSecret);
+    let bytes;
+    try { bytes = decode(secret.slice(6)); } catch { throw invalidWebhook(badSecret); }
+    const key = await crypto.subtle.importKey("raw", bytes, { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
     for (const candidate of candidates) {
       if (await crypto.subtle.verify("HMAC", key, candidate, message)) return;
     }
   }
-  throw invalidWebhook();
+  throw invalidWebhook("No signature matches this secret and body. Check the endpoint's secret, and pass the exact bytes you received.");
 }
 
 async function getKey(fetch: typeof globalThis.fetch, origin: string, kid: string) {
@@ -246,8 +267,13 @@ function webhookError(code: string, message: string, error?: unknown, headers?: 
   return new FlintError(message, { code, outcome: "not_applied", retry: "none", error, headers });
 }
 
-function invalidWebhook() {
-  return webhookError("webhook_invalid", "The webhook delivery could not be verified.");
+function invalidAge(age: number) {
+  return invalidWebhook(age < 0 ? `This delivery was signed ${-age} seconds in the future. Check your server's clock.`
+    : `This delivery was signed ${age} seconds ago, so its signature has expired. Check for a delay before your handler, or a wrong server clock.`);
+}
+
+function invalidWebhook(message = "The webhook delivery could not be verified.") {
+  return webhookError("webhook_invalid", message);
 }
 
 function unavailable(headers?: Headers) {

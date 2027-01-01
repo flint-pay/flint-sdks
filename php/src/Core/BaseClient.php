@@ -56,8 +56,9 @@ abstract class BaseClient
         string $baseUrl = 'https://api.withflintpay.com',
         ?\Closure $transport = null,
         ?object $cache = null,
+        string $webhookIssuer = 'https://api.withflintpay.com',
     ): static {
-        $client = new static('-', $baseUrl, transport: $transport, cache: $cache);
+        $client = new static('-', $baseUrl, transport: $transport, cache: $cache, webhookIssuer: $webhookIssuer);
         $client->api->apiKey = null;
         return $client;
     }

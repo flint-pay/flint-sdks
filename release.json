@@ -1,0 +1,11 @@
+{
+  "version": "10.0.0-beta.1",
+  "flintCommit": "dc18265ca7079ed31af38cbeefa5eb3735ff265a",
+  "productionCommit": "059e3205782a0c9b4ccfdb779f13837353aeb6ad",
+  "apiVersion": "2026-12-14",
+  "openapiSha256": {
+    "2026-02-01": "713221fe6fa01f59680383fd9741fe5286e5a43e2a1ccd15ceca0c02b34f19bb",
+    "2026-09-07": "db90c4d0650a44dba40d460373f23c0d6f29d733d14be62ccf712106a3db9f81",
+    "2026-12-14": "19152998673ce543cb74a79d13dcb009b99547cb275f389b573cb749fb9c6373"
+  }
+}
