@@ -1,6 +1,6 @@
 {
   "version": "10.0.0-beta.1",
-  "flintCommit": "dc18265ca7079ed31af38cbeefa5eb3735ff265a",
+  "flintCommit": "70eed15e362ce72f1adcf7f1aa61478ad70e838d",
   "productionCommit": "059e3205782a0c9b4ccfdb779f13837353aeb6ad",
   "apiVersion": "2026-12-14",
   "openapiSha256": {
