@@ -19,6 +19,11 @@ function registry(latest, next) {
 
 test("beta labels, numeric version order and stable releases", () => {
   assert.equal(npmState(version, registry("0.0.0-bootstrap.0")).label, "latest");
+  const created = registry("0.0.0-bootstrap.0");
+  created.versions["0.0.0-stage"] = { version: "0.0.0-stage", stub: true };
+  assert.equal(npmState(version, created).label, "latest");
+  created.versions["0.0.0-other"] = {};
+  assert.throws(() => npmState(version, created), /Unexpected registry version/);
   assert.equal(npmState(version, registry("10.0.0-beta.9")).label, "latest");
   assert.equal(npmState("10.1.0-beta.1", registry("10.0.0")).label, "next");
   assert.equal(npmState("10.1.0", registry("10.0.0", "10.1.0-beta.9")).label, "latest");

@@ -27,7 +27,8 @@ async function request(url, archive) {
 
 // Compare stable versions and numbered betas numerically.
 function order(value) {
-  if (value === "0.0.0-bootstrap.0") return [0, 0, 0, 0];
+  // npm adds the 0.0.0-stage stub to new packages and keeps it listed.
+  if (["0.0.0-bootstrap.0", "0.0.0-stage"].includes(value)) return [0, 0, 0, 0];
   const match = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-beta\.([1-9]\d*))?$/.exec(value);
   assert.ok(match, "Unexpected registry version: " + value);
   const numbers = match.slice(1, 4).map(Number);
