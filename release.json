@@ -1,11 +1,11 @@
 {
-  "version": "10.0.0-beta.1",
-  "flintCommit": "70eed15e362ce72f1adcf7f1aa61478ad70e838d",
-  "productionCommit": "059e3205782a0c9b4ccfdb779f13837353aeb6ad",
+  "version": "10.0.0-beta.2",
+  "flintCommit": "3bcd6fa27c201eb26ea1641a98a62a13678c7535",
+  "productionCommit": "cee81e85f1efc4ab41416d571e7904341023c484",
   "apiVersion": "2026-12-14",
   "openapiSha256": {
-    "2026-02-01": "713221fe6fa01f59680383fd9741fe5286e5a43e2a1ccd15ceca0c02b34f19bb",
-    "2026-09-07": "db90c4d0650a44dba40d460373f23c0d6f29d733d14be62ccf712106a3db9f81",
-    "2026-12-14": "19152998673ce543cb74a79d13dcb009b99547cb275f389b573cb749fb9c6373"
+    "2026-02-01": "f67f4637c8a7b3ea68629b9b359a0d4885de06c55650fd4618bcf2134f81f0ff",
+    "2026-09-07": "dad7fd5f8065786eb2c574e6fb6e63a000f12f4f17785fd176ffa9b4db8187d7",
+    "2026-12-14": "13f5761ca099bc7d862eaf80d5261a6dc60baaa20fe4ace7b0ee5c4df1ef6597"
   }
 }

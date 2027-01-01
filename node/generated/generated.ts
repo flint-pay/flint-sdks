@@ -34,7 +34,7 @@ export type APIKey = {
   /** ID of the sandbox this resource belongs to. */
   sandbox_id?: string;
   /** The scopes the key holds now. For full and read_only keys this list grows when Flint adds scopes. */
-  scopes: (Open<"accounts.api_keys.read" | "accounts.api_keys.write" | "accounts.devices.read" | "accounts.devices.write" | "accounts.workload_identities.read" | "accounts.workload_identities.write" | "analytics.read" | "checkouts.checkout_sessions.read" | "checkouts.checkout_sessions.write" | "checkouts.payment_links.read" | "checkouts.payment_links.write" | "checkouts.shops.read" | "checkouts.shops.write" | "commerce.bundles.read" | "commerce.bundles.write" | "commerce.catalog.read" | "commerce.catalog.write" | "commerce.credit_notes.read" | "commerce.credit_notes.write" | "commerce.delivery.read" | "commerce.delivery.write" | "commerce.gift_cards.adjustments.write" | "commerce.gift_cards.read" | "commerce.gift_cards.redemptions.write" | "commerce.gift_cards.secrets.write" | "commerce.gift_cards.write" | "commerce.inventory.allocation.write" | "commerce.inventory.policies.write" | "commerce.inventory.read" | "commerce.inventory.write" | "commerce.invoices.read" | "commerce.invoices.write" | "commerce.license_keys.read" | "commerce.license_keys.secrets.write" | "commerce.license_keys.write" | "commerce.loyalty.points.write" | "commerce.loyalty.read" | "commerce.loyalty.write" | "commerce.orders.read" | "commerce.orders.write" | "commerce.products.read" | "commerce.products.write" | "commerce.promotions.read" | "commerce.promotions.write" | "commerce.refunds.read" | "commerce.refunds.tax_overrides.write" | "commerce.refunds.write" | "commerce.returns.operations.write" | "commerce.returns.policies.write" | "commerce.returns.read" | "commerce.returns.reasons.write" | "commerce.returns.resolutions.write" | "commerce.returns.write" | "commerce.subscription_plans.read" | "commerce.subscription_plans.write" | "commerce.subscriptions.read" | "commerce.subscriptions.write" | "commerce.tickets.read" | "commerce.tickets.write" | "customers.read" | "customers.sessions.write" | "customers.write" | "developer.merchant_signups.read" | "developer.merchant_signups.write" | "developer.partner_apps.read" | "developer.partner_apps.write" | "developer.request_logs.read" | "developer.request_logs.self.read" | "developer.resource_timelines.read" | "developer.sandboxes.read" | "developer.sandboxes.write" | "developer.test_clocks.read" | "developer.test_clocks.write" | "merchant_billing.read" | "merchants.account_sessions.write" | "merchants.locations.read" | "merchants.locations.write" | "merchants.onboarding.read" | "merchants.onboarding.write" | "merchants.profile.read" | "merchants.profile.write" | "money_movement.balance_transactions.read" | "money_movement.balances.read" | "money_movement.payment_splits.read" | "money_movement.payout_settings.read" | "money_movement.payout_settings.write" | "money_movement.payouts.read" | "money_movement.payouts.write" | "money_movement.platform_fees.read" | "payments.disputes.read" | "payments.disputes.write" | "payments.payment_intents.read" | "payments.payment_intents.write" | "payments.payment_method_domains.read" | "payments.payment_method_domains.write" | "payments.payment_methods.read" | "payments.payment_methods.write" | "payments.readers.read" | "payments.readers.write" | "reports.read" | "reports.write" | "risk.controls.write" | "risk.read" | "risk.reviews.write" | "settings.read" | "settings.write" | "webhooks.read" | "webhooks.write", string>)[];
+  scopes: (Open<"accounts.api_keys.read" | "accounts.api_keys.write" | "accounts.devices.read" | "accounts.devices.write" | "accounts.workload_identities.read" | "accounts.workload_identities.write" | "analytics.read" | "checkouts.checkout_sessions.read" | "checkouts.checkout_sessions.write" | "checkouts.payment_links.read" | "checkouts.payment_links.write" | "checkouts.shops.read" | "checkouts.shops.write" | "commerce.bundles.read" | "commerce.bundles.write" | "commerce.catalog.read" | "commerce.catalog.write" | "commerce.credit_notes.read" | "commerce.credit_notes.write" | "commerce.delivery.read" | "commerce.delivery.write" | "commerce.gift_cards.adjustments.write" | "commerce.gift_cards.read" | "commerce.gift_cards.redemptions.write" | "commerce.gift_cards.secrets.write" | "commerce.gift_cards.write" | "commerce.inventory.allocation.write" | "commerce.inventory.policies.write" | "commerce.inventory.read" | "commerce.inventory.write" | "commerce.invoices.read" | "commerce.invoices.write" | "commerce.license_keys.read" | "commerce.license_keys.secrets.write" | "commerce.license_keys.write" | "commerce.loyalty.points.write" | "commerce.loyalty.read" | "commerce.loyalty.write" | "commerce.orders.read" | "commerce.orders.write" | "commerce.products.read" | "commerce.products.write" | "commerce.promotions.read" | "commerce.promotions.write" | "commerce.quotes.read" | "commerce.quotes.write" | "commerce.refunds.read" | "commerce.refunds.tax_overrides.write" | "commerce.refunds.write" | "commerce.returns.operations.write" | "commerce.returns.policies.write" | "commerce.returns.read" | "commerce.returns.reasons.write" | "commerce.returns.resolutions.write" | "commerce.returns.write" | "commerce.subscription_plans.read" | "commerce.subscription_plans.write" | "commerce.subscriptions.read" | "commerce.subscriptions.write" | "commerce.tickets.read" | "commerce.tickets.write" | "customers.read" | "customers.sessions.write" | "customers.write" | "developer.merchant_signups.read" | "developer.merchant_signups.write" | "developer.partner_apps.read" | "developer.partner_apps.write" | "developer.request_logs.read" | "developer.request_logs.self.read" | "developer.resource_timelines.read" | "developer.sandboxes.read" | "developer.sandboxes.write" | "developer.test_clocks.read" | "developer.test_clocks.write" | "merchant_billing.read" | "merchants.account_sessions.write" | "merchants.locations.read" | "merchants.locations.write" | "merchants.onboarding.read" | "merchants.onboarding.write" | "merchants.profile.read" | "merchants.profile.write" | "money_movement.balance_transactions.read" | "money_movement.balances.read" | "money_movement.payment_splits.read" | "money_movement.payout_settings.read" | "money_movement.payout_settings.write" | "money_movement.payouts.read" | "money_movement.payouts.write" | "money_movement.platform_fees.read" | "payments.disputes.read" | "payments.disputes.write" | "payments.payment_intents.read" | "payments.payment_intents.write" | "payments.payment_method_domains.read" | "payments.payment_method_domains.write" | "payments.payment_methods.read" | "payments.payment_methods.write" | "payments.readers.read" | "payments.readers.write" | "reports.read" | "reports.write" | "risk.controls.write" | "risk.read" | "risk.reviews.write" | "settings.read" | "settings.write" | "webhooks.read" | "webhooks.write", string>)[];
   /** Current key status. A non-revoked key is expired when expires_at is at or before the current time; otherwise it is active. Revoked keys remain revoked regardless of expires_at. */
   status: Open<"active" | "expired" | "revoked", string>;
   /** Lifecycle actions Flint accepts now. Active and expired keys can be revoked; revoked keys accept none. */
@@ -272,12 +272,68 @@ export type AcceptFulfillmentRequest = {
   /** Your internal note explaining this transition. Not included in buyer emails. */
   reason_message?: string;
 };
+/** The request body for: Accept a quote and issue its invoice. */
+export type AcceptMeQuoteRequest = {
+  /** Name of the person accepting. */
+  accepted_by_name: string;
+  /** Revision of the quote the buyer agrees to. */
+  expected_quote_revision_id: string;
+  /** Version last read by the caller. */
+  expected_version?: number;
+  /** Purchase order number to print on the invoice. */
+  po_number?: string;
+};
+/** A response containing `AcceptMeQuoteResult` data. */
+export type AcceptMeQuoteResponse = {
+  /** Resource, collection, or operation result returned by this request. */
+  data: AcceptMeQuoteResult;
+  /** Additional information about this response. */
+  meta?: ResponseMeta;
+  /** Identifier of this API request, used to correlate logs and support requests. */
+  request_id: string;
+};
+/** The accepted quote and its invoice as the buyer sees them. */
+export type AcceptMeQuoteResult = {
+  /** The issued invoice with amounts due and ways to pay. */
+  invoice: BuyerInvoice;
+  /** The terms the buyer accepted. */
+  quote: BuyerQuote;
+};
 /** The request body for: Accept platform terms. */
 export type AcceptPartnerAppPlatformTermsRequest = {
   /** Accept only if this matches the app's current version. A mismatch returns HTTP 409 VERSION_CONFLICT. */
   expected_version?: number;
   /** The platform terms version you accept: the app's platform.current_terms.platform_terms_version. Any other value returns 400 INVALID_REQUEST with detail INVALID_VALUE. */
   platform_terms_version: string;
+};
+/** The request body for: Accept a quote and issue its invoice. */
+export type AcceptQuoteRequest = {
+  /** Name of the person accepting. */
+  accepted_by_name: string;
+  /** Revision of the quote the buyer agrees to. */
+  expected_quote_revision_id: string;
+  /** Version last read by the caller. */
+  expected_version?: number;
+  /** Private note about how the buyer accepted. */
+  note?: string;
+  /** Purchase order number to print on the invoice. */
+  po_number?: string;
+};
+/** A response containing `AcceptQuoteResult` data. */
+export type AcceptQuoteResponse = {
+  /** Resource, collection, or operation result returned by this request. */
+  data: AcceptQuoteResult;
+  /** Additional information about this response. */
+  meta?: ResponseMeta;
+  /** Identifier of this API request, used to correlate logs and support requests. */
+  request_id: string;
+};
+/** The accepted quote and its newly issued invoice. */
+export type AcceptQuoteResult = {
+  /** The invoice issued for the accepted terms. */
+  invoice: Invoice;
+  /** The quote recorded as accepted. */
+  quote: Quote;
 };
 /** A link into a Flint-hosted page: an order, subscription, Return, or customer's account in the merchant's Flint-hosted customer account, or the merchant's onboarding. Its purpose describes what it opens and how long it works. Its url is a bearer credential, returned only when the link is created. */
 export type AccessLink = {
@@ -945,7 +1001,7 @@ export type BundleResponse = {
   /** Identifier of this API request, useful when contacting support. */
   request_id: string;
 };
-/** One thing a buyer can do with an order, subscription, invoice or return they read through /v1/me. Show the actions with is_required as what needs the buyer's attention, and the first available action as the primary action on the resource's page in your account. */
+/** One thing a buyer can do with a resource they read through /v1/me. Show the actions with is_required as what needs the buyer's attention, and the first available action as the primary action on the resource's page in your account. */
 export type BuyerAction = {
   /** Present only on an available cancel action. */
   cancel?: BuyerCancelActionOptions;
@@ -956,7 +1012,7 @@ export type BuyerAction = {
   /** Whether the store needs the buyer to take the action, such as paying a due invoice. It stays true when the only thing in the way is signing in. */
   is_required: boolean;
   /** What the action is. Each resource lists its own kinds in a fixed order. New kinds may be added. Ignore kinds you don't recognize. */
-  kind: Open<"start_return" | "resend_receipt" | "cancel" | "pause" | "resume" | "reactivate" | "update_payment_method" | "pay" | "withdraw" | "ship_items" | "pay_balance" | "retry_payment" | "update_delivery" | "skip" | "update_billing_interval" | "update_quantity" | "swap_items" | "renew" | "change_plan" | "cancel_plan_change" | "resend" | "release", string>;
+  kind: Open<"start_return" | "resend_receipt" | "cancel" | "pause" | "resume" | "reactivate" | "update_payment_method" | "pay" | "withdraw" | "ship_items" | "pay_balance" | "retry_payment" | "update_delivery" | "skip" | "update_billing_interval" | "update_quantity" | "swap_items" | "renew" | "change_plan" | "cancel_plan_change" | "resend" | "release" | "request_changes" | "decline" | "accept", string>;
   /** Present only on an available pause action. */
   pause?: BuyerPauseActionOptions;
   /** Present only on an available pay_balance action. */
@@ -2142,6 +2198,8 @@ export type BuyerInstructionsConfigRequestInput = {
 export type BuyerInvoice = {
   /** The payment attempt in progress for this invoice, such as a bank debit still processing. Omitted when none is open. Returned by `GET /v1/me/invoices/{invoice_id}` and in the invoice checkout session result; `GET /v1/me/invoices` omits it. */
   active_payment_attempt?: BuyerInvoicePaymentAttempt;
+  /** Whether automatic collection is currently available. Present on GET /v1/me/invoices/{invoice_id} for automatic invoices that are open or partially paid with a balance remaining. Omitted from GET /v1/me/invoices. Use the payment schedule for dates and buyer_actions for paying now. */
+  automatic_collection_status?: Open<"active" | "unavailable", string>;
   /** What changed after the invoice was issued, in display order, such as late fees, payments, credit notes, and write-offs. When present, rows where `is_informational` is `false` sum to `settlement_amounts.outstanding_money`. The opening `total` row contributes to the sum; the closing `amount_due` row is informational and states it. `[]` when nothing changed or the invoice is voided. Returned by `GET /v1/me/invoices/{invoice_id}` and in the invoice checkout session result; `GET /v1/me/invoices` omits it. */
   balance_rows?: (InvoiceDocumentRow)[];
   /** What the buyer can do with the invoice: pay. pay is available when a checkout session can take a payment now, and then required. Its due_at deadline is the end of the invoice or installment due_date in the invoice timezone (UTC when absent). */
@@ -3473,6 +3531,232 @@ export type BuyerPricePreviewResponse = {
   /** Additional information about this response. */
   meta?: ResponseMeta;
   /** Identifier of this API request, useful when contacting support. */
+  request_id: string;
+};
+/** The quote revision shown to the buyer. */
+export type BuyerQuote = {
+  /** The recorded acceptance. Omitted until accepted. */
+  acceptance?: BuyerQuoteAcceptance;
+  /** Tax added to the quoted prices. */
+  additive_tax_money: Money;
+  /** Whether the buyer can accept, request changes or decline this quote. */
+  buyer_actions: (BuyerAction)[];
+  /** Null when unset. */
+  buyer_note: string | null;
+  /** The current request to revise the offer. Omitted when there is no open request. */
+  change_request?: QuoteChangeRequest;
+  /** Total of the charges before tax. */
+  charge_money: Money;
+  /** Owned members replaced through PATCH on the quote. */
+  charges: (BuyerQuoteCharge)[];
+  /** Resolved invoice collection mode. */
+  collection_mode: Open<"buyer_initiated" | "external", string>;
+  /** RFC3339 timestamp. */
+  created_at: string;
+  /** Null when unset. */
+  customer_id: string | null;
+  /** The recorded decline. Omitted when there is no current decline. */
+  decline?: QuoteDecline;
+  /** Address and recipient supplied by the seller. Changing customers preserves it unless this field is sent. Null when unset. */
+  delivery_destination: QuoteDeliveryDestination | null;
+  /** How the seller will deliver the goods. Null when the quote has no separate delivery statement. */
+  delivery_statement: string | null;
+  /** How delivery is priced. Null when a charge prices delivery or no goods ship or are delivered. */
+  delivery_terms: Open<"included" | "billed_separately" | null, string> | null;
+  /** Total discount applied. */
+  discount_money: Money;
+  /** Owned members replaced through PATCH on the quote. */
+  discounts: (QuoteDiscount)[];
+  /** When the offer expires. Null when a draft has no explicit expiry. */
+  expires_at: string | null;
+  /** Null when unset. */
+  footer: string | null;
+  /** Tax already included in the quoted prices. */
+  inclusive_tax_money: Money;
+  /** Invoice created at acceptance. Absent until accepted. */
+  invoice_id?: string;
+  /** Null when unset. */
+  lead_time: QuoteLeadTime | null;
+  /** Owned members replaced through PATCH on the quote. */
+  line_items: (BuyerQuoteLineItem)[];
+  /** Null when unset. */
+  memo: string | null;
+  /** The store icon shown with the quote. */
+  merchant_icon?: Image;
+  /** The store logo shown with the quote. */
+  merchant_logo?: Image;
+  /** Store name frozen on the sent revision. */
+  merchant_name: string;
+  /** Ways to contact the store. */
+  merchant_support?: CheckoutMerchantSupport;
+  /** Order created at acceptance. Absent until accepted. */
+  order_id?: string;
+  /** How the invoice's due date is set. */
+  payment_due: InvoicePaymentDue;
+  /** Online payment options specified for the offer. Availability is checked when the invoice is issued. */
+  payment_options: (Open<"card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit", string>)[];
+  /** The payment term captured on the sent revision, with its name, due date rule, and any late fee policy. Omitted when the revision has no payment term. */
+  payment_terms_snapshot?: InvoicePaymentTermsSnapshot;
+  /** Null when unset. */
+  po_number: string | null;
+  /** Price summary rows in display order. */
+  price_rows: (InvoiceDocumentRow)[];
+  /** Quote ID. */
+  quote_id: string;
+  /** Number assigned at the first send. Omitted before send. */
+  quote_number?: string;
+  /** Revision shown to the buyer. Absent before the first send. */
+  quote_revision_id?: string;
+  /** Null when unset. */
+  reference: string | null;
+  /** Number of frozen revisions. Zero before the first send. */
+  revision_count: number;
+  /** Owned members replaced through PATCH on the quote. */
+  schedule_entries: (QuoteScheduleEntry)[];
+  /** RFC3339 timestamp. */
+  sent_at?: string;
+  /** Whether to show the Flint mark with the quote. */
+  show_flint_mark: boolean;
+  /** The quote's current lifecycle state. */
+  status: Open<"draft" | "open" | "changes_requested" | "declined" | "accepted" | "expired" | "canceled", string>;
+  /** Price before discounts, charges, and additive tax. */
+  subtotal_money: Money;
+  /** Tax rows in stable order. Empty when no tax applies. */
+  tax_breakdowns: (QuoteTaxBreakdown)[];
+  /** Total tax included in the price or added to it. */
+  tax_money: Money;
+  /** The store's checkout colors and appearance. */
+  theme?: CheckoutTheme;
+  /** The store's time zone when the draft was last priced, or UTC if unset. The first send freezes it for all revisions. Uses an IANA time zone name. */
+  timezone: string;
+  /** Amount after applicable discounts, charges, and tax. */
+  total_money: Money;
+  /** RFC3339 timestamp. */
+  updated_at: string;
+  /** RFC3339 timestamp. */
+  viewed_at?: string;
+};
+/** The buyer's name, the accepted revision, and how the acceptance was recorded. */
+export type BuyerQuoteAcceptance = {
+  /** RFC3339 timestamp. */
+  accepted_at: string;
+  /** Name supplied when the offer was accepted. */
+  accepted_by_name: string;
+  /** ID of the accepted revision. */
+  quote_revision_id: string;
+  /** Who recorded the response. */
+  source: Open<"buyer" | "merchant", string>;
+};
+/** A fixed charge on a quote. */
+export type BuyerQuoteCharge = {
+  /** The fixed amount, in the quote's currency. */
+  amount_money: Money;
+  /** Null when unset. */
+  description: string | null;
+  /** Display name. */
+  name: string;
+  /** Quote charge ID. */
+  quote_charge_id: string;
+  /** Null when unset. */
+  tax: OrderCalculatedChargeTax | null;
+  /** Total tax included in the price or added to it. */
+  tax_money: Money;
+  /** Amount after applicable discounts, charges, and tax. */
+  total_money: Money;
+  /** The kind of line, charge, or tax selection. */
+  type: Open<"service_fee" | "delivery_fee" | "shipping_fee" | "handling_fee" | "packaging_fee" | "small_order_fee" | "service_area_fee" | "setup_fee" | "installation_fee" | "cleaning_fee" | "booking_fee" | "reservation_fee" | "ticket_fee" | "fulfillment_fee" | "restocking_fee" | "rush_fee" | "other", string>;
+};
+/** An item priced on a quote. */
+export type BuyerQuoteLineItem = {
+  /** Price of the units before modifiers, discounts, and tax. */
+  base_subtotal_money: Money;
+  /** Components of the quoted catalog bundle. */
+  bundle_components: (QuoteBundleComponent)[];
+  /** ID of the catalog bundle. */
+  bundle_id?: string;
+  /** Catalog pricing used for the line. */
+  catalog_pricing?: CatalogPricing;
+  /** Catalog categories for the item. */
+  categories: (CategoryReference)[];
+  /** The optional description supplied for this object. */
+  description?: string;
+  /** Total discount applied. */
+  discount_money: Money;
+  /** `quote` means a delivery quote, the way an order plans delivery at checkout. It is unrelated to this quote. Flint makes no delivery quote for a quote's order; the seller delivers it. */
+  fulfillment?: QuoteLineFulfillment;
+  /** Requirements for the catalog components of the quoted bundle. */
+  fulfillment_requirements?: QuoteFulfillmentRequirements;
+  /** The agreed way to fulfill a physical line. Absent when unset or inapplicable. */
+  fulfillment_type?: Open<"shipment" | "pickup" | "local_delivery", string>;
+  /** The image associated with the item. */
+  image?: Image;
+  /** Total price added by modifiers. */
+  modifier_total_money: Money;
+  /** Catalog or text modifiers selected on the line. */
+  modifiers: (BuyerQuoteModifier)[];
+  /** Display name. */
+  name: string;
+  /** ID of the catalog product. */
+  product_id?: string;
+  /** Product classification. Null when unclassified. */
+  product_type: Open<"physical" | "service" | "fee" | "digital" | "gift_card" | null, string> | null;
+  /** Whole-number quantity; fractional quantities are not supported. */
+  quantity: number;
+  /** Quote line item ID. */
+  quote_line_item_id: string;
+  /** Selected catalog variant options, such as finish or size. */
+  selected_options: (SelectedProductOption)[];
+  /** Catalog stock-keeping unit. */
+  sku?: string;
+  /** Price before discounts, charges, and additive tax. */
+  subtotal_money: Money;
+  /** Tax settings or tax classification for this object. */
+  tax?: OrderCalculatedLineItemTax;
+  /** Total tax included in the price or added to it. */
+  tax_money: Money;
+  /** Amount after applicable discounts, charges, and tax. */
+  total_money: Money;
+  /** The kind of line, charge, or tax selection. */
+  type: Open<"variant" | "bundle" | "custom", string>;
+  /** Dimensions of one unit. */
+  unit_dimensions?: Dimensions;
+  /** Price of one unit before modifiers, discounts, and tax. */
+  unit_price_money: Money;
+  /** Weight of one unit. */
+  unit_weight?: Weight;
+  /** ID of the catalog variant. */
+  variant_id?: string;
+};
+/** A selected modifier and its pricing on a quoted line. */
+export type BuyerQuoteModifier = {
+  /** Display name of the modifier group. */
+  modifier_group_name: string;
+  /** ID of the selected catalog modifier. */
+  modifier_id?: string;
+  /** Display name. */
+  name: string;
+  /** Whole-number quantity; fractional quantities are not supported. */
+  quantity: number;
+  /** Whether to show this modifier in fulfillment instructions. */
+  show_on_fulfillment: boolean;
+  /** Whether to print this modifier on receipts. */
+  show_on_receipt: boolean;
+  /** Whether the modifier came from the catalog or was typed in. */
+  source_type: Open<"catalog_modifier" | "text", string>;
+  /** The typed modifier and its group. */
+  text?: QuoteTextModifier;
+  /** Amount after applicable discounts, charges, and tax. */
+  total_money: Money;
+  /** How much the modifier adds to one unit's price. */
+  unit_price_delta_money: Money;
+};
+/** A response containing `BuyerQuote` data. */
+export type BuyerQuoteResponse = {
+  /** Resource, collection, or operation result returned by this request. */
+  data: BuyerQuote;
+  /** Additional information about this response. */
+  meta?: ResponseMeta;
+  /** Identifier of this API request, used to correlate logs and support requests. */
   request_id: string;
 };
 /** Money returned against a collected payment. */
@@ -5397,6 +5681,11 @@ export type CancelPaymentIntentRequest = {
 /** The request body for: Cancel a payout. */
 export type CancelPayoutRequest = {
 };
+/** The request body for: Cancel a quote. */
+export type CancelQuoteRequest = {
+  /** Version last read by the caller. */
+  expected_version?: number;
+};
 /** The request body for: Cancel return disposition. */
 export type CancelReturnDispositionRequest = {
   /** Optional. The disposition's current version; a stale value returns 409 VERSION_CONFLICT. */
@@ -7043,7 +7332,7 @@ export type CreateAPIKeyRequest = ({
   /** Public ID of the sandbox the new test key is bound to. A live credential or a user session sends it to create a test key in that sandbox, and omits it for a live key. A sandbox-bound credential, such as a test key, may name only its own sandbox and gets a test key there either way; any other sandbox returns 404. A Dashboard or onboarding session may name any of the merchant's active sandboxes, and an onboarding session must send it: its first key goes to default_sandbox_id. Storage generation IDs are never accepted. */
   sandbox_id?: string;
   /** The scopes to grant. Required only with access restricted; forbidden with full or read_only. For a test key, use only scopes whose key_modes includes test in x-flint-scopes. The developer.sandboxes.read and developer.sandboxes.write scopes are valid on test keys; developer.partner_apps.read and developer.partner_apps.write are live-only. */
-  scopes?: ("accounts.api_keys.read" | "accounts.api_keys.write" | "accounts.devices.read" | "accounts.devices.write" | "accounts.workload_identities.read" | "accounts.workload_identities.write" | "analytics.read" | "checkouts.checkout_sessions.read" | "checkouts.checkout_sessions.write" | "checkouts.payment_links.read" | "checkouts.payment_links.write" | "checkouts.shops.read" | "checkouts.shops.write" | "commerce.bundles.read" | "commerce.bundles.write" | "commerce.catalog.read" | "commerce.catalog.write" | "commerce.credit_notes.read" | "commerce.credit_notes.write" | "commerce.delivery.read" | "commerce.delivery.write" | "commerce.gift_cards.adjustments.write" | "commerce.gift_cards.read" | "commerce.gift_cards.redemptions.write" | "commerce.gift_cards.secrets.write" | "commerce.gift_cards.write" | "commerce.inventory.allocation.write" | "commerce.inventory.policies.write" | "commerce.inventory.read" | "commerce.inventory.write" | "commerce.invoices.read" | "commerce.invoices.write" | "commerce.license_keys.read" | "commerce.license_keys.secrets.write" | "commerce.license_keys.write" | "commerce.loyalty.points.write" | "commerce.loyalty.read" | "commerce.loyalty.write" | "commerce.orders.read" | "commerce.orders.write" | "commerce.products.read" | "commerce.products.write" | "commerce.promotions.read" | "commerce.promotions.write" | "commerce.refunds.read" | "commerce.refunds.tax_overrides.write" | "commerce.refunds.write" | "commerce.returns.operations.write" | "commerce.returns.policies.write" | "commerce.returns.read" | "commerce.returns.reasons.write" | "commerce.returns.resolutions.write" | "commerce.returns.write" | "commerce.subscription_plans.read" | "commerce.subscription_plans.write" | "commerce.subscriptions.read" | "commerce.subscriptions.write" | "commerce.tickets.read" | "commerce.tickets.write" | "customers.read" | "customers.sessions.write" | "customers.write" | "developer.merchant_signups.read" | "developer.merchant_signups.write" | "developer.partner_apps.read" | "developer.partner_apps.write" | "developer.request_logs.read" | "developer.request_logs.self.read" | "developer.resource_timelines.read" | "developer.sandboxes.read" | "developer.sandboxes.write" | "developer.test_clocks.read" | "developer.test_clocks.write" | "merchant_billing.read" | "merchants.account_sessions.write" | "merchants.locations.read" | "merchants.locations.write" | "merchants.onboarding.read" | "merchants.onboarding.write" | "merchants.profile.read" | "merchants.profile.write" | "money_movement.balance_transactions.read" | "money_movement.balances.read" | "money_movement.payment_splits.read" | "money_movement.payout_settings.read" | "money_movement.payout_settings.write" | "money_movement.payouts.read" | "money_movement.payouts.write" | "money_movement.platform_fees.read" | "payments.disputes.read" | "payments.disputes.write" | "payments.payment_intents.read" | "payments.payment_intents.write" | "payments.payment_method_domains.read" | "payments.payment_method_domains.write" | "payments.payment_methods.read" | "payments.payment_methods.write" | "payments.readers.read" | "payments.readers.write" | "reports.read" | "reports.write" | "risk.controls.write" | "risk.read" | "risk.reviews.write" | "settings.read" | "settings.write" | "webhooks.read" | "webhooks.write")[];
+  scopes?: ("accounts.api_keys.read" | "accounts.api_keys.write" | "accounts.devices.read" | "accounts.devices.write" | "accounts.workload_identities.read" | "accounts.workload_identities.write" | "analytics.read" | "checkouts.checkout_sessions.read" | "checkouts.checkout_sessions.write" | "checkouts.payment_links.read" | "checkouts.payment_links.write" | "checkouts.shops.read" | "checkouts.shops.write" | "commerce.bundles.read" | "commerce.bundles.write" | "commerce.catalog.read" | "commerce.catalog.write" | "commerce.credit_notes.read" | "commerce.credit_notes.write" | "commerce.delivery.read" | "commerce.delivery.write" | "commerce.gift_cards.adjustments.write" | "commerce.gift_cards.read" | "commerce.gift_cards.redemptions.write" | "commerce.gift_cards.secrets.write" | "commerce.gift_cards.write" | "commerce.inventory.allocation.write" | "commerce.inventory.policies.write" | "commerce.inventory.read" | "commerce.inventory.write" | "commerce.invoices.read" | "commerce.invoices.write" | "commerce.license_keys.read" | "commerce.license_keys.secrets.write" | "commerce.license_keys.write" | "commerce.loyalty.points.write" | "commerce.loyalty.read" | "commerce.loyalty.write" | "commerce.orders.read" | "commerce.orders.write" | "commerce.products.read" | "commerce.products.write" | "commerce.promotions.read" | "commerce.promotions.write" | "commerce.quotes.read" | "commerce.quotes.write" | "commerce.refunds.read" | "commerce.refunds.tax_overrides.write" | "commerce.refunds.write" | "commerce.returns.operations.write" | "commerce.returns.policies.write" | "commerce.returns.read" | "commerce.returns.reasons.write" | "commerce.returns.resolutions.write" | "commerce.returns.write" | "commerce.subscription_plans.read" | "commerce.subscription_plans.write" | "commerce.subscriptions.read" | "commerce.subscriptions.write" | "commerce.tickets.read" | "commerce.tickets.write" | "customers.read" | "customers.sessions.write" | "customers.write" | "developer.merchant_signups.read" | "developer.merchant_signups.write" | "developer.partner_apps.read" | "developer.partner_apps.write" | "developer.request_logs.read" | "developer.request_logs.self.read" | "developer.resource_timelines.read" | "developer.sandboxes.read" | "developer.sandboxes.write" | "developer.test_clocks.read" | "developer.test_clocks.write" | "merchant_billing.read" | "merchants.account_sessions.write" | "merchants.locations.read" | "merchants.locations.write" | "merchants.onboarding.read" | "merchants.onboarding.write" | "merchants.profile.read" | "merchants.profile.write" | "money_movement.balance_transactions.read" | "money_movement.balances.read" | "money_movement.payment_splits.read" | "money_movement.payout_settings.read" | "money_movement.payout_settings.write" | "money_movement.payouts.read" | "money_movement.payouts.write" | "money_movement.platform_fees.read" | "payments.disputes.read" | "payments.disputes.write" | "payments.payment_intents.read" | "payments.payment_intents.write" | "payments.payment_method_domains.read" | "payments.payment_method_domains.write" | "payments.payment_methods.read" | "payments.payment_methods.write" | "payments.readers.read" | "payments.readers.write" | "reports.read" | "reports.write" | "risk.controls.write" | "risk.read" | "risk.reviews.write" | "settings.read" | "settings.write" | "webhooks.read" | "webhooks.write")[];
 }) & (CreateAPIKeyRequestFull | CreateAPIKeyRequestReadOnly | CreateAPIKeyRequestRestricted);
 /** The `full` variant of `CreateAPIKeyRequest`. */
 export type CreateAPIKeyRequestFull = ({
@@ -7058,7 +7347,7 @@ export type CreateAPIKeyRequestFull = ({
   /** Public ID of the sandbox the new test key is bound to. A live credential or a user session sends it to create a test key in that sandbox, and omits it for a live key. A sandbox-bound credential, such as a test key, may name only its own sandbox and gets a test key there either way; any other sandbox returns 404. A Dashboard or onboarding session may name any of the merchant's active sandboxes, and an onboarding session must send it: its first key goes to default_sandbox_id. Storage generation IDs are never accepted. */
   sandbox_id?: string;
   /** The scopes to grant. Required only with access restricted; forbidden with full or read_only. For a test key, use only scopes whose key_modes includes test in x-flint-scopes. The developer.sandboxes.read and developer.sandboxes.write scopes are valid on test keys; developer.partner_apps.read and developer.partner_apps.write are live-only. */
-  scopes?: ("accounts.api_keys.read" | "accounts.api_keys.write" | "accounts.devices.read" | "accounts.devices.write" | "accounts.workload_identities.read" | "accounts.workload_identities.write" | "analytics.read" | "checkouts.checkout_sessions.read" | "checkouts.checkout_sessions.write" | "checkouts.payment_links.read" | "checkouts.payment_links.write" | "checkouts.shops.read" | "checkouts.shops.write" | "commerce.bundles.read" | "commerce.bundles.write" | "commerce.catalog.read" | "commerce.catalog.write" | "commerce.credit_notes.read" | "commerce.credit_notes.write" | "commerce.delivery.read" | "commerce.delivery.write" | "commerce.gift_cards.adjustments.write" | "commerce.gift_cards.read" | "commerce.gift_cards.redemptions.write" | "commerce.gift_cards.secrets.write" | "commerce.gift_cards.write" | "commerce.inventory.allocation.write" | "commerce.inventory.policies.write" | "commerce.inventory.read" | "commerce.inventory.write" | "commerce.invoices.read" | "commerce.invoices.write" | "commerce.license_keys.read" | "commerce.license_keys.secrets.write" | "commerce.license_keys.write" | "commerce.loyalty.points.write" | "commerce.loyalty.read" | "commerce.loyalty.write" | "commerce.orders.read" | "commerce.orders.write" | "commerce.products.read" | "commerce.products.write" | "commerce.promotions.read" | "commerce.promotions.write" | "commerce.refunds.read" | "commerce.refunds.tax_overrides.write" | "commerce.refunds.write" | "commerce.returns.operations.write" | "commerce.returns.policies.write" | "commerce.returns.read" | "commerce.returns.reasons.write" | "commerce.returns.resolutions.write" | "commerce.returns.write" | "commerce.subscription_plans.read" | "commerce.subscription_plans.write" | "commerce.subscriptions.read" | "commerce.subscriptions.write" | "commerce.tickets.read" | "commerce.tickets.write" | "customers.read" | "customers.sessions.write" | "customers.write" | "developer.merchant_signups.read" | "developer.merchant_signups.write" | "developer.partner_apps.read" | "developer.partner_apps.write" | "developer.request_logs.read" | "developer.request_logs.self.read" | "developer.resource_timelines.read" | "developer.sandboxes.read" | "developer.sandboxes.write" | "developer.test_clocks.read" | "developer.test_clocks.write" | "merchant_billing.read" | "merchants.account_sessions.write" | "merchants.locations.read" | "merchants.locations.write" | "merchants.onboarding.read" | "merchants.onboarding.write" | "merchants.profile.read" | "merchants.profile.write" | "money_movement.balance_transactions.read" | "money_movement.balances.read" | "money_movement.payment_splits.read" | "money_movement.payout_settings.read" | "money_movement.payout_settings.write" | "money_movement.payouts.read" | "money_movement.payouts.write" | "money_movement.platform_fees.read" | "payments.disputes.read" | "payments.disputes.write" | "payments.payment_intents.read" | "payments.payment_intents.write" | "payments.payment_method_domains.read" | "payments.payment_method_domains.write" | "payments.payment_methods.read" | "payments.payment_methods.write" | "payments.readers.read" | "payments.readers.write" | "reports.read" | "reports.write" | "risk.controls.write" | "risk.read" | "risk.reviews.write" | "settings.read" | "settings.write" | "webhooks.read" | "webhooks.write")[];
+  scopes?: ("accounts.api_keys.read" | "accounts.api_keys.write" | "accounts.devices.read" | "accounts.devices.write" | "accounts.workload_identities.read" | "accounts.workload_identities.write" | "analytics.read" | "checkouts.checkout_sessions.read" | "checkouts.checkout_sessions.write" | "checkouts.payment_links.read" | "checkouts.payment_links.write" | "checkouts.shops.read" | "checkouts.shops.write" | "commerce.bundles.read" | "commerce.bundles.write" | "commerce.catalog.read" | "commerce.catalog.write" | "commerce.credit_notes.read" | "commerce.credit_notes.write" | "commerce.delivery.read" | "commerce.delivery.write" | "commerce.gift_cards.adjustments.write" | "commerce.gift_cards.read" | "commerce.gift_cards.redemptions.write" | "commerce.gift_cards.secrets.write" | "commerce.gift_cards.write" | "commerce.inventory.allocation.write" | "commerce.inventory.policies.write" | "commerce.inventory.read" | "commerce.inventory.write" | "commerce.invoices.read" | "commerce.invoices.write" | "commerce.license_keys.read" | "commerce.license_keys.secrets.write" | "commerce.license_keys.write" | "commerce.loyalty.points.write" | "commerce.loyalty.read" | "commerce.loyalty.write" | "commerce.orders.read" | "commerce.orders.write" | "commerce.products.read" | "commerce.products.write" | "commerce.promotions.read" | "commerce.promotions.write" | "commerce.quotes.read" | "commerce.quotes.write" | "commerce.refunds.read" | "commerce.refunds.tax_overrides.write" | "commerce.refunds.write" | "commerce.returns.operations.write" | "commerce.returns.policies.write" | "commerce.returns.read" | "commerce.returns.reasons.write" | "commerce.returns.resolutions.write" | "commerce.returns.write" | "commerce.subscription_plans.read" | "commerce.subscription_plans.write" | "commerce.subscriptions.read" | "commerce.subscriptions.write" | "commerce.tickets.read" | "commerce.tickets.write" | "customers.read" | "customers.sessions.write" | "customers.write" | "developer.merchant_signups.read" | "developer.merchant_signups.write" | "developer.partner_apps.read" | "developer.partner_apps.write" | "developer.request_logs.read" | "developer.request_logs.self.read" | "developer.resource_timelines.read" | "developer.sandboxes.read" | "developer.sandboxes.write" | "developer.test_clocks.read" | "developer.test_clocks.write" | "merchant_billing.read" | "merchants.account_sessions.write" | "merchants.locations.read" | "merchants.locations.write" | "merchants.onboarding.read" | "merchants.onboarding.write" | "merchants.profile.read" | "merchants.profile.write" | "money_movement.balance_transactions.read" | "money_movement.balances.read" | "money_movement.payment_splits.read" | "money_movement.payout_settings.read" | "money_movement.payout_settings.write" | "money_movement.payouts.read" | "money_movement.payouts.write" | "money_movement.platform_fees.read" | "payments.disputes.read" | "payments.disputes.write" | "payments.payment_intents.read" | "payments.payment_intents.write" | "payments.payment_method_domains.read" | "payments.payment_method_domains.write" | "payments.payment_methods.read" | "payments.payment_methods.write" | "payments.readers.read" | "payments.readers.write" | "reports.read" | "reports.write" | "risk.controls.write" | "risk.read" | "risk.reviews.write" | "settings.read" | "settings.write" | "webhooks.read" | "webhooks.write")[];
 }) & ({
   scopes?: never;
 });
@@ -7075,7 +7364,7 @@ export type CreateAPIKeyRequestReadOnly = ({
   /** Public ID of the sandbox the new test key is bound to. A live credential or a user session sends it to create a test key in that sandbox, and omits it for a live key. A sandbox-bound credential, such as a test key, may name only its own sandbox and gets a test key there either way; any other sandbox returns 404. A Dashboard or onboarding session may name any of the merchant's active sandboxes, and an onboarding session must send it: its first key goes to default_sandbox_id. Storage generation IDs are never accepted. */
   sandbox_id?: string;
   /** The scopes to grant. Required only with access restricted; forbidden with full or read_only. For a test key, use only scopes whose key_modes includes test in x-flint-scopes. The developer.sandboxes.read and developer.sandboxes.write scopes are valid on test keys; developer.partner_apps.read and developer.partner_apps.write are live-only. */
-  scopes?: ("accounts.api_keys.read" | "accounts.api_keys.write" | "accounts.devices.read" | "accounts.devices.write" | "accounts.workload_identities.read" | "accounts.workload_identities.write" | "analytics.read" | "checkouts.checkout_sessions.read" | "checkouts.checkout_sessions.write" | "checkouts.payment_links.read" | "checkouts.payment_links.write" | "checkouts.shops.read" | "checkouts.shops.write" | "commerce.bundles.read" | "commerce.bundles.write" | "commerce.catalog.read" | "commerce.catalog.write" | "commerce.credit_notes.read" | "commerce.credit_notes.write" | "commerce.delivery.read" | "commerce.delivery.write" | "commerce.gift_cards.adjustments.write" | "commerce.gift_cards.read" | "commerce.gift_cards.redemptions.write" | "commerce.gift_cards.secrets.write" | "commerce.gift_cards.write" | "commerce.inventory.allocation.write" | "commerce.inventory.policies.write" | "commerce.inventory.read" | "commerce.inventory.write" | "commerce.invoices.read" | "commerce.invoices.write" | "commerce.license_keys.read" | "commerce.license_keys.secrets.write" | "commerce.license_keys.write" | "commerce.loyalty.points.write" | "commerce.loyalty.read" | "commerce.loyalty.write" | "commerce.orders.read" | "commerce.orders.write" | "commerce.products.read" | "commerce.products.write" | "commerce.promotions.read" | "commerce.promotions.write" | "commerce.refunds.read" | "commerce.refunds.tax_overrides.write" | "commerce.refunds.write" | "commerce.returns.operations.write" | "commerce.returns.policies.write" | "commerce.returns.read" | "commerce.returns.reasons.write" | "commerce.returns.resolutions.write" | "commerce.returns.write" | "commerce.subscription_plans.read" | "commerce.subscription_plans.write" | "commerce.subscriptions.read" | "commerce.subscriptions.write" | "commerce.tickets.read" | "commerce.tickets.write" | "customers.read" | "customers.sessions.write" | "customers.write" | "developer.merchant_signups.read" | "developer.merchant_signups.write" | "developer.partner_apps.read" | "developer.partner_apps.write" | "developer.request_logs.read" | "developer.request_logs.self.read" | "developer.resource_timelines.read" | "developer.sandboxes.read" | "developer.sandboxes.write" | "developer.test_clocks.read" | "developer.test_clocks.write" | "merchant_billing.read" | "merchants.account_sessions.write" | "merchants.locations.read" | "merchants.locations.write" | "merchants.onboarding.read" | "merchants.onboarding.write" | "merchants.profile.read" | "merchants.profile.write" | "money_movement.balance_transactions.read" | "money_movement.balances.read" | "money_movement.payment_splits.read" | "money_movement.payout_settings.read" | "money_movement.payout_settings.write" | "money_movement.payouts.read" | "money_movement.payouts.write" | "money_movement.platform_fees.read" | "payments.disputes.read" | "payments.disputes.write" | "payments.payment_intents.read" | "payments.payment_intents.write" | "payments.payment_method_domains.read" | "payments.payment_method_domains.write" | "payments.payment_methods.read" | "payments.payment_methods.write" | "payments.readers.read" | "payments.readers.write" | "reports.read" | "reports.write" | "risk.controls.write" | "risk.read" | "risk.reviews.write" | "settings.read" | "settings.write" | "webhooks.read" | "webhooks.write")[];
+  scopes?: ("accounts.api_keys.read" | "accounts.api_keys.write" | "accounts.devices.read" | "accounts.devices.write" | "accounts.workload_identities.read" | "accounts.workload_identities.write" | "analytics.read" | "checkouts.checkout_sessions.read" | "checkouts.checkout_sessions.write" | "checkouts.payment_links.read" | "checkouts.payment_links.write" | "checkouts.shops.read" | "checkouts.shops.write" | "commerce.bundles.read" | "commerce.bundles.write" | "commerce.catalog.read" | "commerce.catalog.write" | "commerce.credit_notes.read" | "commerce.credit_notes.write" | "commerce.delivery.read" | "commerce.delivery.write" | "commerce.gift_cards.adjustments.write" | "commerce.gift_cards.read" | "commerce.gift_cards.redemptions.write" | "commerce.gift_cards.secrets.write" | "commerce.gift_cards.write" | "commerce.inventory.allocation.write" | "commerce.inventory.policies.write" | "commerce.inventory.read" | "commerce.inventory.write" | "commerce.invoices.read" | "commerce.invoices.write" | "commerce.license_keys.read" | "commerce.license_keys.secrets.write" | "commerce.license_keys.write" | "commerce.loyalty.points.write" | "commerce.loyalty.read" | "commerce.loyalty.write" | "commerce.orders.read" | "commerce.orders.write" | "commerce.products.read" | "commerce.products.write" | "commerce.promotions.read" | "commerce.promotions.write" | "commerce.quotes.read" | "commerce.quotes.write" | "commerce.refunds.read" | "commerce.refunds.tax_overrides.write" | "commerce.refunds.write" | "commerce.returns.operations.write" | "commerce.returns.policies.write" | "commerce.returns.read" | "commerce.returns.reasons.write" | "commerce.returns.resolutions.write" | "commerce.returns.write" | "commerce.subscription_plans.read" | "commerce.subscription_plans.write" | "commerce.subscriptions.read" | "commerce.subscriptions.write" | "commerce.tickets.read" | "commerce.tickets.write" | "customers.read" | "customers.sessions.write" | "customers.write" | "developer.merchant_signups.read" | "developer.merchant_signups.write" | "developer.partner_apps.read" | "developer.partner_apps.write" | "developer.request_logs.read" | "developer.request_logs.self.read" | "developer.resource_timelines.read" | "developer.sandboxes.read" | "developer.sandboxes.write" | "developer.test_clocks.read" | "developer.test_clocks.write" | "merchant_billing.read" | "merchants.account_sessions.write" | "merchants.locations.read" | "merchants.locations.write" | "merchants.onboarding.read" | "merchants.onboarding.write" | "merchants.profile.read" | "merchants.profile.write" | "money_movement.balance_transactions.read" | "money_movement.balances.read" | "money_movement.payment_splits.read" | "money_movement.payout_settings.read" | "money_movement.payout_settings.write" | "money_movement.payouts.read" | "money_movement.payouts.write" | "money_movement.platform_fees.read" | "payments.disputes.read" | "payments.disputes.write" | "payments.payment_intents.read" | "payments.payment_intents.write" | "payments.payment_method_domains.read" | "payments.payment_method_domains.write" | "payments.payment_methods.read" | "payments.payment_methods.write" | "payments.readers.read" | "payments.readers.write" | "reports.read" | "reports.write" | "risk.controls.write" | "risk.read" | "risk.reviews.write" | "settings.read" | "settings.write" | "webhooks.read" | "webhooks.write")[];
 }) & ({
   scopes?: never;
 });
@@ -7092,7 +7381,7 @@ export type CreateAPIKeyRequestRestricted = {
   /** Public ID of the sandbox the new test key is bound to. A live credential or a user session sends it to create a test key in that sandbox, and omits it for a live key. A sandbox-bound credential, such as a test key, may name only its own sandbox and gets a test key there either way; any other sandbox returns 404. A Dashboard or onboarding session may name any of the merchant's active sandboxes, and an onboarding session must send it: its first key goes to default_sandbox_id. Storage generation IDs are never accepted. */
   sandbox_id?: string;
   /** The scopes to grant. Required only with access restricted; forbidden with full or read_only. For a test key, use only scopes whose key_modes includes test in x-flint-scopes. The developer.sandboxes.read and developer.sandboxes.write scopes are valid on test keys; developer.partner_apps.read and developer.partner_apps.write are live-only. */
-  scopes: ("accounts.api_keys.read" | "accounts.api_keys.write" | "accounts.devices.read" | "accounts.devices.write" | "accounts.workload_identities.read" | "accounts.workload_identities.write" | "analytics.read" | "checkouts.checkout_sessions.read" | "checkouts.checkout_sessions.write" | "checkouts.payment_links.read" | "checkouts.payment_links.write" | "checkouts.shops.read" | "checkouts.shops.write" | "commerce.bundles.read" | "commerce.bundles.write" | "commerce.catalog.read" | "commerce.catalog.write" | "commerce.credit_notes.read" | "commerce.credit_notes.write" | "commerce.delivery.read" | "commerce.delivery.write" | "commerce.gift_cards.adjustments.write" | "commerce.gift_cards.read" | "commerce.gift_cards.redemptions.write" | "commerce.gift_cards.secrets.write" | "commerce.gift_cards.write" | "commerce.inventory.allocation.write" | "commerce.inventory.policies.write" | "commerce.inventory.read" | "commerce.inventory.write" | "commerce.invoices.read" | "commerce.invoices.write" | "commerce.license_keys.read" | "commerce.license_keys.secrets.write" | "commerce.license_keys.write" | "commerce.loyalty.points.write" | "commerce.loyalty.read" | "commerce.loyalty.write" | "commerce.orders.read" | "commerce.orders.write" | "commerce.products.read" | "commerce.products.write" | "commerce.promotions.read" | "commerce.promotions.write" | "commerce.refunds.read" | "commerce.refunds.tax_overrides.write" | "commerce.refunds.write" | "commerce.returns.operations.write" | "commerce.returns.policies.write" | "commerce.returns.read" | "commerce.returns.reasons.write" | "commerce.returns.resolutions.write" | "commerce.returns.write" | "commerce.subscription_plans.read" | "commerce.subscription_plans.write" | "commerce.subscriptions.read" | "commerce.subscriptions.write" | "commerce.tickets.read" | "commerce.tickets.write" | "customers.read" | "customers.sessions.write" | "customers.write" | "developer.merchant_signups.read" | "developer.merchant_signups.write" | "developer.partner_apps.read" | "developer.partner_apps.write" | "developer.request_logs.read" | "developer.request_logs.self.read" | "developer.resource_timelines.read" | "developer.sandboxes.read" | "developer.sandboxes.write" | "developer.test_clocks.read" | "developer.test_clocks.write" | "merchant_billing.read" | "merchants.account_sessions.write" | "merchants.locations.read" | "merchants.locations.write" | "merchants.onboarding.read" | "merchants.onboarding.write" | "merchants.profile.read" | "merchants.profile.write" | "money_movement.balance_transactions.read" | "money_movement.balances.read" | "money_movement.payment_splits.read" | "money_movement.payout_settings.read" | "money_movement.payout_settings.write" | "money_movement.payouts.read" | "money_movement.payouts.write" | "money_movement.platform_fees.read" | "payments.disputes.read" | "payments.disputes.write" | "payments.payment_intents.read" | "payments.payment_intents.write" | "payments.payment_method_domains.read" | "payments.payment_method_domains.write" | "payments.payment_methods.read" | "payments.payment_methods.write" | "payments.readers.read" | "payments.readers.write" | "reports.read" | "reports.write" | "risk.controls.write" | "risk.read" | "risk.reviews.write" | "settings.read" | "settings.write" | "webhooks.read" | "webhooks.write")[];
+  scopes: ("accounts.api_keys.read" | "accounts.api_keys.write" | "accounts.devices.read" | "accounts.devices.write" | "accounts.workload_identities.read" | "accounts.workload_identities.write" | "analytics.read" | "checkouts.checkout_sessions.read" | "checkouts.checkout_sessions.write" | "checkouts.payment_links.read" | "checkouts.payment_links.write" | "checkouts.shops.read" | "checkouts.shops.write" | "commerce.bundles.read" | "commerce.bundles.write" | "commerce.catalog.read" | "commerce.catalog.write" | "commerce.credit_notes.read" | "commerce.credit_notes.write" | "commerce.delivery.read" | "commerce.delivery.write" | "commerce.gift_cards.adjustments.write" | "commerce.gift_cards.read" | "commerce.gift_cards.redemptions.write" | "commerce.gift_cards.secrets.write" | "commerce.gift_cards.write" | "commerce.inventory.allocation.write" | "commerce.inventory.policies.write" | "commerce.inventory.read" | "commerce.inventory.write" | "commerce.invoices.read" | "commerce.invoices.write" | "commerce.license_keys.read" | "commerce.license_keys.secrets.write" | "commerce.license_keys.write" | "commerce.loyalty.points.write" | "commerce.loyalty.read" | "commerce.loyalty.write" | "commerce.orders.read" | "commerce.orders.write" | "commerce.products.read" | "commerce.products.write" | "commerce.promotions.read" | "commerce.promotions.write" | "commerce.quotes.read" | "commerce.quotes.write" | "commerce.refunds.read" | "commerce.refunds.tax_overrides.write" | "commerce.refunds.write" | "commerce.returns.operations.write" | "commerce.returns.policies.write" | "commerce.returns.read" | "commerce.returns.reasons.write" | "commerce.returns.resolutions.write" | "commerce.returns.write" | "commerce.subscription_plans.read" | "commerce.subscription_plans.write" | "commerce.subscriptions.read" | "commerce.subscriptions.write" | "commerce.tickets.read" | "commerce.tickets.write" | "customers.read" | "customers.sessions.write" | "customers.write" | "developer.merchant_signups.read" | "developer.merchant_signups.write" | "developer.partner_apps.read" | "developer.partner_apps.write" | "developer.request_logs.read" | "developer.request_logs.self.read" | "developer.resource_timelines.read" | "developer.sandboxes.read" | "developer.sandboxes.write" | "developer.test_clocks.read" | "developer.test_clocks.write" | "merchant_billing.read" | "merchants.account_sessions.write" | "merchants.locations.read" | "merchants.locations.write" | "merchants.onboarding.read" | "merchants.onboarding.write" | "merchants.profile.read" | "merchants.profile.write" | "money_movement.balance_transactions.read" | "money_movement.balances.read" | "money_movement.payment_splits.read" | "money_movement.payout_settings.read" | "money_movement.payout_settings.write" | "money_movement.payouts.read" | "money_movement.payouts.write" | "money_movement.platform_fees.read" | "payments.disputes.read" | "payments.disputes.write" | "payments.payment_intents.read" | "payments.payment_intents.write" | "payments.payment_method_domains.read" | "payments.payment_method_domains.write" | "payments.payment_methods.read" | "payments.payment_methods.write" | "payments.readers.read" | "payments.readers.write" | "reports.read" | "reports.write" | "risk.controls.write" | "risk.read" | "risk.reviews.write" | "settings.read" | "settings.write" | "webhooks.read" | "webhooks.write")[];
 };
 /** A response containing `APIKeyWithSecret` data. */
 export type CreateAPIKeyResponse = {
@@ -10571,6 +10860,55 @@ export type CreatePromotionRequest = {
   /** Lifecycle status. Defaults to active; send inactive to create a promotion that is switched off. */
   status?: "active" | "inactive";
 };
+/** The request body for: Create a quote. */
+export type CreateQuoteRequest = {
+  /** Note visible to the buyer. Send null to clear it. Surrounding whitespace is trimmed before length validation. A supplied value cannot be blank; use null where clearing is supported. */
+  buyer_note?: string | null;
+  /** Copy addresses supplied by the seller. Changing customers preserves them unless this field is sent. */
+  cc_emails?: (string)[];
+  /** Charges are owned members. Sending this array on PATCH replaces the collection and requires expected_version. Keep an ID to update a member, omit it to add one, and omit a member to remove it. */
+  charges?: (QuoteChargeWrite)[];
+  /** How payment will be collected on the resulting invoice. */
+  collection?: InvoiceCollectionInput;
+  /** Customer the quote is for. */
+  customer_id: string;
+  /** Address and recipient supplied by the seller. Changing customers preserves it unless this field is sent. */
+  delivery_destination?: OrderDeliveryDestinationInput | null;
+  /** Send null to clear it. */
+  delivery_terms?: "included" | "billed_separately" | null | null;
+  /** Discounts are owned members. Sending this array on PATCH replaces the collection and requires expected_version. Keep an ID to update a member, omit it to add one, and omit a member to remove it. */
+  discounts?: (QuoteDiscountWrite)[];
+  /** RFC3339 timestamp. Send null to clear it. */
+  expires_at?: string | null;
+  /** Caller-owned identifier for this resource in an external system. Send null to clear it. */
+  external_reference_id?: string | null;
+  /** Terms and fine print. Send null to clear it. */
+  footer?: string | null;
+  /** Note for the seller's team. Send null to clear it. Surrounding whitespace is trimmed before length validation. A supplied value cannot be blank; use null where clearing is supported. */
+  internal_note?: string | null;
+  /** How Flint selects a location for tracked stock. */
+  inventory_routing_source?: InventoryRoutingSourceInput | null;
+  /** The estimated minimum and maximum lead time. */
+  lead_time?: QuoteLeadTimeForRequest | null;
+  /** Line items are owned members. Sending this array on PATCH replaces the collection and requires expected_version. Keep an ID to update a member, omit it to add one, and omit a member to remove it. */
+  line_items: (QuoteLineWrite)[];
+  /** Message to the buyer. Send null to clear it. */
+  memo?: string | null;
+  /** Caller-owned key-value data. See `MetadataInput` for key, value, and size rules. */
+  metadata?: MetadataInputForRequest;
+  /** How the invoice's due date is set. */
+  payment_due?: InvoicePaymentDueInput;
+  /** Purchase order number. Send null to clear it. */
+  po_number?: string | null;
+  /** Email address for the quote. When omitted on create or when changing to a different customer, Flint uses that customer’s email or null if they have none. An explicit email or null takes precedence. The local part before @ must be at most 64 octets (UTF-8 bytes). */
+  recipient_email?: string | null;
+  /** Printed reference. Send null to clear it. */
+  reference?: string | null;
+  /** Schedule entries are owned members. Sending this array on PATCH replaces the collection and requires expected_version. Keep an ID to update a member, omit it to add one, and omit a member to remove it. */
+  schedule_entries?: (QuoteScheduleWrite)[];
+  /** Tax settings or tax classification for this object. */
+  tax?: OrderTaxInput | null;
+};
 /** A reader registration selected by type. */
 export type CreateReaderRequest = CreateSmartReaderRequest | CreateTapToPayReaderRequest;
 /** The `receivables_aging_v1` variant of `CreateReportRequest`. */
@@ -11384,7 +11722,7 @@ export type CreateSandboxRequest = ({
   /** Name of the new sandbox. Required. Surrounding whitespace is trimmed before length validation. A supplied value cannot be blank; use null where clearing is supported. */
   name: string;
   /** The scopes to grant. Required only with access restricted; forbidden with full or read_only. For a test key, use only scopes whose key_modes includes test in x-flint-scopes. The developer.sandboxes.read and developer.sandboxes.write scopes are valid on test keys; developer.partner_apps.read and developer.partner_apps.write are live-only. */
-  scopes?: ("accounts.api_keys.read" | "accounts.api_keys.write" | "accounts.devices.read" | "accounts.devices.write" | "accounts.workload_identities.read" | "accounts.workload_identities.write" | "analytics.read" | "checkouts.checkout_sessions.read" | "checkouts.checkout_sessions.write" | "checkouts.payment_links.read" | "checkouts.payment_links.write" | "checkouts.shops.read" | "checkouts.shops.write" | "commerce.bundles.read" | "commerce.bundles.write" | "commerce.catalog.read" | "commerce.catalog.write" | "commerce.credit_notes.read" | "commerce.credit_notes.write" | "commerce.delivery.read" | "commerce.delivery.write" | "commerce.gift_cards.adjustments.write" | "commerce.gift_cards.read" | "commerce.gift_cards.redemptions.write" | "commerce.gift_cards.secrets.write" | "commerce.gift_cards.write" | "commerce.inventory.allocation.write" | "commerce.inventory.policies.write" | "commerce.inventory.read" | "commerce.inventory.write" | "commerce.invoices.read" | "commerce.invoices.write" | "commerce.license_keys.read" | "commerce.license_keys.secrets.write" | "commerce.license_keys.write" | "commerce.loyalty.points.write" | "commerce.loyalty.read" | "commerce.loyalty.write" | "commerce.orders.read" | "commerce.orders.write" | "commerce.products.read" | "commerce.products.write" | "commerce.promotions.read" | "commerce.promotions.write" | "commerce.refunds.read" | "commerce.refunds.tax_overrides.write" | "commerce.refunds.write" | "commerce.returns.operations.write" | "commerce.returns.policies.write" | "commerce.returns.read" | "commerce.returns.reasons.write" | "commerce.returns.resolutions.write" | "commerce.returns.write" | "commerce.subscription_plans.read" | "commerce.subscription_plans.write" | "commerce.subscriptions.read" | "commerce.subscriptions.write" | "commerce.tickets.read" | "commerce.tickets.write" | "customers.read" | "customers.sessions.write" | "customers.write" | "developer.merchant_signups.read" | "developer.merchant_signups.write" | "developer.partner_apps.read" | "developer.partner_apps.write" | "developer.request_logs.read" | "developer.request_logs.self.read" | "developer.resource_timelines.read" | "developer.sandboxes.read" | "developer.sandboxes.write" | "developer.test_clocks.read" | "developer.test_clocks.write" | "merchant_billing.read" | "merchants.account_sessions.write" | "merchants.locations.read" | "merchants.locations.write" | "merchants.onboarding.read" | "merchants.onboarding.write" | "merchants.profile.read" | "merchants.profile.write" | "money_movement.balance_transactions.read" | "money_movement.balances.read" | "money_movement.payment_splits.read" | "money_movement.payout_settings.read" | "money_movement.payout_settings.write" | "money_movement.payouts.read" | "money_movement.payouts.write" | "money_movement.platform_fees.read" | "payments.disputes.read" | "payments.disputes.write" | "payments.payment_intents.read" | "payments.payment_intents.write" | "payments.payment_method_domains.read" | "payments.payment_method_domains.write" | "payments.payment_methods.read" | "payments.payment_methods.write" | "payments.readers.read" | "payments.readers.write" | "reports.read" | "reports.write" | "risk.controls.write" | "risk.read" | "risk.reviews.write" | "settings.read" | "settings.write" | "webhooks.read" | "webhooks.write")[];
+  scopes?: ("accounts.api_keys.read" | "accounts.api_keys.write" | "accounts.devices.read" | "accounts.devices.write" | "accounts.workload_identities.read" | "accounts.workload_identities.write" | "analytics.read" | "checkouts.checkout_sessions.read" | "checkouts.checkout_sessions.write" | "checkouts.payment_links.read" | "checkouts.payment_links.write" | "checkouts.shops.read" | "checkouts.shops.write" | "commerce.bundles.read" | "commerce.bundles.write" | "commerce.catalog.read" | "commerce.catalog.write" | "commerce.credit_notes.read" | "commerce.credit_notes.write" | "commerce.delivery.read" | "commerce.delivery.write" | "commerce.gift_cards.adjustments.write" | "commerce.gift_cards.read" | "commerce.gift_cards.redemptions.write" | "commerce.gift_cards.secrets.write" | "commerce.gift_cards.write" | "commerce.inventory.allocation.write" | "commerce.inventory.policies.write" | "commerce.inventory.read" | "commerce.inventory.write" | "commerce.invoices.read" | "commerce.invoices.write" | "commerce.license_keys.read" | "commerce.license_keys.secrets.write" | "commerce.license_keys.write" | "commerce.loyalty.points.write" | "commerce.loyalty.read" | "commerce.loyalty.write" | "commerce.orders.read" | "commerce.orders.write" | "commerce.products.read" | "commerce.products.write" | "commerce.promotions.read" | "commerce.promotions.write" | "commerce.quotes.read" | "commerce.quotes.write" | "commerce.refunds.read" | "commerce.refunds.tax_overrides.write" | "commerce.refunds.write" | "commerce.returns.operations.write" | "commerce.returns.policies.write" | "commerce.returns.read" | "commerce.returns.reasons.write" | "commerce.returns.resolutions.write" | "commerce.returns.write" | "commerce.subscription_plans.read" | "commerce.subscription_plans.write" | "commerce.subscriptions.read" | "commerce.subscriptions.write" | "commerce.tickets.read" | "commerce.tickets.write" | "customers.read" | "customers.sessions.write" | "customers.write" | "developer.merchant_signups.read" | "developer.merchant_signups.write" | "developer.partner_apps.read" | "developer.partner_apps.write" | "developer.request_logs.read" | "developer.request_logs.self.read" | "developer.resource_timelines.read" | "developer.sandboxes.read" | "developer.sandboxes.write" | "developer.test_clocks.read" | "developer.test_clocks.write" | "merchant_billing.read" | "merchants.account_sessions.write" | "merchants.locations.read" | "merchants.locations.write" | "merchants.onboarding.read" | "merchants.onboarding.write" | "merchants.profile.read" | "merchants.profile.write" | "money_movement.balance_transactions.read" | "money_movement.balances.read" | "money_movement.payment_splits.read" | "money_movement.payout_settings.read" | "money_movement.payout_settings.write" | "money_movement.payouts.read" | "money_movement.payouts.write" | "money_movement.platform_fees.read" | "payments.disputes.read" | "payments.disputes.write" | "payments.payment_intents.read" | "payments.payment_intents.write" | "payments.payment_method_domains.read" | "payments.payment_method_domains.write" | "payments.payment_methods.read" | "payments.payment_methods.write" | "payments.readers.read" | "payments.readers.write" | "reports.read" | "reports.write" | "risk.controls.write" | "risk.read" | "risk.reviews.write" | "settings.read" | "settings.write" | "webhooks.read" | "webhooks.write")[];
   /** Future RFC 3339 timestamp when the issued test key expires. Allowed only with issue_test_key true. Omit for a key that doesn't expire. */
   test_key_expires_at?: string;
   /** Name for the issued test key, 1 to 100 characters. Allowed only with issue_test_key true. Defaults to the sandbox name followed by `Test Key`. */
@@ -11873,7 +12211,7 @@ export type CreateWebhookEndpointRequest = ({
 /** The request body for: Create webhook test event. */
 export type CreateWebhookTestEventRequest = {
   /** Current event type to send. merchant delivers merchant events; partner_app delivers partner lifecycle events; installed_merchants delivers merchant events permitted by the install read scopes. The event catalog lists event_sources for each type. */
-  event_type: "api_key.created" | "api_key.revoked" | "api_key.updated" | "balance.updated" | "balance_transaction.created" | "balance_transaction.updated" | "bundle.archived" | "bundle.created" | "bundle.updated" | "category.created" | "category.deleted" | "category.updated" | "checkout_session.closed" | "checkout_session.created" | "checkout_session.expired" | "checkout_session.invalidated" | "checkout_session.paid" | "checkout_session.partially_paid" | "checkout_session.placed" | "checkout_session.updated" | "credit_note.balance_updated" | "credit_note.created" | "credit_note.issued" | "credit_note.updated" | "credit_note.voided" | "credit_note_allocation.created" | "credit_note_allocation.reversed" | "custom_domain.archived" | "custom_domain.updated" | "customer.created" | "customer.deleted" | "customer.updated" | "customer_deletion_request.completed" | "customer_deletion_request.created" | "customer_deletion_request.failed" | "customer_deletion_request.processing" | "customer_deletion_request.rejected" | "customer_email_preferences.updated" | "delivery_location_set.archived" | "delivery_location_set.created" | "delivery_location_set.updated" | "delivery_method.activated" | "delivery_method.archived" | "delivery_method.created" | "delivery_method.deactivated" | "delivery_method.updated" | "delivery_profile.archived" | "delivery_profile.created" | "delivery_profile.updated" | "delivery_rate_callback.activated" | "delivery_rate_callback.archived" | "delivery_rate_callback.created" | "delivery_rate_callback.deactivated" | "delivery_rate_callback.updated" | "delivery_revocation.created" | "delivery_selection.committed" | "delivery_zone.archived" | "delivery_zone.created" | "delivery_zone.updated" | "dispute.created" | "dispute.inquiry_closed" | "dispute.lost" | "dispute.needs_response" | "dispute.prevented" | "dispute.updated" | "dispute.won" | "environment_grant.created" | "environment_grant.revoked" | "environment_grant.updated" | "fraud_warning.created" | "fraud_warning.updated" | "fulfillment.canceled" | "fulfillment.completed" | "fulfillment.created" | "fulfillment.failed" | "fulfillment.updated" | "fulfillment_event.created" | "gift_card.created" | "gift_card.updated" | "gift_card_import_allowance.canceled" | "gift_card_import_allowance.created" | "gift_card_import_allowance.expired" | "gift_card_import_allowance.used_up" | "gift_card_load.created" | "gift_card_load.updated" | "gift_card_notification.created" | "gift_card_notification.updated" | "gift_card_redemption.created" | "gift_card_redemption.updated" | "gift_card_transaction.created" | "import.canceled" | "import.completed" | "inventory_count.applied" | "inventory_count.updated" | "inventory_level.shortage_detected" | "inventory_level.updated" | "inventory_receipt.created" | "inventory_reservation.action_required" | "inventory_reservation.at_risk" | "inventory_reservation.closed" | "inventory_reservation.committed" | "inventory_reservation.consumed" | "inventory_reservation.created" | "inventory_reservation.hold_expired" | "inventory_reservation.released" | "inventory_reservation.updated" | "inventory_transfer.closed" | "inventory_transfer.departed" | "inventory_transfer.lost" | "inventory_transfer.received" | "inventory_transfer.returned" | "inventory_transfer.updated" | "invoice.collection_block_resolved" | "invoice.collection_blocked" | "invoice.created" | "invoice.credited" | "invoice.issue_failed" | "invoice.issued" | "invoice.late_fee_assessed" | "invoice.late_fee_due" | "invoice.late_fee_waived" | "invoice.marked_uncollectible" | "invoice.overdue" | "invoice.paid" | "invoice.partially_paid" | "invoice.partially_refunded" | "invoice.refunded" | "invoice.reminder_due" | "invoice.reopened" | "invoice.sent" | "invoice.updated" | "invoice.voided" | "invoice_delivery_attempt.failed" | "invoice_delivery_attempt.sent" | "invoice_delivery_attempt.suppressed" | "invoice_manual_payment.created" | "invoice_manual_payment.reversed" | "invoice_payment_attempt.canceled" | "invoice_payment_attempt.expired" | "invoice_payment_attempt.failed" | "invoice_payment_attempt.processing" | "invoice_payment_attempt.succeeded" | "license_key.created" | "license_key.disabled" | "license_key.expired" | "license_key.updated" | "license_key_activation.created" | "license_key_activation.released" | "license_key_pool.archived" | "license_key_pool.created" | "license_key_pool.low_stock" | "license_key_pool.out_of_stock" | "license_key_pool.updated" | "loyalty_account.archived" | "loyalty_account.created" | "loyalty_account.updated" | "loyalty_program.archived" | "loyalty_program.created" | "loyalty_program.updated" | "loyalty_reward.archived" | "loyalty_reward.created" | "loyalty_reward.updated" | "loyalty_transaction.created" | "merchant.readiness_updated" | "merchant.updated" | "merchant_billing_balance.updated" | "merchant_billing_invoice.issued" | "merchant_billing_invoice.updated" | "modifier_group.archived" | "modifier_group.created" | "modifier_group.updated" | "modifier_set.archived" | "modifier_set.created" | "modifier_set.updated" | "order.closed" | "order.created" | "order.inventory_exception_created" | "order.inventory_exception_resolved" | "order.paid" | "order.partially_paid" | "order.partially_refunded" | "order.placed_on_account" | "order.refunded" | "order.updated" | "order_edit.canceled" | "order_edit.completed" | "order_edit.created" | "order_edit.updated" | "package.created" | "package.updated" | "partner_app.platform_approved" | "partner_app.platform_limited" | "partner_app.platform_rejected" | "partner_app.updated" | "partner_app_install.created" | "partner_app_install.permissions_updated" | "partner_app_install.revoked" | "partner_app_install.updated" | "payment_intent.authorization_expiring" | "payment_intent.canceled" | "payment_intent.created" | "payment_intent.expired" | "payment_intent.fulfillment_hold_updated" | "payment_intent.payment_failed" | "payment_intent.processing" | "payment_intent.requires_action" | "payment_intent.requires_capture" | "payment_intent.succeeded" | "payment_intent.updated" | "payment_link.created" | "payment_link.updated" | "payment_method.activated" | "payment_method.archived" | "payment_method.failed" | "payment_method.updated" | "payment_review.closed" | "payment_review.opened" | "payment_review.reopened" | "payment_split.canceled" | "payment_split.created" | "payment_split.failed" | "payment_split.succeeded" | "payment_split.updated" | "payout.canceled" | "payout.created" | "payout.failed" | "payout.reversed" | "payout.succeeded" | "payout.updated" | "payout_destination.archived" | "payout_destination.created" | "payout_destination.disabled" | "payout_destination.updated" | "payout_settings.updated" | "platform_fee.canceled" | "platform_fee.created" | "platform_fee.succeeded" | "platform_fee.updated" | "platform_fee_payout.created" | "platform_fee_payout.failed" | "platform_fee_payout.succeeded" | "price_list.archived" | "price_list.created" | "price_list.updated" | "product.archived" | "product.created" | "product.updated" | "product_variant.archived" | "product_variant.created" | "product_variant.updated" | "promotion.archived" | "promotion.created" | "promotion.updated" | "promotion_code.archived" | "promotion_code.created" | "promotion_code.updated" | "reader.archived" | "reader.created" | "reader.updated" | "refund.created" | "refund.failed" | "refund.partially_succeeded" | "refund.succeeded" | "refund.updated" | "report.failed" | "report.succeeded" | "return.canceled" | "return.completed" | "return.created" | "return.decision_recorded" | "return.reopened" | "return.updated" | "return_disposition.created" | "return_disposition.updated" | "return_inspection.acceptance_decided" | "return_inspection.created" | "return_inspection.superseded" | "return_receipt.created" | "return_receipt.superseded" | "return_receipt.verified" | "return_resolution.created" | "return_resolution.updated" | "shipment.created" | "shipment.updated" | "shop.archived" | "shop.created" | "shop.updated" | "subscription.activated" | "subscription.canceled" | "subscription.cancellation_scheduled" | "subscription.created" | "subscription.cycle_skipped" | "subscription.delivery_action_required" | "subscription.delivery_pause_upcoming" | "subscription.delivery_updated" | "subscription.dunning_exhausted" | "subscription.end_upcoming" | "subscription.past_due" | "subscription.paused" | "subscription.payment_succeeded" | "subscription.plan_change_canceled" | "subscription.plan_change_scheduled" | "subscription.plan_changed" | "subscription.reactivated" | "subscription.renewal_upcoming" | "subscription.resumed" | "subscription.trial_ending" | "subscription.updated" | "subscription_delivery_migration.completed" | "subscription_payment_retry.created" | "subscription_payment_retry.failed" | "subscription_payment_retry.succeeded" | "tax_calculation_callback.activated" | "tax_calculation_callback.archived" | "tax_calculation_callback.created" | "tax_calculation_callback.deactivated" | "tax_calculation_callback.updated" | "tax_connection.updated" | "test_clock.advancing" | "test_clock.archived" | "test_clock.created" | "test_clock.failed" | "test_clock.ready" | "ticket.checked_in" | "ticket.created" | "ticket.updated" | "ticket.voided";
+  event_type: "api_key.created" | "api_key.revoked" | "api_key.updated" | "balance.updated" | "balance_transaction.created" | "balance_transaction.updated" | "bundle.archived" | "bundle.created" | "bundle.updated" | "category.created" | "category.deleted" | "category.updated" | "checkout_session.closed" | "checkout_session.created" | "checkout_session.expired" | "checkout_session.invalidated" | "checkout_session.paid" | "checkout_session.partially_paid" | "checkout_session.placed" | "checkout_session.updated" | "credit_note.balance_updated" | "credit_note.created" | "credit_note.issued" | "credit_note.updated" | "credit_note.voided" | "credit_note_allocation.created" | "credit_note_allocation.reversed" | "custom_domain.archived" | "custom_domain.updated" | "customer.created" | "customer.deleted" | "customer.updated" | "customer_deletion_request.completed" | "customer_deletion_request.created" | "customer_deletion_request.failed" | "customer_deletion_request.processing" | "customer_deletion_request.rejected" | "customer_email_preferences.updated" | "delivery_location_set.archived" | "delivery_location_set.created" | "delivery_location_set.updated" | "delivery_method.activated" | "delivery_method.archived" | "delivery_method.created" | "delivery_method.deactivated" | "delivery_method.updated" | "delivery_profile.archived" | "delivery_profile.created" | "delivery_profile.updated" | "delivery_rate_callback.activated" | "delivery_rate_callback.archived" | "delivery_rate_callback.created" | "delivery_rate_callback.deactivated" | "delivery_rate_callback.updated" | "delivery_revocation.created" | "delivery_selection.committed" | "delivery_zone.archived" | "delivery_zone.created" | "delivery_zone.updated" | "dispute.created" | "dispute.inquiry_closed" | "dispute.lost" | "dispute.needs_response" | "dispute.prevented" | "dispute.updated" | "dispute.won" | "environment_grant.created" | "environment_grant.revoked" | "environment_grant.updated" | "fraud_warning.created" | "fraud_warning.updated" | "fulfillment.canceled" | "fulfillment.completed" | "fulfillment.created" | "fulfillment.failed" | "fulfillment.updated" | "fulfillment_event.created" | "gift_card.created" | "gift_card.updated" | "gift_card_import_allowance.canceled" | "gift_card_import_allowance.created" | "gift_card_import_allowance.expired" | "gift_card_import_allowance.used_up" | "gift_card_load.created" | "gift_card_load.updated" | "gift_card_notification.created" | "gift_card_notification.updated" | "gift_card_redemption.created" | "gift_card_redemption.updated" | "gift_card_transaction.created" | "import.canceled" | "import.completed" | "inventory_count.applied" | "inventory_count.updated" | "inventory_level.shortage_detected" | "inventory_level.updated" | "inventory_receipt.created" | "inventory_reservation.action_required" | "inventory_reservation.at_risk" | "inventory_reservation.closed" | "inventory_reservation.committed" | "inventory_reservation.consumed" | "inventory_reservation.created" | "inventory_reservation.hold_expired" | "inventory_reservation.released" | "inventory_reservation.updated" | "inventory_transfer.closed" | "inventory_transfer.departed" | "inventory_transfer.lost" | "inventory_transfer.received" | "inventory_transfer.returned" | "inventory_transfer.updated" | "invoice.collection_block_resolved" | "invoice.collection_blocked" | "invoice.created" | "invoice.credited" | "invoice.issue_failed" | "invoice.issued" | "invoice.late_fee_assessed" | "invoice.late_fee_due" | "invoice.late_fee_waived" | "invoice.marked_uncollectible" | "invoice.overdue" | "invoice.paid" | "invoice.partially_paid" | "invoice.partially_refunded" | "invoice.payment_requested" | "invoice.refunded" | "invoice.reminder_due" | "invoice.reopened" | "invoice.sent" | "invoice.updated" | "invoice.voided" | "invoice_delivery_attempt.failed" | "invoice_delivery_attempt.sent" | "invoice_delivery_attempt.suppressed" | "invoice_manual_payment.created" | "invoice_manual_payment.reversed" | "invoice_payment_attempt.canceled" | "invoice_payment_attempt.expired" | "invoice_payment_attempt.failed" | "invoice_payment_attempt.processing" | "invoice_payment_attempt.succeeded" | "license_key.created" | "license_key.disabled" | "license_key.expired" | "license_key.updated" | "license_key_activation.created" | "license_key_activation.released" | "license_key_pool.archived" | "license_key_pool.created" | "license_key_pool.low_stock" | "license_key_pool.out_of_stock" | "license_key_pool.updated" | "loyalty_account.archived" | "loyalty_account.created" | "loyalty_account.updated" | "loyalty_program.archived" | "loyalty_program.created" | "loyalty_program.updated" | "loyalty_reward.archived" | "loyalty_reward.created" | "loyalty_reward.updated" | "loyalty_transaction.created" | "merchant.readiness_updated" | "merchant.updated" | "merchant_billing_balance.updated" | "merchant_billing_invoice.issued" | "merchant_billing_invoice.updated" | "modifier_group.archived" | "modifier_group.created" | "modifier_group.updated" | "modifier_set.archived" | "modifier_set.created" | "modifier_set.updated" | "order.closed" | "order.created" | "order.inventory_exception_created" | "order.inventory_exception_resolved" | "order.paid" | "order.partially_paid" | "order.partially_refunded" | "order.placed_on_account" | "order.refunded" | "order.updated" | "order_edit.canceled" | "order_edit.completed" | "order_edit.created" | "order_edit.updated" | "package.created" | "package.updated" | "partner_app.platform_approved" | "partner_app.platform_limited" | "partner_app.platform_rejected" | "partner_app.updated" | "partner_app_install.created" | "partner_app_install.permissions_updated" | "partner_app_install.revoked" | "partner_app_install.updated" | "payment_intent.authorization_expiring" | "payment_intent.canceled" | "payment_intent.created" | "payment_intent.expired" | "payment_intent.fulfillment_hold_updated" | "payment_intent.payment_failed" | "payment_intent.processing" | "payment_intent.requires_action" | "payment_intent.requires_capture" | "payment_intent.succeeded" | "payment_intent.updated" | "payment_link.created" | "payment_link.updated" | "payment_method.activated" | "payment_method.archived" | "payment_method.failed" | "payment_method.updated" | "payment_review.closed" | "payment_review.opened" | "payment_review.reopened" | "payment_split.canceled" | "payment_split.created" | "payment_split.failed" | "payment_split.succeeded" | "payment_split.updated" | "payout.canceled" | "payout.created" | "payout.failed" | "payout.reversed" | "payout.succeeded" | "payout.updated" | "payout_destination.archived" | "payout_destination.created" | "payout_destination.disabled" | "payout_destination.updated" | "payout_settings.updated" | "platform_fee.canceled" | "platform_fee.created" | "platform_fee.succeeded" | "platform_fee.updated" | "platform_fee_payout.created" | "platform_fee_payout.failed" | "platform_fee_payout.succeeded" | "price_list.archived" | "price_list.created" | "price_list.updated" | "product.archived" | "product.created" | "product.updated" | "product_variant.archived" | "product_variant.created" | "product_variant.updated" | "promotion.archived" | "promotion.created" | "promotion.updated" | "promotion_code.archived" | "promotion_code.created" | "promotion_code.updated" | "quote.accepted" | "quote.canceled" | "quote.changes_requested" | "quote.created" | "quote.declined" | "quote.expired" | "quote.sent" | "quote.updated" | "reader.archived" | "reader.created" | "reader.updated" | "refund.created" | "refund.failed" | "refund.partially_succeeded" | "refund.succeeded" | "refund.updated" | "report.failed" | "report.succeeded" | "return.canceled" | "return.completed" | "return.created" | "return.decision_recorded" | "return.reopened" | "return.updated" | "return_disposition.created" | "return_disposition.updated" | "return_inspection.acceptance_decided" | "return_inspection.created" | "return_inspection.superseded" | "return_receipt.created" | "return_receipt.superseded" | "return_receipt.verified" | "return_resolution.created" | "return_resolution.updated" | "shipment.created" | "shipment.updated" | "shop.archived" | "shop.created" | "shop.updated" | "subscription.activated" | "subscription.canceled" | "subscription.cancellation_scheduled" | "subscription.created" | "subscription.cycle_skipped" | "subscription.delivery_action_required" | "subscription.delivery_pause_upcoming" | "subscription.delivery_updated" | "subscription.dunning_exhausted" | "subscription.end_upcoming" | "subscription.past_due" | "subscription.paused" | "subscription.payment_succeeded" | "subscription.plan_change_canceled" | "subscription.plan_change_scheduled" | "subscription.plan_changed" | "subscription.reactivated" | "subscription.renewal_upcoming" | "subscription.resumed" | "subscription.trial_ending" | "subscription.updated" | "subscription_delivery_migration.completed" | "subscription_payment_retry.created" | "subscription_payment_retry.failed" | "subscription_payment_retry.succeeded" | "tax_calculation_callback.activated" | "tax_calculation_callback.archived" | "tax_calculation_callback.created" | "tax_calculation_callback.deactivated" | "tax_calculation_callback.updated" | "tax_connection.updated" | "test_clock.advancing" | "test_clock.archived" | "test_clock.created" | "test_clock.failed" | "test_clock.ready" | "ticket.checked_in" | "ticket.created" | "ticket.updated" | "ticket.voided";
 };
 /** The request body for: Create a workload identity. */
 export type CreateWorkloadIdentityRequest = {
@@ -11886,7 +12224,7 @@ export type CreateWorkloadIdentityRequest = {
   /** A label that helps you tell workload identities apart, 1 to 100 characters. Surrounding whitespace is trimmed before length validation. A supplied value cannot be blank; use null where clearing is supported. */
   name: string;
   /** Complete scope set to grant. A Dashboard session needs fresh verification to grant scopes outside this list: commerce.products.read, commerce.subscription_plans.read, commerce.bundles.read, commerce.catalog.read. API credentials may grant only scopes they hold in the same environment. Among API credentials, only full-access keys may grant these scopes: accounts.api_keys.write, commerce.gift_cards.secrets.write, accounts.workload_identities.write, commerce.license_keys.secrets.write. */
-  scopes: ("accounts.api_keys.read" | "accounts.api_keys.write" | "accounts.devices.read" | "accounts.devices.write" | "accounts.workload_identities.read" | "accounts.workload_identities.write" | "analytics.read" | "checkouts.checkout_sessions.read" | "checkouts.checkout_sessions.write" | "checkouts.payment_links.read" | "checkouts.payment_links.write" | "checkouts.shops.read" | "checkouts.shops.write" | "commerce.bundles.read" | "commerce.bundles.write" | "commerce.catalog.read" | "commerce.catalog.write" | "commerce.credit_notes.read" | "commerce.credit_notes.write" | "commerce.delivery.read" | "commerce.delivery.write" | "commerce.gift_cards.adjustments.write" | "commerce.gift_cards.read" | "commerce.gift_cards.redemptions.write" | "commerce.gift_cards.secrets.write" | "commerce.gift_cards.write" | "commerce.inventory.allocation.write" | "commerce.inventory.policies.write" | "commerce.inventory.read" | "commerce.inventory.write" | "commerce.invoices.read" | "commerce.invoices.write" | "commerce.license_keys.read" | "commerce.license_keys.secrets.write" | "commerce.license_keys.write" | "commerce.loyalty.points.write" | "commerce.loyalty.read" | "commerce.loyalty.write" | "commerce.orders.read" | "commerce.orders.write" | "commerce.products.read" | "commerce.products.write" | "commerce.promotions.read" | "commerce.promotions.write" | "commerce.refunds.read" | "commerce.refunds.tax_overrides.write" | "commerce.refunds.write" | "commerce.returns.operations.write" | "commerce.returns.policies.write" | "commerce.returns.read" | "commerce.returns.reasons.write" | "commerce.returns.resolutions.write" | "commerce.returns.write" | "commerce.subscription_plans.read" | "commerce.subscription_plans.write" | "commerce.subscriptions.read" | "commerce.subscriptions.write" | "commerce.tickets.read" | "commerce.tickets.write" | "customers.read" | "customers.sessions.write" | "customers.write" | "developer.merchant_signups.read" | "developer.merchant_signups.write" | "developer.partner_apps.read" | "developer.partner_apps.write" | "developer.request_logs.read" | "developer.request_logs.self.read" | "developer.resource_timelines.read" | "developer.sandboxes.read" | "developer.sandboxes.write" | "developer.test_clocks.read" | "developer.test_clocks.write" | "merchant_billing.read" | "merchants.account_sessions.write" | "merchants.locations.read" | "merchants.locations.write" | "merchants.onboarding.read" | "merchants.onboarding.write" | "merchants.profile.read" | "merchants.profile.write" | "money_movement.balance_transactions.read" | "money_movement.balances.read" | "money_movement.payment_splits.read" | "money_movement.payout_settings.read" | "money_movement.payout_settings.write" | "money_movement.payouts.read" | "money_movement.payouts.write" | "money_movement.platform_fees.read" | "payments.disputes.read" | "payments.disputes.write" | "payments.payment_intents.read" | "payments.payment_intents.write" | "payments.payment_method_domains.read" | "payments.payment_method_domains.write" | "payments.payment_methods.read" | "payments.payment_methods.write" | "payments.readers.read" | "payments.readers.write" | "reports.read" | "reports.write" | "risk.controls.write" | "risk.read" | "risk.reviews.write" | "settings.read" | "settings.write" | "webhooks.read" | "webhooks.write")[];
+  scopes: ("accounts.api_keys.read" | "accounts.api_keys.write" | "accounts.devices.read" | "accounts.devices.write" | "accounts.workload_identities.read" | "accounts.workload_identities.write" | "analytics.read" | "checkouts.checkout_sessions.read" | "checkouts.checkout_sessions.write" | "checkouts.payment_links.read" | "checkouts.payment_links.write" | "checkouts.shops.read" | "checkouts.shops.write" | "commerce.bundles.read" | "commerce.bundles.write" | "commerce.catalog.read" | "commerce.catalog.write" | "commerce.credit_notes.read" | "commerce.credit_notes.write" | "commerce.delivery.read" | "commerce.delivery.write" | "commerce.gift_cards.adjustments.write" | "commerce.gift_cards.read" | "commerce.gift_cards.redemptions.write" | "commerce.gift_cards.secrets.write" | "commerce.gift_cards.write" | "commerce.inventory.allocation.write" | "commerce.inventory.policies.write" | "commerce.inventory.read" | "commerce.inventory.write" | "commerce.invoices.read" | "commerce.invoices.write" | "commerce.license_keys.read" | "commerce.license_keys.secrets.write" | "commerce.license_keys.write" | "commerce.loyalty.points.write" | "commerce.loyalty.read" | "commerce.loyalty.write" | "commerce.orders.read" | "commerce.orders.write" | "commerce.products.read" | "commerce.products.write" | "commerce.promotions.read" | "commerce.promotions.write" | "commerce.quotes.read" | "commerce.quotes.write" | "commerce.refunds.read" | "commerce.refunds.tax_overrides.write" | "commerce.refunds.write" | "commerce.returns.operations.write" | "commerce.returns.policies.write" | "commerce.returns.read" | "commerce.returns.reasons.write" | "commerce.returns.resolutions.write" | "commerce.returns.write" | "commerce.subscription_plans.read" | "commerce.subscription_plans.write" | "commerce.subscriptions.read" | "commerce.subscriptions.write" | "commerce.tickets.read" | "commerce.tickets.write" | "customers.read" | "customers.sessions.write" | "customers.write" | "developer.merchant_signups.read" | "developer.merchant_signups.write" | "developer.partner_apps.read" | "developer.partner_apps.write" | "developer.request_logs.read" | "developer.request_logs.self.read" | "developer.resource_timelines.read" | "developer.sandboxes.read" | "developer.sandboxes.write" | "developer.test_clocks.read" | "developer.test_clocks.write" | "merchant_billing.read" | "merchants.account_sessions.write" | "merchants.locations.read" | "merchants.locations.write" | "merchants.onboarding.read" | "merchants.onboarding.write" | "merchants.profile.read" | "merchants.profile.write" | "money_movement.balance_transactions.read" | "money_movement.balances.read" | "money_movement.payment_splits.read" | "money_movement.payout_settings.read" | "money_movement.payout_settings.write" | "money_movement.payouts.read" | "money_movement.payouts.write" | "money_movement.platform_fees.read" | "payments.disputes.read" | "payments.disputes.write" | "payments.payment_intents.read" | "payments.payment_intents.write" | "payments.payment_method_domains.read" | "payments.payment_method_domains.write" | "payments.payment_methods.read" | "payments.payment_methods.write" | "payments.readers.read" | "payments.readers.write" | "reports.read" | "reports.write" | "risk.controls.write" | "risk.read" | "risk.reviews.write" | "settings.read" | "settings.write" | "webhooks.read" | "webhooks.write")[];
   /** The subject (`sub`) a token must carry, 1 to 1,024 characters. Compared as subject_match says. */
   subject: string;
   /** How `subject` is compared with a token's `sub` claim. Defaults to exact. */
@@ -12685,7 +13023,7 @@ export type CustomerEmailDeliverySettings = {
   dunning?: Open<"flint_sends" | "merchant_sends", string>;
   /** Who sends the buyer updates when a fulfillment, shipment, or package changes, and when a paid line's `expected_ship_date` changes. When you send them, use the `fulfillment.*`, `shipment.*`, and `package.*` webhook events, and `order.updated` for ship date changes. */
   fulfillment_updates?: Open<"flint_sends" | "merchant_sends", string>;
-  /** Who sends invoice emails, reminders, late fee notices, credit note emails, and failed bank debit notices for invoice payments. Explicit email issue and scheduling require flint_sends. When you send these emails, use invoice.*, invoice_delivery_attempt.*, and invoice_payment_attempt.* webhook events. */
+  /** Who sends quote and invoice emails, reminders, late fee notices, credit note emails, and failed bank debit notices for invoice payments. Explicit email issue and scheduling require flint_sends. When you send these emails, use invoice.*, invoice_delivery_attempt.*, and invoice_payment_attempt.* webhook events. */
   invoices?: Open<"flint_sends" | "merchant_sends", string>;
   /** Who sends payment and refund receipts for orders, invoices, and payments without an order, plus failed bank debit notices for orders. When you send them, use order.paid (or payment_intent.succeeded for payments without an order), refund.succeeded, and refund.partially_succeeded. For failed bank debits on orders, use payment_intent.payment_failed. */
   order_receipts?: Open<"flint_sends" | "merchant_sends", string>;
@@ -12700,7 +13038,7 @@ export type CustomerEmailDeliverySettingsRequestInput = {
   dunning?: "flint_sends" | "merchant_sends";
   /** Who sends the buyer updates when a fulfillment, shipment, or package changes, and when a paid line's `expected_ship_date` changes. When you send them, use the `fulfillment.*`, `shipment.*`, and `package.*` webhook events, and `order.updated` for ship date changes. */
   fulfillment_updates?: "flint_sends" | "merchant_sends";
-  /** Who sends invoice emails, reminders, late fee notices, credit note emails, and failed bank debit notices for invoice payments. Explicit email issue and scheduling require flint_sends. When you send these emails, use invoice.*, invoice_delivery_attempt.*, and invoice_payment_attempt.* webhook events. */
+  /** Who sends quote and invoice emails, reminders, late fee notices, credit note emails, and failed bank debit notices for invoice payments. Explicit email issue and scheduling require flint_sends. When you send these emails, use invoice.*, invoice_delivery_attempt.*, and invoice_payment_attempt.* webhook events. */
   invoices?: "flint_sends" | "merchant_sends";
   /** Who sends payment and refund receipts for orders, invoices, and payments without an order, plus failed bank debit notices for orders. When you send them, use order.paid (or payment_intent.succeeded for payments without an order), refund.succeeded, and refund.partially_succeeded. For failed bank debits on orders, use payment_intent.payment_failed. */
   order_receipts?: "flint_sends" | "merchant_sends";
@@ -13094,6 +13432,13 @@ export type DecideReturnResponse = {
 export type DeclinePaymentReviewRequest = {
   /** Add the payment's card fingerprint, email and IP address to Flint's default block lists, so later payments with any of them are blocked. Values the payment didn't have are skipped. Defaults to false. */
   add_to_block_lists?: boolean;
+};
+/** The request body for: Decline a quote; Record a decline. */
+export type DeclineQuoteRequest = {
+  /** Version last read by the caller. */
+  expected_version?: number;
+  /** The buyer's message. Render it as plain text. */
+  message?: string;
 };
 /** A promotion accepted at subscription signup for the subscription's first charged cycle. It does not discount the signup order. */
 export type DeferredPromotion = {
@@ -17947,7 +18292,7 @@ export type DemoSession = {
 /** The API key issued for a demo session, with its `secret_key` and the scopes it grants. */
 export type DemoSessionAPIKey = {
   /** The scopes the key holds: read products, read and write customers, and read and write orders. The same set for every demo session. */
-  scopes: (Open<"accounts.api_keys.read" | "accounts.api_keys.write" | "accounts.devices.read" | "accounts.devices.write" | "accounts.workload_identities.read" | "accounts.workload_identities.write" | "analytics.read" | "checkouts.checkout_sessions.read" | "checkouts.checkout_sessions.write" | "checkouts.payment_links.read" | "checkouts.payment_links.write" | "checkouts.shops.read" | "checkouts.shops.write" | "commerce.bundles.read" | "commerce.bundles.write" | "commerce.catalog.read" | "commerce.catalog.write" | "commerce.credit_notes.read" | "commerce.credit_notes.write" | "commerce.delivery.read" | "commerce.delivery.write" | "commerce.gift_cards.adjustments.write" | "commerce.gift_cards.read" | "commerce.gift_cards.redemptions.write" | "commerce.gift_cards.secrets.write" | "commerce.gift_cards.write" | "commerce.inventory.allocation.write" | "commerce.inventory.policies.write" | "commerce.inventory.read" | "commerce.inventory.write" | "commerce.invoices.read" | "commerce.invoices.write" | "commerce.license_keys.read" | "commerce.license_keys.secrets.write" | "commerce.license_keys.write" | "commerce.loyalty.points.write" | "commerce.loyalty.read" | "commerce.loyalty.write" | "commerce.orders.read" | "commerce.orders.write" | "commerce.products.read" | "commerce.products.write" | "commerce.promotions.read" | "commerce.promotions.write" | "commerce.refunds.read" | "commerce.refunds.tax_overrides.write" | "commerce.refunds.write" | "commerce.returns.operations.write" | "commerce.returns.policies.write" | "commerce.returns.read" | "commerce.returns.reasons.write" | "commerce.returns.resolutions.write" | "commerce.returns.write" | "commerce.subscription_plans.read" | "commerce.subscription_plans.write" | "commerce.subscriptions.read" | "commerce.subscriptions.write" | "commerce.tickets.read" | "commerce.tickets.write" | "customers.read" | "customers.sessions.write" | "customers.write" | "developer.merchant_signups.read" | "developer.merchant_signups.write" | "developer.partner_apps.read" | "developer.partner_apps.write" | "developer.request_logs.read" | "developer.request_logs.self.read" | "developer.resource_timelines.read" | "developer.sandboxes.read" | "developer.sandboxes.write" | "developer.test_clocks.read" | "developer.test_clocks.write" | "merchant_billing.read" | "merchants.account_sessions.write" | "merchants.locations.read" | "merchants.locations.write" | "merchants.onboarding.read" | "merchants.onboarding.write" | "merchants.profile.read" | "merchants.profile.write" | "money_movement.balance_transactions.read" | "money_movement.balances.read" | "money_movement.payment_splits.read" | "money_movement.payout_settings.read" | "money_movement.payout_settings.write" | "money_movement.payouts.read" | "money_movement.payouts.write" | "money_movement.platform_fees.read" | "payments.disputes.read" | "payments.disputes.write" | "payments.payment_intents.read" | "payments.payment_intents.write" | "payments.payment_method_domains.read" | "payments.payment_method_domains.write" | "payments.payment_methods.read" | "payments.payment_methods.write" | "payments.readers.read" | "payments.readers.write" | "reports.read" | "reports.write" | "risk.controls.write" | "risk.read" | "risk.reviews.write" | "settings.read" | "settings.write" | "webhooks.read" | "webhooks.write", string>)[];
+  scopes: (Open<"accounts.api_keys.read" | "accounts.api_keys.write" | "accounts.devices.read" | "accounts.devices.write" | "accounts.workload_identities.read" | "accounts.workload_identities.write" | "analytics.read" | "checkouts.checkout_sessions.read" | "checkouts.checkout_sessions.write" | "checkouts.payment_links.read" | "checkouts.payment_links.write" | "checkouts.shops.read" | "checkouts.shops.write" | "commerce.bundles.read" | "commerce.bundles.write" | "commerce.catalog.read" | "commerce.catalog.write" | "commerce.credit_notes.read" | "commerce.credit_notes.write" | "commerce.delivery.read" | "commerce.delivery.write" | "commerce.gift_cards.adjustments.write" | "commerce.gift_cards.read" | "commerce.gift_cards.redemptions.write" | "commerce.gift_cards.secrets.write" | "commerce.gift_cards.write" | "commerce.inventory.allocation.write" | "commerce.inventory.policies.write" | "commerce.inventory.read" | "commerce.inventory.write" | "commerce.invoices.read" | "commerce.invoices.write" | "commerce.license_keys.read" | "commerce.license_keys.secrets.write" | "commerce.license_keys.write" | "commerce.loyalty.points.write" | "commerce.loyalty.read" | "commerce.loyalty.write" | "commerce.orders.read" | "commerce.orders.write" | "commerce.products.read" | "commerce.products.write" | "commerce.promotions.read" | "commerce.promotions.write" | "commerce.quotes.read" | "commerce.quotes.write" | "commerce.refunds.read" | "commerce.refunds.tax_overrides.write" | "commerce.refunds.write" | "commerce.returns.operations.write" | "commerce.returns.policies.write" | "commerce.returns.read" | "commerce.returns.reasons.write" | "commerce.returns.resolutions.write" | "commerce.returns.write" | "commerce.subscription_plans.read" | "commerce.subscription_plans.write" | "commerce.subscriptions.read" | "commerce.subscriptions.write" | "commerce.tickets.read" | "commerce.tickets.write" | "customers.read" | "customers.sessions.write" | "customers.write" | "developer.merchant_signups.read" | "developer.merchant_signups.write" | "developer.partner_apps.read" | "developer.partner_apps.write" | "developer.request_logs.read" | "developer.request_logs.self.read" | "developer.resource_timelines.read" | "developer.sandboxes.read" | "developer.sandboxes.write" | "developer.test_clocks.read" | "developer.test_clocks.write" | "merchant_billing.read" | "merchants.account_sessions.write" | "merchants.locations.read" | "merchants.locations.write" | "merchants.onboarding.read" | "merchants.onboarding.write" | "merchants.profile.read" | "merchants.profile.write" | "money_movement.balance_transactions.read" | "money_movement.balances.read" | "money_movement.payment_splits.read" | "money_movement.payout_settings.read" | "money_movement.payout_settings.write" | "money_movement.payouts.read" | "money_movement.payouts.write" | "money_movement.platform_fees.read" | "payments.disputes.read" | "payments.disputes.write" | "payments.payment_intents.read" | "payments.payment_intents.write" | "payments.payment_method_domains.read" | "payments.payment_method_domains.write" | "payments.payment_methods.read" | "payments.payment_methods.write" | "payments.readers.read" | "payments.readers.write" | "reports.read" | "reports.write" | "risk.controls.write" | "risk.read" | "risk.reviews.write" | "settings.read" | "settings.write" | "webhooks.read" | "webhooks.write", string>)[];
   /** The test secret key, sent as a Bearer token. It expires with the session, and a demo session key can call only a small set of customer, product, and order routes even within its scopes. */
   secret_key: string;
 };
@@ -18345,11 +18690,11 @@ export type EmailPreferenceLinkResponse = {
 /** One specific failure within an error, with a `code` and `message` plus fields that depend on the code, such as the `param`, resource, quantity, or amount involved. */
 export type ErrorDetail = {
   /** Credential types this endpoint accepts, on INVALID_CREDENTIAL with reason wrong_credential_type. The list excludes first-party dashboard sessions and secrets that cannot authenticate requests. */
-  accepted_auth_types?: (Open<"api_key" | "assistant_connection" | "cli_login" | "workload_identity" | "partner_app" | "onboarding_session" | "checkout_session" | "checkout_launch" | "customer_session" | "invoice_access" | "assistant_refresh" | "assistant_code" | "cli_refresh" | "customer_refresh" | "cli_device_code" | "checkout_stored_secret" | "checkout_mount_secret" | "checkout_mount_token" | "checkout_mount_path" | "payment_link_resolution", string>)[];
+  accepted_auth_types?: (Open<"api_key" | "assistant_connection" | "cli_login" | "workload_identity" | "partner_app" | "onboarding_session" | "checkout_session" | "checkout_launch" | "customer_session" | "invoice_access" | "quote_access" | "assistant_refresh" | "assistant_code" | "cli_refresh" | "customer_refresh" | "cli_device_code" | "checkout_stored_secret" | "checkout_mount_secret" | "checkout_mount_token" | "checkout_mount_path" | "payment_link_resolution", string>)[];
   /** API key modes in which this scope may be granted. */
   allowed_key_modes?: (Open<"live" | "test", string>)[];
   /** Recognized credential type on INVALID_CREDENTIAL with reason unknown, expired, revoked, or wrong_credential_type. Omitted for malformed headers and first-party dashboard sessions. */
-  auth_type?: Open<"api_key" | "assistant_connection" | "cli_login" | "workload_identity" | "partner_app" | "onboarding_session" | "checkout_session" | "checkout_launch" | "customer_session" | "invoice_access" | "assistant_refresh" | "assistant_code" | "cli_refresh" | "customer_refresh" | "cli_device_code" | "checkout_stored_secret" | "checkout_mount_secret" | "checkout_mount_token" | "checkout_mount_path" | "payment_link_resolution", string>;
+  auth_type?: Open<"api_key" | "assistant_connection" | "cli_login" | "workload_identity" | "partner_app" | "onboarding_session" | "checkout_session" | "checkout_launch" | "customer_session" | "invoice_access" | "quote_access" | "assistant_refresh" | "assistant_code" | "cli_refresh" | "customer_refresh" | "cli_device_code" | "checkout_stored_secret" | "checkout_mount_secret" | "checkout_mount_token" | "checkout_mount_path" | "payment_link_resolution", string>;
   /** Signed available amounts grouped by balance source type on LIMIT_EXCEEDED when the requested amount exceeds the available balance. Keys are an open set; US accounts use card and bank_account. An empty object means no per-source amounts are reported. */
   available_by_source_type?: Record<string, SignedMoney>;
   /** Points the loyalty account can spend in the failed check. */
@@ -18388,6 +18733,8 @@ export type ErrorDetail = {
   current_money?: Money;
   /** Current physical version of the inventory level. This is a physical-value assertion, not the resource version in current_version. */
   current_physical_version?: number;
+  /** Current revision of the quote. Read its terms before accepting this revision. */
+  current_quote_revision_id?: string;
   /** The order or standalone payment's current refund IDs on VERSION_CONFLICT for expected_refund_ids. An empty array means there are no refunds. */
   current_refund_ids?: (string)[];
   /** The existing resource reference, custom domain, or delivery revocation on ALREADY_EXISTS. On VERSION_CONFLICT when replace_checkout_session_id is stale, the current checkout session reference. On ACTION_NOT_ALLOWED with reason in_progress when a checkout surface cannot change, the existing checkout session reference. Also the current fulfillment, shipment, or package when a conditional write conflicts with resource state. */
@@ -18467,8 +18814,8 @@ export type ErrorDetail = {
   previous_key_expires_at?: string;
   /** Structured resource quota state when the error is caused by quota exhaustion. */
   quota?: QuotaDetails;
-  /** Stable Flint reason associated with this error. When code is ACTION_NOT_ALLOWED, one of: advance_limit_exceeded, already_applied, archived, attempt_superseded, authorization_expired, bank_return_not_contestable, cancellation_scheduled, choice_group_unavailable, configuration_required, confirmation_token_unusable, credit_exceeds_charge, credit_note_tax_reconciliation_required, customer_account_mode_conflict, customer_mismatch, customer_required, customer_verification_required, delivery_frozen, delivery_hold, delivery_requirement_changes, dependency_revoked, derived_from_packages, destination_not_served, disclosure_changed, dispute_payment_unavailable, end_after_reached, environment_not_granted, evidence_deadline_passed, existing_order_checkout, external_billing_schedule, field_locked, final_sale, first_period_unpaid, frozen_at_not_later, funded_by_exchange, gift_card_tender_ineligible, holds_refunded_units, image_ingestion_restart_required, import_type_not_removable, in_progress, inventory_wait, invoice_collection_unavailable, invoice_finalized, invoice_line_unpaid, jwt_signing_not_enabled, managed_by_owner, managed_externally, merchant_hosted_customer_accounts, merchant_managed_email, method_unavailable, minimum_charge, mixed_tax_treatment, no_balance_due, non_returnable_item, not_enrolled, not_itemized, not_offered, not_paused, nothing_to_remove, offer_subscription, on_hold, order_edit_pending, out_of_order, owner_identity_conflict, package_empty, paid_period_required, payload_expired, payment_attempts_exhausted, payment_collected, payment_disputed, payment_method_not_reusable, payment_method_required, payment_not_started, payment_required, payment_split_consent_required, payout_contents_need_review, payout_defaults_managed_externally, period_end_unavailable, plan_change_scheduled, platform_capability_inactive, platform_fee_consent_required, platform_onboarding_required, platform_pending_review, platform_rejected, prepaid_deliveries_remaining, previous_refund_failed, provider_action_unsupported, quantity_not_carried, quantity_unavailable, reader_offline, reader_type_not_supported, reader_unavailable, reconciliation_required, redemption_disabled, refund_created, refund_unavailable, refund_window_expired, restricted, return_checkout, return_owned, return_tax_mismatch, sales_not_started, sandbox_reset_failed, secret_not_issued, seller_not_ready, simulated_reader_required, status_not_reached, stock_at_risk, store_credit_unavailable, subscription_owned, subscription_terms_locked, tax_destination_committed, tax_destination_unsupported, terminal_status, test_event, trial_in_progress, unsupported_state, variant_not_targeted, verification_required. When code is ALREADY_EXISTS, one of: dashboard_sign_in_required, device_reader_already_exists, hardware_fingerprint_already_exists. When code is CONCURRENT_MODIFICATION, one of: credit_note_refund_retry_exhausted. When code is DELIVERY_REQUOTE_REQUIRED, one of: address_unpriced, calculation_expired, caller_rates_required, destination_changed, input_required, option_expired, quote_expired, quote_revoked, quote_stale, selection_changed, selection_expired, window_expired. When code is EXTERNAL_SERVICE_ERROR, one of: issuer_unavailable, outcome_unknown, rate_callback_failed, rate_unavailable, tax_callback_failed. When code is FORBIDDEN, one of: account_closed, checkout_launch_token_restricted, checkout_recovery_attempt_mismatch, checkout_recovery_restricted, checkout_session_order_mismatch, checkout_session_payment_required, context_mismatch, demo_session_route_not_allowed, direct_owner_required, environment_grant_required, environment_mismatch, expansion_not_permitted, full_access_required, linked_key_not_allowed, live_mode_required, merchant_access_required, merchant_credential_required, merchant_role_insufficient, not_checkout_session, not_permitted, organization_membership_required, organization_role_insufficient, owner_workflow_required, request_blocked, role_not_assignable, sandbox_not_accessible, sandbox_selection_forbidden, self_role_edit_forbidden, test_mode_required. When code is GIFT_CARD_CHALLENGE_REQUIRED, one of: page_origin_required, proof_rejected, proof_required. When code is IDEMPOTENCY_KEY_REUSED, one of: transport_mismatch. When code is INSUFFICIENT_SCOPE, one of: install_scope_not_granted, scope_not_granted, scope_not_held. When code is INTERNAL_ERROR, one of: repair_required. When code is INVALID_CREDENTIAL, one of: audience_mismatch, expired, malformed, mode_mismatch, revoked, session_ended, superseded, unknown, wrong_credential_type. When code is INVALID_REQUEST, one of: automatic_tax_category_unsupported, image_fetch_failed, image_format_unsupported, image_source_not_public, image_too_large, image_url_invalid, tax_destination_unsupported. When code is INVENTORY_INSUFFICIENT, one of: backorder_limit_reached, location_ineligible, location_limit. When code is LIMIT_EXCEEDED, one of: buyer_daily, card_balance, card_daily, credit_limit, insufficient_available_value, merchant_adjustments_daily, merchant_imports_daily, order_edit_balance_due, rejected_entries. When code is LIMIT_REACHED, one of: active_imports, active_readers, checkout_tax_calculations, consecutive_skips, customer_tax_exemptions, daily_demo_sessions, daily_gift_card_purchases, daily_payouts, delivery_selection_replacements, enabled_risk_rules, external_paid_orders, image_storage, license_key_activations, loyalty_rewards, loyalty_rewards_per_order, merchant_signups, monthly_tax_calculations, notification_contact_confirmations, notification_contacts, owned_merchants, partner_app_credentials, partner_app_install_links, payment_intents_per_order, payment_link_completions, payment_retries_per_period, pending_reports, price_list_prices, product_variants, reader_declines_per_payment, receipt_recipients, sandbox_email_recipients, saved_card_codes, shop_handles, shops, test_clock_subscriptions, verification_attempts, verification_codes, webhook_event_streams, webhook_listener_signatures_daily, workload_identities. When code is MERCHANT_NOT_READY, one of: account_rejected, account_sessions_unavailable, account_setup_repair_required, account_setup_unavailable, billing_suspended, business_address_required, capability_blocked, capability_not_active, capability_not_requested, capability_pending, capability_unavailable, default_environment_required, disabled_by_merchant_settings, disabled_by_platform_policy, merchant_account_action_required, merchant_payments_disabled, onboarding_required, payment_account_context_invalid, payment_account_disconnected, payment_account_setup_incomplete, payment_option_access_not_provisioned, payment_option_activation_pending, payment_option_not_available, payment_option_not_in_plan, payment_splits_unavailable, platform_funding_unavailable, platform_review, pricing_amount_below_minimum, pricing_fee_at_or_above_amount, pricing_not_authorized, pricing_not_configured, processing_not_enabled, processing_restricted, processor_not_configured, provisioning, requirements_due, seller_origin_unsupported, tax_category_required. When code is OPERATION_IN_PROGRESS, one of: delivery_selection_materializing, reader_busy, reader_screen_clear_unresolved, sandbox_resetting. When code is PAYMENT_OPTION_UNAVAILABLE, one of: action_window_too_short, amount_out_of_range, bounded_inventory_guarantee_not_supported, capability_blocked, capability_not_active, capability_pending, disabled_by_merchant_settings, disabled_by_platform_policy, merchant_account_action_required, merchant_payments_disabled, payment_account_context_invalid, payment_account_setup_incomplete, payment_option_access_not_provisioned, payment_option_activation_pending, payment_option_not_available, payment_option_not_in_plan, platform_funding_unavailable, requirements_due, risk_action_unsupported, source_delayed_settlement_not_supported, transaction_purpose_unresolved. When code is PAYMENT_PROCESSING_UNAVAILABLE, one of: payment_not_started, platform_funding_unavailable. When code is PROMOTION_DECLINED, one of: already_applied, automatic_disabled, buy_item_missing, code_invalid, code_required, codes_disabled, currency_mismatch, customer_limit_reached, customer_mismatch, customer_required, exhausted, expired, inactive, max_promotions_reached, minimum_not_met, no_discountable_balance, not_combinable, not_eligible, not_yet_started, recurrence_completed, superseded, superseded_by_better_offer, superseded_by_higher_priority, unknown_type. When code is RATE_LIMIT_EXCEEDED, one of: card_payments_in_progress. When code is RESOURCE_IN_USE, one of: selected_by_active_variants, subscription_balance_due, subscription_payment_pending, subscription_renewal. When code is RESOURCE_NOT_FOUND, one of: email_missing, resource_in_different_environment. When code is SERVICE_UNAVAILABLE, one of: outcome_unknown, processor_unavailable, repair_required, template_not_configured. Additional reasons may be added within an API version. For an unfamiliar reason, use the recovery guidance for the top-level code and follow remediation. */
-  reason?: Open<"account_closed" | "account_rejected" | "account_sessions_unavailable" | "account_setup_repair_required" | "account_setup_unavailable" | "action_window_too_short" | "active_imports" | "active_readers" | "address_unpriced" | "advance_limit_exceeded" | "already_applied" | "amount_out_of_range" | "archived" | "attempt_superseded" | "audience_mismatch" | "authorization_expired" | "automatic_disabled" | "automatic_tax_category_unsupported" | "backorder_limit_reached" | "bank_return_not_contestable" | "billing_suspended" | "bounded_inventory_guarantee_not_supported" | "business_address_required" | "buy_item_missing" | "buyer_daily" | "calculation_expired" | "caller_rates_required" | "cancellation_scheduled" | "capability_blocked" | "capability_not_active" | "capability_not_requested" | "capability_pending" | "capability_unavailable" | "card_balance" | "card_daily" | "card_payments_in_progress" | "checkout_launch_token_restricted" | "checkout_recovery_attempt_mismatch" | "checkout_recovery_restricted" | "checkout_session_order_mismatch" | "checkout_session_payment_required" | "checkout_tax_calculations" | "choice_group_unavailable" | "code_invalid" | "code_required" | "codes_disabled" | "configuration_required" | "confirmation_token_unusable" | "consecutive_skips" | "context_mismatch" | "credit_exceeds_charge" | "credit_limit" | "credit_note_refund_retry_exhausted" | "credit_note_tax_reconciliation_required" | "currency_mismatch" | "customer_account_mode_conflict" | "customer_limit_reached" | "customer_mismatch" | "customer_required" | "customer_tax_exemptions" | "customer_verification_required" | "daily_demo_sessions" | "daily_gift_card_purchases" | "daily_payouts" | "dashboard_sign_in_required" | "default_environment_required" | "delivery_frozen" | "delivery_hold" | "delivery_requirement_changes" | "delivery_selection_materializing" | "delivery_selection_replacements" | "demo_session_route_not_allowed" | "dependency_revoked" | "derived_from_packages" | "destination_changed" | "destination_not_served" | "device_reader_already_exists" | "direct_owner_required" | "disabled_by_merchant_settings" | "disabled_by_platform_policy" | "disclosure_changed" | "dispute_payment_unavailable" | "email_missing" | "enabled_risk_rules" | "end_after_reached" | "environment_grant_required" | "environment_mismatch" | "environment_not_granted" | "evidence_deadline_passed" | "exhausted" | "existing_order_checkout" | "expansion_not_permitted" | "expired" | "external_billing_schedule" | "external_paid_orders" | "field_locked" | "final_sale" | "first_period_unpaid" | "frozen_at_not_later" | "full_access_required" | "funded_by_exchange" | "gift_card_tender_ineligible" | "hardware_fingerprint_already_exists" | "holds_refunded_units" | "image_fetch_failed" | "image_format_unsupported" | "image_ingestion_restart_required" | "image_source_not_public" | "image_storage" | "image_too_large" | "image_url_invalid" | "import_type_not_removable" | "in_progress" | "inactive" | "input_required" | "install_scope_not_granted" | "insufficient_available_value" | "inventory_wait" | "invoice_collection_unavailable" | "invoice_finalized" | "invoice_line_unpaid" | "issuer_unavailable" | "jwt_signing_not_enabled" | "license_key_activations" | "linked_key_not_allowed" | "live_mode_required" | "location_ineligible" | "location_limit" | "loyalty_rewards" | "loyalty_rewards_per_order" | "malformed" | "managed_by_owner" | "managed_externally" | "max_promotions_reached" | "merchant_access_required" | "merchant_account_action_required" | "merchant_adjustments_daily" | "merchant_credential_required" | "merchant_hosted_customer_accounts" | "merchant_imports_daily" | "merchant_managed_email" | "merchant_payments_disabled" | "merchant_role_insufficient" | "merchant_signups" | "method_unavailable" | "minimum_charge" | "minimum_not_met" | "mixed_tax_treatment" | "mode_mismatch" | "monthly_tax_calculations" | "no_balance_due" | "no_discountable_balance" | "non_returnable_item" | "not_checkout_session" | "not_combinable" | "not_eligible" | "not_enrolled" | "not_itemized" | "not_offered" | "not_paused" | "not_permitted" | "not_yet_started" | "nothing_to_remove" | "notification_contact_confirmations" | "notification_contacts" | "offer_subscription" | "on_hold" | "onboarding_required" | "option_expired" | "order_edit_balance_due" | "order_edit_pending" | "organization_membership_required" | "organization_role_insufficient" | "out_of_order" | "outcome_unknown" | "owned_merchants" | "owner_identity_conflict" | "owner_workflow_required" | "package_empty" | "page_origin_required" | "paid_period_required" | "partner_app_credentials" | "partner_app_install_links" | "payload_expired" | "payment_account_context_invalid" | "payment_account_disconnected" | "payment_account_setup_incomplete" | "payment_attempts_exhausted" | "payment_collected" | "payment_disputed" | "payment_intents_per_order" | "payment_link_completions" | "payment_method_not_reusable" | "payment_method_required" | "payment_not_started" | "payment_option_access_not_provisioned" | "payment_option_activation_pending" | "payment_option_not_available" | "payment_option_not_in_plan" | "payment_required" | "payment_retries_per_period" | "payment_split_consent_required" | "payment_splits_unavailable" | "payout_contents_need_review" | "payout_defaults_managed_externally" | "pending_reports" | "period_end_unavailable" | "plan_change_scheduled" | "platform_capability_inactive" | "platform_fee_consent_required" | "platform_funding_unavailable" | "platform_onboarding_required" | "platform_pending_review" | "platform_rejected" | "platform_review" | "prepaid_deliveries_remaining" | "previous_refund_failed" | "price_list_prices" | "pricing_amount_below_minimum" | "pricing_fee_at_or_above_amount" | "pricing_not_authorized" | "pricing_not_configured" | "processing_not_enabled" | "processing_restricted" | "processor_not_configured" | "processor_unavailable" | "product_variants" | "proof_rejected" | "proof_required" | "provider_action_unsupported" | "provisioning" | "quantity_not_carried" | "quantity_unavailable" | "quote_expired" | "quote_revoked" | "quote_stale" | "rate_callback_failed" | "rate_unavailable" | "reader_busy" | "reader_declines_per_payment" | "reader_offline" | "reader_screen_clear_unresolved" | "reader_type_not_supported" | "reader_unavailable" | "receipt_recipients" | "reconciliation_required" | "recurrence_completed" | "redemption_disabled" | "refund_created" | "refund_unavailable" | "refund_window_expired" | "rejected_entries" | "repair_required" | "request_blocked" | "requirements_due" | "resource_in_different_environment" | "restricted" | "return_checkout" | "return_owned" | "return_tax_mismatch" | "revoked" | "risk_action_unsupported" | "role_not_assignable" | "sales_not_started" | "sandbox_email_recipients" | "sandbox_not_accessible" | "sandbox_reset_failed" | "sandbox_resetting" | "sandbox_selection_forbidden" | "saved_card_codes" | "scope_not_granted" | "scope_not_held" | "secret_not_issued" | "selected_by_active_variants" | "selection_changed" | "selection_expired" | "self_role_edit_forbidden" | "seller_not_ready" | "seller_origin_unsupported" | "session_ended" | "shop_handles" | "shops" | "simulated_reader_required" | "source_delayed_settlement_not_supported" | "status_not_reached" | "stock_at_risk" | "store_credit_unavailable" | "subscription_balance_due" | "subscription_owned" | "subscription_payment_pending" | "subscription_renewal" | "subscription_terms_locked" | "superseded" | "superseded_by_better_offer" | "superseded_by_higher_priority" | "tax_callback_failed" | "tax_category_required" | "tax_destination_committed" | "tax_destination_unsupported" | "template_not_configured" | "terminal_status" | "test_clock_subscriptions" | "test_event" | "test_mode_required" | "transaction_purpose_unresolved" | "transport_mismatch" | "trial_in_progress" | "unknown" | "unknown_type" | "unsupported_state" | "variant_not_targeted" | "verification_attempts" | "verification_codes" | "verification_required" | "webhook_event_streams" | "webhook_listener_signatures_daily" | "window_expired" | "workload_identities" | "wrong_credential_type", string>;
+  /** Stable Flint reason associated with this error. When code is ACTION_NOT_ALLOWED, one of: advance_limit_exceeded, already_applied, archived, attempt_superseded, authorization_expired, bank_return_not_contestable, cancellation_scheduled, choice_group_unavailable, configuration_required, confirmation_token_unusable, credit_exceeds_charge, credit_note_tax_reconciliation_required, customer_account_mode_conflict, customer_mismatch, customer_required, customer_verification_required, delivery_frozen, delivery_hold, delivery_requirement_changes, dependency_revoked, derived_from_packages, destination_not_served, disclosure_changed, dispute_payment_unavailable, end_after_reached, environment_not_granted, evidence_deadline_passed, existing_order_checkout, external_billing_schedule, field_locked, final_sale, first_period_unpaid, frozen_at_not_later, funded_by_exchange, gift_card_tender_ineligible, holds_refunded_units, image_ingestion_restart_required, import_type_not_removable, in_progress, inventory_wait, invoice_collection_unavailable, invoice_finalized, invoice_line_unpaid, jwt_signing_not_enabled, managed_by_owner, managed_externally, merchant_hosted_customer_accounts, merchant_managed_email, method_unavailable, minimum_charge, mixed_tax_treatment, no_balance_due, non_returnable_item, not_enrolled, not_itemized, not_offered, not_paused, nothing_to_remove, offer_subscription, on_hold, order_edit_pending, out_of_order, owner_identity_conflict, package_empty, paid_period_required, payload_expired, payment_attempts_exhausted, payment_collected, payment_disputed, payment_method_not_reusable, payment_method_required, payment_not_started, payment_required, payment_split_consent_required, payout_contents_need_review, payout_defaults_managed_externally, period_end_unavailable, plan_change_scheduled, platform_capability_inactive, platform_fee_consent_required, platform_onboarding_required, platform_pending_review, platform_rejected, prepaid_deliveries_remaining, previous_refund_failed, provider_action_unsupported, quantity_not_carried, quantity_unavailable, reader_offline, reader_type_not_supported, reader_unavailable, reconciliation_required, redemption_disabled, refund_created, refund_unavailable, refund_window_expired, restricted, return_checkout, return_owned, return_tax_mismatch, sales_not_started, sandbox_reset_failed, secret_not_issued, seller_not_ready, simulated_reader_required, status_not_reached, stock_at_risk, store_credit_unavailable, subscription_owned, subscription_terms_locked, tax_destination_committed, tax_destination_unsupported, terminal_status, test_event, trial_in_progress, unsupported_state, variant_not_targeted, verification_required. When code is ALREADY_EXISTS, one of: dashboard_sign_in_required, device_reader_already_exists, hardware_fingerprint_already_exists. When code is CONCURRENT_MODIFICATION, one of: credit_note_refund_retry_exhausted. When code is DELIVERY_REQUOTE_REQUIRED, one of: address_unpriced, calculation_expired, caller_rates_required, destination_changed, input_required, option_expired, quote_expired, quote_revoked, quote_stale, selection_changed, selection_expired, window_expired. When code is EXTERNAL_SERVICE_ERROR, one of: issuer_unavailable, outcome_unknown, rate_callback_failed, rate_unavailable, tax_callback_failed. When code is FORBIDDEN, one of: account_closed, checkout_launch_token_restricted, checkout_recovery_attempt_mismatch, checkout_recovery_restricted, checkout_session_order_mismatch, checkout_session_payment_required, context_mismatch, demo_session_route_not_allowed, direct_owner_required, environment_grant_required, environment_mismatch, expansion_not_permitted, full_access_required, linked_key_not_allowed, live_mode_required, merchant_access_required, merchant_credential_required, merchant_role_insufficient, not_checkout_session, not_permitted, organization_membership_required, organization_role_insufficient, owner_workflow_required, request_blocked, role_not_assignable, sandbox_not_accessible, sandbox_selection_forbidden, self_role_edit_forbidden, test_mode_required. When code is GIFT_CARD_CHALLENGE_REQUIRED, one of: page_origin_required, proof_rejected, proof_required. When code is IDEMPOTENCY_KEY_REUSED, one of: transport_mismatch. When code is INSUFFICIENT_SCOPE, one of: install_scope_not_granted, scope_not_granted, scope_not_held. When code is INTERNAL_ERROR, one of: repair_required. When code is INVALID_CREDENTIAL, one of: audience_mismatch, expired, malformed, mode_mismatch, revoked, session_ended, superseded, unknown, wrong_credential_type. When code is INVALID_REQUEST, one of: automatic_tax_category_unsupported, image_fetch_failed, image_format_unsupported, image_source_not_public, image_too_large, image_url_invalid, tax_destination_unsupported. When code is INVENTORY_INSUFFICIENT, one of: backorder_limit_reached, location_ineligible, location_limit. When code is LIMIT_EXCEEDED, one of: buyer_daily, card_balance, card_daily, credit_limit, insufficient_available_value, merchant_adjustments_daily, merchant_imports_daily, order_edit_balance_due, rejected_entries. When code is LIMIT_REACHED, one of: active_imports, active_readers, checkout_tax_calculations, consecutive_skips, customer_tax_exemptions, daily_demo_sessions, daily_gift_card_purchases, daily_payouts, delivery_selection_replacements, enabled_risk_rules, external_paid_orders, image_storage, license_key_activations, loyalty_rewards, loyalty_rewards_per_order, merchant_signups, monthly_tax_calculations, notification_contact_confirmations, notification_contacts, owned_merchants, partner_app_credentials, partner_app_install_links, payment_intents_per_order, payment_link_completions, payment_retries_per_period, pending_reports, price_list_prices, product_variants, quote_revisions, reader_declines_per_payment, receipt_recipients, sandbox_email_recipients, saved_card_codes, shop_handles, shops, test_clock_subscriptions, verification_attempts, verification_codes, webhook_event_streams, webhook_listener_signatures_daily, workload_identities. When code is MERCHANT_NOT_READY, one of: account_rejected, account_sessions_unavailable, account_setup_repair_required, account_setup_unavailable, billing_suspended, business_address_required, capability_blocked, capability_not_active, capability_not_requested, capability_pending, capability_unavailable, default_environment_required, disabled_by_merchant_settings, disabled_by_platform_policy, merchant_account_action_required, merchant_payments_disabled, onboarding_required, payment_account_context_invalid, payment_account_disconnected, payment_account_setup_incomplete, payment_option_access_not_provisioned, payment_option_activation_pending, payment_option_not_available, payment_option_not_in_plan, payment_splits_unavailable, platform_funding_unavailable, platform_review, pricing_amount_below_minimum, pricing_fee_at_or_above_amount, pricing_not_authorized, pricing_not_configured, processing_not_enabled, processing_restricted, processor_not_configured, provisioning, requirements_due, seller_origin_unsupported, tax_category_required. When code is OPERATION_IN_PROGRESS, one of: delivery_selection_materializing, reader_busy, reader_screen_clear_unresolved, sandbox_resetting. When code is PAYMENT_OPTION_UNAVAILABLE, one of: action_window_too_short, amount_out_of_range, bounded_inventory_guarantee_not_supported, capability_blocked, capability_not_active, capability_pending, disabled_by_merchant_settings, disabled_by_platform_policy, merchant_account_action_required, merchant_payments_disabled, payment_account_context_invalid, payment_account_setup_incomplete, payment_option_access_not_provisioned, payment_option_activation_pending, payment_option_not_available, payment_option_not_in_plan, platform_funding_unavailable, requirements_due, risk_action_unsupported, source_delayed_settlement_not_supported, transaction_purpose_unresolved. When code is PAYMENT_PROCESSING_UNAVAILABLE, one of: payment_not_started, platform_funding_unavailable. When code is PROMOTION_DECLINED, one of: already_applied, automatic_disabled, buy_item_missing, code_invalid, code_required, codes_disabled, currency_mismatch, customer_limit_reached, customer_mismatch, customer_required, exhausted, expired, inactive, max_promotions_reached, minimum_not_met, no_discountable_balance, not_combinable, not_eligible, not_yet_started, recurrence_completed, superseded, superseded_by_better_offer, superseded_by_higher_priority, unknown_type. When code is RATE_LIMIT_EXCEEDED, one of: card_payments_in_progress. When code is RESOURCE_IN_USE, one of: selected_by_active_variants, subscription_balance_due, subscription_payment_pending, subscription_renewal. When code is RESOURCE_NOT_FOUND, one of: email_missing, resource_in_different_environment. When code is SERVICE_UNAVAILABLE, one of: outcome_unknown, processor_unavailable, repair_required, template_not_configured. Additional reasons may be added within an API version. For an unfamiliar reason, use the recovery guidance for the top-level code and follow remediation. */
+  reason?: Open<"account_closed" | "account_rejected" | "account_sessions_unavailable" | "account_setup_repair_required" | "account_setup_unavailable" | "action_window_too_short" | "active_imports" | "active_readers" | "address_unpriced" | "advance_limit_exceeded" | "already_applied" | "amount_out_of_range" | "archived" | "attempt_superseded" | "audience_mismatch" | "authorization_expired" | "automatic_disabled" | "automatic_tax_category_unsupported" | "backorder_limit_reached" | "bank_return_not_contestable" | "billing_suspended" | "bounded_inventory_guarantee_not_supported" | "business_address_required" | "buy_item_missing" | "buyer_daily" | "calculation_expired" | "caller_rates_required" | "cancellation_scheduled" | "capability_blocked" | "capability_not_active" | "capability_not_requested" | "capability_pending" | "capability_unavailable" | "card_balance" | "card_daily" | "card_payments_in_progress" | "checkout_launch_token_restricted" | "checkout_recovery_attempt_mismatch" | "checkout_recovery_restricted" | "checkout_session_order_mismatch" | "checkout_session_payment_required" | "checkout_tax_calculations" | "choice_group_unavailable" | "code_invalid" | "code_required" | "codes_disabled" | "configuration_required" | "confirmation_token_unusable" | "consecutive_skips" | "context_mismatch" | "credit_exceeds_charge" | "credit_limit" | "credit_note_refund_retry_exhausted" | "credit_note_tax_reconciliation_required" | "currency_mismatch" | "customer_account_mode_conflict" | "customer_limit_reached" | "customer_mismatch" | "customer_required" | "customer_tax_exemptions" | "customer_verification_required" | "daily_demo_sessions" | "daily_gift_card_purchases" | "daily_payouts" | "dashboard_sign_in_required" | "default_environment_required" | "delivery_frozen" | "delivery_hold" | "delivery_requirement_changes" | "delivery_selection_materializing" | "delivery_selection_replacements" | "demo_session_route_not_allowed" | "dependency_revoked" | "derived_from_packages" | "destination_changed" | "destination_not_served" | "device_reader_already_exists" | "direct_owner_required" | "disabled_by_merchant_settings" | "disabled_by_platform_policy" | "disclosure_changed" | "dispute_payment_unavailable" | "email_missing" | "enabled_risk_rules" | "end_after_reached" | "environment_grant_required" | "environment_mismatch" | "environment_not_granted" | "evidence_deadline_passed" | "exhausted" | "existing_order_checkout" | "expansion_not_permitted" | "expired" | "external_billing_schedule" | "external_paid_orders" | "field_locked" | "final_sale" | "first_period_unpaid" | "frozen_at_not_later" | "full_access_required" | "funded_by_exchange" | "gift_card_tender_ineligible" | "hardware_fingerprint_already_exists" | "holds_refunded_units" | "image_fetch_failed" | "image_format_unsupported" | "image_ingestion_restart_required" | "image_source_not_public" | "image_storage" | "image_too_large" | "image_url_invalid" | "import_type_not_removable" | "in_progress" | "inactive" | "input_required" | "install_scope_not_granted" | "insufficient_available_value" | "inventory_wait" | "invoice_collection_unavailable" | "invoice_finalized" | "invoice_line_unpaid" | "issuer_unavailable" | "jwt_signing_not_enabled" | "license_key_activations" | "linked_key_not_allowed" | "live_mode_required" | "location_ineligible" | "location_limit" | "loyalty_rewards" | "loyalty_rewards_per_order" | "malformed" | "managed_by_owner" | "managed_externally" | "max_promotions_reached" | "merchant_access_required" | "merchant_account_action_required" | "merchant_adjustments_daily" | "merchant_credential_required" | "merchant_hosted_customer_accounts" | "merchant_imports_daily" | "merchant_managed_email" | "merchant_payments_disabled" | "merchant_role_insufficient" | "merchant_signups" | "method_unavailable" | "minimum_charge" | "minimum_not_met" | "mixed_tax_treatment" | "mode_mismatch" | "monthly_tax_calculations" | "no_balance_due" | "no_discountable_balance" | "non_returnable_item" | "not_checkout_session" | "not_combinable" | "not_eligible" | "not_enrolled" | "not_itemized" | "not_offered" | "not_paused" | "not_permitted" | "not_yet_started" | "nothing_to_remove" | "notification_contact_confirmations" | "notification_contacts" | "offer_subscription" | "on_hold" | "onboarding_required" | "option_expired" | "order_edit_balance_due" | "order_edit_pending" | "organization_membership_required" | "organization_role_insufficient" | "out_of_order" | "outcome_unknown" | "owned_merchants" | "owner_identity_conflict" | "owner_workflow_required" | "package_empty" | "page_origin_required" | "paid_period_required" | "partner_app_credentials" | "partner_app_install_links" | "payload_expired" | "payment_account_context_invalid" | "payment_account_disconnected" | "payment_account_setup_incomplete" | "payment_attempts_exhausted" | "payment_collected" | "payment_disputed" | "payment_intents_per_order" | "payment_link_completions" | "payment_method_not_reusable" | "payment_method_required" | "payment_not_started" | "payment_option_access_not_provisioned" | "payment_option_activation_pending" | "payment_option_not_available" | "payment_option_not_in_plan" | "payment_required" | "payment_retries_per_period" | "payment_split_consent_required" | "payment_splits_unavailable" | "payout_contents_need_review" | "payout_defaults_managed_externally" | "pending_reports" | "period_end_unavailable" | "plan_change_scheduled" | "platform_capability_inactive" | "platform_fee_consent_required" | "platform_funding_unavailable" | "platform_onboarding_required" | "platform_pending_review" | "platform_rejected" | "platform_review" | "prepaid_deliveries_remaining" | "previous_refund_failed" | "price_list_prices" | "pricing_amount_below_minimum" | "pricing_fee_at_or_above_amount" | "pricing_not_authorized" | "pricing_not_configured" | "processing_not_enabled" | "processing_restricted" | "processor_not_configured" | "processor_unavailable" | "product_variants" | "proof_rejected" | "proof_required" | "provider_action_unsupported" | "provisioning" | "quantity_not_carried" | "quantity_unavailable" | "quote_expired" | "quote_revisions" | "quote_revoked" | "quote_stale" | "rate_callback_failed" | "rate_unavailable" | "reader_busy" | "reader_declines_per_payment" | "reader_offline" | "reader_screen_clear_unresolved" | "reader_type_not_supported" | "reader_unavailable" | "receipt_recipients" | "reconciliation_required" | "recurrence_completed" | "redemption_disabled" | "refund_created" | "refund_unavailable" | "refund_window_expired" | "rejected_entries" | "repair_required" | "request_blocked" | "requirements_due" | "resource_in_different_environment" | "restricted" | "return_checkout" | "return_owned" | "return_tax_mismatch" | "revoked" | "risk_action_unsupported" | "role_not_assignable" | "sales_not_started" | "sandbox_email_recipients" | "sandbox_not_accessible" | "sandbox_reset_failed" | "sandbox_resetting" | "sandbox_selection_forbidden" | "saved_card_codes" | "scope_not_granted" | "scope_not_held" | "secret_not_issued" | "selected_by_active_variants" | "selection_changed" | "selection_expired" | "self_role_edit_forbidden" | "seller_not_ready" | "seller_origin_unsupported" | "session_ended" | "shop_handles" | "shops" | "simulated_reader_required" | "source_delayed_settlement_not_supported" | "status_not_reached" | "stock_at_risk" | "store_credit_unavailable" | "subscription_balance_due" | "subscription_owned" | "subscription_payment_pending" | "subscription_renewal" | "subscription_terms_locked" | "superseded" | "superseded_by_better_offer" | "superseded_by_higher_priority" | "tax_callback_failed" | "tax_category_required" | "tax_destination_committed" | "tax_destination_unsupported" | "template_not_configured" | "terminal_status" | "test_clock_subscriptions" | "test_event" | "test_mode_required" | "transaction_purpose_unresolved" | "transport_mismatch" | "trial_in_progress" | "unknown" | "unknown_type" | "unsupported_state" | "variant_not_targeted" | "verification_attempts" | "verification_codes" | "verification_required" | "webhook_event_streams" | "webhook_listener_signatures_daily" | "window_expired" | "workload_identities" | "wrong_credential_type", string>;
   /** Recovery guidance for this failure: whether retrying can succeed and what to do next. Omitted on the details of INVALID_REQUEST, where the error's own remediation applies to every input. */
   remediation?: ErrorRemediation;
   /** Whole-number quantity submitted by the caller when a quantity-bearing operation conflicts with current capacity; fractional quantities are not supported. */
@@ -18612,7 +18959,7 @@ export type ExpandedInvoiceSummary = {
   /** Current invoice status. paid and credited close the current balance and can reopen to open or partially_paid after a payment or credit allocation reversal; invoice.reopened reports that change. An uncollectible invoice accepts manual recovery payments and becomes paid when fully recovered; reversals restore the write-off. voided is final. Refunds change refund_status without reopening the balance. An ACH bank return reverses paid_money and reopens the balance. A lost card chargeback leaves paid_money, the balance, and status unchanged; collecting it again requires a new invoice. */
   status: Open<"draft" | "open" | "partially_paid" | "paid" | "voided" | "uncollectible" | "credited", string>;
   /** Lifecycle actions Flint accepts for this resource now, based on stored state. Independent of the caller's permissions; each action still requires its route's scope. Always [] when no action is available. */
-  supported_actions: (Open<"collect" | "issue" | "mark_uncollectible" | "void", string>)[];
+  supported_actions: (Open<"collect" | "issue" | "mark_uncollectible" | "request_payment" | "void", string>)[];
   /** When the invoice last changed. */
   updated_at?: string;
 };
@@ -22322,6 +22669,8 @@ export type Invoice = {
   pricing_amounts: PricingAmounts;
   /** The hosted invoice link where the buyer views and pays the invoice. Present after issue on API reads, except a list filtered by idempotency_key; webhook payloads leave it out. regenerate-public-link replaces it. Anyone with the link can open the invoice, so treat it as a secret. */
   public_url?: string;
+  /** The quote whose acceptance created this invoice. Null when the invoice did not come from a quote. */
+  quote_id: string | null;
   /** Where Flint emails the invoice and its reminders. Email delivery requires it at issue. `null` when unset. */
   recipient_email: string | null;
   /** Your reference for the invoice, printed on the invoice and PDF. The buyer's purchase order number goes in po_number. It cannot change after issue. `null` when unset. */
@@ -22349,7 +22698,7 @@ export type Invoice = {
   /** The subscription the backing order belongs to, copied when the draft is created and never changed. `null` when the order isn't part of a subscription. */
   subscription_id: string | null;
   /** Lifecycle actions Flint accepts for this resource now, based on stored state. Independent of the caller's permissions; each action still requires its route's scope. Always [] when no action is available. */
-  supported_actions: (Open<"collect" | "issue" | "mark_uncollectible" | "void", string>)[];
+  supported_actions: (Open<"collect" | "issue" | "mark_uncollectible" | "request_payment" | "void", string>)[];
   /** IANA time zone snapshot for invoice due dates, reminders, and late fee calendar days. Taken from the merchant's timezone when the draft is written, or UTC when unset. Later merchant changes do not alter this invoice's calendar. */
   timezone?: string;
   /** When the invoice was marked uncollectible. */
@@ -22366,7 +22715,7 @@ export type Invoice = {
 /** Read-only invoice history row for timeline rendering and debugging. Detail fields are present only on the activity types their descriptions list. The invoice and the referenced resources remain authoritative for state and money movement. */
 export type InvoiceActivity = {
   /** What happened. other means an activity this API version doesn't describe yet. New values may be added; treat an unrecognized value like `other`. */
-  activity_type: Open<"draft_created" | "issued" | "sent" | "delivery_sent" | "reminder_sent" | "viewed" | "payment_attempt_started" | "payment_applied" | "manual_payment_recorded" | "manual_payment_reversed" | "refund_succeeded" | "voided" | "token_regenerated" | "collection_blocked" | "collection_block_resolved" | "updated" | "marked_uncollectible" | "payment_processing" | "issue_failed" | "overdue" | "reminder_due" | "late_fee_due" | "late_fee_assessed" | "late_fee_waived" | "credited" | "payment_failed" | "payment_canceled" | "payment_returned" | "reopened" | "credit_note_allocated" | "credit_note_allocation_reversed" | "other", string>;
+  activity_type: Open<"draft_created" | "issued" | "sent" | "delivery_sent" | "reminder_sent" | "viewed" | "payment_attempt_started" | "payment_applied" | "manual_payment_recorded" | "manual_payment_reversed" | "refund_succeeded" | "voided" | "token_regenerated" | "collection_blocked" | "collection_block_resolved" | "updated" | "marked_uncollectible" | "payment_processing" | "issue_failed" | "overdue" | "reminder_due" | "payment_requested" | "late_fee_due" | "late_fee_assessed" | "late_fee_waived" | "credited" | "payment_failed" | "payment_canceled" | "payment_returned" | "reopened" | "credit_note_allocated" | "credit_note_allocation_reversed" | "other", string>;
   /** Merchant ID of the actor, when actor_type is merchant. Some system activities also carry the merchant ID. */
   actor_id?: string;
   /** Who performed the activity: the merchant (an API key or dashboard user), the buyer, or Flint on a schedule or in response to a payment event. Absent when no actor was recorded. */
@@ -22395,7 +22744,7 @@ export type InvoiceActivity = {
   description: string;
   /** Bank return case. Present on payment_returned. */
   dispute_id?: string;
-  /** Due date that triggered the activity. Present on overdue, reminder_due, and late_fee_due. */
+  /** The due date associated with the activity, as a timestamp. Present on payment_requested, overdue, reminder_due, and late_fee_due. */
   due_at?: string;
   /** Public error code of the failed scheduled issue. Present on issue_failed. */
   error_code?: string;
@@ -22413,7 +22762,7 @@ export type InvoiceActivity = {
   invoice_manual_payment_id?: string;
   /** The payment attempt. Present on payment_attempt_started, payment_processing, payment_failed, and payment_canceled. */
   invoice_payment_attempt_id?: string;
-  /** Schedule entry the activity applies to. Present on overdue, reminder_due, late_fee_due, late_fee_assessed, and late_fee_waived when the invoice has a payment schedule. */
+  /** Schedule entry the activity applies to. Present on payment_requested, overdue, reminder_due, late_fee_due, late_fee_assessed, and late_fee_waived when the invoice has a payment schedule. */
   invoice_schedule_entry_id?: string;
   /** Public payment failure code, when known. Present on payment_failed. */
   payment_failure_code?: string;
@@ -22560,7 +22909,7 @@ export type InvoiceDeliveryAttempt = ({
   /** When the attempt was created. */
   created_at: string;
   /** Whether this attempt is the invoice email sent at issue or a reminder. */
-  delivery_type: Open<"send" | "reminder", string>;
+  delivery_type: Open<"send" | "reminder" | "payment_request", string>;
   /** Present only when status is failed. Legacy failed attempts without a stored reason return rejected. */
   failure_reason?: Open<"rejected" | "delivery_unknown" | "canceled", string>;
   /** Flint invoice delivery attempt ID. */
@@ -23127,13 +23476,13 @@ export type InvoicePaymentTerm = {
   created_at: string;
   /** Caller-owned identifier for this resource in an external system. */
   external_reference_id?: string;
-  /** ID of the payment term captured on this invoice. */
+  /** ID of the reusable payment term. */
   invoice_payment_term_id: string;
   /** One-time late fee policy captured with this term. Absent when no late fee policy applies. */
   late_fee_policy?: InvoiceLateFeePolicy;
   /** ID of the merchant this resource belongs to. */
   merchant_id: string;
-  /** Name of the payment term shown on invoices. */
+  /** Name of the payment term shown to the buyer. */
   name: string;
   /** Whether the term can be selected for new invoices. Archiving preserves terms captured on existing invoices. */
   status: Open<"active" | "archived", string>;
@@ -23314,15 +23663,15 @@ export type InvoicePaymentTermResponse = {
   /** Identifier of this API request, used to correlate logs and support requests. */
   request_id: string;
 };
-/** The payment terms saved on an invoice: the term's name, version, due date calculation, and late fee policy. */
+/** Payment terms captured on a quote or invoice, including the name, version, due date rule, and any late fee policy. */
 export type InvoicePaymentTermsSnapshot = {
   /** Rule used to calculate the invoice's due date when it is issued. */
   calculation: InvoicePaymentTermCalculation;
-  /** ID of the payment term captured on this invoice. */
+  /** ID of the reusable payment term. */
   invoice_payment_term_id: string;
   /** One-time late fee policy captured with this term. Absent when no late fee policy applies. */
   late_fee_policy?: InvoiceLateFeePolicy;
-  /** Name of the payment term shown on invoices. */
+  /** Name of the payment term shown to the buyer. */
   name: string;
   /** Version of the invoice payment term captured in this snapshot. */
   version: number;
@@ -23446,16 +23795,16 @@ export type InvoiceScheduleAmountSpecificationRemainingBalanceInput = ({
   amount_money?: never;
   percent?: never;
 });
-/** When a payment schedule entry on an invoice is due: at issue, on a set date, or on the invoice due date. */
+/** When a payment schedule entry on an invoice is due: at issue, on a set date, on the invoice due date, or when the seller requests payment. */
 export type InvoiceScheduleDue = ({
-  /** Calendar due date in YYYY-MM-DD format in the invoice timezone (UTC when absent). Collectible from the start of this date, overdue only after it ends. Always present for date; for at_issue and invoice_due_date, omitted on drafts and resolved at issue to the issue date or invoice due_date. */
+  /** Calendar due date in YYYY-MM-DD format in the invoice timezone (UTC when absent). Dated entries become collectible at the start of this date and overdue after it ends. For on_request, the entry is collectible as soon as payment is requested and the date is set. Always present for date. For at_issue and invoice_due_date, omitted on drafts and resolved at issue to the issue date or invoice due_date. */
   due_date?: string;
   /** How the entry's due date is set. */
-  type: Open<"at_issue" | "date" | "invoice_due_date", string>;
-}) & (InvoiceScheduleDueAtIssue | InvoiceScheduleDueDate | InvoiceScheduleDueInvoiceDueDate);
+  type: Open<"at_issue" | "date" | "invoice_due_date" | "on_request", string>;
+}) & (InvoiceScheduleDueAtIssue | InvoiceScheduleDueDate | InvoiceScheduleDueInvoiceDueDate | InvoiceScheduleDueOnRequest);
 /** The `at_issue` variant of `InvoiceScheduleDue`. */
 export type InvoiceScheduleDueAtIssue = ({
-  /** Calendar due date in YYYY-MM-DD format in the invoice timezone (UTC when absent). Collectible from the start of this date, overdue only after it ends. Always present for date; for at_issue and invoice_due_date, omitted on drafts and resolved at issue to the issue date or invoice due_date. */
+  /** Calendar due date in YYYY-MM-DD format in the invoice timezone (UTC when absent). Dated entries become collectible at the start of this date and overdue after it ends. For on_request, the entry is collectible as soon as payment is requested and the date is set. Always present for date. For at_issue and invoice_due_date, omitted on drafts and resolved at issue to the issue date or invoice due_date. */
   due_date?: string;
   /** How the entry's due date is set. */
   type: Open<"at_issue", string>;
@@ -23464,7 +23813,7 @@ export type InvoiceScheduleDueAtIssue = ({
 });
 /** The `date` variant of `InvoiceScheduleDue`. */
 export type InvoiceScheduleDueDate = ({
-  /** Calendar due date in YYYY-MM-DD format in the invoice timezone (UTC when absent). Collectible from the start of this date, overdue only after it ends. Always present for date; for at_issue and invoice_due_date, omitted on drafts and resolved at issue to the issue date or invoice due_date. */
+  /** Calendar due date in YYYY-MM-DD format in the invoice timezone (UTC when absent). Dated entries become collectible at the start of this date and overdue after it ends. For on_request, the entry is collectible as soon as payment is requested and the date is set. Always present for date. For at_issue and invoice_due_date, omitted on drafts and resolved at issue to the issue date or invoice due_date. */
   due_date: string;
   /** How the entry's due date is set. */
   type: Open<"date", string>;
@@ -23474,23 +23823,32 @@ export type InvoiceScheduleDueDate = ({
 });
 /** The `invoice_due_date` variant of `InvoiceScheduleDue`. */
 export type InvoiceScheduleDueInvoiceDueDate = ({
-  /** Calendar due date in YYYY-MM-DD format in the invoice timezone (UTC when absent). Collectible from the start of this date, overdue only after it ends. Always present for date; for at_issue and invoice_due_date, omitted on drafts and resolved at issue to the issue date or invoice due_date. */
+  /** Calendar due date in YYYY-MM-DD format in the invoice timezone (UTC when absent). Dated entries become collectible at the start of this date and overdue after it ends. For on_request, the entry is collectible as soon as payment is requested and the date is set. Always present for date. For at_issue and invoice_due_date, omitted on drafts and resolved at issue to the issue date or invoice due_date. */
   due_date?: string;
   /** How the entry's due date is set. */
   type: Open<"invoice_due_date", string>;
 }) & ({
   type: Open<"invoice_due_date", string>;
 });
-/** When a payment schedule entry is due, as supplied when creating or updating an invoice: at issue, on a set date, or on the invoice due date. */
+/** The `on_request` variant of `InvoiceScheduleDue`. */
+export type InvoiceScheduleDueOnRequest = ({
+  /** Calendar due date in YYYY-MM-DD format in the invoice timezone (UTC when absent). Dated entries become collectible at the start of this date and overdue after it ends. For on_request, the entry is collectible as soon as payment is requested and the date is set. Always present for date. For at_issue and invoice_due_date, omitted on drafts and resolved at issue to the issue date or invoice due_date. */
+  due_date?: string;
+  /** How the entry's due date is set. */
+  type: Open<"on_request", string>;
+}) & ({
+  type: Open<"on_request", string>;
+});
+/** When a payment schedule entry is due, as supplied when creating or updating an invoice: at issue, on a set date, on the invoice due date, or when the seller requests payment. */
 export type InvoiceScheduleDueWrite = ({
-  /** Calendar due date in YYYY-MM-DD format in the invoice timezone (UTC when absent). Required for date and must be today or later. Not accepted for at_issue or invoice_due_date, which resolve when the invoice is issued. */
+  /** Calendar due date in YYYY-MM-DD format in the invoice timezone (UTC when absent). Required for date and must be today or later. Accepted only for date. */
   due_date?: string;
   /** How the entry's due time is set. */
-  type: "at_issue" | "date" | "invoice_due_date";
-}) & (InvoiceScheduleDueWriteAtIssue | InvoiceScheduleDueWriteDate | InvoiceScheduleDueWriteInvoiceDueDate);
+  type: "at_issue" | "date" | "invoice_due_date" | "on_request";
+}) & (InvoiceScheduleDueWriteAtIssue | InvoiceScheduleDueWriteDate | InvoiceScheduleDueWriteInvoiceDueDate | InvoiceScheduleDueWriteOnRequest);
 /** The `at_issue` variant of `InvoiceScheduleDueWrite`. */
 export type InvoiceScheduleDueWriteAtIssue = ({
-  /** Calendar due date in YYYY-MM-DD format in the invoice timezone (UTC when absent). Required for date and must be today or later. Not accepted for at_issue or invoice_due_date, which resolve when the invoice is issued. */
+  /** Calendar due date in YYYY-MM-DD format in the invoice timezone (UTC when absent). Required for date and must be today or later. Accepted only for date. */
   due_date?: string;
   /** How the entry's due time is set. */
   type: "at_issue";
@@ -23500,7 +23858,7 @@ export type InvoiceScheduleDueWriteAtIssue = ({
 });
 /** The `date` variant of `InvoiceScheduleDueWrite`. */
 export type InvoiceScheduleDueWriteDate = ({
-  /** Calendar due date in YYYY-MM-DD format in the invoice timezone (UTC when absent). Required for date and must be today or later. Not accepted for at_issue or invoice_due_date, which resolve when the invoice is issued. */
+  /** Calendar due date in YYYY-MM-DD format in the invoice timezone (UTC when absent). Required for date and must be today or later. Accepted only for date. */
   due_date: string;
   /** How the entry's due time is set. */
   type: "date";
@@ -23510,12 +23868,22 @@ export type InvoiceScheduleDueWriteDate = ({
 });
 /** The `invoice_due_date` variant of `InvoiceScheduleDueWrite`. */
 export type InvoiceScheduleDueWriteInvoiceDueDate = ({
-  /** Calendar due date in YYYY-MM-DD format in the invoice timezone (UTC when absent). Required for date and must be today or later. Not accepted for at_issue or invoice_due_date, which resolve when the invoice is issued. */
+  /** Calendar due date in YYYY-MM-DD format in the invoice timezone (UTC when absent). Required for date and must be today or later. Accepted only for date. */
   due_date?: string;
   /** How the entry's due time is set. */
   type: "invoice_due_date";
 }) & ({
   type: "invoice_due_date";
+  due_date?: never;
+});
+/** The `on_request` variant of `InvoiceScheduleDueWrite`. */
+export type InvoiceScheduleDueWriteOnRequest = ({
+  /** Calendar due date in YYYY-MM-DD format in the invoice timezone (UTC when absent). Required for date and must be today or later. Accepted only for date. */
+  due_date?: string;
+  /** How the entry's due time is set. */
+  type: "on_request";
+}) & ({
+  type: "on_request";
   due_date?: never;
 });
 /** One payment on an invoice's payment schedule, such as a deposit, installment, or balance, with its due time, amounts, and status. */
@@ -23547,7 +23915,7 @@ export type InvoiceScheduleEntry = {
 export type InvoiceScheduleEntryWrite = ({
   /** How much the entry collects. Deposits and installments use fixed or percentage, and the balance uses remaining_balance. */
   amount_specification: InvoiceScheduleAmountSpecificationInput;
-  /** When the entry is due. Deposits use at_issue or date, installments use date, and the balance uses invoice_due_date or date. */
+  /** When the entry is due. Deposits use at_issue or date, installments use date, and the balance uses invoice_due_date, date, or on_request. The invoice must resolve to payment_due.type none to use on_request. */
   due: InvoiceScheduleDueWrite;
   /** An existing entry's ID, to keep that entry when you replace the schedule on PATCH. Omit it to add a new entry. */
   invoice_schedule_entry_id?: string;
@@ -23558,7 +23926,7 @@ export type InvoiceScheduleEntryWrite = ({
 export type InvoiceScheduleEntryWriteBalance = ({
   /** How much the entry collects. Deposits and installments use fixed or percentage, and the balance uses remaining_balance. */
   amount_specification: InvoiceScheduleAmountSpecificationInput;
-  /** When the entry is due. Deposits use at_issue or date, installments use date, and the balance uses invoice_due_date or date. */
+  /** When the entry is due. Deposits use at_issue or date, installments use date, and the balance uses invoice_due_date, date, or on_request. The invoice must resolve to payment_due.type none to use on_request. */
   due: InvoiceScheduleDueWrite;
   /** An existing entry's ID, to keep that entry when you replace the schedule on PATCH. Omit it to add a new entry. */
   invoice_schedule_entry_id?: string;
@@ -23569,7 +23937,7 @@ export type InvoiceScheduleEntryWriteBalance = ({
     type?: "remaining_balance";
   });
   due?: (InvoiceScheduleDueWrite) & ({
-    type?: "invoice_due_date" | "date";
+    type?: "invoice_due_date" | "date" | "on_request";
   });
   kind?: "balance";
 });
@@ -23577,7 +23945,7 @@ export type InvoiceScheduleEntryWriteBalance = ({
 export type InvoiceScheduleEntryWriteDeposit = ({
   /** How much the entry collects. Deposits and installments use fixed or percentage, and the balance uses remaining_balance. */
   amount_specification: InvoiceScheduleAmountSpecificationInput;
-  /** When the entry is due. Deposits use at_issue or date, installments use date, and the balance uses invoice_due_date or date. */
+  /** When the entry is due. Deposits use at_issue or date, installments use date, and the balance uses invoice_due_date, date, or on_request. The invoice must resolve to payment_due.type none to use on_request. */
   due: InvoiceScheduleDueWrite;
   /** An existing entry's ID, to keep that entry when you replace the schedule on PATCH. Omit it to add a new entry. */
   invoice_schedule_entry_id?: string;
@@ -23596,7 +23964,7 @@ export type InvoiceScheduleEntryWriteDeposit = ({
 export type InvoiceScheduleEntryWriteInstallment = ({
   /** How much the entry collects. Deposits and installments use fixed or percentage, and the balance uses remaining_balance. */
   amount_specification: InvoiceScheduleAmountSpecificationInput;
-  /** When the entry is due. Deposits use at_issue or date, installments use date, and the balance uses invoice_due_date or date. */
+  /** When the entry is due. Deposits use at_issue or date, installments use date, and the balance uses invoice_due_date, date, or on_request. The invoice must resolve to payment_due.type none to use on_request. */
   due: InvoiceScheduleDueWrite;
   /** An existing entry's ID, to keep that entry when you replace the schedule on PATCH. Omit it to add a new entry. */
   invoice_schedule_entry_id?: string;
@@ -25710,7 +26078,7 @@ export type MerchantWebhookEnvelope = ({
   /** The origin of the event. Selects the webhook envelope and the fields in source. */
   event_source: Open<"merchant", string>;
   /** The resource change or condition this event announces. */
-  event_type: Open<"api_key.created" | "api_key.updated" | "api_key.revoked" | "test_clock.created" | "test_clock.advancing" | "test_clock.ready" | "test_clock.failed" | "test_clock.archived" | "tax_connection.updated" | "customer_deletion_request.processing" | "customer_deletion_request.failed" | "invoice_delivery_attempt.sent" | "invoice_delivery_attempt.failed" | "invoice_delivery_attempt.suppressed" | "fulfillment.canceled" | "fulfillment.failed" | "merchant.updated" | "product.created" | "product.updated" | "product.archived" | "product_variant.created" | "product_variant.updated" | "product_variant.archived" | "bundle.created" | "bundle.updated" | "bundle.archived" | "price_list.created" | "price_list.updated" | "price_list.archived" | "reader.created" | "reader.updated" | "reader.archived" | "category.created" | "category.updated" | "category.deleted" | "modifier_group.created" | "modifier_group.updated" | "modifier_group.archived" | "modifier_set.created" | "modifier_set.updated" | "modifier_set.archived" | "loyalty_account.created" | "loyalty_account.updated" | "loyalty_account.archived" | "loyalty_transaction.created" | "loyalty_program.created" | "loyalty_program.updated" | "loyalty_program.archived" | "loyalty_reward.created" | "loyalty_reward.updated" | "loyalty_reward.archived" | "promotion.created" | "promotion.updated" | "promotion.archived" | "promotion_code.created" | "promotion_code.updated" | "promotion_code.archived" | "balance.updated" | "balance_transaction.created" | "balance_transaction.updated" | "checkout_session.partially_paid" | "checkout_session.created" | "checkout_session.updated" | "checkout_session.placed" | "checkout_session.paid" | "checkout_session.closed" | "checkout_session.expired" | "checkout_session.invalidated" | "credit_note_allocation.created" | "credit_note_allocation.reversed" | "credit_note.created" | "credit_note.issued" | "credit_note.updated" | "credit_note.balance_updated" | "credit_note.voided" | "customer_email_preferences.updated" | "customer.created" | "customer_deletion_request.completed" | "customer_deletion_request.rejected" | "customer_deletion_request.created" | "customer.updated" | "customer.deleted" | "custom_domain.updated" | "custom_domain.archived" | "dispute.created" | "dispute.lost" | "dispute.needs_response" | "dispute.prevented" | "dispute.updated" | "dispute.inquiry_closed" | "dispute.won" | "fraud_warning.created" | "fraud_warning.updated" | "license_key_activation.created" | "license_key_activation.released" | "license_key.created" | "license_key_pool.created" | "license_key_pool.updated" | "license_key_pool.archived" | "license_key_pool.low_stock" | "license_key_pool.out_of_stock" | "license_key.disabled" | "license_key.expired" | "license_key.updated" | "ticket.created" | "ticket.voided" | "ticket.checked_in" | "ticket.updated" | "gift_card.created" | "gift_card.updated" | "gift_card_import_allowance.created" | "gift_card_import_allowance.used_up" | "gift_card_import_allowance.expired" | "gift_card_import_allowance.canceled" | "gift_card_load.created" | "gift_card_load.updated" | "gift_card_notification.created" | "gift_card_notification.updated" | "gift_card_redemption.created" | "gift_card_redemption.updated" | "gift_card_transaction.created" | "delivery_rate_callback.archived" | "tax_calculation_callback.archived" | "delivery_rate_callback.created" | "tax_calculation_callback.created" | "delivery_rate_callback.deactivated" | "tax_calculation_callback.deactivated" | "delivery_rate_callback.activated" | "tax_calculation_callback.activated" | "delivery_rate_callback.updated" | "tax_calculation_callback.updated" | "delivery_method.archived" | "delivery_method.created" | "delivery_method.deactivated" | "delivery_method.activated" | "delivery_method.updated" | "delivery_location_set.archived" | "delivery_location_set.created" | "delivery_location_set.updated" | "delivery_profile.archived" | "delivery_profile.created" | "delivery_profile.updated" | "delivery_revocation.created" | "delivery_selection.committed" | "delivery_zone.archived" | "delivery_zone.created" | "delivery_zone.updated" | "invoice.collection_block_resolved" | "invoice.collection_blocked" | "invoice.credited" | "invoice.created" | "invoice.issued" | "invoice.issue_failed" | "invoice.late_fee_due" | "invoice.late_fee_assessed" | "invoice.late_fee_waived" | "invoice.marked_uncollectible" | "invoice_manual_payment.created" | "invoice_manual_payment.reversed" | "invoice.overdue" | "invoice.paid" | "invoice_payment_attempt.processing" | "invoice_payment_attempt.canceled" | "invoice_payment_attempt.expired" | "invoice_payment_attempt.failed" | "invoice_payment_attempt.succeeded" | "invoice.partially_paid" | "invoice.partially_refunded" | "invoice.refunded" | "invoice.reminder_due" | "invoice.reopened" | "invoice.sent" | "invoice.updated" | "invoice.voided" | "inventory_reservation.action_required" | "inventory_count.applied" | "inventory_count.updated" | "inventory_level.updated" | "inventory_receipt.created" | "inventory_reservation.at_risk" | "inventory_reservation.closed" | "inventory_reservation.committed" | "inventory_reservation.consumed" | "inventory_reservation.created" | "inventory_reservation.hold_expired" | "inventory_reservation.released" | "inventory_reservation.updated" | "inventory_level.shortage_detected" | "inventory_transfer.closed" | "inventory_transfer.departed" | "inventory_transfer.lost" | "inventory_transfer.received" | "inventory_transfer.returned" | "inventory_transfer.updated" | "merchant_billing_balance.updated" | "merchant.readiness_updated" | "merchant_billing_invoice.issued" | "merchant_billing_invoice.updated" | "order.partially_refunded" | "order.closed" | "order_edit.completed" | "order_edit.canceled" | "order_edit.updated" | "order_edit.created" | "order.created" | "fulfillment.completed" | "fulfillment.created" | "fulfillment_event.created" | "package.created" | "package.updated" | "shipment.created" | "shipment.updated" | "fulfillment.updated" | "order.inventory_exception_created" | "order.inventory_exception_resolved" | "order.partially_paid" | "order.placed_on_account" | "order.paid" | "order.refunded" | "order.updated" | "payment_intent.authorization_expiring" | "payment_intent.expired" | "payment_intent.updated" | "payment_intent.created" | "payment_intent.canceled" | "payment_intent.fulfillment_hold_updated" | "payment_intent.payment_failed" | "payment_intent.processing" | "payment_intent.requires_action" | "payment_intent.requires_capture" | "payment_intent.succeeded" | "shop.created" | "shop.updated" | "shop.archived" | "payment_link.created" | "payment_link.updated" | "payment_method.archived" | "payment_method.failed" | "payment_method.activated" | "payment_method.updated" | "payout.canceled" | "payout.created" | "payout.failed" | "payout.succeeded" | "payout.reversed" | "payout.updated" | "payout_destination.created" | "payout_destination.archived" | "payout_destination.disabled" | "payout_destination.updated" | "payout_settings.updated" | "refund.partially_succeeded" | "refund.succeeded" | "refund.created" | "refund.failed" | "refund.updated" | "import.completed" | "import.canceled" | "report.failed" | "report.succeeded" | "return.canceled" | "return.completed" | "return.created" | "return.decision_recorded" | "return.reopened" | "return.updated" | "return_disposition.created" | "return_disposition.updated" | "return_inspection.acceptance_decided" | "return_inspection.created" | "return_inspection.superseded" | "return_receipt.created" | "return_receipt.superseded" | "return_receipt.verified" | "return_resolution.created" | "return_resolution.updated" | "payment_review.closed" | "payment_review.reopened" | "payment_review.opened" | "subscription.activated" | "subscription.canceled" | "subscription.cancellation_scheduled" | "subscription.created" | "subscription.dunning_exhausted" | "subscription.past_due" | "subscription.paused" | "subscription.payment_succeeded" | "subscription_payment_retry.created" | "subscription_payment_retry.succeeded" | "subscription_payment_retry.failed" | "subscription.reactivated" | "subscription.resumed" | "subscription.end_upcoming" | "subscription.renewal_upcoming" | "subscription.trial_ending" | "subscription.plan_change_scheduled" | "subscription.plan_change_canceled" | "subscription.plan_changed" | "subscription.updated" | "subscription.delivery_action_required" | "subscription.delivery_pause_upcoming" | "subscription.delivery_updated" | "subscription.cycle_skipped" | "subscription_delivery_migration.completed" | "partner_app.updated" | "partner_app.platform_approved" | "partner_app.platform_limited" | "partner_app.platform_rejected" | "platform_fee_payout.created" | "platform_fee_payout.succeeded" | "platform_fee_payout.failed" | "payment_split.created" | "payment_split.succeeded" | "payment_split.failed" | "payment_split.canceled" | "payment_split.updated" | "platform_fee.created" | "platform_fee.succeeded" | "platform_fee.canceled" | "platform_fee.updated", string>;
+  event_type: Open<"api_key.created" | "api_key.updated" | "api_key.revoked" | "test_clock.created" | "test_clock.advancing" | "test_clock.ready" | "test_clock.failed" | "test_clock.archived" | "tax_connection.updated" | "customer_deletion_request.processing" | "customer_deletion_request.failed" | "invoice_delivery_attempt.sent" | "invoice_delivery_attempt.failed" | "invoice_delivery_attempt.suppressed" | "fulfillment.canceled" | "fulfillment.failed" | "merchant.updated" | "product.created" | "product.updated" | "product.archived" | "product_variant.created" | "product_variant.updated" | "product_variant.archived" | "bundle.created" | "bundle.updated" | "bundle.archived" | "price_list.created" | "price_list.updated" | "price_list.archived" | "reader.created" | "reader.updated" | "reader.archived" | "category.created" | "category.updated" | "category.deleted" | "modifier_group.created" | "modifier_group.updated" | "modifier_group.archived" | "modifier_set.created" | "modifier_set.updated" | "modifier_set.archived" | "loyalty_account.created" | "loyalty_account.updated" | "loyalty_account.archived" | "loyalty_transaction.created" | "quote.created" | "quote.updated" | "quote.sent" | "quote.accepted" | "quote.changes_requested" | "quote.declined" | "quote.expired" | "quote.canceled" | "loyalty_program.created" | "loyalty_program.updated" | "loyalty_program.archived" | "loyalty_reward.created" | "loyalty_reward.updated" | "loyalty_reward.archived" | "promotion.created" | "promotion.updated" | "promotion.archived" | "promotion_code.created" | "promotion_code.updated" | "promotion_code.archived" | "balance.updated" | "balance_transaction.created" | "balance_transaction.updated" | "checkout_session.partially_paid" | "checkout_session.created" | "checkout_session.updated" | "checkout_session.placed" | "checkout_session.paid" | "checkout_session.closed" | "checkout_session.expired" | "checkout_session.invalidated" | "credit_note_allocation.created" | "credit_note_allocation.reversed" | "credit_note.created" | "credit_note.issued" | "credit_note.updated" | "credit_note.balance_updated" | "credit_note.voided" | "customer_email_preferences.updated" | "customer.created" | "customer_deletion_request.completed" | "customer_deletion_request.rejected" | "customer_deletion_request.created" | "customer.updated" | "customer.deleted" | "custom_domain.updated" | "custom_domain.archived" | "dispute.created" | "dispute.lost" | "dispute.needs_response" | "dispute.prevented" | "dispute.updated" | "dispute.inquiry_closed" | "dispute.won" | "fraud_warning.created" | "fraud_warning.updated" | "license_key_activation.created" | "license_key_activation.released" | "license_key.created" | "license_key_pool.created" | "license_key_pool.updated" | "license_key_pool.archived" | "license_key_pool.low_stock" | "license_key_pool.out_of_stock" | "license_key.disabled" | "license_key.expired" | "license_key.updated" | "ticket.created" | "ticket.voided" | "ticket.checked_in" | "ticket.updated" | "gift_card.created" | "gift_card.updated" | "gift_card_import_allowance.created" | "gift_card_import_allowance.used_up" | "gift_card_import_allowance.expired" | "gift_card_import_allowance.canceled" | "gift_card_load.created" | "gift_card_load.updated" | "gift_card_notification.created" | "gift_card_notification.updated" | "gift_card_redemption.created" | "gift_card_redemption.updated" | "gift_card_transaction.created" | "delivery_rate_callback.archived" | "tax_calculation_callback.archived" | "delivery_rate_callback.created" | "tax_calculation_callback.created" | "delivery_rate_callback.deactivated" | "tax_calculation_callback.deactivated" | "delivery_rate_callback.activated" | "tax_calculation_callback.activated" | "delivery_rate_callback.updated" | "tax_calculation_callback.updated" | "delivery_method.archived" | "delivery_method.created" | "delivery_method.deactivated" | "delivery_method.activated" | "delivery_method.updated" | "delivery_location_set.archived" | "delivery_location_set.created" | "delivery_location_set.updated" | "delivery_profile.archived" | "delivery_profile.created" | "delivery_profile.updated" | "delivery_revocation.created" | "delivery_selection.committed" | "delivery_zone.archived" | "delivery_zone.created" | "delivery_zone.updated" | "invoice.collection_block_resolved" | "invoice.collection_blocked" | "invoice.credited" | "invoice.created" | "invoice.issued" | "invoice.issue_failed" | "invoice.late_fee_due" | "invoice.late_fee_assessed" | "invoice.late_fee_waived" | "invoice.marked_uncollectible" | "invoice_manual_payment.created" | "invoice_manual_payment.reversed" | "invoice.overdue" | "invoice.payment_requested" | "invoice.paid" | "invoice_payment_attempt.processing" | "invoice_payment_attempt.canceled" | "invoice_payment_attempt.expired" | "invoice_payment_attempt.failed" | "invoice_payment_attempt.succeeded" | "invoice.partially_paid" | "invoice.partially_refunded" | "invoice.refunded" | "invoice.reminder_due" | "invoice.reopened" | "invoice.sent" | "invoice.updated" | "invoice.voided" | "inventory_reservation.action_required" | "inventory_count.applied" | "inventory_count.updated" | "inventory_level.updated" | "inventory_receipt.created" | "inventory_reservation.at_risk" | "inventory_reservation.closed" | "inventory_reservation.committed" | "inventory_reservation.consumed" | "inventory_reservation.created" | "inventory_reservation.hold_expired" | "inventory_reservation.released" | "inventory_reservation.updated" | "inventory_level.shortage_detected" | "inventory_transfer.closed" | "inventory_transfer.departed" | "inventory_transfer.lost" | "inventory_transfer.received" | "inventory_transfer.returned" | "inventory_transfer.updated" | "merchant_billing_balance.updated" | "merchant.readiness_updated" | "merchant_billing_invoice.issued" | "merchant_billing_invoice.updated" | "order.partially_refunded" | "order.closed" | "order_edit.completed" | "order_edit.canceled" | "order_edit.updated" | "order_edit.created" | "order.created" | "fulfillment.completed" | "fulfillment.created" | "fulfillment_event.created" | "package.created" | "package.updated" | "shipment.created" | "shipment.updated" | "fulfillment.updated" | "order.inventory_exception_created" | "order.inventory_exception_resolved" | "order.partially_paid" | "order.placed_on_account" | "order.paid" | "order.refunded" | "order.updated" | "payment_intent.authorization_expiring" | "payment_intent.expired" | "payment_intent.updated" | "payment_intent.created" | "payment_intent.canceled" | "payment_intent.fulfillment_hold_updated" | "payment_intent.payment_failed" | "payment_intent.processing" | "payment_intent.requires_action" | "payment_intent.requires_capture" | "payment_intent.succeeded" | "shop.created" | "shop.updated" | "shop.archived" | "payment_link.created" | "payment_link.updated" | "payment_method.archived" | "payment_method.failed" | "payment_method.activated" | "payment_method.updated" | "payout.canceled" | "payout.created" | "payout.failed" | "payout.succeeded" | "payout.reversed" | "payout.updated" | "payout_destination.created" | "payout_destination.archived" | "payout_destination.disabled" | "payout_destination.updated" | "payout_settings.updated" | "refund.partially_succeeded" | "refund.succeeded" | "refund.created" | "refund.failed" | "refund.updated" | "import.completed" | "import.canceled" | "report.failed" | "report.succeeded" | "return.canceled" | "return.completed" | "return.created" | "return.decision_recorded" | "return.reopened" | "return.updated" | "return_disposition.created" | "return_disposition.updated" | "return_inspection.acceptance_decided" | "return_inspection.created" | "return_inspection.superseded" | "return_receipt.created" | "return_receipt.superseded" | "return_receipt.verified" | "return_resolution.created" | "return_resolution.updated" | "payment_review.closed" | "payment_review.reopened" | "payment_review.opened" | "subscription.activated" | "subscription.canceled" | "subscription.cancellation_scheduled" | "subscription.created" | "subscription.dunning_exhausted" | "subscription.past_due" | "subscription.paused" | "subscription.payment_succeeded" | "subscription_payment_retry.created" | "subscription_payment_retry.succeeded" | "subscription_payment_retry.failed" | "subscription.reactivated" | "subscription.resumed" | "subscription.end_upcoming" | "subscription.renewal_upcoming" | "subscription.trial_ending" | "subscription.plan_change_scheduled" | "subscription.plan_change_canceled" | "subscription.plan_changed" | "subscription.updated" | "subscription.delivery_action_required" | "subscription.delivery_pause_upcoming" | "subscription.delivery_updated" | "subscription.cycle_skipped" | "subscription_delivery_migration.completed" | "partner_app.updated" | "partner_app.platform_approved" | "partner_app.platform_limited" | "partner_app.platform_rejected" | "platform_fee_payout.created" | "platform_fee_payout.succeeded" | "platform_fee_payout.failed" | "payment_split.created" | "payment_split.succeeded" | "payment_split.failed" | "payment_split.canceled" | "payment_split.updated" | "platform_fee.created" | "platform_fee.succeeded" | "platform_fee.canceled" | "platform_fee.updated", string>;
   /** ID of the merchant this resource belongs to. */
   merchant_id: string;
   /** Environment used for this resource or request. */
@@ -26107,7 +26475,7 @@ export type MoneyMovementListMeta = {
 /** A follow-up action. When target_resource is present, send its resource_id in the target request field named {resource_type}_id. */
 export type NextAction = {
   /** Action to take next. Use its target resource and required_fields to prepare the request. */
-  action_type: Open<"add_line_items" | "cancel_order_edit" | "cancel_payment_intent" | "capture_payment_intent" | "close_checkout_session" | "close_order" | "collect_invoice" | "complete_gift_card_challenge" | "confirm_payment_intent" | "create_checkout_session_customer_verification" | "create_credit_note" | "create_delivery_method" | "create_delivery_selection" | "create_dispute_response_session" | "create_merchant_account_session" | "create_refund" | "create_subscription_payment_retry" | "get_api_key" | "get_bundle" | "get_category" | "get_checkout_session" | "get_credit_note" | "get_custom_domain" | "get_customer" | "get_customer_address" | "get_customer_deletion_request" | "get_customer_email_change_request" | "get_customer_tax_exemption" | "get_customer_verification" | "get_delivery_location_set" | "get_delivery_method" | "get_delivery_profile" | "get_delivery_rate_callback" | "get_delivery_selection" | "get_delivery_zone" | "get_device" | "get_dispute" | "get_file" | "get_gift_card" | "get_gift_card_notification" | "get_gift_card_redemption" | "get_import" | "get_inventory_count" | "get_inventory_item" | "get_inventory_level" | "get_inventory_reservation" | "get_inventory_transfer" | "get_invoice" | "get_invoice_manual_payment" | "get_invoice_payment_term" | "get_license_key" | "get_license_key_pool" | "get_location" | "get_loyalty_account" | "get_loyalty_program" | "get_loyalty_reward" | "get_me" | "get_me_address" | "get_me_email_preferences" | "get_me_gift_card" | "get_me_payment_method" | "get_me_return" | "get_me_subscription" | "get_merchant" | "get_merchant_signup" | "get_modifier_group" | "get_modifier_set" | "get_notification_contact" | "get_onboarding_state" | "get_operation" | "get_order" | "get_order_edit" | "get_order_payment_attempt" | "get_partner_app" | "get_partner_app_credential" | "get_partner_app_install" | "get_payment_intent" | "get_payment_link" | "get_payment_link_public" | "get_payment_method" | "get_payment_method_domain" | "get_payment_review" | "get_payout" | "get_payout_destination" | "get_payout_settings" | "get_price_list" | "get_price_list_price" | "get_product" | "get_product_variant" | "get_promotion" | "get_promotion_code" | "get_reader" | "get_refund" | "get_return" | "get_return_line_item" | "get_return_policy" | "get_return_resolution" | "get_risk_list" | "get_risk_list_item" | "get_risk_rule" | "get_sandbox" | "get_settings" | "get_shipment" | "get_shop" | "get_shop_public" | "get_subscription" | "get_subscription_offer" | "get_subscription_plan" | "get_tax_calculation_callback" | "get_tax_connection" | "get_tax_registration" | "get_test_clock" | "get_ticket" | "get_webhook_delivery" | "get_webhook_endpoint" | "get_workload_identity" | "issue_developer_sandbox_test_key" | "list_credit_note_allocations" | "list_credit_notes" | "list_fulfillment_events" | "list_fulfillments" | "list_gift_card_funding_dispositions" | "list_gift_card_loads" | "list_gift_card_redemptions" | "list_gift_card_transactions" | "list_gift_cards" | "list_imports" | "list_inventory_counts" | "list_inventory_movements" | "list_inventory_receipts" | "list_inventory_reservations" | "list_inventory_transfers" | "list_invoice_activities" | "list_invoice_late_fees" | "list_invoice_manual_payments" | "list_invoice_payment_attempts" | "list_invoices" | "list_license_key_pool_keys" | "list_me_gift_cards" | "list_me_loyalty_accounts" | "list_me_remembered_buyers" | "list_me_returns" | "list_me_subscription_payment_retries" | "list_merchant_partner_app_installs" | "list_order_charges" | "list_order_edits" | "list_order_line_items" | "list_order_payment_attempts" | "list_orders" | "list_package_items" | "list_packages" | "list_payment_intent_activities" | "list_payouts" | "list_product_variants" | "list_refunds" | "list_return_dispositions" | "list_return_inspections" | "list_return_reasons" | "list_return_receipts" | "list_return_resolutions" | "list_returns" | "list_shipments" | "list_subscription_line_items" | "list_subscription_payment_retries" | "list_subscriptions" | "open_dashboard_verification" | "pay_order" | "payment_authentication" | "recreate_delivery_quote" | "replace_default_payout_destination" | "review_merchant_readiness" | "review_onboarding_state" | "start_new_image_ingestion" | "update_checkout_session" | "update_delivery_profile" | "update_inventory_allocation_policy" | "update_invoice" | "update_location" | "update_order" | "update_payment_link" | "update_settings" | "update_shop", string>;
+  action_type: Open<"add_line_items" | "cancel_order_edit" | "cancel_payment_intent" | "capture_payment_intent" | "close_checkout_session" | "close_order" | "collect_invoice" | "complete_gift_card_challenge" | "confirm_payment_intent" | "create_checkout_session_customer_verification" | "create_credit_note" | "create_delivery_method" | "create_delivery_selection" | "create_dispute_response_session" | "create_merchant_account_session" | "create_refund" | "create_subscription_payment_retry" | "get_api_key" | "get_bundle" | "get_category" | "get_checkout_session" | "get_credit_note" | "get_custom_domain" | "get_customer" | "get_customer_address" | "get_customer_deletion_request" | "get_customer_email_change_request" | "get_customer_tax_exemption" | "get_customer_verification" | "get_delivery_location_set" | "get_delivery_method" | "get_delivery_profile" | "get_delivery_rate_callback" | "get_delivery_selection" | "get_delivery_zone" | "get_device" | "get_dispute" | "get_file" | "get_gift_card" | "get_gift_card_notification" | "get_gift_card_redemption" | "get_import" | "get_inventory_count" | "get_inventory_item" | "get_inventory_level" | "get_inventory_reservation" | "get_inventory_transfer" | "get_invoice" | "get_invoice_manual_payment" | "get_invoice_payment_term" | "get_license_key" | "get_license_key_pool" | "get_location" | "get_loyalty_account" | "get_loyalty_program" | "get_loyalty_reward" | "get_me" | "get_me_address" | "get_me_email_preferences" | "get_me_gift_card" | "get_me_payment_method" | "get_me_quote" | "get_me_return" | "get_me_subscription" | "get_merchant" | "get_merchant_signup" | "get_modifier_group" | "get_modifier_set" | "get_notification_contact" | "get_onboarding_state" | "get_operation" | "get_order" | "get_order_edit" | "get_order_payment_attempt" | "get_partner_app" | "get_partner_app_credential" | "get_partner_app_install" | "get_payment_intent" | "get_payment_link" | "get_payment_link_public" | "get_payment_method" | "get_payment_method_domain" | "get_payment_review" | "get_payout" | "get_payout_destination" | "get_payout_settings" | "get_price_list" | "get_price_list_price" | "get_product" | "get_product_variant" | "get_promotion" | "get_promotion_code" | "get_quote" | "get_reader" | "get_refund" | "get_return" | "get_return_line_item" | "get_return_policy" | "get_return_resolution" | "get_risk_list" | "get_risk_list_item" | "get_risk_rule" | "get_sandbox" | "get_settings" | "get_shipment" | "get_shop" | "get_shop_public" | "get_subscription" | "get_subscription_offer" | "get_subscription_plan" | "get_tax_calculation_callback" | "get_tax_connection" | "get_tax_registration" | "get_test_clock" | "get_ticket" | "get_webhook_delivery" | "get_webhook_endpoint" | "get_workload_identity" | "issue_developer_sandbox_test_key" | "list_credit_note_allocations" | "list_credit_notes" | "list_fulfillment_events" | "list_fulfillments" | "list_gift_card_funding_dispositions" | "list_gift_card_loads" | "list_gift_card_redemptions" | "list_gift_card_transactions" | "list_gift_cards" | "list_imports" | "list_inventory_counts" | "list_inventory_movements" | "list_inventory_receipts" | "list_inventory_reservations" | "list_inventory_transfers" | "list_invoice_activities" | "list_invoice_late_fees" | "list_invoice_manual_payments" | "list_invoice_payment_attempts" | "list_invoices" | "list_license_key_pool_keys" | "list_me_gift_cards" | "list_me_loyalty_accounts" | "list_me_remembered_buyers" | "list_me_returns" | "list_me_subscription_payment_retries" | "list_merchant_partner_app_installs" | "list_order_charges" | "list_order_edits" | "list_order_line_items" | "list_order_payment_attempts" | "list_orders" | "list_package_items" | "list_packages" | "list_payment_intent_activities" | "list_payouts" | "list_product_variants" | "list_refunds" | "list_return_dispositions" | "list_return_inspections" | "list_return_reasons" | "list_return_receipts" | "list_return_resolutions" | "list_returns" | "list_shipments" | "list_subscription_line_items" | "list_subscription_payment_retries" | "list_subscriptions" | "open_dashboard_verification" | "pay_order" | "payment_authentication" | "recreate_delivery_quote" | "regenerate_invoice_public_link" | "replace_default_payout_destination" | "review_merchant_readiness" | "review_onboarding_state" | "start_new_image_ingestion" | "update_checkout_session" | "update_delivery_profile" | "update_inventory_allocation_policy" | "update_invoice" | "update_location" | "update_order" | "update_payment_link" | "update_quote" | "update_settings" | "update_shop", string>;
   /** When this suggested action expires, in RFC3339 format. */
   expires_at?: string;
   /** Request body to send unchanged to POST /v1/merchant-account-sessions when action_type is create_merchant_account_session. When absent, GET merchant readiness and use its recommended session body. */
@@ -26121,7 +26489,7 @@ export type NextAction = {
   /** Field names that must be supplied to perform this action. */
   required_fields?: (string)[];
   /** API key scope required to call the public endpoint in url, when the action points at another Flint API endpoint. */
-  required_scope?: Open<"accounts.api_keys.read" | "accounts.api_keys.write" | "accounts.devices.read" | "accounts.devices.write" | "accounts.workload_identities.read" | "accounts.workload_identities.write" | "analytics.read" | "checkouts.checkout_sessions.read" | "checkouts.checkout_sessions.write" | "checkouts.payment_links.read" | "checkouts.payment_links.write" | "checkouts.shops.read" | "checkouts.shops.write" | "commerce.bundles.read" | "commerce.bundles.write" | "commerce.catalog.read" | "commerce.catalog.write" | "commerce.credit_notes.read" | "commerce.credit_notes.write" | "commerce.delivery.read" | "commerce.delivery.write" | "commerce.gift_cards.adjustments.write" | "commerce.gift_cards.read" | "commerce.gift_cards.redemptions.write" | "commerce.gift_cards.secrets.write" | "commerce.gift_cards.write" | "commerce.inventory.allocation.write" | "commerce.inventory.policies.write" | "commerce.inventory.read" | "commerce.inventory.write" | "commerce.invoices.read" | "commerce.invoices.write" | "commerce.license_keys.read" | "commerce.license_keys.secrets.write" | "commerce.license_keys.write" | "commerce.loyalty.points.write" | "commerce.loyalty.read" | "commerce.loyalty.write" | "commerce.orders.read" | "commerce.orders.write" | "commerce.products.read" | "commerce.products.write" | "commerce.promotions.read" | "commerce.promotions.write" | "commerce.refunds.read" | "commerce.refunds.tax_overrides.write" | "commerce.refunds.write" | "commerce.returns.operations.write" | "commerce.returns.policies.write" | "commerce.returns.read" | "commerce.returns.reasons.write" | "commerce.returns.resolutions.write" | "commerce.returns.write" | "commerce.subscription_plans.read" | "commerce.subscription_plans.write" | "commerce.subscriptions.read" | "commerce.subscriptions.write" | "commerce.tickets.read" | "commerce.tickets.write" | "customers.read" | "customers.sessions.write" | "customers.write" | "developer.merchant_signups.read" | "developer.merchant_signups.write" | "developer.partner_apps.read" | "developer.partner_apps.write" | "developer.request_logs.read" | "developer.request_logs.self.read" | "developer.resource_timelines.read" | "developer.sandboxes.read" | "developer.sandboxes.write" | "developer.test_clocks.read" | "developer.test_clocks.write" | "merchant_billing.read" | "merchants.account_sessions.write" | "merchants.locations.read" | "merchants.locations.write" | "merchants.onboarding.read" | "merchants.onboarding.write" | "merchants.profile.read" | "merchants.profile.write" | "money_movement.balance_transactions.read" | "money_movement.balances.read" | "money_movement.payment_splits.read" | "money_movement.payout_settings.read" | "money_movement.payout_settings.write" | "money_movement.payouts.read" | "money_movement.payouts.write" | "money_movement.platform_fees.read" | "payments.disputes.read" | "payments.disputes.write" | "payments.payment_intents.read" | "payments.payment_intents.write" | "payments.payment_method_domains.read" | "payments.payment_method_domains.write" | "payments.payment_methods.read" | "payments.payment_methods.write" | "payments.readers.read" | "payments.readers.write" | "reports.read" | "reports.write" | "risk.controls.write" | "risk.read" | "risk.reviews.write" | "settings.read" | "settings.write" | "webhooks.read" | "webhooks.write", string>;
+  required_scope?: Open<"accounts.api_keys.read" | "accounts.api_keys.write" | "accounts.devices.read" | "accounts.devices.write" | "accounts.workload_identities.read" | "accounts.workload_identities.write" | "analytics.read" | "checkouts.checkout_sessions.read" | "checkouts.checkout_sessions.write" | "checkouts.payment_links.read" | "checkouts.payment_links.write" | "checkouts.shops.read" | "checkouts.shops.write" | "commerce.bundles.read" | "commerce.bundles.write" | "commerce.catalog.read" | "commerce.catalog.write" | "commerce.credit_notes.read" | "commerce.credit_notes.write" | "commerce.delivery.read" | "commerce.delivery.write" | "commerce.gift_cards.adjustments.write" | "commerce.gift_cards.read" | "commerce.gift_cards.redemptions.write" | "commerce.gift_cards.secrets.write" | "commerce.gift_cards.write" | "commerce.inventory.allocation.write" | "commerce.inventory.policies.write" | "commerce.inventory.read" | "commerce.inventory.write" | "commerce.invoices.read" | "commerce.invoices.write" | "commerce.license_keys.read" | "commerce.license_keys.secrets.write" | "commerce.license_keys.write" | "commerce.loyalty.points.write" | "commerce.loyalty.read" | "commerce.loyalty.write" | "commerce.orders.read" | "commerce.orders.write" | "commerce.products.read" | "commerce.products.write" | "commerce.promotions.read" | "commerce.promotions.write" | "commerce.quotes.read" | "commerce.quotes.write" | "commerce.refunds.read" | "commerce.refunds.tax_overrides.write" | "commerce.refunds.write" | "commerce.returns.operations.write" | "commerce.returns.policies.write" | "commerce.returns.read" | "commerce.returns.reasons.write" | "commerce.returns.resolutions.write" | "commerce.returns.write" | "commerce.subscription_plans.read" | "commerce.subscription_plans.write" | "commerce.subscriptions.read" | "commerce.subscriptions.write" | "commerce.tickets.read" | "commerce.tickets.write" | "customers.read" | "customers.sessions.write" | "customers.write" | "developer.merchant_signups.read" | "developer.merchant_signups.write" | "developer.partner_apps.read" | "developer.partner_apps.write" | "developer.request_logs.read" | "developer.request_logs.self.read" | "developer.resource_timelines.read" | "developer.sandboxes.read" | "developer.sandboxes.write" | "developer.test_clocks.read" | "developer.test_clocks.write" | "merchant_billing.read" | "merchants.account_sessions.write" | "merchants.locations.read" | "merchants.locations.write" | "merchants.onboarding.read" | "merchants.onboarding.write" | "merchants.profile.read" | "merchants.profile.write" | "money_movement.balance_transactions.read" | "money_movement.balances.read" | "money_movement.payment_splits.read" | "money_movement.payout_settings.read" | "money_movement.payout_settings.write" | "money_movement.payouts.read" | "money_movement.payouts.write" | "money_movement.platform_fees.read" | "payments.disputes.read" | "payments.disputes.write" | "payments.payment_intents.read" | "payments.payment_intents.write" | "payments.payment_method_domains.read" | "payments.payment_method_domains.write" | "payments.payment_methods.read" | "payments.payment_methods.write" | "payments.readers.read" | "payments.readers.write" | "reports.read" | "reports.write" | "risk.controls.write" | "risk.read" | "risk.reviews.write" | "settings.read" | "settings.write" | "webhooks.read" | "webhooks.write", string>;
   /** Whether a person must approve the action before it is performed. */
   requires_human_confirmation?: boolean;
   /** Suggested wait before performing the action, in milliseconds. */
@@ -28370,7 +28738,7 @@ export type OrderTaxLocationInputFullAddress = {
 /** The `postal_code` variant of `OrderTaxLocationInput`. */
 export type OrderTaxLocationInputPostalCode = {
   /** The address to calculate tax from. */
-  address: OrderTaxLocationPostalAddressInput;
+  address: OrderTaxLocationPostalAddressInputForRequest;
   /** Where the tax address comes from. The only accepted value is provided, which is the default. */
   address_source?: "provided";
   /** The kind of address you are sending. */
@@ -28378,6 +28746,12 @@ export type OrderTaxLocationInputPostalCode = {
 };
 /** A postal code, with an optional country, you supply as an order's tax location. */
 export type OrderTaxLocationPostalAddressInput = {
+  /** ISO 3166-1 alpha-2 country code. */
+  country?: string;
+  /** One line of text. Line breaks and control characters, including text-direction overrides and isolates, are invalid. */
+  postal_code: string;
+};
+type OrderTaxLocationPostalAddressInputForRequest = {
   /** ISO 3166-1 alpha-2 country code. */
   country?: string;
   /** One line of text. Line breaks and control characters, including text-direction overrides and isolates, are invalid. */
@@ -29222,7 +29596,7 @@ export type PartnerWebhookEnvelope = {
   /** The origin of the event. Selects the webhook envelope and the fields in source. */
   event_source: Open<"partner_app" | "installed_merchants", string>;
   /** The resource change or condition this event announces. */
-  event_type: Open<"balance.updated" | "balance_transaction.created" | "balance_transaction.updated" | "bundle.archived" | "bundle.created" | "bundle.updated" | "category.created" | "category.deleted" | "category.updated" | "checkout_session.closed" | "checkout_session.created" | "checkout_session.expired" | "checkout_session.invalidated" | "checkout_session.paid" | "checkout_session.partially_paid" | "checkout_session.updated" | "credit_note.balance_updated" | "credit_note.created" | "credit_note.issued" | "credit_note.updated" | "credit_note.voided" | "credit_note_allocation.created" | "credit_note_allocation.reversed" | "customer.created" | "customer.deleted" | "customer.updated" | "customer_email_preferences.updated" | "delivery_location_set.archived" | "delivery_location_set.created" | "delivery_location_set.updated" | "delivery_method.activated" | "delivery_method.archived" | "delivery_method.created" | "delivery_method.deactivated" | "delivery_method.updated" | "delivery_profile.archived" | "delivery_profile.created" | "delivery_profile.updated" | "delivery_rate_callback.activated" | "delivery_rate_callback.archived" | "delivery_rate_callback.created" | "delivery_rate_callback.deactivated" | "delivery_rate_callback.updated" | "delivery_revocation.created" | "delivery_selection.committed" | "delivery_zone.archived" | "delivery_zone.created" | "delivery_zone.updated" | "dispute.created" | "dispute.inquiry_closed" | "dispute.lost" | "dispute.needs_response" | "dispute.prevented" | "dispute.updated" | "dispute.won" | "environment_grant.created" | "environment_grant.revoked" | "environment_grant.updated" | "fraud_warning.created" | "fraud_warning.updated" | "fulfillment.canceled" | "fulfillment.completed" | "fulfillment.created" | "fulfillment.failed" | "fulfillment.updated" | "fulfillment_event.created" | "gift_card.created" | "gift_card.updated" | "gift_card_load.created" | "gift_card_load.updated" | "gift_card_notification.created" | "gift_card_notification.updated" | "gift_card_redemption.created" | "gift_card_redemption.updated" | "gift_card_transaction.created" | "inventory_count.applied" | "inventory_count.updated" | "inventory_level.shortage_detected" | "inventory_level.updated" | "inventory_receipt.created" | "inventory_reservation.action_required" | "inventory_reservation.at_risk" | "inventory_reservation.closed" | "inventory_reservation.committed" | "inventory_reservation.consumed" | "inventory_reservation.created" | "inventory_reservation.hold_expired" | "inventory_reservation.released" | "inventory_reservation.updated" | "inventory_transfer.closed" | "inventory_transfer.departed" | "inventory_transfer.lost" | "inventory_transfer.received" | "inventory_transfer.returned" | "inventory_transfer.updated" | "invoice.collection_block_resolved" | "invoice.collection_blocked" | "invoice.created" | "invoice.credited" | "invoice.issue_failed" | "invoice.issued" | "invoice.late_fee_assessed" | "invoice.late_fee_due" | "invoice.late_fee_waived" | "invoice.marked_uncollectible" | "invoice.overdue" | "invoice.paid" | "invoice.partially_paid" | "invoice.partially_refunded" | "invoice.refunded" | "invoice.reminder_due" | "invoice.reopened" | "invoice.sent" | "invoice.updated" | "invoice.voided" | "invoice_delivery_attempt.failed" | "invoice_delivery_attempt.sent" | "invoice_delivery_attempt.suppressed" | "invoice_manual_payment.created" | "invoice_manual_payment.reversed" | "invoice_payment_attempt.canceled" | "invoice_payment_attempt.expired" | "invoice_payment_attempt.failed" | "invoice_payment_attempt.processing" | "invoice_payment_attempt.succeeded" | "license_key.created" | "license_key.disabled" | "license_key.expired" | "license_key.updated" | "license_key_activation.created" | "license_key_activation.released" | "license_key_pool.archived" | "license_key_pool.created" | "license_key_pool.low_stock" | "license_key_pool.out_of_stock" | "license_key_pool.updated" | "loyalty_account.archived" | "loyalty_account.created" | "loyalty_account.updated" | "loyalty_program.archived" | "loyalty_program.created" | "loyalty_program.updated" | "loyalty_reward.archived" | "loyalty_reward.created" | "loyalty_reward.updated" | "loyalty_transaction.created" | "merchant.readiness_updated" | "merchant.updated" | "modifier_group.archived" | "modifier_group.created" | "modifier_group.updated" | "modifier_set.archived" | "modifier_set.created" | "modifier_set.updated" | "order.closed" | "order.created" | "order.inventory_exception_created" | "order.inventory_exception_resolved" | "order.paid" | "order.partially_paid" | "order.partially_refunded" | "order.refunded" | "order.updated" | "order_edit.canceled" | "order_edit.completed" | "order_edit.created" | "order_edit.updated" | "package.created" | "package.updated" | "partner_app_install.created" | "partner_app_install.permissions_updated" | "partner_app_install.revoked" | "partner_app_install.updated" | "payment_intent.authorization_expiring" | "payment_intent.canceled" | "payment_intent.created" | "payment_intent.expired" | "payment_intent.fulfillment_hold_updated" | "payment_intent.payment_failed" | "payment_intent.processing" | "payment_intent.requires_action" | "payment_intent.requires_capture" | "payment_intent.succeeded" | "payment_intent.updated" | "payment_link.created" | "payment_link.updated" | "payment_method.activated" | "payment_method.archived" | "payment_method.failed" | "payment_method.updated" | "payment_review.closed" | "payment_review.opened" | "payment_review.reopened" | "payout.canceled" | "payout.created" | "payout.failed" | "payout.reversed" | "payout.succeeded" | "payout.updated" | "payout_destination.archived" | "payout_destination.created" | "payout_destination.disabled" | "payout_destination.updated" | "payout_settings.updated" | "price_list.archived" | "price_list.created" | "price_list.updated" | "product.archived" | "product.created" | "product.updated" | "product_variant.archived" | "product_variant.created" | "product_variant.updated" | "promotion.archived" | "promotion.created" | "promotion.updated" | "promotion_code.archived" | "promotion_code.created" | "promotion_code.updated" | "reader.archived" | "reader.created" | "reader.updated" | "refund.created" | "refund.failed" | "refund.partially_succeeded" | "refund.succeeded" | "refund.updated" | "return.canceled" | "return.completed" | "return.created" | "return.decision_recorded" | "return.reopened" | "return.updated" | "return_disposition.created" | "return_disposition.updated" | "return_inspection.acceptance_decided" | "return_inspection.created" | "return_inspection.superseded" | "return_receipt.created" | "return_receipt.superseded" | "return_receipt.verified" | "return_resolution.created" | "return_resolution.updated" | "shipment.created" | "shipment.updated" | "shop.archived" | "shop.created" | "shop.updated" | "subscription.activated" | "subscription.canceled" | "subscription.cancellation_scheduled" | "subscription.created" | "subscription.cycle_skipped" | "subscription.delivery_action_required" | "subscription.delivery_pause_upcoming" | "subscription.delivery_updated" | "subscription.dunning_exhausted" | "subscription.end_upcoming" | "subscription.past_due" | "subscription.paused" | "subscription.payment_succeeded" | "subscription.plan_change_canceled" | "subscription.plan_change_scheduled" | "subscription.plan_changed" | "subscription.reactivated" | "subscription.renewal_upcoming" | "subscription.resumed" | "subscription.trial_ending" | "subscription.updated" | "subscription_delivery_migration.completed" | "subscription_payment_retry.created" | "subscription_payment_retry.failed" | "subscription_payment_retry.succeeded" | "ticket.checked_in" | "ticket.created" | "ticket.updated" | "ticket.voided", string>;
+  event_type: Open<"balance.updated" | "balance_transaction.created" | "balance_transaction.updated" | "bundle.archived" | "bundle.created" | "bundle.updated" | "category.created" | "category.deleted" | "category.updated" | "checkout_session.closed" | "checkout_session.created" | "checkout_session.expired" | "checkout_session.invalidated" | "checkout_session.paid" | "checkout_session.partially_paid" | "checkout_session.updated" | "credit_note.balance_updated" | "credit_note.created" | "credit_note.issued" | "credit_note.updated" | "credit_note.voided" | "credit_note_allocation.created" | "credit_note_allocation.reversed" | "customer.created" | "customer.deleted" | "customer.updated" | "customer_email_preferences.updated" | "delivery_location_set.archived" | "delivery_location_set.created" | "delivery_location_set.updated" | "delivery_method.activated" | "delivery_method.archived" | "delivery_method.created" | "delivery_method.deactivated" | "delivery_method.updated" | "delivery_profile.archived" | "delivery_profile.created" | "delivery_profile.updated" | "delivery_rate_callback.activated" | "delivery_rate_callback.archived" | "delivery_rate_callback.created" | "delivery_rate_callback.deactivated" | "delivery_rate_callback.updated" | "delivery_revocation.created" | "delivery_selection.committed" | "delivery_zone.archived" | "delivery_zone.created" | "delivery_zone.updated" | "dispute.created" | "dispute.inquiry_closed" | "dispute.lost" | "dispute.needs_response" | "dispute.prevented" | "dispute.updated" | "dispute.won" | "environment_grant.created" | "environment_grant.revoked" | "environment_grant.updated" | "fraud_warning.created" | "fraud_warning.updated" | "fulfillment.canceled" | "fulfillment.completed" | "fulfillment.created" | "fulfillment.failed" | "fulfillment.updated" | "fulfillment_event.created" | "gift_card.created" | "gift_card.updated" | "gift_card_load.created" | "gift_card_load.updated" | "gift_card_notification.created" | "gift_card_notification.updated" | "gift_card_redemption.created" | "gift_card_redemption.updated" | "gift_card_transaction.created" | "inventory_count.applied" | "inventory_count.updated" | "inventory_level.shortage_detected" | "inventory_level.updated" | "inventory_receipt.created" | "inventory_reservation.action_required" | "inventory_reservation.at_risk" | "inventory_reservation.closed" | "inventory_reservation.committed" | "inventory_reservation.consumed" | "inventory_reservation.created" | "inventory_reservation.hold_expired" | "inventory_reservation.released" | "inventory_reservation.updated" | "inventory_transfer.closed" | "inventory_transfer.departed" | "inventory_transfer.lost" | "inventory_transfer.received" | "inventory_transfer.returned" | "inventory_transfer.updated" | "invoice.collection_block_resolved" | "invoice.collection_blocked" | "invoice.created" | "invoice.credited" | "invoice.issue_failed" | "invoice.issued" | "invoice.late_fee_assessed" | "invoice.late_fee_due" | "invoice.late_fee_waived" | "invoice.marked_uncollectible" | "invoice.overdue" | "invoice.paid" | "invoice.partially_paid" | "invoice.partially_refunded" | "invoice.payment_requested" | "invoice.refunded" | "invoice.reminder_due" | "invoice.reopened" | "invoice.sent" | "invoice.updated" | "invoice.voided" | "invoice_delivery_attempt.failed" | "invoice_delivery_attempt.sent" | "invoice_delivery_attempt.suppressed" | "invoice_manual_payment.created" | "invoice_manual_payment.reversed" | "invoice_payment_attempt.canceled" | "invoice_payment_attempt.expired" | "invoice_payment_attempt.failed" | "invoice_payment_attempt.processing" | "invoice_payment_attempt.succeeded" | "license_key.created" | "license_key.disabled" | "license_key.expired" | "license_key.updated" | "license_key_activation.created" | "license_key_activation.released" | "license_key_pool.archived" | "license_key_pool.created" | "license_key_pool.low_stock" | "license_key_pool.out_of_stock" | "license_key_pool.updated" | "loyalty_account.archived" | "loyalty_account.created" | "loyalty_account.updated" | "loyalty_program.archived" | "loyalty_program.created" | "loyalty_program.updated" | "loyalty_reward.archived" | "loyalty_reward.created" | "loyalty_reward.updated" | "loyalty_transaction.created" | "merchant.readiness_updated" | "merchant.updated" | "modifier_group.archived" | "modifier_group.created" | "modifier_group.updated" | "modifier_set.archived" | "modifier_set.created" | "modifier_set.updated" | "order.closed" | "order.created" | "order.inventory_exception_created" | "order.inventory_exception_resolved" | "order.paid" | "order.partially_paid" | "order.partially_refunded" | "order.refunded" | "order.updated" | "order_edit.canceled" | "order_edit.completed" | "order_edit.created" | "order_edit.updated" | "package.created" | "package.updated" | "partner_app_install.created" | "partner_app_install.permissions_updated" | "partner_app_install.revoked" | "partner_app_install.updated" | "payment_intent.authorization_expiring" | "payment_intent.canceled" | "payment_intent.created" | "payment_intent.expired" | "payment_intent.fulfillment_hold_updated" | "payment_intent.payment_failed" | "payment_intent.processing" | "payment_intent.requires_action" | "payment_intent.requires_capture" | "payment_intent.succeeded" | "payment_intent.updated" | "payment_link.created" | "payment_link.updated" | "payment_method.activated" | "payment_method.archived" | "payment_method.failed" | "payment_method.updated" | "payment_review.closed" | "payment_review.opened" | "payment_review.reopened" | "payout.canceled" | "payout.created" | "payout.failed" | "payout.reversed" | "payout.succeeded" | "payout.updated" | "payout_destination.archived" | "payout_destination.created" | "payout_destination.disabled" | "payout_destination.updated" | "payout_settings.updated" | "price_list.archived" | "price_list.created" | "price_list.updated" | "product.archived" | "product.created" | "product.updated" | "product_variant.archived" | "product_variant.created" | "product_variant.updated" | "promotion.archived" | "promotion.created" | "promotion.updated" | "promotion_code.archived" | "promotion_code.created" | "promotion_code.updated" | "quote.accepted" | "quote.canceled" | "quote.changes_requested" | "quote.created" | "quote.declined" | "quote.expired" | "quote.sent" | "quote.updated" | "reader.archived" | "reader.created" | "reader.updated" | "refund.created" | "refund.failed" | "refund.partially_succeeded" | "refund.succeeded" | "refund.updated" | "return.canceled" | "return.completed" | "return.created" | "return.decision_recorded" | "return.reopened" | "return.updated" | "return_disposition.created" | "return_disposition.updated" | "return_inspection.acceptance_decided" | "return_inspection.created" | "return_inspection.superseded" | "return_receipt.created" | "return_receipt.superseded" | "return_receipt.verified" | "return_resolution.created" | "return_resolution.updated" | "shipment.created" | "shipment.updated" | "shop.archived" | "shop.created" | "shop.updated" | "subscription.activated" | "subscription.canceled" | "subscription.cancellation_scheduled" | "subscription.created" | "subscription.cycle_skipped" | "subscription.delivery_action_required" | "subscription.delivery_pause_upcoming" | "subscription.delivery_updated" | "subscription.dunning_exhausted" | "subscription.end_upcoming" | "subscription.past_due" | "subscription.paused" | "subscription.payment_succeeded" | "subscription.plan_change_canceled" | "subscription.plan_change_scheduled" | "subscription.plan_changed" | "subscription.reactivated" | "subscription.renewal_upcoming" | "subscription.resumed" | "subscription.trial_ending" | "subscription.updated" | "subscription_delivery_migration.completed" | "subscription_payment_retry.created" | "subscription_payment_retry.failed" | "subscription_payment_retry.succeeded" | "ticket.checked_in" | "ticket.created" | "ticket.updated" | "ticket.voided", string>;
   /** ID of the partner app that owns the receiving endpoint. */
   partner_app_id: string;
   /** 2 for every current event. 1 only for an event queued before 2026-10-16 and delivered afterwards, which keeps its previous data shape. */
@@ -33940,6 +34314,926 @@ export type QuotaDetails = {
   /** Bytes currently stored for the resource in the authenticated scope. */
   used_bytes: number;
 };
+/** A priced offer for a customer. */
+export type Quote = {
+  /** The recorded acceptance. Omitted until accepted. */
+  acceptance?: QuoteAcceptance;
+  /** Tax added to the quoted prices. */
+  additive_tax_money: Money;
+  /** Null when unset. */
+  buyer_note: string | null;
+  /** Copy addresses supplied by the seller. Changing customers preserves them unless this field is sent. */
+  cc_emails: (string)[];
+  /** The current request to revise the offer. Omitted when there is no open request. */
+  change_request?: QuoteChangeRequest;
+  /** Total of the charges before tax. */
+  charge_money: Money;
+  /** Owned members replaced through PATCH on the quote. */
+  charges: (QuoteCharge)[];
+  /** How payment will be collected on the resulting invoice. */
+  collection: QuoteCollection;
+  /** RFC3339 timestamp. */
+  created_at: string;
+  /** Customer summary supplied by expansion. Null when expanded and unavailable. */
+  customer?: ExpandedCustomerSummary;
+  /** Null when unset. */
+  customer_id: string | null;
+  /** The recorded decline. Omitted when there is no current decline. */
+  decline?: QuoteDecline;
+  /** Address and recipient supplied by the seller. Changing customers preserves it unless this field is sent. Null when unset. */
+  delivery_destination: QuoteDeliveryDestination | null;
+  /** How the quote was delivered. Omitted before the first send. */
+  delivery_mode?: Open<"email" | "caller_managed", string>;
+  /** How delivery is priced. Null when a charge prices delivery or no goods ship or are delivered. */
+  delivery_terms: Open<"included" | "billed_separately" | null, string> | null;
+  /** Total discount applied. */
+  discount_money: Money;
+  /** Owned members replaced through PATCH on the quote. */
+  discounts: (QuoteDiscount)[];
+  /** When the offer expires. Null when a draft has no explicit expiry. */
+  expires_at: string | null;
+  /** Caller-owned identifier for this resource in an external system. Null when unset. */
+  external_reference_id: string | null;
+  /** Null when unset. */
+  footer: string | null;
+  /** Whether edited terms differ from the revision shown to the buyer. */
+  has_unsent_changes: boolean;
+  /** Tax already included in the quoted prices. */
+  inclusive_tax_money: Money;
+  /** Null when unset. */
+  internal_note: string | null;
+  /** Null when unset. */
+  inventory_routing_source: InventoryRoutingSource | null;
+  /** Issued invoice summary. Returned only with expand=invoice. Present only when `expand` includes `invoice`; `null` when expanded and there is no related invoice. */
+  invoice?: ExpandedInvoiceSummary | null;
+  /** Invoice created at acceptance. Absent until accepted. */
+  invoice_id?: string;
+  /** Null when unset. */
+  lead_time: QuoteLeadTime | null;
+  /** Owned members replaced through PATCH on the quote. */
+  line_items: (QuoteLineItem)[];
+  /** Null when unset. */
+  memo: string | null;
+  /** Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules. */
+  metadata: Metadata;
+  /** Order created at acceptance. Absent until accepted. */
+  order_id?: string;
+  /** How the invoice's due date is set. */
+  payment_due: InvoicePaymentDue;
+  /** The payment term captured on this quote's working content. Omitted when the quote has no payment term. The buyer sees the snapshot on the sent revision until you send an update. */
+  payment_terms_snapshot?: InvoicePaymentTermsSnapshot;
+  /** Null when unset. */
+  po_number: string | null;
+  /** Buyer link, present while it works. Webhooks and replays by another credential omit it. The original caller can recover the active link by replaying within 24 hours. */
+  public_url?: string;
+  /** Quote ID. */
+  quote_id: string;
+  /** Number assigned at the first send. Omitted before send. */
+  quote_number?: string;
+  /** Revision shown to the buyer. Absent before the first send. */
+  quote_revision_id?: string;
+  /** Address for the quote email. Null when unset. */
+  recipient_email: string | null;
+  /** Null when unset. */
+  reference: string | null;
+  /** Number of frozen revisions. Zero before the first send. */
+  revision_count: number;
+  /** Owned members replaced through PATCH on the quote. */
+  schedule_entries: (QuoteScheduleEntry)[];
+  /** RFC3339 timestamp. */
+  sent_at?: string;
+  /** The quote's current lifecycle state. */
+  status: Open<"draft" | "open" | "changes_requested" | "declined" | "accepted" | "expired" | "canceled", string>;
+  /** Price before discounts, charges, and additive tax. */
+  subtotal_money: Money;
+  /** Lifecycle actions available on this quote. Empty when none are available. */
+  supported_actions: (Open<"send" | "cancel" | "request_changes" | "decline" | "accept", string>)[];
+  /** Tax inputs sent with the quote. Null when unset. */
+  tax: QuoteTax | null;
+  /** Tax rows in stable order. Empty when no tax applies. */
+  tax_breakdowns: (QuoteTaxBreakdown)[];
+  /** Total tax included in the price or added to it. */
+  tax_money: Money;
+  /** The store's time zone when the draft was last priced, or UTC if unset. The first send freezes it for all revisions. Uses an IANA time zone name. */
+  timezone: string;
+  /** Amount after applicable discounts, charges, and tax. */
+  total_money: Money;
+  /** RFC3339 timestamp. */
+  updated_at: string;
+  /** Current version of this resource's owned state. Send it as `expected_version` when changing the resource to reject a stale write. */
+  version: number;
+  /** RFC3339 timestamp. */
+  viewed_at?: string;
+};
+/** The buyer's name, the accepted revision, and how the acceptance was recorded. */
+export type QuoteAcceptance = {
+  /** RFC3339 timestamp. */
+  accepted_at: string;
+  /** Name supplied when the offer was accepted. */
+  accepted_by_name: string;
+  /** The seller's note about a recorded acceptance. */
+  note?: string;
+  /** ID of the accepted revision. */
+  quote_revision_id: string;
+  /** Who recorded the response. */
+  source: Open<"buyer" | "merchant", string>;
+};
+/** A catalog component of the quoted bundle. */
+export type QuoteBundleComponent = {
+  /** ID of this component in the catalog bundle. */
+  bundle_component_id: string;
+  /** Why the catalog component's delivery configuration needs attention. */
+  delivery_configuration_reason?: Open<"delivery_profile_missing" | "delivery_profile_inactive", string>;
+  /** Whether the catalog component's delivery is configured. */
+  delivery_configuration_status: Open<"configured" | "action_required" | "not_applicable", string>;
+  /** ID of the delivery profile assigned to the catalog component. */
+  delivery_profile_id?: string;
+  /** Display order within the bundle. */
+  position: number;
+  /** ID of the catalog product. */
+  product_id?: string;
+  /** Whole-number quantity; fractional quantities are not supported. */
+  quantity: number;
+  /** Display details of the component's catalog variant. */
+  variant?: QuoteBundleVariant;
+  /** ID of the catalog variant. */
+  variant_id: string;
+};
+/** Display details of the catalog variant in a quoted bundle component. */
+export type QuoteBundleVariant = {
+  /** Whether the catalog variant was offered when the quote was priced. */
+  is_available_for_sale: boolean;
+  /** Display name. */
+  name?: string;
+  /** Name of the product containing the variant. */
+  product_name?: string;
+  /** Selected catalog variant options, such as finish or size. */
+  selected_options?: (SelectedProductOption)[];
+  /** Catalog stock-keeping unit. */
+  sku?: string;
+};
+/** A request to revise the offer. */
+export type QuoteChangeRequest = {
+  /** Message supplied with the response. */
+  message: string;
+  /** RFC3339 timestamp. */
+  requested_at: string;
+  /** Who recorded the response. */
+  source: Open<"buyer" | "merchant", string>;
+};
+/** A fixed charge on a quote. */
+export type QuoteCharge = {
+  /** The fixed amount, in the quote's currency. */
+  amount_money: Money;
+  /** Null when unset. */
+  description: string | null;
+  /** Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules. */
+  metadata: Metadata;
+  /** Display name. */
+  name: string;
+  /** Quote charge ID. */
+  quote_charge_id: string;
+  /** Null when unset. */
+  tax: OrderCalculatedChargeTax | null;
+  /** Total tax included in the price or added to it. */
+  tax_money: Money;
+  /** Amount after applicable discounts, charges, and tax. */
+  total_money: Money;
+  /** The kind of line, charge, or tax selection. */
+  type: Open<"service_fee" | "delivery_fee" | "shipping_fee" | "handling_fee" | "packaging_fee" | "small_order_fee" | "service_area_fee" | "setup_fee" | "installation_fee" | "cleaning_fee" | "booking_fee" | "reservation_fee" | "ticket_fee" | "fulfillment_fee" | "restocking_fee" | "rush_fee" | "other", string>;
+};
+/** A fixed fee to include in an offer. */
+export type QuoteChargeWrite = {
+  /** Fixed charge amount in the order currency. The amount and every computed order amount must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment option limits can apply. */
+  amount_money?: MoneyForRequest;
+  /** Basis for a percentage charge. Quotes refuse this field. */
+  calculation_basis?: "subtotal_pre_discount" | "subtotal_post_discount";
+  /** Selects a fixed amount or percentage calculation. */
+  calculation_type: "amount" | "percent";
+  /** The optional description supplied for this object. */
+  description?: string;
+  /** A fulfillment reference. Quotes refuse this field. */
+  fulfillment_id?: string;
+  /** Caller-owned key-value data. See `MetadataInput` for key, value, and size rules. */
+  metadata?: MetadataInputForRequest;
+  /** Display name. Surrounding whitespace is trimmed before length validation. A supplied value cannot be blank; use null where clearing is supported. */
+  name: string;
+  /** Percentage charge. Quotes take a fixed amount and refuse this field on charges. */
+  percent?: number;
+  /** Existing member's ID on PATCH. */
+  quote_charge_id?: string;
+  /** Tax settings or tax classification for this object. */
+  tax?: OrderCalculatedChargeTaxInput;
+  /** The kind of line, charge, or tax selection. */
+  type: "service_fee" | "delivery_fee" | "shipping_fee" | "handling_fee" | "packaging_fee" | "small_order_fee" | "service_area_fee" | "setup_fee" | "installation_fee" | "cleaning_fee" | "booking_fee" | "reservation_fee" | "ticket_fee" | "fulfillment_fee" | "restocking_fee" | "rush_fee" | "other";
+};
+/** The collection mode resolved for the offer. */
+export type QuoteCollection = ({
+  /** How payment is collected or tax is calculated, as defined by the enclosing object. */
+  mode: Open<"buyer_initiated" | "external", string>;
+  /** Payment options to offer the buyer. */
+  payment_policy?: InvoicePaymentPolicy;
+}) & (QuoteCollectionBuyerInitiated | QuoteCollectionExternal);
+/** The `buyer_initiated` variant of `QuoteCollection`. */
+export type QuoteCollectionBuyerInitiated = ({
+  /** How payment is collected or tax is calculated, as defined by the enclosing object. */
+  mode: Open<"buyer_initiated", string>;
+  /** Payment options to offer the buyer. */
+  payment_policy: InvoicePaymentPolicy;
+}) & ({
+  /** How payment is collected or tax is calculated, as defined by the enclosing object. */
+  mode?: Open<"buyer_initiated", string>;
+  payment_policy: unknown;
+});
+/** The `external` variant of `QuoteCollection`. */
+export type QuoteCollectionExternal = ({
+  /** How payment is collected or tax is calculated, as defined by the enclosing object. */
+  mode: Open<"external", string>;
+  /** Payment options to offer the buyer. */
+  payment_policy?: InvoicePaymentPolicy;
+}) & ({
+  /** How payment is collected or tax is calculated, as defined by the enclosing object. */
+  mode?: Open<"external", string>;
+});
+/** The buyer's decision to decline the offer. */
+export type QuoteDecline = {
+  /** RFC3339 timestamp. */
+  declined_at: string;
+  /** Message supplied with the response. */
+  message?: string;
+  /** Who recorded the response. */
+  source: Open<"buyer" | "merchant", string>;
+};
+/** The address and recipient supplied for shipment or local delivery. */
+export type QuoteDeliveryDestination = {
+  /** The seller-supplied delivery address. */
+  address: Address;
+  /** Recipient name and phone supplied with the delivery address. */
+  recipient?: OrderDeliveryDestinationRecipient;
+};
+/** A discount on the merchandise in a quote. */
+export type QuoteDiscount = {
+  /** Present when the discount is a manual one, which every quote discount is today. */
+  manual?: QuoteManualDiscount;
+  /** Unique identifier for this quote discount, prefixed `qdi_`. */
+  quote_discount_id: string;
+};
+/** A manual discount to apply to the quote's merchandise. */
+export type QuoteDiscountWrite = ({
+  /** The manual discount and its amount. */
+  manual?: QuoteManualDiscountWrite;
+  /** An order promotion. Quotes refuse this alternative. */
+  promotion?: PromotionRefInput;
+  /** Existing member's ID on PATCH. */
+  quote_discount_id?: string;
+}) & ({
+  manual: unknown;
+  promotion?: never;
+} | {
+  promotion: unknown;
+  manual?: never;
+});
+/** The delivery requirements of one catalog component in a quoted bundle. */
+export type QuoteFulfillmentComponent = {
+  /** ID of this component in the catalog bundle. */
+  bundle_component_id: string;
+  /** Whether the component needs fulfillment and which types it allows. Null when no profile is available. */
+  profile: OrderLineItemFulfillmentProfile | null;
+};
+/** The delivery requirements of the components in a quoted bundle. */
+export type QuoteFulfillmentRequirements = {
+  /** Components the seller supplied or the bundle contains, as defined by the enclosing object. */
+  components: (QuoteFulfillmentComponent)[];
+};
+/** The estimate for how long the work takes, in whole days. */
+export type QuoteLeadTime = {
+  /** The upper end of the estimated lead time in days. */
+  maximum_days: number;
+  /** The lower end of the estimated lead time in days. */
+  minimum_days: number;
+};
+type QuoteLeadTimeForRequest = {
+  /** The upper end of the estimated lead time in days. */
+  maximum_days: number;
+  /** The lower end of the estimated lead time in days. */
+  minimum_days: number;
+};
+/** How the seller will fulfill the quoted line. */
+export type QuoteLineFulfillment = {
+  /** Fulfillment types allowed for this item. Send a non-empty unique list when `requirement` is `required`. `quote` accepts shipment, pickup, and local_delivery. `manual` accepts digital and service. */
+  allowed_types?: (string)[];
+  /** Controls which delivery obligations can share a choice group. Required for `quote` resolution; not accepted when `requirement` is `none` or `resolution_mode` is `manual`. */
+  combination_policy?: Open<"combine_when_compatible" | "separate_profile" | "separate_line_item" | "fulfill_alone", string>;
+  /** Where the item ships from. Required for `quote` resolution; not accepted for `none` or `manual` resolution. */
+  origin_policy?: LineItemFulfillmentOriginInput;
+  /** Whether this item needs fulfillment. `none` forbids every other fulfillment field. */
+  requirement: Open<"none" | "required", string>;
+  /** `quote` means a delivery quote, the way an order plans delivery at checkout. It is unrelated to this quote. Flint makes no delivery quote for a quote's order; the seller delivers it. */
+  resolution_mode?: Open<"quote" | "manual", string>;
+  /** Controls whether a line item's quantity can be split across delivery assignments. Required for `quote` resolution; not accepted when `requirement` is `none` or `resolution_mode` is `manual`. */
+  splitting_policy?: Open<"whole_line_item" | "quantity_split_allowed", string>;
+};
+/** How the seller will fulfill the quoted line. */
+export type QuoteLineFulfillmentInput = {
+  /** Fulfillment types allowed for this item. Send a non-empty unique list when `requirement` is `required`. `quote` accepts shipment, pickup, and local_delivery. `manual` accepts digital and service. */
+  allowed_types?: (string)[];
+  /** Controls which delivery obligations can share a choice group. Required for `quote` resolution; not accepted when `requirement` is `none` or `resolution_mode` is `manual`. */
+  combination_policy?: "combine_when_compatible" | "separate_profile" | "separate_line_item" | "fulfill_alone";
+  /** Where the item ships from. Required for `quote` resolution; not accepted for `none` or `manual` resolution. */
+  origin_policy?: LineItemFulfillmentOriginRequestInput;
+  /** Whether this item needs fulfillment. `none` forbids every other fulfillment field. */
+  requirement: "none" | "required";
+  /** `quote` means a delivery quote, the way an order plans delivery at checkout. It is unrelated to this quote. Flint makes no delivery quote for a quote's order; the seller delivers it. */
+  resolution_mode?: "quote" | "manual";
+  /** Controls whether a line item's quantity can be split across delivery assignments. Required for `quote` resolution; not accepted when `requirement` is `none` or `resolution_mode` is `manual`. */
+  splitting_policy?: "whole_line_item" | "quantity_split_allowed";
+};
+/** An item priced on a quote. */
+export type QuoteLineItem = {
+  /** Price of the units before modifiers, discounts, and tax. */
+  base_subtotal_money: Money;
+  /** Components of the quoted catalog bundle. */
+  bundle_components: (QuoteBundleComponent)[];
+  /** ID of the catalog bundle. */
+  bundle_id?: string;
+  /** Catalog pricing used for the line. */
+  catalog_pricing?: CatalogPricing;
+  /** Catalog categories for the item. */
+  categories: (CategoryReference)[];
+  /** The optional description supplied for this object. */
+  description?: string;
+  /** Total discount applied. */
+  discount_money: Money;
+  /** `quote` means a delivery quote, the way an order plans delivery at checkout. It is unrelated to this quote. Flint makes no delivery quote for a quote's order; the seller delivers it. */
+  fulfillment?: QuoteLineFulfillment;
+  /** Requirements for the catalog components of the quoted bundle. */
+  fulfillment_requirements?: QuoteFulfillmentRequirements;
+  /** The agreed way to fulfill a physical line. Absent when unset or inapplicable. */
+  fulfillment_type?: Open<"shipment" | "pickup" | "local_delivery", string>;
+  /** The image associated with the item. */
+  image?: Image;
+  /** Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules. */
+  metadata: Metadata;
+  /** Total price added by modifiers. */
+  modifier_total_money: Money;
+  /** Catalog or text modifiers selected on the line. */
+  modifiers: (QuoteModifier)[];
+  /** Display name. */
+  name: string;
+  /** ID of the catalog product. */
+  product_id?: string;
+  /** Product classification. Null when unclassified. */
+  product_type: Open<"physical" | "service" | "fee" | "digital" | "gift_card" | null, string> | null;
+  /** Whole-number quantity; fractional quantities are not supported. */
+  quantity: number;
+  /** Quote line item ID. */
+  quote_line_item_id: string;
+  /** Selected catalog variant options, such as finish or size. */
+  selected_options: (SelectedProductOption)[];
+  /** Catalog stock-keeping unit. */
+  sku?: string;
+  /** Price before discounts, charges, and additive tax. */
+  subtotal_money: Money;
+  /** Tax settings or tax classification for this object. */
+  tax?: OrderCalculatedLineItemTax;
+  /** Total tax included in the price or added to it. */
+  tax_money: Money;
+  /** Amount after applicable discounts, charges, and tax. */
+  total_money: Money;
+  /** The kind of line, charge, or tax selection. */
+  type: Open<"variant" | "bundle" | "custom", string>;
+  /** Dimensions of one unit. */
+  unit_dimensions?: Dimensions;
+  /** Price of one unit before modifiers, discounts, and tax. */
+  unit_price_money: Money;
+  /** Weight of one unit. */
+  unit_weight?: Weight;
+  /** ID of the catalog variant. */
+  variant_id?: string;
+};
+/** A custom, variant, or bundle line to include in the offer. */
+export type QuoteLineWrite = ({
+  /** ID of the catalog bundle. */
+  bundle_id?: string;
+  /** The optional description supplied for this object. */
+  description?: string;
+  /** `quote` means a delivery quote, the way an order plans delivery at checkout. It is unrelated to this quote. Flint makes no delivery quote for a quote's order; the seller delivers it. */
+  fulfillment?: QuoteLineFulfillmentInput;
+  /** The agreed physical fulfillment type. */
+  fulfillment_type?: "shipment" | "pickup" | "local_delivery";
+  /** Quotes refuse this field. Sell gift cards through an order. */
+  gift_card_purchase?: GiftCardPurchaseRequestInput;
+  /** Quotes refuse direct image inputs. Use a catalog product image. */
+  image?: ImageReferenceInputForRequest;
+  /** Quotes refuse this field. Use a catalog variant or bundle to quote tracked inventory. */
+  inventory_demands?: (OrderDraftLineItemInventoryDemandInputForRequest)[];
+  /** Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot be written through the public API. */
+  metadata?: MetadataInputForRequest;
+  /** Catalog or text modifiers selected on the line. */
+  modifiers?: ((OrderLineItemModifierRequestInput) & ({
+    order_line_item_modifier_id?: never;
+  }))[];
+  /** Display name. Surrounding whitespace is trimmed before length validation. A supplied value cannot be blank; use null where clearing is supported. */
+  name?: string;
+  /** Classification of a custom line for ACH debit: physical, digital, service, or fee. Omit to leave it unclassified; no default is inferred from fulfillment. Null is not accepted. Does not change tax, delivery, or inventory. On an order line PATCH, omission preserves the classification. Catalog lines use their product's type and reject this input. */
+  product_type?: "physical" | "service" | "fee" | "digital";
+  /** Number of units, from 1 through 9999. The extended line subtotal, including modifiers, must satisfy the order money ceiling. */
+  quantity?: number;
+  /** Existing member's ID on PATCH. */
+  quote_line_item_id?: string;
+  /** Quotes refuse this field. Sell subscriptions through subscription checkout. */
+  subscription?: SubscribedLineRequestInput;
+  /** Tax settings or tax classification for this object. */
+  tax?: OrderDraftLineItemTaxRequestInput;
+  /** Selects the type branch. */
+  type: "variant" | "bundle" | "custom";
+  /** Dimensions of one unit. Accepted only for custom lines without variant_id or bundle_id. */
+  unit_dimensions?: DimensionsInput;
+  /** Price of one unit. The amount and every computed order amount must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment option limits can apply. */
+  unit_price_money?: MoneyForRequest;
+  /** Weight of one unit. Accepted only for custom lines without variant_id or bundle_id. */
+  unit_weight?: WeightInput;
+  /** ID of the catalog variant. */
+  variant_id?: string;
+}) & (QuoteLineWriteVariant | QuoteLineWriteBundle | QuoteLineWriteCustom);
+/** The `bundle` variant of `QuoteLineWrite`. */
+export type QuoteLineWriteBundle = ({
+  /** ID of the catalog bundle. */
+  bundle_id: string;
+  /** The optional description supplied for this object. */
+  description?: string;
+  /** `quote` means a delivery quote, the way an order plans delivery at checkout. It is unrelated to this quote. Flint makes no delivery quote for a quote's order; the seller delivers it. */
+  fulfillment?: QuoteLineFulfillmentInput;
+  /** The agreed physical fulfillment type. */
+  fulfillment_type?: "shipment" | "pickup" | "local_delivery";
+  /** Quotes refuse this field. Sell gift cards through an order. */
+  gift_card_purchase?: GiftCardPurchaseRequestInput;
+  /** Quotes refuse direct image inputs. Use a catalog product image. */
+  image?: ImageReferenceInputForRequest;
+  /** Quotes refuse this field. Use a catalog variant or bundle to quote tracked inventory. */
+  inventory_demands?: (OrderDraftLineItemInventoryDemandInputForRequest)[];
+  /** Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot be written through the public API. */
+  metadata?: MetadataInputForRequest;
+  /** Catalog or text modifiers selected on the line. */
+  modifiers?: ((OrderLineItemModifierRequestInput) & ({
+    order_line_item_modifier_id?: never;
+  }))[];
+  /** Display name. Surrounding whitespace is trimmed before length validation. A supplied value cannot be blank; use null where clearing is supported. */
+  name?: string;
+  /** Classification of a custom line for ACH debit: physical, digital, service, or fee. Omit to leave it unclassified; no default is inferred from fulfillment. Null is not accepted. Does not change tax, delivery, or inventory. On an order line PATCH, omission preserves the classification. Catalog lines use their product's type and reject this input. */
+  product_type?: "physical" | "service" | "fee" | "digital";
+  /** Number of units, from 1 through 9999. The extended line subtotal, including modifiers, must satisfy the order money ceiling. */
+  quantity?: number;
+  /** Existing member's ID on PATCH. */
+  quote_line_item_id?: string;
+  /** Quotes refuse this field. Sell subscriptions through subscription checkout. */
+  subscription?: SubscribedLineRequestInput;
+  /** Tax settings or tax classification for this object. */
+  tax?: OrderDraftLineItemTaxRequestInput;
+  /** Selects the type branch. */
+  type: "bundle";
+  /** Dimensions of one unit. Accepted only for custom lines without variant_id or bundle_id. */
+  unit_dimensions?: DimensionsInput;
+  /** Price of one unit. The amount and every computed order amount must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment option limits can apply. */
+  unit_price_money?: MoneyForRequest;
+  /** Weight of one unit. Accepted only for custom lines without variant_id or bundle_id. */
+  unit_weight?: WeightInput;
+  /** ID of the catalog variant. */
+  variant_id?: string;
+}) & ({
+  /** Tax settings or tax classification for this object. */
+  tax?: {
+    taxable?: never;
+    line_item_tax_category?: never;
+  };
+  /** The kind of line, charge, or tax selection. */
+  type: "bundle";
+  bundle_id: unknown;
+  variant_id?: never;
+  product_type?: never;
+  name?: never;
+  unit_price_money?: never;
+  unit_weight?: never;
+  unit_dimensions?: never;
+  description?: never;
+  fulfillment?: never;
+});
+/** The `custom` variant of `QuoteLineWrite`. */
+export type QuoteLineWriteCustom = ({
+  /** ID of the catalog bundle. */
+  bundle_id?: string;
+  /** The optional description supplied for this object. */
+  description?: string;
+  /** `quote` means a delivery quote, the way an order plans delivery at checkout. It is unrelated to this quote. Flint makes no delivery quote for a quote's order; the seller delivers it. */
+  fulfillment: QuoteLineFulfillmentInput;
+  /** The agreed physical fulfillment type. */
+  fulfillment_type?: "shipment" | "pickup" | "local_delivery";
+  /** Quotes refuse this field. Sell gift cards through an order. */
+  gift_card_purchase?: GiftCardPurchaseRequestInput;
+  /** Quotes refuse direct image inputs. Use a catalog product image. */
+  image?: ImageReferenceInputForRequest;
+  /** Quotes refuse this field. Use a catalog variant or bundle to quote tracked inventory. */
+  inventory_demands?: (OrderDraftLineItemInventoryDemandInputForRequest)[];
+  /** Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot be written through the public API. */
+  metadata?: MetadataInputForRequest;
+  /** Catalog or text modifiers selected on the line. */
+  modifiers?: ((OrderLineItemModifierRequestInput) & ({
+    order_line_item_modifier_id?: never;
+  }))[];
+  /** Display name. Surrounding whitespace is trimmed before length validation. A supplied value cannot be blank; use null where clearing is supported. */
+  name: string;
+  /** Classification of a custom line for ACH debit: physical, digital, service, or fee. Omit to leave it unclassified; no default is inferred from fulfillment. Null is not accepted. Does not change tax, delivery, or inventory. On an order line PATCH, omission preserves the classification. Catalog lines use their product's type and reject this input. */
+  product_type?: "physical" | "service" | "fee" | "digital";
+  /** Number of units, from 1 through 9999. The extended line subtotal, including modifiers, must satisfy the order money ceiling. */
+  quantity?: number;
+  /** Existing member's ID on PATCH. */
+  quote_line_item_id?: string;
+  /** Quotes refuse this field. Sell subscriptions through subscription checkout. */
+  subscription?: SubscribedLineRequestInput;
+  /** Tax settings or tax classification for this object. */
+  tax?: OrderDraftLineItemTaxRequestInput;
+  /** Selects the type branch. */
+  type: "custom";
+  /** Dimensions of one unit. Accepted only for custom lines without variant_id or bundle_id. */
+  unit_dimensions?: DimensionsInput;
+  /** Price of one unit. The amount and every computed order amount must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment option limits can apply. */
+  unit_price_money: MoneyForRequest;
+  /** Weight of one unit. Accepted only for custom lines without variant_id or bundle_id. */
+  unit_weight?: WeightInput;
+  /** ID of the catalog variant. */
+  variant_id?: string;
+}) & ({
+  /** The kind of line, charge, or tax selection. */
+  type: "custom";
+  name: unknown;
+  unit_price_money: unknown;
+  fulfillment: unknown;
+  variant_id?: never;
+  bundle_id?: never;
+});
+/** The `variant` variant of `QuoteLineWrite`. */
+export type QuoteLineWriteVariant = ({
+  /** ID of the catalog bundle. */
+  bundle_id?: string;
+  /** The optional description supplied for this object. */
+  description?: string;
+  /** `quote` means a delivery quote, the way an order plans delivery at checkout. It is unrelated to this quote. Flint makes no delivery quote for a quote's order; the seller delivers it. */
+  fulfillment?: QuoteLineFulfillmentInput;
+  /** The agreed physical fulfillment type. */
+  fulfillment_type?: "shipment" | "pickup" | "local_delivery";
+  /** Quotes refuse this field. Sell gift cards through an order. */
+  gift_card_purchase?: GiftCardPurchaseRequestInput;
+  /** Quotes refuse direct image inputs. Use a catalog product image. */
+  image?: ImageReferenceInputForRequest;
+  /** Quotes refuse this field. Use a catalog variant or bundle to quote tracked inventory. */
+  inventory_demands?: (OrderDraftLineItemInventoryDemandInputForRequest)[];
+  /** Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot be written through the public API. */
+  metadata?: MetadataInputForRequest;
+  /** Catalog or text modifiers selected on the line. */
+  modifiers?: ((OrderLineItemModifierRequestInput) & ({
+    order_line_item_modifier_id?: never;
+  }))[];
+  /** Display name. Surrounding whitespace is trimmed before length validation. A supplied value cannot be blank; use null where clearing is supported. */
+  name?: string;
+  /** Classification of a custom line for ACH debit: physical, digital, service, or fee. Omit to leave it unclassified; no default is inferred from fulfillment. Null is not accepted. Does not change tax, delivery, or inventory. On an order line PATCH, omission preserves the classification. Catalog lines use their product's type and reject this input. */
+  product_type?: "physical" | "service" | "fee" | "digital";
+  /** Number of units, from 1 through 9999. The extended line subtotal, including modifiers, must satisfy the order money ceiling. */
+  quantity?: number;
+  /** Existing member's ID on PATCH. */
+  quote_line_item_id?: string;
+  /** Quotes refuse this field. Sell subscriptions through subscription checkout. */
+  subscription?: SubscribedLineRequestInput;
+  /** Tax settings or tax classification for this object. */
+  tax?: OrderDraftLineItemTaxRequestInput;
+  /** Selects the type branch. */
+  type: "variant";
+  /** Dimensions of one unit. Accepted only for custom lines without variant_id or bundle_id. */
+  unit_dimensions?: DimensionsInput;
+  /** Price of one unit. The amount and every computed order amount must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment option limits can apply. */
+  unit_price_money?: MoneyForRequest;
+  /** Weight of one unit. Accepted only for custom lines without variant_id or bundle_id. */
+  unit_weight?: WeightInput;
+  /** ID of the catalog variant. */
+  variant_id: string;
+}) & ({
+  /** Tax settings or tax classification for this object. */
+  tax?: {
+    taxable?: never;
+    line_item_tax_category?: never;
+  };
+  /** The kind of line, charge, or tax selection. */
+  type: "variant";
+  variant_id: unknown;
+  bundle_id?: never;
+  product_type?: never;
+  name?: never;
+  unit_price_money?: never;
+  unit_weight?: never;
+  unit_dimensions?: never;
+  description?: never;
+  fulfillment?: never;
+});
+/** A page of `Quote` objects. */
+export type QuoteListResponse = {
+  /** Resource, collection, or operation result returned by this request. */
+  data: (Quote)[];
+  /** Additional information about this response. */
+  meta?: ResponseMeta;
+  /** Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no next page. */
+  next_page_token?: string;
+  /** Identifier of this API request, used to correlate logs and support requests. */
+  request_id: string;
+};
+/** A manual discount's name and requested amount. */
+export type QuoteManualDiscount = {
+  /** The fixed amount, in the quote's currency. */
+  amount_money: Money;
+  /** Display name. Null when unset. */
+  name: string | null;
+};
+/** A fixed discount you apply across the quoted merchandise. */
+export type QuoteManualDiscountWrite = {
+  /** The fixed amount, in the quote's currency. */
+  amount_money: MoneyForRequest;
+  /** If supplied, must be order. */
+  discount_class?: "order" | "line_item" | "service_charge";
+  /** Display name. Surrounding whitespace is trimmed before length validation. A supplied value cannot be blank; use null where clearing is supported. */
+  name?: string;
+  /** Target charges on an order. Quotes refuse this field. */
+  order_charge_ids?: (string)[];
+  /** Target lines on an order. Quotes refuse this field. */
+  order_line_item_ids?: (string)[];
+  /** If supplied, must be order. */
+  scope?: "order" | "line_item";
+};
+/** A selected modifier and its pricing on a quoted line. */
+export type QuoteModifier = {
+  /** Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules. */
+  metadata: Metadata;
+  /** Display name of the modifier group. */
+  modifier_group_name: string;
+  /** ID of the selected catalog modifier. */
+  modifier_id?: string;
+  /** Display name. */
+  name: string;
+  /** Whole-number quantity; fractional quantities are not supported. */
+  quantity: number;
+  /** Whether to show this modifier in fulfillment instructions. */
+  show_on_fulfillment: boolean;
+  /** Whether to print this modifier on receipts. */
+  show_on_receipt: boolean;
+  /** Whether the modifier came from the catalog or was typed in. */
+  source_type: Open<"catalog_modifier" | "text", string>;
+  /** The typed modifier and its group. */
+  text?: QuoteTextModifier;
+  /** Amount after applicable discounts, charges, and tax. */
+  total_money: Money;
+  /** How much the modifier adds to one unit's price. */
+  unit_price_delta_money: Money;
+};
+/** A response containing `Quote` data. */
+export type QuoteResponse = {
+  /** Resource, collection, or operation result returned by this request. */
+  data: Quote;
+  /** Additional information about this response. */
+  meta?: ResponseMeta;
+  /** Identifier of this API request, used to correlate logs and support requests. */
+  request_id: string;
+};
+/** A deposit, installment, or balance on a quote. */
+export type QuoteScheduleEntry = {
+  /** How the schedule entry's amount is calculated. */
+  amount_specification: InvoiceScheduleAmountSpecification;
+  /** When this schedule entry is due. */
+  due: InvoiceScheduleDue;
+  /** The entry's role in the payment schedule. */
+  kind: Open<"deposit" | "installment" | "balance", string>;
+  /** Unique identifier for this quote schedule entry, prefixed `qse_`. */
+  quote_schedule_entry_id: string;
+  /** Amount after applicable discounts, charges, and tax. */
+  total_money: Money;
+};
+/** A deposit, installment, or balance to include in the offered payment schedule. */
+export type QuoteScheduleWrite = ({
+  /** How the schedule entry's amount is calculated. */
+  amount_specification: InvoiceScheduleAmountSpecificationInput;
+  /** At issue means at quote acceptance. The quote must resolve to payment_due.type none for the balance to be due on request. */
+  due: InvoiceScheduleDueWrite;
+  /** The entry's role in the payment schedule. */
+  kind: "deposit" | "installment" | "balance";
+  /** Existing member's ID on PATCH. */
+  quote_schedule_entry_id?: string;
+}) & (QuoteScheduleWriteDeposit | QuoteScheduleWriteInstallment | QuoteScheduleWriteBalance);
+/** The `balance` variant of `QuoteScheduleWrite`. */
+export type QuoteScheduleWriteBalance = ({
+  /** How the schedule entry's amount is calculated. */
+  amount_specification: InvoiceScheduleAmountSpecificationInput;
+  /** At issue means at quote acceptance. The quote must resolve to payment_due.type none for the balance to be due on request. */
+  due: InvoiceScheduleDueWrite;
+  /** The entry's role in the payment schedule. */
+  kind: "balance";
+  /** Existing member's ID on PATCH. */
+  quote_schedule_entry_id?: string;
+}) & ({
+  /** How the schedule entry's amount is calculated. */
+  amount_specification?: (InvoiceScheduleAmountSpecificationInput) & ({
+    /** The kind of line, charge, or tax selection. */
+    type?: "remaining_balance";
+  });
+  /** When this schedule entry is due. */
+  due?: (InvoiceScheduleDueWrite) & ({
+    /** The kind of line, charge, or tax selection. */
+    type?: "invoice_due_date" | "date" | "on_request";
+  });
+  /** The entry's role in the payment schedule. */
+  kind?: "balance";
+});
+/** The `deposit` variant of `QuoteScheduleWrite`. */
+export type QuoteScheduleWriteDeposit = ({
+  /** How the schedule entry's amount is calculated. */
+  amount_specification: InvoiceScheduleAmountSpecificationInput;
+  /** At issue means at quote acceptance. The quote must resolve to payment_due.type none for the balance to be due on request. */
+  due: InvoiceScheduleDueWrite;
+  /** The entry's role in the payment schedule. */
+  kind: "deposit";
+  /** Existing member's ID on PATCH. */
+  quote_schedule_entry_id?: string;
+}) & ({
+  /** How the schedule entry's amount is calculated. */
+  amount_specification?: (InvoiceScheduleAmountSpecificationInput) & ({
+    /** The kind of line, charge, or tax selection. */
+    type?: "fixed" | "percentage";
+  });
+  /** When this schedule entry is due. */
+  due?: (InvoiceScheduleDueWrite) & ({
+    /** The kind of line, charge, or tax selection. */
+    type?: "at_issue" | "date";
+  });
+  /** The entry's role in the payment schedule. */
+  kind?: "deposit";
+});
+/** The `installment` variant of `QuoteScheduleWrite`. */
+export type QuoteScheduleWriteInstallment = ({
+  /** How the schedule entry's amount is calculated. */
+  amount_specification: InvoiceScheduleAmountSpecificationInput;
+  /** At issue means at quote acceptance. The quote must resolve to payment_due.type none for the balance to be due on request. */
+  due: InvoiceScheduleDueWrite;
+  /** The entry's role in the payment schedule. */
+  kind: "installment";
+  /** Existing member's ID on PATCH. */
+  quote_schedule_entry_id?: string;
+}) & ({
+  /** How the schedule entry's amount is calculated. */
+  amount_specification?: (InvoiceScheduleAmountSpecificationInput) & ({
+    /** The kind of line, charge, or tax selection. */
+    type?: "fixed" | "percentage";
+  });
+  /** When this schedule entry is due. */
+  due?: (InvoiceScheduleDueWrite) & ({
+    /** The kind of line, charge, or tax selection. */
+    type?: "date";
+  });
+  /** The entry's role in the payment schedule. */
+  kind?: "installment";
+});
+/** The tax settings supplied by the seller. */
+export type QuoteTax = {
+  /** How tax is calculated. */
+  calculation?: QuoteTaxCalculation;
+  /** The delivery tax template supplied by the seller. */
+  delivery_charge_calculation?: TaxCalculationInput;
+  /** Whether to calculate tax. */
+  enabled?: boolean;
+  /** The exemption selection supplied by the seller. */
+  exemption?: QuoteTaxExemption;
+  /** The location the seller supplied for calculating tax. */
+  location?: QuoteTaxLocation;
+};
+/** Tax for one jurisdiction on the quote, a line item, or a charge. */
+export type QuoteTaxBreakdown = ({
+  /** How the tax is figured: a percentage of the taxable amount, or a fixed amount. */
+  calculation_type: Open<"percentage" | "flat_amount", string>;
+  /** The fixed tax amount. Present on `flat_amount` rows. */
+  flat_money?: Money;
+  /** The taxing authority this row's tax is owed to. */
+  jurisdiction: TaxJurisdiction;
+  /** Tax rate in percentage points, from 0 to 100 with up to four decimal places: `6.5` is 6.5%. Present on `percentage` rows. */
+  percent?: number;
+  /** Whether the price this row taxes already includes the tax. */
+  price_mode: Open<"additive" | "inclusive", string>;
+  /** Quote charge whose tax this row calculates. Omitted on other rows. */
+  quote_charge_id?: string;
+  /** Quote line whose tax this row calculates. Omitted on other rows. */
+  quote_line_item_id?: string;
+  /** The tax this row adds up to. Zero when the amount isn't taxable or the customer is tax-exempt. */
+  tax_money: Money;
+  /** The kind of tax this row collects. */
+  tax_type: Open<"sales_tax" | "use_tax" | "retail_delivery_fee" | "vat" | "gst" | "hst" | "pst" | "qst" | "none", string>;
+  /** Why the row's tax is what it is. */
+  taxability_reason: Open<"standard_rated" | "not_taxable" | "customer_exempt" | "tax_disabled" | "location_required" | "calculation_incomplete" | "reverse_charge" | "not_collecting" | "not_supported" | "not_subject_to_tax", string>;
+  /** The amount this row's tax is based on. On an additive percentage row it is the price, on an inclusive row it is the price minus the tax in it, and on a flat row it is the order's taxable amount. Zero when the amount isn't taxable. */
+  taxable_money: Money;
+}) & (QuoteTaxBreakdownPercentage | QuoteTaxBreakdownFlatAmount);
+/** The `flat_amount` variant of `QuoteTaxBreakdown`. */
+export type QuoteTaxBreakdownFlatAmount = ({
+  /** How the tax is figured: a percentage of the taxable amount, or a fixed amount. */
+  calculation_type: Open<"flat_amount", string>;
+  /** The fixed tax amount. Present on `flat_amount` rows. */
+  flat_money: Money;
+  /** The taxing authority this row's tax is owed to. */
+  jurisdiction: TaxJurisdiction;
+  /** Tax rate in percentage points, from 0 to 100 with up to four decimal places: `6.5` is 6.5%. Present on `percentage` rows. */
+  percent?: number;
+  /** Whether the price this row taxes already includes the tax. */
+  price_mode: Open<"additive" | "inclusive", string>;
+  /** Quote charge whose tax this row calculates. Omitted on other rows. */
+  quote_charge_id?: string;
+  /** Quote line whose tax this row calculates. Omitted on other rows. */
+  quote_line_item_id?: string;
+  /** The tax this row adds up to. Zero when the amount isn't taxable or the customer is tax-exempt. */
+  tax_money: Money;
+  /** The kind of tax this row collects. */
+  tax_type: Open<"sales_tax" | "use_tax" | "retail_delivery_fee" | "vat" | "gst" | "hst" | "pst" | "qst" | "none", string>;
+  /** Why the row's tax is what it is. */
+  taxability_reason: Open<"standard_rated" | "not_taxable" | "customer_exempt" | "tax_disabled" | "location_required" | "calculation_incomplete" | "reverse_charge" | "not_collecting" | "not_supported" | "not_subject_to_tax", string>;
+  /** The amount this row's tax is based on. On an additive percentage row it is the price, on an inclusive row it is the price minus the tax in it, and on a flat row it is the order's taxable amount. Zero when the amount isn't taxable. */
+  taxable_money: Money;
+}) & ({
+  /** How the tax is figured: a percentage of the taxable amount, or a fixed amount. */
+  calculation_type?: Open<"flat_amount", string>;
+  flat_money: unknown;
+});
+/** The `percentage` variant of `QuoteTaxBreakdown`. */
+export type QuoteTaxBreakdownPercentage = ({
+  /** How the tax is figured: a percentage of the taxable amount, or a fixed amount. */
+  calculation_type: Open<"percentage", string>;
+  /** The fixed tax amount. Present on `flat_amount` rows. */
+  flat_money?: Money;
+  /** The taxing authority this row's tax is owed to. */
+  jurisdiction: TaxJurisdiction;
+  /** Tax rate in percentage points, from 0 to 100 with up to four decimal places: `6.5` is 6.5%. Present on `percentage` rows. */
+  percent: number;
+  /** Whether the price this row taxes already includes the tax. */
+  price_mode: Open<"additive" | "inclusive", string>;
+  /** Quote charge whose tax this row calculates. Omitted on other rows. */
+  quote_charge_id?: string;
+  /** Quote line whose tax this row calculates. Omitted on other rows. */
+  quote_line_item_id?: string;
+  /** The tax this row adds up to. Zero when the amount isn't taxable or the customer is tax-exempt. */
+  tax_money: Money;
+  /** The kind of tax this row collects. */
+  tax_type: Open<"sales_tax" | "use_tax" | "retail_delivery_fee" | "vat" | "gst" | "hst" | "pst" | "qst" | "none", string>;
+  /** Why the row's tax is what it is. */
+  taxability_reason: Open<"standard_rated" | "not_taxable" | "customer_exempt" | "tax_disabled" | "location_required" | "calculation_incomplete" | "reverse_charge" | "not_collecting" | "not_supported" | "not_subject_to_tax", string>;
+  /** The amount this row's tax is based on. On an additive percentage row it is the price, on an inclusive row it is the price minus the tax in it, and on a flat row it is the order's taxable amount. Zero when the amount isn't taxable. */
+  taxable_money: Money;
+}) & ({
+  /** How the tax is figured: a percentage of the taxable amount, or a fixed amount. */
+  calculation_type?: Open<"percentage", string>;
+  percent: unknown;
+});
+/** How the seller asked Flint to calculate tax. */
+export type QuoteTaxCalculation = {
+  /** Components the seller supplied or the bundle contains, as defined by the enclosing object. */
+  components?: (TaxComponentInput)[];
+  /** Where seller-supplied tax components come from. */
+  components_source?: Open<"provided" | "callback", string>;
+  /** How payment is collected or tax is calculated, as defined by the enclosing object. */
+  mode?: Open<"automatic" | "external", string>;
+  /** Whether prices include tax or tax is added to them. */
+  price_mode?: Open<"additive" | "inclusive", string>;
+};
+/** The tax exemption selection supplied by the seller. */
+export type QuoteTaxExemption = {
+  /** Certificate number supplied for the exemption. */
+  certificate_number?: string;
+  /** Tax jurisdictions covered by the exemption. */
+  coverage?: CustomerTaxExemptionCoverage;
+  /** The optional description supplied for this object. */
+  description?: string;
+  /** Seller's reference to supporting exemption evidence. */
+  evidence_reference?: string;
+  /** Reason supplied for the exemption. */
+  reason?: Open<"federal_government" | "state_or_local_government" | "tribal_government" | "foreign_diplomat" | "charitable_organization" | "religious_organization" | "educational_organization" | "resale" | "agricultural_production" | "industrial_production" | "direct_pay_permit" | "direct_mail" | "other", string>;
+  /** The kind of line, charge, or tax selection. */
+  type: Open<"customer" | "none" | "order", string>;
+};
+/** The location the seller supplied for calculating tax. */
+export type QuoteTaxLocation = {
+  /** Address supplied for this tax calculation. */
+  address: Address | OrderTaxLocationPostalAddressInput;
+  /** How the tax address was supplied. */
+  address_source?: Open<"provided", string>;
+  /** Whether the seller sent a full address or a postal code. */
+  address_type?: Open<"postal_code" | "tax_address" | "billing_address" | "shipping_address", string>;
+};
+/** A text modifier on a quote line. */
+export type QuoteTextModifier = {
+  /** Group the text modifier belongs to. */
+  modifier_group_id: string;
+  /** The supplied text. Null when customer erasure has removed it. */
+  value: string | null;
+};
 /** A card reader or Tap to Pay phone that takes in-person payments at a location. */
 export type Reader = {
   /** The payment intent presented on the reader now. Omitted while the reader is idle. It follows the payment, so it doesn't advance the reader's `version` or send a reader event. */
@@ -35003,6 +36297,20 @@ export type RepriceDiscountsRequest = {
   /** Optional order version from the last order read. The mutation fails if the order changed. */
   expected_version?: number;
 };
+/** Sets the date to pay an on-request invoice balance. */
+export type RequestInvoicePaymentRequest = {
+  /** The date to pay by in the invoice's time zone. Defaults to today and can be up to 90 days ahead. */
+  due_date?: string;
+  /** The invoice version you last read. The request fails if it changed. */
+  expected_version?: number;
+};
+/** The request body for: Ask for a change to a quote; Record a request for a change. */
+export type RequestQuoteChangesRequest = {
+  /** Version last read by the caller. */
+  expected_version?: number;
+  /** The buyer's message. Render it as plain text. */
+  message: string;
+};
 /** The request body for: Resend a license key. */
 export type ResendLicenseKeyRequest = {
 };
@@ -35457,7 +36765,7 @@ export type ResourceTimelineWebhookEventEntry = {
   /** Always `webhook_event` for this kind of entry. */
   entry_type: Open<"webhook_event", string>;
   /** Type of webhook event recorded for this resource. */
-  event_type: Open<"api_key.created" | "api_key.revoked" | "api_key.updated" | "balance.updated" | "balance_transaction.created" | "balance_transaction.updated" | "bundle.archived" | "bundle.created" | "bundle.updated" | "category.created" | "category.deleted" | "category.updated" | "checkout_session.closed" | "checkout_session.created" | "checkout_session.expired" | "checkout_session.invalidated" | "checkout_session.paid" | "checkout_session.partially_paid" | "checkout_session.placed" | "checkout_session.updated" | "credit_note.balance_updated" | "credit_note.created" | "credit_note.issued" | "credit_note.updated" | "credit_note.voided" | "credit_note_allocation.created" | "credit_note_allocation.reversed" | "custom_domain.archived" | "custom_domain.updated" | "customer.created" | "customer.deleted" | "customer.updated" | "customer_deletion_request.completed" | "customer_deletion_request.created" | "customer_deletion_request.failed" | "customer_deletion_request.processing" | "customer_deletion_request.rejected" | "customer_email_preferences.updated" | "delivery_location_set.archived" | "delivery_location_set.created" | "delivery_location_set.updated" | "delivery_method.activated" | "delivery_method.archived" | "delivery_method.created" | "delivery_method.deactivated" | "delivery_method.updated" | "delivery_profile.archived" | "delivery_profile.created" | "delivery_profile.updated" | "delivery_rate_callback.activated" | "delivery_rate_callback.archived" | "delivery_rate_callback.created" | "delivery_rate_callback.deactivated" | "delivery_rate_callback.updated" | "delivery_revocation.created" | "delivery_selection.committed" | "delivery_zone.archived" | "delivery_zone.created" | "delivery_zone.updated" | "dispute.created" | "dispute.inquiry_closed" | "dispute.lost" | "dispute.needs_response" | "dispute.prevented" | "dispute.updated" | "dispute.won" | "environment_grant.created" | "environment_grant.revoked" | "environment_grant.updated" | "fraud_warning.created" | "fraud_warning.updated" | "fulfillment.canceled" | "fulfillment.completed" | "fulfillment.created" | "fulfillment.failed" | "fulfillment.updated" | "fulfillment_event.created" | "gift_card.created" | "gift_card.updated" | "gift_card_import_allowance.canceled" | "gift_card_import_allowance.created" | "gift_card_import_allowance.expired" | "gift_card_import_allowance.used_up" | "gift_card_load.created" | "gift_card_load.updated" | "gift_card_notification.created" | "gift_card_notification.updated" | "gift_card_redemption.created" | "gift_card_redemption.updated" | "gift_card_transaction.created" | "import.canceled" | "import.completed" | "inventory_count.applied" | "inventory_count.updated" | "inventory_level.shortage_detected" | "inventory_level.updated" | "inventory_receipt.created" | "inventory_reservation.action_required" | "inventory_reservation.at_risk" | "inventory_reservation.closed" | "inventory_reservation.committed" | "inventory_reservation.consumed" | "inventory_reservation.created" | "inventory_reservation.hold_expired" | "inventory_reservation.released" | "inventory_reservation.updated" | "inventory_transfer.closed" | "inventory_transfer.departed" | "inventory_transfer.lost" | "inventory_transfer.received" | "inventory_transfer.returned" | "inventory_transfer.updated" | "invoice.collection_block_resolved" | "invoice.collection_blocked" | "invoice.created" | "invoice.credited" | "invoice.issue_failed" | "invoice.issued" | "invoice.late_fee_assessed" | "invoice.late_fee_due" | "invoice.late_fee_waived" | "invoice.marked_uncollectible" | "invoice.overdue" | "invoice.paid" | "invoice.partially_paid" | "invoice.partially_refunded" | "invoice.refunded" | "invoice.reminder_due" | "invoice.reopened" | "invoice.sent" | "invoice.updated" | "invoice.voided" | "invoice_delivery_attempt.failed" | "invoice_delivery_attempt.sent" | "invoice_delivery_attempt.suppressed" | "invoice_manual_payment.created" | "invoice_manual_payment.reversed" | "invoice_payment_attempt.canceled" | "invoice_payment_attempt.expired" | "invoice_payment_attempt.failed" | "invoice_payment_attempt.processing" | "invoice_payment_attempt.succeeded" | "license_key.created" | "license_key.disabled" | "license_key.expired" | "license_key.updated" | "license_key_activation.created" | "license_key_activation.released" | "license_key_pool.archived" | "license_key_pool.created" | "license_key_pool.low_stock" | "license_key_pool.out_of_stock" | "license_key_pool.updated" | "loyalty_account.archived" | "loyalty_account.created" | "loyalty_account.updated" | "loyalty_program.archived" | "loyalty_program.created" | "loyalty_program.updated" | "loyalty_reward.archived" | "loyalty_reward.created" | "loyalty_reward.updated" | "loyalty_transaction.created" | "merchant.readiness_updated" | "merchant.updated" | "merchant_billing_balance.updated" | "merchant_billing_invoice.issued" | "merchant_billing_invoice.updated" | "modifier_group.archived" | "modifier_group.created" | "modifier_group.updated" | "modifier_set.archived" | "modifier_set.created" | "modifier_set.updated" | "order.closed" | "order.created" | "order.inventory_exception_created" | "order.inventory_exception_resolved" | "order.paid" | "order.partially_paid" | "order.partially_refunded" | "order.placed_on_account" | "order.refunded" | "order.updated" | "order_edit.canceled" | "order_edit.completed" | "order_edit.created" | "order_edit.updated" | "package.created" | "package.updated" | "partner_app.platform_approved" | "partner_app.platform_limited" | "partner_app.platform_rejected" | "partner_app.updated" | "partner_app_install.created" | "partner_app_install.permissions_updated" | "partner_app_install.revoked" | "partner_app_install.updated" | "payment_intent.authorization_expiring" | "payment_intent.canceled" | "payment_intent.created" | "payment_intent.expired" | "payment_intent.fulfillment_hold_updated" | "payment_intent.payment_failed" | "payment_intent.processing" | "payment_intent.requires_action" | "payment_intent.requires_capture" | "payment_intent.succeeded" | "payment_intent.updated" | "payment_link.created" | "payment_link.updated" | "payment_method.activated" | "payment_method.archived" | "payment_method.failed" | "payment_method.updated" | "payment_review.closed" | "payment_review.opened" | "payment_review.reopened" | "payment_split.canceled" | "payment_split.created" | "payment_split.failed" | "payment_split.succeeded" | "payment_split.updated" | "payout.canceled" | "payout.created" | "payout.failed" | "payout.reversed" | "payout.succeeded" | "payout.updated" | "payout_destination.archived" | "payout_destination.created" | "payout_destination.disabled" | "payout_destination.updated" | "payout_settings.updated" | "platform_fee.canceled" | "platform_fee.created" | "platform_fee.succeeded" | "platform_fee.updated" | "platform_fee_payout.created" | "platform_fee_payout.failed" | "platform_fee_payout.succeeded" | "price_list.archived" | "price_list.created" | "price_list.updated" | "product.archived" | "product.created" | "product.updated" | "product_variant.archived" | "product_variant.created" | "product_variant.updated" | "promotion.archived" | "promotion.created" | "promotion.updated" | "promotion_code.archived" | "promotion_code.created" | "promotion_code.updated" | "reader.archived" | "reader.created" | "reader.updated" | "refund.created" | "refund.failed" | "refund.partially_succeeded" | "refund.succeeded" | "refund.updated" | "report.failed" | "report.succeeded" | "return.canceled" | "return.completed" | "return.created" | "return.decision_recorded" | "return.reopened" | "return.updated" | "return_disposition.created" | "return_disposition.updated" | "return_inspection.acceptance_decided" | "return_inspection.created" | "return_inspection.superseded" | "return_receipt.created" | "return_receipt.superseded" | "return_receipt.verified" | "return_resolution.created" | "return_resolution.updated" | "shipment.created" | "shipment.updated" | "shop.archived" | "shop.created" | "shop.updated" | "subscription.activated" | "subscription.canceled" | "subscription.cancellation_scheduled" | "subscription.created" | "subscription.cycle_skipped" | "subscription.delivery_action_required" | "subscription.delivery_pause_upcoming" | "subscription.delivery_updated" | "subscription.dunning_exhausted" | "subscription.end_upcoming" | "subscription.past_due" | "subscription.paused" | "subscription.payment_succeeded" | "subscription.plan_change_canceled" | "subscription.plan_change_scheduled" | "subscription.plan_changed" | "subscription.reactivated" | "subscription.renewal_upcoming" | "subscription.resumed" | "subscription.trial_ending" | "subscription.updated" | "subscription_delivery_migration.completed" | "subscription_payment_retry.created" | "subscription_payment_retry.failed" | "subscription_payment_retry.succeeded" | "tax_calculation_callback.activated" | "tax_calculation_callback.archived" | "tax_calculation_callback.created" | "tax_calculation_callback.deactivated" | "tax_calculation_callback.updated" | "tax_connection.updated" | "test_clock.advancing" | "test_clock.archived" | "test_clock.created" | "test_clock.failed" | "test_clock.ready" | "ticket.checked_in" | "ticket.created" | "ticket.updated" | "ticket.voided", string>;
+  event_type: Open<"api_key.created" | "api_key.revoked" | "api_key.updated" | "balance.updated" | "balance_transaction.created" | "balance_transaction.updated" | "bundle.archived" | "bundle.created" | "bundle.updated" | "category.created" | "category.deleted" | "category.updated" | "checkout_session.closed" | "checkout_session.created" | "checkout_session.expired" | "checkout_session.invalidated" | "checkout_session.paid" | "checkout_session.partially_paid" | "checkout_session.placed" | "checkout_session.updated" | "credit_note.balance_updated" | "credit_note.created" | "credit_note.issued" | "credit_note.updated" | "credit_note.voided" | "credit_note_allocation.created" | "credit_note_allocation.reversed" | "custom_domain.archived" | "custom_domain.updated" | "customer.created" | "customer.deleted" | "customer.updated" | "customer_deletion_request.completed" | "customer_deletion_request.created" | "customer_deletion_request.failed" | "customer_deletion_request.processing" | "customer_deletion_request.rejected" | "customer_email_preferences.updated" | "delivery_location_set.archived" | "delivery_location_set.created" | "delivery_location_set.updated" | "delivery_method.activated" | "delivery_method.archived" | "delivery_method.created" | "delivery_method.deactivated" | "delivery_method.updated" | "delivery_profile.archived" | "delivery_profile.created" | "delivery_profile.updated" | "delivery_rate_callback.activated" | "delivery_rate_callback.archived" | "delivery_rate_callback.created" | "delivery_rate_callback.deactivated" | "delivery_rate_callback.updated" | "delivery_revocation.created" | "delivery_selection.committed" | "delivery_zone.archived" | "delivery_zone.created" | "delivery_zone.updated" | "dispute.created" | "dispute.inquiry_closed" | "dispute.lost" | "dispute.needs_response" | "dispute.prevented" | "dispute.updated" | "dispute.won" | "environment_grant.created" | "environment_grant.revoked" | "environment_grant.updated" | "fraud_warning.created" | "fraud_warning.updated" | "fulfillment.canceled" | "fulfillment.completed" | "fulfillment.created" | "fulfillment.failed" | "fulfillment.updated" | "fulfillment_event.created" | "gift_card.created" | "gift_card.updated" | "gift_card_import_allowance.canceled" | "gift_card_import_allowance.created" | "gift_card_import_allowance.expired" | "gift_card_import_allowance.used_up" | "gift_card_load.created" | "gift_card_load.updated" | "gift_card_notification.created" | "gift_card_notification.updated" | "gift_card_redemption.created" | "gift_card_redemption.updated" | "gift_card_transaction.created" | "import.canceled" | "import.completed" | "inventory_count.applied" | "inventory_count.updated" | "inventory_level.shortage_detected" | "inventory_level.updated" | "inventory_receipt.created" | "inventory_reservation.action_required" | "inventory_reservation.at_risk" | "inventory_reservation.closed" | "inventory_reservation.committed" | "inventory_reservation.consumed" | "inventory_reservation.created" | "inventory_reservation.hold_expired" | "inventory_reservation.released" | "inventory_reservation.updated" | "inventory_transfer.closed" | "inventory_transfer.departed" | "inventory_transfer.lost" | "inventory_transfer.received" | "inventory_transfer.returned" | "inventory_transfer.updated" | "invoice.collection_block_resolved" | "invoice.collection_blocked" | "invoice.created" | "invoice.credited" | "invoice.issue_failed" | "invoice.issued" | "invoice.late_fee_assessed" | "invoice.late_fee_due" | "invoice.late_fee_waived" | "invoice.marked_uncollectible" | "invoice.overdue" | "invoice.paid" | "invoice.partially_paid" | "invoice.partially_refunded" | "invoice.payment_requested" | "invoice.refunded" | "invoice.reminder_due" | "invoice.reopened" | "invoice.sent" | "invoice.updated" | "invoice.voided" | "invoice_delivery_attempt.failed" | "invoice_delivery_attempt.sent" | "invoice_delivery_attempt.suppressed" | "invoice_manual_payment.created" | "invoice_manual_payment.reversed" | "invoice_payment_attempt.canceled" | "invoice_payment_attempt.expired" | "invoice_payment_attempt.failed" | "invoice_payment_attempt.processing" | "invoice_payment_attempt.succeeded" | "license_key.created" | "license_key.disabled" | "license_key.expired" | "license_key.updated" | "license_key_activation.created" | "license_key_activation.released" | "license_key_pool.archived" | "license_key_pool.created" | "license_key_pool.low_stock" | "license_key_pool.out_of_stock" | "license_key_pool.updated" | "loyalty_account.archived" | "loyalty_account.created" | "loyalty_account.updated" | "loyalty_program.archived" | "loyalty_program.created" | "loyalty_program.updated" | "loyalty_reward.archived" | "loyalty_reward.created" | "loyalty_reward.updated" | "loyalty_transaction.created" | "merchant.readiness_updated" | "merchant.updated" | "merchant_billing_balance.updated" | "merchant_billing_invoice.issued" | "merchant_billing_invoice.updated" | "modifier_group.archived" | "modifier_group.created" | "modifier_group.updated" | "modifier_set.archived" | "modifier_set.created" | "modifier_set.updated" | "order.closed" | "order.created" | "order.inventory_exception_created" | "order.inventory_exception_resolved" | "order.paid" | "order.partially_paid" | "order.partially_refunded" | "order.placed_on_account" | "order.refunded" | "order.updated" | "order_edit.canceled" | "order_edit.completed" | "order_edit.created" | "order_edit.updated" | "package.created" | "package.updated" | "partner_app.platform_approved" | "partner_app.platform_limited" | "partner_app.platform_rejected" | "partner_app.updated" | "partner_app_install.created" | "partner_app_install.permissions_updated" | "partner_app_install.revoked" | "partner_app_install.updated" | "payment_intent.authorization_expiring" | "payment_intent.canceled" | "payment_intent.created" | "payment_intent.expired" | "payment_intent.fulfillment_hold_updated" | "payment_intent.payment_failed" | "payment_intent.processing" | "payment_intent.requires_action" | "payment_intent.requires_capture" | "payment_intent.succeeded" | "payment_intent.updated" | "payment_link.created" | "payment_link.updated" | "payment_method.activated" | "payment_method.archived" | "payment_method.failed" | "payment_method.updated" | "payment_review.closed" | "payment_review.opened" | "payment_review.reopened" | "payment_split.canceled" | "payment_split.created" | "payment_split.failed" | "payment_split.succeeded" | "payment_split.updated" | "payout.canceled" | "payout.created" | "payout.failed" | "payout.reversed" | "payout.succeeded" | "payout.updated" | "payout_destination.archived" | "payout_destination.created" | "payout_destination.disabled" | "payout_destination.updated" | "payout_settings.updated" | "platform_fee.canceled" | "platform_fee.created" | "platform_fee.succeeded" | "platform_fee.updated" | "platform_fee_payout.created" | "platform_fee_payout.failed" | "platform_fee_payout.succeeded" | "price_list.archived" | "price_list.created" | "price_list.updated" | "product.archived" | "product.created" | "product.updated" | "product_variant.archived" | "product_variant.created" | "product_variant.updated" | "promotion.archived" | "promotion.created" | "promotion.updated" | "promotion_code.archived" | "promotion_code.created" | "promotion_code.updated" | "quote.accepted" | "quote.canceled" | "quote.changes_requested" | "quote.created" | "quote.declined" | "quote.expired" | "quote.sent" | "quote.updated" | "reader.archived" | "reader.created" | "reader.updated" | "refund.created" | "refund.failed" | "refund.partially_succeeded" | "refund.succeeded" | "refund.updated" | "report.failed" | "report.succeeded" | "return.canceled" | "return.completed" | "return.created" | "return.decision_recorded" | "return.reopened" | "return.updated" | "return_disposition.created" | "return_disposition.updated" | "return_inspection.acceptance_decided" | "return_inspection.created" | "return_inspection.superseded" | "return_receipt.created" | "return_receipt.superseded" | "return_receipt.verified" | "return_resolution.created" | "return_resolution.updated" | "shipment.created" | "shipment.updated" | "shop.archived" | "shop.created" | "shop.updated" | "subscription.activated" | "subscription.canceled" | "subscription.cancellation_scheduled" | "subscription.created" | "subscription.cycle_skipped" | "subscription.delivery_action_required" | "subscription.delivery_pause_upcoming" | "subscription.delivery_updated" | "subscription.dunning_exhausted" | "subscription.end_upcoming" | "subscription.past_due" | "subscription.paused" | "subscription.payment_succeeded" | "subscription.plan_change_canceled" | "subscription.plan_change_scheduled" | "subscription.plan_changed" | "subscription.reactivated" | "subscription.renewal_upcoming" | "subscription.resumed" | "subscription.trial_ending" | "subscription.updated" | "subscription_delivery_migration.completed" | "subscription_payment_retry.created" | "subscription_payment_retry.failed" | "subscription_payment_retry.succeeded" | "tax_calculation_callback.activated" | "tax_calculation_callback.archived" | "tax_calculation_callback.created" | "tax_calculation_callback.deactivated" | "tax_calculation_callback.updated" | "tax_connection.updated" | "test_clock.advancing" | "test_clock.archived" | "test_clock.created" | "test_clock.failed" | "test_clock.ready" | "ticket.checked_in" | "ticket.created" | "ticket.updated" | "ticket.voided", string>;
   /** The teammate, API key, or app that initiated the change, when recorded and visible under request-log permissions. The label reflects its current name when available. */
   initiator?: PaymentActivityActor;
   /** RFC3339 timestamp. */
@@ -35470,7 +36778,7 @@ export type ResourceTimelineWebhookEventEntry = {
   webhook_event_id: string;
 };
 /** Public resource type: the resource's ID field name without `_id`. Clients must accept values added in future releases. */
-export type ResourceType = Open<"api_key" | "api_request_log" | "balance" | "balance_transaction" | "bundle" | "bundle_component" | "category" | "checkout_session" | "checkout_session_customer_verification" | "credit_note" | "credit_note_allocation" | "custom_domain" | "customer" | "customer_address" | "customer_deletion_request" | "customer_email_preferences" | "customer_session" | "customer_tax_exemption" | "customer_verification" | "delivery_choice_group" | "delivery_location_set" | "delivery_method" | "delivery_profile" | "delivery_quote" | "delivery_rate" | "delivery_rate_callback" | "delivery_revocation" | "delivery_selection" | "delivery_zone" | "demo_session" | "device" | "discount" | "dispute" | "email_change_request" | "environment_grant" | "file" | "flint_wallet" | "flint_wallet_card" | "fraud_warning" | "fulfillment" | "fulfillment_event" | "fulfillment_notification" | "gift_card" | "gift_card_funding_disposition" | "gift_card_import_allowance" | "gift_card_load" | "gift_card_notification" | "gift_card_redemption" | "gift_card_transaction" | "image" | "import" | "import_entry" | "inventory_adjustment" | "inventory_allocation_policy" | "inventory_allocation_policy_revision" | "inventory_count" | "inventory_item" | "inventory_level" | "inventory_movement" | "inventory_receipt" | "inventory_reservation" | "inventory_reservation_line" | "inventory_transfer" | "inventory_transfer_line" | "invoice" | "invoice_delivery_attempt" | "invoice_late_fee" | "invoice_line_item" | "invoice_manual_payment" | "invoice_payment_attempt" | "invoice_payment_term" | "license_key" | "license_key_activation" | "license_key_pool" | "license_key_pool_key" | "location" | "loyalty_account" | "loyalty_earning_rule" | "loyalty_program" | "loyalty_reward" | "loyalty_transaction" | "merchant" | "merchant_billing_balance" | "merchant_billing_entry" | "merchant_billing_invoice" | "merchant_signup" | "modifier" | "modifier_group" | "modifier_set" | "notification_contact" | "order" | "order_charge" | "order_edit" | "order_line_item" | "order_line_item_modifier" | "order_payment_attempt" | "package" | "package_item" | "partner_app" | "partner_app_credential" | "partner_app_install" | "payment_attempt" | "payment_intent" | "payment_link" | "payment_link_custom_field" | "payment_link_line_item" | "payment_method" | "payment_method_domain" | "payment_review" | "payment_split" | "payout" | "payout_destination" | "payout_settings" | "platform_fee" | "platform_fee_balance_transaction" | "platform_fee_payout" | "price_list" | "price_list_price" | "product" | "product_option" | "product_option_value" | "product_variant" | "promotion" | "promotion_code" | "purchase_refund_allocation" | "reader" | "refund" | "refund_allocation" | "refund_line_item_adjustment" | "remembered_buyer" | "report" | "report_download" | "return" | "return_activity" | "return_disposition" | "return_inspection" | "return_inspection_line_item" | "return_line_item" | "return_policy" | "return_policy_revision" | "return_reason" | "return_receipt" | "return_receipt_line_item" | "return_resolution" | "risk_list" | "risk_list_item" | "risk_rule" | "sandbox" | "settings" | "shipment" | "shop" | "shop_listing" | "subscription" | "subscription_delivery_migration" | "subscription_line_item" | "subscription_offer" | "subscription_payment_retry" | "subscription_plan" | "subscription_plan_line_item" | "tax_calculation_callback" | "tax_connection" | "tax_registration" | "test_clock" | "ticket" | "user" | "webhook_delivery" | "webhook_endpoint" | "webhook_event" | "workload_identity", string>;
+export type ResourceType = Open<"api_key" | "api_request_log" | "balance" | "balance_transaction" | "bundle" | "bundle_component" | "category" | "checkout_session" | "checkout_session_customer_verification" | "credit_note" | "credit_note_allocation" | "custom_domain" | "customer" | "customer_address" | "customer_deletion_request" | "customer_email_preferences" | "customer_session" | "customer_tax_exemption" | "customer_verification" | "delivery_choice_group" | "delivery_location_set" | "delivery_method" | "delivery_profile" | "delivery_quote" | "delivery_rate" | "delivery_rate_callback" | "delivery_revocation" | "delivery_selection" | "delivery_zone" | "demo_session" | "device" | "discount" | "dispute" | "email_change_request" | "environment_grant" | "file" | "flint_wallet" | "flint_wallet_card" | "fraud_warning" | "fulfillment" | "fulfillment_event" | "fulfillment_notification" | "gift_card" | "gift_card_funding_disposition" | "gift_card_import_allowance" | "gift_card_load" | "gift_card_notification" | "gift_card_redemption" | "gift_card_transaction" | "image" | "import" | "import_entry" | "inventory_adjustment" | "inventory_allocation_policy" | "inventory_allocation_policy_revision" | "inventory_count" | "inventory_item" | "inventory_level" | "inventory_movement" | "inventory_receipt" | "inventory_reservation" | "inventory_reservation_line" | "inventory_transfer" | "inventory_transfer_line" | "invoice" | "invoice_delivery_attempt" | "invoice_late_fee" | "invoice_line_item" | "invoice_manual_payment" | "invoice_payment_attempt" | "invoice_payment_term" | "license_key" | "license_key_activation" | "license_key_pool" | "license_key_pool_key" | "location" | "loyalty_account" | "loyalty_earning_rule" | "loyalty_program" | "loyalty_reward" | "loyalty_transaction" | "merchant" | "merchant_billing_balance" | "merchant_billing_entry" | "merchant_billing_invoice" | "merchant_signup" | "modifier" | "modifier_group" | "modifier_set" | "notification_contact" | "order" | "order_charge" | "order_edit" | "order_line_item" | "order_line_item_modifier" | "order_payment_attempt" | "package" | "package_item" | "partner_app" | "partner_app_credential" | "partner_app_install" | "payment_attempt" | "payment_intent" | "payment_link" | "payment_link_custom_field" | "payment_link_line_item" | "payment_method" | "payment_method_domain" | "payment_review" | "payment_split" | "payout" | "payout_destination" | "payout_settings" | "platform_fee" | "platform_fee_balance_transaction" | "platform_fee_payout" | "price_list" | "price_list_price" | "product" | "product_option" | "product_option_value" | "product_variant" | "promotion" | "promotion_code" | "purchase_refund_allocation" | "quote" | "quote_charge" | "quote_discount" | "quote_line_item" | "quote_revision" | "quote_schedule_entry" | "reader" | "refund" | "refund_allocation" | "refund_line_item_adjustment" | "remembered_buyer" | "report" | "report_download" | "return" | "return_activity" | "return_disposition" | "return_inspection" | "return_inspection_line_item" | "return_line_item" | "return_policy" | "return_policy_revision" | "return_reason" | "return_receipt" | "return_receipt_line_item" | "return_resolution" | "risk_list" | "risk_list_item" | "risk_rule" | "sandbox" | "settings" | "shipment" | "shop" | "shop_listing" | "subscription" | "subscription_delivery_migration" | "subscription_line_item" | "subscription_offer" | "subscription_payment_retry" | "subscription_plan" | "subscription_plan_line_item" | "tax_calculation_callback" | "tax_connection" | "tax_registration" | "test_clock" | "ticket" | "user" | "webhook_delivery" | "webhook_endpoint" | "webhook_event" | "workload_identity", string>;
 /** The request body for: Mark invoice uncollectible; Regenerate invoice public link; Resume one of the current buyer's subscriptions; Resume subscription; Reverse credit note allocation; Void credit note; Void invoice. */
 export type ResourceVersionRequest = {
   /** Version last read from the resource returned in `data` (the primary resource for a result object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on the operation and fields being changed. */
@@ -38204,6 +39512,13 @@ export type SendOrderReceiptRequest = {
 export type SendPaymentIntentReceiptRequest = {
   /** Email address that receives the receipt. Omit to use receipt_email, then the order's receipt address for an order-owned intent or the customer's email for a standalone intent. The local part before @ must be at most 64 octets (UTF-8 bytes). */
   email?: string;
+};
+/** The request body for: Send a quote. */
+export type SendQuoteRequest = {
+  /** How the quote reaches its recipient. Omit it to use merchant_default. */
+  delivery_mode?: "email" | "caller_managed" | "merchant_default";
+  /** Version last read by the caller. */
+  expected_version?: number;
 };
 /** Details of a service fulfillment: the scheduled start and end, timezone, completion time, and notes. */
 export type ServiceFulfillmentDetails = {
@@ -41524,7 +42839,7 @@ export type UpdateAPIKeyRequest = ({
   /** A label that helps you tell keys apart, 1 to 100 characters. Omit to keep the current name; `null` is rejected. Surrounding whitespace is trimmed before length validation. A supplied value cannot be blank; use null where clearing is supported. */
   name?: string;
   /** The scopes to grant. Required only with access restricted; forbidden with full or read_only. */
-  scopes?: ("accounts.api_keys.read" | "accounts.api_keys.write" | "accounts.devices.read" | "accounts.devices.write" | "accounts.workload_identities.read" | "accounts.workload_identities.write" | "analytics.read" | "checkouts.checkout_sessions.read" | "checkouts.checkout_sessions.write" | "checkouts.payment_links.read" | "checkouts.payment_links.write" | "checkouts.shops.read" | "checkouts.shops.write" | "commerce.bundles.read" | "commerce.bundles.write" | "commerce.catalog.read" | "commerce.catalog.write" | "commerce.credit_notes.read" | "commerce.credit_notes.write" | "commerce.delivery.read" | "commerce.delivery.write" | "commerce.gift_cards.adjustments.write" | "commerce.gift_cards.read" | "commerce.gift_cards.redemptions.write" | "commerce.gift_cards.secrets.write" | "commerce.gift_cards.write" | "commerce.inventory.allocation.write" | "commerce.inventory.policies.write" | "commerce.inventory.read" | "commerce.inventory.write" | "commerce.invoices.read" | "commerce.invoices.write" | "commerce.license_keys.read" | "commerce.license_keys.secrets.write" | "commerce.license_keys.write" | "commerce.loyalty.points.write" | "commerce.loyalty.read" | "commerce.loyalty.write" | "commerce.orders.read" | "commerce.orders.write" | "commerce.products.read" | "commerce.products.write" | "commerce.promotions.read" | "commerce.promotions.write" | "commerce.refunds.read" | "commerce.refunds.tax_overrides.write" | "commerce.refunds.write" | "commerce.returns.operations.write" | "commerce.returns.policies.write" | "commerce.returns.read" | "commerce.returns.reasons.write" | "commerce.returns.resolutions.write" | "commerce.returns.write" | "commerce.subscription_plans.read" | "commerce.subscription_plans.write" | "commerce.subscriptions.read" | "commerce.subscriptions.write" | "commerce.tickets.read" | "commerce.tickets.write" | "customers.read" | "customers.sessions.write" | "customers.write" | "developer.merchant_signups.read" | "developer.merchant_signups.write" | "developer.partner_apps.read" | "developer.partner_apps.write" | "developer.request_logs.read" | "developer.request_logs.self.read" | "developer.resource_timelines.read" | "developer.sandboxes.read" | "developer.sandboxes.write" | "developer.test_clocks.read" | "developer.test_clocks.write" | "merchant_billing.read" | "merchants.account_sessions.write" | "merchants.locations.read" | "merchants.locations.write" | "merchants.onboarding.read" | "merchants.onboarding.write" | "merchants.profile.read" | "merchants.profile.write" | "money_movement.balance_transactions.read" | "money_movement.balances.read" | "money_movement.payment_splits.read" | "money_movement.payout_settings.read" | "money_movement.payout_settings.write" | "money_movement.payouts.read" | "money_movement.payouts.write" | "money_movement.platform_fees.read" | "payments.disputes.read" | "payments.disputes.write" | "payments.payment_intents.read" | "payments.payment_intents.write" | "payments.payment_method_domains.read" | "payments.payment_method_domains.write" | "payments.payment_methods.read" | "payments.payment_methods.write" | "payments.readers.read" | "payments.readers.write" | "reports.read" | "reports.write" | "risk.controls.write" | "risk.read" | "risk.reviews.write" | "settings.read" | "settings.write" | "webhooks.read" | "webhooks.write")[];
+  scopes?: ("accounts.api_keys.read" | "accounts.api_keys.write" | "accounts.devices.read" | "accounts.devices.write" | "accounts.workload_identities.read" | "accounts.workload_identities.write" | "analytics.read" | "checkouts.checkout_sessions.read" | "checkouts.checkout_sessions.write" | "checkouts.payment_links.read" | "checkouts.payment_links.write" | "checkouts.shops.read" | "checkouts.shops.write" | "commerce.bundles.read" | "commerce.bundles.write" | "commerce.catalog.read" | "commerce.catalog.write" | "commerce.credit_notes.read" | "commerce.credit_notes.write" | "commerce.delivery.read" | "commerce.delivery.write" | "commerce.gift_cards.adjustments.write" | "commerce.gift_cards.read" | "commerce.gift_cards.redemptions.write" | "commerce.gift_cards.secrets.write" | "commerce.gift_cards.write" | "commerce.inventory.allocation.write" | "commerce.inventory.policies.write" | "commerce.inventory.read" | "commerce.inventory.write" | "commerce.invoices.read" | "commerce.invoices.write" | "commerce.license_keys.read" | "commerce.license_keys.secrets.write" | "commerce.license_keys.write" | "commerce.loyalty.points.write" | "commerce.loyalty.read" | "commerce.loyalty.write" | "commerce.orders.read" | "commerce.orders.write" | "commerce.products.read" | "commerce.products.write" | "commerce.promotions.read" | "commerce.promotions.write" | "commerce.quotes.read" | "commerce.quotes.write" | "commerce.refunds.read" | "commerce.refunds.tax_overrides.write" | "commerce.refunds.write" | "commerce.returns.operations.write" | "commerce.returns.policies.write" | "commerce.returns.read" | "commerce.returns.reasons.write" | "commerce.returns.resolutions.write" | "commerce.returns.write" | "commerce.subscription_plans.read" | "commerce.subscription_plans.write" | "commerce.subscriptions.read" | "commerce.subscriptions.write" | "commerce.tickets.read" | "commerce.tickets.write" | "customers.read" | "customers.sessions.write" | "customers.write" | "developer.merchant_signups.read" | "developer.merchant_signups.write" | "developer.partner_apps.read" | "developer.partner_apps.write" | "developer.request_logs.read" | "developer.request_logs.self.read" | "developer.resource_timelines.read" | "developer.sandboxes.read" | "developer.sandboxes.write" | "developer.test_clocks.read" | "developer.test_clocks.write" | "merchant_billing.read" | "merchants.account_sessions.write" | "merchants.locations.read" | "merchants.locations.write" | "merchants.onboarding.read" | "merchants.onboarding.write" | "merchants.profile.read" | "merchants.profile.write" | "money_movement.balance_transactions.read" | "money_movement.balances.read" | "money_movement.payment_splits.read" | "money_movement.payout_settings.read" | "money_movement.payout_settings.write" | "money_movement.payouts.read" | "money_movement.payouts.write" | "money_movement.platform_fees.read" | "payments.disputes.read" | "payments.disputes.write" | "payments.payment_intents.read" | "payments.payment_intents.write" | "payments.payment_method_domains.read" | "payments.payment_method_domains.write" | "payments.payment_methods.read" | "payments.payment_methods.write" | "payments.readers.read" | "payments.readers.write" | "reports.read" | "reports.write" | "risk.controls.write" | "risk.read" | "risk.reviews.write" | "settings.read" | "settings.write" | "webhooks.read" | "webhooks.write")[];
 }) & ({
   access: "full";
   scopes?: never;
@@ -42018,7 +43333,7 @@ export type UpdateInvoiceRequest = ({
   recipient_email?: string | null;
   /** Your reference for the invoice, printed on the invoice and PDF. Put the buyer's purchase order number in po_number instead. Send null to clear it. */
   reference?: string | null;
-  /** Pauses (true) or resumes (false) the automatic reminder cadence. Accepted only on an open or partially paid invoice with a balance remaining, alone or with expected_version and platform_fee_rule. While paused, manual send-reminder calls still work, and invoice.overdue and invoice.late_fee_due still fire. On resume, reminder times that passed while paused do not fire. Sending the current value succeeds without changing the invoice. */
+  /** Pauses (true) or resumes (false) the automatic reminder cadence. Accepted only on an open or partially paid invoice with a balance remaining, alone or with expected_version and platform_fee_rule. While paused, manual send-reminder calls still work, and invoice.overdue and invoice.late_fee_due still fire. For an on-request balance, Flint checks the pause when the reminder job runs and before sending. Other reminders that passed while paused do not fire on resume. Sending the current value succeeds without changing the invoice. */
   reminders_paused?: boolean;
   /** Where the buyer sends offline payments, printed on the invoice. Omit it to use the invoice settings remit-to address. */
   remit_to_address?: AddressInput;
@@ -42764,6 +44079,57 @@ export type UpdatePromotionRequest = ({
   /** Lifecycle status to set: active or inactive. Archived promotions cannot be updated. */
   status?: "active" | "inactive";
 }) & ({ application_method?: never } | { application_method: unknown; expected_version: unknown }) & ({ eligibility_rules?: never } | { eligibility_rules: unknown; expected_version: unknown });
+/** The request body for: Update a quote. */
+export type UpdateQuoteRequest = ({
+  /** Note visible to the buyer. Send null to clear it. Surrounding whitespace is trimmed before length validation. A supplied value cannot be blank; use null where clearing is supported. */
+  buyer_note?: string | null;
+  /** Copy addresses supplied by the seller. Changing customers preserves them unless this field is sent. */
+  cc_emails?: (string)[];
+  /** Charges are owned members. Sending this array on PATCH replaces the collection and requires expected_version. Keep an ID to update a member, omit it to add one, and omit a member to remove it. */
+  charges?: (QuoteChargeWrite)[];
+  /** How payment will be collected on the resulting invoice. */
+  collection?: InvoiceCollectionInput;
+  /** Customer the quote is for. */
+  customer_id?: string;
+  /** Address and recipient supplied by the seller. Changing customers preserves it unless this field is sent. */
+  delivery_destination?: OrderDeliveryDestinationInput | null;
+  /** Send null to clear it. */
+  delivery_terms?: "included" | "billed_separately" | null | null;
+  /** Discounts are owned members. Sending this array on PATCH replaces the collection and requires expected_version. Keep an ID to update a member, omit it to add one, and omit a member to remove it. */
+  discounts?: (QuoteDiscountWrite)[];
+  /** Version last read by the caller. Required when sending line_items, charges, discounts, or schedule_entries. */
+  expected_version?: number;
+  /** RFC3339 timestamp. Send null to clear it. */
+  expires_at?: string | null;
+  /** Caller-owned identifier for this resource in an external system. Send null to clear it. */
+  external_reference_id?: string | null;
+  /** Terms and fine print. Send null to clear it. */
+  footer?: string | null;
+  /** Note for the seller's team. Send null to clear it. Surrounding whitespace is trimmed before length validation. A supplied value cannot be blank; use null where clearing is supported. */
+  internal_note?: string | null;
+  /** How Flint selects a location for tracked stock. */
+  inventory_routing_source?: InventoryRoutingSourceInput | null;
+  /** The estimated minimum and maximum lead time. */
+  lead_time?: QuoteLeadTimeForRequest | null;
+  /** Line items are owned members. Sending this array on PATCH replaces the collection and requires expected_version. Keep an ID to update a member, omit it to add one, and omit a member to remove it. */
+  line_items?: (QuoteLineWrite)[];
+  /** Message to the buyer. Send null to clear it. */
+  memo?: string | null;
+  /** Caller-owned key-value data. See `MetadataInput` for key, value, and size rules. */
+  metadata?: MetadataInputForRequest;
+  /** How the invoice's due date is set. */
+  payment_due?: InvoicePaymentDueInput;
+  /** Purchase order number. Send null to clear it. */
+  po_number?: string | null;
+  /** Email address for the quote. When omitted on create or when changing to a different customer, Flint uses that customer’s email or null if they have none. An explicit email or null takes precedence. The local part before @ must be at most 64 octets (UTF-8 bytes). */
+  recipient_email?: string | null;
+  /** Printed reference. Send null to clear it. */
+  reference?: string | null;
+  /** Schedule entries are owned members. Sending this array on PATCH replaces the collection and requires expected_version. Keep an ID to update a member, omit it to add one, and omit a member to remove it. */
+  schedule_entries?: (QuoteScheduleWrite)[];
+  /** Tax settings or tax classification for this object. */
+  tax?: OrderTaxInput | null;
+}) & ({ charges?: never } | { charges: unknown; expected_version: unknown }) & ({ discounts?: never } | { discounts: unknown; expected_version: unknown }) & ({ line_items?: never } | { line_items: unknown; expected_version: unknown }) & ({ schedule_entries?: never } | { schedule_entries: unknown; expected_version: unknown });
 /** A sparse reader update. A reader's type and location never change. */
 export type UpdateReaderRequest = {
   /** The device the reader takes payments for. `null` clears it. Naming a device needs `accounts.devices.read` as well. */
@@ -43529,7 +44895,7 @@ export type UpdateWorkloadIdentityRequest = ({
   /** A label that helps you tell workload identities apart, 1 to 100 characters. Omit to keep the current name. Surrounding whitespace is trimmed before length validation. A supplied value cannot be blank; use null where clearing is supported. */
   name?: string;
   /** Complete scope set to grant. A Dashboard session needs fresh verification to grant scopes outside this list: commerce.products.read, commerce.subscription_plans.read, commerce.bundles.read, commerce.catalog.read. API credentials may grant only scopes they hold in the same environment. Among API credentials, only full-access keys may grant these scopes: accounts.api_keys.write, commerce.gift_cards.secrets.write, accounts.workload_identities.write, commerce.license_keys.secrets.write. */
-  scopes?: ("accounts.api_keys.read" | "accounts.api_keys.write" | "accounts.devices.read" | "accounts.devices.write" | "accounts.workload_identities.read" | "accounts.workload_identities.write" | "analytics.read" | "checkouts.checkout_sessions.read" | "checkouts.checkout_sessions.write" | "checkouts.payment_links.read" | "checkouts.payment_links.write" | "checkouts.shops.read" | "checkouts.shops.write" | "commerce.bundles.read" | "commerce.bundles.write" | "commerce.catalog.read" | "commerce.catalog.write" | "commerce.credit_notes.read" | "commerce.credit_notes.write" | "commerce.delivery.read" | "commerce.delivery.write" | "commerce.gift_cards.adjustments.write" | "commerce.gift_cards.read" | "commerce.gift_cards.redemptions.write" | "commerce.gift_cards.secrets.write" | "commerce.gift_cards.write" | "commerce.inventory.allocation.write" | "commerce.inventory.policies.write" | "commerce.inventory.read" | "commerce.inventory.write" | "commerce.invoices.read" | "commerce.invoices.write" | "commerce.license_keys.read" | "commerce.license_keys.secrets.write" | "commerce.license_keys.write" | "commerce.loyalty.points.write" | "commerce.loyalty.read" | "commerce.loyalty.write" | "commerce.orders.read" | "commerce.orders.write" | "commerce.products.read" | "commerce.products.write" | "commerce.promotions.read" | "commerce.promotions.write" | "commerce.refunds.read" | "commerce.refunds.tax_overrides.write" | "commerce.refunds.write" | "commerce.returns.operations.write" | "commerce.returns.policies.write" | "commerce.returns.read" | "commerce.returns.reasons.write" | "commerce.returns.resolutions.write" | "commerce.returns.write" | "commerce.subscription_plans.read" | "commerce.subscription_plans.write" | "commerce.subscriptions.read" | "commerce.subscriptions.write" | "commerce.tickets.read" | "commerce.tickets.write" | "customers.read" | "customers.sessions.write" | "customers.write" | "developer.merchant_signups.read" | "developer.merchant_signups.write" | "developer.partner_apps.read" | "developer.partner_apps.write" | "developer.request_logs.read" | "developer.request_logs.self.read" | "developer.resource_timelines.read" | "developer.sandboxes.read" | "developer.sandboxes.write" | "developer.test_clocks.read" | "developer.test_clocks.write" | "merchant_billing.read" | "merchants.account_sessions.write" | "merchants.locations.read" | "merchants.locations.write" | "merchants.onboarding.read" | "merchants.onboarding.write" | "merchants.profile.read" | "merchants.profile.write" | "money_movement.balance_transactions.read" | "money_movement.balances.read" | "money_movement.payment_splits.read" | "money_movement.payout_settings.read" | "money_movement.payout_settings.write" | "money_movement.payouts.read" | "money_movement.payouts.write" | "money_movement.platform_fees.read" | "payments.disputes.read" | "payments.disputes.write" | "payments.payment_intents.read" | "payments.payment_intents.write" | "payments.payment_method_domains.read" | "payments.payment_method_domains.write" | "payments.payment_methods.read" | "payments.payment_methods.write" | "payments.readers.read" | "payments.readers.write" | "reports.read" | "reports.write" | "risk.controls.write" | "risk.read" | "risk.reviews.write" | "settings.read" | "settings.write" | "webhooks.read" | "webhooks.write")[];
+  scopes?: ("accounts.api_keys.read" | "accounts.api_keys.write" | "accounts.devices.read" | "accounts.devices.write" | "accounts.workload_identities.read" | "accounts.workload_identities.write" | "analytics.read" | "checkouts.checkout_sessions.read" | "checkouts.checkout_sessions.write" | "checkouts.payment_links.read" | "checkouts.payment_links.write" | "checkouts.shops.read" | "checkouts.shops.write" | "commerce.bundles.read" | "commerce.bundles.write" | "commerce.catalog.read" | "commerce.catalog.write" | "commerce.credit_notes.read" | "commerce.credit_notes.write" | "commerce.delivery.read" | "commerce.delivery.write" | "commerce.gift_cards.adjustments.write" | "commerce.gift_cards.read" | "commerce.gift_cards.redemptions.write" | "commerce.gift_cards.secrets.write" | "commerce.gift_cards.write" | "commerce.inventory.allocation.write" | "commerce.inventory.policies.write" | "commerce.inventory.read" | "commerce.inventory.write" | "commerce.invoices.read" | "commerce.invoices.write" | "commerce.license_keys.read" | "commerce.license_keys.secrets.write" | "commerce.license_keys.write" | "commerce.loyalty.points.write" | "commerce.loyalty.read" | "commerce.loyalty.write" | "commerce.orders.read" | "commerce.orders.write" | "commerce.products.read" | "commerce.products.write" | "commerce.promotions.read" | "commerce.promotions.write" | "commerce.quotes.read" | "commerce.quotes.write" | "commerce.refunds.read" | "commerce.refunds.tax_overrides.write" | "commerce.refunds.write" | "commerce.returns.operations.write" | "commerce.returns.policies.write" | "commerce.returns.read" | "commerce.returns.reasons.write" | "commerce.returns.resolutions.write" | "commerce.returns.write" | "commerce.subscription_plans.read" | "commerce.subscription_plans.write" | "commerce.subscriptions.read" | "commerce.subscriptions.write" | "commerce.tickets.read" | "commerce.tickets.write" | "customers.read" | "customers.sessions.write" | "customers.write" | "developer.merchant_signups.read" | "developer.merchant_signups.write" | "developer.partner_apps.read" | "developer.partner_apps.write" | "developer.request_logs.read" | "developer.request_logs.self.read" | "developer.resource_timelines.read" | "developer.sandboxes.read" | "developer.sandboxes.write" | "developer.test_clocks.read" | "developer.test_clocks.write" | "merchant_billing.read" | "merchants.account_sessions.write" | "merchants.locations.read" | "merchants.locations.write" | "merchants.onboarding.read" | "merchants.onboarding.write" | "merchants.profile.read" | "merchants.profile.write" | "money_movement.balance_transactions.read" | "money_movement.balances.read" | "money_movement.payment_splits.read" | "money_movement.payout_settings.read" | "money_movement.payout_settings.write" | "money_movement.payouts.read" | "money_movement.payouts.write" | "money_movement.platform_fees.read" | "payments.disputes.read" | "payments.disputes.write" | "payments.payment_intents.read" | "payments.payment_intents.write" | "payments.payment_method_domains.read" | "payments.payment_method_domains.write" | "payments.payment_methods.read" | "payments.payment_methods.write" | "payments.readers.read" | "payments.readers.write" | "reports.read" | "reports.write" | "risk.controls.write" | "risk.read" | "risk.reviews.write" | "settings.read" | "settings.write" | "webhooks.read" | "webhooks.write")[];
   /** Turns the identity on or off. Archiving is a separate DELETE. Omit to keep the current status. */
   status?: "active" | "inactive";
   /** The subject (`sub`) a token must carry, 1 to 1,024 characters, compared as subject_match says. Omit to keep the current subject. */
@@ -44093,7 +45459,7 @@ export type WebhookEventRecord = ({
   /** Envelope discriminator identifying merchant events, partner app lifecycle events, or events forwarded from installed merchants. */
   event_source?: Open<"merchant" | "partner_app" | "installed_merchants", string>;
   /** Type of event Flint recorded, using the current event type name. */
-  event_type: Open<"api_key.created" | "api_key.revoked" | "api_key.updated" | "balance.updated" | "balance_transaction.created" | "balance_transaction.updated" | "bundle.archived" | "bundle.created" | "bundle.updated" | "category.created" | "category.deleted" | "category.updated" | "checkout_session.closed" | "checkout_session.created" | "checkout_session.expired" | "checkout_session.invalidated" | "checkout_session.paid" | "checkout_session.partially_paid" | "checkout_session.placed" | "checkout_session.updated" | "credit_note.balance_updated" | "credit_note.created" | "credit_note.issued" | "credit_note.updated" | "credit_note.voided" | "credit_note_allocation.created" | "credit_note_allocation.reversed" | "custom_domain.archived" | "custom_domain.updated" | "customer.created" | "customer.deleted" | "customer.updated" | "customer_deletion_request.completed" | "customer_deletion_request.created" | "customer_deletion_request.failed" | "customer_deletion_request.processing" | "customer_deletion_request.rejected" | "customer_email_preferences.updated" | "delivery_location_set.archived" | "delivery_location_set.created" | "delivery_location_set.updated" | "delivery_method.activated" | "delivery_method.archived" | "delivery_method.created" | "delivery_method.deactivated" | "delivery_method.updated" | "delivery_profile.archived" | "delivery_profile.created" | "delivery_profile.updated" | "delivery_rate_callback.activated" | "delivery_rate_callback.archived" | "delivery_rate_callback.created" | "delivery_rate_callback.deactivated" | "delivery_rate_callback.updated" | "delivery_revocation.created" | "delivery_selection.committed" | "delivery_zone.archived" | "delivery_zone.created" | "delivery_zone.updated" | "dispute.created" | "dispute.inquiry_closed" | "dispute.lost" | "dispute.needs_response" | "dispute.prevented" | "dispute.updated" | "dispute.won" | "environment_grant.created" | "environment_grant.revoked" | "environment_grant.updated" | "fraud_warning.created" | "fraud_warning.updated" | "fulfillment.canceled" | "fulfillment.completed" | "fulfillment.created" | "fulfillment.failed" | "fulfillment.updated" | "fulfillment_event.created" | "gift_card.created" | "gift_card.updated" | "gift_card_import_allowance.canceled" | "gift_card_import_allowance.created" | "gift_card_import_allowance.expired" | "gift_card_import_allowance.used_up" | "gift_card_load.created" | "gift_card_load.updated" | "gift_card_notification.created" | "gift_card_notification.updated" | "gift_card_redemption.created" | "gift_card_redemption.updated" | "gift_card_transaction.created" | "import.canceled" | "import.completed" | "inventory_count.applied" | "inventory_count.updated" | "inventory_level.shortage_detected" | "inventory_level.updated" | "inventory_receipt.created" | "inventory_reservation.action_required" | "inventory_reservation.at_risk" | "inventory_reservation.closed" | "inventory_reservation.committed" | "inventory_reservation.consumed" | "inventory_reservation.created" | "inventory_reservation.hold_expired" | "inventory_reservation.released" | "inventory_reservation.updated" | "inventory_transfer.closed" | "inventory_transfer.departed" | "inventory_transfer.lost" | "inventory_transfer.received" | "inventory_transfer.returned" | "inventory_transfer.updated" | "invoice.collection_block_resolved" | "invoice.collection_blocked" | "invoice.created" | "invoice.credited" | "invoice.issue_failed" | "invoice.issued" | "invoice.late_fee_assessed" | "invoice.late_fee_due" | "invoice.late_fee_waived" | "invoice.marked_uncollectible" | "invoice.overdue" | "invoice.paid" | "invoice.partially_paid" | "invoice.partially_refunded" | "invoice.refunded" | "invoice.reminder_due" | "invoice.reopened" | "invoice.sent" | "invoice.updated" | "invoice.voided" | "invoice_delivery_attempt.failed" | "invoice_delivery_attempt.sent" | "invoice_delivery_attempt.suppressed" | "invoice_manual_payment.created" | "invoice_manual_payment.reversed" | "invoice_payment_attempt.canceled" | "invoice_payment_attempt.expired" | "invoice_payment_attempt.failed" | "invoice_payment_attempt.processing" | "invoice_payment_attempt.succeeded" | "license_key.created" | "license_key.disabled" | "license_key.expired" | "license_key.updated" | "license_key_activation.created" | "license_key_activation.released" | "license_key_pool.archived" | "license_key_pool.created" | "license_key_pool.low_stock" | "license_key_pool.out_of_stock" | "license_key_pool.updated" | "loyalty_account.archived" | "loyalty_account.created" | "loyalty_account.updated" | "loyalty_program.archived" | "loyalty_program.created" | "loyalty_program.updated" | "loyalty_reward.archived" | "loyalty_reward.created" | "loyalty_reward.updated" | "loyalty_transaction.created" | "merchant.readiness_updated" | "merchant.updated" | "merchant_billing_balance.updated" | "merchant_billing_invoice.issued" | "merchant_billing_invoice.updated" | "modifier_group.archived" | "modifier_group.created" | "modifier_group.updated" | "modifier_set.archived" | "modifier_set.created" | "modifier_set.updated" | "order.closed" | "order.created" | "order.inventory_exception_created" | "order.inventory_exception_resolved" | "order.paid" | "order.partially_paid" | "order.partially_refunded" | "order.placed_on_account" | "order.refunded" | "order.updated" | "order_edit.canceled" | "order_edit.completed" | "order_edit.created" | "order_edit.updated" | "package.created" | "package.updated" | "partner_app.platform_approved" | "partner_app.platform_limited" | "partner_app.platform_rejected" | "partner_app.updated" | "partner_app_install.created" | "partner_app_install.permissions_updated" | "partner_app_install.revoked" | "partner_app_install.updated" | "payment_intent.authorization_expiring" | "payment_intent.canceled" | "payment_intent.created" | "payment_intent.expired" | "payment_intent.fulfillment_hold_updated" | "payment_intent.payment_failed" | "payment_intent.processing" | "payment_intent.requires_action" | "payment_intent.requires_capture" | "payment_intent.succeeded" | "payment_intent.updated" | "payment_link.created" | "payment_link.updated" | "payment_method.activated" | "payment_method.archived" | "payment_method.failed" | "payment_method.updated" | "payment_review.closed" | "payment_review.opened" | "payment_review.reopened" | "payment_split.canceled" | "payment_split.created" | "payment_split.failed" | "payment_split.succeeded" | "payment_split.updated" | "payout.canceled" | "payout.created" | "payout.failed" | "payout.reversed" | "payout.succeeded" | "payout.updated" | "payout_destination.archived" | "payout_destination.created" | "payout_destination.disabled" | "payout_destination.updated" | "payout_settings.updated" | "platform_fee.canceled" | "platform_fee.created" | "platform_fee.succeeded" | "platform_fee.updated" | "platform_fee_payout.created" | "platform_fee_payout.failed" | "platform_fee_payout.succeeded" | "price_list.archived" | "price_list.created" | "price_list.updated" | "product.archived" | "product.created" | "product.updated" | "product_variant.archived" | "product_variant.created" | "product_variant.updated" | "promotion.archived" | "promotion.created" | "promotion.updated" | "promotion_code.archived" | "promotion_code.created" | "promotion_code.updated" | "reader.archived" | "reader.created" | "reader.updated" | "refund.created" | "refund.failed" | "refund.partially_succeeded" | "refund.succeeded" | "refund.updated" | "report.failed" | "report.succeeded" | "return.canceled" | "return.completed" | "return.created" | "return.decision_recorded" | "return.reopened" | "return.updated" | "return_disposition.created" | "return_disposition.updated" | "return_inspection.acceptance_decided" | "return_inspection.created" | "return_inspection.superseded" | "return_receipt.created" | "return_receipt.superseded" | "return_receipt.verified" | "return_resolution.created" | "return_resolution.updated" | "shipment.created" | "shipment.updated" | "shop.archived" | "shop.created" | "shop.updated" | "subscription.activated" | "subscription.canceled" | "subscription.cancellation_scheduled" | "subscription.created" | "subscription.cycle_skipped" | "subscription.delivery_action_required" | "subscription.delivery_pause_upcoming" | "subscription.delivery_updated" | "subscription.dunning_exhausted" | "subscription.end_upcoming" | "subscription.past_due" | "subscription.paused" | "subscription.payment_succeeded" | "subscription.plan_change_canceled" | "subscription.plan_change_scheduled" | "subscription.plan_changed" | "subscription.reactivated" | "subscription.renewal_upcoming" | "subscription.resumed" | "subscription.trial_ending" | "subscription.updated" | "subscription_delivery_migration.completed" | "subscription_payment_retry.created" | "subscription_payment_retry.failed" | "subscription_payment_retry.succeeded" | "tax_calculation_callback.activated" | "tax_calculation_callback.archived" | "tax_calculation_callback.created" | "tax_calculation_callback.deactivated" | "tax_calculation_callback.updated" | "tax_connection.updated" | "test_clock.advancing" | "test_clock.archived" | "test_clock.created" | "test_clock.failed" | "test_clock.ready" | "ticket.checked_in" | "ticket.created" | "ticket.updated" | "ticket.voided", string>;
+  event_type: Open<"api_key.created" | "api_key.revoked" | "api_key.updated" | "balance.updated" | "balance_transaction.created" | "balance_transaction.updated" | "bundle.archived" | "bundle.created" | "bundle.updated" | "category.created" | "category.deleted" | "category.updated" | "checkout_session.closed" | "checkout_session.created" | "checkout_session.expired" | "checkout_session.invalidated" | "checkout_session.paid" | "checkout_session.partially_paid" | "checkout_session.placed" | "checkout_session.updated" | "credit_note.balance_updated" | "credit_note.created" | "credit_note.issued" | "credit_note.updated" | "credit_note.voided" | "credit_note_allocation.created" | "credit_note_allocation.reversed" | "custom_domain.archived" | "custom_domain.updated" | "customer.created" | "customer.deleted" | "customer.updated" | "customer_deletion_request.completed" | "customer_deletion_request.created" | "customer_deletion_request.failed" | "customer_deletion_request.processing" | "customer_deletion_request.rejected" | "customer_email_preferences.updated" | "delivery_location_set.archived" | "delivery_location_set.created" | "delivery_location_set.updated" | "delivery_method.activated" | "delivery_method.archived" | "delivery_method.created" | "delivery_method.deactivated" | "delivery_method.updated" | "delivery_profile.archived" | "delivery_profile.created" | "delivery_profile.updated" | "delivery_rate_callback.activated" | "delivery_rate_callback.archived" | "delivery_rate_callback.created" | "delivery_rate_callback.deactivated" | "delivery_rate_callback.updated" | "delivery_revocation.created" | "delivery_selection.committed" | "delivery_zone.archived" | "delivery_zone.created" | "delivery_zone.updated" | "dispute.created" | "dispute.inquiry_closed" | "dispute.lost" | "dispute.needs_response" | "dispute.prevented" | "dispute.updated" | "dispute.won" | "environment_grant.created" | "environment_grant.revoked" | "environment_grant.updated" | "fraud_warning.created" | "fraud_warning.updated" | "fulfillment.canceled" | "fulfillment.completed" | "fulfillment.created" | "fulfillment.failed" | "fulfillment.updated" | "fulfillment_event.created" | "gift_card.created" | "gift_card.updated" | "gift_card_import_allowance.canceled" | "gift_card_import_allowance.created" | "gift_card_import_allowance.expired" | "gift_card_import_allowance.used_up" | "gift_card_load.created" | "gift_card_load.updated" | "gift_card_notification.created" | "gift_card_notification.updated" | "gift_card_redemption.created" | "gift_card_redemption.updated" | "gift_card_transaction.created" | "import.canceled" | "import.completed" | "inventory_count.applied" | "inventory_count.updated" | "inventory_level.shortage_detected" | "inventory_level.updated" | "inventory_receipt.created" | "inventory_reservation.action_required" | "inventory_reservation.at_risk" | "inventory_reservation.closed" | "inventory_reservation.committed" | "inventory_reservation.consumed" | "inventory_reservation.created" | "inventory_reservation.hold_expired" | "inventory_reservation.released" | "inventory_reservation.updated" | "inventory_transfer.closed" | "inventory_transfer.departed" | "inventory_transfer.lost" | "inventory_transfer.received" | "inventory_transfer.returned" | "inventory_transfer.updated" | "invoice.collection_block_resolved" | "invoice.collection_blocked" | "invoice.created" | "invoice.credited" | "invoice.issue_failed" | "invoice.issued" | "invoice.late_fee_assessed" | "invoice.late_fee_due" | "invoice.late_fee_waived" | "invoice.marked_uncollectible" | "invoice.overdue" | "invoice.paid" | "invoice.partially_paid" | "invoice.partially_refunded" | "invoice.payment_requested" | "invoice.refunded" | "invoice.reminder_due" | "invoice.reopened" | "invoice.sent" | "invoice.updated" | "invoice.voided" | "invoice_delivery_attempt.failed" | "invoice_delivery_attempt.sent" | "invoice_delivery_attempt.suppressed" | "invoice_manual_payment.created" | "invoice_manual_payment.reversed" | "invoice_payment_attempt.canceled" | "invoice_payment_attempt.expired" | "invoice_payment_attempt.failed" | "invoice_payment_attempt.processing" | "invoice_payment_attempt.succeeded" | "license_key.created" | "license_key.disabled" | "license_key.expired" | "license_key.updated" | "license_key_activation.created" | "license_key_activation.released" | "license_key_pool.archived" | "license_key_pool.created" | "license_key_pool.low_stock" | "license_key_pool.out_of_stock" | "license_key_pool.updated" | "loyalty_account.archived" | "loyalty_account.created" | "loyalty_account.updated" | "loyalty_program.archived" | "loyalty_program.created" | "loyalty_program.updated" | "loyalty_reward.archived" | "loyalty_reward.created" | "loyalty_reward.updated" | "loyalty_transaction.created" | "merchant.readiness_updated" | "merchant.updated" | "merchant_billing_balance.updated" | "merchant_billing_invoice.issued" | "merchant_billing_invoice.updated" | "modifier_group.archived" | "modifier_group.created" | "modifier_group.updated" | "modifier_set.archived" | "modifier_set.created" | "modifier_set.updated" | "order.closed" | "order.created" | "order.inventory_exception_created" | "order.inventory_exception_resolved" | "order.paid" | "order.partially_paid" | "order.partially_refunded" | "order.placed_on_account" | "order.refunded" | "order.updated" | "order_edit.canceled" | "order_edit.completed" | "order_edit.created" | "order_edit.updated" | "package.created" | "package.updated" | "partner_app.platform_approved" | "partner_app.platform_limited" | "partner_app.platform_rejected" | "partner_app.updated" | "partner_app_install.created" | "partner_app_install.permissions_updated" | "partner_app_install.revoked" | "partner_app_install.updated" | "payment_intent.authorization_expiring" | "payment_intent.canceled" | "payment_intent.created" | "payment_intent.expired" | "payment_intent.fulfillment_hold_updated" | "payment_intent.payment_failed" | "payment_intent.processing" | "payment_intent.requires_action" | "payment_intent.requires_capture" | "payment_intent.succeeded" | "payment_intent.updated" | "payment_link.created" | "payment_link.updated" | "payment_method.activated" | "payment_method.archived" | "payment_method.failed" | "payment_method.updated" | "payment_review.closed" | "payment_review.opened" | "payment_review.reopened" | "payment_split.canceled" | "payment_split.created" | "payment_split.failed" | "payment_split.succeeded" | "payment_split.updated" | "payout.canceled" | "payout.created" | "payout.failed" | "payout.reversed" | "payout.succeeded" | "payout.updated" | "payout_destination.archived" | "payout_destination.created" | "payout_destination.disabled" | "payout_destination.updated" | "payout_settings.updated" | "platform_fee.canceled" | "platform_fee.created" | "platform_fee.succeeded" | "platform_fee.updated" | "platform_fee_payout.created" | "platform_fee_payout.failed" | "platform_fee_payout.succeeded" | "price_list.archived" | "price_list.created" | "price_list.updated" | "product.archived" | "product.created" | "product.updated" | "product_variant.archived" | "product_variant.created" | "product_variant.updated" | "promotion.archived" | "promotion.created" | "promotion.updated" | "promotion_code.archived" | "promotion_code.created" | "promotion_code.updated" | "quote.accepted" | "quote.canceled" | "quote.changes_requested" | "quote.created" | "quote.declined" | "quote.expired" | "quote.sent" | "quote.updated" | "reader.archived" | "reader.created" | "reader.updated" | "refund.created" | "refund.failed" | "refund.partially_succeeded" | "refund.succeeded" | "refund.updated" | "report.failed" | "report.succeeded" | "return.canceled" | "return.completed" | "return.created" | "return.decision_recorded" | "return.reopened" | "return.updated" | "return_disposition.created" | "return_disposition.updated" | "return_inspection.acceptance_decided" | "return_inspection.created" | "return_inspection.superseded" | "return_receipt.created" | "return_receipt.superseded" | "return_receipt.verified" | "return_resolution.created" | "return_resolution.updated" | "shipment.created" | "shipment.updated" | "shop.archived" | "shop.created" | "shop.updated" | "subscription.activated" | "subscription.canceled" | "subscription.cancellation_scheduled" | "subscription.created" | "subscription.cycle_skipped" | "subscription.delivery_action_required" | "subscription.delivery_pause_upcoming" | "subscription.delivery_updated" | "subscription.dunning_exhausted" | "subscription.end_upcoming" | "subscription.past_due" | "subscription.paused" | "subscription.payment_succeeded" | "subscription.plan_change_canceled" | "subscription.plan_change_scheduled" | "subscription.plan_changed" | "subscription.reactivated" | "subscription.renewal_upcoming" | "subscription.resumed" | "subscription.trial_ending" | "subscription.updated" | "subscription_delivery_migration.completed" | "subscription_payment_retry.created" | "subscription_payment_retry.failed" | "subscription_payment_retry.succeeded" | "tax_calculation_callback.activated" | "tax_calculation_callback.archived" | "tax_calculation_callback.created" | "tax_calculation_callback.deactivated" | "tax_calculation_callback.updated" | "tax_connection.updated" | "test_clock.advancing" | "test_clock.archived" | "test_clock.created" | "test_clock.failed" | "test_clock.ready" | "ticket.checked_in" | "ticket.created" | "ticket.updated" | "ticket.voided", string>;
   /** ID of the merchant this resource belongs to. */
   merchant_id?: string;
   /** Environment used for this resource or request. */
@@ -44162,7 +45528,7 @@ export type WebhookEventType = {
   /** Event source buckets where this event type is valid. */
   event_sources: (Open<"merchant" | "partner_app" | "installed_merchants", string>)[];
   /** Webhook event type string accepted by compatible endpoint enabled_events values and webhook event filters. */
-  event_type: Open<"api_key.created" | "api_key.revoked" | "api_key.updated" | "balance.updated" | "balance_transaction.created" | "balance_transaction.updated" | "bundle.archived" | "bundle.created" | "bundle.updated" | "category.created" | "category.deleted" | "category.updated" | "checkout_session.closed" | "checkout_session.created" | "checkout_session.expired" | "checkout_session.invalidated" | "checkout_session.paid" | "checkout_session.partially_paid" | "checkout_session.placed" | "checkout_session.updated" | "credit_note.balance_updated" | "credit_note.created" | "credit_note.issued" | "credit_note.updated" | "credit_note.voided" | "credit_note_allocation.created" | "credit_note_allocation.reversed" | "custom_domain.archived" | "custom_domain.updated" | "customer.created" | "customer.deleted" | "customer.updated" | "customer_deletion_request.completed" | "customer_deletion_request.created" | "customer_deletion_request.failed" | "customer_deletion_request.processing" | "customer_deletion_request.rejected" | "customer_email_preferences.updated" | "delivery_location_set.archived" | "delivery_location_set.created" | "delivery_location_set.updated" | "delivery_method.activated" | "delivery_method.archived" | "delivery_method.created" | "delivery_method.deactivated" | "delivery_method.updated" | "delivery_profile.archived" | "delivery_profile.created" | "delivery_profile.updated" | "delivery_rate_callback.activated" | "delivery_rate_callback.archived" | "delivery_rate_callback.created" | "delivery_rate_callback.deactivated" | "delivery_rate_callback.updated" | "delivery_revocation.created" | "delivery_selection.committed" | "delivery_zone.archived" | "delivery_zone.created" | "delivery_zone.updated" | "dispute.created" | "dispute.inquiry_closed" | "dispute.lost" | "dispute.needs_response" | "dispute.prevented" | "dispute.updated" | "dispute.won" | "environment_grant.created" | "environment_grant.revoked" | "environment_grant.updated" | "fraud_warning.created" | "fraud_warning.updated" | "fulfillment.canceled" | "fulfillment.completed" | "fulfillment.created" | "fulfillment.failed" | "fulfillment.updated" | "fulfillment_event.created" | "gift_card.created" | "gift_card.updated" | "gift_card_import_allowance.canceled" | "gift_card_import_allowance.created" | "gift_card_import_allowance.expired" | "gift_card_import_allowance.used_up" | "gift_card_load.created" | "gift_card_load.updated" | "gift_card_notification.created" | "gift_card_notification.updated" | "gift_card_redemption.created" | "gift_card_redemption.updated" | "gift_card_transaction.created" | "import.canceled" | "import.completed" | "inventory_count.applied" | "inventory_count.updated" | "inventory_level.shortage_detected" | "inventory_level.updated" | "inventory_receipt.created" | "inventory_reservation.action_required" | "inventory_reservation.at_risk" | "inventory_reservation.closed" | "inventory_reservation.committed" | "inventory_reservation.consumed" | "inventory_reservation.created" | "inventory_reservation.hold_expired" | "inventory_reservation.released" | "inventory_reservation.updated" | "inventory_transfer.closed" | "inventory_transfer.departed" | "inventory_transfer.lost" | "inventory_transfer.received" | "inventory_transfer.returned" | "inventory_transfer.updated" | "invoice.collection_block_resolved" | "invoice.collection_blocked" | "invoice.created" | "invoice.credited" | "invoice.issue_failed" | "invoice.issued" | "invoice.late_fee_assessed" | "invoice.late_fee_due" | "invoice.late_fee_waived" | "invoice.marked_uncollectible" | "invoice.overdue" | "invoice.paid" | "invoice.partially_paid" | "invoice.partially_refunded" | "invoice.refunded" | "invoice.reminder_due" | "invoice.reopened" | "invoice.sent" | "invoice.updated" | "invoice.voided" | "invoice_delivery_attempt.failed" | "invoice_delivery_attempt.sent" | "invoice_delivery_attempt.suppressed" | "invoice_manual_payment.created" | "invoice_manual_payment.reversed" | "invoice_payment_attempt.canceled" | "invoice_payment_attempt.expired" | "invoice_payment_attempt.failed" | "invoice_payment_attempt.processing" | "invoice_payment_attempt.succeeded" | "license_key.created" | "license_key.disabled" | "license_key.expired" | "license_key.updated" | "license_key_activation.created" | "license_key_activation.released" | "license_key_pool.archived" | "license_key_pool.created" | "license_key_pool.low_stock" | "license_key_pool.out_of_stock" | "license_key_pool.updated" | "loyalty_account.archived" | "loyalty_account.created" | "loyalty_account.updated" | "loyalty_program.archived" | "loyalty_program.created" | "loyalty_program.updated" | "loyalty_reward.archived" | "loyalty_reward.created" | "loyalty_reward.updated" | "loyalty_transaction.created" | "merchant.readiness_updated" | "merchant.updated" | "merchant_billing_balance.updated" | "merchant_billing_invoice.issued" | "merchant_billing_invoice.updated" | "modifier_group.archived" | "modifier_group.created" | "modifier_group.updated" | "modifier_set.archived" | "modifier_set.created" | "modifier_set.updated" | "order.closed" | "order.created" | "order.inventory_exception_created" | "order.inventory_exception_resolved" | "order.paid" | "order.partially_paid" | "order.partially_refunded" | "order.placed_on_account" | "order.refunded" | "order.updated" | "order_edit.canceled" | "order_edit.completed" | "order_edit.created" | "order_edit.updated" | "package.created" | "package.updated" | "partner_app.platform_approved" | "partner_app.platform_limited" | "partner_app.platform_rejected" | "partner_app.updated" | "partner_app_install.created" | "partner_app_install.permissions_updated" | "partner_app_install.revoked" | "partner_app_install.updated" | "payment_intent.authorization_expiring" | "payment_intent.canceled" | "payment_intent.created" | "payment_intent.expired" | "payment_intent.fulfillment_hold_updated" | "payment_intent.payment_failed" | "payment_intent.processing" | "payment_intent.requires_action" | "payment_intent.requires_capture" | "payment_intent.succeeded" | "payment_intent.updated" | "payment_link.created" | "payment_link.updated" | "payment_method.activated" | "payment_method.archived" | "payment_method.failed" | "payment_method.updated" | "payment_review.closed" | "payment_review.opened" | "payment_review.reopened" | "payment_split.canceled" | "payment_split.created" | "payment_split.failed" | "payment_split.succeeded" | "payment_split.updated" | "payout.canceled" | "payout.created" | "payout.failed" | "payout.reversed" | "payout.succeeded" | "payout.updated" | "payout_destination.archived" | "payout_destination.created" | "payout_destination.disabled" | "payout_destination.updated" | "payout_settings.updated" | "platform_fee.canceled" | "platform_fee.created" | "platform_fee.succeeded" | "platform_fee.updated" | "platform_fee_payout.created" | "platform_fee_payout.failed" | "platform_fee_payout.succeeded" | "price_list.archived" | "price_list.created" | "price_list.updated" | "product.archived" | "product.created" | "product.updated" | "product_variant.archived" | "product_variant.created" | "product_variant.updated" | "promotion.archived" | "promotion.created" | "promotion.updated" | "promotion_code.archived" | "promotion_code.created" | "promotion_code.updated" | "reader.archived" | "reader.created" | "reader.updated" | "refund.created" | "refund.failed" | "refund.partially_succeeded" | "refund.succeeded" | "refund.updated" | "report.failed" | "report.succeeded" | "return.canceled" | "return.completed" | "return.created" | "return.decision_recorded" | "return.reopened" | "return.updated" | "return_disposition.created" | "return_disposition.updated" | "return_inspection.acceptance_decided" | "return_inspection.created" | "return_inspection.superseded" | "return_receipt.created" | "return_receipt.superseded" | "return_receipt.verified" | "return_resolution.created" | "return_resolution.updated" | "shipment.created" | "shipment.updated" | "shop.archived" | "shop.created" | "shop.updated" | "subscription.activated" | "subscription.canceled" | "subscription.cancellation_scheduled" | "subscription.created" | "subscription.cycle_skipped" | "subscription.delivery_action_required" | "subscription.delivery_pause_upcoming" | "subscription.delivery_updated" | "subscription.dunning_exhausted" | "subscription.end_upcoming" | "subscription.past_due" | "subscription.paused" | "subscription.payment_succeeded" | "subscription.plan_change_canceled" | "subscription.plan_change_scheduled" | "subscription.plan_changed" | "subscription.reactivated" | "subscription.renewal_upcoming" | "subscription.resumed" | "subscription.trial_ending" | "subscription.updated" | "subscription_delivery_migration.completed" | "subscription_payment_retry.created" | "subscription_payment_retry.failed" | "subscription_payment_retry.succeeded" | "tax_calculation_callback.activated" | "tax_calculation_callback.archived" | "tax_calculation_callback.created" | "tax_calculation_callback.deactivated" | "tax_calculation_callback.updated" | "tax_connection.updated" | "test_clock.advancing" | "test_clock.archived" | "test_clock.created" | "test_clock.failed" | "test_clock.ready" | "ticket.checked_in" | "ticket.created" | "ticket.updated" | "ticket.voided", string>;
+  event_type: Open<"api_key.created" | "api_key.revoked" | "api_key.updated" | "balance.updated" | "balance_transaction.created" | "balance_transaction.updated" | "bundle.archived" | "bundle.created" | "bundle.updated" | "category.created" | "category.deleted" | "category.updated" | "checkout_session.closed" | "checkout_session.created" | "checkout_session.expired" | "checkout_session.invalidated" | "checkout_session.paid" | "checkout_session.partially_paid" | "checkout_session.placed" | "checkout_session.updated" | "credit_note.balance_updated" | "credit_note.created" | "credit_note.issued" | "credit_note.updated" | "credit_note.voided" | "credit_note_allocation.created" | "credit_note_allocation.reversed" | "custom_domain.archived" | "custom_domain.updated" | "customer.created" | "customer.deleted" | "customer.updated" | "customer_deletion_request.completed" | "customer_deletion_request.created" | "customer_deletion_request.failed" | "customer_deletion_request.processing" | "customer_deletion_request.rejected" | "customer_email_preferences.updated" | "delivery_location_set.archived" | "delivery_location_set.created" | "delivery_location_set.updated" | "delivery_method.activated" | "delivery_method.archived" | "delivery_method.created" | "delivery_method.deactivated" | "delivery_method.updated" | "delivery_profile.archived" | "delivery_profile.created" | "delivery_profile.updated" | "delivery_rate_callback.activated" | "delivery_rate_callback.archived" | "delivery_rate_callback.created" | "delivery_rate_callback.deactivated" | "delivery_rate_callback.updated" | "delivery_revocation.created" | "delivery_selection.committed" | "delivery_zone.archived" | "delivery_zone.created" | "delivery_zone.updated" | "dispute.created" | "dispute.inquiry_closed" | "dispute.lost" | "dispute.needs_response" | "dispute.prevented" | "dispute.updated" | "dispute.won" | "environment_grant.created" | "environment_grant.revoked" | "environment_grant.updated" | "fraud_warning.created" | "fraud_warning.updated" | "fulfillment.canceled" | "fulfillment.completed" | "fulfillment.created" | "fulfillment.failed" | "fulfillment.updated" | "fulfillment_event.created" | "gift_card.created" | "gift_card.updated" | "gift_card_import_allowance.canceled" | "gift_card_import_allowance.created" | "gift_card_import_allowance.expired" | "gift_card_import_allowance.used_up" | "gift_card_load.created" | "gift_card_load.updated" | "gift_card_notification.created" | "gift_card_notification.updated" | "gift_card_redemption.created" | "gift_card_redemption.updated" | "gift_card_transaction.created" | "import.canceled" | "import.completed" | "inventory_count.applied" | "inventory_count.updated" | "inventory_level.shortage_detected" | "inventory_level.updated" | "inventory_receipt.created" | "inventory_reservation.action_required" | "inventory_reservation.at_risk" | "inventory_reservation.closed" | "inventory_reservation.committed" | "inventory_reservation.consumed" | "inventory_reservation.created" | "inventory_reservation.hold_expired" | "inventory_reservation.released" | "inventory_reservation.updated" | "inventory_transfer.closed" | "inventory_transfer.departed" | "inventory_transfer.lost" | "inventory_transfer.received" | "inventory_transfer.returned" | "inventory_transfer.updated" | "invoice.collection_block_resolved" | "invoice.collection_blocked" | "invoice.created" | "invoice.credited" | "invoice.issue_failed" | "invoice.issued" | "invoice.late_fee_assessed" | "invoice.late_fee_due" | "invoice.late_fee_waived" | "invoice.marked_uncollectible" | "invoice.overdue" | "invoice.paid" | "invoice.partially_paid" | "invoice.partially_refunded" | "invoice.payment_requested" | "invoice.refunded" | "invoice.reminder_due" | "invoice.reopened" | "invoice.sent" | "invoice.updated" | "invoice.voided" | "invoice_delivery_attempt.failed" | "invoice_delivery_attempt.sent" | "invoice_delivery_attempt.suppressed" | "invoice_manual_payment.created" | "invoice_manual_payment.reversed" | "invoice_payment_attempt.canceled" | "invoice_payment_attempt.expired" | "invoice_payment_attempt.failed" | "invoice_payment_attempt.processing" | "invoice_payment_attempt.succeeded" | "license_key.created" | "license_key.disabled" | "license_key.expired" | "license_key.updated" | "license_key_activation.created" | "license_key_activation.released" | "license_key_pool.archived" | "license_key_pool.created" | "license_key_pool.low_stock" | "license_key_pool.out_of_stock" | "license_key_pool.updated" | "loyalty_account.archived" | "loyalty_account.created" | "loyalty_account.updated" | "loyalty_program.archived" | "loyalty_program.created" | "loyalty_program.updated" | "loyalty_reward.archived" | "loyalty_reward.created" | "loyalty_reward.updated" | "loyalty_transaction.created" | "merchant.readiness_updated" | "merchant.updated" | "merchant_billing_balance.updated" | "merchant_billing_invoice.issued" | "merchant_billing_invoice.updated" | "modifier_group.archived" | "modifier_group.created" | "modifier_group.updated" | "modifier_set.archived" | "modifier_set.created" | "modifier_set.updated" | "order.closed" | "order.created" | "order.inventory_exception_created" | "order.inventory_exception_resolved" | "order.paid" | "order.partially_paid" | "order.partially_refunded" | "order.placed_on_account" | "order.refunded" | "order.updated" | "order_edit.canceled" | "order_edit.completed" | "order_edit.created" | "order_edit.updated" | "package.created" | "package.updated" | "partner_app.platform_approved" | "partner_app.platform_limited" | "partner_app.platform_rejected" | "partner_app.updated" | "partner_app_install.created" | "partner_app_install.permissions_updated" | "partner_app_install.revoked" | "partner_app_install.updated" | "payment_intent.authorization_expiring" | "payment_intent.canceled" | "payment_intent.created" | "payment_intent.expired" | "payment_intent.fulfillment_hold_updated" | "payment_intent.payment_failed" | "payment_intent.processing" | "payment_intent.requires_action" | "payment_intent.requires_capture" | "payment_intent.succeeded" | "payment_intent.updated" | "payment_link.created" | "payment_link.updated" | "payment_method.activated" | "payment_method.archived" | "payment_method.failed" | "payment_method.updated" | "payment_review.closed" | "payment_review.opened" | "payment_review.reopened" | "payment_split.canceled" | "payment_split.created" | "payment_split.failed" | "payment_split.succeeded" | "payment_split.updated" | "payout.canceled" | "payout.created" | "payout.failed" | "payout.reversed" | "payout.succeeded" | "payout.updated" | "payout_destination.archived" | "payout_destination.created" | "payout_destination.disabled" | "payout_destination.updated" | "payout_settings.updated" | "platform_fee.canceled" | "platform_fee.created" | "platform_fee.succeeded" | "platform_fee.updated" | "platform_fee_payout.created" | "platform_fee_payout.failed" | "platform_fee_payout.succeeded" | "price_list.archived" | "price_list.created" | "price_list.updated" | "product.archived" | "product.created" | "product.updated" | "product_variant.archived" | "product_variant.created" | "product_variant.updated" | "promotion.archived" | "promotion.created" | "promotion.updated" | "promotion_code.archived" | "promotion_code.created" | "promotion_code.updated" | "quote.accepted" | "quote.canceled" | "quote.changes_requested" | "quote.created" | "quote.declined" | "quote.expired" | "quote.sent" | "quote.updated" | "reader.archived" | "reader.created" | "reader.updated" | "refund.created" | "refund.failed" | "refund.partially_succeeded" | "refund.succeeded" | "refund.updated" | "report.failed" | "report.succeeded" | "return.canceled" | "return.completed" | "return.created" | "return.decision_recorded" | "return.reopened" | "return.updated" | "return_disposition.created" | "return_disposition.updated" | "return_inspection.acceptance_decided" | "return_inspection.created" | "return_inspection.superseded" | "return_receipt.created" | "return_receipt.superseded" | "return_receipt.verified" | "return_resolution.created" | "return_resolution.updated" | "shipment.created" | "shipment.updated" | "shop.archived" | "shop.created" | "shop.updated" | "subscription.activated" | "subscription.canceled" | "subscription.cancellation_scheduled" | "subscription.created" | "subscription.cycle_skipped" | "subscription.delivery_action_required" | "subscription.delivery_pause_upcoming" | "subscription.delivery_updated" | "subscription.dunning_exhausted" | "subscription.end_upcoming" | "subscription.past_due" | "subscription.paused" | "subscription.payment_succeeded" | "subscription.plan_change_canceled" | "subscription.plan_change_scheduled" | "subscription.plan_changed" | "subscription.reactivated" | "subscription.renewal_upcoming" | "subscription.resumed" | "subscription.trial_ending" | "subscription.updated" | "subscription_delivery_migration.completed" | "subscription_payment_retry.created" | "subscription_payment_retry.failed" | "subscription_payment_retry.succeeded" | "tax_calculation_callback.activated" | "tax_calculation_callback.archived" | "tax_calculation_callback.created" | "tax_calculation_callback.deactivated" | "tax_calculation_callback.updated" | "tax_connection.updated" | "test_clock.advancing" | "test_clock.archived" | "test_clock.created" | "test_clock.failed" | "test_clock.ready" | "ticket.checked_in" | "ticket.created" | "ticket.updated" | "ticket.voided", string>;
   /** Whether the event records a resource snapshot or asks you to fetch current state. */
   kind: Open<"snapshot" | "notification", string>;
   /** Previous names of this type, retained permanently for reading stored events. Inputs accept only the current event_type. Empty when the type has never been renamed. */
@@ -44338,6 +45704,8 @@ export type WebhookInvoice = {
   po_number: string | null;
   /** The invoice pricing totals, frozen at issue. A draft previews the backing order. total_money excludes late fees, which are in settlement_amounts.late_fee_money. */
   pricing_amounts: PricingAmounts;
+  /** The quote whose acceptance created this invoice. Null when the invoice did not come from a quote. */
+  quote_id: string | null;
   /** Where Flint emails the invoice and its reminders. Email delivery requires it at issue. `null` when unset. */
   recipient_email: string | null;
   /** Your reference for the invoice, printed on the invoice and PDF. The buyer's purchase order number goes in po_number. It cannot change after issue. `null` when unset. */
@@ -44365,7 +45733,7 @@ export type WebhookInvoice = {
   /** The subscription the backing order belongs to, copied when the draft is created and never changed. `null` when the order isn't part of a subscription. */
   subscription_id: string | null;
   /** Lifecycle actions Flint accepts for this resource now, based on stored state. Independent of the caller's permissions; each action still requires its route's scope. Always [] when no action is available. */
-  supported_actions: (Open<"collect" | "issue" | "mark_uncollectible" | "void", string>)[];
+  supported_actions: (Open<"collect" | "issue" | "mark_uncollectible" | "request_payment" | "void", string>)[];
   /** IANA time zone snapshot for invoice due dates, reminders, and late fee calendar days. Taken from the merchant's timezone when the draft is written, or UTC when unset. Later merchant changes do not alter this invoice's calendar. */
   timezone?: string;
   /** When the invoice was marked uncollectible. */
@@ -45170,7 +46538,7 @@ export type WebhookStreamReady = {
 /** Sent on the webhook event stream in place of an event that was withheld, such as when the caller lacks a required scope, with the `reason`. */
 export type WebhookStreamWithheld = {
   /** Type of the event whose payload was withheld. */
-  event_type: Open<"api_key.created" | "api_key.revoked" | "api_key.updated" | "balance.updated" | "balance_transaction.created" | "balance_transaction.updated" | "bundle.archived" | "bundle.created" | "bundle.updated" | "category.created" | "category.deleted" | "category.updated" | "checkout_session.closed" | "checkout_session.created" | "checkout_session.expired" | "checkout_session.invalidated" | "checkout_session.paid" | "checkout_session.partially_paid" | "checkout_session.placed" | "checkout_session.updated" | "credit_note.balance_updated" | "credit_note.created" | "credit_note.issued" | "credit_note.updated" | "credit_note.voided" | "credit_note_allocation.created" | "credit_note_allocation.reversed" | "custom_domain.archived" | "custom_domain.updated" | "customer.created" | "customer.deleted" | "customer.updated" | "customer_deletion_request.completed" | "customer_deletion_request.created" | "customer_deletion_request.failed" | "customer_deletion_request.processing" | "customer_deletion_request.rejected" | "customer_email_preferences.updated" | "delivery_location_set.archived" | "delivery_location_set.created" | "delivery_location_set.updated" | "delivery_method.activated" | "delivery_method.archived" | "delivery_method.created" | "delivery_method.deactivated" | "delivery_method.updated" | "delivery_profile.archived" | "delivery_profile.created" | "delivery_profile.updated" | "delivery_rate_callback.activated" | "delivery_rate_callback.archived" | "delivery_rate_callback.created" | "delivery_rate_callback.deactivated" | "delivery_rate_callback.updated" | "delivery_revocation.created" | "delivery_selection.committed" | "delivery_zone.archived" | "delivery_zone.created" | "delivery_zone.updated" | "dispute.created" | "dispute.inquiry_closed" | "dispute.lost" | "dispute.needs_response" | "dispute.prevented" | "dispute.updated" | "dispute.won" | "environment_grant.created" | "environment_grant.revoked" | "environment_grant.updated" | "fraud_warning.created" | "fraud_warning.updated" | "fulfillment.canceled" | "fulfillment.completed" | "fulfillment.created" | "fulfillment.failed" | "fulfillment.updated" | "fulfillment_event.created" | "gift_card.created" | "gift_card.updated" | "gift_card_import_allowance.canceled" | "gift_card_import_allowance.created" | "gift_card_import_allowance.expired" | "gift_card_import_allowance.used_up" | "gift_card_load.created" | "gift_card_load.updated" | "gift_card_notification.created" | "gift_card_notification.updated" | "gift_card_redemption.created" | "gift_card_redemption.updated" | "gift_card_transaction.created" | "import.canceled" | "import.completed" | "inventory_count.applied" | "inventory_count.updated" | "inventory_level.shortage_detected" | "inventory_level.updated" | "inventory_receipt.created" | "inventory_reservation.action_required" | "inventory_reservation.at_risk" | "inventory_reservation.closed" | "inventory_reservation.committed" | "inventory_reservation.consumed" | "inventory_reservation.created" | "inventory_reservation.hold_expired" | "inventory_reservation.released" | "inventory_reservation.updated" | "inventory_transfer.closed" | "inventory_transfer.departed" | "inventory_transfer.lost" | "inventory_transfer.received" | "inventory_transfer.returned" | "inventory_transfer.updated" | "invoice.collection_block_resolved" | "invoice.collection_blocked" | "invoice.created" | "invoice.credited" | "invoice.issue_failed" | "invoice.issued" | "invoice.late_fee_assessed" | "invoice.late_fee_due" | "invoice.late_fee_waived" | "invoice.marked_uncollectible" | "invoice.overdue" | "invoice.paid" | "invoice.partially_paid" | "invoice.partially_refunded" | "invoice.refunded" | "invoice.reminder_due" | "invoice.reopened" | "invoice.sent" | "invoice.updated" | "invoice.voided" | "invoice_delivery_attempt.failed" | "invoice_delivery_attempt.sent" | "invoice_delivery_attempt.suppressed" | "invoice_manual_payment.created" | "invoice_manual_payment.reversed" | "invoice_payment_attempt.canceled" | "invoice_payment_attempt.expired" | "invoice_payment_attempt.failed" | "invoice_payment_attempt.processing" | "invoice_payment_attempt.succeeded" | "license_key.created" | "license_key.disabled" | "license_key.expired" | "license_key.updated" | "license_key_activation.created" | "license_key_activation.released" | "license_key_pool.archived" | "license_key_pool.created" | "license_key_pool.low_stock" | "license_key_pool.out_of_stock" | "license_key_pool.updated" | "loyalty_account.archived" | "loyalty_account.created" | "loyalty_account.updated" | "loyalty_program.archived" | "loyalty_program.created" | "loyalty_program.updated" | "loyalty_reward.archived" | "loyalty_reward.created" | "loyalty_reward.updated" | "loyalty_transaction.created" | "merchant.readiness_updated" | "merchant.updated" | "merchant_billing_balance.updated" | "merchant_billing_invoice.issued" | "merchant_billing_invoice.updated" | "modifier_group.archived" | "modifier_group.created" | "modifier_group.updated" | "modifier_set.archived" | "modifier_set.created" | "modifier_set.updated" | "order.closed" | "order.created" | "order.inventory_exception_created" | "order.inventory_exception_resolved" | "order.paid" | "order.partially_paid" | "order.partially_refunded" | "order.placed_on_account" | "order.refunded" | "order.updated" | "order_edit.canceled" | "order_edit.completed" | "order_edit.created" | "order_edit.updated" | "package.created" | "package.updated" | "partner_app.platform_approved" | "partner_app.platform_limited" | "partner_app.platform_rejected" | "partner_app.updated" | "partner_app_install.created" | "partner_app_install.permissions_updated" | "partner_app_install.revoked" | "partner_app_install.updated" | "payment_intent.authorization_expiring" | "payment_intent.canceled" | "payment_intent.created" | "payment_intent.expired" | "payment_intent.fulfillment_hold_updated" | "payment_intent.payment_failed" | "payment_intent.processing" | "payment_intent.requires_action" | "payment_intent.requires_capture" | "payment_intent.succeeded" | "payment_intent.updated" | "payment_link.created" | "payment_link.updated" | "payment_method.activated" | "payment_method.archived" | "payment_method.failed" | "payment_method.updated" | "payment_review.closed" | "payment_review.opened" | "payment_review.reopened" | "payment_split.canceled" | "payment_split.created" | "payment_split.failed" | "payment_split.succeeded" | "payment_split.updated" | "payout.canceled" | "payout.created" | "payout.failed" | "payout.reversed" | "payout.succeeded" | "payout.updated" | "payout_destination.archived" | "payout_destination.created" | "payout_destination.disabled" | "payout_destination.updated" | "payout_settings.updated" | "platform_fee.canceled" | "platform_fee.created" | "platform_fee.succeeded" | "platform_fee.updated" | "platform_fee_payout.created" | "platform_fee_payout.failed" | "platform_fee_payout.succeeded" | "price_list.archived" | "price_list.created" | "price_list.updated" | "product.archived" | "product.created" | "product.updated" | "product_variant.archived" | "product_variant.created" | "product_variant.updated" | "promotion.archived" | "promotion.created" | "promotion.updated" | "promotion_code.archived" | "promotion_code.created" | "promotion_code.updated" | "reader.archived" | "reader.created" | "reader.updated" | "refund.created" | "refund.failed" | "refund.partially_succeeded" | "refund.succeeded" | "refund.updated" | "report.failed" | "report.succeeded" | "return.canceled" | "return.completed" | "return.created" | "return.decision_recorded" | "return.reopened" | "return.updated" | "return_disposition.created" | "return_disposition.updated" | "return_inspection.acceptance_decided" | "return_inspection.created" | "return_inspection.superseded" | "return_receipt.created" | "return_receipt.superseded" | "return_receipt.verified" | "return_resolution.created" | "return_resolution.updated" | "shipment.created" | "shipment.updated" | "shop.archived" | "shop.created" | "shop.updated" | "subscription.activated" | "subscription.canceled" | "subscription.cancellation_scheduled" | "subscription.created" | "subscription.cycle_skipped" | "subscription.delivery_action_required" | "subscription.delivery_pause_upcoming" | "subscription.delivery_updated" | "subscription.dunning_exhausted" | "subscription.end_upcoming" | "subscription.past_due" | "subscription.paused" | "subscription.payment_succeeded" | "subscription.plan_change_canceled" | "subscription.plan_change_scheduled" | "subscription.plan_changed" | "subscription.reactivated" | "subscription.renewal_upcoming" | "subscription.resumed" | "subscription.trial_ending" | "subscription.updated" | "subscription_delivery_migration.completed" | "subscription_payment_retry.created" | "subscription_payment_retry.failed" | "subscription_payment_retry.succeeded" | "tax_calculation_callback.activated" | "tax_calculation_callback.archived" | "tax_calculation_callback.created" | "tax_calculation_callback.deactivated" | "tax_calculation_callback.updated" | "tax_connection.updated" | "test_clock.advancing" | "test_clock.archived" | "test_clock.created" | "test_clock.failed" | "test_clock.ready" | "ticket.checked_in" | "ticket.created" | "ticket.updated" | "ticket.voided", string>;
+  event_type: Open<"api_key.created" | "api_key.revoked" | "api_key.updated" | "balance.updated" | "balance_transaction.created" | "balance_transaction.updated" | "bundle.archived" | "bundle.created" | "bundle.updated" | "category.created" | "category.deleted" | "category.updated" | "checkout_session.closed" | "checkout_session.created" | "checkout_session.expired" | "checkout_session.invalidated" | "checkout_session.paid" | "checkout_session.partially_paid" | "checkout_session.placed" | "checkout_session.updated" | "credit_note.balance_updated" | "credit_note.created" | "credit_note.issued" | "credit_note.updated" | "credit_note.voided" | "credit_note_allocation.created" | "credit_note_allocation.reversed" | "custom_domain.archived" | "custom_domain.updated" | "customer.created" | "customer.deleted" | "customer.updated" | "customer_deletion_request.completed" | "customer_deletion_request.created" | "customer_deletion_request.failed" | "customer_deletion_request.processing" | "customer_deletion_request.rejected" | "customer_email_preferences.updated" | "delivery_location_set.archived" | "delivery_location_set.created" | "delivery_location_set.updated" | "delivery_method.activated" | "delivery_method.archived" | "delivery_method.created" | "delivery_method.deactivated" | "delivery_method.updated" | "delivery_profile.archived" | "delivery_profile.created" | "delivery_profile.updated" | "delivery_rate_callback.activated" | "delivery_rate_callback.archived" | "delivery_rate_callback.created" | "delivery_rate_callback.deactivated" | "delivery_rate_callback.updated" | "delivery_revocation.created" | "delivery_selection.committed" | "delivery_zone.archived" | "delivery_zone.created" | "delivery_zone.updated" | "dispute.created" | "dispute.inquiry_closed" | "dispute.lost" | "dispute.needs_response" | "dispute.prevented" | "dispute.updated" | "dispute.won" | "environment_grant.created" | "environment_grant.revoked" | "environment_grant.updated" | "fraud_warning.created" | "fraud_warning.updated" | "fulfillment.canceled" | "fulfillment.completed" | "fulfillment.created" | "fulfillment.failed" | "fulfillment.updated" | "fulfillment_event.created" | "gift_card.created" | "gift_card.updated" | "gift_card_import_allowance.canceled" | "gift_card_import_allowance.created" | "gift_card_import_allowance.expired" | "gift_card_import_allowance.used_up" | "gift_card_load.created" | "gift_card_load.updated" | "gift_card_notification.created" | "gift_card_notification.updated" | "gift_card_redemption.created" | "gift_card_redemption.updated" | "gift_card_transaction.created" | "import.canceled" | "import.completed" | "inventory_count.applied" | "inventory_count.updated" | "inventory_level.shortage_detected" | "inventory_level.updated" | "inventory_receipt.created" | "inventory_reservation.action_required" | "inventory_reservation.at_risk" | "inventory_reservation.closed" | "inventory_reservation.committed" | "inventory_reservation.consumed" | "inventory_reservation.created" | "inventory_reservation.hold_expired" | "inventory_reservation.released" | "inventory_reservation.updated" | "inventory_transfer.closed" | "inventory_transfer.departed" | "inventory_transfer.lost" | "inventory_transfer.received" | "inventory_transfer.returned" | "inventory_transfer.updated" | "invoice.collection_block_resolved" | "invoice.collection_blocked" | "invoice.created" | "invoice.credited" | "invoice.issue_failed" | "invoice.issued" | "invoice.late_fee_assessed" | "invoice.late_fee_due" | "invoice.late_fee_waived" | "invoice.marked_uncollectible" | "invoice.overdue" | "invoice.paid" | "invoice.partially_paid" | "invoice.partially_refunded" | "invoice.payment_requested" | "invoice.refunded" | "invoice.reminder_due" | "invoice.reopened" | "invoice.sent" | "invoice.updated" | "invoice.voided" | "invoice_delivery_attempt.failed" | "invoice_delivery_attempt.sent" | "invoice_delivery_attempt.suppressed" | "invoice_manual_payment.created" | "invoice_manual_payment.reversed" | "invoice_payment_attempt.canceled" | "invoice_payment_attempt.expired" | "invoice_payment_attempt.failed" | "invoice_payment_attempt.processing" | "invoice_payment_attempt.succeeded" | "license_key.created" | "license_key.disabled" | "license_key.expired" | "license_key.updated" | "license_key_activation.created" | "license_key_activation.released" | "license_key_pool.archived" | "license_key_pool.created" | "license_key_pool.low_stock" | "license_key_pool.out_of_stock" | "license_key_pool.updated" | "loyalty_account.archived" | "loyalty_account.created" | "loyalty_account.updated" | "loyalty_program.archived" | "loyalty_program.created" | "loyalty_program.updated" | "loyalty_reward.archived" | "loyalty_reward.created" | "loyalty_reward.updated" | "loyalty_transaction.created" | "merchant.readiness_updated" | "merchant.updated" | "merchant_billing_balance.updated" | "merchant_billing_invoice.issued" | "merchant_billing_invoice.updated" | "modifier_group.archived" | "modifier_group.created" | "modifier_group.updated" | "modifier_set.archived" | "modifier_set.created" | "modifier_set.updated" | "order.closed" | "order.created" | "order.inventory_exception_created" | "order.inventory_exception_resolved" | "order.paid" | "order.partially_paid" | "order.partially_refunded" | "order.placed_on_account" | "order.refunded" | "order.updated" | "order_edit.canceled" | "order_edit.completed" | "order_edit.created" | "order_edit.updated" | "package.created" | "package.updated" | "partner_app.platform_approved" | "partner_app.platform_limited" | "partner_app.platform_rejected" | "partner_app.updated" | "partner_app_install.created" | "partner_app_install.permissions_updated" | "partner_app_install.revoked" | "partner_app_install.updated" | "payment_intent.authorization_expiring" | "payment_intent.canceled" | "payment_intent.created" | "payment_intent.expired" | "payment_intent.fulfillment_hold_updated" | "payment_intent.payment_failed" | "payment_intent.processing" | "payment_intent.requires_action" | "payment_intent.requires_capture" | "payment_intent.succeeded" | "payment_intent.updated" | "payment_link.created" | "payment_link.updated" | "payment_method.activated" | "payment_method.archived" | "payment_method.failed" | "payment_method.updated" | "payment_review.closed" | "payment_review.opened" | "payment_review.reopened" | "payment_split.canceled" | "payment_split.created" | "payment_split.failed" | "payment_split.succeeded" | "payment_split.updated" | "payout.canceled" | "payout.created" | "payout.failed" | "payout.reversed" | "payout.succeeded" | "payout.updated" | "payout_destination.archived" | "payout_destination.created" | "payout_destination.disabled" | "payout_destination.updated" | "payout_settings.updated" | "platform_fee.canceled" | "platform_fee.created" | "platform_fee.succeeded" | "platform_fee.updated" | "platform_fee_payout.created" | "platform_fee_payout.failed" | "platform_fee_payout.succeeded" | "price_list.archived" | "price_list.created" | "price_list.updated" | "product.archived" | "product.created" | "product.updated" | "product_variant.archived" | "product_variant.created" | "product_variant.updated" | "promotion.archived" | "promotion.created" | "promotion.updated" | "promotion_code.archived" | "promotion_code.created" | "promotion_code.updated" | "quote.accepted" | "quote.canceled" | "quote.changes_requested" | "quote.created" | "quote.declined" | "quote.expired" | "quote.sent" | "quote.updated" | "reader.archived" | "reader.created" | "reader.updated" | "refund.created" | "refund.failed" | "refund.partially_succeeded" | "refund.succeeded" | "refund.updated" | "report.failed" | "report.succeeded" | "return.canceled" | "return.completed" | "return.created" | "return.decision_recorded" | "return.reopened" | "return.updated" | "return_disposition.created" | "return_disposition.updated" | "return_inspection.acceptance_decided" | "return_inspection.created" | "return_inspection.superseded" | "return_receipt.created" | "return_receipt.superseded" | "return_receipt.verified" | "return_resolution.created" | "return_resolution.updated" | "shipment.created" | "shipment.updated" | "shop.archived" | "shop.created" | "shop.updated" | "subscription.activated" | "subscription.canceled" | "subscription.cancellation_scheduled" | "subscription.created" | "subscription.cycle_skipped" | "subscription.delivery_action_required" | "subscription.delivery_pause_upcoming" | "subscription.delivery_updated" | "subscription.dunning_exhausted" | "subscription.end_upcoming" | "subscription.past_due" | "subscription.paused" | "subscription.payment_succeeded" | "subscription.plan_change_canceled" | "subscription.plan_change_scheduled" | "subscription.plan_changed" | "subscription.reactivated" | "subscription.renewal_upcoming" | "subscription.resumed" | "subscription.trial_ending" | "subscription.updated" | "subscription_delivery_migration.completed" | "subscription_payment_retry.created" | "subscription_payment_retry.failed" | "subscription_payment_retry.succeeded" | "tax_calculation_callback.activated" | "tax_calculation_callback.archived" | "tax_calculation_callback.created" | "tax_calculation_callback.deactivated" | "tax_calculation_callback.updated" | "tax_connection.updated" | "test_clock.advancing" | "test_clock.archived" | "test_clock.created" | "test_clock.failed" | "test_clock.ready" | "ticket.checked_in" | "ticket.created" | "ticket.updated" | "ticket.voided", string>;
   /** Why Flint withheld the event payload. superseded_snapshot means an earlier retained record has a higher version of the resource. */
   reason: Open<"missing_resource_scope" | "resource_unattributed" | "partner_read_unsupported" | "superseded_snapshot", string>;
   /** Read scopes for the affected resource. Omitted when no public resource read scope is known. */
@@ -49473,6 +50841,44 @@ export type Webhook_invoice_payment_attempt_succeeded_merchant = (MerchantWebhoo
   event_source?: "merchant";
   event_type?: "invoice_payment_attempt.succeeded";
 });
+/** The `invoice.payment_requested` webhook payload for the `installed_merchants` event source. */
+export type Webhook_invoice_payment_requested_installed_merchants = (PartnerWebhookEnvelope) & ({
+  data?: {
+    /** The payment schedule entry this notice concerns. Omitted for invoices without a payment schedule. */
+    invoice_schedule_entry_id?: string;
+    /** The resource snapshot, without expansions. Webhooks omit these fields: `public_url`. */
+    object: WebhookInvoice;
+    /** Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events. */
+    previous_attributes?: Previous<WebhookInvoice>;
+  };
+  event_source?: "installed_merchants";
+  event_type?: "invoice.payment_requested";
+  source?: ({
+    /** The grant authorizing delivery from this merchant environment. */
+    environment_grant_id: string;
+    /** The merchant the event concerns. */
+    merchant_id: string;
+    /** Whether the installed merchant event came from live mode or a sandbox. */
+    mode: Open<"test" | "live", string>;
+    /** The install connecting the merchant to the partner app. */
+    partner_app_install_id: string;
+    /** The sandbox the event came from, present only in test mode. */
+    sandbox_id?: string;
+  }) & (unknown);
+});
+/** The `invoice.payment_requested` webhook payload for the `merchant` event source. */
+export type Webhook_invoice_payment_requested_merchant = (MerchantWebhookEnvelope) & ({
+  data?: {
+    /** The payment schedule entry this notice concerns. Omitted for invoices without a payment schedule. */
+    invoice_schedule_entry_id?: string;
+    /** The resource snapshot, without expansions. Webhooks omit these fields: `public_url`. */
+    object: WebhookInvoice;
+    /** Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events. */
+    previous_attributes?: Previous<WebhookInvoice>;
+  };
+  event_source?: "merchant";
+  event_type?: "invoice.payment_requested";
+});
 /** The `invoice.refunded` webhook payload for the `installed_merchants` event source. */
 export type Webhook_invoice_refunded_installed_merchants = (PartnerWebhookEnvelope) & ({
   data?: {
@@ -52929,6 +54335,274 @@ export type Webhook_promotion_updated_merchant = (MerchantWebhookEnvelope) & ({
   event_source?: "merchant";
   event_type?: "promotion.updated";
 });
+/** The `quote.accepted` webhook payload for the `installed_merchants` event source. */
+export type Webhook_quote_accepted_installed_merchants = (PartnerWebhookEnvelope) & ({
+  data?: {
+    /** The resource snapshot, without expansions. Quote webhooks omit `public_url`. */
+    object: Quote;
+    /** Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events. */
+    previous_attributes?: Previous<Quote>;
+  };
+  event_source?: "installed_merchants";
+  event_type?: "quote.accepted";
+  source?: ({
+    /** The grant authorizing delivery from this merchant environment. */
+    environment_grant_id: string;
+    /** The merchant the event concerns. */
+    merchant_id: string;
+    /** Whether the installed merchant event came from live mode or a sandbox. */
+    mode: Open<"test" | "live", string>;
+    /** The install connecting the merchant to the partner app. */
+    partner_app_install_id: string;
+    /** The sandbox the event came from, present only in test mode. */
+    sandbox_id?: string;
+  }) & (unknown);
+});
+/** The `quote.accepted` webhook payload for the `merchant` event source. */
+export type Webhook_quote_accepted_merchant = (MerchantWebhookEnvelope) & ({
+  data?: {
+    /** The resource snapshot, without expansions. Quote webhooks omit `public_url`. */
+    object: Quote;
+    /** Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events. */
+    previous_attributes?: Previous<Quote>;
+  };
+  event_source?: "merchant";
+  event_type?: "quote.accepted";
+});
+/** The `quote.canceled` webhook payload for the `installed_merchants` event source. */
+export type Webhook_quote_canceled_installed_merchants = (PartnerWebhookEnvelope) & ({
+  data?: {
+    /** The resource snapshot, without expansions. Quote webhooks omit `public_url`. */
+    object: Quote;
+    /** Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events. */
+    previous_attributes?: Previous<Quote>;
+  };
+  event_source?: "installed_merchants";
+  event_type?: "quote.canceled";
+  source?: ({
+    /** The grant authorizing delivery from this merchant environment. */
+    environment_grant_id: string;
+    /** The merchant the event concerns. */
+    merchant_id: string;
+    /** Whether the installed merchant event came from live mode or a sandbox. */
+    mode: Open<"test" | "live", string>;
+    /** The install connecting the merchant to the partner app. */
+    partner_app_install_id: string;
+    /** The sandbox the event came from, present only in test mode. */
+    sandbox_id?: string;
+  }) & (unknown);
+});
+/** The `quote.canceled` webhook payload for the `merchant` event source. */
+export type Webhook_quote_canceled_merchant = (MerchantWebhookEnvelope) & ({
+  data?: {
+    /** The resource snapshot, without expansions. Quote webhooks omit `public_url`. */
+    object: Quote;
+    /** Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events. */
+    previous_attributes?: Previous<Quote>;
+  };
+  event_source?: "merchant";
+  event_type?: "quote.canceled";
+});
+/** The `quote.changes_requested` webhook payload for the `installed_merchants` event source. */
+export type Webhook_quote_changes_requested_installed_merchants = (PartnerWebhookEnvelope) & ({
+  data?: {
+    /** The resource snapshot, without expansions. Quote webhooks omit `public_url`. */
+    object: Quote;
+    /** Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events. */
+    previous_attributes?: Previous<Quote>;
+  };
+  event_source?: "installed_merchants";
+  event_type?: "quote.changes_requested";
+  source?: ({
+    /** The grant authorizing delivery from this merchant environment. */
+    environment_grant_id: string;
+    /** The merchant the event concerns. */
+    merchant_id: string;
+    /** Whether the installed merchant event came from live mode or a sandbox. */
+    mode: Open<"test" | "live", string>;
+    /** The install connecting the merchant to the partner app. */
+    partner_app_install_id: string;
+    /** The sandbox the event came from, present only in test mode. */
+    sandbox_id?: string;
+  }) & (unknown);
+});
+/** The `quote.changes_requested` webhook payload for the `merchant` event source. */
+export type Webhook_quote_changes_requested_merchant = (MerchantWebhookEnvelope) & ({
+  data?: {
+    /** The resource snapshot, without expansions. Quote webhooks omit `public_url`. */
+    object: Quote;
+    /** Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events. */
+    previous_attributes?: Previous<Quote>;
+  };
+  event_source?: "merchant";
+  event_type?: "quote.changes_requested";
+});
+/** The `quote.created` webhook payload for the `installed_merchants` event source. */
+export type Webhook_quote_created_installed_merchants = (PartnerWebhookEnvelope) & ({
+  data?: {
+    /** The resource snapshot, without expansions. Quote webhooks omit `public_url`. */
+    object: Quote;
+  };
+  event_source?: "installed_merchants";
+  event_type?: "quote.created";
+  source?: ({
+    /** The grant authorizing delivery from this merchant environment. */
+    environment_grant_id: string;
+    /** The merchant the event concerns. */
+    merchant_id: string;
+    /** Whether the installed merchant event came from live mode or a sandbox. */
+    mode: Open<"test" | "live", string>;
+    /** The install connecting the merchant to the partner app. */
+    partner_app_install_id: string;
+    /** The sandbox the event came from, present only in test mode. */
+    sandbox_id?: string;
+  }) & (unknown);
+});
+/** The `quote.created` webhook payload for the `merchant` event source. */
+export type Webhook_quote_created_merchant = (MerchantWebhookEnvelope) & ({
+  data?: {
+    /** The resource snapshot, without expansions. Quote webhooks omit `public_url`. */
+    object: Quote;
+  };
+  event_source?: "merchant";
+  event_type?: "quote.created";
+});
+/** The `quote.declined` webhook payload for the `installed_merchants` event source. */
+export type Webhook_quote_declined_installed_merchants = (PartnerWebhookEnvelope) & ({
+  data?: {
+    /** The resource snapshot, without expansions. Quote webhooks omit `public_url`. */
+    object: Quote;
+    /** Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events. */
+    previous_attributes?: Previous<Quote>;
+  };
+  event_source?: "installed_merchants";
+  event_type?: "quote.declined";
+  source?: ({
+    /** The grant authorizing delivery from this merchant environment. */
+    environment_grant_id: string;
+    /** The merchant the event concerns. */
+    merchant_id: string;
+    /** Whether the installed merchant event came from live mode or a sandbox. */
+    mode: Open<"test" | "live", string>;
+    /** The install connecting the merchant to the partner app. */
+    partner_app_install_id: string;
+    /** The sandbox the event came from, present only in test mode. */
+    sandbox_id?: string;
+  }) & (unknown);
+});
+/** The `quote.declined` webhook payload for the `merchant` event source. */
+export type Webhook_quote_declined_merchant = (MerchantWebhookEnvelope) & ({
+  data?: {
+    /** The resource snapshot, without expansions. Quote webhooks omit `public_url`. */
+    object: Quote;
+    /** Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events. */
+    previous_attributes?: Previous<Quote>;
+  };
+  event_source?: "merchant";
+  event_type?: "quote.declined";
+});
+/** The `quote.expired` webhook payload for the `installed_merchants` event source. */
+export type Webhook_quote_expired_installed_merchants = (PartnerWebhookEnvelope) & ({
+  data?: {
+    /** The resource snapshot, without expansions. Quote webhooks omit `public_url`. */
+    object: Quote;
+    /** Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events. */
+    previous_attributes?: Previous<Quote>;
+  };
+  event_source?: "installed_merchants";
+  event_type?: "quote.expired";
+  source?: ({
+    /** The grant authorizing delivery from this merchant environment. */
+    environment_grant_id: string;
+    /** The merchant the event concerns. */
+    merchant_id: string;
+    /** Whether the installed merchant event came from live mode or a sandbox. */
+    mode: Open<"test" | "live", string>;
+    /** The install connecting the merchant to the partner app. */
+    partner_app_install_id: string;
+    /** The sandbox the event came from, present only in test mode. */
+    sandbox_id?: string;
+  }) & (unknown);
+});
+/** The `quote.expired` webhook payload for the `merchant` event source. */
+export type Webhook_quote_expired_merchant = (MerchantWebhookEnvelope) & ({
+  data?: {
+    /** The resource snapshot, without expansions. Quote webhooks omit `public_url`. */
+    object: Quote;
+    /** Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events. */
+    previous_attributes?: Previous<Quote>;
+  };
+  event_source?: "merchant";
+  event_type?: "quote.expired";
+});
+/** The `quote.sent` webhook payload for the `installed_merchants` event source. */
+export type Webhook_quote_sent_installed_merchants = (PartnerWebhookEnvelope) & ({
+  data?: {
+    /** The resource snapshot, without expansions. Quote webhooks omit `public_url`. */
+    object: Quote;
+    /** Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events. */
+    previous_attributes?: Previous<Quote>;
+  };
+  event_source?: "installed_merchants";
+  event_type?: "quote.sent";
+  source?: ({
+    /** The grant authorizing delivery from this merchant environment. */
+    environment_grant_id: string;
+    /** The merchant the event concerns. */
+    merchant_id: string;
+    /** Whether the installed merchant event came from live mode or a sandbox. */
+    mode: Open<"test" | "live", string>;
+    /** The install connecting the merchant to the partner app. */
+    partner_app_install_id: string;
+    /** The sandbox the event came from, present only in test mode. */
+    sandbox_id?: string;
+  }) & (unknown);
+});
+/** The `quote.sent` webhook payload for the `merchant` event source. */
+export type Webhook_quote_sent_merchant = (MerchantWebhookEnvelope) & ({
+  data?: {
+    /** The resource snapshot, without expansions. Quote webhooks omit `public_url`. */
+    object: Quote;
+    /** Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events. */
+    previous_attributes?: Previous<Quote>;
+  };
+  event_source?: "merchant";
+  event_type?: "quote.sent";
+});
+/** The `quote.updated` webhook payload for the `installed_merchants` event source. */
+export type Webhook_quote_updated_installed_merchants = (PartnerWebhookEnvelope) & ({
+  data?: {
+    /** The resource snapshot, without expansions. Quote webhooks omit `public_url`. */
+    object: Quote;
+    /** Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events. */
+    previous_attributes?: Previous<Quote>;
+  };
+  event_source?: "installed_merchants";
+  event_type?: "quote.updated";
+  source?: ({
+    /** The grant authorizing delivery from this merchant environment. */
+    environment_grant_id: string;
+    /** The merchant the event concerns. */
+    merchant_id: string;
+    /** Whether the installed merchant event came from live mode or a sandbox. */
+    mode: Open<"test" | "live", string>;
+    /** The install connecting the merchant to the partner app. */
+    partner_app_install_id: string;
+    /** The sandbox the event came from, present only in test mode. */
+    sandbox_id?: string;
+  }) & (unknown);
+});
+/** The `quote.updated` webhook payload for the `merchant` event source. */
+export type Webhook_quote_updated_merchant = (MerchantWebhookEnvelope) & ({
+  data?: {
+    /** The resource snapshot, without expansions. Quote webhooks omit `public_url`. */
+    object: Quote;
+    /** Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events. */
+    previous_attributes?: Previous<Quote>;
+  };
+  event_source?: "merchant";
+  event_type?: "quote.updated";
+});
 /** The `reader.archived` webhook payload for the `installed_merchants` event source. */
 export type Webhook_reader_archived_installed_merchants = (PartnerWebhookEnvelope) & ({
   data?: {
@@ -55369,7 +57043,7 @@ export interface ApiRequestLogsListParams {
   /** Opaque, signed next_page_token from the previous response, bound to the list and caller. Omit on the first request. You may change `page_size` between pages. Reuse it with the same endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered, invalid, expired, or mismatched token returns a validation error. */
   page_token?: string;
   /** Filter by one or more caller resource types. Requires developer.request_logs.read. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. */
-  caller_type?: ("api_key" | "user" | "partner_app_install" | "partner_app" | "checkout_session" | "customer_session" | "invoice" | "workload_identity")[];
+  caller_type?: ("api_key" | "user" | "partner_app_install" | "partner_app" | "checkout_session" | "customer_session" | "invoice" | "quote" | "workload_identity")[];
   /** Filter by the exact public ID of the caller. Requires developer.request_logs.read. */
   caller_id?: string;
   /** Filter to requests made with this customer's sessions. Requires developer.request_logs.read. */
@@ -55387,7 +57061,7 @@ export interface ApiRequestLogsListParams {
   /** Case-insensitive substring search on path. The characters %, _, and backslash match literally. */
   query?: string;
   /** Filter by resource type. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. */
-  resource_type?: ("api_key" | "api_request_log" | "balance" | "balance_transaction" | "bundle" | "bundle_component" | "category" | "checkout_session" | "checkout_session_customer_verification" | "credit_note" | "credit_note_allocation" | "custom_domain" | "customer" | "customer_address" | "customer_deletion_request" | "customer_email_preferences" | "customer_session" | "customer_tax_exemption" | "customer_verification" | "delivery_choice_group" | "delivery_location_set" | "delivery_method" | "delivery_profile" | "delivery_quote" | "delivery_rate" | "delivery_rate_callback" | "delivery_revocation" | "delivery_selection" | "delivery_zone" | "demo_session" | "device" | "discount" | "dispute" | "email_change_request" | "environment_grant" | "file" | "flint_wallet" | "flint_wallet_card" | "fraud_warning" | "fulfillment" | "fulfillment_event" | "fulfillment_notification" | "gift_card" | "gift_card_funding_disposition" | "gift_card_import_allowance" | "gift_card_load" | "gift_card_notification" | "gift_card_redemption" | "gift_card_transaction" | "image" | "import" | "import_entry" | "inventory_adjustment" | "inventory_allocation_policy" | "inventory_allocation_policy_revision" | "inventory_count" | "inventory_item" | "inventory_level" | "inventory_movement" | "inventory_receipt" | "inventory_reservation" | "inventory_reservation_line" | "inventory_transfer" | "inventory_transfer_line" | "invoice" | "invoice_delivery_attempt" | "invoice_late_fee" | "invoice_line_item" | "invoice_manual_payment" | "invoice_payment_attempt" | "invoice_payment_term" | "license_key" | "license_key_activation" | "license_key_pool" | "license_key_pool_key" | "location" | "loyalty_account" | "loyalty_earning_rule" | "loyalty_program" | "loyalty_reward" | "loyalty_transaction" | "merchant" | "merchant_billing_balance" | "merchant_billing_entry" | "merchant_billing_invoice" | "merchant_signup" | "modifier" | "modifier_group" | "modifier_set" | "notification_contact" | "order" | "order_charge" | "order_edit" | "order_line_item" | "order_line_item_modifier" | "order_payment_attempt" | "package" | "package_item" | "partner_app" | "partner_app_credential" | "partner_app_install" | "payment_attempt" | "payment_intent" | "payment_link" | "payment_link_custom_field" | "payment_link_line_item" | "payment_method" | "payment_method_domain" | "payment_review" | "payment_split" | "payout" | "payout_destination" | "payout_settings" | "platform_fee" | "platform_fee_balance_transaction" | "platform_fee_payout" | "price_list" | "price_list_price" | "product" | "product_option" | "product_option_value" | "product_variant" | "promotion" | "promotion_code" | "purchase_refund_allocation" | "reader" | "refund" | "refund_allocation" | "refund_line_item_adjustment" | "remembered_buyer" | "report" | "report_download" | "return" | "return_activity" | "return_disposition" | "return_inspection" | "return_inspection_line_item" | "return_line_item" | "return_policy" | "return_policy_revision" | "return_reason" | "return_receipt" | "return_receipt_line_item" | "return_resolution" | "risk_list" | "risk_list_item" | "risk_rule" | "sandbox" | "settings" | "shipment" | "shop" | "shop_listing" | "subscription" | "subscription_delivery_migration" | "subscription_line_item" | "subscription_offer" | "subscription_payment_retry" | "subscription_plan" | "subscription_plan_line_item" | "tax_calculation_callback" | "tax_connection" | "tax_registration" | "test_clock" | "ticket" | "user" | "webhook_delivery" | "webhook_endpoint" | "webhook_event" | "workload_identity")[];
+  resource_type?: ("api_key" | "api_request_log" | "balance" | "balance_transaction" | "bundle" | "bundle_component" | "category" | "checkout_session" | "checkout_session_customer_verification" | "credit_note" | "credit_note_allocation" | "custom_domain" | "customer" | "customer_address" | "customer_deletion_request" | "customer_email_preferences" | "customer_session" | "customer_tax_exemption" | "customer_verification" | "delivery_choice_group" | "delivery_location_set" | "delivery_method" | "delivery_profile" | "delivery_quote" | "delivery_rate" | "delivery_rate_callback" | "delivery_revocation" | "delivery_selection" | "delivery_zone" | "demo_session" | "device" | "discount" | "dispute" | "email_change_request" | "environment_grant" | "file" | "flint_wallet" | "flint_wallet_card" | "fraud_warning" | "fulfillment" | "fulfillment_event" | "fulfillment_notification" | "gift_card" | "gift_card_funding_disposition" | "gift_card_import_allowance" | "gift_card_load" | "gift_card_notification" | "gift_card_redemption" | "gift_card_transaction" | "image" | "import" | "import_entry" | "inventory_adjustment" | "inventory_allocation_policy" | "inventory_allocation_policy_revision" | "inventory_count" | "inventory_item" | "inventory_level" | "inventory_movement" | "inventory_receipt" | "inventory_reservation" | "inventory_reservation_line" | "inventory_transfer" | "inventory_transfer_line" | "invoice" | "invoice_delivery_attempt" | "invoice_late_fee" | "invoice_line_item" | "invoice_manual_payment" | "invoice_payment_attempt" | "invoice_payment_term" | "license_key" | "license_key_activation" | "license_key_pool" | "license_key_pool_key" | "location" | "loyalty_account" | "loyalty_earning_rule" | "loyalty_program" | "loyalty_reward" | "loyalty_transaction" | "merchant" | "merchant_billing_balance" | "merchant_billing_entry" | "merchant_billing_invoice" | "merchant_signup" | "modifier" | "modifier_group" | "modifier_set" | "notification_contact" | "order" | "order_charge" | "order_edit" | "order_line_item" | "order_line_item_modifier" | "order_payment_attempt" | "package" | "package_item" | "partner_app" | "partner_app_credential" | "partner_app_install" | "payment_attempt" | "payment_intent" | "payment_link" | "payment_link_custom_field" | "payment_link_line_item" | "payment_method" | "payment_method_domain" | "payment_review" | "payment_split" | "payout" | "payout_destination" | "payout_settings" | "platform_fee" | "platform_fee_balance_transaction" | "platform_fee_payout" | "price_list" | "price_list_price" | "product" | "product_option" | "product_option_value" | "product_variant" | "promotion" | "promotion_code" | "purchase_refund_allocation" | "quote" | "quote_charge" | "quote_discount" | "quote_line_item" | "quote_revision" | "quote_schedule_entry" | "reader" | "refund" | "refund_allocation" | "refund_line_item_adjustment" | "remembered_buyer" | "report" | "report_download" | "return" | "return_activity" | "return_disposition" | "return_inspection" | "return_inspection_line_item" | "return_line_item" | "return_policy" | "return_policy_revision" | "return_reason" | "return_receipt" | "return_receipt_line_item" | "return_resolution" | "risk_list" | "risk_list_item" | "risk_rule" | "sandbox" | "settings" | "shipment" | "shop" | "shop_listing" | "subscription" | "subscription_delivery_migration" | "subscription_line_item" | "subscription_offer" | "subscription_payment_retry" | "subscription_plan" | "subscription_plan_line_item" | "tax_calculation_callback" | "tax_connection" | "tax_registration" | "test_clock" | "ticket" | "user" | "webhook_delivery" | "webhook_endpoint" | "webhook_event" | "workload_identity")[];
   /** Filter by resource ID. */
   resource_id?: string;
   /** Filter by response status bucket. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. */
@@ -58200,7 +59874,7 @@ export interface InvoicesListActivitiesParams {
   /** Sort direction. Defaults to desc. */
   sort_direction?: "asc" | "desc";
   /** Filter by activity_type. The output-only catch-all other is not accepted. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. */
-  activity_type?: ("draft_created" | "issued" | "sent" | "delivery_sent" | "reminder_sent" | "viewed" | "payment_attempt_started" | "payment_applied" | "manual_payment_recorded" | "manual_payment_reversed" | "refund_succeeded" | "voided" | "token_regenerated" | "collection_blocked" | "collection_block_resolved" | "updated" | "marked_uncollectible" | "payment_processing" | "issue_failed" | "overdue" | "reminder_due" | "late_fee_due" | "late_fee_assessed" | "late_fee_waived" | "credited" | "payment_failed" | "payment_canceled" | "payment_returned" | "reopened" | "credit_note_allocated" | "credit_note_allocation_reversed")[];
+  activity_type?: ("draft_created" | "issued" | "sent" | "delivery_sent" | "reminder_sent" | "viewed" | "payment_attempt_started" | "payment_applied" | "manual_payment_recorded" | "manual_payment_reversed" | "refund_succeeded" | "voided" | "token_regenerated" | "collection_blocked" | "collection_block_resolved" | "updated" | "marked_uncollectible" | "payment_processing" | "issue_failed" | "overdue" | "reminder_due" | "payment_requested" | "late_fee_due" | "late_fee_assessed" | "late_fee_waived" | "credited" | "payment_failed" | "payment_canceled" | "payment_returned" | "reopened" | "credit_note_allocated" | "credit_note_allocation_reversed")[];
 }
 
 
@@ -58242,6 +59916,7 @@ export interface InvoicesListPaymentAttemptsParams {
   /** Filter by the original Idempotency-Key, after trimming surrounding whitespace. Matching is exact and case-sensitive. Returns only resources created in your caller namespace, plus resources created before caller scoping under the original key. Returns current authorized resources, not the recorded response. A pending resource does not prove that the operation succeeded, and an empty list does not prove that it had no effect. A match can show `idempotency_key: null` when that request sent no key, Flint created the resource, the reader isn't the caller that created it (another app install, a buyer, or the merchant reading an app's or buyer's record), or the caller that created an older record is unknown. */
   idempotency_key?: string;
 }
+
 
 
 
@@ -58355,6 +60030,11 @@ export interface InvoicesResource {
    * POST /v1/invoices/{invoice_id}/regenerate-public-link
    */
   regeneratePublicLink(invoiceId: string, params?: ResourceVersionRequest, options?: RequestOptions): Result<Invoice>;
+  /**
+   * Request invoice payment
+   * POST /v1/invoices/{invoice_id}/request-payment
+   */
+  requestPayment(invoiceId: string, params: RequestInvoicePaymentRequest | undefined, options: KeyedOptions): Result<Invoice>;
   /**
    * Send invoice reminder
    * POST /v1/invoices/{invoice_id}/send-reminder
@@ -59173,6 +60853,11 @@ export interface MeListPaymentMethodsParams {
 
 
 
+
+
+
+
+
 export interface MeListRefundsParams {
   /** Maximum number of results to return, from 1 to 100. Defaults to 20. */
   page_size?: number;
@@ -59622,6 +61307,31 @@ export interface MeResource {
    * POST /v1/me/price-previews
    */
   createPricePreview(params: CreateMePricePreviewRequest, options?: UnkeyedOptions): Result<BuyerPricePreview>;
+  /**
+   * Read the quote sent to the buyer
+   * GET /v1/me/quotes/{quote_id}
+   */
+  getQuote(quoteId: string, params?: NoParams, options?: UnkeyedOptions): Result<BuyerQuote>;
+  /**
+   * Accept a quote and issue its invoice
+   * POST /v1/me/quotes/{quote_id}/accept
+   */
+  acceptQuote(quoteId: string, params: AcceptMeQuoteRequest, options: KeyedOptions): Result<AcceptMeQuoteResult>;
+  /**
+   * Decline a quote
+   * POST /v1/me/quotes/{quote_id}/decline
+   */
+  declineQuote(quoteId: string, params?: DeclineQuoteRequest, options?: RequestOptions): Result<BuyerQuote>;
+  /**
+   * Download quote PDF
+   * GET /v1/me/quotes/{quote_id}/pdf
+   */
+  getQuotePDF(quoteId: string, params?: NoParams, options?: UnkeyedOptions): Result<Blob>;
+  /**
+   * Ask for a change to a quote
+   * POST /v1/me/quotes/{quote_id}/request-changes
+   */
+  requestQuoteChanges(quoteId: string, params: RequestQuoteChangesRequest, options?: RequestOptions): Result<BuyerQuote>;
   /**
    * List the current buyer's refunds
    * GET /v1/me/refunds
@@ -62006,6 +63716,99 @@ export interface PromotionsResource {
   update(promotionId: string, params: UpdatePromotionRequest, options?: RequestOptions): Result<Promotion>;
 }
 
+export interface QuotesListParams {
+  /** Maximum number of results to return, from 1 to 100. Defaults to 20. */
+  page_size?: number;
+  /** Opaque, signed next_page_token from the previous response, bound to the list and caller. Omit on the first request. You may change `page_size` between pages. Reuse it with the same endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered, invalid, expired, or mismatched token returns a validation error. */
+  page_token?: string;
+  /** Match any of these quote statuses. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. */
+  status?: ("draft" | "open" | "changes_requested" | "declined" | "accepted" | "expired" | "canceled")[];
+  /** Exact customer ID. */
+  customer_id?: string;
+  /** Exact quote number. */
+  quote_number?: string;
+  /** Exact external reference ID. */
+  external_reference_id?: string;
+  /** Inclusive lower bound on created_at. */
+  created_after?: string;
+  /** Exclusive upper bound on created_at. */
+  created_before?: string;
+  /** Field to sort by. Defaults to created_at; ties are broken by quote_id. */
+  sort_by?: "created_at" | "updated_at" | "expires_at";
+  /** Sort direction. Defaults to desc. */
+  sort_direction?: "asc" | "desc";
+  /** Include related objects in the response. Supported expansions: customer, invoice. Expanding customer requires customers.read, and expanding invoice requires commerce.invoices.read. Limits: at most 10 unique expand paths per request. */
+  expand?: ("customer" | "invoice")[];
+  /** Search quote ID by prefix and quote number, external reference ID, recipient email, reference, purchase order number, customer name, and customer email by substring. */
+  query?: string;
+}
+
+
+export interface QuotesGetParams {
+  /** Include related objects in the response. Supported expansions: customer, invoice. Expanding customer requires customers.read, and expanding invoice requires commerce.invoices.read. Limits: at most 10 unique expand paths per request. */
+  expand?: ("customer" | "invoice")[];
+}
+
+
+
+
+
+
+
+
+export interface QuotesResource {
+  /**
+   * List quotes
+   * GET /v1/quotes
+   */
+  list(params?: QuotesListParams, options?: UnkeyedOptions): List<Quote, (Quote)[]>;
+  /**
+   * Create a quote
+   * POST /v1/quotes
+   */
+  create(params: CreateQuoteRequest, options?: RequestOptions): Result<Quote>;
+  /**
+   * Get a quote
+   * GET /v1/quotes/{quote_id}
+   */
+  get(quoteId: string, params?: QuotesGetParams, options?: UnkeyedOptions): Result<Quote>;
+  /**
+   * Update a quote
+   * PATCH /v1/quotes/{quote_id}
+   */
+  update(quoteId: string, params: UpdateQuoteRequest, options?: RequestOptions): Result<Quote>;
+  /**
+   * Accept a quote and issue its invoice
+   * POST /v1/quotes/{quote_id}/accept
+   */
+  accept(quoteId: string, params: AcceptQuoteRequest, options: KeyedOptions): Result<AcceptQuoteResult>;
+  /**
+   * Cancel a quote
+   * POST /v1/quotes/{quote_id}/cancel
+   */
+  cancel(quoteId: string, params?: CancelQuoteRequest, options?: RequestOptions): Result<Quote>;
+  /**
+   * Record a decline
+   * POST /v1/quotes/{quote_id}/decline
+   */
+  decline(quoteId: string, params?: DeclineQuoteRequest, options?: RequestOptions): Result<Quote>;
+  /**
+   * Download quote PDF
+   * GET /v1/quotes/{quote_id}/pdf
+   */
+  getPDF(quoteId: string, params?: NoParams, options?: UnkeyedOptions): Result<Blob>;
+  /**
+   * Record a request for a change
+   * POST /v1/quotes/{quote_id}/request-changes
+   */
+  requestChanges(quoteId: string, params: RequestQuoteChangesRequest, options?: RequestOptions): Result<Quote>;
+  /**
+   * Send a quote
+   * POST /v1/quotes/{quote_id}/send
+   */
+  send(quoteId: string, params?: SendQuoteRequest, options?: RequestOptions): Result<Quote>;
+}
+
 export interface ReadersListParams {
   /** Maximum number of results to return, from 1 to 100. Defaults to 20. */
   page_size?: number;
@@ -62216,7 +64019,7 @@ export interface ReportsResource {
 
 export interface ResourceTimelinesGetParams {
   /** Optional resource type. Must match the resource_id prefix when present. */
-  resource_type?: "balance" | "balance_transaction" | "bundle" | "category" | "checkout_session" | "credit_note" | "credit_note_allocation" | "customer" | "delivery_method" | "dispute" | "fraud_warning" | "inventory_count" | "inventory_level" | "inventory_receipt" | "inventory_reservation" | "inventory_reservation_line" | "inventory_transfer" | "invoice" | "invoice_payment_term" | "license_key" | "license_key_activation" | "license_key_pool" | "loyalty_account" | "merchant_billing_balance" | "merchant_billing_invoice" | "merchant_signup" | "modifier" | "modifier_group" | "modifier_set" | "order" | "payment_intent" | "payment_link" | "payment_method" | "payment_method_domain" | "payment_review" | "payout" | "payout_destination" | "payout_settings" | "product" | "product_variant" | "promotion" | "promotion_code" | "reader" | "refund" | "return" | "return_activity" | "return_disposition" | "return_inspection" | "return_receipt" | "return_resolution" | "risk_list" | "risk_list_item" | "risk_rule" | "shop" | "subscription" | "subscription_plan" | "test_clock" | "ticket";
+  resource_type?: "balance" | "balance_transaction" | "bundle" | "category" | "checkout_session" | "credit_note" | "credit_note_allocation" | "customer" | "delivery_method" | "dispute" | "fraud_warning" | "inventory_count" | "inventory_level" | "inventory_receipt" | "inventory_reservation" | "inventory_reservation_line" | "inventory_transfer" | "invoice" | "invoice_payment_term" | "license_key" | "license_key_activation" | "license_key_pool" | "loyalty_account" | "merchant_billing_balance" | "merchant_billing_invoice" | "merchant_signup" | "modifier" | "modifier_group" | "modifier_set" | "order" | "payment_intent" | "payment_link" | "payment_method" | "payment_method_domain" | "payment_review" | "payout" | "payout_destination" | "payout_settings" | "product" | "product_variant" | "promotion" | "promotion_code" | "quote" | "reader" | "refund" | "return" | "return_activity" | "return_disposition" | "return_inspection" | "return_receipt" | "return_resolution" | "risk_list" | "risk_list_item" | "risk_rule" | "shop" | "subscription" | "subscription_plan" | "test_clock" | "ticket";
   /** Timeline entry groups to include. Defaults to all applicable groups. */
   include?: ("requests" | "webhooks" | "attempts" | "image_mutations" | "license_key_pool_attestations" | "license_key_restriction_changes")[];
   /** Maximum number of results to return, from 1 to 100. Defaults to 20. */
@@ -64034,9 +65837,9 @@ export interface WebhookEventsListParams {
   /** Filter by partner app ID for partner-source webhook events. */
   partner_app_id?: string;
   /** Filter by webhook event type. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. */
-  event_type?: ("api_key.created" | "api_key.revoked" | "api_key.updated" | "balance.updated" | "balance_transaction.created" | "balance_transaction.updated" | "bundle.archived" | "bundle.created" | "bundle.updated" | "category.created" | "category.deleted" | "category.updated" | "checkout_session.closed" | "checkout_session.created" | "checkout_session.expired" | "checkout_session.invalidated" | "checkout_session.paid" | "checkout_session.partially_paid" | "checkout_session.placed" | "checkout_session.updated" | "credit_note.balance_updated" | "credit_note.created" | "credit_note.issued" | "credit_note.updated" | "credit_note.voided" | "credit_note_allocation.created" | "credit_note_allocation.reversed" | "custom_domain.archived" | "custom_domain.updated" | "customer.created" | "customer.deleted" | "customer.updated" | "customer_deletion_request.completed" | "customer_deletion_request.created" | "customer_deletion_request.failed" | "customer_deletion_request.processing" | "customer_deletion_request.rejected" | "customer_email_preferences.updated" | "delivery_location_set.archived" | "delivery_location_set.created" | "delivery_location_set.updated" | "delivery_method.activated" | "delivery_method.archived" | "delivery_method.created" | "delivery_method.deactivated" | "delivery_method.updated" | "delivery_profile.archived" | "delivery_profile.created" | "delivery_profile.updated" | "delivery_rate_callback.activated" | "delivery_rate_callback.archived" | "delivery_rate_callback.created" | "delivery_rate_callback.deactivated" | "delivery_rate_callback.updated" | "delivery_revocation.created" | "delivery_selection.committed" | "delivery_zone.archived" | "delivery_zone.created" | "delivery_zone.updated" | "dispute.created" | "dispute.inquiry_closed" | "dispute.lost" | "dispute.needs_response" | "dispute.prevented" | "dispute.updated" | "dispute.won" | "environment_grant.created" | "environment_grant.revoked" | "environment_grant.updated" | "fraud_warning.created" | "fraud_warning.updated" | "fulfillment.canceled" | "fulfillment.completed" | "fulfillment.created" | "fulfillment.failed" | "fulfillment.updated" | "fulfillment_event.created" | "gift_card.created" | "gift_card.updated" | "gift_card_import_allowance.canceled" | "gift_card_import_allowance.created" | "gift_card_import_allowance.expired" | "gift_card_import_allowance.used_up" | "gift_card_load.created" | "gift_card_load.updated" | "gift_card_notification.created" | "gift_card_notification.updated" | "gift_card_redemption.created" | "gift_card_redemption.updated" | "gift_card_transaction.created" | "import.canceled" | "import.completed" | "inventory_count.applied" | "inventory_count.updated" | "inventory_level.shortage_detected" | "inventory_level.updated" | "inventory_receipt.created" | "inventory_reservation.action_required" | "inventory_reservation.at_risk" | "inventory_reservation.closed" | "inventory_reservation.committed" | "inventory_reservation.consumed" | "inventory_reservation.created" | "inventory_reservation.hold_expired" | "inventory_reservation.released" | "inventory_reservation.updated" | "inventory_transfer.closed" | "inventory_transfer.departed" | "inventory_transfer.lost" | "inventory_transfer.received" | "inventory_transfer.returned" | "inventory_transfer.updated" | "invoice.collection_block_resolved" | "invoice.collection_blocked" | "invoice.created" | "invoice.credited" | "invoice.issue_failed" | "invoice.issued" | "invoice.late_fee_assessed" | "invoice.late_fee_due" | "invoice.late_fee_waived" | "invoice.marked_uncollectible" | "invoice.overdue" | "invoice.paid" | "invoice.partially_paid" | "invoice.partially_refunded" | "invoice.refunded" | "invoice.reminder_due" | "invoice.reopened" | "invoice.sent" | "invoice.updated" | "invoice.voided" | "invoice_delivery_attempt.failed" | "invoice_delivery_attempt.sent" | "invoice_delivery_attempt.suppressed" | "invoice_manual_payment.created" | "invoice_manual_payment.reversed" | "invoice_payment_attempt.canceled" | "invoice_payment_attempt.expired" | "invoice_payment_attempt.failed" | "invoice_payment_attempt.processing" | "invoice_payment_attempt.succeeded" | "license_key.created" | "license_key.disabled" | "license_key.expired" | "license_key.updated" | "license_key_activation.created" | "license_key_activation.released" | "license_key_pool.archived" | "license_key_pool.created" | "license_key_pool.low_stock" | "license_key_pool.out_of_stock" | "license_key_pool.updated" | "loyalty_account.archived" | "loyalty_account.created" | "loyalty_account.updated" | "loyalty_program.archived" | "loyalty_program.created" | "loyalty_program.updated" | "loyalty_reward.archived" | "loyalty_reward.created" | "loyalty_reward.updated" | "loyalty_transaction.created" | "merchant.readiness_updated" | "merchant.updated" | "merchant_billing_balance.updated" | "merchant_billing_invoice.issued" | "merchant_billing_invoice.updated" | "modifier_group.archived" | "modifier_group.created" | "modifier_group.updated" | "modifier_set.archived" | "modifier_set.created" | "modifier_set.updated" | "order.closed" | "order.created" | "order.inventory_exception_created" | "order.inventory_exception_resolved" | "order.paid" | "order.partially_paid" | "order.partially_refunded" | "order.placed_on_account" | "order.refunded" | "order.updated" | "order_edit.canceled" | "order_edit.completed" | "order_edit.created" | "order_edit.updated" | "package.created" | "package.updated" | "partner_app.platform_approved" | "partner_app.platform_limited" | "partner_app.platform_rejected" | "partner_app.updated" | "partner_app_install.created" | "partner_app_install.permissions_updated" | "partner_app_install.revoked" | "partner_app_install.updated" | "payment_intent.authorization_expiring" | "payment_intent.canceled" | "payment_intent.created" | "payment_intent.expired" | "payment_intent.fulfillment_hold_updated" | "payment_intent.payment_failed" | "payment_intent.processing" | "payment_intent.requires_action" | "payment_intent.requires_capture" | "payment_intent.succeeded" | "payment_intent.updated" | "payment_link.created" | "payment_link.updated" | "payment_method.activated" | "payment_method.archived" | "payment_method.failed" | "payment_method.updated" | "payment_review.closed" | "payment_review.opened" | "payment_review.reopened" | "payment_split.canceled" | "payment_split.created" | "payment_split.failed" | "payment_split.succeeded" | "payment_split.updated" | "payout.canceled" | "payout.created" | "payout.failed" | "payout.reversed" | "payout.succeeded" | "payout.updated" | "payout_destination.archived" | "payout_destination.created" | "payout_destination.disabled" | "payout_destination.updated" | "payout_settings.updated" | "platform_fee.canceled" | "platform_fee.created" | "platform_fee.succeeded" | "platform_fee.updated" | "platform_fee_payout.created" | "platform_fee_payout.failed" | "platform_fee_payout.succeeded" | "price_list.archived" | "price_list.created" | "price_list.updated" | "product.archived" | "product.created" | "product.updated" | "product_variant.archived" | "product_variant.created" | "product_variant.updated" | "promotion.archived" | "promotion.created" | "promotion.updated" | "promotion_code.archived" | "promotion_code.created" | "promotion_code.updated" | "reader.archived" | "reader.created" | "reader.updated" | "refund.created" | "refund.failed" | "refund.partially_succeeded" | "refund.succeeded" | "refund.updated" | "report.failed" | "report.succeeded" | "return.canceled" | "return.completed" | "return.created" | "return.decision_recorded" | "return.reopened" | "return.updated" | "return_disposition.created" | "return_disposition.updated" | "return_inspection.acceptance_decided" | "return_inspection.created" | "return_inspection.superseded" | "return_receipt.created" | "return_receipt.superseded" | "return_receipt.verified" | "return_resolution.created" | "return_resolution.updated" | "shipment.created" | "shipment.updated" | "shop.archived" | "shop.created" | "shop.updated" | "subscription.activated" | "subscription.canceled" | "subscription.cancellation_scheduled" | "subscription.created" | "subscription.cycle_skipped" | "subscription.delivery_action_required" | "subscription.delivery_pause_upcoming" | "subscription.delivery_updated" | "subscription.dunning_exhausted" | "subscription.end_upcoming" | "subscription.past_due" | "subscription.paused" | "subscription.payment_succeeded" | "subscription.plan_change_canceled" | "subscription.plan_change_scheduled" | "subscription.plan_changed" | "subscription.reactivated" | "subscription.renewal_upcoming" | "subscription.resumed" | "subscription.trial_ending" | "subscription.updated" | "subscription_delivery_migration.completed" | "subscription_payment_retry.created" | "subscription_payment_retry.failed" | "subscription_payment_retry.succeeded" | "tax_calculation_callback.activated" | "tax_calculation_callback.archived" | "tax_calculation_callback.created" | "tax_calculation_callback.deactivated" | "tax_calculation_callback.updated" | "tax_connection.updated" | "test_clock.advancing" | "test_clock.archived" | "test_clock.created" | "test_clock.failed" | "test_clock.ready" | "ticket.checked_in" | "ticket.created" | "ticket.updated" | "ticket.voided")[];
+  event_type?: ("api_key.created" | "api_key.revoked" | "api_key.updated" | "balance.updated" | "balance_transaction.created" | "balance_transaction.updated" | "bundle.archived" | "bundle.created" | "bundle.updated" | "category.created" | "category.deleted" | "category.updated" | "checkout_session.closed" | "checkout_session.created" | "checkout_session.expired" | "checkout_session.invalidated" | "checkout_session.paid" | "checkout_session.partially_paid" | "checkout_session.placed" | "checkout_session.updated" | "credit_note.balance_updated" | "credit_note.created" | "credit_note.issued" | "credit_note.updated" | "credit_note.voided" | "credit_note_allocation.created" | "credit_note_allocation.reversed" | "custom_domain.archived" | "custom_domain.updated" | "customer.created" | "customer.deleted" | "customer.updated" | "customer_deletion_request.completed" | "customer_deletion_request.created" | "customer_deletion_request.failed" | "customer_deletion_request.processing" | "customer_deletion_request.rejected" | "customer_email_preferences.updated" | "delivery_location_set.archived" | "delivery_location_set.created" | "delivery_location_set.updated" | "delivery_method.activated" | "delivery_method.archived" | "delivery_method.created" | "delivery_method.deactivated" | "delivery_method.updated" | "delivery_profile.archived" | "delivery_profile.created" | "delivery_profile.updated" | "delivery_rate_callback.activated" | "delivery_rate_callback.archived" | "delivery_rate_callback.created" | "delivery_rate_callback.deactivated" | "delivery_rate_callback.updated" | "delivery_revocation.created" | "delivery_selection.committed" | "delivery_zone.archived" | "delivery_zone.created" | "delivery_zone.updated" | "dispute.created" | "dispute.inquiry_closed" | "dispute.lost" | "dispute.needs_response" | "dispute.prevented" | "dispute.updated" | "dispute.won" | "environment_grant.created" | "environment_grant.revoked" | "environment_grant.updated" | "fraud_warning.created" | "fraud_warning.updated" | "fulfillment.canceled" | "fulfillment.completed" | "fulfillment.created" | "fulfillment.failed" | "fulfillment.updated" | "fulfillment_event.created" | "gift_card.created" | "gift_card.updated" | "gift_card_import_allowance.canceled" | "gift_card_import_allowance.created" | "gift_card_import_allowance.expired" | "gift_card_import_allowance.used_up" | "gift_card_load.created" | "gift_card_load.updated" | "gift_card_notification.created" | "gift_card_notification.updated" | "gift_card_redemption.created" | "gift_card_redemption.updated" | "gift_card_transaction.created" | "import.canceled" | "import.completed" | "inventory_count.applied" | "inventory_count.updated" | "inventory_level.shortage_detected" | "inventory_level.updated" | "inventory_receipt.created" | "inventory_reservation.action_required" | "inventory_reservation.at_risk" | "inventory_reservation.closed" | "inventory_reservation.committed" | "inventory_reservation.consumed" | "inventory_reservation.created" | "inventory_reservation.hold_expired" | "inventory_reservation.released" | "inventory_reservation.updated" | "inventory_transfer.closed" | "inventory_transfer.departed" | "inventory_transfer.lost" | "inventory_transfer.received" | "inventory_transfer.returned" | "inventory_transfer.updated" | "invoice.collection_block_resolved" | "invoice.collection_blocked" | "invoice.created" | "invoice.credited" | "invoice.issue_failed" | "invoice.issued" | "invoice.late_fee_assessed" | "invoice.late_fee_due" | "invoice.late_fee_waived" | "invoice.marked_uncollectible" | "invoice.overdue" | "invoice.paid" | "invoice.partially_paid" | "invoice.partially_refunded" | "invoice.payment_requested" | "invoice.refunded" | "invoice.reminder_due" | "invoice.reopened" | "invoice.sent" | "invoice.updated" | "invoice.voided" | "invoice_delivery_attempt.failed" | "invoice_delivery_attempt.sent" | "invoice_delivery_attempt.suppressed" | "invoice_manual_payment.created" | "invoice_manual_payment.reversed" | "invoice_payment_attempt.canceled" | "invoice_payment_attempt.expired" | "invoice_payment_attempt.failed" | "invoice_payment_attempt.processing" | "invoice_payment_attempt.succeeded" | "license_key.created" | "license_key.disabled" | "license_key.expired" | "license_key.updated" | "license_key_activation.created" | "license_key_activation.released" | "license_key_pool.archived" | "license_key_pool.created" | "license_key_pool.low_stock" | "license_key_pool.out_of_stock" | "license_key_pool.updated" | "loyalty_account.archived" | "loyalty_account.created" | "loyalty_account.updated" | "loyalty_program.archived" | "loyalty_program.created" | "loyalty_program.updated" | "loyalty_reward.archived" | "loyalty_reward.created" | "loyalty_reward.updated" | "loyalty_transaction.created" | "merchant.readiness_updated" | "merchant.updated" | "merchant_billing_balance.updated" | "merchant_billing_invoice.issued" | "merchant_billing_invoice.updated" | "modifier_group.archived" | "modifier_group.created" | "modifier_group.updated" | "modifier_set.archived" | "modifier_set.created" | "modifier_set.updated" | "order.closed" | "order.created" | "order.inventory_exception_created" | "order.inventory_exception_resolved" | "order.paid" | "order.partially_paid" | "order.partially_refunded" | "order.placed_on_account" | "order.refunded" | "order.updated" | "order_edit.canceled" | "order_edit.completed" | "order_edit.created" | "order_edit.updated" | "package.created" | "package.updated" | "partner_app.platform_approved" | "partner_app.platform_limited" | "partner_app.platform_rejected" | "partner_app.updated" | "partner_app_install.created" | "partner_app_install.permissions_updated" | "partner_app_install.revoked" | "partner_app_install.updated" | "payment_intent.authorization_expiring" | "payment_intent.canceled" | "payment_intent.created" | "payment_intent.expired" | "payment_intent.fulfillment_hold_updated" | "payment_intent.payment_failed" | "payment_intent.processing" | "payment_intent.requires_action" | "payment_intent.requires_capture" | "payment_intent.succeeded" | "payment_intent.updated" | "payment_link.created" | "payment_link.updated" | "payment_method.activated" | "payment_method.archived" | "payment_method.failed" | "payment_method.updated" | "payment_review.closed" | "payment_review.opened" | "payment_review.reopened" | "payment_split.canceled" | "payment_split.created" | "payment_split.failed" | "payment_split.succeeded" | "payment_split.updated" | "payout.canceled" | "payout.created" | "payout.failed" | "payout.reversed" | "payout.succeeded" | "payout.updated" | "payout_destination.archived" | "payout_destination.created" | "payout_destination.disabled" | "payout_destination.updated" | "payout_settings.updated" | "platform_fee.canceled" | "platform_fee.created" | "platform_fee.succeeded" | "platform_fee.updated" | "platform_fee_payout.created" | "platform_fee_payout.failed" | "platform_fee_payout.succeeded" | "price_list.archived" | "price_list.created" | "price_list.updated" | "product.archived" | "product.created" | "product.updated" | "product_variant.archived" | "product_variant.created" | "product_variant.updated" | "promotion.archived" | "promotion.created" | "promotion.updated" | "promotion_code.archived" | "promotion_code.created" | "promotion_code.updated" | "quote.accepted" | "quote.canceled" | "quote.changes_requested" | "quote.created" | "quote.declined" | "quote.expired" | "quote.sent" | "quote.updated" | "reader.archived" | "reader.created" | "reader.updated" | "refund.created" | "refund.failed" | "refund.partially_succeeded" | "refund.succeeded" | "refund.updated" | "report.failed" | "report.succeeded" | "return.canceled" | "return.completed" | "return.created" | "return.decision_recorded" | "return.reopened" | "return.updated" | "return_disposition.created" | "return_disposition.updated" | "return_inspection.acceptance_decided" | "return_inspection.created" | "return_inspection.superseded" | "return_receipt.created" | "return_receipt.superseded" | "return_receipt.verified" | "return_resolution.created" | "return_resolution.updated" | "shipment.created" | "shipment.updated" | "shop.archived" | "shop.created" | "shop.updated" | "subscription.activated" | "subscription.canceled" | "subscription.cancellation_scheduled" | "subscription.created" | "subscription.cycle_skipped" | "subscription.delivery_action_required" | "subscription.delivery_pause_upcoming" | "subscription.delivery_updated" | "subscription.dunning_exhausted" | "subscription.end_upcoming" | "subscription.past_due" | "subscription.paused" | "subscription.payment_succeeded" | "subscription.plan_change_canceled" | "subscription.plan_change_scheduled" | "subscription.plan_changed" | "subscription.reactivated" | "subscription.renewal_upcoming" | "subscription.resumed" | "subscription.trial_ending" | "subscription.updated" | "subscription_delivery_migration.completed" | "subscription_payment_retry.created" | "subscription_payment_retry.failed" | "subscription_payment_retry.succeeded" | "tax_calculation_callback.activated" | "tax_calculation_callback.archived" | "tax_calculation_callback.created" | "tax_calculation_callback.deactivated" | "tax_calculation_callback.updated" | "tax_connection.updated" | "test_clock.advancing" | "test_clock.archived" | "test_clock.created" | "test_clock.failed" | "test_clock.ready" | "ticket.checked_in" | "ticket.created" | "ticket.updated" | "ticket.voided")[];
   /** Filter by affected resource type. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. */
-  resource_type?: ("api_key" | "balance" | "balance_transaction" | "bundle" | "category" | "checkout_session" | "credit_note" | "credit_note_allocation" | "custom_domain" | "customer" | "customer_deletion_request" | "customer_email_preferences" | "delivery_location_set" | "delivery_method" | "delivery_profile" | "delivery_rate_callback" | "delivery_revocation" | "delivery_selection" | "delivery_zone" | "dispute" | "environment_grant" | "fraud_warning" | "fulfillment" | "fulfillment_event" | "gift_card" | "gift_card_import_allowance" | "gift_card_load" | "gift_card_notification" | "gift_card_redemption" | "gift_card_transaction" | "import" | "inventory_count" | "inventory_level" | "inventory_receipt" | "inventory_reservation" | "inventory_transfer" | "invoice" | "invoice_delivery_attempt" | "invoice_manual_payment" | "invoice_payment_attempt" | "license_key" | "license_key_activation" | "license_key_pool" | "loyalty_account" | "loyalty_program" | "loyalty_reward" | "loyalty_transaction" | "merchant" | "merchant_billing_balance" | "merchant_billing_invoice" | "modifier_group" | "modifier_set" | "order" | "order_edit" | "package" | "partner_app" | "partner_app_install" | "payment_intent" | "payment_link" | "payment_method" | "payment_review" | "payment_split" | "payout" | "payout_destination" | "payout_settings" | "platform_fee" | "platform_fee_payout" | "price_list" | "product" | "product_variant" | "promotion" | "promotion_code" | "reader" | "refund" | "report" | "return" | "return_disposition" | "return_inspection" | "return_receipt" | "return_resolution" | "shipment" | "shop" | "subscription" | "subscription_delivery_migration" | "subscription_payment_retry" | "tax_calculation_callback" | "tax_connection" | "test_clock" | "ticket")[];
+  resource_type?: ("api_key" | "balance" | "balance_transaction" | "bundle" | "category" | "checkout_session" | "credit_note" | "credit_note_allocation" | "custom_domain" | "customer" | "customer_deletion_request" | "customer_email_preferences" | "delivery_location_set" | "delivery_method" | "delivery_profile" | "delivery_rate_callback" | "delivery_revocation" | "delivery_selection" | "delivery_zone" | "dispute" | "environment_grant" | "fraud_warning" | "fulfillment" | "fulfillment_event" | "gift_card" | "gift_card_import_allowance" | "gift_card_load" | "gift_card_notification" | "gift_card_redemption" | "gift_card_transaction" | "import" | "inventory_count" | "inventory_level" | "inventory_receipt" | "inventory_reservation" | "inventory_transfer" | "invoice" | "invoice_delivery_attempt" | "invoice_manual_payment" | "invoice_payment_attempt" | "license_key" | "license_key_activation" | "license_key_pool" | "loyalty_account" | "loyalty_program" | "loyalty_reward" | "loyalty_transaction" | "merchant" | "merchant_billing_balance" | "merchant_billing_invoice" | "modifier_group" | "modifier_set" | "order" | "order_edit" | "package" | "partner_app" | "partner_app_install" | "payment_intent" | "payment_link" | "payment_method" | "payment_review" | "payment_split" | "payout" | "payout_destination" | "payout_settings" | "platform_fee" | "platform_fee_payout" | "price_list" | "product" | "product_variant" | "promotion" | "promotion_code" | "quote" | "reader" | "refund" | "report" | "return" | "return_disposition" | "return_inspection" | "return_receipt" | "return_resolution" | "shipment" | "shop" | "subscription" | "subscription_delivery_migration" | "subscription_payment_retry" | "tax_calculation_callback" | "tax_connection" | "test_clock" | "ticket")[];
   /** Filter by affected resource ID. */
   resource_id?: string;
   /** Filter by API request log ID associated with the event. */
@@ -64053,7 +65856,7 @@ export interface WebhookEventsListParams {
 
 export interface WebhookEventsStreamParams {
   /** Filter by canonical merchant webhook event type. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. */
-  event_type?: ("api_key.created" | "api_key.revoked" | "api_key.updated" | "balance.updated" | "balance_transaction.created" | "balance_transaction.updated" | "bundle.archived" | "bundle.created" | "bundle.updated" | "category.created" | "category.deleted" | "category.updated" | "checkout_session.closed" | "checkout_session.created" | "checkout_session.expired" | "checkout_session.invalidated" | "checkout_session.paid" | "checkout_session.partially_paid" | "checkout_session.placed" | "checkout_session.updated" | "credit_note.balance_updated" | "credit_note.created" | "credit_note.issued" | "credit_note.updated" | "credit_note.voided" | "credit_note_allocation.created" | "credit_note_allocation.reversed" | "custom_domain.archived" | "custom_domain.updated" | "customer.created" | "customer.deleted" | "customer.updated" | "customer_deletion_request.completed" | "customer_deletion_request.created" | "customer_deletion_request.failed" | "customer_deletion_request.processing" | "customer_deletion_request.rejected" | "customer_email_preferences.updated" | "delivery_location_set.archived" | "delivery_location_set.created" | "delivery_location_set.updated" | "delivery_method.activated" | "delivery_method.archived" | "delivery_method.created" | "delivery_method.deactivated" | "delivery_method.updated" | "delivery_profile.archived" | "delivery_profile.created" | "delivery_profile.updated" | "delivery_rate_callback.activated" | "delivery_rate_callback.archived" | "delivery_rate_callback.created" | "delivery_rate_callback.deactivated" | "delivery_rate_callback.updated" | "delivery_revocation.created" | "delivery_selection.committed" | "delivery_zone.archived" | "delivery_zone.created" | "delivery_zone.updated" | "dispute.created" | "dispute.inquiry_closed" | "dispute.lost" | "dispute.needs_response" | "dispute.prevented" | "dispute.updated" | "dispute.won" | "fraud_warning.created" | "fraud_warning.updated" | "fulfillment.canceled" | "fulfillment.completed" | "fulfillment.created" | "fulfillment.failed" | "fulfillment.updated" | "fulfillment_event.created" | "gift_card.created" | "gift_card.updated" | "gift_card_import_allowance.canceled" | "gift_card_import_allowance.created" | "gift_card_import_allowance.expired" | "gift_card_import_allowance.used_up" | "gift_card_load.created" | "gift_card_load.updated" | "gift_card_notification.created" | "gift_card_notification.updated" | "gift_card_redemption.created" | "gift_card_redemption.updated" | "gift_card_transaction.created" | "import.canceled" | "import.completed" | "inventory_count.applied" | "inventory_count.updated" | "inventory_level.shortage_detected" | "inventory_level.updated" | "inventory_receipt.created" | "inventory_reservation.action_required" | "inventory_reservation.at_risk" | "inventory_reservation.closed" | "inventory_reservation.committed" | "inventory_reservation.consumed" | "inventory_reservation.created" | "inventory_reservation.hold_expired" | "inventory_reservation.released" | "inventory_reservation.updated" | "inventory_transfer.closed" | "inventory_transfer.departed" | "inventory_transfer.lost" | "inventory_transfer.received" | "inventory_transfer.returned" | "inventory_transfer.updated" | "invoice.collection_block_resolved" | "invoice.collection_blocked" | "invoice.created" | "invoice.credited" | "invoice.issue_failed" | "invoice.issued" | "invoice.late_fee_assessed" | "invoice.late_fee_due" | "invoice.late_fee_waived" | "invoice.marked_uncollectible" | "invoice.overdue" | "invoice.paid" | "invoice.partially_paid" | "invoice.partially_refunded" | "invoice.refunded" | "invoice.reminder_due" | "invoice.reopened" | "invoice.sent" | "invoice.updated" | "invoice.voided" | "invoice_delivery_attempt.failed" | "invoice_delivery_attempt.sent" | "invoice_delivery_attempt.suppressed" | "invoice_manual_payment.created" | "invoice_manual_payment.reversed" | "invoice_payment_attempt.canceled" | "invoice_payment_attempt.expired" | "invoice_payment_attempt.failed" | "invoice_payment_attempt.processing" | "invoice_payment_attempt.succeeded" | "license_key.created" | "license_key.disabled" | "license_key.expired" | "license_key.updated" | "license_key_activation.created" | "license_key_activation.released" | "license_key_pool.archived" | "license_key_pool.created" | "license_key_pool.low_stock" | "license_key_pool.out_of_stock" | "license_key_pool.updated" | "loyalty_account.archived" | "loyalty_account.created" | "loyalty_account.updated" | "loyalty_program.archived" | "loyalty_program.created" | "loyalty_program.updated" | "loyalty_reward.archived" | "loyalty_reward.created" | "loyalty_reward.updated" | "loyalty_transaction.created" | "merchant.readiness_updated" | "merchant.updated" | "merchant_billing_balance.updated" | "merchant_billing_invoice.issued" | "merchant_billing_invoice.updated" | "modifier_group.archived" | "modifier_group.created" | "modifier_group.updated" | "modifier_set.archived" | "modifier_set.created" | "modifier_set.updated" | "order.closed" | "order.created" | "order.inventory_exception_created" | "order.inventory_exception_resolved" | "order.paid" | "order.partially_paid" | "order.partially_refunded" | "order.placed_on_account" | "order.refunded" | "order.updated" | "order_edit.canceled" | "order_edit.completed" | "order_edit.created" | "order_edit.updated" | "package.created" | "package.updated" | "partner_app.platform_approved" | "partner_app.platform_limited" | "partner_app.platform_rejected" | "partner_app.updated" | "payment_intent.authorization_expiring" | "payment_intent.canceled" | "payment_intent.created" | "payment_intent.expired" | "payment_intent.fulfillment_hold_updated" | "payment_intent.payment_failed" | "payment_intent.processing" | "payment_intent.requires_action" | "payment_intent.requires_capture" | "payment_intent.succeeded" | "payment_intent.updated" | "payment_link.created" | "payment_link.updated" | "payment_method.activated" | "payment_method.archived" | "payment_method.failed" | "payment_method.updated" | "payment_review.closed" | "payment_review.opened" | "payment_review.reopened" | "payment_split.canceled" | "payment_split.created" | "payment_split.failed" | "payment_split.succeeded" | "payment_split.updated" | "payout.canceled" | "payout.created" | "payout.failed" | "payout.reversed" | "payout.succeeded" | "payout.updated" | "payout_destination.archived" | "payout_destination.created" | "payout_destination.disabled" | "payout_destination.updated" | "payout_settings.updated" | "platform_fee.canceled" | "platform_fee.created" | "platform_fee.succeeded" | "platform_fee.updated" | "platform_fee_payout.created" | "platform_fee_payout.failed" | "platform_fee_payout.succeeded" | "price_list.archived" | "price_list.created" | "price_list.updated" | "product.archived" | "product.created" | "product.updated" | "product_variant.archived" | "product_variant.created" | "product_variant.updated" | "promotion.archived" | "promotion.created" | "promotion.updated" | "promotion_code.archived" | "promotion_code.created" | "promotion_code.updated" | "reader.archived" | "reader.created" | "reader.updated" | "refund.created" | "refund.failed" | "refund.partially_succeeded" | "refund.succeeded" | "refund.updated" | "report.failed" | "report.succeeded" | "return.canceled" | "return.completed" | "return.created" | "return.decision_recorded" | "return.reopened" | "return.updated" | "return_disposition.created" | "return_disposition.updated" | "return_inspection.acceptance_decided" | "return_inspection.created" | "return_inspection.superseded" | "return_receipt.created" | "return_receipt.superseded" | "return_receipt.verified" | "return_resolution.created" | "return_resolution.updated" | "shipment.created" | "shipment.updated" | "shop.archived" | "shop.created" | "shop.updated" | "subscription.activated" | "subscription.canceled" | "subscription.cancellation_scheduled" | "subscription.created" | "subscription.cycle_skipped" | "subscription.delivery_action_required" | "subscription.delivery_pause_upcoming" | "subscription.delivery_updated" | "subscription.dunning_exhausted" | "subscription.end_upcoming" | "subscription.past_due" | "subscription.paused" | "subscription.payment_succeeded" | "subscription.plan_change_canceled" | "subscription.plan_change_scheduled" | "subscription.plan_changed" | "subscription.reactivated" | "subscription.renewal_upcoming" | "subscription.resumed" | "subscription.trial_ending" | "subscription.updated" | "subscription_delivery_migration.completed" | "subscription_payment_retry.created" | "subscription_payment_retry.failed" | "subscription_payment_retry.succeeded" | "tax_calculation_callback.activated" | "tax_calculation_callback.archived" | "tax_calculation_callback.created" | "tax_calculation_callback.deactivated" | "tax_calculation_callback.updated" | "tax_connection.updated" | "test_clock.advancing" | "test_clock.archived" | "test_clock.created" | "test_clock.failed" | "test_clock.ready" | "ticket.checked_in" | "ticket.created" | "ticket.updated" | "ticket.voided")[];
+  event_type?: ("api_key.created" | "api_key.revoked" | "api_key.updated" | "balance.updated" | "balance_transaction.created" | "balance_transaction.updated" | "bundle.archived" | "bundle.created" | "bundle.updated" | "category.created" | "category.deleted" | "category.updated" | "checkout_session.closed" | "checkout_session.created" | "checkout_session.expired" | "checkout_session.invalidated" | "checkout_session.paid" | "checkout_session.partially_paid" | "checkout_session.placed" | "checkout_session.updated" | "credit_note.balance_updated" | "credit_note.created" | "credit_note.issued" | "credit_note.updated" | "credit_note.voided" | "credit_note_allocation.created" | "credit_note_allocation.reversed" | "custom_domain.archived" | "custom_domain.updated" | "customer.created" | "customer.deleted" | "customer.updated" | "customer_deletion_request.completed" | "customer_deletion_request.created" | "customer_deletion_request.failed" | "customer_deletion_request.processing" | "customer_deletion_request.rejected" | "customer_email_preferences.updated" | "delivery_location_set.archived" | "delivery_location_set.created" | "delivery_location_set.updated" | "delivery_method.activated" | "delivery_method.archived" | "delivery_method.created" | "delivery_method.deactivated" | "delivery_method.updated" | "delivery_profile.archived" | "delivery_profile.created" | "delivery_profile.updated" | "delivery_rate_callback.activated" | "delivery_rate_callback.archived" | "delivery_rate_callback.created" | "delivery_rate_callback.deactivated" | "delivery_rate_callback.updated" | "delivery_revocation.created" | "delivery_selection.committed" | "delivery_zone.archived" | "delivery_zone.created" | "delivery_zone.updated" | "dispute.created" | "dispute.inquiry_closed" | "dispute.lost" | "dispute.needs_response" | "dispute.prevented" | "dispute.updated" | "dispute.won" | "fraud_warning.created" | "fraud_warning.updated" | "fulfillment.canceled" | "fulfillment.completed" | "fulfillment.created" | "fulfillment.failed" | "fulfillment.updated" | "fulfillment_event.created" | "gift_card.created" | "gift_card.updated" | "gift_card_import_allowance.canceled" | "gift_card_import_allowance.created" | "gift_card_import_allowance.expired" | "gift_card_import_allowance.used_up" | "gift_card_load.created" | "gift_card_load.updated" | "gift_card_notification.created" | "gift_card_notification.updated" | "gift_card_redemption.created" | "gift_card_redemption.updated" | "gift_card_transaction.created" | "import.canceled" | "import.completed" | "inventory_count.applied" | "inventory_count.updated" | "inventory_level.shortage_detected" | "inventory_level.updated" | "inventory_receipt.created" | "inventory_reservation.action_required" | "inventory_reservation.at_risk" | "inventory_reservation.closed" | "inventory_reservation.committed" | "inventory_reservation.consumed" | "inventory_reservation.created" | "inventory_reservation.hold_expired" | "inventory_reservation.released" | "inventory_reservation.updated" | "inventory_transfer.closed" | "inventory_transfer.departed" | "inventory_transfer.lost" | "inventory_transfer.received" | "inventory_transfer.returned" | "inventory_transfer.updated" | "invoice.collection_block_resolved" | "invoice.collection_blocked" | "invoice.created" | "invoice.credited" | "invoice.issue_failed" | "invoice.issued" | "invoice.late_fee_assessed" | "invoice.late_fee_due" | "invoice.late_fee_waived" | "invoice.marked_uncollectible" | "invoice.overdue" | "invoice.paid" | "invoice.partially_paid" | "invoice.partially_refunded" | "invoice.payment_requested" | "invoice.refunded" | "invoice.reminder_due" | "invoice.reopened" | "invoice.sent" | "invoice.updated" | "invoice.voided" | "invoice_delivery_attempt.failed" | "invoice_delivery_attempt.sent" | "invoice_delivery_attempt.suppressed" | "invoice_manual_payment.created" | "invoice_manual_payment.reversed" | "invoice_payment_attempt.canceled" | "invoice_payment_attempt.expired" | "invoice_payment_attempt.failed" | "invoice_payment_attempt.processing" | "invoice_payment_attempt.succeeded" | "license_key.created" | "license_key.disabled" | "license_key.expired" | "license_key.updated" | "license_key_activation.created" | "license_key_activation.released" | "license_key_pool.archived" | "license_key_pool.created" | "license_key_pool.low_stock" | "license_key_pool.out_of_stock" | "license_key_pool.updated" | "loyalty_account.archived" | "loyalty_account.created" | "loyalty_account.updated" | "loyalty_program.archived" | "loyalty_program.created" | "loyalty_program.updated" | "loyalty_reward.archived" | "loyalty_reward.created" | "loyalty_reward.updated" | "loyalty_transaction.created" | "merchant.readiness_updated" | "merchant.updated" | "merchant_billing_balance.updated" | "merchant_billing_invoice.issued" | "merchant_billing_invoice.updated" | "modifier_group.archived" | "modifier_group.created" | "modifier_group.updated" | "modifier_set.archived" | "modifier_set.created" | "modifier_set.updated" | "order.closed" | "order.created" | "order.inventory_exception_created" | "order.inventory_exception_resolved" | "order.paid" | "order.partially_paid" | "order.partially_refunded" | "order.placed_on_account" | "order.refunded" | "order.updated" | "order_edit.canceled" | "order_edit.completed" | "order_edit.created" | "order_edit.updated" | "package.created" | "package.updated" | "partner_app.platform_approved" | "partner_app.platform_limited" | "partner_app.platform_rejected" | "partner_app.updated" | "payment_intent.authorization_expiring" | "payment_intent.canceled" | "payment_intent.created" | "payment_intent.expired" | "payment_intent.fulfillment_hold_updated" | "payment_intent.payment_failed" | "payment_intent.processing" | "payment_intent.requires_action" | "payment_intent.requires_capture" | "payment_intent.succeeded" | "payment_intent.updated" | "payment_link.created" | "payment_link.updated" | "payment_method.activated" | "payment_method.archived" | "payment_method.failed" | "payment_method.updated" | "payment_review.closed" | "payment_review.opened" | "payment_review.reopened" | "payment_split.canceled" | "payment_split.created" | "payment_split.failed" | "payment_split.succeeded" | "payment_split.updated" | "payout.canceled" | "payout.created" | "payout.failed" | "payout.reversed" | "payout.succeeded" | "payout.updated" | "payout_destination.archived" | "payout_destination.created" | "payout_destination.disabled" | "payout_destination.updated" | "payout_settings.updated" | "platform_fee.canceled" | "platform_fee.created" | "platform_fee.succeeded" | "platform_fee.updated" | "platform_fee_payout.created" | "platform_fee_payout.failed" | "platform_fee_payout.succeeded" | "price_list.archived" | "price_list.created" | "price_list.updated" | "product.archived" | "product.created" | "product.updated" | "product_variant.archived" | "product_variant.created" | "product_variant.updated" | "promotion.archived" | "promotion.created" | "promotion.updated" | "promotion_code.archived" | "promotion_code.created" | "promotion_code.updated" | "quote.accepted" | "quote.canceled" | "quote.changes_requested" | "quote.created" | "quote.declined" | "quote.expired" | "quote.sent" | "quote.updated" | "reader.archived" | "reader.created" | "reader.updated" | "refund.created" | "refund.failed" | "refund.partially_succeeded" | "refund.succeeded" | "refund.updated" | "report.failed" | "report.succeeded" | "return.canceled" | "return.completed" | "return.created" | "return.decision_recorded" | "return.reopened" | "return.updated" | "return_disposition.created" | "return_disposition.updated" | "return_inspection.acceptance_decided" | "return_inspection.created" | "return_inspection.superseded" | "return_receipt.created" | "return_receipt.superseded" | "return_receipt.verified" | "return_resolution.created" | "return_resolution.updated" | "shipment.created" | "shipment.updated" | "shop.archived" | "shop.created" | "shop.updated" | "subscription.activated" | "subscription.canceled" | "subscription.cancellation_scheduled" | "subscription.created" | "subscription.cycle_skipped" | "subscription.delivery_action_required" | "subscription.delivery_pause_upcoming" | "subscription.delivery_updated" | "subscription.dunning_exhausted" | "subscription.end_upcoming" | "subscription.past_due" | "subscription.paused" | "subscription.payment_succeeded" | "subscription.plan_change_canceled" | "subscription.plan_change_scheduled" | "subscription.plan_changed" | "subscription.reactivated" | "subscription.renewal_upcoming" | "subscription.resumed" | "subscription.trial_ending" | "subscription.updated" | "subscription_delivery_migration.completed" | "subscription_payment_retry.created" | "subscription_payment_retry.failed" | "subscription_payment_retry.succeeded" | "tax_calculation_callback.activated" | "tax_calculation_callback.archived" | "tax_calculation_callback.created" | "tax_calculation_callback.deactivated" | "tax_calculation_callback.updated" | "tax_connection.updated" | "test_clock.advancing" | "test_clock.archived" | "test_clock.created" | "test_clock.failed" | "test_clock.ready" | "ticket.checked_in" | "ticket.created" | "ticket.updated" | "ticket.voided")[];
   /** Filter by whether the event is synthetic: true returns only synthetic test events, false excludes them. Omit to return all events. */
   test?: boolean;
   /** Webhook event ID to resume after. Last-Event-ID is preferred when reconnecting. */
@@ -64827,6 +66630,14 @@ export interface WebhookEventMap {
     /** Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events. */
     previous_attributes?: Previous<WebhookInvoice>;
   };
+  "invoice.payment_requested": {
+    /** The payment schedule entry this notice concerns. Omitted for invoices without a payment schedule. */
+    invoice_schedule_entry_id?: string;
+    /** The resource snapshot, without expansions. Webhooks omit these fields: `public_url`. */
+    object: WebhookInvoice;
+    /** Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events. */
+    previous_attributes?: Previous<WebhookInvoice>;
+  };
   "invoice.refunded": {
     /** The resource snapshot, without expansions. Webhooks omit these fields: `public_url`. */
     object: WebhookInvoice;
@@ -65530,6 +67341,52 @@ export interface WebhookEventMap {
     object: WebhookPromotionCode;
     /** Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events. */
     previous_attributes?: Previous<WebhookPromotionCode>;
+  };
+  "quote.accepted": {
+    /** The resource snapshot, without expansions. Quote webhooks omit `public_url`. */
+    object: Quote;
+    /** Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events. */
+    previous_attributes?: Previous<Quote>;
+  };
+  "quote.canceled": {
+    /** The resource snapshot, without expansions. Quote webhooks omit `public_url`. */
+    object: Quote;
+    /** Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events. */
+    previous_attributes?: Previous<Quote>;
+  };
+  "quote.changes_requested": {
+    /** The resource snapshot, without expansions. Quote webhooks omit `public_url`. */
+    object: Quote;
+    /** Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events. */
+    previous_attributes?: Previous<Quote>;
+  };
+  "quote.created": {
+    /** The resource snapshot, without expansions. Quote webhooks omit `public_url`. */
+    object: Quote;
+  };
+  "quote.declined": {
+    /** The resource snapshot, without expansions. Quote webhooks omit `public_url`. */
+    object: Quote;
+    /** Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events. */
+    previous_attributes?: Previous<Quote>;
+  };
+  "quote.expired": {
+    /** The resource snapshot, without expansions. Quote webhooks omit `public_url`. */
+    object: Quote;
+    /** Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events. */
+    previous_attributes?: Previous<Quote>;
+  };
+  "quote.sent": {
+    /** The resource snapshot, without expansions. Quote webhooks omit `public_url`. */
+    object: Quote;
+    /** Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events. */
+    previous_attributes?: Previous<Quote>;
+  };
+  "quote.updated": {
+    /** The resource snapshot, without expansions. Quote webhooks omit `public_url`. */
+    object: Quote;
+    /** Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events. */
+    previous_attributes?: Previous<Quote>;
   };
   "reader.archived": {
     /** The resource snapshot, without expansions. Webhooks omit these fields: `active_payment_intent_id`. */
@@ -66417,6 +68274,7 @@ export const operations = {
     cancelPaymentAttempt: operation("POST /v1/invoices/{invoice_id}/payment-attempts/{invoice_payment_attempt_id}/cancel", {"key":"optional"}),
     getPDF: operation("GET /v1/invoices/{invoice_id}/pdf", {"result":"blob"}),
     regeneratePublicLink: operation("POST /v1/invoices/{invoice_id}/regenerate-public-link", {"key":"optional","body":"json"}),
+    requestPayment: operation("POST /v1/invoices/{invoice_id}/request-payment", {"key":"required","body":"json"}),
     sendReminder: operation("POST /v1/invoices/{invoice_id}/send-reminder", {"key":"optional"}),
     void: operation("POST /v1/invoices/{invoice_id}/void", {"key":"optional","body":"json"}),
   },
@@ -66542,6 +68400,11 @@ export const operations = {
     deletePaymentMethod: operation("DELETE /v1/me/payment-methods/{payment_method_id}", {"key":"optional"}),
     getPaymentMethod: operation("GET /v1/me/payment-methods/{payment_method_id}"),
     createPricePreview: operation("POST /v1/me/price-previews", {"body":"json","bodyRequired":true}),
+    getQuote: operation("GET /v1/me/quotes/{quote_id}"),
+    acceptQuote: operation("POST /v1/me/quotes/{quote_id}/accept", {"key":"required","body":"json","bodyRequired":true}),
+    declineQuote: operation("POST /v1/me/quotes/{quote_id}/decline", {"key":"optional","body":"json"}),
+    getQuotePDF: operation("GET /v1/me/quotes/{quote_id}/pdf", {"result":"blob"}),
+    requestQuoteChanges: operation("POST /v1/me/quotes/{quote_id}/request-changes", {"key":"optional","body":"json","bodyRequired":true}),
     listRefunds: operation("GET /v1/me/refunds", {"result":"page"}),
     getRefund: operation("GET /v1/me/refunds/{refund_id}"),
     listRememberedBuyers: operation("GET /v1/me/remembered-buyers"),
@@ -66835,6 +68698,18 @@ export const operations = {
     delete: operation("DELETE /v1/promotions/{promotion_id}", {"key":"optional"}),
     get: operation("GET /v1/promotions/{promotion_id}"),
     update: operation("PATCH /v1/promotions/{promotion_id}", {"key":"optional","body":"json","bodyRequired":true}),
+  },
+  quotes: {
+    list: operation("GET /v1/quotes", {"result":"page"}),
+    create: operation("POST /v1/quotes", {"key":"optional","body":"json","bodyRequired":true}),
+    get: operation("GET /v1/quotes/{quote_id}"),
+    update: operation("PATCH /v1/quotes/{quote_id}", {"key":"optional","body":"json","bodyRequired":true}),
+    accept: operation("POST /v1/quotes/{quote_id}/accept", {"key":"required","body":"json","bodyRequired":true}),
+    cancel: operation("POST /v1/quotes/{quote_id}/cancel", {"key":"optional","body":"json"}),
+    decline: operation("POST /v1/quotes/{quote_id}/decline", {"key":"optional","body":"json"}),
+    getPDF: operation("GET /v1/quotes/{quote_id}/pdf", {"result":"blob"}),
+    requestChanges: operation("POST /v1/quotes/{quote_id}/request-changes", {"key":"optional","body":"json","bodyRequired":true}),
+    send: operation("POST /v1/quotes/{quote_id}/send", {"key":"optional","body":"json"}),
   },
   readers: {
     list: operation("GET /v1/readers", {"result":"page"}),
@@ -67210,6 +69085,7 @@ export class Flint extends Client<WebhookEvent> {
   declare readonly products: ProductsResource;
   declare readonly promotionCodes: PromotionCodesResource;
   declare readonly promotions: PromotionsResource;
+  declare readonly quotes: QuotesResource;
   declare readonly readers: ReadersResource;
   declare readonly refundPreviews: RefundPreviewsResource;
   declare readonly refunds: RefundsResource;
@@ -67249,9 +69125,9 @@ export class Flint extends Client<WebhookEvent> {
 }
 export default Flint;
 bind(Flint.prototype, operations);
-const eventNames = {"api_key":["created","revoked","updated"],"balance":["updated"],"balance_transaction":["created","updated"],"bundle":["archived","created","updated"],"category":["created","deleted","updated"],"checkout_session":["closed","created","expired","invalidated","paid","partially_paid","placed","updated"],"credit_note":["balance_updated","created","issued","updated","voided"],"credit_note_allocation":["created","reversed"],"custom_domain":["archived","updated"],"customer":["created","deleted","updated"],"customer_deletion_request":["completed","created","failed","processing","rejected"],"customer_email_preferences":["updated"],"delivery_location_set":["archived","created","updated"],"delivery_method":["activated","archived","created","deactivated","updated"],"delivery_profile":["archived","created","updated"],"delivery_rate_callback":["activated","archived","created","deactivated","updated"],"delivery_revocation":["created"],"delivery_selection":["committed"],"delivery_zone":["archived","created","updated"],"dispute":["created","inquiry_closed","lost","needs_response","prevented","updated","won"],"fraud_warning":["created","updated"],"fulfillment":["canceled","completed","created","failed","updated"],"fulfillment_event":["created"],"gift_card":["created","updated"],"gift_card_import_allowance":["canceled","created","expired","used_up"],"gift_card_load":["created","updated"],"gift_card_notification":["created","updated"],"gift_card_redemption":["created","updated"],"gift_card_transaction":["created"],"import":["canceled","completed"],"inventory_count":["applied","updated"],"inventory_level":["shortage_detected","updated"],"inventory_receipt":["created"],"inventory_reservation":["action_required","at_risk","closed","committed","consumed","created","hold_expired","released","updated"],"inventory_transfer":["closed","departed","lost","received","returned","updated"],"invoice":["collection_block_resolved","collection_blocked","created","credited","issue_failed","issued","late_fee_assessed","late_fee_due","late_fee_waived","marked_uncollectible","overdue","paid","partially_paid","partially_refunded","refunded","reminder_due","reopened","sent","updated","voided"],"invoice_delivery_attempt":["failed","sent","suppressed"],"invoice_manual_payment":["created","reversed"],"invoice_payment_attempt":["canceled","expired","failed","processing","succeeded"],"license_key":["created","disabled","expired","updated"],"license_key_activation":["created","released"],"license_key_pool":["archived","created","low_stock","out_of_stock","updated"],"loyalty_account":["archived","created","updated"],"loyalty_program":["archived","created","updated"],"loyalty_reward":["archived","created","updated"],"loyalty_transaction":["created"],"merchant":["readiness_updated","updated"],"merchant_billing_balance":["updated"],"merchant_billing_invoice":["issued","updated"],"modifier_group":["archived","created","updated"],"modifier_set":["archived","created","updated"],"order":["closed","created","inventory_exception_created","inventory_exception_resolved","paid","partially_paid","partially_refunded","placed_on_account","refunded","updated"],"order_edit":["canceled","completed","created","updated"],"package":["created","updated"],"partner_app":["platform_approved","platform_limited","platform_rejected","updated"],"payment_intent":["authorization_expiring","canceled","created","expired","fulfillment_hold_updated","payment_failed","processing","requires_action","requires_capture","succeeded","updated"],"payment_link":["created","updated"],"payment_method":["activated","archived","failed","updated"],"payment_review":["closed","opened","reopened"],"payment_split":["canceled","created","failed","succeeded","updated"],"payout":["canceled","created","failed","reversed","succeeded","updated"],"payout_destination":["archived","created","disabled","updated"],"payout_settings":["updated"],"platform_fee":["canceled","created","succeeded","updated"],"platform_fee_payout":["created","failed","succeeded"],"price_list":["archived","created","updated"],"product":["archived","created","updated"],"product_variant":["archived","created","updated"],"promotion":["archived","created","updated"],"promotion_code":["archived","created","updated"],"reader":["archived","created","updated"],"refund":["created","failed","partially_succeeded","succeeded","updated"],"report":["failed","succeeded"],"return":["canceled","completed","created","decision_recorded","reopened","updated"],"return_disposition":["created","updated"],"return_inspection":["acceptance_decided","created","superseded"],"return_receipt":["created","superseded","verified"],"return_resolution":["created","updated"],"shipment":["created","updated"],"shop":["archived","created","updated"],"subscription":["activated","canceled","cancellation_scheduled","created","cycle_skipped","delivery_action_required","delivery_pause_upcoming","delivery_updated","dunning_exhausted","end_upcoming","past_due","paused","payment_succeeded","plan_change_canceled","plan_change_scheduled","plan_changed","reactivated","renewal_upcoming","resumed","trial_ending","updated"],"subscription_delivery_migration":["completed"],"subscription_payment_retry":["created","failed","succeeded"],"tax_calculation_callback":["activated","archived","created","deactivated","updated"],"tax_connection":["updated"],"test_clock":["advancing","archived","created","failed","ready"],"ticket":["checked_in","created","updated","voided"],"environment_grant":["created","revoked","updated"],"partner_app_install":["created","permissions_updated","revoked","updated"]};
+const eventNames = {"api_key":["created","revoked","updated"],"balance":["updated"],"balance_transaction":["created","updated"],"bundle":["archived","created","updated"],"category":["created","deleted","updated"],"checkout_session":["closed","created","expired","invalidated","paid","partially_paid","placed","updated"],"credit_note":["balance_updated","created","issued","updated","voided"],"credit_note_allocation":["created","reversed"],"custom_domain":["archived","updated"],"customer":["created","deleted","updated"],"customer_deletion_request":["completed","created","failed","processing","rejected"],"customer_email_preferences":["updated"],"delivery_location_set":["archived","created","updated"],"delivery_method":["activated","archived","created","deactivated","updated"],"delivery_profile":["archived","created","updated"],"delivery_rate_callback":["activated","archived","created","deactivated","updated"],"delivery_revocation":["created"],"delivery_selection":["committed"],"delivery_zone":["archived","created","updated"],"dispute":["created","inquiry_closed","lost","needs_response","prevented","updated","won"],"fraud_warning":["created","updated"],"fulfillment":["canceled","completed","created","failed","updated"],"fulfillment_event":["created"],"gift_card":["created","updated"],"gift_card_import_allowance":["canceled","created","expired","used_up"],"gift_card_load":["created","updated"],"gift_card_notification":["created","updated"],"gift_card_redemption":["created","updated"],"gift_card_transaction":["created"],"import":["canceled","completed"],"inventory_count":["applied","updated"],"inventory_level":["shortage_detected","updated"],"inventory_receipt":["created"],"inventory_reservation":["action_required","at_risk","closed","committed","consumed","created","hold_expired","released","updated"],"inventory_transfer":["closed","departed","lost","received","returned","updated"],"invoice":["collection_block_resolved","collection_blocked","created","credited","issue_failed","issued","late_fee_assessed","late_fee_due","late_fee_waived","marked_uncollectible","overdue","paid","partially_paid","partially_refunded","payment_requested","refunded","reminder_due","reopened","sent","updated","voided"],"invoice_delivery_attempt":["failed","sent","suppressed"],"invoice_manual_payment":["created","reversed"],"invoice_payment_attempt":["canceled","expired","failed","processing","succeeded"],"license_key":["created","disabled","expired","updated"],"license_key_activation":["created","released"],"license_key_pool":["archived","created","low_stock","out_of_stock","updated"],"loyalty_account":["archived","created","updated"],"loyalty_program":["archived","created","updated"],"loyalty_reward":["archived","created","updated"],"loyalty_transaction":["created"],"merchant":["readiness_updated","updated"],"merchant_billing_balance":["updated"],"merchant_billing_invoice":["issued","updated"],"modifier_group":["archived","created","updated"],"modifier_set":["archived","created","updated"],"order":["closed","created","inventory_exception_created","inventory_exception_resolved","paid","partially_paid","partially_refunded","placed_on_account","refunded","updated"],"order_edit":["canceled","completed","created","updated"],"package":["created","updated"],"partner_app":["platform_approved","platform_limited","platform_rejected","updated"],"payment_intent":["authorization_expiring","canceled","created","expired","fulfillment_hold_updated","payment_failed","processing","requires_action","requires_capture","succeeded","updated"],"payment_link":["created","updated"],"payment_method":["activated","archived","failed","updated"],"payment_review":["closed","opened","reopened"],"payment_split":["canceled","created","failed","succeeded","updated"],"payout":["canceled","created","failed","reversed","succeeded","updated"],"payout_destination":["archived","created","disabled","updated"],"payout_settings":["updated"],"platform_fee":["canceled","created","succeeded","updated"],"platform_fee_payout":["created","failed","succeeded"],"price_list":["archived","created","updated"],"product":["archived","created","updated"],"product_variant":["archived","created","updated"],"promotion":["archived","created","updated"],"promotion_code":["archived","created","updated"],"quote":["accepted","canceled","changes_requested","created","declined","expired","sent","updated"],"reader":["archived","created","updated"],"refund":["created","failed","partially_succeeded","succeeded","updated"],"report":["failed","succeeded"],"return":["canceled","completed","created","decision_recorded","reopened","updated"],"return_disposition":["created","updated"],"return_inspection":["acceptance_decided","created","superseded"],"return_receipt":["created","superseded","verified"],"return_resolution":["created","updated"],"shipment":["created","updated"],"shop":["archived","created","updated"],"subscription":["activated","canceled","cancellation_scheduled","created","cycle_skipped","delivery_action_required","delivery_pause_upcoming","delivery_updated","dunning_exhausted","end_upcoming","past_due","paused","payment_succeeded","plan_change_canceled","plan_change_scheduled","plan_changed","reactivated","renewal_upcoming","resumed","trial_ending","updated"],"subscription_delivery_migration":["completed"],"subscription_payment_retry":["created","failed","succeeded"],"tax_calculation_callback":["activated","archived","created","deactivated","updated"],"tax_connection":["updated"],"test_clock":["advancing","archived","created","failed","ready"],"ticket":["checked_in","created","updated","voided"],"environment_grant":["created","revoked","updated"],"partner_app_install":["created","permissions_updated","revoked","updated"]};
 const eventChanges = {
   known: new Set(Object.entries(eventNames).flatMap(([resource, actions]) => actions.map(action => resource + "." + action))),
-  releases: {"2026-02-01":[],"2026-09-07":["balance_transaction.created","balance_transaction.updated","bundle.archived","bundle.created","bundle.updated","checkout_session.closed","checkout_session.created","checkout_session.expired","checkout_session.invalidated","checkout_session.paid","checkout_session.partially_paid","checkout_session.placed","checkout_session.updated","delivery_method.activated","delivery_method.archived","delivery_method.created","delivery_method.deactivated","delivery_method.updated","invoice.collection_block_resolved","invoice.collection_blocked","invoice.created","invoice.credited","invoice.issue_failed","invoice.issued","invoice.late_fee_assessed","invoice.late_fee_due","invoice.late_fee_waived","invoice.marked_uncollectible","invoice.overdue","invoice.paid","invoice.partially_paid","invoice.partially_refunded","invoice.refunded","invoice.reminder_due","invoice.reopened","invoice.sent","invoice.updated","invoice.voided","modifier_group.archived","modifier_group.created","modifier_group.updated","modifier_set.archived","modifier_set.created","modifier_set.updated","order.closed","order.created","order.inventory_exception_created","order.inventory_exception_resolved","order.paid","order.partially_paid","order.partially_refunded","order.placed_on_account","order.refunded","order.updated","payment_link.created","payment_link.updated","product.archived","product.created","product.updated","product_variant.archived","product_variant.created","product_variant.updated","subscription.activated","subscription.canceled","subscription.cancellation_scheduled","subscription.created","subscription.cycle_skipped","subscription.delivery_action_required","subscription.delivery_pause_upcoming","subscription.delivery_updated","subscription.dunning_exhausted","subscription.end_upcoming","subscription.past_due","subscription.paused","subscription.payment_succeeded","subscription.plan_change_canceled","subscription.plan_change_scheduled","subscription.plan_changed","subscription.reactivated","subscription.renewal_upcoming","subscription.resumed","subscription.trial_ending","subscription.updated"],"2026-12-14":[]},
+  releases: {"2026-02-01":[],"2026-09-07":["balance_transaction.created","balance_transaction.updated","bundle.archived","bundle.created","bundle.updated","checkout_session.closed","checkout_session.created","checkout_session.expired","checkout_session.invalidated","checkout_session.paid","checkout_session.partially_paid","checkout_session.placed","checkout_session.updated","delivery_method.activated","delivery_method.archived","delivery_method.created","delivery_method.deactivated","delivery_method.updated","invoice.collection_block_resolved","invoice.collection_blocked","invoice.created","invoice.credited","invoice.issue_failed","invoice.issued","invoice.late_fee_assessed","invoice.late_fee_due","invoice.late_fee_waived","invoice.marked_uncollectible","invoice.overdue","invoice.paid","invoice.partially_paid","invoice.partially_refunded","invoice.payment_requested","invoice.refunded","invoice.reminder_due","invoice.reopened","invoice.sent","invoice.updated","invoice.voided","modifier_group.archived","modifier_group.created","modifier_group.updated","modifier_set.archived","modifier_set.created","modifier_set.updated","order.closed","order.created","order.inventory_exception_created","order.inventory_exception_resolved","order.paid","order.partially_paid","order.partially_refunded","order.placed_on_account","order.refunded","order.updated","payment_link.created","payment_link.updated","product.archived","product.created","product.updated","product_variant.archived","product_variant.created","product_variant.updated","quote.accepted","quote.canceled","quote.changes_requested","quote.created","quote.declined","quote.expired","quote.sent","quote.updated","subscription.activated","subscription.canceled","subscription.cancellation_scheduled","subscription.created","subscription.cycle_skipped","subscription.delivery_action_required","subscription.delivery_pause_upcoming","subscription.delivery_updated","subscription.dunning_exhausted","subscription.end_upcoming","subscription.past_due","subscription.paused","subscription.payment_succeeded","subscription.plan_change_canceled","subscription.plan_change_scheduled","subscription.plan_changed","subscription.reactivated","subscription.renewal_upcoming","subscription.resumed","subscription.trial_ending","subscription.updated"],"2026-12-14":[]},
 };
 import type { FlintOptions } from "./types.js";

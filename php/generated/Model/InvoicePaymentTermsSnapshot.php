@@ -8,9 +8,9 @@ namespace Flint\Model;
 
 /**
  * @property-read \Flint\Model\InvoicePaymentTermCalculationDayOfMonth|\Flint\Model\InvoicePaymentTermCalculationDayOfNextMonth|\Flint\Model\InvoicePaymentTermCalculationDaysAfterMonthEnd|\Flint\Model\InvoicePaymentTermCalculationNetDays|\Flint\Model\InvoicePaymentTermCalculationOnReceipt $calculation Rule used to calculate the invoice's due date when it is issued.
- * @property-read string $invoice_payment_term_id ID of the payment term captured on this invoice.
+ * @property-read string $invoice_payment_term_id ID of the reusable payment term.
  * @property-read \Flint\Model\InvoiceLateFeePolicyFixed|\Flint\Model\InvoiceLateFeePolicyPercentage|null $late_fee_policy One-time late fee policy captured with this term. Absent when no late fee policy applies.
- * @property-read string $name Name of the payment term shown on invoices.
+ * @property-read string $name Name of the payment term shown to the buyer.
  * @property-read int $version Version of the invoice payment term captured in this snapshot.
  */
 class InvoicePaymentTermsSnapshot extends \Flint\FlintObject

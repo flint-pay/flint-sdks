@@ -455,33 +455,37 @@ namespace Flint\Service;
  * }
  * @phpstan-type InvoiceScheduleAmountSpecificationInput InvoiceScheduleAmountSpecificationFixedInput|InvoiceScheduleAmountSpecificationPercentageInput|InvoiceScheduleAmountSpecificationRemainingBalanceInput
  * @phpstan-type InvoiceScheduleDueWriteAtIssue array{
- *   due_date?: string, // Calendar due date in YYYY-MM-DD format in the invoice timezone (UTC when absent). Required for date and must be today or later. Not accepted for at_issue or invoice_due_date, which resolve when the invoice is issued.
+ *   due_date?: string, // Calendar due date in YYYY-MM-DD format in the invoice timezone (UTC when absent). Required for date and must be today or later. Accepted only for date.
  *   type: 'at_issue', // How the entry's due time is set.
  * }
  * @phpstan-type InvoiceScheduleDueWriteDate array{
- *   due_date: string, // Calendar due date in YYYY-MM-DD format in the invoice timezone (UTC when absent). Required for date and must be today or later. Not accepted for at_issue or invoice_due_date, which resolve when the invoice is issued.
+ *   due_date: string, // Calendar due date in YYYY-MM-DD format in the invoice timezone (UTC when absent). Required for date and must be today or later. Accepted only for date.
  *   type: 'date', // How the entry's due time is set.
  * }
  * @phpstan-type InvoiceScheduleDueWriteInvoiceDueDate array{
- *   due_date?: string, // Calendar due date in YYYY-MM-DD format in the invoice timezone (UTC when absent). Required for date and must be today or later. Not accepted for at_issue or invoice_due_date, which resolve when the invoice is issued.
+ *   due_date?: string, // Calendar due date in YYYY-MM-DD format in the invoice timezone (UTC when absent). Required for date and must be today or later. Accepted only for date.
  *   type: 'invoice_due_date', // How the entry's due time is set.
  * }
- * @phpstan-type InvoiceScheduleDueWrite InvoiceScheduleDueWriteAtIssue|InvoiceScheduleDueWriteDate|InvoiceScheduleDueWriteInvoiceDueDate
+ * @phpstan-type InvoiceScheduleDueWriteOnRequest array{
+ *   due_date?: string, // Calendar due date in YYYY-MM-DD format in the invoice timezone (UTC when absent). Required for date and must be today or later. Accepted only for date.
+ *   type: 'on_request', // How the entry's due time is set.
+ * }
+ * @phpstan-type InvoiceScheduleDueWrite InvoiceScheduleDueWriteAtIssue|InvoiceScheduleDueWriteDate|InvoiceScheduleDueWriteInvoiceDueDate|InvoiceScheduleDueWriteOnRequest
  * @phpstan-type InvoiceScheduleEntryWriteDeposit array{
  *   amount_specification: InvoiceScheduleAmountSpecificationInput, // How much the entry collects. Deposits and installments use fixed or percentage, and the balance uses remaining_balance.
- *   due: InvoiceScheduleDueWrite, // When the entry is due. Deposits use at_issue or date, installments use date, and the balance uses invoice_due_date or date.
+ *   due: InvoiceScheduleDueWrite, // When the entry is due. Deposits use at_issue or date, installments use date, and the balance uses invoice_due_date, date, or on_request. The invoice must resolve to payment_due.type none to use on_request.
  *   invoice_schedule_entry_id?: string, // An existing entry's ID, to keep that entry when you replace the schedule on PATCH. Omit it to add a new entry.
  *   kind: 'deposit', // The entry's role in the schedule.
  * }
  * @phpstan-type InvoiceScheduleEntryWriteInstallment array{
  *   amount_specification: InvoiceScheduleAmountSpecificationInput, // How much the entry collects. Deposits and installments use fixed or percentage, and the balance uses remaining_balance.
- *   due: InvoiceScheduleDueWrite, // When the entry is due. Deposits use at_issue or date, installments use date, and the balance uses invoice_due_date or date.
+ *   due: InvoiceScheduleDueWrite, // When the entry is due. Deposits use at_issue or date, installments use date, and the balance uses invoice_due_date, date, or on_request. The invoice must resolve to payment_due.type none to use on_request.
  *   invoice_schedule_entry_id?: string, // An existing entry's ID, to keep that entry when you replace the schedule on PATCH. Omit it to add a new entry.
  *   kind: 'installment', // The entry's role in the schedule.
  * }
  * @phpstan-type InvoiceScheduleEntryWriteBalance array{
  *   amount_specification: InvoiceScheduleAmountSpecificationInput, // How much the entry collects. Deposits and installments use fixed or percentage, and the balance uses remaining_balance.
- *   due: InvoiceScheduleDueWrite, // When the entry is due. Deposits use at_issue or date, installments use date, and the balance uses invoice_due_date or date.
+ *   due: InvoiceScheduleDueWrite, // When the entry is due. Deposits use at_issue or date, installments use date, and the balance uses invoice_due_date, date, or on_request. The invoice must resolve to payment_due.type none to use on_request.
  *   invoice_schedule_entry_id?: string, // An existing entry's ID, to keep that entry when you replace the schedule on PATCH. Omit it to add a new entry.
  *   kind: 'balance', // The entry's role in the schedule.
  * }
@@ -553,7 +557,7 @@ namespace Flint\Service;
  *   quick_pay?: UpdateInvoiceQuickPayRequest, // Replace pricing on a Quick Pay draft with custom lines and no delivery, collection activity, charges, or tip. Recalculates the invoice and its backing order together. Omit to keep the pricing inputs.
  *   recipient_email?: string|null, // Where Flint emails the invoice and its reminders. Defaults to the linked customer's email when omitted at creation. Send null to leave it unset at creation; PATCH null clears it. Required at issue when delivery resolves to email, and when you schedule the issue. Send null to clear it.
  *   reference?: string|null, // Your reference for the invoice, printed on the invoice and PDF. Put the buyer's purchase order number in po_number instead. Send null to clear it.
- *   reminders_paused?: bool, // Pauses (true) or resumes (false) the automatic reminder cadence. Accepted only on an open or partially paid invoice with a balance remaining, alone or with expected_version and platform_fee_rule. While paused, manual send-reminder calls still work, and invoice.overdue and invoice.late_fee_due still fire. On resume, reminder times that passed while paused do not fire. Sending the current value succeeds without changing the invoice.
+ *   reminders_paused?: bool, // Pauses (true) or resumes (false) the automatic reminder cadence. Accepted only on an open or partially paid invoice with a balance remaining, alone or with expected_version and platform_fee_rule. While paused, manual send-reminder calls still work, and invoice.overdue and invoice.late_fee_due still fire. For an on-request balance, Flint checks the pause when the reminder job runs and before sending. Other reminders that passed while paused do not fire on resume. Sending the current value succeeds without changing the invoice.
  *   remit_to_address?: AddressInput, // Where the buyer sends offline payments, printed on the invoice. Omit it to use the invoice settings remit-to address.
  *   schedule_entries?: list<InvoiceScheduleEntryWrite>, // Complete draft payment schedule with at most 14 entries. With buyer_initiated or automatic collection, each schedule entry, including the final balance, must resolve to at least the card payment minimum for the invoice currency (USD 0.50 for USD invoices). External collection allows smaller positive entries. Validation errors identify the entry by index, such as schedule_entries[3].kind. Enum values are case-sensitive and must not contain surrounding whitespace. Omission preserves the current or default schedule; [] clears the authored schedule. Null is not accepted. On PATCH, include invoice_schedule_entry_id to retain an entry and expected_version to detect concurrent edits.
  *   scheduled_issue_at?: string|\DateTimeInterface|null, // When Flint issues and delivers this draft, as an RFC 3339 timestamp in the future. A scheduled issue delivers by email, so the draft needs recipient_email. Clearing it cancels the scheduled issue. Send null to clear it.
@@ -563,7 +567,7 @@ namespace Flint\Service;
  *   page_size?: int, // Maximum number of results to return, from 1 to 100. Defaults to 20.
  *   page_token?: string, // Opaque, signed next_page_token from the previous response, bound to the list and caller. Omit on the first request. You may change `page_size` between pages. Reuse it with the same endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered, invalid, expired, or mismatched token returns a validation error.
  *   sort_direction?: 'asc'|'desc', // Sort direction. Defaults to desc.
- *   activity_type?: list<'draft_created'|'issued'|'sent'|'delivery_sent'|'reminder_sent'|'viewed'|'payment_attempt_started'|'payment_applied'|'manual_payment_recorded'|'manual_payment_reversed'|'refund_succeeded'|'voided'|'token_regenerated'|'collection_blocked'|'collection_block_resolved'|'updated'|'marked_uncollectible'|'payment_processing'|'issue_failed'|'overdue'|'reminder_due'|'late_fee_due'|'late_fee_assessed'|'late_fee_waived'|'credited'|'payment_failed'|'payment_canceled'|'payment_returned'|'reopened'|'credit_note_allocated'|'credit_note_allocation_reversed'>, // Filter by activity_type. The output-only catch-all other is not accepted. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed.
+ *   activity_type?: list<'draft_created'|'issued'|'sent'|'delivery_sent'|'reminder_sent'|'viewed'|'payment_attempt_started'|'payment_applied'|'manual_payment_recorded'|'manual_payment_reversed'|'refund_succeeded'|'voided'|'token_regenerated'|'collection_blocked'|'collection_block_resolved'|'updated'|'marked_uncollectible'|'payment_processing'|'issue_failed'|'overdue'|'reminder_due'|'payment_requested'|'late_fee_due'|'late_fee_assessed'|'late_fee_waived'|'credited'|'payment_failed'|'payment_canceled'|'payment_returned'|'reopened'|'credit_note_allocated'|'credit_note_allocation_reversed'>, // Filter by activity_type. The output-only catch-all other is not accepted. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed.
  * }
  * @phpstan-type CollectInvoiceRequest array{
  *   invoice_schedule_entry_id?: string, // The schedule entry to collect, identified by currently_due_schedule_entry_id. On an open order, send this field explicitly to collect a later entry while an earlier payment is under verification. Otherwise, omitting it collects the entry that is currently due. Omit it for invoices without a schedule.
@@ -611,6 +615,10 @@ namespace Flint\Service;
  *   page_size?: int, // Maximum number of results to return, from 1 to 100. Defaults to 20.
  *   page_token?: string, // Opaque, signed next_page_token from the previous response, bound to the list and caller. Omit on the first request. You may change `page_size` between pages. Reuse it with the same endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered, invalid, expired, or mismatched token returns a validation error.
  *   idempotency_key?: string, // Filter by the original Idempotency-Key, after trimming surrounding whitespace. Matching is exact and case-sensitive. Returns only resources created in your caller namespace, plus resources created before caller scoping under the original key. Returns current authorized resources, not the recorded response. A pending resource does not prove that the operation succeeded, and an empty list does not prove that it had no effect. A match can show `idempotency_key: null` when that request sent no key, Flint created the resource, the reader isn't the caller that created it (another app install, a buyer, or the merchant reading an app's or buyer's record), or the caller that created an older record is unknown.
+ * }
+ * @phpstan-type RequestInvoicePaymentRequest array{
+ *   due_date?: string, // The date to pay by in the invoice's time zone. Defaults to today and can be up to 90 days ahead.
+ *   expected_version?: int, // The invoice version you last read. The request fails if it changed.
  * }
  */
 final class Invoices extends \Flint\Core\Service
@@ -846,6 +854,17 @@ final class Invoices extends \Flint\Core\Service
     public function regeneratePublicLink(string $invoiceId, #[\SensitiveParameter] array $params = [], ?string $idempotencyKey = null): \Flint\Model\Invoice
     {
         return $this->api->call('POST /v1/invoices/{invoice_id}/regenerate-public-link', [$invoiceId], func_num_args() > 1 ? $params : null, $idempotencyKey);
+    }
+
+    /**
+     * Request invoice payment
+     *
+     * @param RequestInvoicePaymentRequest $params
+     * @throws \Flint\FlintException
+     */
+    public function requestPayment(string $invoiceId, #[\SensitiveParameter] array $params, string $idempotencyKey): \Flint\Model\Invoice
+    {
+        return $this->api->call('POST /v1/invoices/{invoice_id}/request-payment', [$invoiceId], func_num_args() > 1 ? $params : null, $idempotencyKey);
     }
 
     /**

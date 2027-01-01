@@ -1,5 +1,16 @@
 # Changelog
 
+## 10.0.0-beta.2
+
+Adds quotes and invoice balance requests. Both SDKs still use API version `2026-12-14`.
+
+- **Quotes:** `quotes` creates, updates, sends, lists and cancels quotes, and downloads their PDFs. With a customer session, `me.getQuote`, `me.acceptQuote`, `me.declineQuote` and `me.requestQuoteChanges` let the buyer answer one on your site.
+- **Invoice balances:** `invoices.requestPayment` asks the buyer for a balance that is due on request, such as when the work is finished.
+- **New fields:** `quote_id` on an invoice, and `automatic_collection_status` on a buyer's invoice.
+- **Next.js:** `error instanceof FlintError` now works when pages and route handlers share one client.
+
+No existing method or field was removed. Betas can still change, so pin the exact version until `10.0.0`.
+
 ## 10.0.0-beta.1
 
 First beta of Flint's new Node and PHP SDKs. Both use API version `2026-12-14`.

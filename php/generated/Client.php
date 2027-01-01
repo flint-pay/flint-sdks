@@ -106,6 +106,7 @@ namespace Flint;
  * @property-read Service\Products $products
  * @property-read Service\PromotionCodes $promotionCodes
  * @property-read Service\Promotions $promotions
+ * @property-read Service\Quotes $quotes
  * @property-read Service\Readers $readers
  * @property-read Service\RefundPreviews $refundPreviews
  * @property-read Service\Refunds $refunds
@@ -147,7 +148,7 @@ namespace Flint;
 final class Client extends Core\BaseClient
 {
     public const API_VERSION = '2026-12-14';
-    public const SDK_VERSION = '10.0.0-beta.1';
+    public const SDK_VERSION = '10.0.0-beta.2';
     protected const SERVICES = [
         'analytics' => Service\Analytics::class,
         'apiKeys' => Service\ApiKeys::class,
@@ -248,6 +249,7 @@ final class Client extends Core\BaseClient
         'products' => Service\Products::class,
         'promotionCodes' => Service\PromotionCodes::class,
         'promotions' => Service\Promotions::class,
+        'quotes' => Service\Quotes::class,
         'readers' => Service\Readers::class,
         'refundPreviews' => Service\RefundPreviews::class,
         'refunds' => Service\Refunds::class,

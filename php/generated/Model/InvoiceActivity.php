@@ -7,7 +7,7 @@ declare(strict_types=1);
 namespace Flint\Model;
 
 /**
- * @property-read 'draft_created'|'issued'|'sent'|'delivery_sent'|'reminder_sent'|'viewed'|'payment_attempt_started'|'payment_applied'|'manual_payment_recorded'|'manual_payment_reversed'|'refund_succeeded'|'voided'|'token_regenerated'|'collection_blocked'|'collection_block_resolved'|'updated'|'marked_uncollectible'|'payment_processing'|'issue_failed'|'overdue'|'reminder_due'|'late_fee_due'|'late_fee_assessed'|'late_fee_waived'|'credited'|'payment_failed'|'payment_canceled'|'payment_returned'|'reopened'|'credit_note_allocated'|'credit_note_allocation_reversed'|'other'|string $activity_type What happened. other means an activity this API version doesn't describe yet. New values may be added; treat an unrecognized value like `other`.
+ * @property-read 'draft_created'|'issued'|'sent'|'delivery_sent'|'reminder_sent'|'viewed'|'payment_attempt_started'|'payment_applied'|'manual_payment_recorded'|'manual_payment_reversed'|'refund_succeeded'|'voided'|'token_regenerated'|'collection_blocked'|'collection_block_resolved'|'updated'|'marked_uncollectible'|'payment_processing'|'issue_failed'|'overdue'|'reminder_due'|'payment_requested'|'late_fee_due'|'late_fee_assessed'|'late_fee_waived'|'credited'|'payment_failed'|'payment_canceled'|'payment_returned'|'reopened'|'credit_note_allocated'|'credit_note_allocation_reversed'|'other'|string $activity_type What happened. other means an activity this API version doesn't describe yet. New values may be added; treat an unrecognized value like `other`.
  * @property-read string|null $actor_id Merchant ID of the actor, when actor_type is merchant. Some system activities also carry the merchant ID.
  * @property-read 'merchant'|'buyer'|'system'|string|null $actor_type Who performed the activity: the merchant (an API key or dashboard user), the buyer, or Flint on a schedule or in response to a payment event. Absent when no actor was recorded.
  * @property-read \Flint\Model\Money|null $amount_money Amount of the payment, credit allocation, refund, or late fee. Present on payment_applied, payment_failed, payment_canceled, payment_returned, credit_note_allocated, credit_note_allocation_reversed, manual_payment_recorded, manual_payment_reversed, refund_succeeded, late_fee_assessed, and late_fee_waived, and on updated when a card refund changed or a credit note refund was requested. On payment_canceled this is the attempted amount.
@@ -22,7 +22,7 @@ namespace Flint\Model;
  * @property-read \Flint\Model\Money|null $credited_money Total credit applied to the invoice. Present on credited.
  * @property-read string $description Human-readable Flint description of the activity.
  * @property-read string|null $dispute_id Bank return case. Present on payment_returned.
- * @property-read string|null $due_at Due date that triggered the activity. Present on overdue, reminder_due, and late_fee_due.
+ * @property-read string|null $due_at The due date associated with the activity, as a timestamp. Present on payment_requested, overdue, reminder_due, and late_fee_due.
  * @property-read string|null $error_code Public error code of the failed scheduled issue. Present on issue_failed.
  * @property-read \Flint\Model\Money|null $expected_amount_money Amount the processing payment is expected to settle. Present on payment_processing.
  * @property-read string $invoice_activity_id Flint invoice activity ID. IDs begin with inevt_.
@@ -31,7 +31,7 @@ namespace Flint\Model;
  * @property-read string|null $invoice_late_fee_id The late fee. Present on late_fee_assessed and late_fee_waived.
  * @property-read string|null $invoice_manual_payment_id The manual payment. Present on manual_payment_recorded and manual_payment_reversed.
  * @property-read string|null $invoice_payment_attempt_id The payment attempt. Present on payment_attempt_started, payment_processing, payment_failed, and payment_canceled.
- * @property-read string|null $invoice_schedule_entry_id Schedule entry the activity applies to. Present on overdue, reminder_due, late_fee_due, late_fee_assessed, and late_fee_waived when the invoice has a payment schedule.
+ * @property-read string|null $invoice_schedule_entry_id Schedule entry the activity applies to. Present on payment_requested, overdue, reminder_due, late_fee_due, late_fee_assessed, and late_fee_waived when the invoice has a payment schedule.
  * @property-read string|null $payment_failure_code Public payment failure code, when known. Present on payment_failed.
  * @property-read string|null $payment_intent_id Payment intent whose funds were applied or returned. Present on payment_applied and payment_returned, and on payment_canceled when an intent was linked.
  * @property-read 'card'|'ach_debit'|string|null $rail Payment rail. Present on payment_processing, payment_failed, and payment_returned.

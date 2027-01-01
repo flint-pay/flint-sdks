@@ -19,7 +19,7 @@ namespace Flint\Model;
  * @property-read 'none'|'partially_refunded'|'refunded'|string|null $refund_status How much of the collected money has been refunded. It doesn't change status.
  * @property-read \Flint\Model\InvoiceSettlementAmounts $settlement_amounts The same settlement amounts as the full Invoice.
  * @property-read 'draft'|'open'|'partially_paid'|'paid'|'voided'|'uncollectible'|'credited'|string $status Current invoice status. paid and credited close the current balance and can reopen to open or partially_paid after a payment or credit allocation reversal; invoice.reopened reports that change. An uncollectible invoice accepts manual recovery payments and becomes paid when fully recovered; reversals restore the write-off. voided is final. Refunds change refund_status without reopening the balance. An ACH bank return reverses paid_money and reopens the balance. A lost card chargeback leaves paid_money, the balance, and status unchanged; collecting it again requires a new invoice.
- * @property-read list<'collect'|'issue'|'mark_uncollectible'|'void'|string> $supported_actions Lifecycle actions Flint accepts for this resource now, based on stored state. Independent of the caller's permissions; each action still requires its route's scope. Always [] when no action is available.
+ * @property-read list<'collect'|'issue'|'mark_uncollectible'|'request_payment'|'void'|string> $supported_actions Lifecycle actions Flint accepts for this resource now, based on stored state. Independent of the caller's permissions; each action still requires its route's scope. Always [] when no action is available.
  * @property-read string|null $updated_at When the invoice last changed.
  */
 class ExpandedInvoiceSummary extends \Flint\FlintObject
