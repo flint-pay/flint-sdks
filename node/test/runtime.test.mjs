@@ -272,3 +272,17 @@ test("only the API firewall's 403 can omit the origin request ID", async () => {
     });
   }
 });
+
+test("recognizes its errors from another bundled copy of the SDK", async () => {
+  const { FlintError } = await import("../dist/index.js");
+  const copy = await import("../dist/error.js?copy");
+  assert.notEqual(copy.FlintError, FlintError);
+  const error = new copy.FlintError("Refused.", { code: "ACTION_NOT_ALLOWED", outcome: "unknown", retry: "none" });
+  assert.ok(error instanceof FlintError && error instanceof Error);
+  class AppError extends FlintError {}
+  assert.ok(!(error instanceof AppError));
+  assert.ok(new AppError("Refused.", { code: "x", outcome: "unknown", retry: "none" }) instanceof FlintError);
+  for (const value of [new Error("x"), { code: "x" }, null, undefined, "x"]) assert.ok(!(value instanceof FlintError));
+  assert.ok(!inspect(error).includes("brand") && !inspect(error).includes("Symbol("));
+  assert.deepEqual(Object.keys(error), Object.keys(new FlintError("Refused.", { code: "x", outcome: "unknown", retry: "none" })));
+});

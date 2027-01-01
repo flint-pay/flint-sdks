@@ -132,6 +132,7 @@ final class Events
         'invoice.paid' => \Flint\Model\Invoice::class,
         'invoice.partially_paid' => \Flint\Model\Invoice::class,
         'invoice.partially_refunded' => \Flint\Model\Invoice::class,
+        'invoice.payment_requested' => \Flint\Model\Invoice::class,
         'invoice.refunded' => \Flint\Model\Invoice::class,
         'invoice.reminder_due' => \Flint\Model\Invoice::class,
         'invoice.reopened' => \Flint\Model\Invoice::class,
@@ -258,6 +259,14 @@ final class Events
         'promotion_code.archived' => \Flint\Model\PromotionCode::class,
         'promotion_code.created' => \Flint\Model\PromotionCode::class,
         'promotion_code.updated' => \Flint\Model\PromotionCode::class,
+        'quote.accepted' => \Flint\Model\Quote::class,
+        'quote.canceled' => \Flint\Model\Quote::class,
+        'quote.changes_requested' => \Flint\Model\Quote::class,
+        'quote.created' => \Flint\Model\Quote::class,
+        'quote.declined' => \Flint\Model\Quote::class,
+        'quote.expired' => \Flint\Model\Quote::class,
+        'quote.sent' => \Flint\Model\Quote::class,
+        'quote.updated' => \Flint\Model\Quote::class,
         'reader.archived' => \Flint\Model\Reader::class,
         'reader.created' => \Flint\Model\Reader::class,
         'reader.updated' => \Flint\Model\Reader::class,
@@ -339,7 +348,7 @@ final class Events
     ];
     public const RELEASES = [
         '2026-02-01' => [],
-        '2026-09-07' => ['balance_transaction.created', 'balance_transaction.updated', 'bundle.archived', 'bundle.created', 'bundle.updated', 'checkout_session.closed', 'checkout_session.created', 'checkout_session.expired', 'checkout_session.invalidated', 'checkout_session.paid', 'checkout_session.partially_paid', 'checkout_session.placed', 'checkout_session.updated', 'delivery_method.activated', 'delivery_method.archived', 'delivery_method.created', 'delivery_method.deactivated', 'delivery_method.updated', 'invoice.collection_block_resolved', 'invoice.collection_blocked', 'invoice.created', 'invoice.credited', 'invoice.issue_failed', 'invoice.issued', 'invoice.late_fee_assessed', 'invoice.late_fee_due', 'invoice.late_fee_waived', 'invoice.marked_uncollectible', 'invoice.overdue', 'invoice.paid', 'invoice.partially_paid', 'invoice.partially_refunded', 'invoice.refunded', 'invoice.reminder_due', 'invoice.reopened', 'invoice.sent', 'invoice.updated', 'invoice.voided', 'modifier_group.archived', 'modifier_group.created', 'modifier_group.updated', 'modifier_set.archived', 'modifier_set.created', 'modifier_set.updated', 'order.closed', 'order.created', 'order.inventory_exception_created', 'order.inventory_exception_resolved', 'order.paid', 'order.partially_paid', 'order.partially_refunded', 'order.placed_on_account', 'order.refunded', 'order.updated', 'payment_link.created', 'payment_link.updated', 'product.archived', 'product.created', 'product.updated', 'product_variant.archived', 'product_variant.created', 'product_variant.updated', 'subscription.activated', 'subscription.canceled', 'subscription.cancellation_scheduled', 'subscription.created', 'subscription.cycle_skipped', 'subscription.delivery_action_required', 'subscription.delivery_pause_upcoming', 'subscription.delivery_updated', 'subscription.dunning_exhausted', 'subscription.end_upcoming', 'subscription.past_due', 'subscription.paused', 'subscription.payment_succeeded', 'subscription.plan_change_canceled', 'subscription.plan_change_scheduled', 'subscription.plan_changed', 'subscription.reactivated', 'subscription.renewal_upcoming', 'subscription.resumed', 'subscription.trial_ending', 'subscription.updated'],
+        '2026-09-07' => ['balance_transaction.created', 'balance_transaction.updated', 'bundle.archived', 'bundle.created', 'bundle.updated', 'checkout_session.closed', 'checkout_session.created', 'checkout_session.expired', 'checkout_session.invalidated', 'checkout_session.paid', 'checkout_session.partially_paid', 'checkout_session.placed', 'checkout_session.updated', 'delivery_method.activated', 'delivery_method.archived', 'delivery_method.created', 'delivery_method.deactivated', 'delivery_method.updated', 'invoice.collection_block_resolved', 'invoice.collection_blocked', 'invoice.created', 'invoice.credited', 'invoice.issue_failed', 'invoice.issued', 'invoice.late_fee_assessed', 'invoice.late_fee_due', 'invoice.late_fee_waived', 'invoice.marked_uncollectible', 'invoice.overdue', 'invoice.paid', 'invoice.partially_paid', 'invoice.partially_refunded', 'invoice.payment_requested', 'invoice.refunded', 'invoice.reminder_due', 'invoice.reopened', 'invoice.sent', 'invoice.updated', 'invoice.voided', 'modifier_group.archived', 'modifier_group.created', 'modifier_group.updated', 'modifier_set.archived', 'modifier_set.created', 'modifier_set.updated', 'order.closed', 'order.created', 'order.inventory_exception_created', 'order.inventory_exception_resolved', 'order.paid', 'order.partially_paid', 'order.partially_refunded', 'order.placed_on_account', 'order.refunded', 'order.updated', 'payment_link.created', 'payment_link.updated', 'product.archived', 'product.created', 'product.updated', 'product_variant.archived', 'product_variant.created', 'product_variant.updated', 'quote.accepted', 'quote.canceled', 'quote.changes_requested', 'quote.created', 'quote.declined', 'quote.expired', 'quote.sent', 'quote.updated', 'subscription.activated', 'subscription.canceled', 'subscription.cancellation_scheduled', 'subscription.created', 'subscription.cycle_skipped', 'subscription.delivery_action_required', 'subscription.delivery_pause_upcoming', 'subscription.delivery_updated', 'subscription.dunning_exhausted', 'subscription.end_upcoming', 'subscription.past_due', 'subscription.paused', 'subscription.payment_succeeded', 'subscription.plan_change_canceled', 'subscription.plan_change_scheduled', 'subscription.plan_changed', 'subscription.reactivated', 'subscription.renewal_upcoming', 'subscription.resumed', 'subscription.trial_ending', 'subscription.updated'],
         '2026-12-14' => [],
     ];
 }

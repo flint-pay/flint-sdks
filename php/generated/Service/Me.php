@@ -291,6 +291,20 @@ namespace Flint\Service;
  * @phpstan-type CreateMePricePreviewRequest array{
  *   line_items: list<PricePreviewLineInput>, // Catalog variant lines to price independently. Repeated variant IDs are allowed.
  * }
+ * @phpstan-type AcceptMeQuoteRequest array{
+ *   accepted_by_name: string, // Name of the person accepting.
+ *   expected_quote_revision_id: string, // Revision of the quote the buyer agrees to.
+ *   expected_version?: int, // Version last read by the caller.
+ *   po_number?: string, // Purchase order number to print on the invoice.
+ * }
+ * @phpstan-type DeclineQuoteRequest array{
+ *   expected_version?: int, // Version last read by the caller.
+ *   message?: string, // The buyer's message. Render it as plain text.
+ * }
+ * @phpstan-type RequestQuoteChangesRequest array{
+ *   expected_version?: int, // Version last read by the caller.
+ *   message: string, // The buyer's message. Render it as plain text.
+ * }
  * @phpstan-type ListRefundsParams array{
  *   page_size?: int, // Maximum number of results to return, from 1 to 100. Defaults to 20.
  *   page_token?: string, // Opaque, signed next_page_token from the previous response, bound to the list and caller. Omit on the first request. You may change `page_size` between pages. Reuse it with the same endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered, invalid, expired, or mismatched token returns a validation error.
@@ -1165,6 +1179,59 @@ final class Me extends \Flint\Core\Service
     public function createPricePreview(#[\SensitiveParameter] array $params): \Flint\Model\BuyerPricePreview
     {
         return $this->api->call('POST /v1/me/price-previews', [], $params, null);
+    }
+
+    /**
+     * Read the quote sent to the buyer
+     *
+     * @throws \Flint\FlintException
+     */
+    public function getQuote(string $quoteId): \Flint\Model\BuyerQuote
+    {
+        return $this->api->call('GET /v1/me/quotes/{quote_id}', [$quoteId], null, null);
+    }
+
+    /**
+     * Accept a quote and issue its invoice
+     *
+     * @param AcceptMeQuoteRequest $params
+     * @throws \Flint\FlintException
+     */
+    public function acceptQuote(string $quoteId, #[\SensitiveParameter] array $params, string $idempotencyKey): \Flint\Model\AcceptMeQuoteResult
+    {
+        return $this->api->call('POST /v1/me/quotes/{quote_id}/accept', [$quoteId], $params, $idempotencyKey);
+    }
+
+    /**
+     * Decline a quote
+     *
+     * @param DeclineQuoteRequest $params
+     * @throws \Flint\FlintException
+     */
+    public function declineQuote(string $quoteId, #[\SensitiveParameter] array $params = [], ?string $idempotencyKey = null): \Flint\Model\BuyerQuote
+    {
+        return $this->api->call('POST /v1/me/quotes/{quote_id}/decline', [$quoteId], func_num_args() > 1 ? $params : null, $idempotencyKey);
+    }
+
+    /**
+     * Download quote PDF
+     *
+     * @throws \Flint\FlintException
+     */
+    public function getQuotePDF(string $quoteId): \Flint\Download
+    {
+        return $this->api->call('GET /v1/me/quotes/{quote_id}/pdf', [$quoteId], null, null);
+    }
+
+    /**
+     * Ask for a change to a quote
+     *
+     * @param RequestQuoteChangesRequest $params
+     * @throws \Flint\FlintException
+     */
+    public function requestQuoteChanges(string $quoteId, #[\SensitiveParameter] array $params, ?string $idempotencyKey = null): \Flint\Model\BuyerQuote
+    {
+        return $this->api->call('POST /v1/me/quotes/{quote_id}/request-changes', [$quoteId], $params, $idempotencyKey);
     }
 
     /**

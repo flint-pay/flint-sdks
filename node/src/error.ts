@@ -17,7 +17,16 @@ export interface FlintErrorFields {
 
 export interface FlintError extends Omit<FlintErrorFields, "error" | "unanswered" | "headers"> {}
 
+// Bundlers such as Next.js can load this file more than once in one server.
+const brand = Symbol.for("@flintpay/sdk.FlintError");
+
 export class FlintError extends Error {
+  /** Also true for an error from another copy of this SDK in the same process. */
+  static [Symbol.hasInstance](value: unknown): boolean {
+    return this === FlintError ? !!value && typeof value === "object" && brand in value
+      : Function.prototype[Symbol.hasInstance].call(this, value);
+  }
+
   /** A sent write still has no readable answer from Flint. */
   declare readonly unanswered: boolean;
   readonly #headers: Headers | null;
@@ -28,6 +37,7 @@ export class FlintError extends Error {
     this.name = "FlintError";
     Object.assign(this, fields);
     Object.defineProperty(this, "unanswered", { value: unanswered, enumerable: true });
+    Object.defineProperty(this, brand, { value: true });
     // Server data can echo input. Keep it out of Error inspection and JSON.
     this.#headers = headers;
     this.#error = error;
